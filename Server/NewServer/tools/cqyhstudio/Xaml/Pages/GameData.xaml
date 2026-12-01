@@ -1,0 +1,31 @@
+<UserControl xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="../Theme.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+    <!-- Game tables (items, skills, quests, maps ...). Logic: GameData.cpp. -->
+    <DockPanel>
+        <TextBlock x:Name="GdStatusText" DockPanel.Dock="Bottom" Style="{StaticResource MutedTextStyle}"
+                   Margin="0,8,0,0" TextWrapping="Wrap" Text="Loading tables..."/>
+
+        <ListBox x:Name="GdTableList" DockPanel.Dock="Left" Width="210" Margin="0,0,14,0"
+                 Background="Transparent" BorderThickness="1" BorderBrush="{StaticResource Brush.Border}"/>
+
+        <DockPanel DockPanel.Dock="Top" Margin="0,0,0,10">
+            <TextBlock x:Name="GdCountText" DockPanel.Dock="Right" Style="{StaticResource MutedTextStyle}" VerticalAlignment="Center" Margin="12,0,0,0"/>
+            <Button x:Name="GdCopyButton" DockPanel.Dock="Right" Content="Copy GM command" Margin="8,0,0,0"
+                    ToolTip="Copies the in-game GM command for the selected row (give item, spawn NPC, learn skill ...)"/>
+            <Button x:Name="GdSearchButton" DockPanel.Dock="Right" Content="Search" Style="{StaticResource PrimaryButtonStyle}" Margin="8,0,0,0"/>
+            <TextBlock x:Name="GdTitle" DockPanel.Dock="Left" Style="{StaticResource PageTitleStyle}" FontSize="16" VerticalAlignment="Center" Margin="0,0,14,0"/>
+            <TextBox x:Name="GdSearchBox" ToolTip="Searches every column (id, name, description ...). Enter searches."/>
+        </DockPanel>
+
+        <DataGrid x:Name="GdGrid" AutoGenerateColumns="True" IsReadOnly="True"
+                  SelectionMode="Single" SelectionUnit="FullRow" CanUserAddRows="False"
+                  ColumnWidth="Auto" MaxColumnWidth="300" ClipboardCopyMode="IncludeHeader"/>
+    </DockPanel>
+</UserControl>

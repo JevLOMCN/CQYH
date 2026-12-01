@@ -287,3 +287,10 @@ if(CQYH_BUILD_QT_TOOLS)
         endforeach()
     endif()
 endif()
+
+# --- WPF management studio (C++/CLI) --------------------------------------------------------------------------------
+
+option(CQYH_BUILD_STUDIO "Build CQYH Studio, the WPF server manager (needs the VS C++/CLI component)" ON)
+if(CQYH_BUILD_STUDIO AND MSVC)
+    add_subdirectory(cqyhstudio)
+endif()

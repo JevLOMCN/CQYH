@@ -1,0 +1,75 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Character" Width="1060" Height="720" MinWidth="760" MinHeight="480"
+        WindowStartupLocation="CenterOwner"
+        FontFamily="Segoe UI" FontSize="13"
+        Background="{DynamicResource Brush.Window}" Foreground="{DynamicResource Brush.Text}">
+    <Window.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Theme.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Window.Resources>
+    <!-- Filled by PlayerAdmin::OpenCharacter from the decoded role.RoleData blob (CharacterData.cpp). -->
+    <DockPanel Margin="18">
+        <StackPanel DockPanel.Dock="Top" Margin="0,0,0,12">
+            <TextBlock x:Name="ChTitle" Style="{StaticResource PageTitleStyle}" Text="Character"/>
+            <TextBlock x:Name="ChSub" Style="{StaticResource MutedTextStyle}" Margin="0,2,0,0"/>
+        </StackPanel>
+        <TabControl x:Name="ChTabs">
+            <TabItem x:Name="TabOverview" Header="Overview">
+                <Border Padding="0,10,0,0"><DataGrid x:Name="OvGrid" AutoGenerateColumns="True" IsReadOnly="True" SelectionMode="Extended" SelectionUnit="FullRow" CanUserAddRows="False" ColumnWidth="Auto" ClipboardCopyMode="IncludeHeader" Margin="0"/></Border>
+            </TabItem>
+            <TabItem x:Name="TabEquipment" Header="Equipment">
+                <Border Padding="0,10,0,0"><DataGrid x:Name="EqGrid" AutoGenerateColumns="True" IsReadOnly="True" SelectionMode="Extended" SelectionUnit="FullRow" CanUserAddRows="False" ColumnWidth="Auto" ClipboardCopyMode="IncludeHeader" Margin="0"/></Border>
+            </TabItem>
+            <TabItem x:Name="TabBag" Header="Bag">
+                <Border Padding="0,10,0,0"><DataGrid x:Name="BagGrid" AutoGenerateColumns="True" IsReadOnly="True" SelectionMode="Extended" SelectionUnit="FullRow" CanUserAddRows="False" ColumnWidth="Auto" ClipboardCopyMode="IncludeHeader" Margin="0"/></Border>
+            </TabItem>
+            <TabItem x:Name="TabStorage" Header="Storage">
+                <Border Padding="0,10,0,0"><DataGrid x:Name="StoreGrid" AutoGenerateColumns="True" IsReadOnly="True" SelectionMode="Extended" SelectionUnit="FullRow" CanUserAddRows="False" ColumnWidth="Auto" ClipboardCopyMode="IncludeHeader" Margin="0"/></Border>
+            </TabItem>
+            <TabItem x:Name="TabOther" Header="Other items">
+                <Border Padding="0,10,0,0"><DataGrid x:Name="OtherGrid" AutoGenerateColumns="True" IsReadOnly="True" SelectionMode="Extended" SelectionUnit="FullRow" CanUserAddRows="False" ColumnWidth="Auto" ClipboardCopyMode="IncludeHeader" Margin="0"/></Border>
+            </TabItem>
+            <TabItem x:Name="TabSkills" Header="Skills">
+                <Grid Margin="0,10,0,0">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="2*"/>
+                        <RowDefinition Height="10"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <DockPanel Grid.Row="0">
+                        <TextBlock DockPanel.Dock="Top" Text="LEARNED" Style="{StaticResource CardTitleStyle}"/>
+                        <DataGrid x:Name="SkillGrid" AutoGenerateColumns="True" IsReadOnly="True" SelectionMode="Extended" SelectionUnit="FullRow" CanUserAddRows="False" ColumnWidth="Auto" ClipboardCopyMode="IncludeHeader" Margin="0"/>
+                    </DockPanel>
+                    <DockPanel Grid.Row="2">
+                        <TextBlock DockPanel.Dock="Top" Text="HOTBAR" Style="{StaticResource CardTitleStyle}"/>
+                        <DataGrid x:Name="HotbarGrid" AutoGenerateColumns="True" IsReadOnly="True" SelectionMode="Extended" SelectionUnit="FullRow" CanUserAddRows="False" ColumnWidth="Auto" ClipboardCopyMode="IncludeHeader" Margin="0"/>
+                    </DockPanel>
+                </Grid>
+            </TabItem>
+            <TabItem x:Name="TabQuests" Header="Quests">
+                <Grid Margin="0,10,0,0">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="10"/>
+                        <RowDefinition Height="2*"/>
+                    </Grid.RowDefinitions>
+                    <DockPanel Grid.Row="0">
+                        <TextBlock x:Name="QAccTitle" DockPanel.Dock="Top" Text="ACCEPTED" Style="{StaticResource CardTitleStyle}"/>
+                        <DataGrid x:Name="QAccGrid" AutoGenerateColumns="True" IsReadOnly="True" SelectionMode="Extended" SelectionUnit="FullRow" CanUserAddRows="False" ColumnWidth="Auto" ClipboardCopyMode="IncludeHeader" Margin="0"/>
+                    </DockPanel>
+                    <DockPanel Grid.Row="2">
+                        <TextBlock x:Name="QDoneTitle" DockPanel.Dock="Top" Text="COMPLETED" Style="{StaticResource CardTitleStyle}"/>
+                        <DataGrid x:Name="QDoneGrid" AutoGenerateColumns="True" IsReadOnly="True" SelectionMode="Extended" SelectionUnit="FullRow" CanUserAddRows="False" ColumnWidth="Auto" ClipboardCopyMode="IncludeHeader" Margin="0"/>
+                    </DockPanel>
+                </Grid>
+            </TabItem>
+            <TabItem x:Name="TabCurrencies" Header="Currencies">
+                <Border Padding="0,10,0,0"><DataGrid x:Name="CurGrid" AutoGenerateColumns="True" IsReadOnly="True" SelectionMode="Extended" SelectionUnit="FullRow" CanUserAddRows="False" ColumnWidth="Auto" ClipboardCopyMode="IncludeHeader" Margin="0"/></Border>
+            </TabItem>
+        </TabControl>
+    </DockPanel>
+</Window>

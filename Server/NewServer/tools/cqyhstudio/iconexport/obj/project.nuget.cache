@@ -1,0 +1,15 @@
+{
+  "version": 2,
+  "dgSpecHash": "j5vWS3PeDUg=",
+  "success": true,
+  "projectFilePath": "F:\\BaiduNetdiskDownload\\CQYH_传永3D三职业真端全套源码\\8_出售游戏源码-来源于网络整理\\git\\CQYH\\Server\\NewServer\\tools\\cqyhstudio\\iconexport\\iconexport.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\johne\\.nuget\\packages\\microsoft.win32.systemevents\\8.0.0\\microsoft.win32.systemevents.8.0.0.nupkg.sha512",
+    "C:\\Users\\johne\\.nuget\\packages\\nvorbis\\0.10.5\\nvorbis.0.10.5.nupkg.sha512",
+    "C:\\Users\\johne\\.nuget\\packages\\system.componentmodel.composition\\9.0.8\\system.componentmodel.composition.9.0.8.nupkg.sha512",
+    "C:\\Users\\johne\\.nuget\\packages\\system.drawing.common\\8.0.0\\system.drawing.common.8.0.0.nupkg.sha512",
+    "C:\\Users\\johne\\.nuget\\packages\\system.memory\\4.5.3\\system.memory.4.5.3.nupkg.sha512",
+    "C:\\Users\\johne\\.nuget\\packages\\system.valuetuple\\4.5.0\\system.valuetuple.4.5.0.nupkg.sha512"
+  ],
+  "logs": []
+}

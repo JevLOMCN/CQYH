@@ -1,0 +1,45 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Ban account" Width="440" SizeToContent="Height" ResizeMode="NoResize"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
+        FontFamily="Segoe UI" FontSize="13"
+        Background="{DynamicResource Brush.Window}" Foreground="{DynamicResource Brush.Text}">
+    <Window.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Theme.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Window.Resources>
+    <StackPanel Margin="20">
+        <TextBlock x:Name="BanTitle" Style="{StaticResource HeadingTextStyle}" Text="Ban account"/>
+        <TextBlock x:Name="BanSub" Style="{StaticResource MutedTextStyle}" TextWrapping="Wrap" Margin="0,2,0,14"/>
+
+        <TextBlock Text="DURATION" Style="{StaticResource CardTitleStyle}" Margin="0,0,0,4"/>
+        <ComboBox x:Name="BanDurationBox" SelectedIndex="2">
+            <ComboBoxItem Content="1 hour" Tag="3600"/>
+            <ComboBoxItem Content="6 hours" Tag="21600"/>
+            <ComboBoxItem Content="1 day" Tag="86400"/>
+            <ComboBoxItem Content="3 days" Tag="259200"/>
+            <ComboBoxItem Content="7 days" Tag="604800"/>
+            <ComboBoxItem Content="30 days" Tag="2592000"/>
+            <ComboBoxItem Content="Permanent" Tag="perm"/>
+            <ComboBoxItem Content="Custom (days)..." Tag="custom"/>
+        </ComboBox>
+        <DockPanel x:Name="BanCustomRow" Margin="0,8,0,0" Visibility="Collapsed">
+            <TextBlock Text="Days" Style="{StaticResource MutedTextStyle}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+            <TextBox x:Name="BanCustomBox" Width="90" HorizontalAlignment="Left" Text="14"/>
+        </DockPanel>
+        <TextBlock x:Name="BanUntilText" Style="{StaticResource MutedTextStyle}" Margin="0,6,0,14"/>
+
+        <TextBlock Text="REASON" Style="{StaticResource CardTitleStyle}" Margin="0,0,0,4"/>
+        <TextBox x:Name="BanReasonBox" MinHeight="70" AcceptsReturn="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto"/>
+        <TextBlock Style="{StaticResource MutedTextStyle}" TextWrapping="Wrap" FontSize="11.5" Margin="0,6,0,14"
+                   Text="The game database has no column for a reason, so it is only kept in CQYH Studio's audit log. The ban freezes every character on the account; the manageserver reads bans when it starts, so restart it for the ban to apply."/>
+
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button x:Name="BanOkButton" Content="Ban account" Style="{StaticResource PrimaryButtonStyle}" Margin="0,0,8,0" Padding="18,4"/>
+            <Button x:Name="BanCancelButton" Content="Cancel" Padding="18,4"/>
+        </StackPanel>
+    </StackPanel>
+</Window>

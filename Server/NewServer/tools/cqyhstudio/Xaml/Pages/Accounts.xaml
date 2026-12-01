@@ -1,0 +1,67 @@
+<UserControl xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- Theme merged relative to this file for the XAML designer; the runtime
+         loader sets ParserContext.BaseUri so the relative Source resolves. -->
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="../Theme.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+    <!-- Accounts roster read straight from the game DB (user + role tables). Passwords are never read.
+         Logic: PlayerAdmin.cpp (ShowAccounts). -->
+    <DockPanel>
+        <TextBlock x:Name="AccStatusText" DockPanel.Dock="Bottom" Style="{StaticResource MutedTextStyle}"
+                   Margin="0,8,0,0" TextWrapping="Wrap" Text="Loading accounts..."/>
+
+        <!-- Search / sort bar -->
+        <DockPanel DockPanel.Dock="Top" Margin="0,0,0,10">
+            <TextBlock x:Name="AccCountText" DockPanel.Dock="Right" Style="{StaticResource MutedTextStyle}" VerticalAlignment="Center" Margin="12,0,0,0"/>
+            <Button x:Name="AccRefreshButton" DockPanel.Dock="Right" Content="Refresh" Margin="8,0,0,0"/>
+            <ComboBox x:Name="AccSortBox" DockPanel.Dock="Right" Width="200" Margin="8,0,0,0" SelectedIndex="0">
+                <ComboBoxItem Content="Sort: Newest account" Tag="new"/>
+                <ComboBoxItem Content="Sort: Last login" Tag="login"/>
+                <ComboBoxItem Content="Sort: Most characters" Tag="chars"/>
+                <ComboBoxItem Content="Sort: Most yuanbao" Tag="money"/>
+                <ComboBoxItem Content="Sort: Name A-Z" Tag="name"/>
+            </ComboBox>
+            <Button x:Name="AccSearchButton" DockPanel.Dock="Right" Content="Search" Style="{StaticResource PrimaryButtonStyle}" Margin="8,0,0,0"/>
+            <TextBox x:Name="AccSearchBox" ToolTip="Account name, account index, role name or role id. Enter searches."/>
+        </DockPanel>
+
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" MinWidth="360"/>
+                <ColumnDefinition Width="6"/>
+                <ColumnDefinition Width="440" MinWidth="340"/>
+            </Grid.ColumnDefinitions>
+
+            <DataGrid x:Name="AccountsGrid" Grid.Column="0" AutoGenerateColumns="True" IsReadOnly="True"
+                      SelectionMode="Single" SelectionUnit="FullRow" CanUserAddRows="False"
+                      ColumnWidth="Auto" MaxColumnWidth="260" ClipboardCopyMode="IncludeHeader"/>
+
+            <GridSplitter Grid.Column="1" Width="6" HorizontalAlignment="Stretch" Background="Transparent"/>
+
+            <!-- Selected account -->
+            <Border Grid.Column="2" Style="{StaticResource CardStyle}" Margin="0" Padding="12">
+                <DockPanel>
+                    <TextBlock x:Name="AccDetailTitle" DockPanel.Dock="Top" Style="{StaticResource HeadingTextStyle}" Text="Select an account"/>
+                    <TextBlock x:Name="AccDetailMeta" DockPanel.Dock="Top" Style="{StaticResource MutedTextStyle}" FontSize="11.5" TextWrapping="Wrap" Margin="0,2,0,10"/>
+                    <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Margin="0,10,0,0">
+                        <Button x:Name="AccBanButton" Content="Ban account..." Margin="0,0,8,0"
+                                ToolTip="Freeze every character on the selected account for a chosen time"/>
+                        <Button x:Name="AccUnbanButton" Content="Unban" Margin="0,0,8,0"
+                                ToolTip="Remove the freeze from every character on the selected account"/>
+                        <Button x:Name="AccDeleteButton" Content="Delete account"
+                                ToolTip="Deletes the selected account and all its characters from the database (asks first)"/>
+                    </StackPanel>
+                    <TextBlock Text="CHARACTERS" DockPanel.Dock="Top" Style="{StaticResource CardTitleStyle}"/>
+                    <DataGrid x:Name="AccRolesGrid" AutoGenerateColumns="True" IsReadOnly="True"
+                              SelectionMode="Single" SelectionUnit="FullRow" CanUserAddRows="False"
+                              ClipboardCopyMode="IncludeHeader"/>
+                </DockPanel>
+            </Border>
+        </Grid>
+    </DockPanel>
+</UserControl>

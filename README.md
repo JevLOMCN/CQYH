@@ -116,6 +116,7 @@ archive is only required for a working client build and runtime.
   - [In-game console and debugging](#in-game-console-and-debugging)
   - [Archived prebuilt map editor](#archived-prebuilt-map-editor)
 - [Building the server](#building-the-server)
+  - [Server manager (CQYH Studio)](#server-manager-cqyh-studio)
 - [Documentation guide](#documentation-guide)
 - [Links and community](#links-and-community)
 - [Acknowledgements](#acknowledgements)
@@ -199,7 +200,7 @@ Server/
 │   │                          start/stop scripts, configs
 │   ├── 3rd/                   Third-party libraries (MySQL, Lua, sol2, zlib, oasdk, ...)
 │   ├── inc/, lib/             Shared headers and libraries
-│   ├── tools/                 gmtool, maintaintool, guardserver, certserver and other tools (CMake, built from the same solution)
+│   ├── tools/                 gmtool, maintaintool, guardserver, certserver, cqyhstudio (server manager) and other tools (CMake, built from the same solution)
 │   └── test/                  Test programs (asio_net: transport integration test)
 ├── Common/                    Shared protocol and data definitions (newest version)
 └── Common1/                   Alternative "new protocol" variant (not used by the build)
@@ -416,6 +417,19 @@ The solution groups the projects into folders: `Servers`, `Tools`, `Tests` and `
 - **`gmtool` needs its config folder next to the exe.** It reads `./config/gmtool_config.lua` from its working directory, and the build does not copy it. Copy `Server\NewServer\tools\gmtool\bin\bin\config` into the folder holding `gmtool64_d.exe` / `gmtool64.exe` (and run it from there), then edit the server names and IPs in `gmtool_config.lua`. Without it the tool logs `GM configuration: cannot open configuration file`.
 The client-facing network layer (gateserver, balanceserver, mgateserver) uses asio. `ctest --preset vs2022-debug` runs its integration test. Options, what is not covered (asimov, bteditor) and the GBK source-encoding note are in [`Server/BUILD.md`](Server/BUILD.md).
 
+### Server manager (CQYH Studio)
+
+`Server\NewServer\tools\cqyhstudio` is a desktop server manager (WPF, C++/CLI on .NET Framework 4.8), built from the same solution as the `cqyhstudio` project in the `Tools` folder. It is adapted from the MIR4 "Topaz Studio" and works with the CQYH servers and the `cqyh_*` databases only.
+
+- **Dashboard:** servers running, accounts, characters, online players (from the dbserver login log) and guilds, a character count per class, and characters created in the last 7 days.
+- **Servers:** start, stop or restart each server or all of them in the `start_servers_d.bat` order (guardserver, nameserver, dbserver, manageserver, datalogserver, gameserver, loginserver, balanceserver, gateserver; gmserver, mgateserver and mobileserver are an optional checkbox). Shows status, PID, uptime and memory, tails each server's log from `NewServer\bin\log\` (the log of the running process), and opens its `globalconfig\*.lua`. Servers can start hidden, in their own console windows, or as tabs of one Windows Terminal window.
+- **Accounts:** `user` browser with search and sorting, each account's characters, **Delete account**, and **Ban / Unban** with a duration and reason. A ban freezes the account's existing characters through the `gm` table and takes effect after the manageserver restarts; it does not kick online players. Passwords are never read or written. Double-click a character to open it on the Characters tab.
+- **Characters:** every character with class, sex, level, guild, account and last login. Double-click one for a detail window decoded from `role.RoleData`: overview, currencies, skills, hotbar, equipment, bag, storage, other containers, and accepted / completed quests. Items show their item ID and per-item **Unique ID**.
+- **Game Data:** browser for the server's game tables (`NewServer\bin\commonconfig` and `commonconfig\setting`): items, equipment, skills, quests, achievements, maps, monsters and NPCs, mounts, wings, titles, drops, shops and every other table. Search across all columns, double-click a row to see every field, edit values and save them back to the table file (a `.bak` is made first, and the file's encoding is kept). NPC rows also show what they sell, their drops and their AI script, which can be edited. **Copy GM command** copies the in-game command that gives the item, spawns the NPC, teaches the skill and so on. Item, mount and wing icons are shown when exported to `%LOCALAPPDATA%\CQYHStudio\icons` by the `iconexport` helper.
+- **Run Script / Database:** run SQL, browse tables, edit cells inline. Only schemas starting with `cqyh` (`cqyh_name`, `cqyh_log`) are shown.
+- **Settings:** servers path (auto-detected as `NewServer\bin`), MySQL connection (default `root` / `1111`, `cqyh_name`).
+
+Build it with the rest of the solution (`CQYHStudio.exe` ends up in `Server\build\vs2022\NewServer\tools\cqyhstudio\<config>\`), or on its own with `cmake --build --preset vs2022-release --target cqyhstudio`. It needs the **C++/CLI support** component of Visual Studio, and `-DCQYH_BUILD_STUDIO=OFF` leaves it out. It uses the same MySQL client as the servers, so keep `-DCQYH_USE_LEGACY_MYSQL51=ON` for MySQL 5.7. The XAML is loaded from the `Xaml` folder next to the exe at run time (F5 reloads it). The icon exporter (`cqyhstudio\iconexport`, .NET 8, not part of the CMake build) is run once against a client export: `dotnet bin\Release\net8.0-windows\iconexport.dll "<client export>" "%LOCALAPPDATA%\CQYHStudio\icons"`. There is no 3D preview yet. More detail is in [`Server/NewServer/tools/cqyhstudio/README.md`](Server/NewServer/tools/cqyhstudio/README.md).
 ---
 
 ## Documentation guide

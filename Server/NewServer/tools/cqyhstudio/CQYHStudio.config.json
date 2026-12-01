@@ -1,0 +1,16 @@
+{
+    "ServersPath": "",
+    "DbHost": "127.0.0.1",
+    "DbPort": 3306,
+    "DbUser": "root",
+    "DbPass": "1111",
+    "GameSchema": "cqyh_name",
+    "LogSchema": "cqyh_log",
+    "XamlRoot": "",
+    "LastSection": "Dashboard.xaml",
+    "WindowWidth": 1400,
+    "WindowHeight": 860,
+    "WindowMaximized": false,
+    "ServerLaunchHidden": true,
+    "ServerOptionalEnabled": false
+}
