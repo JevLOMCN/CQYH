@@ -356,6 +356,11 @@ namespace CQYHStudio {
                 }
                 m_gameData->Show(page);
             }
+            else if (String::Equals(pageFile, "GmPanel.xaml", StringComparison::OrdinalIgnoreCase))
+            {
+                m_gm = gcnew GmPanel(m_window, m_settings, gcnew System::Action<String^>(this, &MainWindow::SetStatus));
+                m_gm->Show(page);
+            }
             else if (String::Equals(pageFile, "Characters.xaml", StringComparison::OrdinalIgnoreCase))
             {
                 EnsurePlayers();

@@ -41,6 +41,7 @@
 #include "DbBrowser.h"
 #include "PlayerAdmin.h"
 #include "GameData.h"
+#include "GmPanel.h"
 #include "ServerDashboard.h"
 #include "StudioLog.h"
 
@@ -120,6 +121,7 @@ namespace CQYHStudio {
         // ---- Accounts page (PlayerAdmin) / Dashboard -----------------------------------
         PlayerAdmin^ m_players;
         GameDataBrowser^ m_gameData;   // Game Data page
+        GmPanel^         m_gm;         // GM Commands page
         ServerDashboard^ m_dashboard;   // Dashboard page: server status + database totals
         String^      m_pendingCharSearch;   // set by Accounts (double-click a character), consumed by the Characters page
         void EnsurePlayers();

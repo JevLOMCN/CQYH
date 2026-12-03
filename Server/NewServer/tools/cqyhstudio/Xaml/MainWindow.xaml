@@ -66,6 +66,7 @@
                         <ListBoxItem Tag="Accounts.xaml"   Content="Accounts"/>
                         <ListBoxItem Tag="Characters.xaml" Content="Characters"/>
                         <ListBoxItem Tag="GameData.xaml"   Content="Game Data"/>
+                        <ListBoxItem Tag="GmPanel.xaml"    Content="GM Commands"/>
                         <ListBoxItem Tag="Database.xaml"   Content="Run Script"/>
                         <ListBoxItem Tag="DatabaseBrowser.xaml" Content="Database"/>
                         <ListBoxItem Tag="Settings.xaml"   Content="Settings"/>

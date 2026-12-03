@@ -15,6 +15,7 @@ set(_studio_sources
     DbBridge.cpp
     DbBrowser.cpp
     GameData.cpp
+    GmPanel.cpp
     MainWindow.cpp
     MySqlClient.cpp
     PlayerAdmin.cpp
@@ -26,7 +27,7 @@ set(_studio_sources
 
 add_executable(cqyhstudio WIN32 ${_studio_sources}
     # headers + data listed so they show up in the solution
-    MainWindow.h CharacterData.h GameData.h DbBridge.h DbBrowser.h MySqlClient.h PlayerAdmin.h ServerControl.h ServerDashboard.h
+    MainWindow.h CharacterData.h GameData.h GmPanel.h DbBridge.h DbBrowser.h MySqlClient.h PlayerAdmin.h ServerControl.h ServerDashboard.h
     StudioLog.h StudioLogNative.h StudioSettings.h ToolConfig.h
     README.md CQYHStudio.config.json)
 
