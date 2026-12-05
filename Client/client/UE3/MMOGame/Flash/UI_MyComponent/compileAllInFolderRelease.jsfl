@@ -1,4 +1,4 @@
-﻿var bSilent = confirm("使用静默模式发布所有swf？")//静默模式下不打开fla文件
+﻿var bSilent = confirm("Use silent mode to publish all SWFs?")// Does not open FLA files in silent mode
 var JSFL_PATH = fl.scriptURI.substr(0, fl.scriptURI.lastIndexOf("/") + 1);
 
 fl.trace(bSilent + "|" + JSFL_PATH);
