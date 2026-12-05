@@ -19,7 +19,7 @@
 	
 	public class BtlScoreListPanel extends UIComponent
 	{
-		//分数列表
+		// Score list
 		public var ScoreList_mc:ScrollingList;
 		//public var ScoreList_mc:TreeScrollingList;
 		
@@ -50,7 +50,7 @@
 					scoreItemTitleData.WinTeamID = -1;
 					scoreItemTitleData.IsMyTeam = (i==1);
 					scoreItemTitleData.TeamID = int(i-1);
-					scoreItemTitleData.TeamName = "队伍"+i;
+					scoreItemTitleData.TeamName = "Team " + i;
 					itemsData.push(scoreItemTitleData);
 					++idx;
 					
@@ -67,7 +67,7 @@
 				scoreItemData.PlayerIconIdx = i%2;
 				scoreItemData.TeamID = int(i/20);
 				scoreItemData.PlayerLv = i;
-				scoreItemData.PlayerName = "人员: " + i;
+				scoreItemData.PlayerName = "Player: " + i;
 				scoreItemData.Hunted = i*10;
 				scoreItemData.BeKilled = i;
 				scoreItemData.Damages = i*100;

@@ -1,5 +1,5 @@
 ﻿//
-// 家族信息——待定成员
+// Guild Info - Pending Members
 //
 package ActionScript3.Guild
 {
@@ -60,10 +60,10 @@ package ActionScript3.Guild
 			{
 				var obj:Object={};
 				obj.member_id=i;
-				obj.member_name="玩家"+i;
+				obj.member_name="Player"+i;
 				obj.member_level=i;
-				obj.member_job="职业"+i;
-				obj.member_time="2010年";
+				obj.member_job="Class"+i;
+				obj.member_time="2010";
 				arr.push(obj);
 			}
 			updateGuildPendingMemberList(arr);

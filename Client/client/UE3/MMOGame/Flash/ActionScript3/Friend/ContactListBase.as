@@ -68,7 +68,7 @@
 		}
 		
 		protected function SetListData( dat:Array,_groupName:String ,render:String,doubleClick:Boolean,GroupConst:int):void
-		{//设置数据
+		{//Set data
 			initListArray();
 			var size:int = dat.length;
 			setListNum(size,_groupName,render,doubleClick,GroupConst);
@@ -86,7 +86,7 @@
 		}
 		
 		protected  function setListNum(num:int,_groupName:String ,render:String,doubleClick:Boolean,GroupConst:int):void
-		{//设置列表数量
+		{//Set list item count
 		    if(_ListArray)
 			{
 				var l:int=_ListArray.length;
@@ -115,7 +115,7 @@
 					    Item.groupName = _groupName;
 					    Item.name = render + l;
 					    Item.itemid = l;
-					    Item.itemdataid = GroupConst;//这个值右键菜单要用，区别好友groupid
+					    Item.itemdataid = GroupConst;//Used by context menu to distinguish friend groupId
 					    Item.addEventListener( MouseEvent.CLICK , ClickFriendItem ); //ClickNearContactItem
 					    Item.doubleClickEnabled = doubleClick;
 						if(doubleClick)

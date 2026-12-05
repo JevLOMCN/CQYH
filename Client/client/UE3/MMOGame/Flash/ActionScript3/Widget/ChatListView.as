@@ -16,8 +16,8 @@
 		public var DisplayPanel_mc:ChatRoller;
 		public var ChatScrollBar_mc:ScrollBar;
 		
-		public var ISScroll:Boolean=true;//是否自动滚屏 
-		//public const Delay:int=10000;//延迟时间(毫秒)
+		public var ISScroll:Boolean=true;//Whether to auto-scroll 
+		//public const Delay:int=10000;// Delay time (ms)
 		//public var setTimer:uint;
 		//private var timer:int;
 		override protected function configUI():void
@@ -26,7 +26,7 @@
 			this.focusable = false;
 			MaskView_mc.focusable = false;
 			DisplayPanel_mc.focusable = false;
-			//this.addEventListener(MouseEvent.ROLL_OVER,handler);//监听滚动条
+			//this.addEventListener(MouseEvent.ROLL_OVER,handler);// Listen to scrollbar
 /*			ChatScrollBar_mc.addEventListener(MouseEvent.MOUSE_WHEEL,handler);
 			ChatScrollBar_mc.addEventListener(MouseEvent.MOUSE_DOWN,handler);*/
 			ChatScrollBar_mc.focusable = false;
@@ -59,7 +59,7 @@
 		}
 		public function UpdateView():void
 		{
-			ScrollHandler();//开始滚屏
+			ScrollHandler();//Start scrolling
 		}
 		
 		private function ScrollHandler():void

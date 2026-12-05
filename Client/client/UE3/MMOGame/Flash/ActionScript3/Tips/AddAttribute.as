@@ -3,7 +3,7 @@ Created:2013/06
 Filename: AddAttribute
 file ext:as
 Author:hemu@snda
-Purpose:Tips系统View AddAttribute控件
+Purpose: Tips System View AddAttribute control
 *********************************************************************/
 
 package ActionScript3.Tips

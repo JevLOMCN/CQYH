@@ -35,7 +35,7 @@
 		{
 			this.ShowMode="BC";
 			super.configUI();
-			this.SetWindowTitle("新徒推荐");
+			this.SetWindowTitle("Recommended Apprentices");
 			timer=new Timer(1000);
 			timer.addEventListener(TimerEvent.TIMER,step);
 			(MyWindowsFrame_mc.getChildByName("divide") as MovieClip).visible=false;
@@ -43,7 +43,7 @@
 			btn_no.addEventListener(MouseEvent.CLICK,closeHandler);
 			this.addEventListener(ComponentEvent.HIDE,hideHandler);
 			//UCUpdatePlayerInfo({RoleName:"deaa",Level:12});
-			//UCUpdatePlayerName({RoleName:"deaa",ClassName:"战士"});
+			//UCUpdatePlayerName({RoleName:"deaa",ClassName:"Warrior"});
 		}
 		
 		private function hideHandler(evt:Event):void
@@ -76,7 +76,7 @@
 		    tf_level.text=dat.Level.toString();
 			tf_class.text=dat.ClassName;
 			_timer=60;//dat.timer
-			tf_timer.text=60+"秒";
+			tf_timer.text=60+"s";
 			head_icon.source=dat.HeadIcon;
 			head_icon.visible=true;
 			if(_timer>0)
@@ -96,7 +96,7 @@
 		private function step():void
 		{
 			_timer--;
-			tf_timer.text=_timer+"秒";
+			tf_timer.text=_timer+"s";
 			if(_timer<=0)
 			{
 				timer.stop();

@@ -28,7 +28,7 @@
 		public var quest_trace_target_progress_mc:MovieClip;
         private var line:Sprite=new Sprite();
 		public var isLine:Boolean=false;
-		public var quest_id:int=0;//任务ID
+		public var quest_id:int=0;//Quest ID
 
 		override protected function configUI():void
 		{
@@ -43,7 +43,7 @@
 			quest_trace_target_desc_tf.addEventListener(scaleform.gfx.TextEventEx.LINK_MOUSE_OVER , onLinkOverCallBack);
 			quest_trace_target_desc_tf.addEventListener(scaleform.gfx.TextEventEx.LINK_MOUSE_OUT, onLinkOutCallBack);
 			quest_trace_target_desc_tf.styleSheet = new StyleSheet  ;
-			quest_trace_target_desc_tf.autoSize = flash.text.TextFieldAutoSize.LEFT;// 自动高度
+			quest_trace_target_desc_tf.autoSize = flash.text.TextFieldAutoSize.LEFT;// Auto height
 			quest_trace_target_desc_tf.wordWrap = true;
 		}
 
@@ -55,7 +55,7 @@
 		}
 		
 		public function updateProgressData():void
-		{//值更新进度条
+		{//Update progress bar by value
 			if(quest_trace_target_progress_mc.visible==true)
 			{
 				if (quest_trace_target_data.quest_target_progress_type == QuestTraceTargetData.quest_target_progress_type_count_progress)
@@ -145,7 +145,7 @@
 
 		function onLinkCallBack(e:TextEvent)
 		{
-			var commandParameter:Array = e.text.split(",");//获取event:后面的内容的数组
+			var commandParameter:Array = e.text.split(",");//Get array of values following "event:"
 
 			ExternalInterface.call( "ASTrace", "ASLinkCallBack:" + commandParameter.toString());
 			ExternalInterface.call( "ASLinkCallBack", commandParameter);
@@ -153,7 +153,7 @@
 
 		function onLinkOverCallBack(e:TextEventEx)
 		{
-			var commandParameter:Array = e.text.split(",");//获取event:后面的内容的数组
+			var commandParameter:Array = e.text.split(",");//Get array of values following "event:"
 
 			ExternalInterface.call( "ASTrace", "ASLinkOverCallBack:" + commandParameter.toString());
 			ExternalInterface.call( "ASLinkOverCallBack", commandParameter);
@@ -161,7 +161,7 @@
 
 		function onLinkOutCallBack(e:TextEventEx)
 		{
-			var commandParameter:Array = e.text.split(",");//获取event:后面的内容的数组
+			var commandParameter:Array = e.text.split(",");//Get array of values following "event:"
 
 			ExternalInterface.call( "ASTrace", "ASLinkOutCallBack:" + commandParameter.toString());
 			ExternalInterface.call( "ASLinkOutCallBack", commandParameter);

@@ -21,13 +21,13 @@
 			UCPlay(10000);
 		}
 		
-		//通知服务器动画播放完成（调用脚本）
+		// Notify the server that animation playback is complete (call script)
 		private function handleTweenComplete():void
 		{
 			ExternalInterface.call("ASViewPage_ClickPlotComplete");
 		}
 		
-		// 服务器调用播放脚本动画
+		// Server calls this to play the script animation
 		public function UCPlay(timer:int):void
 		{
 			if(tween){

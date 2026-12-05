@@ -1,5 +1,5 @@
 ﻿//
-// 家族信息——正式成员
+// Guild Info - Full Members
 //
 package ActionScript3.Guild
 {

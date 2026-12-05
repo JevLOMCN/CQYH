@@ -30,7 +30,7 @@
 		public var btnPkFlagOption:MovieClip;
 		//public var playerProIcon:Button;
 		public var btn_vip:MovieClip;
-        public var pkList:Array=["和平攻击","公会攻击","组队攻击","全体攻击","善恶对攻"];
+        public var pkList:Array=["Peace Mode","Guild Mode","Party Mode","Attack All","Good/Evil Mode"];
 		override protected function configUI():void
 		{
 			ShowMode="HUD";

@@ -63,7 +63,7 @@
 		}
 		
 		protected function UpdateUiloader(nIndex:String):void
-		{//更新排名
+		{//Update rank
 			var index:int=int(nIndex);
 			if(index>3){
 				txt_rankIndex.text=nIndex;
@@ -78,7 +78,7 @@
 		}
 		
 		protected function UpdateRanking(nRanking:int):void
-		{//更新升降级
+		{//Update promotion/demotion
 			if(nRanking == 0)
 			{
 				rank_ranking_mc.visible = false;
@@ -124,7 +124,7 @@
 			var min:int = Math.floor( (t - hour * 3600 ) / 60 );
 			var sec:int = t - hour * 3600 - min * 60;
 			
-			res = hour + "时" + min + "分" + sec + "秒";
+			res = hour + "h" + min + "m" + sec + "s";
 			
 			return res;
 			

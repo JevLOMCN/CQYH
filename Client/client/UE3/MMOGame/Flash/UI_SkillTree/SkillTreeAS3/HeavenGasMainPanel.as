@@ -189,7 +189,7 @@
 		{
 			gasPowerValue_mc.text = data.toString();
 		}
-		//播放动画类型
+		//Animation playback type
 		public function UCPlayAnimationGas(nIndex:int,nContainer:int,nSlot:int)
 		{
 			 GetGas_mc.gotoAndPlay("start");

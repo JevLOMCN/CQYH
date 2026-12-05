@@ -56,7 +56,7 @@ package ActionScript3.Master
 					tStudentData.Id = i;
 					tStudentData.Name = String( "Panda" + i );
 					tStudentData.Level = i % 4;
-					tStudentData.Profession = "战士" ;
+					tStudentData.Profession = "Warrior" ;
 					tStudentData.IsSelected = false;
 					itemsData.push(tStudentData);
 				}

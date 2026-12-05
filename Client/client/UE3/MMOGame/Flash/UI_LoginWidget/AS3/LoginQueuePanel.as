@@ -25,7 +25,7 @@
 			MyWindowsFrame_mc.InfoDragButton_mc.visible = false;
 			(MyWindowsFrame_mc.getChildByName("divide") as MovieClip).visible=false;
 			btn_cancel.addEventListener(ButtonEvent.CLICK,cancelHandler);
-			this.SetWindowTitle("登录排队");
+			this.SetWindowTitle("Login Queue");
 			timer=new Timer(1000);
 			timer.addEventListener(TimerEvent.TIMER,step);
 			//UCUpdateData(1000,3601);
@@ -37,7 +37,7 @@
 			if(_timer==0)
 			{
 			    clear();
-				ExternalInterface.call("ASRequestLoginQueueEnd");//排队时间结束
+				ExternalInterface.call("ASRequestLoginQueueEnd");//Queue wait time ended
 			}
 			txt_timer.text=timerConvert(_timer);
 		}
@@ -45,7 +45,7 @@
 		private function cancelHandler(evt:ButtonEvent):void
 		{
 			clear();
-			ExternalInterface.call("ASRequestCancelLoginQueue");//取消
+			ExternalInterface.call("ASRequestCancelLoginQueue");//Cancel
 		}
 		
 		private function clear():void
@@ -59,7 +59,7 @@
 		public function UCUpdateData(rank:int,dat:int):void
 		{
 			_timer=dat;
-			txt_rank.text="第"+rank+"位";
+			txt_rank.text="#"+rank;
 			txt_timer.text=timerConvert(_timer);
 			//timer.start();
 		}
@@ -69,7 +69,7 @@
 			txt_timer.text= txt;
 		}
 		
-		//时间转换成秒分时
+		//Convert time to hours, minutes, seconds
 		private function timerConvert(sceond:int):String
 		{
 			//var h:int=Math.floor(sceond/3600);
@@ -82,17 +82,17 @@
 			//var s:int=sec-(60*m);
 			//if(h>0)
 			//{
-				//return h+"小时"+m+"分钟"+s+"秒";
+				//return h+" hr"+m+" min"+s+"s";
 			//}
 			//else
 			//{
 				//if(m>0)
 				//{
-					//return m+"分钟"+s+"秒";
+					//return m+" min"+s+"s";
 				//}
 				//else
 				//{
-					//return s+"秒";
+					//return s+"s";
 				//}
 			//}
 			var s:String;
@@ -101,31 +101,31 @@
 			
 			if(sec > 30)
 			{
-				s = "大于30分钟";
+				s = "> 30 min";
 			}
 			else if(sec <= 30 && sec >25)
 			{
-				s = "小于30分钟";
+				s = "< 30 min";
 			}
 			else if(sec <= 25 && sec >20)
 			{
-				s = "小于25分钟";
+				s = "< 25 min";
 			}
 			else if(sec <= 20 && sec >15)
 			{
-				s = "小于20分钟";
+				s = "< 20 min";
 			}
 			else if(sec <= 15 && sec >10)
 			{
-				s = "小于15分钟";
+				s = "< 15 min";
 			}
 			else if(sec <= 10 && sec >5)
 			{
-				s = "小于10分钟";
+				s = "< 10 min";
 			}
 			else if(sec <= 5 )
 			{
-				s = "小于5分钟";
+				s = "< 5 min";
 			}
 			return s;
 			

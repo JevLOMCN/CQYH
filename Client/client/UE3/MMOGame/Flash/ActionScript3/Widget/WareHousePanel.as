@@ -103,7 +103,7 @@
 				modifiedWidth = MyWindowsFrame_mc.width;//( super.UCGetWidth() - 22 );
 			}
 			
-			return modifiedWidth;//剪掉的是TabBtn�点的宽度
+			return modifiedWidth;//Subtract the width of the TabBtn node
 		}
 	}
 }

@@ -14,7 +14,7 @@
 
 	public class BuffComponent extends UIComponent
 	{
-		var TimeFrame:Number = 200;//时间侦听间隔
+		var TimeFrame:Number = 200;//Timer listener interval
 		var WanTime:Number = 4000;
 		var timerCountDown:Timer = new Timer(TimeFrame);
 		var StackCount:Array = [0,0,0,0,0,0,0,0,0,0,0,0,0,0];

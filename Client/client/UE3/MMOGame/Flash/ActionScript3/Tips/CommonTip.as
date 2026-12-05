@@ -3,7 +3,7 @@ Created:2013/04/18
 Filename: CommonTip
 file ext:as
 Author:hemu@snda
-Purpose:Tips系统View CommonTip控件
+Purpose: Tips System View CommonTip control
 *********************************************************************/
 
 package ActionScript3.Tips
@@ -48,16 +48,16 @@ package ActionScript3.Tips
 			tips_item_text.wordWrap = true;
 			
 			//trace(this.y+"------CommonTip  configUI:"+this.x);
-/*            var testString = "asd所有部位强化为所有部位强化为所有部位强化为强<BR>化激\n活sadsadsad<p><font color='#1eff00' size='18' > - <font color='#0070dd'>飞鹰</font></font></p>";
-			testString += "<p><font color='#1eff00' size='13'>条件：所有部位强化为s所有部<font color='#0070dd'>飞鹰纹</font></font></p>";
-			testString += "<p align='left'><font color='#1eff00'>效果：力量+5</font></p>";
-			testString += "<p>            <font color='#1eff00'>耐力+500</font></p>";*/
+/*            var testString = "asd all slots enhanced to all slots enhanced to<BR>activation\ntest sadsadsad<p><font color='#1eff00' size='18' > - <font color='#0070dd'>Soaring Eagle</font></font></p>";
+			testString += "<p><font color='#1eff00' size='13'>Requirement: All slots enhanced to <font color='#0070dd'>Soaring Eagle Crest</font></font></p>";
+			testString += "<p align='left'><font color='#1eff00'>Effect: STR +5</font></p>";
+			testString += "<p>            <font color='#1eff00'>STA +500</font></p>";*/
 
-/*			var testString:String ="比奇省";
+/*			var testString:String ="Bichon Province";
 			SetConstWidthTips( testString ,1);*/
 			
 			//SetAutoSizeContent( "c" );
-			var str:String = "订单号:14696994301469699430<br/>挂单时间:17:52<br/>挂单总量:1<br/>成交量:0";
+			var str:String = "Order ID: 14696994301469699430<br/>Listed Time: 17:52<br/>Total Listed: 1<br/>Filled: 0";
 			SetConstWidthTips(str)
 		}
 		
@@ -122,7 +122,7 @@ package ActionScript3.Tips
 			tips_item_text2.defaultTextFormat=format;
 		}
 		public function updateContent(str:String):void
-		{//如果文本长度大于9的话，将自动换行
+		{//Wrap text automatically if length exceeds 9
 			if(tips_item_text.text.length>9)
 			{
 				tips_item_text.width=130;
@@ -136,7 +136,7 @@ package ActionScript3.Tips
 			}
 		}
 
-        //更新多行文本
+        //Update multi-line text
 		public function SetAutoSizeContent( str:String )
 		{
 			tips_item_text.visible=true;

@@ -103,7 +103,7 @@
 				itemQuality = new Array  ;
 				itemIcon = new Array  ;
 
-				//品质列表
+				//Quality list
 				var qualityMc:MyItemSlotComponentQuality;
 				for (var i:int = 0; i < slotNum; i++)
 				{
@@ -113,7 +113,7 @@
 						itemQuality.push( qualityMc );
 					}
 				}
-				//icon列表
+				//Icon list
 				var iconMc:MyItemSlotComponentIcon;
 				for (i = 0; i < slotNum; i++)
 				{
@@ -122,12 +122,12 @@
 					if (iconMc)
 					{
 						itemIcon.push( iconMc );
-						//根据fla的尺寸把内部uiloader调整了下
+						//Adjusted inner UILoader based on FLA dimensions
 						iconMc.initSize();
 					}
 				}
 
-				//slot列表
+				//Slot list
 				for (i = 0; i < slotNum; i++)
 				{
 					var slot:MyItemSlot = showPanel_mc.getChildByName( "itemSlot_"+i ) as MyItemSlot;
@@ -199,12 +199,12 @@
 			if ( tData && Class_txt)
 			{
 				Class_txt.text = tData.classText;
-				this.SetWindowTitle(tData.name);//设置玩家标题名称
+				this.SetWindowTitle(tData.name);//Set player title name
 				/*				var frame:int= tData.classId +1;
 				charactorBg.gotoAndStop( frame );*/
 			}
 		}
-		//更新信息状态
+		//Update info status
 		public function UCUpdateInfoState(type:Boolean=false):void
 		{
 			this.nomalInfo.visible=true;
@@ -270,13 +270,13 @@
 			/*if(tab0_mc.selected)
 				SetWindowTitle(playerName);
 			else if(tab1_mc.selected)
-				SetWindowTitle("查看强化");
+				SetWindowTitle("View Enhancement");
 			else if(tab2_mc.selected)
-				SetWindowTitle("查看技能");
+				SetWindowTitle("View Skills");
 			else if(tab3_mc.selected)
-				SetWindowTitle("查看气息");
+				SetWindowTitle("View Aura");
 			else if(tab4_mc.selected)
-				SetWindowTitle("查看灵性");*/
+				SetWindowTitle("View Spirit");*/
 		}
 
 	}

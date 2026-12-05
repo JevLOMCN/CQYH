@@ -1,5 +1,5 @@
 ﻿//
-// 家族职位变更
+// Change Guild Rank
 //
 package ActionScript3.Guild
 {
@@ -23,7 +23,7 @@ package ActionScript3.Guild
 		override protected function configUI():void
 		{
 			super.configUI();
-			this.SetWindowTitle("变更职位");
+			this.SetWindowTitle("Change Rank");
 			clear();
 		}
 		

@@ -106,7 +106,7 @@
 				//
 				//listItemTitle.DataCnt = DataCnt;
 				//listItemTitle.TitleType = j;
-				//listItemTitle.TitleString = "键位"+j;
+				//listItemTitle.TitleString = "Keybind"+j;
 				//itemsData.push( listItemTitle );
 				
 				var DataCnt:int = 1 + 9 * Math.random();
@@ -130,7 +130,7 @@
 						singleItemData.IsCurrent = ( itemIdx % 5 == 0 );
 						singleItemData.IsMaxLv = ( itemIdx == 3 || itemIdx == 9 );
 						singleItemData.CanLvUp = !singleItemData.IsMaxLv;
-						singleItemData.SkillName = "测试技能"+itemIdx;
+						singleItemData.SkillName = "Test Skill"+itemIdx;
 						singleItemData.SkillLv = itemIdx % 10 + 1;
 						singleItemData.SkillRequireLv = itemIdx % 20 + 1;
 						singleItemData.IsDisabled = ( itemIdx == 2);
@@ -150,7 +150,7 @@
 						listItem.SingleData2.IsCurrent = ( itemIdx % 5 == 0 );
 						listItem.SingleData2.IsMaxLv = ( itemIdx == 3 || itemIdx == 9 );
 
-						listItem.SingleData2.SkillName = "测试技能"+itemIdx;
+						listItem.SingleData2.SkillName = "Test Skill"+itemIdx;
 						listItem.SingleData2.SkillLv = itemIdx % 10 + 1;
 						listItem.SingleData2.SkillRequireLv = itemIdx % 20 + 1;
 						listItem.SingleData2.IsDisabled = false;
@@ -169,7 +169,7 @@
 						listItem.SingleData3.IsCurrent = ( itemIdx % 5 == 0 );
 						listItem.SingleData3.IsMaxLv = ( itemIdx == 3 || itemIdx == 9 );
 
-						listItem.SingleData3.SkillName = "测试技能"+itemIdx;
+						listItem.SingleData3.SkillName = "Test Skill"+itemIdx;
 						listItem.SingleData3.SkillLv = itemIdx % 10 + 1;
 						listItem.SingleData3.SkillRequireLv = itemIdx % 20 + 1;
 						listItem.SingleData3.IsDisabled = false;

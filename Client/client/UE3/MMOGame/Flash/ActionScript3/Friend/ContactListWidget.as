@@ -24,7 +24,7 @@
 	import flash.geom.Point;
 	import scaleform.clik.events.ComponentEvent;
 
-	//好友面板
+	//Friends panel
 	public class ContactListWidget extends MyPanel
 	{
 		public var ContactListContentWidget:ContactListContent;
@@ -77,9 +77,9 @@
 		{
 			ShowMode="Friend";
 			super.configUI();
-			this.SetWindowTitle("好友");
+			this.SetWindowTitle("Friends");
 			var i:int;
-			var btnStateText:Array = new Array("在线","忙碌","离开");
+			var btnStateText:Array = new Array("Online","Busy","Away");
 
 			if (searchPanel)
 			{
@@ -206,13 +206,13 @@
 		}
 /*		private function testData():void
 		{
-            var member:Object = { name:"好友",lv:20,classTxt:"ass",location:"?",sign:"hehe",roleId:11,stats:2,iconPath:""};
-            var member2:Object = { name:"好友",lv:20,classTxt:"ass",location:"?",sign:"hehe",roleId:11,stats:3,iconPath:""};
+            var member:Object = { name:"Friends",lv:20,classTxt:"ass",location:"?",sign:"hehe",roleId:11,stats:2,iconPath:""};
+            var member2:Object = { name:"Friends",lv:20,classTxt:"ass",location:"?",sign:"hehe",roleId:11,stats:3,iconPath:""};
 			var dat = { groupId:0 , memberNum:5 , onlineNum:2 ,memberList:[member,member,member2,member,member] };
 			var dat1 = { groupId:2 , memberNum:1 , onlineNum:2 ,memberList:[member2] };
-            CreateNewGroup( "组1" , 0 );
-            CreateNewGroup( "组2" , 1 );
-			CreateNewGroup( "组3" , 2 );
+            CreateNewGroup( "Group 1" , 0 );
+            CreateNewGroup( "Group 2" , 1 );
+			CreateNewGroup( "Group 3" , 2 );
 		    SetFriendListData( dat,1 );
 			SetFriendListData( dat1,1 );
 		}
@@ -263,7 +263,7 @@
 				{
 					item.visible = true;
 					var itemData = data[i];
-					//这个函数其实是不依赖子控件存在的
+					//This function does not actually depend on child controls existing
 					ContactListStatic.SetItemValue( item , itemData.name , itemData.lv , itemData.classTxt , itemData.location , itemData.sign , itemData.roleId , itemData.stats , itemData.iconPath );
 				}
 				else

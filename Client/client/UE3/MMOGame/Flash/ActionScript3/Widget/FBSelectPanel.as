@@ -56,7 +56,7 @@
 			visible = false;
 		}
 
-		//dropdownmenu_difficulty.dataProvider = ["简单","普通","困难","地狱","炼狱"];
+		//dropdownmenu_difficulty.dataProvider = ["Easy","Normal","Hard","Hell","Purgatory"];
 
 		
 

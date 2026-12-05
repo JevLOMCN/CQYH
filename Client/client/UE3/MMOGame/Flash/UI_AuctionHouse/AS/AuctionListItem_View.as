@@ -87,7 +87,7 @@
 				txt_item_name.htmlText = itemData.ItemName;
 				CheckItemName(TEXT_ITEM_NAME);
 				
-				txt_item_lv.text = itemData.ItemLevel + "级";
+				txt_item_lv.text = "Lv. " + itemData.ItemLevel;
 				FormatTime(itemData.TimeLeft);
 				//txt_time_left.text = itemData.TimeLeft.toString();
 				
@@ -118,7 +118,7 @@
 				
 				CheckItemName(TEXT_SELL_NAME);
 				
-			//	price_fixed.visible = itemData.FixedPrice > 0; // 没有一口价时就不显示
+			//	price_fixed.visible = itemData.FixedPrice > 0; // Hide if there is no buyout price
 				CheckItemName(TEXT_FIXED_PRICE);
 				CheckIcon(itemData.IsAuction,itemData.IsMyAuction);
 				
@@ -236,7 +236,7 @@
 		public function SetHour(timeLeft:int):void
 		{
 			var hour:int = (timeLeft/HOUR);
-			var val:String = hour.toString()+"小时";
+			var val:String = hour.toString()+" hr";
 			SetTimeLeft(val,WHITE);
 		}
 		
@@ -245,7 +245,7 @@
 			var minute:int = Math.ceil((timeLeft/MINUTE)%MINUTE);
 			if(CheckMinute(minute))
 			{
-				var val:String = minute.toString()+"分钟"
+				var val:String = minute.toString()+" min"
 				SetTimeLeft(val,RED);
 			}
 			else

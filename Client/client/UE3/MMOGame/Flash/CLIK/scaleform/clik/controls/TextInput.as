@@ -421,7 +421,7 @@ package scaleform.clik.controls {
             if (_text != "") {
                 if (_isHtml) {
 					
-					if( !_usingDefaultTextFormat ) //added by york 这个逻辑不大好，没必要一直这么设，不过。。。
+					if( !_usingDefaultTextFormat ) //added by york: This logic is not great—no need to keep setting this repeatedly, though...
 					{
 						textField.htmlText = _text;
 					}

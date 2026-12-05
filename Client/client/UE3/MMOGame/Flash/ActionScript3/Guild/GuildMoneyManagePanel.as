@@ -1,5 +1,5 @@
 ﻿//
-// 家族资金管理
+// Guild Funds Management
 //
 package ActionScript3.Guild
 {

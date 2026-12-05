@@ -41,7 +41,7 @@
 		{
 			ShowMode="BC";
 			super.configUI();
-			this.SetWindowTitle("购买可做任务");
+			this.SetWindowTitle("Purchase Available Quests");
 			quest_reward_sub_times_mc.addEventListener(MouseEvent.CLICK, onBtClickSubTimes);
 			quest_reward_add_times_mc.addEventListener(MouseEvent.CLICK, onBtClickAddTimes);
 			quest_reward_ok_mc.addEventListener(MouseEvent.CLICK, onBtClickOk);

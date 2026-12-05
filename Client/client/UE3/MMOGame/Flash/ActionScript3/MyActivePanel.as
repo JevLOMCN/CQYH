@@ -11,7 +11,7 @@ import flash.external.ExternalInterface;
 	public class MyActivePanel extends UIComponent //ActionScript.MyPanel
 	{
 		var pause:Boolean = false;
-		var Ownerlist:Array; // 拥有人控件，点击此，不会导致自己关闭
+		var Ownerlist:Array; // Owner control; clicking it will not close this panel
 		
 		override protected  function configUI():void {
 			super.configUI();
@@ -22,7 +22,7 @@ import flash.external.ExternalInterface;
 			stage.addEventListener(MouseEvent.MOUSE_DOWN, handleStageClick, false, 0, true);
 		}
 		
-		//增加拥有者，点击这个不会关闭自己
+		//Add owner; clicking it will not close this panel
 		public function AddOwner( Owner:Object )
 		{
 			trace("AddOwner"+name+Owner);

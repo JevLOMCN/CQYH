@@ -1,5 +1,5 @@
 ﻿//
-// 家族查看
+// View Guild
 //
 package ActionScript3.Guild
 {

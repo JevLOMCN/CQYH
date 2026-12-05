@@ -1,5 +1,5 @@
 ﻿//
-// 家族介绍
+// Guild Introduction
 //
 package ActionScript3.Guild
 {

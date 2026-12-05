@@ -33,7 +33,7 @@
 			ShowMode = ConfigConstants.PANEL_SHOW_MODE_BC;
 			super.configUI();
 			btn_signIn.addEventListener(ButtonEvent.CLICK, onGetSignInReward);
-			SetWindowTitle("每日签到");
+			SetWindowTitle("Daily Check-In");
 			var initData:Array = [];
 			initData.length = NUMBER_OF_SIGN_IN_REWARD_ITEM;
 			UCSetRewardDatas(initData);
@@ -43,8 +43,8 @@
 		private function localTest(dayIdx:int):void
 		{
 			UCSetCurSignInDay(dayIdx);
-			UCSetSignInRequires("达到7级的玩家每天可以领取签到奖励");
-			UCSetCurrentSignedIn("本月累计签到: " + (dayIdx - 1) + "天");
+			UCSetSignInRequires("Players Lv. 7+ can claim daily check-in rewards");
+			UCSetCurrentSignedIn("Monthly Check-ins: " + (dayIdx - 1) + " Days");
 			UCSetRewardDatas(getTestRewardData());
 		}
 		

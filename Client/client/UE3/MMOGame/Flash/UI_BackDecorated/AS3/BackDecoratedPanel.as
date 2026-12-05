@@ -33,7 +33,7 @@ package UI_BackDecorated.AS3
 		{
 			ShowMode = ConfigConstants.PANEL_SHOW_MODE_BC;
 			super.configUI();
-			SetWindowTitle("背饰熔炼");
+			SetWindowTitle("Back Decoration Smelting");
 			
 			tab_decoration_makeUp.addEventListener(ButtonEvent.CLICK, onViewDecorationSmelting);
 			tab_decoration_upgrade.addEventListener(ButtonEvent.CLICK, onViewDecorationUpgrade);
@@ -47,7 +47,7 @@ package UI_BackDecorated.AS3
 		{
 			UCSetMakeUpConsumptionInfo("3.tga", 1, 1, 100, 50);
 			UCSetMakeUpResultItem("2.tga", 2, 1);
-			UCSetMakeUpMoney("1000万");
+			UCSetMakeUpMoney("10M");
 			UCUpgradeConsumptionItem("2.tga", 3, 1, 350, 100);
 			UCSetUpgradedResultItem("3.tga",4, 1);
 			UCSetUpgradeMoney("200w");
@@ -70,50 +70,50 @@ package UI_BackDecorated.AS3
 			ExternalInterface.call("ASOnTabClick", _curPageType);
 		}
 		
-		//获取当前显示的面板，1为背饰合成界面，2为背饰升级界面
+		// Get the currently displayed panel: 1 for Back Decoration Crafting UI, 2 for Back Decoration Upgrade UI
 		public function UCGetCurrentPanelType():int
 		{
 			return _curPageType;
 		}
 		
-		//设置当前背饰的物品消耗slot
+		// Set the material consumption slot for the current back decoration
 		public function UCSetMakeUpConsumptionInfo(iconName:String, itemID:int, colorIdx:int, curConsumptionCnt:int, needConsumptionCnt:int):void
 		{
 			makeUpPage_mc.UCSetMakeUpConsumptionInfo(iconName, itemID, colorIdx, curConsumptionCnt, needConsumptionCnt);
 		}
 		
-		//设置最后合成的背饰slot
+		// Set the resulting crafted back decoration slot
 		public function UCSetMakeUpResultItem(iconName:String, itemID:int, colorIdx:int):void
 		{
 			makeUpPage_mc.UCSetMakeUpResultItem(iconName, itemID, colorIdx);
 		}
 		
 		//------------------------------------------------------------------------------------------------------------------//
-		//设置背饰合成的金币消耗
+		// Set the gold cost for back decoration crafting
 		public function UCSetMakeUpMoney(moneyStr:String):void
 		{
 			makeUpPage_mc.UCSetMakeUpMoney(moneyStr);
 		}
 		
-		//设置当前背饰升级的物品消耗slot
+		// Set the material consumption slot for upgrading the current back decoration
 		public function UCUpgradeConsumptionItem(iconName:String, itemID:int, colorIdx:int, curConsumptionCnt:int, needConsumptionCnt:int):void
 		{
 			upgradePage_mc.UCUpgradeConsumptionItem(iconName, itemID, colorIdx, curConsumptionCnt, needConsumptionCnt);
 		}
 		
-		//设置升级后的背饰slot
+		// Set the upgraded back decoration slot
 		public function UCSetUpgradedResultItem(iconName:String, itemID:int, colorIdx:int):void
 		{
 			upgradePage_mc.UCSetUpgradedResultItem(iconName, itemID, colorIdx);
 		}
 		
-		//设置背饰升级金币消耗
+		// Set the gold cost for back decoration upgrade
 		public function UCSetUpgradeMoney(moneyStr:String):void
 		{
 			upgradePage_mc.UCSetUpgradeMoney(moneyStr);
 		}
 		
-		//设置背饰升级成功率
+		// Set the back decoration upgrade success rate
 		public function UCSetUpgradeSuccessRate(percent:int):void
 		{
 			upgradePage_mc.UCSetUpgradeSuccessRate(percent);

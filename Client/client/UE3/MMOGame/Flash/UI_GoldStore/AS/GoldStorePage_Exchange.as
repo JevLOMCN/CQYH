@@ -18,7 +18,7 @@
 	import scaleform.clik.events.ListEvent;
 	
 	/**
-	 * 客户端下发的数据是以点券为单位的，UI界面显示又以元宝或者RMB为单位进行显示，100点券 = 1 元宝
+	 * Data from client is in Points; UI displays in Ingots or RMB (100 Points = 1 Ingot)
 	 * @author wangpenghe.phil
 	 * 
 	 */	
@@ -80,7 +80,7 @@
 			btn_type_gold.addEventListener(ButtonEvent.CLICK, onSwitchMoneyType);
 			btn_type_RMB.addEventListener(ButtonEvent.CLICK, onSwitchMoneyType);
 			
-			btn_type_gold.visible = btn_type_RMB.visible = false;//wph@2015-10-30 人民币交易暂时屏蔽
+			btn_type_gold.visible = btn_type_RMB.visible = false;//wph@2015-10-30 RMB trading temporarily disabled
 			
 			money_unit_price.textField.restrict = ConfigConstants.RESTRICT_OF_MONEY_INPUT + ".";
 			money_unit_price.addEventListener(Event.CHANGE, onUnitPriceChanged);
@@ -94,8 +94,8 @@
 			item_list_sell.addEventListener(ListEvent.ITEM_CLICK, OnItemClick,false, 0, true);
 			item_list_buy.addEventListener(ListEvent.ITEM_CLICK, OnItemClick,false, 0, true);
 			
-			item_title.setLabel("单价","数量");
-			txt_exchange_type.text = "数量";
+			item_title.setLabel("Unit Price","Quantity");
+			txt_exchange_type.text = "Quantity";
 			playerMoneyInfo = new PlayerMoneyData();
 			switchExchangeType(GoldStoreUltils.EXCHANGE_TYPE_BUY);
 			
@@ -119,16 +119,16 @@
 					tab_buy.selected = true;
 					tab_sell.selected = false;
 					_exchangeType = GoldStoreUltils.EXCHANGE_TYPE_BUY;
-					//txt_exchange_type.text = "买入";
-					btn_deal.label = "下单买入";
+					//txt_exchange_type.text = "Buy";
+					btn_deal.label = "Place Buy Order";
 				}
 				else if(type == GoldStoreUltils.EXCHANGE_TYPE_SELL)
 				{
 					tab_buy.selected = false;
 					tab_sell.selected = true;
 					_exchangeType = GoldStoreUltils.EXCHANGE_TYPE_SELL;
-					//txt_exchange_type.text = "卖出";
-					btn_deal.label = "下单卖出";
+					//txt_exchange_type.text = "Sell";
+					btn_deal.label = "Place Sell Order";
 				}
 				ExternalInterface.call("ASOnExchangeTypeClick", _exchangeType);
 			}
@@ -149,11 +149,11 @@
 			
 			if(firstDotIndx != -1)
 			{
-				priceStr = priceStr.substring(0, firstDotIndx + 3);//保留2位小数
+				priceStr = priceStr.substring(0, firstDotIndx + 3);//Keep 2 decimal places
 				var lastDotIndex:int = priceStr.lastIndexOf(".");
 				if(lastDotIndex != -1 && lastDotIndex != firstDotIndx)
 				{
-					priceStr = priceStr.substring(0, lastDotIndex)//删除多余小数点
+					priceStr = priceStr.substring(0, lastDotIndex)//Remove extra decimal points
 				}
 				money_unit_price.text = priceStr;
 			}

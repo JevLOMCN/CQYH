@@ -1,5 +1,5 @@
 ﻿//
-// 家族外交信息列表节点
+// Guild Diplomacy Info List Item
 //
 package ActionScript3.Guild
 {
@@ -30,7 +30,7 @@ package ActionScript3.Guild
 			super.configUI();
 			
 			this.addEventListener(MouseEvent.CLICK, onMouseCLick);
-			// 这里一定要注意设置回调处理函数
+			// Be sure to set the callback handler here
 			setUpdateDataCallBack(updateItemData);
 		}
 		

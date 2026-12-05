@@ -23,7 +23,7 @@
 			stop();
 			this.visible = false;
 			stageChangeHandler(null);
-			//UCSetRenownUnlockAOGString("神龙护卫队");
+			//UCSetRenownUnlockAOGString("Divine Dragon Guard");
 		}
 		
 		override protected function stageChangeHandler(evt:ParamEvent):void

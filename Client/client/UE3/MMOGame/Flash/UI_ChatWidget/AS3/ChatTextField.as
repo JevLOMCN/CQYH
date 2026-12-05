@@ -26,7 +26,7 @@
 	public class ChatTextField extends TextInput {
 
 		public var ctrlPush:Boolean=false;
-		private var _caretIndex:int;//纪录每次赋值的光标
+		private var _caretIndex:int;// Record cursor position on each assignment
 		override protected function configUI():void { 
 			super.configUI();
 			_usingDefaultTextFormat=false;
@@ -41,7 +41,7 @@
 		{
 			if(textField.length>0){
 				setTextFieldFocus();
-				getCaretStr(textField.caretIndex-1,false);//设置光标
+				getCaretStr(textField.caretIndex-1,false);// Set cursor
 			}else{
 				setTextFieldFocus();
 			}
@@ -224,23 +224,23 @@
 				var allTxt:String=textField.text;
 				var pasteTxt:String = pasteFromClipboard();
 				var pasteTxtleng:int=pasteTxt.length;
-				var maxTxt:int=textField.maxChars;//文本上限
+				var maxTxt:int=textField.maxChars;// Text length limit
 				if(allTxt.length>0)
 				{
 					if(txt.selectionBeginIndex!=txt.selectionEndIndex)
 					{
-						selectedString = allTxt.slice( textField.selectionBeginIndex , textField.selectionEndIndex );//选中的文本
+						selectedString = allTxt.slice( textField.selectionBeginIndex , textField.selectionEndIndex );// Selected text
 					    var selectB:String=allTxt.substring(0,textField.selectionBeginIndex);
 					    var selectG:String=allTxt.substring(textField.selectionEndIndex);
 						allTxt=selectB+selectG;
 					}
-				   var careB:String=allTxt.substring(0,textField.caretIndex);//光标前文本
-				   var careG:String=allTxt.substring(textField.caretIndex);//光标后文本
+				   var careB:String=allTxt.substring(0,textField.caretIndex);// Text before cursor
+				   var careG:String=allTxt.substring(textField.caretIndex);// Text after cursor
 				   var line:int=textField.caretIndex+pasteTxtleng;
 				   var max:int=textField.text.length+pasteTxtleng;
 				   var gbwb:int=careB.length+careG.length+pasteTxtleng;
 				   if(gbwb>=maxTxt)
-				   {//当所有文本上限等于可输入上限的时候，特殊处理
+				   {// Special handling when total text limit equals input limit
 					   var dyzf:int=(gbwb-maxTxt);
 					   if(dyzf>=0)
 					   {
@@ -287,7 +287,7 @@
 				}
 				SetcaretIndex();
 			}
-		   this.dispatchEvent(new Event("inputcopy"));//通知上层使用了复制粘贴的功能
+		   this.dispatchEvent(new Event("inputcopy"));// Notify upper layer that copy/paste was used
 		   this.setTextFieldFocus();
 		   
 		}

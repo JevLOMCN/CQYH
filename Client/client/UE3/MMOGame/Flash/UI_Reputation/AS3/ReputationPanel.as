@@ -52,13 +52,13 @@
 
 			this.ShowMode = "BC";
 			ExternalInterface.call( "RegisterReputation", this );
-			SetWindowTitle("声望");
+			SetWindowTitle("Reputation");
 
 			this.addEventListener(Event.REMOVED_FROM_STAGE, onRmoved );
 
 			for (var i:int = 1; i < 28; i++)
 			{
-				itemsData.push({label:"Item " + i, index:i ,forceID:i, type:0, deepth:1, visible:true, curReputation:i*5, maxReputation:100,minReputation:0, txtReputation:"友好", tips:"eeeeeeeeee" ,info:"Item Info "+i  });
+				itemsData.push({label:"Item " + i, index:i ,forceID:i, type:0, deepth:1, visible:true, curReputation:i*5, maxReputation:100,minReputation:0, txtReputation:"Friendly", tips:"eeeeeeeeee" ,info:"Item Info "+i  });
 			}
 			itemsData[0].type = 1;
 			itemsData[0].deepth = 0;
@@ -238,7 +238,7 @@
 		function onLinkOverCallBack(e:TextEventEx):void
 		{
 			trace("+++++++++++onLinkOverCallBack");
-			var commandParameter:Array = e.text.split(",");//获取event:后面的内容的数组
+			var commandParameter:Array = e.text.split(",");//Get array of values following "event:"
 
 			ExternalInterface.call( "ASTrace", "ASLinkOverCallBack:" + commandParameter.toString());
 			ExternalInterface.call( "ASLinkOverCallBack", commandParameter);
@@ -247,7 +247,7 @@
 		function onLinkOutCallBack(e:TextEventEx):void
 		{
 			trace("-----------onLinkOverCallBack");
-			var commandParameter:Array = e.text.split(",");//获取event:后面的内容的数组
+			var commandParameter:Array = e.text.split(",");//Get array of values following "event:"
 
 			ExternalInterface.call( "ASTrace", "ASLinkOutCallBack:" + commandParameter.toString());
 			ExternalInterface.call( "ASLinkOutCallBack", commandParameter);
@@ -258,7 +258,7 @@
 			trace("-----------onLinkCallBack");
 			if ((e is TextEventEx))
 			{
-				var commandParameter:Array = e.text.split(",");//获取event:后面的内容的数组
+				var commandParameter:Array = e.text.split(",");//Get array of values following "event:"
 				var buttonIdx:int = (e as TextEventEx).buttonIdx;
 				ExternalInterface.call( "ASLinkCallBack" , commandParameter , buttonIdx );
 			}

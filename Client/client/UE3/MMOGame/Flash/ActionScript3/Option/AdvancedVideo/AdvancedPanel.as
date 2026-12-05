@@ -84,21 +84,21 @@
 		private static const SST_FLOAT:int = 4;
 		private static const SST_BOOL:int = 5;
 		private static const NUM_OF_CONFIG_ITEM:int = 10;
-		private static const ITEM_TITEL_LIST:Array = ['贴图分辨率','阴影表现','提升阴影质量','可视距离','事物视野距离','地形视野距离','特效视野距离','我的特效品质','他人的特效品质','图形效果品质']; 
+		private static const ITEM_TITEL_LIST:Array = ['Texture Resolution','Shadow Quality','Enhanced Shadow Quality','View Distance','Object View Distance','Terrain View Distance','Effect View Distance','Self Effect Quality','Others Effect Quality','Graphics Quality']; 
 		
 		private function getTestConfigData():Array
 		{
 			var data:Array = new Array();
 			var resolutionConfig:OptionItemData = new OptionItemData();
 			resolutionConfig.type = SST_ENUM;
-			resolutionConfig.title = '分辨率';
+			resolutionConfig.title = 'Resolution';
 			resolutionConfig.ddmListData = ['1280x720','1280x768','1280x800','1280x960','1440x900','1600x1200','1920x1080'];
 			resolutionConfig.ddmSelectedIndex = 0;
 			data.push(resolutionConfig);
 			
 			var fullscreenConfig:OptionItemData = new OptionItemData();
 			fullscreenConfig.type = SST_BOOL;
-			fullscreenConfig.title = '全屏';
+			fullscreenConfig.title = 'Fullscreen';
 			fullscreenConfig.checkButtonSelected = false;
 			data.push(fullscreenConfig);
 			

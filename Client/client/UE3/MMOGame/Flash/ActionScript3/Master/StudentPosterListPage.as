@@ -46,7 +46,7 @@ package ActionScript3.Master
 			StudentPoster_list_mc.addEventListener(ListEvent.ITEM_CLICK, onClickItem);
 			//_page.addEventListener(ParamEvent.PAGE_CHANGE,pageHandler);
 			_page.visible = false;
-			tabTitle.txt_sort3.text="状态 ";
+			tabTitle.txt_sort3.text="Status ";
 			tabTitle.Btn_Sort0.addEventListener(MouseEvent.CLICK, onSortBtn0 );
 			//tabTitle.Btn_Sort1.addEventListener(MouseEvent.CLICK, onSortBtn1 );
 			tabTitle.Btn_Sort2.addEventListener(MouseEvent.CLICK, onSortBtn2 );
@@ -63,7 +63,7 @@ package ActionScript3.Master
 					tStudentData.Id = i;
 					tStudentData.Name = String( "Panda" + i );
 					tStudentData.Level = i % 4;
-					tStudentData.Profession = "战士" ;
+					tStudentData.Profession = "Warrior" ;
 					tStudentData.IsSelected = false;
 					tStudentData.bCanApply = (i%2? false:true);
 					itemsData.push(tStudentData);

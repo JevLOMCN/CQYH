@@ -102,7 +102,7 @@
 			var newPercent:Number = (curValue_bar/maxValue_bar);
 			HPBar_mc.hpMask.width = HPMax * newPercent;
 			( HPBar_mc.hpMask as MovieClip ).scaleX = newPercent;
-			HPBar_mc.shine.x = HPBar_mc.hpMask.x + HPBar_mc.hpMask.width-7;//闪光的位置不大对
+			HPBar_mc.shine.x = HPBar_mc.hpMask.x + HPBar_mc.hpMask.width-7;//Flash position is slightly off
 		}
 		
 	}

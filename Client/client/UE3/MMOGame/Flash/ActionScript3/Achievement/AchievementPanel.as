@@ -1,5 +1,5 @@
 ﻿//
-//成就系统主面板
+//Achievement System: Main panel
 //
 package ActionScript3.Achievement
 {
@@ -89,7 +89,7 @@ package ActionScript3.Achievement
 			var achievement_cate_data:AchievementData = null;
 			
 			achievement_cate_data = new AchievementData;
-			achievement_cate_data.label = "第" + 0 + "级";
+			achievement_cate_data.label = "Lv. " + 0;
 			achievement_cate_data.index = 0;
 			achievement_cate_data.type = 1;
 			achievement_cate_data.deepth = 0;
@@ -100,7 +100,7 @@ package ActionScript3.Achievement
 			personal_cate_item_data.push(achievement_cate_data);
 			
 			achievement_cate_data = new AchievementData;
-			achievement_cate_data.label = "第" + 1 + "级";
+			achievement_cate_data.label = "Lv. " + 1;
 			achievement_cate_data.index = 1;
 			achievement_cate_data.type = 1;
 			achievement_cate_data.deepth = 0;
@@ -111,7 +111,7 @@ package ActionScript3.Achievement
 			personal_cate_item_data.push(achievement_cate_data);
 			
 			achievement_cate_data = new AchievementData;
-			achievement_cate_data.label = "第" + 2 + "级";
+			achievement_cate_data.label = "Lv. " + 2;
 			achievement_cate_data.index = 2;
 			achievement_cate_data.type = 1;
 			achievement_cate_data.deepth = 1;
@@ -122,7 +122,7 @@ package ActionScript3.Achievement
 			personal_cate_item_data.push(achievement_cate_data);
 			
 			achievement_cate_data = new AchievementData;
-			achievement_cate_data.label = "第" + 3 + "级";
+			achievement_cate_data.label = "Lv. " + 3;
 			achievement_cate_data.index = 3;
 			achievement_cate_data.type = 1;
 			achievement_cate_data.deepth = 1;
@@ -133,7 +133,7 @@ package ActionScript3.Achievement
 			personal_cate_item_data.push(achievement_cate_data);
 			
 			achievement_cate_data = new AchievementData;
-			achievement_cate_data.label = "第" + 4 + "级";
+			achievement_cate_data.label = "Lv. " + 4;
 			achievement_cate_data.index = 4;
 			achievement_cate_data.type = 1;
 			achievement_cate_data.deepth = 0;
@@ -144,7 +144,7 @@ package ActionScript3.Achievement
 			personal_cate_item_data.push(achievement_cate_data);
 			
 			achievement_cate_data = new AchievementData;
-			achievement_cate_data.label = "第" + 5 + "级";
+			achievement_cate_data.label = "Lv. " + 5;
 			achievement_cate_data.index = 5;
 			achievement_cate_data.type = 1;
 			achievement_cate_data.deepth = 1;
@@ -155,7 +155,7 @@ package ActionScript3.Achievement
 			personal_cate_item_data.push(achievement_cate_data);
 			
 			achievement_cate_data = new AchievementData;
-			achievement_cate_data.label = "第" + 6 + "级";
+			achievement_cate_data.label = "Lv. " + 6;
 			achievement_cate_data.index = 6;
 			achievement_cate_data.type = 1;
 			achievement_cate_data.deepth = 1;
@@ -167,7 +167,7 @@ package ActionScript3.Achievement
 				
 			
 			achievement_cate_data = new AchievementData;
-			achievement_cate_data.label = "第" + 7 + "级";
+			achievement_cate_data.label = "Lv. " + 7;
 			achievement_cate_data.index = 7;
 			achievement_cate_data.type = 1;
 			achievement_cate_data.deepth = 1;
@@ -179,7 +179,7 @@ package ActionScript3.Achievement
 			
 			
 			achievement_cate_data = new AchievementData;
-			achievement_cate_data.label = "第" + 8 + "级";
+			achievement_cate_data.label = "Lv. " + 8;
 			achievement_cate_data.index = 8;
 			achievement_cate_data.type = 1;
 			achievement_cate_data.deepth = 1;
@@ -191,7 +191,7 @@ package ActionScript3.Achievement
 			
 			
 			achievement_cate_data = new AchievementData;
-			achievement_cate_data.label = "第" + 9 + "级";
+			achievement_cate_data.label = "Lv. " + 9;
 			achievement_cate_data.index = 9;
 			achievement_cate_data.type = 1;
 			achievement_cate_data.deepth = 1;
@@ -203,7 +203,7 @@ package ActionScript3.Achievement
 			
 			
 			achievement_cate_data = new AchievementData;
-			achievement_cate_data.label = "第" + 10 + "级";
+			achievement_cate_data.label = "Lv. " + 10;
 			achievement_cate_data.index = 10;
 			achievement_cate_data.type = 1;
 			achievement_cate_data.deepth = 1;
@@ -215,7 +215,7 @@ package ActionScript3.Achievement
 			
 			
 			achievement_cate_data = new AchievementData;
-			achievement_cate_data.label = "第" + 11 + "级";
+			achievement_cate_data.label = "Lv. " + 11;
 			achievement_cate_data.index = 11;
 			achievement_cate_data.type = 1;
 			achievement_cate_data.deepth = 1;
@@ -227,7 +227,7 @@ package ActionScript3.Achievement
 			
 			
 			achievement_cate_data = new AchievementData;
-			achievement_cate_data.label = "第" + 12 + "级";
+			achievement_cate_data.label = "Lv. " + 12;
 			achievement_cate_data.index = 12;
 			achievement_cate_data.type = 1;
 			achievement_cate_data.deepth = 1;
@@ -239,7 +239,7 @@ package ActionScript3.Achievement
 			
 			
 			achievement_cate_data = new AchievementData;
-			achievement_cate_data.label = "第" + 13 + "级";
+			achievement_cate_data.label = "Lv. " + 13;
 			achievement_cate_data.index = 13;
 			achievement_cate_data.type = 1;
 			achievement_cate_data.deepth = 1;
@@ -250,7 +250,7 @@ package ActionScript3.Achievement
 			personal_cate_item_data.push(achievement_cate_data);
 			
 			achievement_cate_data = new AchievementData;
-			achievement_cate_data.label = "第" + 14 + "级";
+			achievement_cate_data.label = "Lv. " + 14;
 			achievement_cate_data.index = 14;
 			achievement_cate_data.type = 1;
 			achievement_cate_data.deepth = 1;
@@ -261,7 +261,7 @@ package ActionScript3.Achievement
 			personal_cate_item_data.push(achievement_cate_data);
 			
 			achievement_cate_data = new AchievementData;
-			achievement_cate_data.label = "第" + 15 + "级";
+			achievement_cate_data.label = "Lv. " + 15;
 			achievement_cate_data.index = 15;
 			achievement_cate_data.type = 1;
 			achievement_cate_data.deepth = 1;
@@ -272,15 +272,15 @@ package ActionScript3.Achievement
 			personal_cate_item_data.push(achievement_cate_data);
 			
 			item_data_stat = new Array();
-			item_data_stat.push({label:"角色", type:0, deepth:0, visible:true });
-			item_data_stat.push({label:"声望", type:0, deepth:0, visible:true });
-			item_data_stat.push({label:"装备", type:0, deepth:0, visible:true });
-			item_data_stat.push({label:"货币", type:0, deepth:0, visible:true });
-			item_data_stat.push({label:"消耗", type:0, deepth:0, visible:true });
-			item_data_stat.push({label:"拍卖行", type:0, deepth:0, visible:true });
-			item_data_stat.push({label:"死亡", type:0, deepth:0, visible:true });
-			item_data_stat.push({label:"任务", type:0, deepth:0, visible:true });
-			item_data_stat.push({label:"战斗", type:0, deepth:0, visible:true });
+			item_data_stat.push({label:"Character", type:0, deepth:0, visible:true });
+			item_data_stat.push({label:"Reputation", type:0, deepth:0, visible:true });
+			item_data_stat.push({label:"Equipment", type:0, deepth:0, visible:true });
+			item_data_stat.push({label:"Currency", type:0, deepth:0, visible:true });
+			item_data_stat.push({label:"Cost", type:0, deepth:0, visible:true });
+			item_data_stat.push({label:"Auction House", type:0, deepth:0, visible:true });
+			item_data_stat.push({label:"Deaths", type:0, deepth:0, visible:true });
+			item_data_stat.push({label:"Quest", type:0, deepth:0, visible:true });
+			item_data_stat.push({label:"Combat", type:0, deepth:0, visible:true });
 		
 			UCUpdateCagetoryData(personal_cate_item_data);
 			testUpdateListItemPanelData();*/
@@ -304,29 +304,29 @@ package ActionScript3.Achievement
 			achievement_data.achievement_is_pre_obtain = true;
 			achievement_data.achievement_icon = "1_109.TGA";
 			achievement_data.achievement_is_obtain = false;
-			achievement_data.achievement_name = "测试1";
-			achievement_data.achievement_desc = "测试1";
+			achievement_data.achievement_name = "Test 1";
+			achievement_data.achievement_desc = "Test 1";
 			achievement_data.achievement_point = 20;
 			achievement_data.achievement_date = "2014.5.19";
 			achievement_data.achievement_icon_comp = "1_109.TGA";
 			achievement_data.achievement_date_comp = "2014.5.19";
 			
 			achievement_data.achievement_detail = 1;
-			achievement_data.achievement_condition_name0 = "测试0"
+			achievement_data.achievement_condition_name0 = "Test 0"
 			achievement_data.achievement_condition_complete0 = true;
-			achievement_data.achievement_condition_name1 = "测试1"
+			achievement_data.achievement_condition_name1 = "Test 1"
 			achievement_data.achievement_condition_complete1 = true;
-			achievement_data.achievement_condition_name2 = "测试2"
+			achievement_data.achievement_condition_name2 = "Test 2"
 			achievement_data.achievement_condition_complete2 = true;
-			achievement_data.achievement_condition_name3 = "测试3"
+			achievement_data.achievement_condition_name3 = "Test 3"
 			achievement_data.achievement_condition_complete3 = true;
-			achievement_data.achievement_condition_name4 = "测试4"
+			achievement_data.achievement_condition_name4 = "Test 4"
 			achievement_data.achievement_condition_complete4 = true;
-			achievement_data.achievement_condition_name5 = "测试5"
+			achievement_data.achievement_condition_name5 = "Test 5"
 			achievement_data.achievement_condition_complete5 = true;
-			achievement_data.achievement_condition_name6 = "测试6"
+			achievement_data.achievement_condition_name6 = "Test 6"
 			achievement_data.achievement_condition_complete6 = true;
-			achievement_data.achievement_condition_name7 = "测试7"
+			achievement_data.achievement_condition_name7 = "Test 7"
 			achievement_data.achievement_condition_complete7 = true;
 			
 			achievement_data.achievement_reward_type = 2;
@@ -345,8 +345,8 @@ package ActionScript3.Achievement
 				achievement_data.achievement_is_pre_obtain = true;
 				achievement_data.achievement_icon = "1_109.TGA";
 				achievement_data.achievement_is_obtain = true;
-				achievement_data.achievement_name = "测试" + (i + 1);
-				achievement_data.achievement_desc = "测试" + (i + 1);
+				achievement_data.achievement_name = "Test" + (i + 1);
+				achievement_data.achievement_desc = "Test" + (i + 1);
 				achievement_data.achievement_point = 20;
 				achievement_data.achievement_date = "2014.5.19";
 				achievement_data.achievement_icon_comp = "1_109.TGA";
@@ -369,7 +369,7 @@ package ActionScript3.Achievement
 		//
 		public function onTabClickAchievementPersonal()
 		{
-			achievement_point_type_tf.text = "成就点数";
+			achievement_point_type_tf.text = "Achievement Points";
 			achievement_summary_panel_mc.visible = true;
 			achievement_list_panel_mc.visible = false;
 			//achievement_stat_list_panel_mc.visible = false;
@@ -382,7 +382,7 @@ package ActionScript3.Achievement
 
 		public function onTabClickAchievementGuild()
 		{
-			achievement_point_type_tf.text = "公会成就";
+			achievement_point_type_tf.text = "Guild Achievements";
 			achievement_summary_panel_mc.visible = true;
 			achievement_list_panel_mc.visible = false;
 			//achievement_stat_list_panel_mc.visible = false;
@@ -583,7 +583,7 @@ package ActionScript3.Achievement
 			achievement_list_panel_mc.updateList(data);
 		}
 		
-		// 这个只用来更新当前列表的数据,不重建列表
+		// Only updates current list data without rebuilding the list
 		public function UCUpdateAchievementListData(data:Array)
 		{
 			achievement_list_panel_mc.updateListData(data);

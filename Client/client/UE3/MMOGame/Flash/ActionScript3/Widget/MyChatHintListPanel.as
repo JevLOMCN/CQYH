@@ -13,7 +13,7 @@ package ActionScript3.Widget {
 		
 		var ItemList:Array;
 		
-		//static var FaceNum:int = 12;//Ä¿Ç°12¸ö
+		//static var FaceNum:int = 12;// Currently 12
 		
 		override protected  function configUI():void {
 			super.configUI();

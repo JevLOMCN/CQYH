@@ -98,13 +98,13 @@
 			this.removeEventListener( Event.ENTER_FRAME, Update,false);
 			this.addEventListener( Event.ENTER_FRAME, Update);
 			
-			//地图标记弹出框
+			//Map marker popup
 			UserMarkPanelMc.init();
 			//
 			ToggleTaskBtn.addEventListener( MouseEvent.CLICK, ToggleTaskNpc );
 			ToggleStaticMarkBtn.addEventListener( MouseEvent.CLICK, ToggleFuncNpc );
 
-			//地图
+			//Map
 			mapZone_mc.addEventListener( MouseEvent.MOUSE_DOWN, MouseDownInMap );
 			mapZone_mc.addEventListener( MouseEvent.MOUSE_UP, MapDragComplete );
 			mapZone_mc.addEventListener( MouseEvent.CLICK, MouseClickInMap );
@@ -140,7 +140,7 @@
 			//ExternalInterface.call( "RegisterWorldMap", this );
 
 			/*
-			//地图移动
+			//Map panning
 			btnMoveLeft_mc.autoRepeat = true;
 			btnMoveLeft_mc.addEventListener( MouseEvent.CLICK, function _MoveMapBtnClick( e:Event ){ MoveMapBtn( e, -4, 0 ); } );
 			
@@ -154,7 +154,7 @@
 			btnMoveDown_mc.addEventListener( MouseEvent.CLICK, function _MoveMapBtnClick( e:Event ){ MoveMapBtn( e, 0, 4 ); } );
 			*/
 			//UCUpdateNewMapMarkIcon( 16, 0, 30, 30, 45 );
-			//所有地图列表
+			//All maps list
 			//MapList_mc.addEventListener(ListEvent.INDEX_CHANGE, onClickChangeMap);
 			//ChangeMap_btn.addEventListener( MouseEvent.CLICK, onClickChangeMap );
 			//testData();
@@ -171,7 +171,7 @@
 				bigMap.updateTilesData(dat);
 			}
 		}
-		//获取地图节点数据
+		//Get map node data
 		public function UCGetMapNode():Array
 		{
 			if( bigMap == null ){
@@ -219,7 +219,7 @@
 			
 			if( mouseEvent.buttonIdx == MouseEventEx.LEFT_BUTTON )
 			{
-				//屏蔽拖动
+				//Disable dragging
 				//begin to drag
 				_CanMapDrag = true;
 				
@@ -295,7 +295,7 @@
 		}
 		
 		private function UCChangeMapMarkLayer( markObj:MapMarkIcon):void
-		{//交换层级
+		{//Swap depth/z-order
 			var markParentMc:MovieClip = markObj.parent as MovieClip;
 			var curNum:int = markParentMc.numChildren;
             markParentMc.setChildIndex( markObj, curNum-1 );
@@ -346,7 +346,7 @@
 				markMc.rotation = rotationAngle;
 			}
 			else{
-				UCInitNewMapMarkIcon( markType, markIdx, false, "自动创建" );
+				UCInitNewMapMarkIcon( markType, markIdx, false, "Auto Created" );
 				ExternalInterface.call( "ASShowWorldMapMarkHint", "UCUpdateNewMapMarkIcon movieClip"+iconPosY+" not Found" );
 			}
 		}
@@ -520,7 +520,7 @@
 		}
 		
 		/**
-		 * 初始化设置滑调的最大值，最小值 
+		 * Initialize slider max and min values 
 		 * @param maxValue
 		 * @param curvalue
 		 * 
@@ -552,13 +552,13 @@
             MapList_mc.validateNow();*/
 		}
 		
-		//是否显示返回按钮
+		//Whether to show back button
 		public function UCShowBack(dat:Boolean):void
 		{
 			btn_back.visible=dat;
 		}
 		
-		//选中地图不改变标签页选项卡
+		//Selecting a map does not change the active tab
 		public function UCChangeWorldMapTabBtn(enumIdx:int):void
 		{
 			switch( enumIdx )
@@ -723,7 +723,7 @@
 			UCAddMapMark( testMapMark );
 			UCInitMapMark(testMapMark,0,1,"ally");
 			
-			//UCInitNewMapMarkIcon( 15, 0, true, "比奇省" );
+			//UCInitNewMapMarkIcon( 15, 0, true, "Bichon Province" );
 			//UCUpdateNewMapMarkIcon( 15, 0, 30, 30, 45 );
 						
 //            var mapDatas:Array = new Array();
@@ -732,7 +732,7 @@
 //				var mapData:MapDropDownListData = new MapDropDownListData ;
 //				mapData.inputedID1 = i+1000;
 //				mapData.listIndex = i;
-//				mapData.label = "地图" + i;
+//				mapData.label = "Map " + i;
 //				mapDatas.push(mapData);
 //			}
 //			UCUpdateWorldMapMapList(mapDatas, 3);
@@ -742,7 +742,7 @@
 //			var taskData:MapDropDownListData = new MapDropDownListData ;
 //			taskData.inputedID1 = j+1000;
 //			taskData.listIndex = j;
-//			taskData.label = "任务" + j;
+//			taskData.label = "Quest " + j;
 //			taskDatas.push(taskData);
 //			}
 //			UCUpdateWorldMapTaskList(taskDatas);
@@ -768,8 +768,8 @@
 				npcMarkData.type = 0;
 				npcMarkData.deepth = 1;
 				npcMarkData.visible = true;
-				npcMarkData.label = "NPC功能" + idx;
-				npcMarkData.ExtName = "NPC名字";
+				npcMarkData.label = "NPC Function " + idx;
+				npcMarkData.ExtName = "NPC Name";
 				npcMarkData.Index = idx + 2000;
 				
 				itemsData.push(npcMarkData);
@@ -780,7 +780,7 @@
 			fbMarkTitle.type = 2;
 			fbMarkTitle.deepth = 0;
 			fbMarkTitle.visible = true;
-			fbMarkTitle.label = "副本";
+			fbMarkTitle.label = "Dungeon";
 			
 			itemsData.push(fbMarkTitle);
 			for ( ; idx <= 30; idx++)
@@ -790,7 +790,7 @@
 				fbnMarkData.type = 0;
 				fbnMarkData.deepth = 1;
 				fbnMarkData.visible = true;
-				fbnMarkData.label = "副本名字" + idx;
+				fbnMarkData.label = "Dungeon Name " + idx;
 				//fbnMarkData.IconType = "entrance";
 				fbnMarkData.ExtName = "";
 				fbnMarkData.Index = idx + 3000;

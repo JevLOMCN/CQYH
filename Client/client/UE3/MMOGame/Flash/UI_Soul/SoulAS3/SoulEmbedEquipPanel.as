@@ -81,7 +81,7 @@
 				modifiedWidth = MyWindowsFrame_mc.width;//( super.UCGetWidth() - 22 );
 			}
 			
-			return modifiedWidth;//剪掉的是TabBtn出0点的宽度
+			return modifiedWidth;//Subtract the width of TabBtn past 0
 		}
 		//
 		public function UCGraySlot( mc:MovieClip , gray:Boolean )

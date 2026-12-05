@@ -1,5 +1,5 @@
 ﻿//
-// 家族福利
+// Guild Welfare
 //
 package ActionScript3.Guild
 {
@@ -76,10 +76,10 @@ package ActionScript3.Guild
 				item_data.type = 0;
 				item_data.deepth =0;
 				item_data.visible = true;
-				item_data.label = "福利" + i;
+				item_data.label = "Welfare" + i;
 				
 				item_data.guild_welfare_icon = "1_109.TGA";
-				item_data.guild_welfare_name = "福利" + i;
+				item_data.guild_welfare_name = "Welfare" + i;
 				item_data.guild_welfare_level = 1;
 				
 				list.push(item_data);
@@ -185,7 +185,7 @@ package ActionScript3.Guild
 				{
 					guild_welfare_pre_building_mc.source = String(data.guild_welfare_pre_building_icon);
 					colorText = data.guild_welfare_pre_building_level_req > data.guild_welfare_pre_building_level ? "<font color='#FF0000'>" : "<font color='#FFFFFF'>";
-					guild_welfare_pre_building_level_tf.htmlText = data.guild_welfare_pre_building + ":"  + colorText + String(data.guild_welfare_pre_building_level_req) + "级" + "</font>";
+					guild_welfare_pre_building_level_tf.htmlText = data.guild_welfare_pre_building + ":"  + colorText + String(data.guild_welfare_pre_building_level_req) + " Lv." + "</font>";
 				}
 				
 				guild_upgrade_time_tf.text = String(guild_welfare_data.guild_welfare_up_time);

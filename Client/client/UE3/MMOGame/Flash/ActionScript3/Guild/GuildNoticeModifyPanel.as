@@ -1,5 +1,5 @@
 ﻿//
-// 家族公告修改
+// Edit Guild Notice
 //
 package ActionScript3.Guild
 {
@@ -16,7 +16,7 @@ package ActionScript3.Guild
 		override protected function configUI():void
 		{
 			super.configUI();
-			this.SetWindowTitle("更改公告");
+			this.SetWindowTitle("Edit Notice");
 			show();
 		}
 		
@@ -26,7 +26,7 @@ package ActionScript3.Guild
 			txt_name.textField.wordWrap=true;
 			txt_name.textField.multiline=true;
 			updateTextFormat(true,60);
-			txt_name.defaultText="(最多60个汉字)";
+			txt_name.defaultText="(Max 60 chars)";
 		}
 
 		override protected function onBtClickOk(evt:MouseEvent):void

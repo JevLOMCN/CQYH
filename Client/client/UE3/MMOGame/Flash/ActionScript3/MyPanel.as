@@ -63,7 +63,7 @@
 
 		override protected function configUI():void
 		{
-			g_panelList.push(this); // 阻止被GC
+			g_panelList.push(this); // Prevent garbage collection
 			super.configUI();
 			init();
 		}
@@ -143,7 +143,7 @@
 			MyWindowsFrame_mc = null;
 		}
         
-		//设置窗口标题
+		//Set window title
 		public function SetWindowTitle(value:String):void
 		{
 			if (MyWindowsFrame_mc && MyWindowsFrame_mc.tF_windowTitle)
@@ -152,7 +152,7 @@
 			}
 		}
 
-        //设置窗口帮组按钮是否可用
+        //Set whether the window help button is enabled
 		public function ShowHelperButton(bShow:Boolean):void
 		{
 			if (MyWindowsFrame_mc && MyWindowsFrame_mc.btn_help)
@@ -162,8 +162,8 @@
 		}
 		
 		public function SetFocusMc(elemName1:String,elemName2:String,elemName3:String,elemName4:String):void
-		{//C++主动设置某个组件的焦点不再使用，以免冲突----by kxw
-		    //目前C++调用只有2处地方，一个是创建公会，一个是好友签名处
+		{//C++ actively setting focus on a component is no longer used to avoid conflicts ----by kxw
+		    //Currently called from C++ in only 2 places: guild creation and friend signature
 /*			var obj;
 			var objNextName:String;
 			var obj1 = getChildByName(elemName1);
@@ -207,7 +207,7 @@
 		}
 
 		public function UCSetFreeTips(elemName1:String,elemName2:String,elemName3:String,elemName4:String,Tips:String,Type:String):void
-		{//主动设置某个元件的tips通用接口
+		{//Generic interface to manually set tooltips on a symbol
 			var obj;
 			var objNextName:String;
 			var obj1 = getChildByName(elemName1);
@@ -305,7 +305,7 @@
 					}
 				}
 			}else{
-				setCenter();//还原窗口位置为居中状态
+				setCenter();//Restore window position to center
 			}
 			super.visible = value;
 		}*/
@@ -391,12 +391,12 @@
 		}
 
 		public function OnFocusGained():void
-		{//焦点获得--目前不在使用此接口
+		{//Focus gained -- this interface is currently unused
 			//ExternalInterface.call( "ASTrace", "OnFocusGained MyPanel" );
 		}
 
 		public function OnFocusLost()
-		{//焦点失去--目前不在使用此接口
+		{//Focus lost -- this interface is currently unused
 /*			if(root.stage){
 				FocusHandler.getInstance().setFocus(this);
 			    bDrag = false;
@@ -421,7 +421,7 @@
         }
 		
 		/**
-		 * 设置为居中 
+		 * Set to centered 
 		 * 
 		 */		
 		public function setCenter():void
@@ -460,7 +460,7 @@
 			}
 			else
 			{
-				setCenter();//还原窗口位置为居中状态
+				setCenter();//Restore window position to center
 				if(this.parent)
 				{
 					this.parent.removeChild(this);

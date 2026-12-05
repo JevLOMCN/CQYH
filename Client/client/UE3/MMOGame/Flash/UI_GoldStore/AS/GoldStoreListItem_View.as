@@ -67,19 +67,19 @@
 			switch(index)
 			{
 				case 0:
-					res = "一";
+					res = " 1";
 					break;
 				case 1:
-					res = "二";
+					res = " 2";
 					break;
 				case 2:
-					res = "三";
+					res = " 3";
 					break;
 				case 3:
-					res = "四";
+					res = " 4";
 					break;
 				case 4:
-					res = "五";
+					res = " 5";
 					break;
 			}
 			

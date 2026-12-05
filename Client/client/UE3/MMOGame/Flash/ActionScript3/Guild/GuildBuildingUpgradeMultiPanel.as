@@ -1,5 +1,5 @@
 ﻿//
-// 家族总揽
+// Guild Overview
 //
 package ActionScript3.Guild
 {
@@ -65,7 +65,7 @@ package ActionScript3.Guild
 		{
 			this.ShowMode="BC";
 			super.configUI();
-			this.SetWindowTitle("建筑升级");
+			this.SetWindowTitle("Upgrade Building");
 			clear();
 			guild_building_list_mc.selectedIndex = 0;
 			guild_building_list_mc.addEventListener(ListEvent.INDEX_CHANGE, onBuildingListItemChange, false, 0, true);
@@ -223,7 +223,7 @@ package ActionScript3.Guild
 						guild_building_pre_building_mc.visible=false;
 						guild_building_pre_building_level_tf.visible=false;
 						mc_title.visible=false;
-						tf_dec.text="提示";
+						tf_dec.text="Notice";
 						guild_money_mc.visible=false;
 						guild_herb_mc.visible=false;
 						guild_wood_mc.visible=false;
@@ -244,7 +244,7 @@ package ActionScript3.Guild
 					{
 						guild_building_pre_building_mc.source = String(data.guild_building_pre_building_icon);
 					    colorText = data.guild_building_pre_building_level_req > data.guild_building_pre_building_level ? "<font color='#FF0000'>" : "<font color='#FFFFFF'>";
-					    guild_building_pre_building_level_tf.htmlText = data.guild_building_pre_building + ":"  + colorText + String(data.guild_building_pre_building_level_req) + "级" + "</font>";
+					    guild_building_pre_building_level_tf.htmlText = data.guild_building_pre_building + ":"  + colorText + String(data.guild_building_pre_building_level_req) + " Lv." + "</font>";
 					}
 					
 				}
@@ -263,7 +263,7 @@ package ActionScript3.Guild
 			mc_title.visible=true;
 			guild_building_pre_building_mc.visible=true;
 			guild_building_pre_building_level_tf.visible=true;
-			tf_dec.text="升级材料";
+			tf_dec.text="Upgrade Materials";
 			guild_money_mc.visible=true;
 			guild_herb_mc.visible=true;
 			guild_wood_mc.visible=true;

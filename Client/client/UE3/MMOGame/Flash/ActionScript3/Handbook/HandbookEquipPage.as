@@ -35,7 +35,7 @@ package ActionScript3.Handbook
 		public var handbook_data:HandbookData;
 		
 		private static const TEXT_HEIGHT_ONE_LINE:Number = 20;
-		private static const TEXT_NO_PROPERTY:String = "未知\n";
+		private static const TEXT_NO_PROPERTY:String = "Unknown\n";
 		
 		public function HandbookEquipPage()
 		{

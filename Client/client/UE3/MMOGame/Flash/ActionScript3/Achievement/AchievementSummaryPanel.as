@@ -62,7 +62,7 @@
 			achievement_sum_detail_progress_bar_6_mc.addEventListener(MouseEvent.CLICK, onBtClickDetailProgress);
 			achievement_sum_detail_progress_bar_7_mc.addEventListener(MouseEvent.CLICK, onBtClickDetailProgress);
 			
-			// 暂时隐藏
+			// Temporarily hidden
 			achievement_sum_detail_progress_bar_6_mc.visible = false;
 			achievement_sum_detail_progress_bar_7_mc.visible = false;
 

@@ -3,7 +3,7 @@ Created:	2013/04/18
 Filename: 	HelpTip
 file ext:	as
 Author:		hemu@snda
-Purpose:	Tips系统View HelpTip控件
+Purpose:	Tips System View HelpTip control
 *********************************************************************/
 
 package ActionScript3.Tips

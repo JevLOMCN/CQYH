@@ -1,5 +1,5 @@
 ﻿//
-// 成就系统个人成就列表
+// Achievement System: Personal achievement list
 //
 package ActionScript3.Achievement
 {

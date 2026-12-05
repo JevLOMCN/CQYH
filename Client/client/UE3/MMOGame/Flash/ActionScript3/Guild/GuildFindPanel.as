@@ -1,5 +1,5 @@
 ﻿//
-// 家族查找
+// Find Guild
 //
 package ActionScript3.Guild
 {
@@ -19,7 +19,7 @@ package ActionScript3.Guild
 		override protected function configUI():void
 		{
 			super.configUI();
-			this.SetWindowTitle("查找公会");
+			this.SetWindowTitle("Find Guild");
 			
 			guild_find_by_name_mc.addEventListener(MouseEvent.CLICK, onBtClickName);
 			guild_find_by_id_mc.addEventListener(MouseEvent.CLICK, onBtClickId);
@@ -31,17 +31,17 @@ package ActionScript3.Guild
 		public function onBtClickName(evt:MouseEvent):void
 		{
 			guild_find_by_name_mc.selected=true;
-			guild_find_title_tf.text = "公会名称";
+			guild_find_title_tf.text = "Guild Name";
 			txt_name.textField.restrict=null;
 			txt_name.textField.maxChars=12;
 			txt_name.text="";
 			updateTextFormat(true,12);
-			txt_name.defaultText="(最多8个汉字)";
+			txt_name.defaultText="(Max 8 chars)";
 		}
 		
 		private function onBtClickId(evt:MouseEvent):void
 		{
-			guild_find_title_tf.text = "公会ID";
+			guild_find_title_tf.text = "Guild ID";
 			txt_name.textField.restrict="0-9";
 			txt_name.textField.maxChars=12;
 			txt_name.text="";

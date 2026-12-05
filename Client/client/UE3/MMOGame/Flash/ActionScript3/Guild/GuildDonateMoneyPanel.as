@@ -1,5 +1,5 @@
 ﻿//
-// 家族--资金捐献
+// Guild - Donate Funds
 //
 package ActionScript3.Guild
 {

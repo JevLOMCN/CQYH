@@ -41,7 +41,7 @@ package ActionScript3
 
 		private function onLinkOverCallBack(e:TextEventEx):void
 		{
-			var commandParameter:Array = e.text.split(",");//获取event:后面的内容的数组
+			var commandParameter:Array = e.text.split(",");//Get array of values following "event:"
 
 			ExternalInterface.call( "ASTrace", "ASLinkOverCallBack:" + commandParameter.toString());
 			ExternalInterface.call( "ASLinkOverCallBack", commandParameter);
@@ -49,7 +49,7 @@ package ActionScript3
 
 		private function onLinkOutCallBack(e:TextEventEx):void
 		{
-			var commandParameter:Array = e.text.split(",");//获取event:后面的内容的数组
+			var commandParameter:Array = e.text.split(",");//Get array of values following "event:"
 
 			ExternalInterface.call( "ASTrace", "ASLinkOutCallBack:" + commandParameter.toString());
 			ExternalInterface.call( "ASLinkOutCallBack", commandParameter);
@@ -59,7 +59,7 @@ package ActionScript3
 		{
 			if( (e is TextEventEx) )
 			{
-				var commandParameter:Array = e.text.split(",");//获取event:后面的内容的数组
+				var commandParameter:Array = e.text.split(",");//Get array of values following "event:"
 				var buttonIdx:int = (e as TextEventEx).buttonIdx;
 				ExternalInterface.call( "ASLinkCallBack" , commandParameter , buttonIdx );
 			}
@@ -80,9 +80,9 @@ package ActionScript3
 					pos = addtext.indexOf(faceString);
 				}
 			}
-			//这里for下
+			//Loop here
 			appendHtml(addtext);
-			turnToBottom(); //移到最下
+			turnToBottom(); //Scroll to bottom
 		}
 
 		override public function appendHtml( addtext:String):void 

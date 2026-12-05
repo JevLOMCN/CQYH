@@ -1,5 +1,5 @@
 ﻿//
-//成就系统主面板
+//Achievement System: Main panel
 //
 package ActionScript3.Achievement
 {

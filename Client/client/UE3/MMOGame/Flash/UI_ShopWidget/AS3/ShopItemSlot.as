@@ -30,7 +30,7 @@
 				playSound("iCooldown");
 				return;
 			}
-			var nframe:uint = passedMiniSec / cdTotal * 240;//240为动画总帧数
+			var nframe:uint = passedMiniSec / cdTotal * 240;//240 is the total number of animation frames
 			coolDown.gotoAndStop(nframe);
 		}
 
@@ -39,7 +39,7 @@
 		{
 			if ( cdTotal > 0 )
 			{
-				//已有倒计时在运行，先停掉
+				//Countdown already running, stop it first
 				StopCDTimer();
 			}
 

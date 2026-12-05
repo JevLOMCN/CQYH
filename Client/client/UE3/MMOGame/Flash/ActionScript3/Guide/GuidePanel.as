@@ -1,5 +1,5 @@
 ﻿//
-// 新手引导
+// Beginner tutorial
 //
 package ActionScript3.Guide
 {
@@ -58,7 +58,7 @@ package ActionScript3.Guide
 			trace(">>>>>>>>>>>>>>> GuidePanel::configUI");
 			
 			// test
-			var desc:String = "MouseL点击<font color='#FF0000'>下划线文字</font>自动寻路";
+			var desc:String = "Left-click <font color='#FF0000'>underlined text</font> to auto-path";
 			
 			//setTipText(guide_tip_lt_mc,text,0);
 			//setTipText(guide_tip_rt_mc,text,1);

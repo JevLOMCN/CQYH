@@ -32,7 +32,7 @@ otherwise accompanies this software in either electronic or hard copy form.
 			{
 				_canvas[i] = new MovieClip();
 				(_canvas[i] as MovieClip).mouseEnabled=false;
-				(_canvas[i] as MovieClip).name="_canvas"+i;//当前
+				(_canvas[i] as MovieClip).name="_canvas"+i;//Current
 				_canvas[i].addEventListener(Event.REMOVED, handleRemovePopup, false, 0, true);
 				_stage.addChild(_canvas[i]);
 			}
@@ -68,7 +68,7 @@ otherwise accompanies this software in either electronic or hard copy form.
 			   trace("PopUpManager has not been initialized _stage and mc",_stage,mc); 
 			   return;
 			}
-			priority = Math.max(0, Math.min(priority, 4));//比较
+			priority = Math.max(0, Math.min(priority, 4));//Compare
 			var oldX:int = x;
 			var oldY:int = y;
 			if(x == -1)
@@ -102,7 +102,7 @@ otherwise accompanies this software in either electronic or hard copy form.
         }
         
 /*		public static function AdjustCanvasPriority():void
-		{//遍历
+		{//Iterate
 		    trace("AdjustCanvasPriority===",_canvas.length,_stage.numChildren);
 			for(var i:int = 0; i < _canvas.length; ++i)			
 			{

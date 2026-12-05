@@ -1,5 +1,5 @@
 ﻿//
-// 家族总揽
+// Guild Overview
 //
 package ActionScript3.Guild
 {
@@ -12,7 +12,7 @@ package ActionScript3.Guild
 		override protected function configUI():void
 		{
 			super.configUI();
-			this.SetWindowTitle("传位");
+			this.SetWindowTitle("Transfer Leadership");
 			show();
 		}
 
@@ -26,7 +26,7 @@ package ActionScript3.Guild
 		{
 			txt_name.textField.maxChars=12;
 			updateTextFormat(true);
-			txt_name.defaultText="(最多8个汉字)";
+			txt_name.defaultText="(Max 8 chars)";
 		}
 	}
 }

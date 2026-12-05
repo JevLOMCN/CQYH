@@ -2,7 +2,7 @@
 	
 	public class MapItemData extends Object {
 
-		public var id:int;//地图ID
+		public var id:int;//Map ID
 		public var level:String="";
 		public var isGray:Boolean=false;
 

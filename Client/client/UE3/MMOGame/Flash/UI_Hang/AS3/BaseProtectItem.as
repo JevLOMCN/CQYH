@@ -7,7 +7,7 @@
 	public class BaseProtectItem extends UIComponent {
 
         public var type:int;
-		public var ProtectType:int=0;//生命
+		public var ProtectType:int=0;// HP
 		public var id:int;
 		public var maxHp:int=0;
 		public var maxMp:int=0;

@@ -1,5 +1,5 @@
 ﻿//
-// 家族申请结盟信息列表节点
+// Guild Alliance Request List Item
 //
 package ActionScript3.Guild
 {
@@ -25,7 +25,7 @@ package ActionScript3.Guild
 		{
 			super.configUI();
 			
-			// 这里一定要注意设置回调处理函数
+			// Be sure to set the callback handler here
 			setUpdateDataCallBack(updateItemData);
 		}
 		

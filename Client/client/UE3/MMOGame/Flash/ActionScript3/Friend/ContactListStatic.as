@@ -33,10 +33,10 @@
 	//
 	public class ContactListStatic
 	{
-		static public var OFFLINE:int = 0;//离线
-		static public var ONLINE:int = 1;//在线
-		static public var BUSY:int = 2;//忙碌 
-	    static public var AFK:int = 3;//离开
+		static public var OFFLINE:int = 0;//Offline
+		static public var ONLINE:int = 1;//Online
+		static public var BUSY:int = 2;//Busy 
+	    static public var AFK:int = 3;//Away
 		static public var MaxGroup:int = 11;
 		
 		static public var frameBg:Object = {x:7,y:105,width:210,height:344};

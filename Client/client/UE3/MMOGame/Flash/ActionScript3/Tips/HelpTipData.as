@@ -3,7 +3,7 @@
 	Filename: 	HelpTipData
 	file ext:	as
 	Author:		hemu@snda
-	Purpose:	Tips系统View HelpTipData数据包
+	Purpose:	Tips System View HelpTipData data packet
 *********************************************************************/
 
 package ActionScript3.Tips{

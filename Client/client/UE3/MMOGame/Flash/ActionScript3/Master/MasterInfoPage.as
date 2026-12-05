@@ -22,17 +22,17 @@ package ActionScript3.Master{
 	
 	public class MasterInfoPage extends UIComponent
 	{
-		public var btn_Congratulation:Button;	//升级祝贺
-		public var btn_AcceptLeave:Button;		//同意出师
-		public var btn_LeaveMaster:Button;		//背叛师门
-		public var btn_FireStudent:Button;		//逐出师门
-		public var btn_gradApply:Button;		//申请出师
-		public var btn_gradForce:Button;		//强制出师
-		public var btn_MasterExp:Button;        //领取奖励
+		public var btn_Congratulation:Button;	//Level-up congratulations
+		public var btn_AcceptLeave:Button;		//Approve graduation
+		public var btn_LeaveMaster:Button;		//Betray mentorship
+		public var btn_FireStudent:Button;		//Expel from mentorship
+		public var btn_gradApply:Button;		//Request graduation
+		public var btn_gradForce:Button;		//Force graduation
+		public var btn_MasterExp:Button;        //Claim reward
 		
-		public var _master:MovieClip;//有徒弟有师傅
-		public var _no_master:MovieClip;//无徒弟 //无师傅
-		public var chk_notice:CheckBox;//徒弟推送
+		public var _master:MovieClip;//Has both apprentice and master
+		public var _no_master:MovieClip;//No apprentice // No master
+		public var chk_notice:CheckBox;//Apprentice recommendation
 		
 		public var tabTitle:MovieClip;
  		public var masterInfoList_mc:MasterListControl;
@@ -76,10 +76,10 @@ package ActionScript3.Master{
 					tStudentDetailData.bMaster = (i == 1);
 					tStudentDetailData.Name = String( "Panda" + i );
 					tStudentDetailData.ProfessionId = i % 4;
-					tStudentDetailData.Profession = "法师";
+					tStudentDetailData.Profession = "Mage";
 					tStudentDetailData.Level = i % 4;
 					tStudentDetailData.CanCongratulate = Boolean( i % 2 );
-					tStudentDetailData.CongratulateType = "恭喜升级";
+					tStudentDetailData.CongratulateType = "Congratulations on leveling up";
 					itemsData.push(tStudentDetailData);
 				}
 				updateData( itemsData );
@@ -117,7 +117,7 @@ package ActionScript3.Master{
 			}
 		}
 		
-		//刷新初始数据
+		//Refresh initial data
 		private function RefreshControlState():void
 		{
 			nSelectedID = 0;
@@ -193,7 +193,7 @@ package ActionScript3.Master{
 					//btn_FireStudent.visible = false;
 				//}
 				if(dat.bLeaveMaster)
-				{//整条置灰
+				{//Gray out entire row
 					
 					btn_Congratulation.visible = false;
 					btn_MasterExp.visible = true;
@@ -247,34 +247,34 @@ package ActionScript3.Master{
 			UpdateBtnState(item.StudentDetail_data);
 		}
 		
-		//更新获得奖励和经验
+		//Update earned rewards and EXP
 		private function updateInfo(playerName:String,exp:int,gold:int,num:int,bMaster:Boolean,bSelfReward:Boolean):void
 		{
 			_master.visible=true;
 			_no_master.visible=false;
 			
 			
-			if(MasterState == 1)//我自己是徒弟
+			if(MasterState == 1)//Player is an apprentice
 			{
-				if(bMaster) //师傅
+				if(bMaster) //Master
 				{
-					showStudentReward(playerName,exp,gold,num); // 没有名师值
+					showStudentReward(playerName,exp,gold,num); // No Master Points
 				}
-				else //同盟看不到奖励
+				else //Allies cannot see rewards
 				{
 					_master.visible=false;
 					_no_master.visible=true;
 				}
 			}
-			else //自己是师傅
+			else //Player is a master
 			{
-				if(bSelfReward) //上一个师傅留下的奖励
+				if(bSelfReward) //Reward left by the previous master
 				{
 					showStudentReward(playerName,exp,gold,num);
 				}
 				else
 				{
-					showTeacherReward(playerName,exp,gold,num); //显示获得的名师值
+					showTeacherReward(playerName,exp,gold,num); //Display Master Points earned
 				}
 				
 			}
@@ -296,7 +296,7 @@ package ActionScript3.Master{
 			tf_gold.x=txt_gold.x+32;
 			txt_num.visible = false;
 			tf_num.visible = false;
-			tf_name.htmlText=playerName+"<font color='#FFEDC5'>    出师累计奖励</font>";
+			tf_name.htmlText=playerName+"<font color='#FFEDC5'>    Graduation Cumulative Rewards</font>";
 			
 			tf_exp.text=exp.toString();
 			tf_gold.text=gold.toString();
@@ -319,7 +319,7 @@ package ActionScript3.Master{
 			tf_exp.x=txt_exp.x+32;
 			txt_gold.x=136;
 			tf_gold.x=txt_gold.x+32;
-			tf_name.htmlText=playerName+"<font color='#FFEDC5'>    累计奖励</font>";
+			tf_name.htmlText=playerName+"<font color='#FFEDC5'>    Cumulative Rewards</font>";
 			
 			tf_exp.text=exp.toString();
 			tf_gold.text=gold.toString();

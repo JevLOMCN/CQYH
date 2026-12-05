@@ -1,5 +1,5 @@
 ﻿//
-// 成就系统：个人成就总结分类进度条 
+// Achievement System: Personal achievement summary category progress bar 
 //
 package  ActionScript3.Achievement {
 	

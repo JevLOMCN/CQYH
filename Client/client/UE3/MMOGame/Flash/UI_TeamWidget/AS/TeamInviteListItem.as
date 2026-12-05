@@ -54,7 +54,7 @@
 				item_text_0.text = data.Name;
 				//item_text_1.text = String(data.HuoYue);
 				
-				//item_text_1.text = String(data.Level) + "级";
+				//item_text_1.text = String(data.Level) + " Lv.";
 				item_text_2.text = data.ClassName;
 				//item_text_4.text = data.Position;
 				playerId = data.playerId;

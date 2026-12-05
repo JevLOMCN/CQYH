@@ -7,9 +7,9 @@
 		public static const C_Type_Branch_Opened = 2;
 		
 		public var label:String;
-		public var index:int; // 数组中的索引值
-		public var type:int; // 展开状态
-		public var deepth:int; // 层级深度
+		public var index:int; // Index in the array
+		public var type:int; // Expanded state
+		public var deepth:int; // Hierarchy depth
 		public var visible:Boolean;
 		
 		public function toString():String 

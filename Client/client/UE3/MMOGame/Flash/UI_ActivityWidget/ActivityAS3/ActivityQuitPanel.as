@@ -72,7 +72,7 @@ package UI_ActivityWidget.ActivityAS3
 		{		
 			ShowMode="BC";
 			super.configUI();			
-			this.SetWindowTitle("退出游戏");
+			this.SetWindowTitle("Exit Game");
 			var i:int=0;
 			for(i=0;i<5;i++){
 				var effmc:MovieClip=this.getChildByName("effect"+i) as MovieClip;
@@ -314,24 +314,24 @@ package UI_ActivityWidget.ActivityAS3
 				return;
 			
 			var textInfo:TextField = giftmc.getChildByName("giftCondition_tf") as TextField;
-			textInfo.text =  "需活跃度"+data.condition;
+			textInfo.text =  "Requires Activity: "+data.condition;
 			var mc:MovieClip=this.getChildByName("effect"+idx) as MovieClip;
 			mc.visible=false;
 			mc.gotoAndStop(1);
 			var nType:int = data.nType * 4 + 1;
-			//不可领取
+			// Not claimable
 			if(data.nState == 0)
 			{
 				SetBoxState(nType,giftIconMc);
 			}
-			//可领取
+			// Claimable
 			else if(data.nState == 1)
 			{
 				mc.visible=true;
 				mc.gotoAndPlay(1);
 				SetBoxState(nType ,giftIconMc);
 			}
-			//已领取
+			// Claimed
 			else if(data.nState == 2)
 			{
 				SetBoxState(nType + 3,giftIconMc);
@@ -455,21 +455,21 @@ package UI_ActivityWidget.ActivityAS3
 		
 		function onLinkOverCallBack(e:TextEventEx)
 		{
-			var commandParameter:Array = e.text.split(",");//获取event:后面的内容的数组
+			var commandParameter:Array = e.text.split(",");// Get array of values following "event:"
 			ExternalInterface.call( "ASTrace", "ASLinkOverCallBack:" + commandParameter.toString());
 			ExternalInterface.call( "ASLinkOverCallBack", commandParameter);
 		}
 
 		function onLinkOutCallBack(e:TextEventEx)
 		{
-			var commandParameter:Array = e.text.split(",");//获取event:后面的内容的数组
+			var commandParameter:Array = e.text.split(",");// Get array of values following "event:"
 			ExternalInterface.call( "ASTrace", "ASLinkOutCallBack:" + commandParameter.toString());
 			ExternalInterface.call( "ASLinkOutCallBack", commandParameter);
 		}
 
 		function onLinkCallBack(e:TextEvent)
 		{
-			var commandParameter:Array = e.text.split(",");//获取event:后面的内容的数组
+			var commandParameter:Array = e.text.split(",");// Get array of values following "event:"
 			ExternalInterface.call( "ASLinkCallBack", commandParameter);
 		}
 	}

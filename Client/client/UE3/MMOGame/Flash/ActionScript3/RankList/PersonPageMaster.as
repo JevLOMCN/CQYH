@@ -9,7 +9,7 @@
 		override protected function configUI():void
 		{
 			super.configUI();
-			(tabTitle.getChildByName("tf_dec") as TextField).text="名师值";
+			(tabTitle.getChildByName("tf_dec") as TextField).text="Master Points";
 		}
 
 	}

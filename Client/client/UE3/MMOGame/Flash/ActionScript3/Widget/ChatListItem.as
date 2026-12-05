@@ -13,7 +13,7 @@
 	public class ChatListItem extends UIComponent
 	{
 		public var listItem_tf:TextField;
-		public var line:int;//每行文本行数
+		public var line:int;//Line count per text entry
 		public var blFace:Boolean=false;
 		override protected function configUI():void
 		{
@@ -37,7 +37,7 @@
 		function onLinkOverCallBack(e:TextEventEx):void
 		{
 			//this.dispatchEvent(new Event("test123"));
-			var commandParameter:Array = e.text.split(",");//获取event:后面的内容的数组
+			var commandParameter:Array = e.text.split(",");//Get array of values following "event:"
 			//ExternalInterface.call( "ASTrace", "ASLinkOverCallBack:" + commandParameter.toString());
 			ExternalInterface.call( "ASLinkOverCallBack", commandParameter);
 		}
@@ -45,7 +45,7 @@
 		function onLinkOutCallBack(e:TextEventEx):void
 		{
 			//this.dispatchEvent(new Event("test124"));
-			var commandParameter:Array = e.text.split(",");//获取event:后面的内容的数组
+			var commandParameter:Array = e.text.split(",");//Get array of values following "event:"
 			//ExternalInterface.call( "ASTrace", "ASLinkOutCallBack:" + commandParameter.toString());
 			ExternalInterface.call( "ASLinkOutCallBack", commandParameter);
 		}
@@ -54,7 +54,7 @@
 		{
 			if( (e is TextEventEx) )
 			{
-				var commandParameter:Array = e.text.split(",");//获取event:后面的内容的数组
+				var commandParameter:Array = e.text.split(",");//Get array of values following "event:"
 				var buttonIdx:int = (e as TextEventEx).buttonIdx;
 				ExternalInterface.call( "ASLinkCallBack" , commandParameter , buttonIdx );
 			}
@@ -63,19 +63,19 @@
 		public function UpdateData( data:Object ):void
 		{
 			listItem_tf.height=150;
-			//listItem_tf.htmlText = "<img src='img://MMO_UIIcon.ChatChannelIcon.ChatChannelNear'><FONT COLOR='#f6f6f6'> 大剑战士 : 锤炼筋骨！ </FONT><br>";
+			//listItem_tf.htmlText = "<img src='img://MMO_UIIcon.ChatChannelIcon.ChatChannelNear'><FONT COLOR='#f6f6f6'> Greatsword Warrior : Temper your body! </FONT><br>";
 			listItem_tf.htmlText = data.htmlText;
 			listItem_tf.visible  = true;
 			line=listItem_tf.numLines;
 			if(listItem_tf.textHeight/line>24)
-			{//判断文字中是否有表情（如果有表情一行文本占据2）
-				listItem_tf.height=listItem_tf.textHeight+3;//固定每行22像素
+			{//Check if text contains emotes (if so, one text line takes 2 lines)
+				listItem_tf.height=listItem_tf.textHeight+3;//Fixed 22 pixels per line
 				blFace=true;
 			}
 			else
 			{
 				blFace=false;
-			    listItem_tf.height=line*22;//固定每行22像素
+			    listItem_tf.height=line*22;//Fixed 22 pixels per line
 			}
 
 			height = listItem_tf.height;

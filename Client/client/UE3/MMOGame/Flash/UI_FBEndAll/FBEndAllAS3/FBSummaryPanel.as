@@ -23,42 +23,42 @@
 		public var barTimerCountDown:Timer = new Timer(33);
 		//
 		public var iCurExp:int 			= 100;
-		static var SUM_RANK:int 		= 0;//总评分
-		static var TIME_RANK:int 		= 1;//通关时间评分
-		static var SKILL_RANK:int 		= 2;//技能评分
-		static var ACHIVEMENT_RANK:int 	= 3;//成就评分
+		static var SUM_RANK:int 		= 0;//Total score
+		static var TIME_RANK:int 		= 1;//Clear time score
+		static var SKILL_RANK:int 		= 2;//Skill score
+		static var ACHIVEMENT_RANK:int 	= 3;//Achievement score
 		
 		public var bt_skip:Button;
-		//总评分
+		//Total score
 		public var sumRank_mc:MovieClip;
-		//通关时间
-		public var titleTime_mc:MovieClip;//评分
+		//Clear time
+		public var titleTime_mc:MovieClip;//Score
 		public var detailScore0_mc:MovieClip;
-		//击杀技巧
-		public var titleKill_mc:MovieClip;//评分
+		//Combat technique
+		public var titleKill_mc:MovieClip;//Score
 		public var detailScore1_mc:MovieClip;
 		public var detailScore2_mc:MovieClip;
 		public var detailScore3_mc:MovieClip;
-		//成就
-		public var titleAchivement_mc:MovieClip;//评分
+		//Achievement
+		public var titleAchivement_mc:MovieClip;//Score
 		public var achivementDetail_mc:FBAchievementsContainer;
-		//综合评分
+		//Overall rating
 		public var scoreABCS_mc:MovieClip;
-		//评分经验
+		//Rating EXP
 		public var GradedExp_mc:MovieClip;
-		//额外加成
+		//Bonus multiplier
 		public var extraScore0_mc:MovieClip;
 		public var extraScore1_mc:MovieClip;
 		public var extraScore2_mc:MovieClip;
 		public var extraScore3_mc:MovieClip;
 		public var extraScore4_mc:MovieClip;
-		//经验总加成
+		//Total EXP bonus
 		public var expGet_mc:MovieClip;
-		//玩家头像
+		//Player avatar
 		public var tf_PlayerName:TextField;
-		//玩家等级
+		//Player level
 		public var tf_PlayerLevel:TextField;
-		//经验条
+		//EXP bar
 		public var ExpBarTitle_mc:MovieClip;
 		public var ExpBar_mc:MovieClip;
 		public var ExpBarRealWidth:int;
@@ -75,7 +75,7 @@
 			
 			ExpBarTitle_mc.visible = false;
 			ExpBar_mc.visible = false;
-			ExpBarRealWidth = ExpBar_mc.width - 2 * 7;//减去两头空挡
+			ExpBarRealWidth = ExpBar_mc.width - 2 * 7;//Subtract margins on both ends
 			//add component events
 			timerCountDown.addEventListener(TimerEvent.TIMER, CloseTimerHandle);
 			barTimerCountDown.addEventListener(TimerEvent.TIMER, BarTimerHandle);
@@ -84,7 +84,7 @@
 			//
 			ExternalInterface.call( "RegisterFBSummary", this );
 		}
-		//设置评级
+		//Set rating
 		public function SetFBRank( type:int, rank:int )
 		{
 			var rankDisply_mc:MovieClip;
@@ -210,7 +210,7 @@
 			achivementDetail_mc.SetFBAchievement( idx, titleName, desc, achievementType );
 		}
 		//-------------------------------------------------------------------------------------------------------------------
-		/*//播放评分细项的特效
+		/*//Play effect for score breakdown items
 		public function DisplayScoreShowEft( mc:MovieClip )
 		{
 			( mc.getChildByName( "hintGlow_mc") as MovieClip ).gotoAndPlay(1);

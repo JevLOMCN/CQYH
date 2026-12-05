@@ -14,7 +14,7 @@
 		override protected function configUI():void
 		{
 			super.configUI();
-			(tabTitle.getChildByName("tf_dec") as TextField).text="通关评级";
+			(tabTitle.getChildByName("tf_dec") as TextField).text="Clear Rating";
 		}
 		
 		public function UpdateTournamentListData( data:Array ):void

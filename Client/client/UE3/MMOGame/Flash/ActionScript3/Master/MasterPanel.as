@@ -27,11 +27,11 @@
 		public var btn_StopRecruit:Button;
 		public var btn_StartRecruit:Button;
 		
-		public var tab0_mc:RadioButton;//师门
-		public var tab1_mc:RadioButton;//拜师名册
-		public var tab2_mc:RadioButton;//拜师管理
-		public var tab3_mc:RadioButton;//收徒名册
-		public var tab4_mc:RadioButton;//收徒管理
+		public var tab0_mc:RadioButton;//Mentorship
+		public var tab1_mc:RadioButton;//Master directory
+		public var tab2_mc:RadioButton;//Master request management
+		public var tab3_mc:RadioButton;//Apprentice directory
+		public var tab4_mc:RadioButton;//Apprentice request management
 		
 		public var _bg2:MovieClip;
 		public var _bg1:MovieClip;
@@ -47,7 +47,7 @@
 			MasterState = 0;
 			this.hideBG2();
 			tab0_mc.selected = true;
-			//师门
+			//Mentorship
 			tab0_mc.addEventListener(MouseEvent.CLICK, onShowMasterInfoPage);
 			tab1_mc.addEventListener(MouseEvent.CLICK, onShowMasterPosterListPage);
 			tab2_mc.addEventListener(MouseEvent.CLICK, onShowMasterApplyListPage);
@@ -64,15 +64,15 @@
 		public function onClickMasterTap(nTap:int)
 		{
 			if(nTap == 0)
-				SetWindowTitle("师门信息");
+				SetWindowTitle("Mentorship Info");
 			else if(nTap == 1)
-				SetWindowTitle("拜师名册");
+				SetWindowTitle("Master Directory");
 			else if(nTap == 2)
-				SetWindowTitle("待定师父");
+				SetWindowTitle("Pending Masters");
 			else if(nTap == 3)
-				SetWindowTitle("收徒名册");
+				SetWindowTitle("Apprentice Directory");
 			else if(nTap == 4)
-				SetWindowTitle("待定徒弟");
+				SetWindowTitle("Pending Apprentices");
 				
 			ExternalInterface.call("ASClickMasterTap",nTap);
 		}

@@ -38,7 +38,7 @@
 			for(var i:int = 0; i < len; i++)
 			{
 				item = new SceneLinesDropDownListData();
-				item.label = i.toString() + "线";
+				item.label = "Ch. " + i.toString();
 				item.lineID = i;
 				item.lineState = i % 3;
 				result.push(item);

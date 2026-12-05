@@ -66,9 +66,9 @@ package ActionScript3.Master
 					tMasterData.Id = i*3;
 					tMasterData.Name = String( "God" + i );
 					tMasterData.Level = i;
-					tMasterData.Profession = "法师";
+					tMasterData.Profession = "Mage";
 					tMasterData.Score = 100 ;
-					tMasterData.Status = "可申请";
+					tMasterData.Status = "Available";
 					tMasterData.IsSelected = (i == 1);
 					tMasterData.bCanApply = (i%2?false:true);
 					itemsData.push(tMasterData);

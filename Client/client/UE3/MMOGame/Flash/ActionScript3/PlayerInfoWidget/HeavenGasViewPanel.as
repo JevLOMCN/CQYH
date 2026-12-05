@@ -113,7 +113,7 @@
 					}
 				}
 			}
-			gasPower_mc.tipsHtml = "战斗力:" + nPower.toString() + "\n"+strGasTips;
+			gasPower_mc.tipsHtml = "Combat Power:" + nPower.toString() + "\n"+strGasTips;
 		}
 
 		function onRollOverHeavenGasSlot( e:Event )

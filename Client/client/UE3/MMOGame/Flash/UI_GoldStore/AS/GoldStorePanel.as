@@ -44,7 +44,7 @@ package UI_GoldStore.AS
 		{		
 			this.ShowMode="BC";
 			super.configUI();
-			SetWindowTitle("金币交易行");
+			SetWindowTitle("Gold Exchange");
 			tab_exchange.addEventListener(MouseEvent.CLICK, onClickPage_Exchange );
 			tab_deal.addEventListener(MouseEvent.CLICK, onClickPage_Deal );
 			tab_record_list.addEventListener(MouseEvent.CLICK, onClickPage_RecordList );
@@ -206,7 +206,7 @@ package UI_GoldStore.AS
 			UCSetGoldStore_OrderList(dat);
 			UCSetGoldStore_ListBuying(createTestItemList(2));
 			UCSetGoldStore_ListSelling(createTestItemList(1));
-			UCSetNoticeInfo("","","","订单列表保存七天内前100条记录");
+			UCSetNoticeInfo("","","","Order list keeps the latest 100 records within 7 days");
 		}
 		
 		public function createTestItemList(exchangeType:int):Array
@@ -226,7 +226,7 @@ package UI_GoldStore.AS
 				dat.orderTime = 0.001 * (new Date()).time;
 				dat.orderState = 1;
 				dat.ExchangeType = exchangeType;
-				dat.ExchangeTypeStr = dat.ExchangeType == 1 ? "买入" : "卖 出";
+				dat.ExchangeTypeStr = dat.ExchangeType == 1 ? "Buy" : "Sell";
 				itemsData.push(dat);
 			}
 			return itemsData;

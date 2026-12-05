@@ -46,7 +46,7 @@
 			recordName_mc.visible = (nType == 0);
 			if(nType < 2)
 			{
-				reward_mc.text = "额外奖励经验";
+				reward_mc.text = "Bonus Reward EXP";
 				rewardExp_mc.text = nReward.toString();
 				
 				if(nType == 0)
@@ -62,7 +62,7 @@
 			}
 			else
 			{
-				reward_mc.text = "连续击杀";
+				reward_mc.text = "Kill Streak";
 				rewardExp_mc.text = nCount.toString();
 				
 				alpha = 0.0;

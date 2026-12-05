@@ -97,8 +97,8 @@
 			//var aa:Array = ["Take", "Tina", "Michael", "Wendy", "Marc", "Frank", "Artem", "Dave", "Judy"];
 			//SetDropDownMenu(aa);
 			//SetTeamAuctionColorLimit(3);
-			//AutoTeamButton["team_name1"].text = "自动组队";
-			//AutoTeamButton["team_name2"].text = "手动组队";
+			//AutoTeamButton["team_name1"].text = "Auto Party";
+			//AutoTeamButton["team_name2"].text = "Manual Party";
 			
 			//memberItem20.visible = true;
 			//memberItem5.visible = false;

@@ -36,7 +36,7 @@ package UI_ActivityWidget.ActivityAS3
 			Item_Posion.addEventListener(scaleform.gfx.TextEventEx.LINK_MOUSE_OVER, onLinkOverCallBack);
 			Item_Posion.addEventListener(scaleform.gfx.TextEventEx.LINK_MOUSE_OUT, onLinkOutCallBack);
 			
-			// 这里一定要注意设置回调处理函数
+			// Be sure to set the callback handler here
 			setUpdateDataCallBack( updateData );
 			visible = false;
 		}
@@ -44,21 +44,21 @@ package UI_ActivityWidget.ActivityAS3
 
 		function onLinkOverCallBack(e:TextEventEx)
 		{
-			var commandParameter:Array = e.text.split(",");//获取event:后面的内容的数组
+			var commandParameter:Array = e.text.split(",");// Get array of values following "event:"
 			ExternalInterface.call( "ASTrace", "ASLinkOverCallBack:" + commandParameter.toString());
 			ExternalInterface.call( "ASLinkOverCallBack", commandParameter);
 		}
 
 		function onLinkOutCallBack(e:TextEventEx)
 		{
-			var commandParameter:Array = e.text.split(",");//获取event:后面的内容的数组
+			var commandParameter:Array = e.text.split(",");// Get array of values following "event:"
 			ExternalInterface.call( "ASTrace", "ASLinkOutCallBack:" + commandParameter.toString());
 			ExternalInterface.call( "ASLinkOutCallBack", commandParameter);
 		}
 
 		function onLinkCallBack(e:TextEvent)
 		{
-			var commandParameter:Array = e.text.split(",");//获取event:后面的内容的数组
+			var commandParameter:Array = e.text.split(",");// Get array of values following "event:"
 			ExternalInterface.call( "ASLinkCallBack", commandParameter);
 		}
 		

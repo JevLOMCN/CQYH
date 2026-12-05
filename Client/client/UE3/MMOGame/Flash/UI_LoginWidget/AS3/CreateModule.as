@@ -127,7 +127,7 @@
 			switchState(id);
 		}
 		
-		//创建角色
+		//Create character
 		public function ClickCreate(e:MouseEvent):void
 		{
 			if(APPEARANCE_ACTIVATED){
@@ -195,7 +195,7 @@
 		}
 		
 		public function CreateGrpChange( roleCareer:int ):void
-		{//选中了哪个角色
+		{//Which character is selected
 			ExternalInterface.call( "CreateRoleChanged", roleCareer );
 			mc_Description.SetCareer( roleCareer );
 			

@@ -30,7 +30,7 @@
 			}
 			
 			//HideWidget(true);
-			//SetData( { teamAssignText:"组队拍卖" , teamMemberNumText:"1/5" , teamSizeText:"5人组队" } );
+			//SetData( { teamAssignText:"Party Auction" , teamMemberNumText:"1/5" , teamSizeText:"5-Player Party" } );
 			
 			btn_expand.addEventListener( MouseEvent.CLICK, onClickShowExpand );
 			btn_expand.selected = true;
@@ -40,7 +40,7 @@
 		
 		public function HideWidget( hide:Boolean ):void
 		{
-			//隐藏掉所有子
+			//Hide all children
             var i:int=0;
 			var l:int=this.numChildren;
 			for(i;i<l;i++){
@@ -89,7 +89,7 @@
 		
 		public function ShowByExpand(v:Boolean):void
 		{
-			//隐藏掉所有子
+			//Hide all children
             var i:int=0;
 			var l:int=this.numChildren;
 			for(i;i<l;i++){

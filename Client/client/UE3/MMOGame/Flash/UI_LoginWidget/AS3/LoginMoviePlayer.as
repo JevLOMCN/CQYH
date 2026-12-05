@@ -16,7 +16,7 @@
 		public var Create:CreateModule;
 		public var Revert:FindPanel;
 
-		public var Loginstatus:int;//登录状态控制 0播放logo登录2创建角色3选择角色
+		public var Loginstatus:int;//Login state control: 0 = logo/login, 2 = create character, 3 = select character
 
 		override protected function configUI():void
 		{

@@ -3,7 +3,7 @@ Created:2014/04/11
 Filename: MountTip
 file ext:as
 Author:JimZhang@snda
-Purpose:Tips系统View MountTip控件
+Purpose: Tips System View MountTip control
 *********************************************************************/
 
 package ActionScript3.Tips
@@ -57,9 +57,9 @@ package ActionScript3.Tips
 		{
 			var mountData:MountTipData = new MountTipData  ;
 			mountData.Id = 0;
-			mountData.MountName = "超级无敌坐骑";
+			mountData.MountName = "Super Invincible Mount";
 			mountData.ColorName = "lv3";
-			mountData.MountDescribe = "解锁于人物等级9级 ";
+			mountData.MountDescribe = "Unlocks at Character Lv. 9 ";
 			mountData.IconName = "img_Unidentify.png";
 			updateData( mountData );
 		}

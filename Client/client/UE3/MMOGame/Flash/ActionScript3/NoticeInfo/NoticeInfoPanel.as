@@ -42,8 +42,8 @@
 		function OnTest()
 		{
 
-			//AddRollingNoticeInfo( "翻动公告翻动公告翻动公告翻动公告翻动公告"+count , "#0000ff" );
-			//AddMarqueeNoticeInfo("公告很长很长很长很长很长很长很长很长很长很长很长很长很长很长很长很长",5000,3,"#ff00ff");
+			//AddRollingNoticeInfo( "Rolling notice test text..."+count , "#0000ff" );
+			//AddMarqueeNoticeInfo("Very long test announcement text...",5000,3,"#ff00ff");
 			count++;
 		}*/
 
@@ -85,9 +85,9 @@
 
 			stageChangeHandler(null);
 			
-			//AddMarqueeNoticeInfo("公告2",50,1,"#00ffff");
-			//AddMarqueeNoticeInfo("公告很长很长很长很长很长很长很长很长很长很长很长很长很长很长很长很长",50,1000000,"#ff00ff");
-			//AddRollingNoticeInfo( "翻动公告翻动公告翻动公告翻动公告翻动公告" , "#FFF468" );
+			//AddMarqueeNoticeInfo("Announcement 2",50,1,"#00ffff");
+			//AddMarqueeNoticeInfo("Very long test announcement text...",50,1000000,"#ff00ff");
+			//AddRollingNoticeInfo( "Rolling notice test text..." , "#FFF468" );
 
 		}
 

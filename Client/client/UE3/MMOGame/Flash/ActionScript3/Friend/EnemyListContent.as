@@ -3,13 +3,13 @@
 	//
 	public class EnemyListContent extends ContactListBase
 	{
-		//仇人
+		//Enemies
 		protected const EnemyGroupConst:int = 3000;
 		override protected function configUI():void
 		{
 			super.configUI();
 			//test
-			//var data:Object = { name:"仇人",lv:20,classTxt:"ass",location:"?",sign:"hehe",roleId:11,stats:1,iconPath:""};
+			//var data:Object = { name:"Enemies",lv:20,classTxt:"ass",location:"?",sign:"hehe",roleId:11,stats:1,iconPath:""};
 			//SetEnemyListData( [data,data,data,data,data,data,data,data,data,data,data,data] );
 		}
 		

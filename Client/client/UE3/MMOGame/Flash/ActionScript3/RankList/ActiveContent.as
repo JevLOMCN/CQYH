@@ -23,11 +23,11 @@
 
 		public var active_cqbs:ActivePageBZ;
 		public var active_tgbd:ActivePageTG;
-		//树节点类型
-		public const SUBNODE:int = 0;                                   	//子节点
-		public const PARENTNODE_EX:int = 1;							//可展开的父节点
-		public const PARENTNODE:int = 2;						//不可展开的父节点
-		public var IsShowRank:Boolean=false;//是否显示排名
+		//Tree node type
+		public const SUBNODE:int = 0;                                   	//Child node
+		public const PARENTNODE_EX:int = 1;							//Expandable parent node
+		public const PARENTNODE:int = 2;						//Non-expandable parent node
+		public var IsShowRank:Boolean=false;//Whether to display rank
 		override protected function configUI():void
 		{
 			super.configUI();
@@ -150,7 +150,7 @@
 		
 		public function onTabClick():void
 		{
-			menu_list_mc.selectedIndex=0;//每次打开选中第一个
+			menu_list_mc.selectedIndex=0;//Select the first item each time it opens
 		}
 		
 /*	
@@ -164,7 +164,7 @@
 				fbnMarkData.type = SUBNODE;
 				fbnMarkData.deepth =0;
 				fbnMarkData.visible = true;
-				fbnMarkData.label = "副本名字" + idx;
+				fbnMarkData.label = "Dungeon Name" + idx;
 				
 				itemsData.push(fbnMarkData);
 			}
@@ -187,10 +187,10 @@
 					data0.Id = index0+1;
 					data0.RankIndex = index0.toString();
 					data0.OnLine = false;
-					data0.RoleName = "饿狼传说";
+					data0.RoleName = "Fatal Fury";
 					data0.Job = "2/1";
 					data0.Layer = index0;
-					data0.TextTimer="1天";
+					data0.TextTimer="1 Day";
 					data0.Level = "20000" + index0;
 					personLevelData.push(data0);
 				}
@@ -204,7 +204,7 @@
 		}
 		
 		public function clear():void
-		{//还原数据
+		{//Restore data
 		    active_tgbd.clear();
 			//super.clear();
 		}

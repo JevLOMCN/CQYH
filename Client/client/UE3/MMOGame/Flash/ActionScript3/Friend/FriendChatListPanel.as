@@ -73,7 +73,7 @@
 			return null;
 		}
 		
-		//从第n项刷新位置
+		//Refresh positions starting from item n
 		private function UpdateChatList( Index:int ):void
 		{
 			if(ChatListItem==null)

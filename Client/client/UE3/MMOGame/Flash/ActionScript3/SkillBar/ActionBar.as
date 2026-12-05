@@ -144,7 +144,7 @@
 			//skill_2_mc.SetData( 0, "0.TGA", 1111, "", 1, -1, -1 );
 			//GraySlotIcon( skill_2_mc, true );
 			//GrayChildMc( skill_2_mc, true );
-			//测试刺客职业
+			//Test Assassin class
 			//MpBar_mc.SetCareer( 2 );
 			//MpBar_mc.MPTail( 0.30 ,false, 30 );
 			//UCSetExpText( { expPercentText:"24%" ,maskWidth:240 , curExpBarX:4 , frameText:"full" } );
@@ -194,8 +194,8 @@ slot_0.SetDataObj(DataObj);
 		}
 		
 		/**
-		 * 技能激活播放特效 
-		 * index播放的技能类型ID，
+		 * Play effect when skill activates 
+		 * index: skill type ID to play
 		 */		
 		public function UCSkillActivate(index:int,type:int,loop:Boolean):void
 		{
@@ -238,7 +238,7 @@ slot_0.SetDataObj(DataObj);
 				}
 			}
 		}
-		//传奇版本不显示
+		//Hidden in Legend (Mir) version
 		public function UCSetSkillShortcutButtonsVisible(bVisible:Boolean):void
 		{
 
@@ -280,7 +280,7 @@ slot_0.SetDataObj(DataObj);
 		{
 		}
 		
-		//更新loop布局位置
+		//Update loop layout positions
 		public function UCupdateLayou():void
 		{
 			var i:int=0;
@@ -334,14 +334,14 @@ slot_0.SetDataObj(DataObj);
 			exp_txt.visible = false;
 		}
 
-		//开启/关闭对应的skillSlot动画
+		//Toggle animation for the corresponding skillSlot
 		public function UCHintForSkillSlot( slotIdx:int, isToShow:Boolean )
 		{
 /*			var mc:MovieClip=this.getChildByName("skill_bg_"+slotIdx) as MovieClip;
 			mc.visible=isToShow;*/
 		}
 		
-		//高级功能,自动显示可以拖的物品对应格子
+		//Advanced feature: auto-highlight valid target slots for draggable items
 		public function UCHintForItemSlot( isToShow:Boolean ):void
 		{
 			var j:int=0;
@@ -368,7 +368,7 @@ slot_0.SetDataObj(DataObj);
 		
 		public function UCGetEnergyGlobeDrawY():Number
 		{
-			return UCGetBloodGlobeDrawY(); // 目前是在材质上进行了半球处理
+			return UCGetBloodGlobeDrawY(); // Currently applies hemisphere processing on the material
 		}
 		
 		public function UCShowGlobe(inShow:Boolean):void
@@ -379,7 +379,7 @@ slot_0.SetDataObj(DataObj);
 			//glass_mc.visible = inShow;
 			//return this.MpBar_mc.y;
 		}
-		//不显示道标
+		//Do not display beacon
 		public function UCSetExpExtra(percent:int)
 		{
 			if( percent <= 0 || percent>=100)
@@ -417,7 +417,7 @@ slot_0.SetDataObj(DataObj);
 			GrayChildMc( slotIcon, gray );
 		}
 		
-		//更新
+		//Update
 		public function UCupdatePetSkill(statue:int):void
 		{
 			if(statue==-1)

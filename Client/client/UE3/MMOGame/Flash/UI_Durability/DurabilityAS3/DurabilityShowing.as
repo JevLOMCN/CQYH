@@ -43,7 +43,7 @@
 				return;
 			}
 			setObj.ComponentState = curState;
-			//同步动画
+			// Sync animation
 			setObj.RePlayCurAnimi();
 			//ResetAllComponentsAnim();
 		}

@@ -33,7 +33,7 @@
 			visible = false;
 			this.mouseEnabled = true;
 			addEventListener(MouseEvent.CLICK, onRightMenuClick);
-			// 这里一定要注意设置回调处理函数
+			// Be sure to set the callback handler here
 			setUpdateDataCallBack(updateData);
 			//mc_Congratulate.addEventListener(MouseEvent.CLICK, OnClickCongraluate );
 
@@ -72,7 +72,7 @@
 					tF_name_master.textColor=0xb2b2b2;
 					tF_level.textColor=0xb2b2b2;
 					tF_profession.textColor=0xb2b2b2;
-					tF_level.text = "已离师";
+					tF_level.text = "Graduated";
 				}
 				else
 				{

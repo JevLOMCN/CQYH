@@ -62,7 +62,7 @@
 		}
 		
 		protected function UpdateUiloader(nIndex:String):void
-		{//更新排名
+		{//Update rank
 			var index:int=int(nIndex);
 			if(index>3){
 				txt_rankIndex.text=nIndex;
@@ -77,7 +77,7 @@
 		}
 		
 		protected function UpdateRanking(nRanking:int):void
-		{//更新升降级
+		{//Update promotion/demotion
 			if(nRanking == 0)
 			{
 				rank_ranking_mc.visible = false;

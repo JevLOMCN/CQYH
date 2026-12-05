@@ -23,7 +23,7 @@
 				{
 					exp = 1;
 				}
-				txt_num.text = exp+"万";
+				txt_num.text = exp+"0k";
 			}
 			else
 			{

@@ -1,5 +1,5 @@
 ﻿//
-// 家族属地
+// Guild Territory
 //
 package ActionScript3.Guild
 {
@@ -69,7 +69,7 @@ package ActionScript3.Guild
 				object_data.guild_wel_icon_name = "icon.TGA";
 				object_data.guild_wel_level = 0;
 				object_data.guild_wel_top_level = 5;
-				object_data.guild_wel_name = "福利" + i.toString();
+				object_data.guild_wel_name = "Welfare" + i.toString();
 				item_mc.updateItemData(object_data);
 				*/
 			}

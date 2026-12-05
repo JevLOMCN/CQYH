@@ -24,7 +24,7 @@
 	import scaleform.clik.events.ComponentEvent;
 	import scaleform.clik.managers.FocusHandler;
 
-	//好友聊天
+	//Friend chat
 	public class ContactWidget extends MyPanel
 	{
 		public var btn_FontColor:Button;
@@ -70,7 +70,7 @@
 			}
 			if (btn_Face && PopFacePanel)
 			{
-				//这个先注释掉，但这个是要的啊！
+				//Commented out for now, but this is needed!
 				PopFacePanel.visible = false;
 				btn_Face.addEventListener( ButtonEvent.CLICK , AddFace ,false,0,true );
 
@@ -169,7 +169,7 @@
 		}
 
 		private function AddFace(evt:ButtonEvent):void
-		{//先禁用
+		{//Disable first
 			PopFacePanel.visible = ! PopFacePanel.visible;
 		}
 		
@@ -208,7 +208,7 @@
 			if(itemData && itemData.friendData)
 			{
 				nCurRoleID = itemData.friendData.RoleID;
-				itemData.clear();//选中以后计算清0
+				itemData.clear();//Reset counter to 0 after selection
 				updatePlayerName(itemData.friendData.OnLine,itemData.friendData.RoleName);
 				ExternalInterface.call( "ASSelectRoleChatWnd" ,nCurRoleID );
 								
@@ -222,7 +222,7 @@
 			{
 				return;
 			}
-			FocusHandler.getInstance().setFocus(textAreaInput.textField);//焦点重新设置为文本输入框
+			FocusHandler.getInstance().setFocus(textAreaInput.textField);//Reset focus back to text input box
 		}
 		
 		public function updatePlayerName(ty:int,str:String):void
@@ -240,9 +240,9 @@
 			tF_playerName.text = str;
 		}
 		
-		//设置页签闪烁
+		//Set tab flashing
 		public function UCShowRoleItemEffec(index:int):void
-		{//找到页签
+		{//Find tab
 		    var item:FriendNameListItem=friendList_mc.getRendererAt(index) as FriendNameListItem;
 			if(item)
 			{

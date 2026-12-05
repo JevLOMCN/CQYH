@@ -153,7 +153,7 @@
 			{
 				var singleLineData:SceneLinesDropDownListData = new SceneLinesDropDownListData ;
 				singleLineData.lineID = j*10;
-				singleLineData.label = singleLineData.lineID + "线";
+				singleLineData.label = "Ch. " + singleLineData.lineID;
 				singleLineData.lineState=j;
 				linesDatas.push(singleLineData);
 			}
@@ -234,7 +234,7 @@
 		}
 		
         private function UCChangeMapMarkLayer( markObj:MapMarkIcon):void
-		{//层级交换 
+		{//Swap depth/z-order 
 			var markParentMc:MovieClip = markObj.parent as MovieClip;
 			var curNum:int = markParentMc.numChildren;
             markParentMc.setChildIndex( markObj, curNum-1 );
@@ -463,7 +463,7 @@
 		}*/
 		
 		//=======================================================================================================================
-		//副本按钮
+		//Dungeon button
 		function onClickFBAidBtn( evt:Event ):void
 		{
 			//if( (evt as MouseEventEx).buttonIdx == 1)
@@ -478,7 +478,7 @@
 		public function UCStartFBTimeCountDown( totalFBSecond:int ):void
 		{
 			if( TotalTime1 > 0 ){
-				//正在倒计时
+				//Countdown in progress
 				CountTimer.removeEventListener(TimerEvent.TIMER, FBTimeCountHandle);
 				CountTimer.stop();
 			}
@@ -537,7 +537,7 @@
 		function FormatTimeString( second:int ):String
 		{
 			var displayString:String = "";
-			//时
+			//Hours
 			if( second >= 3600 ){
 				var hour:int = (int)( second / 3600 );
 				if( hour < 10 ){
@@ -549,7 +549,7 @@
 			else{
 				//displayString += "00:";
 			}
-			//分
+			//Minutes
 			if( second >= 60 ){
 				var min:int = (int)( second % 3600 / 60 );
 				if( min < 10 ){
@@ -561,7 +561,7 @@
 			else{
 				displayString += "00:";
 			}
-			//秒
+			//Seconds
 			var sec:int = (int)( second % 60 );
 			if( sec < 10 ){
 				displayString += "0";
@@ -575,7 +575,7 @@
 		public function UCStartBattleQueueTimeCountDown( totalSecond:int ):void
 		{
 			if( TotalTime2 > 0 ){
-				//正在倒计时
+				//Countdown in progress
 				CountDownTimer2.removeEventListener(TimerEvent.TIMER, BattleQueueTimeCountDownHandle);
 				CountDownTimer2.stop();
 			}
@@ -745,7 +745,7 @@
 		}
 		
 		
-		//更新信号源
+		//Update signal indicator
 		public function UCupdateSign(dat:Object):void
 		{
 			var ftp:int=dat.ftp;
@@ -812,7 +812,7 @@
 			UCAddMapMark( testMapMark );
 			UCInitMapMark(testMapMark2 as MapMarkIcon,5,9,"boss");
 			
-			//ButtonHoverContextTextFormat = "<P>排队时间:TIME</P><P>预计时间:未知</P>";
+			//ButtonHoverContextTextFormat = "<P>Queue Time: TIME</P><P>Est. Wait: Unknown</P>";
 			//UCStartBattleQueueTimeCountDown( 120 );
 			//UCStartFBTimeCountDown(20*60);//test
 		}*/

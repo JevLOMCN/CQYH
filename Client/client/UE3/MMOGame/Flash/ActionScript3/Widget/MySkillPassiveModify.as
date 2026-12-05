@@ -56,8 +56,8 @@
 		{
 			super.configUI();
 
-			btn_confirm.label="确认";
-			btn_cancel.label="取消";
+			btn_confirm.label="Confirm";
+			btn_cancel.label="Cancel";
 
 			btn_cancel.addEventListener( "click",CancelAbilityBtn );
 			btn_confirm.addEventListener( "click",ConfirmAbilityBtn );
@@ -73,12 +73,12 @@
 			var newPos:int =  tObj.x + tObj.width / 2.0 -100;
 			//Tween 
 			trace("===[tObj]"+tObj+"  [newPos]"+newPos +"  [HighLightHalfWidth]"+ mcHighLight.width / 2.0 );
-			//背面光
+			//Backlight
 			mcHighLight.x = newPos-mcHighLight.width / 2.0 ;
 			//mcHighLight.x  =  tObj.x ;
-			//定位小箭头
+			//Position small arrow
 			innerFrameArrow_mc.x = newPos-innerFrameArrow_mc.width / 2.0 
-			//通知刷新
+			//Notify refresh
 			CurrentPassiveSlotId = id;
 			ExternalInterface.call("ASSetCurrentPassive",CurrentPassiveSlotId );
 		}
@@ -87,7 +87,7 @@
 			trace("ConfirmAbilityBtn()::");
 			parent['SpellConsole'].visible=true  ;
 			parent['PassiveModify'].visible=false ;
-			//  CurrentPassiveSlotId 上换成了 SelectAbilityId
+			//  Replaced CurrentPassiveSlotId with SelectAbilityId
 			ExternalInterface.call("ASConfirmPassive");
 		}
 

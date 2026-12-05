@@ -24,7 +24,7 @@
 
 	public class HintButtonBar extends MyPanel
 	{	
-		const TimeFrame:Number = 200;//时间侦听间隔
+		const TimeFrame:Number = 200;//Timer listener interval
 		const ButtonNum:int = 6;
 		
 		

@@ -83,7 +83,7 @@
 			    quest_data.type = 0;
 			    quest_data.deepth = 0;
 			    quest_data.visible = true;
-				quest_data.quest_caption = "第" + i + "幕：牛轧糖日志（" + i + ")";
+				quest_data.quest_caption = "No. " + i + " Act: Nougat Log (" + i + ")";
 				quest_data.quest_stage_name="test"+i;
 				quest_data.quest_chapter_list="test"+i;
 				itemsData.push(quest_data);

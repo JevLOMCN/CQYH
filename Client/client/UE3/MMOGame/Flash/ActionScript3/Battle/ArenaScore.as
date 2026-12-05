@@ -54,8 +54,8 @@
 				LeaveButton.addEventListener( MouseEvent.CLICK , LeaveArena );
 			}
 
-			//var player = {IsMale:true,PlayerName:"dd",ClassId:0,ClassName:"武当",Alive:"alive",Lv:21,Kill:2,Score:"100",Damage:7777};
-			//var player2 = {IsMale:false,PlayerName:"dd",ClassId:1,ClassName:"武当",Alive:"alive",Lv:21,Kill:2,Score:"100",Damage:7777};
+			//var player = {IsMale:true,PlayerName:"dd",ClassId:0,ClassName:"Wudang",Alive:"alive",Lv:21,Kill:2,Score:"100",Damage:7777};
+			//var player2 = {IsMale:false,PlayerName:"dd",ClassId:1,ClassName:"Wudang",Alive:"alive",Lv:21,Kill:2,Score:"100",Damage:7777};
 			//SetScoreData( { Title:"t" , WinTeam:"w" , LoseTeam:"L" , WinList:[player,player2,player2] , LoseList:[player,player] } );
 		}
 

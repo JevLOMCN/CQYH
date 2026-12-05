@@ -31,7 +31,7 @@
 			moneyName_tf.addEventListener( MouseEvent.ROLL_OUT, HideTips);
 			moneyIcon_mc.addEventListener(MouseEvent.ROLL_OUT,HideTips);
 			
-			//增加赋值回调
+			//Add data-assignment callback
 			if (this && this.updateDataCallBack == null)
 			{
 				this.updateDataCallBack = updateData;

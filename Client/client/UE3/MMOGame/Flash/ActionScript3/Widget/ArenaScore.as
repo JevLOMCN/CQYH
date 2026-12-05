@@ -49,8 +49,8 @@
 			}
 			
 			//SetLoserNum( 2 );
-			//SetWinnerData( 0 , false , "lol" , 3 , "刺客" , true , 30 , 15 , "250" );
-			//SetLoserData( 0 , true , "wow" , 0 , "战士" , false  , 20 , 10 , "50" );
+			//SetWinnerData( 0 , false , "lol" , 3 , "Assassin" , true , 30 , 15 , "250" );
+			//SetLoserData( 0 , true , "wow" , 0 , "Warrior" , false  , 20 , 10 , "50" );
 		}
 		
 		public function LeaveArena()

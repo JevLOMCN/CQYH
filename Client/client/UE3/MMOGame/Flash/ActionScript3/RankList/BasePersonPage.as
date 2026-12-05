@@ -63,12 +63,12 @@
 		}
 		
 		public function clear():void
-		{//还原数据 
+		{//Restore data 
 			
 			//(pagectrl_mc.getChildByName("tF_pageNum") as TextField).text="1/5";
 		}
 		
-/*		//更新我的排名
+/*		//Update my rank
 		public function updateMyRank(Rank:String,CurrentRank:int,LastRank:int):void
 		{
 			if(myrank_mc)

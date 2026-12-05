@@ -116,8 +116,8 @@
 			HighLightWidth = highlight.width;
 			trace("Active Modify 0==========================");
 
-			btn_confirm.label="确认";
-			btn_cancel.label="取消";
+			btn_confirm.label="Confirm";
+			btn_cancel.label="Cancel";
 
 			trace("Active Modify 1==========================");
 
@@ -166,7 +166,7 @@
 		{
 			trace("SelectMainActive() ::"+id);
 			//Tween 
-			//通知刷新
+			//Notify refresh
 			CurrentActiveSlotId = id;
 			ExternalInterface.call("ASSetCurrentActive",CurrentActiveSlotId );
 		}
@@ -179,7 +179,7 @@
 			else
 				trace("Can't find SpellConsole");
 			parent['ActiveModify'].visible=false ;
-			//  CurrentActiveSlotId 上换成了 SelectAbilityId
+			//  Replaced CurrentActiveSlotId with SelectAbilityId
 			ExternalInterface.call("ASConfirmActive");
 		}
 

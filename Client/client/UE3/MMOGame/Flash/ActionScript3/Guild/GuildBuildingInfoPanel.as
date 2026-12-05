@@ -1,5 +1,5 @@
 ﻿//
-// 家族属地
+// Guild Territory
 //
 package ActionScript3.Guild
 {
@@ -79,7 +79,7 @@ package ActionScript3.Guild
 				object_data.guild_building_icon = "icon.TGA";
 				object_data.guild_building_level = 0;
 				object_data.guild_building_top_level = 5;
-				object_data.guild_building_name = "建筑" + i.toString();
+				object_data.guild_building_name = "Buildings" + i.toString();
 				item_mc.updateItemData(object_data);
 				*/
 			}

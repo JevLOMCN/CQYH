@@ -34,22 +34,22 @@
 		{
 			super.configUI();
 			//
-			//bt_playAgain.label = "再次挑战副本";
+			//bt_playAgain.label = "Retry Dungeon";
 			//bt_playAgain.addEventListener( "click", PlayAgain );
 			//
-			bt_leave.label = "离开副本";
+			bt_leave.label = "Leave Dungeon";
 			bt_leave.addEventListener( "click", LeaveFB );
 			//
-			bt_backFBSummary.label = "查看副本评价";
+			bt_backFBSummary.label = "View Dungeon Rating";
 			bt_backFBSummary.addEventListener( "click", BackToSummary );
 			bt_backFBSummary.visible = false;
-			//bt_backFBAward.label = "查看副本抽奖";
+			//bt_backFBAward.label = "View Dungeon Draw";
 			//bt_backFBAward.addEventListener( "click", BackToAward );
 			//bt_backFBAward.visible = !bt_backFBSummary.visible;
 			//
-			//bt_closeFBui.label = "关闭抽奖界面";
+			//bt_closeFBui.label = "Close Draw UI";
 			//bt_closeFBui.addEventListener( "click", CloseFBui );
-			bt_closeFBui.label = "隐藏副本评价";
+			bt_closeFBui.label = "Hide Dungeon Rating";
 			bt_closeFBui.addEventListener( "click", HideFBui );
 			bt_closeFBui.visible = true;
 			//
@@ -66,7 +66,7 @@
 			BeginTime = getTimer();
 			CurTime = BeginTime;
 			
-			tF_timeCounter.text = (int)( (TotalTimeInMiniSec + 999 ) / 1000 ) + "秒";
+			tF_timeCounter.text = (int)( (TotalTimeInMiniSec + 999 ) / 1000 ) + "s";
 			
 			if( !IsInitTime ){
 				IsInitTime = true;
@@ -87,7 +87,7 @@
 				//LeaveFB();
 			}
 			
-			tF_timeCounter.text = leftTime + "秒";
+			tF_timeCounter.text = leftTime + "s";
 		}
 		//
 		function PlayAgain()
@@ -135,11 +135,11 @@
 			bt_backFBSummary.visible = !bt_backFBSummary.visible;
 			bt_backFBAward.visible = !bt_backFBAward.visible;
 			if( bt_backFBSummary.visible ){
-				bt_closeFBui.label = "关闭抽奖界面";
+				bt_closeFBui.label = "Close Draw UI";
 			}
 			//
 			if( bt_backFBAward.visible ){
-				bt_closeFBui.label = "关闭评分界面";
+				bt_closeFBui.label = "Close Score UI";
 			}
 		}
 		function CloseFBui()
@@ -147,22 +147,22 @@
 			if( bt_backFBSummary.visible ){
 				if( bUIOpened ){
 					ExternalInterface.call( "HideFBAward" );
-					bt_closeFBui.label = "打开抽奖界面";
+					bt_closeFBui.label = "Open Draw UI";
 				}
 				else{
 					ExternalInterface.call( "OpenFBAward" );
-					bt_closeFBui.label = "关闭抽奖界面";
+					bt_closeFBui.label = "Close Draw UI";
 				}
 			}
 			//
 			if( bt_backFBAward.visible ){
 				if( bUIOpened ){
 					ExternalInterface.call( "HideFBSummary" );
-					bt_closeFBui.label = "打开评分界面";
+					bt_closeFBui.label = "Open Score UI";
 				}
 				else{
 					ExternalInterface.call( "OpenFBSummary" );
-					bt_closeFBui.label = "关闭评分界面";
+					bt_closeFBui.label = "Close Score UI";
 				}
 			}
 			//

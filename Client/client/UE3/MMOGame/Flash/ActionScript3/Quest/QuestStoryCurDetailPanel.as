@@ -45,8 +45,8 @@
 		public static const quest_award_select_max_count = 4;
 		
 		public var quest_award_select_icon_list:Array;
-		public var desc:MovieClip;//任务描述
-		public var other:MovieClip;//任务其他奖励
+		public var desc:MovieClip;//Quest description
+		public var other:MovieClip;//Other quest rewards
 		
 		public var award_exp_mc:MovieClip;
 		public var award_money_mc:MovieClip;
@@ -113,21 +113,21 @@
 
 		private function onLinkOverCallBack(e:TextEventEx):void
 		{
-			var commandParameter:Array = e.text.split(",");//获取event:后面的内容的数组
+			var commandParameter:Array = e.text.split(",");//Get array of values following "event:"
 			ExternalInterface.call( "ASTrace", "ASLinkOverCallBack:" + commandParameter.toString());
 			ExternalInterface.call( "ASLinkOverCallBack", commandParameter);
 		}
 
 		private function onLinkOutCallBack(e:TextEventEx):void
 		{
-			var commandParameter:Array = e.text.split(",");//获取event:后面的内容的数组
+			var commandParameter:Array = e.text.split(",");//Get array of values following "event:"
 			ExternalInterface.call( "ASTrace", "ASLinkOutCallBack:" + commandParameter.toString());
 			ExternalInterface.call( "ASLinkOutCallBack", commandParameter);
 		}
 
 		private function onLinkCallBack(e:TextEvent):void
 		{
-			var commandParameter:Array = e.text.split(",");//获取event:后面的内容的数组
+			var commandParameter:Array = e.text.split(",");//Get array of values following "event:"
 			ExternalInterface.call( "ASLinkCallBack", commandParameter);
 		}
 
@@ -143,22 +143,22 @@
 				
 				if (item_mc.name == "award_exp_mc")
 				{
-					var tips:String = "经验奖励：" + detail_data.quest_award_exp.toString();
+					var tips:String = "EXP Reward: " + detail_data.quest_award_exp.toString();
 					ExternalInterface.call("ASShowTips_PlainText_WithString", item_mc, tips);
 				}
 				else if (item_mc.name == "award_money_mc")
 				{
-					tips = "金钱奖励：" + String(detail_data.quest_award_money);
+					tips = "Gold Reward: " + String(detail_data.quest_award_money);
 					ExternalInterface.call("ASShowTips_PlainText_WithString", item_mc, tips);
 				}
 				else if (item_mc.name == "award_money_ex_mc")
 				{
-					tips = "金钱奖励：" + String(detail_data.quest_award_money_ex);
+					tips = "Gold Reward: " + String(detail_data.quest_award_money_ex);
 					ExternalInterface.call("ASShowTips_PlainText_WithString", item_mc, tips);
 				}
 				else if (item_mc.name == "award_activity_mc")
 				{
-					tips = "活跃度奖励：" + String(detail_data.quest_award_activity.toString());
+					tips = "Activity Reward: " + String(detail_data.quest_award_activity.toString());
 					ExternalInterface.call("ASShowTips_PlainText_WithString", item_mc, tips);
 				}
 			}
@@ -202,7 +202,7 @@
 			var i:int = 0;
 			if (data == null)
 			{
-				quest_desc_tf.htmlText = "目前没有剧情任务信息";
+				quest_desc_tf.htmlText = "No story quest information currently available";
 				(this.parent.getChildByName("quest_chapter_icon_mc") as UILoader).source = "UI_Quest.chapter1";
 		        quest_award_other_mc.visible = false;
 				other.visible = false;
@@ -213,13 +213,13 @@
 			//quest_stage_name_tf.text = detail_data.quest_stage_name;
 			(this.parent.getChildByName("quest_chapter_icon_mc") as UILoader).source = detail_data.quest_chapter_icon;
 			
-			// 任务标题
+			// Quest title
 			//quest_title_tf.htmlText = detail_data.quest_caption;
 			(this.parent.getChildByName("quest_story_name") as TextField).text=detail_data.quest_stage_name;
 			//(this.parent.getChildByName("quest_chapter_icon_mc") as MovieClip).source=detail_data.quest_chapter_icon;
 			//(this.parent.getChildByName("quest_title_tf") as TextField).text=detail_data.quest_caption;
 						
-			// 任务描述
+			// Quest description
 			quest_desc_tf.visible = true;
 			quest_desc_tf.autoSize =TextFieldAutoSize.LEFT;
 			quest_desc_tf.wordWrap = true;
@@ -229,16 +229,16 @@
 			other.visible = false;
 			updateQuestDetailLayout();
 
-			// 需求#15142  剧情面板里不显示任务奖励
+			// Req #15142: Do not display quest rewards in the story panel
 			/*
 		    quest_award_other_mc.visible = true;
-			// 经验
+			// EXP
 			award_exp_mc = quest_award_other_mc.getChildByName("award_exp_mc") as MovieClip;
 			var icon_mc:UILoader = award_exp_mc.getChildByName("icon_mc") as UILoader;
 			icon_mc.source = detail_data.quest_award_exp > 0 ? detail_data.quest_award_exp_icon : null;
 			award_exp_mc.visible = detail_data.quest_award_exp > 0;
 			
-			// 货币
+			// Currency
 			award_money_mc = quest_award_other_mc.getChildByName("award_money_mc") as MovieClip;
 			icon_mc = award_money_mc.getChildByName("icon_mc") as UILoader;
 			icon_mc.source = detail_data.quest_award_money != "" ? detail_data.quest_award_money_icon : null;
@@ -249,7 +249,7 @@
 			icon_mc.source = detail_data.quest_award_money_ex != "" ? detail_data.quest_award_money_icon_ex : null;
 			award_money_ex_mc.visible = detail_data.quest_award_money_ex != "";
 			
-			// 活跃度
+			// Activity
 			award_activity_mc = quest_award_other_mc.getChildByName("award_activity_mc") as MovieClip;
 			icon_mc = award_activity_mc.getChildByName("icon_mc") as UILoader;
 			icon_mc.source = detail_data.quest_award_activity > 0 ? detail_data.quest_award_activity_icon : null;
@@ -285,21 +285,21 @@
 
 		private function updateQuestDetailLayout():void
 		{
-			// 任务描述
+			// Quest description
 			var lender:int=10;
 			
 			var next_pos:int=0;
 			
 			desc.y=next_pos;
 			
-			// 按照策划需求,不显示任务描述标题，描述内容顶上去
+			// Per design spec, hide quest description header and shift description content up
 			quest_desc_tf.y = 0;
 			next_pos=desc.y+desc.height;
             next_pos+=lender;
 			
-			// 需求#15142  剧情面板里不显示任务奖励
+			// Req #15142: Do not display quest rewards in the story panel
 			/*
-			// 钱，经验，帮贡
+			// Gold, EXP, Guild Contribution
 			quest_award_other_mc.y = next_pos-5;
 			award_exp_mc = quest_award_other_mc.getChildByName("award_exp_mc") as MovieClip;
 			award_money_mc = quest_award_other_mc.getChildByName("award_money_mc") as MovieClip;
@@ -334,7 +334,7 @@
 			next_pos+=quest_award_other_mc.height;
 			next_pos+=lender;
 			
-			// 可选任务奖励
+			// Optional quest rewards
 			if (other.visible)
 			{
 				other.y = next_pos;
@@ -350,14 +350,14 @@
 		{
 			var testDetailData:QuestDetailData = new QuestDetailData();
 
-			testDetailData.quest_stage_name="第一幕";
+			testDetailData.quest_stage_name="Act 1";
 			testDetailData.quest_chapter_icon="<img src='img_SysTitleText_warehouse'>";
-			testDetailData.quest_caption="杀死比尔";
+			testDetailData.quest_caption="Kill Bill";
 
 			testDetailData.quest_id = 888;
 			testDetailData.quest_type = 2;
-			testDetailData.quest_caption = "任务标题";
-			testDetailData.quest_conditions_caption = "任务目标";
+			testDetailData.quest_caption = "Quest Title";
+			testDetailData.quest_conditions_caption = "Quest Objective";
 			testDetailData.quest_conditions = [];
 			for(var k:int = 0; k < 8; k++)
 			{
@@ -366,13 +366,13 @@
 			
 			testDetailData.quest_targets = null;
 			
-			testDetailData.quest_desc_caption = "任务描述";
-			testDetailData.quest_stage_desc = "quest_desc<u>underline</u><a href='event:123,12,3.15,4.24,7.2'>伏地魔伏地魔</a>伏地魔伏地魔伏地的的的的得到的大的掉的大的的得到的大的掉的大的的的的得到的大的掉的大魔伏地魔伏地魔伏地魔伏地魔伏地魔伏地魔伏地魔伏地魔伏地魔伏地魔伏地魔伏地魔伏地魔伏地魔伏地魔伏地魔伏地魔伏地魔伏地魔伏地魔伏地魔伏地魔伏地魔伏地魔伏地魔伏地魔伏地魔伏地魔伏地魔\n这是测试";
+			testDetailData.quest_desc_caption = "Quest Description";
+			testDetailData.quest_stage_desc = "quest_desc<u>underline</u><a href='event:123,12,3.15,4.24,7.2'>Voldemort</a> test placeholder text repeated\nThis is a test";
 			//
-			testDetailData.quest_submit_caption = "交付NPC";
-			testDetailData.quest_submit = "完成后找<u><a href='event:,2,6009,2'>村长</a></u>谈话";
+			testDetailData.quest_submit_caption = "Turn-in NPC";
+			testDetailData.quest_submit = "Talk to the <u><a href='event:,2,6009,2'>Village Chief</a></u> when complete";
 			
-			testDetailData.quest_award_caption = "任务奖励";
+			testDetailData.quest_award_caption = "Quest Rewards";
 			testDetailData.quest_awards = [];
 			testDetailData.quest_is_available=true;
 			
@@ -388,7 +388,7 @@
 				testDetailData.quest_awards.push(iconDat);
 			}
 			
-			testDetailData.quest_award_select_caption = "可选奖励";
+			testDetailData.quest_award_select_caption = "Optional Rewards";
 			testDetailData.quest_award_select = [];
 			for(n = 0; n < 3; n++)
 			{

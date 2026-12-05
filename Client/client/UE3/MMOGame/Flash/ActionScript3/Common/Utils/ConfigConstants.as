@@ -18,15 +18,15 @@
 															0,		0,		0,		1,	0];
 		
 		public static const ITEMSUBTYPE_EQUIP_WEAPON:int 	 	 = 1;
-		public static const ITEMSUBTYPE_EQUIP_HAT:int 			 = 2;   //帽子
-		public static const ITEMSUBTYPE_EQUIP_SHOULDER_ARMOR:int = 3;   //肩甲
-		public static const ITEMSUBTYPE_EQUIP_CHEST_ARMOR:int 	 = 4;   //胸甲
-		public static const ITEMSUBTYPE_EQUIP_WRIST_ARMOR:int 	 = 5;   //护腕
-		public static const ITEMSUBTYPE_EQUIP_BELT:int 			 = 6;   //腰带
-		public static const ITEMSUBTYPE_EQUIP_SHOES:int 		 = 7;    //鞋子
-		public static const ITEMSUBTYPE_EQUIP_CLOAK:int 		 = 8;    //披风
-		public static const ITEMSUBTYPE_EQUIP_NECKLACE:int 		 = 9;    //项链
-		public static const ITEMSUBTYPE_EQUIP_RING:int 		 	 = 10;   //戒指
-		public static const ITEMSUBTYPE_EQUIP_BRACELET:int		 = 11;   //手镯
+		public static const ITEMSUBTYPE_EQUIP_HAT:int 			 = 2;   //Hat/Helmet
+		public static const ITEMSUBTYPE_EQUIP_SHOULDER_ARMOR:int = 3;   //Pauldrons
+		public static const ITEMSUBTYPE_EQUIP_CHEST_ARMOR:int 	 = 4;   //Chestplate
+		public static const ITEMSUBTYPE_EQUIP_WRIST_ARMOR:int 	 = 5;   //Bracers
+		public static const ITEMSUBTYPE_EQUIP_BELT:int 			 = 6;   //Belt
+		public static const ITEMSUBTYPE_EQUIP_SHOES:int 		 = 7;    //Shoes
+		public static const ITEMSUBTYPE_EQUIP_CLOAK:int 		 = 8;    //Cloak
+		public static const ITEMSUBTYPE_EQUIP_NECKLACE:int 		 = 9;    //Necklace
+		public static const ITEMSUBTYPE_EQUIP_RING:int 		 	 = 10;   //Ring
+		public static const ITEMSUBTYPE_EQUIP_BRACELET:int		 = 11;   //Bracelet
 	}
 }

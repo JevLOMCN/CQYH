@@ -7,7 +7,7 @@
 		public static const DiagDataType_Dialog = 0;
 		public static const DiagDataType_QuestAccept = 1;
 		
-		public var diag_type:int; // 对话显示类型
+		public var diag_type:int; // Dialog display type
 		public var diag_text:String;
 		public var diag_npc_name:String;
 		public var option_list:Array;

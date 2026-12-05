@@ -32,14 +32,14 @@
 			btn_close.addEventListener(MouseEvent.CLICK,closeHandler);
 			_dialog_content_mc._parentPanel = this;
 			if (1)
-			{// 正式导出或上传前注释掉这行
+			{// Comment out this line before official export or upload
 				
-				_npcNameTxt.text = "村民";
+				_npcNameTxt.text = "Villager";
 				var dataArr:Array = new Array  ;
 
 				var dat:NPCDialogData = new NPCDialogData  ;
 				dat.diag_type = NPCDialogData.DiagDataType_Dialog;
-				dat.diag_text = "最小对话界面";
+				dat.diag_text = "Minimal Dialog UI";
 				dat.diag_npc_name = "NPC1";
 				dataArr.push(dat);
 
@@ -51,13 +51,13 @@
 				dat = new NPCDialogData  ;
 				dat.diag_npc_name = "NPC3";
 				dat.diag_type = NPCDialogData.DiagDataType_Dialog;
-				dat.diag_text = "下面有很多对话段:<br>";
+				dat.diag_text = "Multiple dialog segments below:<br>";
 				for (var j:int = 0; j < 4; ++j)
 				{
-					dat.diag_text +=  j.toString() + "-年青人，又见面了!<br>";
+					dat.diag_text +=  j.toString() + "-Young adventurer, we meet again!<br>";
 				}
 
-				dat.diag_text +=  "<br>最后，年青人，又见面了!<br><a href='event:1,2,3'><U>村长</U></a>正在找你呢，快点去他那里领取任务开始探险吧！";
+				dat.diag_text +=  "<br>Finally, young adventurer, we meet again!<br>The <a href='event:1,2,3'><U>Village Chief</U></a> is looking for you. Go accept a quest from him and begin your adventure!";
 				dataArr.push(dat);
 
 
@@ -91,14 +91,14 @@
 			dat.diag_npc_name = "NPC2";
 			dat.diag_type = NPCDialogData.DiagDataType_Dialog;
 			
-			dat.diag_text = "年青人，好久不见了，<a href='event:1,2,3'><U>村长</U></a>正在找你呢，快点去他那里领取任务开始探险吧！";
+			dat.diag_text = "Young adventurer, long time no see! The <a href='event:1,2,3'><U>Village Chief</U></a> is looking for you. Go accept a quest from him and begin your adventure!";
 			dat.option_list = new Array  ;
 			for (var i:int = 0; i < cnt; ++i)
 			{
 				var opt:NPCDialogOptionData = new NPCDialogOptionData  ;
 				opt.option_type = i % 2;
 				opt.option_id = i;
-				opt.option_label = "选项测试" + i;
+				opt.option_label = "Option Test" + i;
 
 				dat.option_list.push(opt);
 			}
@@ -113,19 +113,19 @@
 			dat.diag_type = NPCDialogData.DiagDataType_QuestAccept;
 			dat.quest_detail_data = new QuestDetailData  ;
 			dat.quest_detail_data.quest_id = 104;
-			dat.quest_detail_data.quest_caption = "任务标题";
-			dat.quest_detail_data.quest_desc = "如果你接受并完成这个任务就可以从<a href='event:1,2,3'><U>村长</U></a>获得以下奖励";
-			//dat.quest_detail_data.quest_complete_desc = "可以从<a href='event:1,2,3'><U>村长</U></a>获得以下奖励";
+			dat.quest_detail_data.quest_caption = "Quest Title";
+			dat.quest_detail_data.quest_desc = "If you accept and complete this quest, you will receive the following rewards from the <a href='event:1,2,3'><U>Village Chief</U></a>";
+			//dat.quest_detail_data.quest_complete_desc = "Can receive the following rewards from the <a href='event:1,2,3'><U>Village Chief</U></a>";
 
 			dat.quest_detail_data.quest_is_accepted = isAccept;
 			dat.quest_detail_data.quest_is_compassable = canComplete;
 			dat.quest_detail_data.quest_awards = new Array  ;
 			dat.quest_detail_data.quest_award_select = new Array  ;
-			dat.quest_detail_data.quest_award_money_caption = "奖励很长的很长的金钱：";
+			dat.quest_detail_data.quest_award_money_caption = "Reward Gold (very long): ";
 			dat.quest_detail_data.quest_award_money = "88888888";
-			dat.quest_detail_data.quest_award_exp_caption = "奖励经验：";
+			dat.quest_detail_data.quest_award_exp_caption = "Reward EXP: ";
 			dat.quest_detail_data.quest_award_exp = 666666;
-			//dat.quest_detail_data.quest_accept_desc = "接任务对话：！！！";
+			//dat.quest_detail_data.quest_accept_desc = "Accept quest dialog: !!!";
 			
 			for (var k:int = 0; k < 4; ++k)
 			{

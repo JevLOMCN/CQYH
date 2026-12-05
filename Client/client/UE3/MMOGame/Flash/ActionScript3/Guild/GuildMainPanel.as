@@ -1,5 +1,5 @@
 ﻿//
-// 家族
+// Guild/Clan
 //
 package ActionScript3.Guild
 {
@@ -116,11 +116,11 @@ package ActionScript3.Guild
 			for(i;i<10;i++)
 			{
 				var obj:Object={};
-				obj.guild_name="公会"+i;
+				obj.guild_name="Guild"+i;
 				obj.guild_level=i;
 				obj.guild_member_count=i;
-				obj.guild_leader_name="玩家"+i;
-				obj.guild_left_time="2011年"+i;
+				obj.guild_leader_name="Player"+i;
+				obj.guild_left_time="2011"+i;
 				arr.push(obj);
 			}
 			UCUpdateGuildApplyAllyList(arr);*/
@@ -163,9 +163,9 @@ package ActionScript3.Guild
 			    guild_main_sub_tab_3_mc.selected = false;
 			    guild_main_sub_tab_4_mc.selected = false;
 				
-				guild_main_sub_tab_0_mc.label = "正式成员";
-				guild_main_sub_tab_1_mc.label = "待定成员";
-				guild_main_sub_tab_2_mc.label = "资金记录";
+				guild_main_sub_tab_0_mc.label = "Members";
+				guild_main_sub_tab_1_mc.label = "Pending Members";
+				guild_main_sub_tab_2_mc.label = "Funds Log";
 				
 				switch (index)
 				{
@@ -218,8 +218,8 @@ package ActionScript3.Guild
 			    guild_main_sub_tab_3_mc.selected = false;
 			    guild_main_sub_tab_4_mc.selected = false;
 				
-				guild_main_sub_tab_0_mc.label = "权限管理";
-				guild_main_sub_tab_1_mc.label = "仓库管理";
+				guild_main_sub_tab_0_mc.label = "Permissions";
+				guild_main_sub_tab_1_mc.label = "Storage Management";
 
 				switch (index)
 				{
@@ -261,10 +261,10 @@ package ActionScript3.Guild
 			    guild_main_sub_tab_3_mc.selected = false;
 			    guild_main_sub_tab_4_mc.selected = false;
 				
-				guild_main_sub_tab_0_mc.label = "外交信息";
-				guild_main_sub_tab_1_mc.label = "结盟消息";
-				guild_main_sub_tab_2_mc.label = "公会宣战";
-				guild_main_sub_tab_3_mc.label = "公会匹配战";
+				guild_main_sub_tab_0_mc.label = "Diplomacy";
+				guild_main_sub_tab_1_mc.label = "Alliance Requests";
+				guild_main_sub_tab_2_mc.label = "Declare War";
+				guild_main_sub_tab_3_mc.label = "Guild Match War";
 
 				switch (index)
 				{
@@ -428,12 +428,12 @@ package ActionScript3.Guild
 		}
 
 		public function UCUpdateGuildActive(dat:Array):void
-		{//更新公会活动
+		{//Update guild events
 			guild_active.updateGuildActiveList(dat);
 		}
 		
 		public function UCShowActiveOpenConfirm(dat:Object):void
-		{//设置公会开启数据
+		{//Set guild open/init data
 		    guild_active.ShowGuildActiveConfirm(dat);
 		}
 		

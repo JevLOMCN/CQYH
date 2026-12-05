@@ -30,7 +30,7 @@ package UI_ActivityWidget.ActivityAS3
 		{
 			super.configUI();
 			Item_vips.visible =false;
-			// 这里一定要注意设置回调处理函数
+			// Be sure to set the callback handler here
 			setUpdateDataCallBack( updateData );
 			visible = false;
 		}

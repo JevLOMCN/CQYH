@@ -7,7 +7,7 @@ package ActionScript3.Slot {
 		public var SlotRenderClassName:String = "";
 		public var containerID:int 	= -1;
         public var slotID:int 		= -1;		
-        public var isLocked:Boolean = false;//是否锁定(还没学到的技能，未解锁的格子)，禁止移动操作
+        public var isLocked:Boolean = false;//Whether locked (unlearned skill or locked slot); disables drag/move
         public var isUnusable:Boolean = false;
 		public var isSelected:Boolean = false;
 		public var iconName:String= "";
@@ -18,11 +18,11 @@ package ActionScript3.Slot {
 		public var slotType:int = -1;
 		public var slotIndex:int = -1;
 		
-		//外观性质
+		//Appearance properties
 		public var slotWidth:int = 0;
 		public var slotHeight:int = 0;		
 		
-		//是否变灰
+		//Whether grayed out
 		public var IsGray:Boolean = false;
 		
 	};

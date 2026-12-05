@@ -10,7 +10,7 @@
 		override protected function configUI():void
 		{
 			super.configUI();
-			(tabTitle.getChildByName("tf_dec") as TextField).text="金币数量";
+			(tabTitle.getChildByName("tf_dec") as TextField).text="Gold Amount";
 		}
 	}
 

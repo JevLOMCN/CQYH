@@ -131,7 +131,7 @@
 			
 			if(_localTest)
 			{
-				UCSetChapterData(["第一章","第二章"]);
+				UCSetChapterData(["Chapter 1","Chapter 2"]);
 				UCSetTracePanelEnable(false);
 			}
 			_awards_str = "";
@@ -444,11 +444,11 @@
 			_awards_str = data.journeyAwardsStr;
 		}
 		
-		//单独更新声望进度
+		//Update reputation progress separately
 		public function UCUpdateJourneyTraceProgress(curReputation:int, maxReputation:int, minReputation:int = 0, chapterComplete:Boolean = false, hasGetReward:Boolean = false):void
 		{
 			progressBar_fill_mc.UpdateData(curReputation, maxReputation, minReputation);
-			// 按钮失效的时候，不接受悬停消息，所以屏蔽
+			// Ignore hover events when button is disabled
 			//	btn_bonus.enabled = data.chapterComplete;
 			if(chapterComplete)
 			{
@@ -506,7 +506,7 @@
 			}
 		}
 		
-		//追踪同步更新任务时间
+		//Sync and update tracked quest timer
 		public function UCUpdateQuestTraceItemTimer(questId:int,timer:int):void
 		{
 			if(_questTracelistItemDic[questId])
@@ -622,7 +622,7 @@
 		{
 			var data:JourneyTraceData = new JourneyTraceData();
 			data.journeyTraceIcon = "0.tga";
-			data.journeyTraceTips = ["提示对话1,测试是否能正常地显示我们的所有内容测试是否能正常地显示我们的所有内容测试是否能正常地显示我们的所有内容。", "提示对话2,测试是否能正常地显示我测试是否能正常地显示我们的所有内容们的所有内容。","提示对话3,测试是否能正常地显示我们的所有内容。","提示对话4,测试是否能正常地显示我们的所有内容测试是否能正常地显示我们的所有内容测试是否能正常地显示我们的所有内容测试是否能正常地显示我们的所有内容。","提示对话5,测试是否能正常地显示我们的所有内容。"];
+			data.journeyTraceTips = ["Tip dialog 1: Testing whether all content displays properly across multiple lines.", "Tip dialog 2: Testing whether all content displays properly.","Tip dialog 3: Testing whether all content displays properly.","Tip dialog 4: Testing whether all content displays properly across long text blocks.","Tip dialog 5: Testing whether all content displays properly."];
 			data.chapterComplete = false;
 			data.hasGetReward = true;
 			data.journeyTraceList = getTestJourneyTraceListData(testEmpty);
@@ -643,7 +643,7 @@
 				traceItemData.category = i + 1;
 				traceItemData.isExpand = (i == expandIdx) &&  !testEmpty;
 				traceItemData.recommandLevel = 1 + 5 * Math.random();
-				traceItemData.hintText = "完成  <a href=\"event:storyQuest,1234\"><font color='#fbd671' size='14'>剧情任务</font></a> 获得经验提升,获得经验提升获得经验提升获得经验提升获得经验提升获得经验提升获得经验提升获得经验提升获得经验提升获得经验提升获得经验提升获得经验提升获得经验提升获得经验提升获得经验提升";
+				traceItemData.hintText = "Complete the <a href=\"event:storyQuest,1234\"><font color='#fbd671' size='14'>Story Quest</font></a> to gain EXP boost (sample long description text).";
 				if(testEmpty)
 				{
 					traceItemData.questTraceData = [];
@@ -674,12 +674,12 @@
 				var questData:QuestTraceData = new QuestTraceData;
 				questData.quest_id = i;
 				questData.quest_type = (i - 1) % 5;
-				questData.quest_caption = "复仇复仇" + i;
+				questData.quest_caption = "Vengeance Vengeance" + i;
 				questData.quest_level = "20"
 				questData.quest_is_new = i % 3 == 0;
 				questData.quest_is_delay_complete = i % 2 == 0;
 				questData.quest_failed = false;
-				questData.quest_detail = "任务描述<a href=\"event:npc,1234\"><font color='#fbd671' size='14'>测试</font></a>";
+				questData.quest_detail = "Quest Description <a href=\"event:npc,1234\"><font color='#fbd671' size='14'>Test</font></a>";
 				questData.quest_time_limit = 100 + i;
 				
 				questData.quest_targets = new Array();
@@ -687,7 +687,7 @@
 				for (j = 0; j < (i % 9); j ++)
 				{
 					var targetData:QuestTraceTargetData = new QuestTraceTargetData;
-					targetData.quest_target_desc = "-杀15只<a href=\"event:npc,1234\"><font color='#fbd671' size='14'>强壮的的平原蛮牛</font></a><font color='#F0E154' size='14'>(" + 0 + "/8)</font>";
+					targetData.quest_target_desc = "-Kill 15 <a href=\"event:npc,1234\"><font color='#fbd671' size='14'>Mighty Plains Bulls</font></a><font color='#F0E154' size='14'>(" + 0 + "/8)</font>";
 					targetData.quest_target_progress_type = j % 3;
 					targetData.quest_target_progress_cur = 5;
 					targetData.quest_target_progress_max = 10;
@@ -706,12 +706,12 @@
 			var questData:QuestTraceData = new QuestTraceData;
 			questData.quest_id = i;
 			questData.quest_type = (i - 1) % 5;
-			questData.quest_caption = "复仇复仇测试更新" + i;
+			questData.quest_caption = "Vengeance Test Update" + i;
 			questData.quest_level = "30"
 			questData.quest_is_new = i % 3 == 0;
 			questData.quest_is_delay_complete = i % 2 == 0;
 			questData.quest_failed = false;
-			questData.quest_detail = "任务描述<a href=\"event:npc,1234\"><font color='#fbd671' size='14'>测试更新</font></a>";
+			questData.quest_detail = "Quest Description <a href=\"event:npc,1234\"><font color='#fbd671' size='14'>Test Update</font></a>";
 			questData.quest_time_limit = 100 + i;
 			
 			questData.quest_targets = new Array();
@@ -719,7 +719,7 @@
 			for (j = 0; j < (i % 9); j ++)
 			{
 				var targetData:QuestTraceTargetData = new QuestTraceTargetData;
-				targetData.quest_target_desc = "-杀15只<a href=\"event:npc,1234\"><font color='#fbd671' size='14'>强壮的的平原蛮牛测试更新</font></a><font color='#F0E154' size='14'>(" + 0 + "/8)</font>";
+				targetData.quest_target_desc = "-Kill 15 <a href=\"event:npc,1234\"><font color='#fbd671' size='14'>Mighty Plains Bulls (Test Update)</font></a><font color='#F0E154' size='14'>(" + 0 + "/8)</font>";
 				targetData.quest_target_progress_type = j % 3;
 				targetData.quest_target_progress_cur = 5;
 				targetData.quest_target_progress_max = 10;
@@ -737,7 +737,7 @@
 			for (i = 1; i < questNum; i ++)
 			{
 				var data:Object = {};
-				data.achievement_trace_name = "<a href=\"event:npc,1234\"><font color='#fbd671' size='14'>成就名称</font></a>";
+				data.achievement_trace_name = "<a href=\"event:npc,1234\"><font color='#fbd671' size='14'>Achievement Name</font></a>";
 				data.achievement_detail = (i % 2) + 1;
 				if(data.achievement_detail == 2)
 				{
@@ -746,12 +746,12 @@
 				}
 				else if(data.achievement_detail == 1)
 				{
-					data.achievement_condition_name0 = "条件1";
-					data.achievement_condition_name1 = "条件2";
-					data.achievement_condition_name2 = "条件3";
-//					data.achievement_condition_name3 = "条件4";
-//					data.achievement_condition_name4 = "条件5";
-//					data.achievement_condition_name5 = "条件6";
+					data.achievement_condition_name0 = "Condition 1";
+					data.achievement_condition_name1 = "Condition 2";
+					data.achievement_condition_name2 = "Condition 3";
+//					data.achievement_condition_name3 = "Condition 4";
+//					data.achievement_condition_name4 = "Condition 5";
+//					data.achievement_condition_name5 = "Condition 6";
 					
 					data.achievement_condition_complete0 = true;
 					data.achievement_condition_complete1 = false;
@@ -769,8 +769,8 @@
 		private function getTestAchievementRewardData():Object
 		{
 			var rewardData:Object = {};
-			rewardData.achievement_name = "<a href=\"event:npc,1234\"><font color='#fbd671' size='14'>成就名称A</font></a>";
-			rewardData.achievement_reward_desc = "经验  9999999";
+			rewardData.achievement_name = "<a href=\"event:npc,1234\"><font color='#fbd671' size='14'>Achievement Name A</font></a>";
+			rewardData.achievement_reward_desc = "EXP  9999999";
 			rewardData.achievement_id = '201506010001';
 			return rewardData;
 		}

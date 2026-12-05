@@ -11,15 +11,15 @@
 	public class UnEnhancePanel extends MyPanel
 	{
 		public var unEnhanceItem_mc:MyItemSlot;
-		//辅助材料Icon
+		//Auxiliary material icon
 		public var unMatAuxiliary_mc:MyItemSlot;
-		//消除强化费
+		//Clear enhancement fee
 		public var tf_mnyUnenhance:TextField;
-		//当前强化等级
+		//Current enhancement level
 		public var tf_curDegree2:TextField;
-		//最大强化等级
+		//Max enhancement level
 		public var tf_maxDegree2:TextField;
-		//取消强化按钮
+		//Cancel enhancement button
 		public var btn_unEnhance:Button;
 		//
 		override protected function configUI():void
@@ -27,7 +27,7 @@
 			super.configUI();
 			unEnhanceItem_mc.itemSlotBg.visible = false;
 			//unMatAuxiliary_mc.itemSlotBg.visible = false;
-			btn_unEnhance.textField.text = "装备回退";
+			btn_unEnhance.textField.text = "Gear Revert";
 			btn_unEnhance.addEventListener( "click", UnEnhanceItem );
 		}
 

@@ -1,5 +1,5 @@
 ﻿//
-// 家族副本开始
+// Guild Dungeon Start
 //
 package ActionScript3.Guild
 {

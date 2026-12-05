@@ -15,7 +15,7 @@
 		public var yesButton_mc:Button;
 		public var noButton_mc:Button;
 
-		static var MAX_TIME:int = 30000;//30秒
+		static var MAX_TIME:int = 30000;//30 seconds
 		public var timeLeft:Number = MAX_LEAVE_TIME;
 		public var timerCountDown:Timer = new Timer(1000);
 		
@@ -35,7 +35,7 @@
 		{
 			Hint = hint;
 			timeLeft = LeftTime;
-			tF_timeCounter.text = Hint + timeLeft/1000 + "秒";
+			tF_timeCounter.text = Hint + timeLeft/1000 + "s";
 			timerCountDown.start();
 			
 			visible = true;
@@ -52,7 +52,7 @@
 		function timerHandle()
 		{
 			timeLeft = timeLeft - 1000;
-			tF_timeCounter.text = Hint + timeLeft/1000 + "秒";
+			tF_timeCounter.text = Hint + timeLeft/1000 + "s";
 			if (timeLeft <= 0 )
 			{
 				timeLeft = 0;

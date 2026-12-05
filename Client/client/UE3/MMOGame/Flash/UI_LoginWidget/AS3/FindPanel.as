@@ -23,7 +23,7 @@
 			ShowMode="BC";
 			super.configUI();
 			ListBtn=new Dictionary();
-			this.SetWindowTitle("找回角色");
+			this.SetWindowTitle("Recover Character");
 			hide();
 			btn_find.addEventListener(MouseEvent.CLICK,findHandler);
 			btn_del.addEventListener(MouseEvent.CLICK,delHandler);
@@ -94,11 +94,11 @@
 				var dat:RoleInfoData=new RoleInfoData();
 				dat.HasRole=true;
 				dat.Career=i;
-				dat.CareerName="刺客"+i;
+				dat.CareerName="Assassin"+i;
 				dat.Level=i+"";
 				dat.OverTime=0;
 				dat.RoleID=i+5;
-				dat.RoleName="法海"+i;
+				dat.RoleName="Fahai"+i;
 				dat.Sex=0;
 				arr.push(dat);
 			}

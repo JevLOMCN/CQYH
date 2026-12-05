@@ -1,5 +1,5 @@
 ﻿//
-// 新手引导
+// Beginner tutorial
 //
 package ActionScript3.Guide
 {

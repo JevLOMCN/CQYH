@@ -3,7 +3,7 @@ Created:2013/06
 Filename: ItemTipFoot
 file ext:as
 Author:hemu@snda
-Purpose:Tips系统View ItemTipFoot控件
+Purpose: Tips System View ItemTipFoot control
 *********************************************************************/
 
 package ActionScript3.Tips

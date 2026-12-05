@@ -1,5 +1,5 @@
 ﻿//
-// 家族建筑项
+// Guild Building Item
 //
 package ActionScript3.Guild
 {

@@ -68,7 +68,7 @@
 				activity_Pos_tf.height 		= 			activity_Pos_tf.textHeight;
 				activity_Content_tf.text 	= 			data.describle;
 				
-				//detailTitle0_tf.text 		=            data.conditionTitle;(标题变短了)
+				//detailTitle0_tf.text 		=            data.conditionTitle;(title was shortened)
 				detailTitle1_tf.text 		=            data.positionTitle;
 				detailTitle2_tf.text 		=            data.describleTitle;
 				detailTitle3_tf.text 		=            data.rewardTitle;
@@ -77,21 +77,21 @@
 		
 		function onLinkOverCallBack(e:TextEventEx)
 		{
-			var commandParameter:Array = e.text.split(",");//获取event:后面的内容的数组
+			var commandParameter:Array = e.text.split(",");// Get array of values following "event:"
 			ExternalInterface.call( "ASTrace", "ASLinkOverCallBack:" + commandParameter.toString());
 			ExternalInterface.call( "ASLinkOverCallBack", commandParameter);
 		}
 
 		function onLinkOutCallBack(e:TextEventEx)
 		{
-			var commandParameter:Array = e.text.split(",");//获取event:后面的内容的数组
+			var commandParameter:Array = e.text.split(",");// Get array of values following "event:"
 			ExternalInterface.call( "ASTrace", "ASLinkOutCallBack:" + commandParameter.toString());
 			ExternalInterface.call( "ASLinkOutCallBack", commandParameter);
 		}
 
 		function onLinkCallBack(e:TextEvent)
 		{
-			var commandParameter:Array = e.text.split(",");//获取event:后面的内容的数组
+			var commandParameter:Array = e.text.split(",");// Get array of values following "event:"
 			ExternalInterface.call( "ASLinkCallBack", commandParameter);
 		}
 	}

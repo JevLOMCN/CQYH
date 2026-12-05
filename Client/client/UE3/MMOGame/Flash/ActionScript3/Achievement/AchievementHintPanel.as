@@ -44,7 +44,7 @@
 		{			
 			super.configUI();
 			//ExternalInterface.call( "ASRegisterAchievementHintPanel", this);
-			//ShowMode只适用于没有位置，大小改变的动画并且基点在Panel左上角的情况,这里不适用
+			//ShowMode only works for animations without position/size changes anchored at the Panel top-left; not applicable here
 			achievement_id = 0;
 			this.addFrameScript(this.totalFrames - 1,  OnPlayEnd);
 			this.mouseChildren = this.mouseEnabled = false;
@@ -133,7 +133,7 @@
 		}
 		
 		override public function set visible(value:Boolean):void {
-			super.visible = value && _isPlaying;//避免在播放完成后显示
+			super.visible = value && _isPlaying;//Prevent showing after playback completes
 		}
 	}
 }

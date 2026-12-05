@@ -36,7 +36,7 @@
 		
 /*		private function step():void
 		{
-			UCShowEffect("边界村章节");
+			UCShowEffect("Border Village Chapter");
 		}*/
 		
 		public function UCShowEffect(str:String):void
@@ -63,7 +63,7 @@
 			mc_dec.updateTxt(cont);
 		}
 		
-		//播放完成
+		//Playback complete
 		public function clearEffect():void
 		{
 			clearTimeout(t);

@@ -15,16 +15,16 @@
 		private var _mapName:String="";
 		private var _mapId:int=0;
 		public var _mapTips:String;
-		public var _achieveID:int;//成就ID
+		public var _achieveID:int;//Achievement ID
 		public var textField1:TextField;
 		public var textField2:TextField;
-		public var level:String;//等级描述
+		public var level:String;//Level description
 		
 		override protected function configUI():void 
 		{
 			super.configUI();
 			addEvent();
-			if(_mapLevel=="暂未开放"){
+			if(_mapLevel=="Not Yet Open" || _mapLevel=="暂未开放"){
 				textField2.textColor=0xc2c2c2;
 				var format:TextFormat=textField2.defaultTextFormat;
 				textField2.defaultTextFormat=format;

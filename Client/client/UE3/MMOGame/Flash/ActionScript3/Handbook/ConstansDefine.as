@@ -13,8 +13,8 @@
 		public static const ASGotoEquipPage:String 		= 'ASGotoEquipPage';
 		public static const ASReleaseRotate:String 		= 'ASReleaseRotate';
 		
-		public static const LABLE_EQUIP_DESCRIPTION:String = "装备介绍";
-		public static const LABLE_RUNE_DESCRIPTION:String = "铭文介绍";
+		public static const LABLE_EQUIP_DESCRIPTION:String = "Equipment Info";
+		public static const LABLE_RUNE_DESCRIPTION:String = "Inscription Info";
 		
 		public static const handbook_monster :int = 1;
 		public static const handbook_npc :int = 2;

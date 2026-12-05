@@ -20,7 +20,7 @@
 				MemberLable0.text = data.Name;
 				MemberLable1.text = String(data.CurTimes) + "/" + String(data.MaxTimes);
 				MemberLable2.text = data.ClassName;
-				MemberLable3.text = String(data.Level) + "级";
+				MemberLable3.text = "Lv. " + String(data.Level);
 			}
 			else
 			{
@@ -37,7 +37,7 @@
 				MemberLable0.text = data.Name;
 				MemberLable1.text = String(data.HuoYue);
 				MemberLable2.text = data.ClassName;
-				MemberLable3.text = String(data.Level) + "级";
+				MemberLable3.text = "Lv. " + String(data.Level);
 			}
 			else
 			{

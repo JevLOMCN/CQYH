@@ -56,9 +56,9 @@
 			{
 				var data:UTListItemData = new UTListItemData;
 				data.iconName = "" ;
-				data.equipName = "屠龙刀" + index;
+				data.equipName = "Dragon Slayer Blade" + index;
 				data.level = index.toString() ;
-				data.signer = "张无忌" + index;
+				data.signer = "Zhang Wuji" + index;
 				data.all = (3000 + index).toString();
 				data.leftTime = "2013-12-" + index;
 				searchItemData.push(data);
@@ -71,7 +71,7 @@
 		{
 			if(null != continuebid_btn_mc)
 			{
-				continuebid_btn_mc.label = "继续竞拍";
+				continuebid_btn_mc.label = "Continue Bidding";
 				continuebid_btn_mc.addEventListener(MouseEvent.CLICK, OnContinueBidClick);
 			}
 			
@@ -90,26 +90,26 @@
 				nextbidpage_btn_mc.addEventListener(MouseEvent.CLICK, OnNextBidPageClick);
 				
 			if(null != equipnamesell_btn_mc)
-				equipnamesell_btn_mc.label = "装备名字";
+				equipnamesell_btn_mc.label = "Gear Name";
 			if(null != levelsell_btn_mc)
-				levelsell_btn_mc.label = "等级";
+				levelsell_btn_mc.label = "Level";
 			if(null != signersell_btn_mc)
-				signersell_btn_mc.label = "签名人";
+				signersell_btn_mc.label = "Signer";
 			if(null != statussell_btn_mc)
-				statussell_btn_mc.label = "状态";
+				statussell_btn_mc.label = "Status";
 			if(null != lefttimesell_btn_mc)
-				lefttimesell_btn_mc.label = "剩余时间";
+				lefttimesell_btn_mc.label = "Time Left";
 				
 			if(null != equipnamebid_btn_mc)
-				equipnamebid_btn_mc.label = "装备名字";
+				equipnamebid_btn_mc.label = "Gear Name";
 			if(null != levelbid_btn_mc)
-				levelbid_btn_mc.label = "等级";
+				levelbid_btn_mc.label = "Level";
 			if(null != signerbid_btn_mc)
-				signerbid_btn_mc.label = "签名人";
+				signerbid_btn_mc.label = "Signer";
 			if(null != pricebid_btn_mc)
-				pricebid_btn_mc.label = "当前价格";
+				pricebid_btn_mc.label = "Current Price";
 			if(null != lefttimebid_btn_mc)
-				lefttimebid_btn_mc.label = "剩余时间";
+				lefttimebid_btn_mc.label = "Time Left";
 		}
 		
 		function OnContinueBidClick():void

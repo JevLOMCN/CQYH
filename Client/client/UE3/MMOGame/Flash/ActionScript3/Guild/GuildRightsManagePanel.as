@@ -1,5 +1,5 @@
 ﻿//
-// 家族总揽
+// Guild Overview
 //
 package ActionScript3.Guild
 {
@@ -69,7 +69,7 @@ package ActionScript3.Guild
 			guild_leader_change_panel_mc.visible = false;
 			guild_dissolve_panel_mc.visible = false;
 		
-			guild_rights_post_mc.datastring = "会长=副会长=长老=监事=理事=执事=会员";
+			guild_rights_post_mc.datastring = "Leader=Vice Leader=Elder=Supervisor=Director=Deacon=Member";
 			guild_rights_post_mc.SplitData();
 			
 			guild_rights_tips_tf.text = "";

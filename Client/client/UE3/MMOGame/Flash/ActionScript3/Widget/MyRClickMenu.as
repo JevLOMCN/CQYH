@@ -35,7 +35,7 @@
 		var RClicklistItem19:Button;
 		
 		var tF_menuOwner:TextField;
-		public var MenuLevel:int = 0 ;//右键菜单级别
+		public var MenuLevel:int = 0 ;//Context menu level
 		
 		var MaxLimit:int = 20;
 	
@@ -57,7 +57,7 @@
 		
 		public function ResetChildMenuButton():void
 		{
-			//子菜单的标题栏被去掉了，所以要调用下这个函数
+			//Submenu title bar was removed, so this function must be called
 			var splitLine:MovieClip = this.getChildByName( "splitLine" ) as MovieClip;
 			if( splitLine )
 			{

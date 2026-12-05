@@ -3,7 +3,7 @@ Created:2013/07
 Filename: DropItemHint
 file ext:as
 Author:hemu@snda
-Purpose:Tips系统 掉落拾取（其实是个按钮，并不是真正的Tip 延续习惯）
+Purpose: Tips System Drop Pickup (actually a button, not a real Tip; kept by convention)
 *********************************************************************/
 
 package UI_PickWidget.AS3
@@ -29,9 +29,9 @@ package UI_PickWidget.AS3
 		public var type:int=0;
 		public function DropItemHint()
 		{
-			//mc_hint.addEventListener(ButtonEvent.CLICK,ClickTip);//单击事件
+			//mc_hint.addEventListener(ButtonEvent.CLICK,ClickTip);// Click event
 			//mc_hint.addEventListener(ComponentEvent.STATE_CHANGE,stateChange);
-			//SetTipContent(1,"测试",2,"",2);
+			//SetTipContent(1,"Test",2,"",2);
 			mouseEnabled = false;
 		}
 		
@@ -53,7 +53,7 @@ package UI_PickWidget.AS3
 			type=quality;
 			var title_tf:TextField = mc_hint.getChildByName("tf_Pick_Text") as TextField;
 			title_tf.text =  str;
-			title_tf.autoSize=TextFieldAutoSize.LEFT;//自动向左对齐
+			title_tf.autoSize=TextFieldAutoSize.LEFT;//Auto left-align
 			title_tf.x=-(title_tf.width>>1);
 			title_tf.textColor = txColor;
 

@@ -36,7 +36,7 @@
 		{
 			super.configUI();
 			
-			SetWindowTitle("组队拍卖");
+			SetWindowTitle("Party Auction");
 			
 			price_acution_tf.textField.restrict="0-9";
 			btn_acution.addEventListener(MouseEvent.CLICK , clickBid , false , 0 , true );
@@ -95,7 +95,7 @@
 
 		}
 		
-		//待拍数
+		//Pending auction count
 		public function updateItemNum( num:String ):void
 		{
 			btn_acutionList.label = num;
@@ -104,12 +104,12 @@
 		public function test():void
 		{
 			var dat = new AuctionContralData  ;
-			dat.itemName = "印度神油";
+			dat.itemName = "Mystic Oil";
 			dat.itemIndex = 1;
 			dat.itemListNum = 9;
 
 			dat.numAcution = 4;
-			dat.nameAcution = "李大牛";
+			dat.nameAcution = "Li Daniu";
 			dat.maxPrice = 100000;
 			
 

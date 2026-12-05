@@ -17,10 +17,10 @@
 	public class SkillListPanel extends UIComponent
 	{
 		public var SkillListCloseBtn:Button;
-		//技能类型
+		//Skill type
 		public var SkillType:int;
 		public var SkillListTypeMc:MovieClip;
-		//技能列表
+		//Skill list
 		public var SkillScrollListMc:ScrollingList;
 		
 		override protected function configUI():void

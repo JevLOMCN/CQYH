@@ -12,7 +12,7 @@
 
 	import flash.external.ExternalInterface;
 
-	//这里用直接寻址，间接寻址有点怪问题
+	//Use direct addressing here; indirect addressing has weird issues
 	public class MyTipButton extends scaleform.clik.controls.RadioButton
 	{
 		[Inspectable(type = "String",name = "TabType")]
@@ -29,7 +29,7 @@
 			
 			//trace("====== MyTipButton configUI 2");
 			
-			//button的tips先停用
+			//Disable button tooltips for now
 			this.addEventListener( MouseEvent.ROLL_OVER, ShowTips);
 			this.addEventListener( MouseEvent.ROLL_OUT, HideTips);
 			

@@ -35,7 +35,7 @@
 		public var tile_24:MapTile;
 		public var tile_25:MapTile;
 		public var tile_26:MapTile;
-		private const maxTile:int=27;//地图最大元素
+		private const maxTile:int=27;//Max map elements
 		public var MapList:Array=[];
 		public var MapNodeList:Array=[];
 		public var showMapLevel:CheckBox;
@@ -78,7 +78,7 @@
 			showTips(showMapLevel.selected);
 		}
 		
-		//显示详细描述
+		//Show detailed description
 		private function showTips(bk:Boolean):void
 		{
 				var i:int=0;
@@ -90,7 +90,7 @@
 			   }
 		}
 		
-		//获取地图节点数据
+		//Get map node data
 		public function UCGetMapNode():Array
 		{
 			if(MapNodeList.length==0)

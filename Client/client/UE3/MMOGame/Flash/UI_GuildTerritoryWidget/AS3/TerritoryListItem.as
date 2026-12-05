@@ -23,12 +23,12 @@
 		{
 			super.configUI();
 			
-			// 这里一定要注意设置回调处理函数
+			// Be sure to set the callback handler here
 			setUpdateDataCallBack(updateItemData);
 			btn_ok.addEventListener(MouseEvent.CLICK,clickHandler);
 		}
 		
-		//点击进入属地
+		// Click to enter territory
 		private function clickHandler(evt:MouseEvent):void
 		{
 			ExternalInterface.call("ASEnterTerritory",Id);

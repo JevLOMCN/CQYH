@@ -2,32 +2,32 @@
 	
 	public class EquipSlotPropertyData extends Object
 	{
-		//当前等级
+		// Current level
 		public var CurLevel:int;
 		public var LevelDesc:String;
 		public var ShotDesc:String;
 		public var Quality:int;
-		//最高等级
+		// Max level
 		public var MaxLevel:int;
-		//图标文件路径
+		// Icon file path
 		public var IconPath:String;
-		//装备部位名称
+		// Equipment slot name
 		public var EquipSlotName:String;
-		//5个属性名
+		// 5 attribute names
 		public var EquipEnhanceProperty0_0:String;
 		public var EquipEnhanceProperty0_1:String;
 		public var EquipEnhanceProperty0_2:String;
 		public var EquipEnhanceProperty0_3:String;
 		public var EquipEnhanceProperty0_4:String;
-		//当前等级属性增强的数值
+		// Attribute boost values at current level
 		public var EquipEnhanceEffect_0_0:String;
 		public var EquipEnhanceEffect_0_1:String;
 		public var EquipEnhanceEffect_0_2:String;
 		public var EquipEnhanceEffect_0_3:String;
 		public var EquipEnhanceEffect_0_4:String;
-		//是否还可以升级
+		// Whether it can still be upgraded
 		public var CanEnhance:Boolean;
-		//下一级属性增强的数值
+		// Attribute boost values at next level
 		public var EquipEnhanceProperty1_0:String;
 		public var EquipEnhanceProperty1_1:String;
 		public var EquipEnhanceProperty1_2:String;
@@ -39,11 +39,11 @@
 		public var EquipEnhanceEffect_1_2:String;
 		public var EquipEnhanceEffect_1_3:String;
 		public var EquipEnhanceEffect_1_4:String;
-		//升到顶级的文字描述
+		// Text description at max level
 		public var EnhanceDesc:String;
-		//深渊币
+		// Abyss Coins
 		//public var MoneyCost_0:int;
-		//金币
+		// Gold
 		//public var MoneyCost_1:int;
 		
 		//public var MoneyType:int;

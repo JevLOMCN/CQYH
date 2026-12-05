@@ -41,14 +41,14 @@
 			clickTab0(null);
 			//GameDispathcher.getInstance().addEventListener(ParamEvent.STAGECHANGE,stageChangeHandler);
 			//test
-			//var data0:Object = { titleName:"金币兑换" , exchangeButtonText:"金币兑换" , cancelButtonText:"取消" , exchangeDescText:"1元宝=100金币"
-			//, moneyNameText0:"元宝" , moneyNameText1:"金币" };
+			//var data0:Object = { titleName:"Gold Exchange" , exchangeButtonText:"Gold Exchange" , cancelButtonText:"Cancel" , exchangeDescText:"1 Ingot = 100 Gold"
+			//, moneyNameText0:"Ingots" , moneyNameText1:"Gold" };
 			//SetPanelText( data0 );
 			
-			//var data1:Object = { curMoneyText0:"55元宝" , curMoneyText1:"1188金币" };
+			//var data1:Object = { curMoneyText0:"55 Ingots" , curMoneyText1:"1188 Gold" };
 			//UpdateCurMoney(data1);
 			
-			//UpdateShowLog( "您已兑换了13元宝\n您已兑换了31元宝" );
+			//UpdateShowLog( "You exchanged 13 Ingots\nYou exchanged 31 Ingots" );
 			
 		}
 		

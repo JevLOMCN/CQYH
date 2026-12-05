@@ -101,7 +101,7 @@
 		public function UCSetButtonState(bFollow:Boolean):void
 		{
 			_bFollow = bFollow;
-			btn_follow.label = _bFollow ? "标记":"取消标记";
+			btn_follow.label = _bFollow ? "Mark":"Unmark";
 		}
 		
 		public function UCCheckSettingItem(slotIndex:int):void

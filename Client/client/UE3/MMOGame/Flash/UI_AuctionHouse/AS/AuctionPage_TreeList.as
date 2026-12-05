@@ -101,19 +101,19 @@
 				var item:AuctionItemData = dat[i];
 				switch(item.ItemColor)
 				{
-				case 0: //白
+				case 0: // White
 					arr_wihte.push(item);
 					break;
-				case 1: //绿
+				case 1: // Green
 					arr_green.push(item);
 					break;
-				case 2: //蓝
+				case 2: // Blue
 					arr_blue.push(item);
 					break;
-				case 3: //紫
+				case 3: // Purple
 					arr_purple.push(item);
 					break;
-				case 4: //橙
+				case 4: // Orange
 					arr_orange.push(item);
 					break;
 				}

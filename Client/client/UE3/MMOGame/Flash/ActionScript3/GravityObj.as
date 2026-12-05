@@ -14,7 +14,7 @@
 		public var isEnable:Boolean = false;
 		public var isVisible:Boolean = false;		
 		
-		//单位厘米,秒
+		//Units: cm, seconds
 		public var sx:Number = 400;
 		public var sy:Number = 300;
 		public var sz:Number = 0;
@@ -57,7 +57,7 @@
 		public var alphaEnd:Number = 0.1;
 		public var alphaPow:Number = 1;
 
-		//内部使用
+		//Internal use only
 		public var alphaCur:Number = 1;
 		public var scaleCur:Number = 1;
 		public var curTime:Number = 0;
@@ -112,7 +112,7 @@
 			}
 			
 
-			//表现层
+			//Presentation layer
 			if (curTime<bombTime)
 			{
 				lv1 = Math.pow( curTime / bombTime ,  0.5);
@@ -127,7 +127,7 @@
 			}
 
 
-//			//物理层
+//			// Physics layer
 			var pt = Math.pow(curTime/durTime,dumping) - Math.pow(lastTime/durTime,dumping);
 			sx = sx + vx*0.02*pt;
 			sy = sy + vy*0.02*pt;

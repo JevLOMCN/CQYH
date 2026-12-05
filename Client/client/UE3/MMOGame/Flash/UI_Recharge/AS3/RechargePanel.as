@@ -32,7 +32,7 @@
 		{
 			ShowMode="BC";
 			super.configUI();
-			this.SetWindowTitle("点卡交易");
+			this.SetWindowTitle("Point Card Trade");
 			var i:int=0;
 			for(i=0;i<3;i++)
 			{
@@ -47,7 +47,7 @@
 			input.textField.restrict="0-9";
 			input.textField.maxChars=8;
 			tf_num.autoSize=TextFieldAutoSize.LEFT;
-			input.defaultText="自定义购买其他金额";
+			input.defaultText="Custom Purchase Amount";
 			tf_num.visible=false;
 			input.addEventListener(FocusEvent.FOCUS_IN,focusinHandler);
 			input.addEventListener(FocusEvent.FOCUS_OUT,focusoutHandler);
@@ -71,11 +71,11 @@
 			var sy:int=num-(60*ts);
 			if(sy>0)
 			{
-				tf_num.text="充值量："+ts+"小时"+sy+"分钟";
+				tf_num.text="Top-up Amount: "+ts+" hr"+sy+" min";
 			}
 			else
 			{
-				tf_num.text="充值量："+ts+"小时";
+				tf_num.text="Top-up Amount: "+ts+" hr";
 			}
 			
 			tf_num.visible=true;
@@ -136,7 +136,7 @@
 				rech.updateData(idx,dat);
 			}*/
 		}
-		//这个更新元宝，html的字符串
+		//Updates Ingots (HTML string)
 		public function UCupdateMoney(curYuanBao:int):void
 		{
 			var num:Number=curYuanBao/100;

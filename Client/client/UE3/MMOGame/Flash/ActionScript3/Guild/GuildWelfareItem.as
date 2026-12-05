@@ -1,5 +1,5 @@
 ﻿//
-// 家族福利
+// Guild Welfare
 //
 package ActionScript3.Guild
 {

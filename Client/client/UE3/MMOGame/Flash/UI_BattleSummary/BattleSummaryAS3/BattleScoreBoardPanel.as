@@ -24,7 +24,7 @@
 		public var BattleSummary_btn:Button;
 		//battle time
 		public var BattleTime_mc:MovieClip;
-		const TimeFrame:Number = 500;//时间侦听间隔
+		const TimeFrame:Number = 500;// Timer listener interval
 		var TimerCountDown:Timer = new Timer(TimeFrame);
 		var TotalTimeInMiniSec:uint = 0;
 		//public var testTeamID:int;
@@ -81,7 +81,7 @@
 		public function UCBeginTime( allTimeInSecond:uint )
 		{
 			if( IsInitTime ){
-				//正在倒计时
+				// Countdown in progress
 				TimerCountDown.removeEventListener(TimerEvent.TIMER, BattleTimeCountDownHandle);
 				TimerCountDown.stop();
 			}

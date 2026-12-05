@@ -58,7 +58,7 @@
 			//tips_item.tips_item_text.height = 50;
 			//tips_item.tips_item_text.wordWrap = true;
 			//tips_item.tips_item_text.autoSize = "left";
-			//tips_item.tips_item_text.text = "东方不败冲寒江湖\ndd\nd\nd\nd\nd\nd\nd\nd\nd\nover";
+			//tips_item.tips_item_text.text = "Dongfang Bubai roams the martial world\ndd\nd\nd\nd\nd\nd\nd\nd\nd\nover";
 			//tips_item.height = 100;
 			//tips_item.TipsBg.height = 100;
 			
@@ -66,10 +66,10 @@
 			//BattleStats_mc.gotoAndPlay(2);
 			//BattleStats_mc.textField.text = "333";
 			
-			//ScreenPopUpBoxMsgAOGMc.UCSetMsgInfo( 1, "获得技能", "牛逼技能", "0.TGA", "");
-			//ScreenPopUpBoxMsgAOGMc.UCSetMsgInfo( 2, "您已获得了", "主动技能槽解锁", "", "1键");
-			//ScreenPopUpBoxMsgAOGMc.UCSetMsgInfo( 3, "多重箭", "等级升到2级", "0.TGA", "");
-			//HintScene.ShowHintScene( "比奇省复活点激活",24);
+			//ScreenPopUpBoxMsgAOGMc.UCSetMsgInfo( 1, "Learned Skill", "Awesome Skill", "0.TGA", "");
+			//ScreenPopUpBoxMsgAOGMc.UCSetMsgInfo( 2, "You have obtained ", "Active Skill Slot Unlocked", "", "Key 1");
+			//ScreenPopUpBoxMsgAOGMc.UCSetMsgInfo( 3, "Multi-Shot", "Reached Level 2", "0.TGA", "");
+			//HintScene.ShowHintScene( "Bichon Province Respawn Point Activated",24);
 			
 			//UCLoadMovie("../UI_CharactorWidget/CharactorWidget.swf");
 			//UCLoadMovie("../UI_BagWidget/BagWidget.swf");

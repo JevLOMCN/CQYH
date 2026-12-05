@@ -18,7 +18,7 @@
 		override protected function configUI():void
 		{
 			super.configUI();
-			SetWindowTitle("提示");
+			SetWindowTitle("Notice");
 			ConfirmBtn.addEventListener(MouseEvent.CLICK,ClickOk);
 			CancelBtn.addEventListener(MouseEvent.CLICK,ClickCancel);
 		}

@@ -45,7 +45,7 @@
 				var obj:GuildActiveData=new GuildActiveData();
 				obj.ID=i;
 				obj.active_content="ddddddddd"+i;
-				obj.active_map="盟主"+i
+				obj.active_map="Alliance Leader"+i
 				obj.active_name="test"+i;
 				obj.active_state=i;
 				obj.active_timer="2010";

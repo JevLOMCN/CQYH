@@ -45,7 +45,7 @@
 			tf_Message.addEventListener(TextEventEx.LINK_MOUSE_OUT, onLinkOutCallBack);
 			tf_Message.styleSheet = new StyleSheet;
 			sb_Message.scrollTarget=tf_Message;
-/*			var Message:String="额鹅鹅鹅鹅鹅鹅鹅鹅\n鹅鹅鹅鹅鹅鹅鹅鹅\n鹅鹅鹅鹅鹅\n鹅鹅鹅鹅鹅鹅鹅鹅\n鹅鹅鹅鹅鹅鹅鹅鹅鹅\n鹅鹅鹅鹅鹅鹅\n鹅鹅鹅鹅鹅鹅鹅鹅鹅鹅\n鹅鹅鹅鹅鹅鹅鹅鹅鹅谔\n谔鹅鹅鹅鹅鹅鹅鹅鹅鹅鹅鹅鹅鹅鹅鹅\n额鹅鹅鹅鹅鹅鹅鹅鹅鹅鹅鹅鹅鹅鹅鹅鹅鹅\n鹅鹅鹅鹅鹅鹅鹅鹅\n鹅鹅鹅鹅鹅鹅鹅\n鹅鹅鹅鹅鹅鹅鹅鹅鹅鹅鹅鹅鹅\n鹅鹅鹅鹅鹅鹅鹅鹅鹅鹅鹅鹅鹅鹅鹅鹅鹅鹅鹅鹅鹅鹅\n鹅鹅鹅鹅鹅鹅鹅鹅鹅鹅鹅谔\n谔鹅鹅鹅鹅鹅鹅鹅鹅鹅鹅鹅鹅\n鹅鹅鹅谔谔鹅鹅鹅鹅鹅鹅鹅鹅鹅鹅\n鹅鹅鹅鹅鹅鹅鹅鹅鹅鹅\n鹅鹅鹅鹅谔谔鹅鹅鹅鹅\n鹅鹅鹅鹅鹅鹅鹅鹅鹅鹅鹅谔谔\n鹅鹅鹅鹅鹅鹅鹅鹅鹅鹅鹅鹅鹅鹅\n鹅鹅鹅鹅鹅鹅鹅鹅鹅鹅谔谔鹅\n鹅鹅鹅鹅鹅鹅鹅鹅鹅鹅鹅鹅鹅鹅额";
+/*			var Message:String="Multi-line placeholder message line 1\nline 2\nline 3\nline 4\nline 5\nline 6\nline 7\nline 8\nline 9\nline 10";
 			tf_Message.htmlText = Message;*/
 		}
 		
@@ -105,7 +105,7 @@
 		function onLinkOverCallBack(e:TextEventEx)
 		{
 			trace("+++++++++++onLinkOverCallBack");
-			var commandParameter:Array = e.text.split(",");//获取event:后面的内容的数组
+			var commandParameter:Array = e.text.split(",");//Get array of values following "event:"
 
 			ExternalInterface.call( "ASTrace", "ASLinkOverCallBack:" + commandParameter.toString());
 			ExternalInterface.call( "ASLinkOverCallBack", commandParameter);
@@ -114,7 +114,7 @@
 		function onLinkOutCallBack(e:TextEventEx)
 		{
 			trace("-----------onLinkOverCallBack");
-			var commandParameter:Array = e.text.split(",");//获取event:后面的内容的数组
+			var commandParameter:Array = e.text.split(",");//Get array of values following "event:"
 
 			ExternalInterface.call( "ASTrace", "ASLinkOutCallBack:" + commandParameter.toString());
 			ExternalInterface.call( "ASLinkOutCallBack", commandParameter);
@@ -125,7 +125,7 @@
 			trace("-----------onLinkCallBack");
 			if( (e is TextEventEx) )
 			{
-				var commandParameter:Array = e.text.split(",");//获取event:后面的内容的数组
+				var commandParameter:Array = e.text.split(",");//Get array of values following "event:"
 				var buttonIdx:int = (e as TextEventEx).buttonIdx;
 				ExternalInterface.call( "ASLinkCallBack" , commandParameter , buttonIdx );
 			}

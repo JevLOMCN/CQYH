@@ -31,7 +31,7 @@ package UI_ActivityWidget.ActivityAS3
 		override protected  function configUI():void 
 		{		
 			super.configUI();			
-			// 这里一定要注意设置回调处理函数
+			// Be sure to set the callback handler here
 			setUpdateDataCallBack( updateData );
 			visible = false;
 		}
@@ -72,13 +72,13 @@ package UI_ActivityWidget.ActivityAS3
 				if(data.bMyTeam)
 				{
 					TeamName_self.text = data.TeamName;
-					TeamLevel_self.text = String(data.TeamLevel) + "级";
+					TeamLevel_self.text = "Lv. " + String(data.TeamLevel);
 					MemberCount_self.text = String(data.MemberCount);
 				}
 				else
 				{
 					TeamName.text = data.TeamName;
-					TeamLevel.text = String(data.TeamLevel) + "级";
+					TeamLevel.text = "Lv. " + String(data.TeamLevel);
 					MemberCount.text = String(data.MemberCount);
 				}
 			}

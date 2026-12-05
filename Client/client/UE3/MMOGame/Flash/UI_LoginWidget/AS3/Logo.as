@@ -17,7 +17,7 @@
 		public function compontHandler():void
 		{
 			this.gotoAndStop(1);
-			this.dispatchEvent(new Event("LogoMovieEnd"));//动画播放完成
+			this.dispatchEvent(new Event("LogoMovieEnd"));//Animation playback complete
             //ExternalInterface.call( "LogoMovieEnd" );
 		}
 	}

@@ -21,7 +21,7 @@
 		public var ChannelArr:Array;
 		public function Chat_InputArea() 
 		{
-			ChannelArr=["广播","附近","公会","队伍","私聊","系统","提示","传音"];
+			ChannelArr=["Broadcast","Nearby","Guild","Party","Whisper","System","Notice","Horn"];
 			channelTxt.addEventListener(MouseEvent.MOUSE_OVER,overHandler);
 			channelTxt.addEventListener(MouseEvent.MOUSE_OUT,outHandler);
 			NewInput_mc.addEventListener(Event.CHANGE,changeHandler);
@@ -54,11 +54,11 @@
 		{
 			if(curChannel==0)
 			{
-				defaultTxt.text="每次发言需要消耗1000金币";
+				defaultTxt.text="Costs 1000 Gold per message";
 			}
 			else
 			{
-				defaultTxt.text="每次发言需要消耗一个千里传音";
+				defaultTxt.text="Costs 1 World Horn per message";
 			}
 		}
 		

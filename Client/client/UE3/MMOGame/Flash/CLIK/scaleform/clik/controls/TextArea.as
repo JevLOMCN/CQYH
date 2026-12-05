@@ -320,7 +320,7 @@ package scaleform.clik.controls {
                 if (parent != null) {
                     sb = parent.getChildByName(_scrollBarValue.toString()) as IScrollBar;
                 }
-				//trace("222:"+sb); by york, 这里是赋值
+				//trace("222:"+sb); by york, assignment here
                 if (sb == null) {
                     var classRef:Class = getDefinitionByName(_scrollBarValue.toString()) as Class;
                     if (classRef) { 

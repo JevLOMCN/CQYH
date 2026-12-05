@@ -25,7 +25,7 @@
 			clear();
 			stageChangeHandler(null);
 			limit_timer = null;			
-			//UCShowNewEvent(1,"测试点点滴滴");
+			//UCShowNewEvent(1,"Test event message");
 		}
 		
 		override protected function stageChangeHandler(evt:ParamEvent):void
@@ -41,7 +41,7 @@
 			{
 				content_mc.content_mc.gotoAndStop("taskend");
 				var txt:TextField=content_mc.content_mc.textField;
-				txt.text="紧急事件["+dat+"]完成";
+				txt.text="Urgent Event ["+dat+"] Complete";
 				txt.autoSize =TextFieldAutoSize.LEFT;
 				var hy:int=60+txt.textWidth;
 				_bg.width=hy+80;

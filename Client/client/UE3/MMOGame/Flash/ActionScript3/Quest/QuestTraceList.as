@@ -18,7 +18,7 @@
 		public var _traceScrollbar:MyScrollBar;
 		public var quest_trace_list:Array;
 		public var quest_trace_list_pos_y:int;
-		public var quest_trace_list_view_height:int;		// 列表的试图高度
+		public var quest_trace_list_view_height:int;		// Viewport height of the list
 		public var quest_trace_list_max_height:int;
 
 		override protected function configUI():void

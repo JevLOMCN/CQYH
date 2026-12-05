@@ -231,7 +231,7 @@
 			}
 			//if(tf_weight)
 			//{
-				//tf_weight.htmlText=data.weightString;//设置负重数据
+				//tf_weight.htmlText=data.weightString;// Set weight data
 			//}
 		}
 		
@@ -349,7 +349,7 @@
 		{
 			if (_sortTimeCounter <= 0)
 			{
-				SortButton_mc.label = "整理";
+				SortButton_mc.label = "Sort";
 				SortButton_mc.enabled = true;
 				_sortTimer.stop();
 			}

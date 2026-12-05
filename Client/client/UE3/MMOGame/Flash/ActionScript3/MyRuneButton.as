@@ -39,7 +39,7 @@
 		override protected function configUI():void 
 		{
 			var sActive:String;
-			//非基础数据 则必须New出来
+			//Non-primitive data must be instantiated with new
 			_ItemData = new ItemSlotData;
 
 			super.configUI();
@@ -58,7 +58,7 @@
 
 			
 
-			SetRuneIcon(2,"魂淡");
+			SetRuneIcon(2,"Soulfade");
 			//SetCurDur(2003,1,20,true);
 
 			trace("Rune 3==========================");
@@ -74,7 +74,7 @@
 			trace("SetRuneIcon=========================="+skillRuneID +sRune );
 			//RuneIconName = sName;
 			tF_runeName.text = sRune;
-			//先清一遍 上一次空图刷不出会导致LoaderContent为空
+			//Clear first; failing to load an empty image previously leaves LoaderContent null
 			//runeLoader_mc.unload();
 			//runeLoader_mc.visible = true;
 			//runeLoader_mc.source = RuneIconName+"1";
@@ -119,7 +119,7 @@
 		}
 
 
-		//激活按钮默认不显示 除非
+		//Activate button is hidden by default unless...
 		function OnThisHover()
 		{
 			if(  CurDur < DurMax )
@@ -131,7 +131,7 @@
 			{
 				btn_active.visible = false ;
 				tF_runeDuration.visible = true ;
-				//没法激活 或者不用激活
+				//Cannot be activated or does not need activation
 				//btn_active.enabled = false;
 			}
 
@@ -143,7 +143,7 @@
 				//ExternalInterface.call( "ASTrace", "Set runeLoader_mc IMG Up Source::  "+runeLoader_mc.source );
 			}
       		//ExternalInterface.call("ASTrace", "============== Mouse RollOver" + this + " -> " + Extensions.getMouseTopMostEntity() + " ==== " + targSlot );			
-			ExternalInterface.call("ASShowTips_RuneButton", this );//代码里把tips.visible设true	
+			ExternalInterface.call("ASShowTips_RuneButton", this );//Set tips.visible = true in code	
 			
 			//ExternalInterface.call( "ShowTips",7,ActiveId,this );
 			//OnHover();
@@ -194,7 +194,7 @@
 				//ExternalInterface.call( "ASTrace", "Set runeLoader_mc IMG MouseUp Source::  "+runeLoader_mc.source );
 			//}
 			trace("EquipRune()::"+RuneSlot);
-			//还需要在UnrealScript中设置ItemSlot
+			//Also need to set ItemSlot in UnrealScript
 			ExternalInterface.call("ASEquipRune",RuneSlot);
 		}
 	}

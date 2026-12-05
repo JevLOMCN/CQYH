@@ -107,13 +107,13 @@
 				{
 					
 					dat.AuctionID = i;
-					dat.ItemName = "神奇的道具" + i.toString();
+					dat.ItemName = "Magic Item" + i.toString();
 					dat.ItemLevel = i;
 					dat.FixedPrice = 0;
 					dat.CurrentAuctionPrice = (i - 1) % 8;
 					dat.ItemData = new ItemSlotData();
-					dat.Seller = "卖家姓名八个字八个字卖家姓名八个字八个字" + i.toString();
-					dat.Buyer = "当前出价" + dat.BuyerID.toString();
+					dat.Seller = "Seller Name Test Very Long Name" + i.toString();
+					dat.Buyer = "Current Bid" + dat.BuyerID.toString();
 					dat.IsAuction = true;
 					dat.IsMyAuction = true;
 				}
@@ -121,13 +121,13 @@
 				{
 					
 					dat.AuctionID = i;
-					dat.ItemName = "神奇的道具" + i.toString();
+					dat.ItemName = "Magic Item" + i.toString();
 					dat.ItemLevel = i;
 					dat.FixedPrice = i;
 					dat.CurrentAuctionPrice = (i - 1) % 8;
 					dat.ItemData = new ItemSlotData();
-					dat.Seller = "卖家姓名八个字八个字" + i.toString();
-					dat.Buyer = "当前出价当前出价当前出价当前出价" + dat.BuyerID.toString();
+					dat.Seller = "Seller Name Test Long" + i.toString();
+					dat.Buyer = "Current Bid Current Bid Test" + dat.BuyerID.toString();
 					dat.IsAuction = false;
 					dat.IsMyAuction = false;
 					dat.CurrentTabPage = 2;
@@ -142,19 +142,19 @@
 				switch(dat.ItemColor)
 				{
 				case 0:
-					dat.ItemName = "<font color='#F2FBFF'>白品</font>";
+					dat.ItemName = "<font color='#F2FBFF'>White</font>";
 					break;
 				case 1:
-					dat.ItemName = "<font color='#1EFF00'>绿品</font>";
+					dat.ItemName = "<font color='#1EFF00'>Green</font>";
 					break;
 				case 2:
-					dat.ItemName = "<font color='#0070DD'>蓝品</font>";
+					dat.ItemName = "<font color='#0070DD'>Blue</font>";
 					break;
 				case 3:
-					dat.ItemName = "<font color='#A335EE'>紫品</font>";
+					dat.ItemName = "<font color='#A335EE'>Purple</font>";
 					break;
 				case 4:
-					dat.ItemName = "<font color='#FF8000'>橙品</font>";
+					dat.ItemName = "<font color='#FF8000'>Orange</font>";
 					break;
 				}
 				
@@ -233,18 +233,18 @@
 			{
 			case C_Header_PriceCurrent_Int:
 				if(_needUpdateHeadText){
-					(_price.parent.getChildByName("tf_price") as TextField).text = "价格(竞拍价)";
+					(_price.parent.getChildByName("tf_price") as TextField).text = "Price (Bid)";
 				}
 				_auction_Type = C_Header_PriceCurrent_Int;
 				break;
 			case C_Header_PriceFixed_Int:
 				if(_needUpdateHeadText){
-					(_price.parent.getChildByName("tf_price") as TextField).text = "价格(一口价)";
+					(_price.parent.getChildByName("tf_price") as TextField).text = "Price (Buyout)";
 				}
 				_auction_Type = C_Header_PriceFixed_Int;
 				break;
 			default:
-				//_price_Label = "价格"
+				//_price_Label = "Price"
 				//_auction_Type = C_Header_Price;
 				_price.selected = false;
 				break;
@@ -344,7 +344,7 @@
 		
 		function sortItem(a:AuctionItemData, b:AuctionItemData):Number
 		{
-			// 品质
+			// Quality
 			if(a.ItemColor > b.ItemColor)
 			{
 				return -1;
@@ -355,7 +355,7 @@
 				return 1;
 			}
 			
-			// 类型
+			// Type
 			if(a.AuctionMainType > b.AuctionMainType)
 			{
 				return -1;
@@ -366,7 +366,7 @@
 				return 1;
 			}
 			
-			// 子类型
+			// Subtype
 			if(a.AuctionSubType > b.AuctionSubType)
 			{
 				return -1;
@@ -377,7 +377,7 @@
 				return 1;
 			}
 				
-			// 等级
+			// Level
 			if(a.ItemLevel > b.ItemLevel)
 			{
 				return -1;
@@ -404,7 +404,7 @@
 		
 		function sortItemDescending(a:AuctionItemData, b:AuctionItemData):Number
 		{
-			// 品质
+			// Quality
 			if(a.ItemColor > b.ItemColor)
 			{
 				return 1;
@@ -415,7 +415,7 @@
 				return -1;
 			}
 			
-			// 类型
+			// Type
 			if(a.AuctionMainType > b.AuctionMainType)
 			{
 				return 1;
@@ -426,7 +426,7 @@
 				return -1;
 			}
 			
-			// 子类型
+			// Subtype
 			if(a.AuctionSubType > b.AuctionSubType)
 			{
 				return 1;
@@ -437,7 +437,7 @@
 				return -1;
 			}
 				
-			// 等级
+			// Level
 			if(a.ItemLevel > b.ItemLevel)
 			{
 				return 1;

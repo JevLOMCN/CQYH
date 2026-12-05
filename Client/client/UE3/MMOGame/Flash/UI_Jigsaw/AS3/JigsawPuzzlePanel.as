@@ -63,7 +63,7 @@
 		{
 		//	ShowMode = ConfigConstants.PANEL_SHOW_MODE_BC;
 			super.configUI();
-			SetWindowTitle("拼图");
+			SetWindowTitle("Puzzle");
 			
 			dragPart_mc.visible = dragPart_mc.mouseChildren = dragPart_mc.mouseEnabled = false;
 			
@@ -82,7 +82,7 @@
 				radioBtn_part_2.addEventListener(MouseEvent.MOUSE_DOWN, onStartDragPart2);
 				radioBtn_part_3.addEventListener(MouseEvent.MOUSE_DOWN, onStartDragPart3);
 				radioBtn_part_4.addEventListener(MouseEvent.MOUSE_DOWN, onStartDragPart4);
-				txt_Hint.text = "可以拖拽选项进行对比";
+				txt_Hint.text = "Drag options to compare";
 			}
 			
 			radioBtn_part_1.addEventListener(ButtonEvent.CLICK, onSelectAnswerPart1);
@@ -201,7 +201,7 @@
 		public function UCSetJigsawCountingDown(leftSecond:int):void
 		{
 			_leftSecond = leftSecond;
-			txt_time_left.text = _leftSecond.toString() + "秒";
+			txt_time_left.text = _leftSecond.toString() + "s";
 			_countDownTimer.reset();
 			_countDownTimer.start();
 		}
@@ -221,7 +221,7 @@
 		private function onCountDown(evt:TimerEvent):void
 		{
 			--_leftSecond;
-			txt_time_left.text = _leftSecond.toString() + "秒";
+			txt_time_left.text = _leftSecond.toString() + "s";
 			if(_leftSecond<= 0)
 			{
 				_countDownTimer.stop();

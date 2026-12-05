@@ -32,7 +32,7 @@
 			//this.addEventListener(MouseEvent.ROLL_OUT, onRollOutListItem);
 			//this.addEventListener(MouseEvent.MOUSE_DOWN, onMouseDownListItem);
 			//this.addEventListener(MouseEvent.MOUSE_UP, onMouseUpListItem);
-			// 这里一定要注意设置回调处理函数
+			// Be sure to set the callback handler here
 			setUpdateDataCallBack(updateData);
 		}
 

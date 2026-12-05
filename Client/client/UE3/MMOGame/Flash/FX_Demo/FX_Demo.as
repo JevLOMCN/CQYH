@@ -42,7 +42,7 @@ stage.addEventListener(Event.ENTER_FRAME, onPreRender)
 //var g_time:Number;
 
 
-// 添加测试用的Firework
+// Add test Firework
 var testFx:MainPlus = new ActionScript3.FX.Firework.MainPlus();
 this.addChild(testFx);
 

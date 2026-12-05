@@ -51,8 +51,8 @@
 				listItem.SingleData1.CanDrag = false;
 				listItem.SingleData1.IsDisabled = ( i <= 2 );
 				
-				listItem.SingleData1.SkillName = "测试技能"+itemIdx
-				listItem.SingleData1.SkillRequire = listItem.SingleData1.IsDisabled ? "未学会" : "已学会";
+				listItem.SingleData1.SkillName = "Test Skill"+itemIdx
+				listItem.SingleData1.SkillRequire = listItem.SingleData1.IsDisabled ? "Not Learned" : "Learned";
 				
 				listItem.SingleData1.SkillID = itemIdx + 1000;
 				listItem.SingleData1.SkillIconName = (itemIdx + i)%2 + ".tga";
@@ -64,8 +64,8 @@
 				listItem.SingleData2.CanDrag = false;
 				listItem.SingleData2.IsDisabled = ( i <= 2 );
 				
-				listItem.SingleData2.SkillName = "测试技能"+itemIdx
-				listItem.SingleData2.SkillRequire = listItem.SingleData1.IsDisabled ? "未学会" : "已学会";
+				listItem.SingleData2.SkillName = "Test Skill"+itemIdx
+				listItem.SingleData2.SkillRequire = listItem.SingleData1.IsDisabled ? "Not Learned" : "Learned";
 				
 				listItem.SingleData2.SkillID = itemIdx + 1000;
 				listItem.SingleData2.SkillIconName = (itemIdx + i)%2 + ".tga";
@@ -77,8 +77,8 @@
 				listItem.SingleData3.CanDrag = true;
 				listItem.SingleData3.IsDisabled = ( i <= 2 );
 				
-				listItem.SingleData3.SkillName = "测试技能"+itemIdx
-				listItem.SingleData3.SkillRequire = listItem.SingleData1.IsDisabled ? "未学会" : "已学会";
+				listItem.SingleData3.SkillName = "Test Skill"+itemIdx
+				listItem.SingleData3.SkillRequire = listItem.SingleData1.IsDisabled ? "Not Learned" : "Learned";
 				
 				listItem.SingleData3.SkillID = itemIdx + 1000;
 				listItem.SingleData3.SkillIconName = (itemIdx + i)%2 + ".tga";
@@ -90,8 +90,8 @@
 				listItem.SingleData4.CanDrag = true;
 				listItem.SingleData4.IsDisabled = ( i <= 2 );
 				
-				listItem.SingleData4.SkillName = "测试技能"+itemIdx
-				listItem.SingleData4.SkillRequire = listItem.SingleData1.IsDisabled ? "未学会" : "已学会";
+				listItem.SingleData4.SkillName = "Test Skill"+itemIdx
+				listItem.SingleData4.SkillRequire = listItem.SingleData1.IsDisabled ? "Not Learned" : "Learned";
 				
 				listItem.SingleData4.SkillID = itemIdx + 1000;
 				listItem.SingleData4.SkillIconName = (itemIdx + i)%2 + ".tga";
@@ -109,8 +109,8 @@
 			lastListItem.SingleData4.CanDrag = false;
 			lastListItem.SingleData4.IsDisabled = false;
 			
-			lastListItem.SingleData4.SkillName = "测试技能多"+itemIdx;
-			lastListItem.SingleData4.SkillRequire = "未学会"+itemIdx;
+			lastListItem.SingleData4.SkillName = "Test Skill Extra"+itemIdx;
+			lastListItem.SingleData4.SkillRequire = "Not Learned"+itemIdx;
 			
 			lastListItem.SingleData4.SkillID = 233232;
 			lastListItem.SingleData4.SkillIconName = itemIdx%2 + ".tga";

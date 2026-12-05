@@ -44,7 +44,7 @@
 		override protected function configUI():void
 		{
 			super.configUI();
-			offsetY= 3;//两行文字缩进像素值
+			offsetY= 3;//Pixel indentation for two-line text
 			VisibleTypeLast=0;
 			HP_mc.visible = false;
 			typeicon_mc.visible= false;
@@ -73,11 +73,11 @@
 
 			//SetHpInfo(this,50,100,2, 1);
 
-			//SetTxtInfo(this,"[铁匠]","一个名字","[大Boss]","斧头帮","千人斩");
+			//SetTxtInfo(this,"[Blacksmith]","A Name","[Grand Boss]","Axe Gang","Thousand Slayer");
 
-			//SetStallTxtInfo(this,"xx的摊"," 欢迎惠顾");
+			//SetStallTxtInfo(this,"xx's Stall"," Welcome!");
 
-			//SetPlayerTxt(this,300,0,"大大dsdsdsdsddddd大大","无敌战士","万人斩","dfdg","");
+			//SetPlayerTxt(this,300,0,"Big dsdsdsdsddddd Big","Invincible Warrior","Ten-Thousand Slayer","dfdg","");
 			//setShabake(this,true);
 			//this.setVipStatus(this,1);
 			//this.setEnemy(this,true);
@@ -85,7 +85,7 @@
 			//SetStallTxtInfo(this,"tanming","gagaga");
 			//SetBubbleTextEx(this,"hello");
 			//SetIconInfo(this,"2.tga","1.png");
-			//SetNpcTxt(this, 3,true,"王药师","药店","","#fffff");
+			//SetNpcTxt(this, 3,true,"Apothecary Wang","Potion Shop","","#fffff");
 		}
 		
 		private function overHandler(evt:MouseEvent):void
@@ -149,7 +149,7 @@
 				btn_Selected.visible = false;
 			}
 		}
-        //设置公会沙巴克领导
+        //Set Sabuk guild leader
 		public function SetGuildLeader(ThisObj:Object, playName:String, GuildName:String, bl:Boolean):void
 		{
 			if(bl==true)
@@ -556,11 +556,11 @@
 			}
 			else if (MonsterType==6)
 			{
-				Frame = "Monster4";//精英
+				Frame = "Monster4";//Elite
 			}
 			else if (MonsterType==7)
 			{
-				Frame = "Monster5";//稀有
+				Frame = "Monster5";//Rare
 			}
 			else if (MonsterType==8)
 			{
@@ -709,7 +709,7 @@
 				Visible = true;
 			}
 			if(VisibleType==2)
-			{//约定不显示其他玩家文本
+			{//By convention, do not show other players text
 				isTxt=false;
 			}
 			if (HpMax<Hp)
@@ -783,17 +783,17 @@
 
 		public function UpdateDisplay():void
 		{
-			//血条位置
+			//HP bar position
 			var y :int= HP_mc.y - HP_mc.getHeight() - offsetY -2;
 			//trace(y);
-			//摆摊显示
+			//Stall display
 			if (stall_mc.visible)
 			{
 				y = stall_mc.y;// - stall_mc.height;
 			}
-			//各种文字显示
+			//Various text displays
 			var mc:Array = [mc_Npc_Status,mc_Name,mc_Monster_Status,mc_Guild,mc_Title];
-			//叠加hint
+			//Stacked hint
 			for (var i=0; i<mc.length; i++)
 			{
 				if (mc[i].visible)
@@ -818,13 +818,13 @@
 			{
 				mc_shabake.y=mc_Guild.y-28;
 			}
-			//title显示
+			//Title display
 			if(TitleLoader_mc.visible)
 			{
 				y -= 30;
 				TitleLoader_mc.y = y;
 			}
-			//图标显示
+			//Icon display
 			if(mc_NpctypeIcon.visible)
 			{
 				mc_NpctypeIcon.y=y+15;
@@ -846,7 +846,7 @@
 				    y = y - typeicon_mc.height;
 				}
 			}
-			//泡泡显示
+			//Bubble display
 			chatbubble_mc.y = y;
 		}
 

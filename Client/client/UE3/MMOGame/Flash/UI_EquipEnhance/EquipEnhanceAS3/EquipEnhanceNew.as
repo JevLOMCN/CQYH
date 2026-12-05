@@ -20,7 +20,7 @@
 				//showPanel_mc.configUI();
 			}
 			//btn_close.addEventListener( ButtonEvent.CLICK, Close );
-			//SetWindowTitle("强化");
+			//SetWindowTitle("Enhance");
 			ExternalInterface.call( "ASRegisterEquipSlotEnhance", this );
 		}
 		

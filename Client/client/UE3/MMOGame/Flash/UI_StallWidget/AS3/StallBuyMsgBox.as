@@ -54,7 +54,7 @@
 			
 			yesButton_mc.addEventListener(ButtonEvent.CLICK, StallBuyYes);
 			noButton_mc.addEventListener(ButtonEvent.CLICK, StallBuyNo);
-			SetWindowTitle("购买物品");
+			SetWindowTitle("Buy Item");
 			this.visible = false;
 		}
 		
@@ -186,12 +186,12 @@
 				if(total >= HUNDRED_MILLION_YI)
 				{
 					res += Math.floor(total / HUNDRED_MILLION_YI ).toString();
-					res += "亿";
+					res += "00M";
 				}
 				if(total % HUNDRED_MILLION_YI >= TEN_THOUSAND_WAN)
 				{
 					res += Math.floor(total % HUNDRED_MILLION_YI / TEN_THOUSAND_WAN ).toString();
-					res += "万";
+					res += "0k";
 				}
 			}
 			

@@ -1,5 +1,5 @@
 ﻿//
-// 家族属地
+// Guild Territory
 //
 package ActionScript3.Guild
 {
@@ -40,9 +40,9 @@ package ActionScript3.Guild
 		//public var guild_prosperity_tf:TextField;
 		
 		public var guild_territory_list_mc:ScrollingList;
-		public var guild_upgrade_cancel_bt_mc:Button;//取消升级
+		public var guild_upgrade_cancel_bt_mc:Button;//Cancel upgrade
 		
-		public var guild_contribute_bt_mc:Button;//资源捐献
+		public var guild_contribute_bt_mc:Button;//Resource donation
 		public var guild_territory_contribute_mc:MovieClip;
 		
 		public var guild_upgrade_data:Object;
@@ -63,11 +63,11 @@ package ActionScript3.Guild
 		{
 			super.configUI();
 			
-			guild_money_mc.guild_res_name_tf.text = "资金";
-			guild_herb_mc.guild_res_name_tf.text = "粮食";
-			guild_wood_mc.guild_res_name_tf.text = "木材";
-			guild_crystal_mc.guild_res_name_tf.text = "石料";
-			guild_silver_mc.guild_res_name_tf.text = "铁矿";
+			guild_money_mc.guild_res_name_tf.text = "Funds";
+			guild_herb_mc.guild_res_name_tf.text = "Food";
+			guild_wood_mc.guild_res_name_tf.text = "Wood";
+			guild_crystal_mc.guild_res_name_tf.text = "Stone";
+			guild_silver_mc.guild_res_name_tf.text = "Iron Ore";
 			guild_territory_list_mc.selectedIndex = 0;
 			guild_territory_list_mc.addEventListener(ListEvent.INDEX_CHANGE, onListItemChange, false, 0, true);
 			guild_territory_list_mc.addEventListener(ListEvent.ITEM_CLICK, onListItemClick, false, 0, true);
@@ -79,10 +79,10 @@ package ActionScript3.Guild
 			guild_territory_contribute_mc.visible = false;
 			guild_contribute_bt_mc.visible= false;
 			
-			guild_con_type_list.push("粮食");
-			guild_con_type_list.push("木材");
-			guild_con_type_list.push("石料");
-			guild_con_type_list.push("铁矿");
+			guild_con_type_list.push("Food");
+			guild_con_type_list.push("Wood");
+			guild_con_type_list.push("Stone");
+			guild_con_type_list.push("Iron Ore");
 		}
 		
 		public function onListItemChange( event:ListEvent ):void

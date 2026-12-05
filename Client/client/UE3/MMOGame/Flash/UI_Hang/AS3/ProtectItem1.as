@@ -37,17 +37,17 @@
 			checkBox.selected=dat.isSelect;
 			txt_num.text=dat.num.toString();
 			txt_timer.text=dat.timer.toString();
-			id=dat.id;//绑定道具id
+			id=dat.id;// Bound item ID
 		}
 		public function setCheckBoxTxt(bl:Boolean=false):void
 		{
 			if(bl)
 			{
-				checkBox.label="魔法药";
+				checkBox.label="MP Potion";
 			}
 			else
 			{
-				checkBox.label="体力药";
+				checkBox.label="HP Potion";
 			}
 		}
 	}

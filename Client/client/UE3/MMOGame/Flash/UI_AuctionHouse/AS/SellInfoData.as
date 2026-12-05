@@ -10,19 +10,19 @@ package UI_AuctionHouse.AS {
 		//public var SlotID:int = -1;
 		public var ItemName:String = "";	
 		
-		public var AuctionTime:int;	// 拍卖时间	
+		public var AuctionTime:int;	// Auction duration	
 		
-		public var ActionTotalPrice:int; // 竞标总价
-		public var ActionUnitPrice:int; // 竞标单价		
-		public var TotalFixedPrice:int; // 一口总价
-		public var ManagePrice:int; // 保管费
-		public var DefaultPrice:int; // 默认价格
+		public var ActionTotalPrice:int; // Total bid price
+		public var ActionUnitPrice:int; // Unit bid price		
+		public var TotalFixedPrice:int; // Total buyout price
+		public var ManagePrice:int; // Listing fee
+		public var DefaultPrice:int; // Default price
 		
-		public var ManageInfo:String = ""; // 保管信息提示
-		public var TaxInfo:String = ""; // 税费提示
+		public var ManageInfo:String = ""; // Listing fee notice
+		public var TaxInfo:String = ""; // Tax notice
 		
-		//public var CurrentPlayerMoney:int; // 玩家当前金钱
+		//public var CurrentPlayerMoney:int; // Player current gold
 		
-		public var ShowUnitPrice:Boolean; // 显示单价
+		public var ShowUnitPrice:Boolean; // Show unit price
 	};
 }

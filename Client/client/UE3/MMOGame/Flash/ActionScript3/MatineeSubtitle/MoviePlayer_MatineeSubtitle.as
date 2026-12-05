@@ -16,7 +16,7 @@
 			
 			super.configUI();
 			
-			//UCUpdateSubtitle("<font color='#ffee00'>在经历了一系列的战争之后，世界开始弥漫着血惺大雾……</font>");
+			//UCUpdateSubtitle("<font color='#ffee00'>After a series of wars, a blood-red mist began to shroud the world...</font>");
 		}
 		
 		public function UCUpdateSubtitle(str:String)

@@ -14,8 +14,8 @@
 	
 	public class SkillSettingShortcutPanel extends UIComponent
 	{
-		private const KEY_NAME_MOUSE_LEFT:String = "左";
-		private const KEY_NAME_MOUSE_RIGHT:String = "右";
+		private const KEY_NAME_MOUSE_LEFT:String = "L";
+		private const KEY_NAME_MOUSE_RIGHT:String = "R";
 		//for panel position;
 		private const TYPE_INDEX_NORMAL:Array = [2,3,4,5,0,1];
 		private const TYPE_INDEX_SPECIAL:Array = [1,2,3,4,5,0];
@@ -23,10 +23,10 @@
 		private const PANEL_INIT_OFFSET_Y:Number = -380;
 		private const OFFSET_X:Number = 50;
 		private const OFFSET_Y:Number = -1.5;
-		//技能类型
+		//Skill type
 		public var SkillType:int;
 		public var SkillListTypeMc:MovieClip;
-		//技能列表
+		//Skill list
 		public var SkillScrollListMc:ScrollingList;
 		public var SkillListCloseBtn:Button;
 		
@@ -70,7 +70,7 @@
 				skillItemData.IsNew = ( i == 2 || i == 5);
 				skillItemData.IsRecommend = ( i == 4 );
 				skillItemData.IsCurrent = ( i == 3 );
-				skillItemData.SkillName = "技能" + i;
+				skillItemData.SkillName = "Skill" + i;
 				skillItemData.SkillLv = i;
 				skillItemData.SkillRequireLv = i*2;
 				skillItemData.IsDisabled = ( i > 4 );

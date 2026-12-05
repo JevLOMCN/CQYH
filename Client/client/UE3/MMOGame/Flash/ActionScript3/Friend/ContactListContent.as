@@ -32,7 +32,7 @@
 	import scaleform.gfx.TextEventEx;
 	import scaleform.clik.controls.TextInput;
 
-	//这个类是好友的实体
+	//This class represents a friend entity
 	public class ContactListContent extends UIComponent
 	{
 		public var textInput_signature:TextInput;
@@ -40,7 +40,7 @@
 		public var scrollBar:CustomScrollBar;
 		public var ContactListRender:RadioButton;
 
-		//默认好友组
+		//Default friend group
 		public var ContactListTitle:Button;
 		
 		public var ContactStatusButton:Button;
@@ -69,11 +69,11 @@
 		var _FriendContentHeight:int = 0;
 		
 		//public var _FriendContent:MovieClip;
-		//黑名单
+		//Blacklist
 		var _BlackListContent:BlackListContent;
-		//仇人
+		//Enemies
 		var _EnemyListContent:EnemyListContent;
-		//最近联系人
+		//Recent contacts
 		var _nearContactListContent:NearContactListContent;
 
 		var MaskLevel:Sprite;
@@ -106,7 +106,7 @@
 				MyFriendStatus = parent.getChildByName("MyFriendStatus") as UIComponent;
 			}
 
-			//好友-空容器
+			//Friends - empty container
 			if (! _FriendContent)
 			{
 				_FriendContent = new FriendListContent  ;
@@ -152,7 +152,7 @@
 			}
 			if (textInput_search)
 			{
-				textInput_search.addEventListener("inputcopy",inputCopyHandler);// 监听上层使用了复制粘贴的功能
+				textInput_search.addEventListener("inputcopy",inputCopyHandler);// Listen for copy/paste from upper layer
 				textInput_search.addEventListener( Event.CHANGE , ChangeSearch );
 				textInput_search.addEventListener(FocusEvent.FOCUS_OUT, FocusOutSearch );
 				textInput_search.addEventListener(FocusEvent.FOCUS_IN, FocusInSearch );
@@ -188,7 +188,7 @@
 				KillInfo_tf.styleSheet = new StyleSheet;
 			}
 
-			//生成遮罩层
+			//Create mask layer
 				MaskLevel = new Sprite();
 				MaskLevel.x = ContactListStatic.frameBg.x;
 				MaskLevel.y = ContactListStatic.frameBg.y;
@@ -199,8 +199,8 @@
 				addChild(MaskLevel);
 
 			//test
-			SetPanelText( {defaultSearchText:"请输入",defaultSignTxt:"请输入签名"} );
-			//UpdateKillInfo( "<a href='event:,3,10140141,337A71,1,0,C00,C00,0,1,F03,2A3,1HA1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,E0'><u><font color='#A335EE' size='13'>&lt;学徒小刀&gt;</font></u></a>" );
+			SetPanelText( {defaultSearchText:"Please enter",defaultSignTxt:"Enter signature"} );
+			//UpdateKillInfo( "<a href='event:,3,10140141,337A71,1,0,C00,C00,0,1,F03,2A3,1HA1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,E0'><u><font color='#A335EE' size='13'>&lt;Apprentice Dagger&gt;</font></u></a>" );
 			ChangeStatus(1);
 			this.addEventListener(MouseEvent.MOUSE_WHEEL,wheelHandler);
 		}
@@ -539,13 +539,13 @@
 		
 		private function onLinkOverCallBack(e:TextEventEx):void
 		{
-			var commandParameter:Array = e.text.split(",");//获取event:后面的内容的数组
+			var commandParameter:Array = e.text.split(",");//Get array of values following "event:"
 			ExternalInterface.call( "ASLinkOverCallBack", commandParameter);
 		}
 
 		private function onLinkOutCallBack(e:TextEventEx):void
 		{
-			var commandParameter:Array = e.text.split(",");//获取event:后面的内容的数组
+			var commandParameter:Array = e.text.split(",");//Get array of values following "event:"
 			ExternalInterface.call( "ASLinkOutCallBack", commandParameter);
 		}
 
@@ -553,7 +553,7 @@
 		{
 			if( (e is TextEventEx) )
 			{
-				var commandParameter:Array = e.text.split(",");//获取event:后面的内容的数组
+				var commandParameter:Array = e.text.split(",");//Get array of values following "event:"
 				var buttonIdx:int = (e as TextEventEx).buttonIdx;
 				ExternalInterface.call( "ASLinkCallBack" , commandParameter , buttonIdx );
 			}

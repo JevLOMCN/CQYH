@@ -5,11 +5,11 @@ package UI_GoldStore.AS {
 	
 	public class SellInfoData extends Object
 	{
-		public var sell_UnitPrice:int; //单价
-		public var sell_Number:int; //寄售数量
-		public var sell_TotalPrice:int; //总点券
-		public var sell_Tax:int; //税
-		public var sell_endPrice:int;//收款价格
-		public var sell_Time:int;//时间
+		public var sell_UnitPrice:int; //Unit price
+		public var sell_Number:int; //Listed quantity
+		public var sell_TotalPrice:int; //Total Points
+		public var sell_Tax:int; //Tax
+		public var sell_endPrice:int;//Net proceeds
+		public var sell_Time:int;//Time
 	};
 }

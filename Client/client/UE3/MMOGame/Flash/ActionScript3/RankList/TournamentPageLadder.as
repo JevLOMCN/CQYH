@@ -12,7 +12,7 @@
 		override protected function configUI():void
 		{
 			super.configUI();
-			(tabTitle.getChildByName("tf_dec") as TextField).text="天梯积分";
+			(tabTitle.getChildByName("tf_dec") as TextField).text="Ladder Points";
 		}
 		
 		public function UpdateTournamentListData( data:Array ):void

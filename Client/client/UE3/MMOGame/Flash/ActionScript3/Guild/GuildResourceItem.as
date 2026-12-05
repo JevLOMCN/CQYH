@@ -1,5 +1,5 @@
 ﻿//
-// 家族资源项
+// Guild Resource Item
 //
 package ActionScript3.Guild
 {

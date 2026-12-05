@@ -28,7 +28,7 @@
 		{
 			// TODO Auto Generated method stub
 			super.configUI();
-			//增加赋值回调
+			// Add data-assignment callback
 			if (this && this.updateDataCallBack == null)
 			{
 				this.updateDataCallBack = updateData;

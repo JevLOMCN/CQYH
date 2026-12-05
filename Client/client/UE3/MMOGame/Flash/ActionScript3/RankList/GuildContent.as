@@ -38,12 +38,12 @@
 		public var range1_radio_mc:RadioButton;
 		public var range2_radio_mc:RadioButton;
 		public var range3_radio_mc:RadioButton;
-		//树节点类型
-		public const SUBNODE:int = 0;                                   	//子节点
-		public const PARENTNODE_EX:int = 1;							//可展开的父节点
-		public const PARENTNODE:int = 2;								//不可展开的父节点
+		//Tree node type
+		public const SUBNODE:int = 0;                                   	//Child node
+		public const PARENTNODE_EX:int = 1;							//Expandable parent node
+		public const PARENTNODE:int = 2;								//Non-expandable parent node
 		
-		public var IsShowRank:Boolean=false;//是否显示排名
+		public var IsShowRank:Boolean=false;//Whether to display rank
 		
 		override protected function configUI():void
 		{
@@ -175,7 +175,7 @@
 					
 			var maxPage:int = data.MaxPage;
 			var range0:Boolean,range1:Boolean ,range2:Boolean ,range3:Boolean , range4:Boolean , range5:Boolean = false;
-			//更新rangeRadiobtn
+			//Update rangeRadiobtn
 			if(maxPage > 15)
 			{
 				range0 = range1 = range2 = range3 = range4 = range5 = true;
@@ -287,7 +287,7 @@
 				fbnMarkData.type = SUBNODE;
 				fbnMarkData.deepth =1;
 				fbnMarkData.visible = true;
-				fbnMarkData.label = "副本名字" + idx;
+				fbnMarkData.label = "Dungeon Name" + idx;
 				
 				itemsData.push(fbnMarkData);
 			}
@@ -306,9 +306,9 @@
 					var data0:GuildLevelItemListData = new GuildLevelItemListData;
 					data0.Id = index0;
 					data0.RankIndex = index0.toString();
-					data0.GuildName = "饿狼传说";
+					data0.GuildName = "Fatal Fury";
 					data0.Num = "2/1";
-					data0.GuilderName = "无敌" + index0;
+					data0.GuilderName = "Invincible" + index0;
 					data0.Level = "20000" + index0;
 					guildLevelData.push(data0);
 				}

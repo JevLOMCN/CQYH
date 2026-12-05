@@ -47,7 +47,7 @@
 			itemControl = new GoldStoreListItem_Control(item_list);
 			itemControl.updateGoldStoreItemListData(null);
 			
-			item_title.setLabel("出售单价(金币：点券)","订单数量");
+			item_title.setLabel("Unit Price (Gold : Points)","Order Qty");
 			trace("PageTotal_Deal::configUI");
 		}
 		

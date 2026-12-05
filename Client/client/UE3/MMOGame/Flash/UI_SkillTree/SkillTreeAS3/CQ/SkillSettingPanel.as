@@ -50,7 +50,7 @@
 				singleItemData = new ActiveSkillListItemSingleData();
 				
 				singleItemData.ItemIdx = i;
-				singleItemData.SkillName = "测试技能" + i;
+				singleItemData.SkillName = "Test Skill" + i;
 				singleItemData.SkillLv = i % 10 + 1;
 				singleItemData.SkillExp = String(1000 * i) + "/" + String(1000 * (i + 2));
 				singleItemData.SkillRequireLv = (i % 3 + 1) * 5;

@@ -38,7 +38,7 @@
 		{
 			ShowMode="BC";
 			super.configUI();
-			this.SetWindowTitle("物品提交");
+			this.SetWindowTitle("Submit Items");
 		    quest_id = 0;
 		    quest_item_id = 0;
 		    quest_item_index = 0;

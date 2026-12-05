@@ -29,7 +29,7 @@ package UI_AuctionHouse.AS
 		{		
 			ShowMode="BC";
 			super.configUI();			
-			this.SetWindowTitle("拍卖行");
+			this.SetWindowTitle("Auction House");
 			tab_view.addEventListener(MouseEvent.CLICK, onClickPage_View );
 			tab_buy.addEventListener(MouseEvent.CLICK, onClickPage_Buy );
 			tab_sell.addEventListener(MouseEvent.CLICK, onClickPage_Sell );

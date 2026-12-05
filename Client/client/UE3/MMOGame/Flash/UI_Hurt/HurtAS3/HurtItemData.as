@@ -2,10 +2,10 @@
 	
 	public class HurtItemData extends Object {
 
-		public var RankID:int; // 排名
+		public var RankID:int; // Rank
 		public var SkillName:String = "";
 		public var SkillHurt:int = 0;
-		public var SkillHurtValue:String = "";//技能伤害值
+		public var SkillHurtValue:String = "";//Skill damage value
 		public function HurtItemData() {
 			// constructor code
 		}

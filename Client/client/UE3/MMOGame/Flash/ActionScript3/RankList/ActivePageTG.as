@@ -17,12 +17,12 @@
 		public var category3_btn_mc:Button;
 		public var content_list_mc:ScrollingList;
 		public const rlType:int = 18;
-		public var IsShowRank:Boolean=false;//是否显示排名
+		public var IsShowRank:Boolean=false;//Whether to display rank
 		override protected function configUI():void
 		{
 			super.configUI();
-			(tabTitle.getChildByName("tf_num") as TextField).text="层数";
-            (tabTitle.getChildByName("tf_dec") as TextField).text="时间";
+			(tabTitle.getChildByName("tf_num") as TextField).text="Floor";
+            (tabTitle.getChildByName("tf_dec") as TextField).text="Time";
 			var i:int=0;
 			for(i=0;i<4;i++)
 			{
@@ -49,7 +49,7 @@
 		}
 		
 		public function clear():void
-		{//还原数据
+		{//Restore data
 		   category0_btn_mc.selected=true;
 			//super.clear();
 		}

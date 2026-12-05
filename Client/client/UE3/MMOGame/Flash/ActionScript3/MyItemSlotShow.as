@@ -56,7 +56,7 @@ package ActionScript3 {
 			if( ItemTemplateID >= 0 )
 			{
 				//ExternalInterface.call("ASTrace", "============== Mouse RollOver" + this + " -> " + Extensions.getMouseTopMostEntity() + " ==== " + targIcon );			
-				ExternalInterface.call("ASShowTips_AwardIcon", this );//代码里把tips.visible设true
+				ExternalInterface.call("ASShowTips_AwardIcon", this );//Set tips.visible = true in code
 			
 			}
 			
@@ -129,7 +129,7 @@ package ActionScript3 {
 					itemSlotIcon.IconLoader_mc.source = "img://MMO_UIIcon.icon.blank";
 			}
 			else if(_ItemData.itemtype == "skill" || SlotType == 3){
-				//SkillPanel 只有技能
+				//SkillPanel only contains skills
 				if(itemSlotIcon != null && itemSlotIcon.IconLoader_mc)
 					itemSlotIcon.IconLoader_mc.source = "img://"+_ItemData.iconName;
 			}

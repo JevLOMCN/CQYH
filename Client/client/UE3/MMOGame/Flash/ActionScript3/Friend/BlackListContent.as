@@ -12,7 +12,7 @@
 		override protected function configUI():void
 		{
 			super.configUI();
-			//var data:Object = { name:"黑单",lv:20,classTxt:"ass",location:"?",sign:"hehe",roleId:11,stats:1,iconPath:""};
+			//var data:Object = { name:"Blacklist",lv:20,classTxt:"ass",location:"?",sign:"hehe",roleId:11,stats:1,iconPath:""};
 			//SetBlackListData( [data,data,data,data,data,data] );
 		}
 		
@@ -46,7 +46,7 @@
 					Item.groupName = "BlackListGroup";
 					Item.name = "BlackListRender" + Lenth;
 					Item.itemid = Lenth;
-					Item.itemdataid = BlackGroupConst;//这个值右键菜单要用，区别好友groupid
+					Item.itemdataid = BlackGroupConst;//Used by context menu to distinguish friend groupId
 					var LvText:TextField = Item.getChildByName("tF_playerLv") as TextField;
 					if (LvText)
 					{

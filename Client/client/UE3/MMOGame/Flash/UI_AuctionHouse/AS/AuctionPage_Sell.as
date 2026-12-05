@@ -43,7 +43,7 @@
 		public var txt_manage_info:TextField;
 		public var txt_tax_info:TextField;
 		
-		public var txt_hint:TextField;//text:取消寄售后， 物品将以邮件的形式退还。
+		public var txt_hint:TextField;//text: After canceling the listing, the item will be returned via mail.
 		
 		public var sell_list:ScrollingList;
 		
@@ -89,7 +89,7 @@
 		override protected function configUI():void
 		{
 			super.configUI();
-			this.tabTitle.tf_name.text="竞标者";
+			this.tabTitle.tf_name.text="Bidder";
 			chk_show_unit_price.addEventListener(MouseEvent.CLICK, onShowUnitPriceClick);
 			btn_cancel_sell.addEventListener(MouseEvent.CLICK, onCancelSellClick);
 			
@@ -201,7 +201,7 @@
 				itemDat.slotID = 0;
 				itemDat.slotType = this._slotType;
 				
-				// 注意更新这个
+				// Be sure to update this
 				_lastSellInfoData.ItemData = itemDat;
 			}
 												
@@ -320,7 +320,7 @@
 		function hideSortPanel():void
 		{
 			sort_sell.resetSort();
-			tabTitle.tf_price.text = "价格(竞拍价)";
+			tabTitle.tf_price.text = "Price (Bid)";
 			_auctionListContrl.resetSortType();
 		}
 		

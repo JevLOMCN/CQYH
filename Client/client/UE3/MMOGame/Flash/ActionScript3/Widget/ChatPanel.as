@@ -48,8 +48,8 @@
 		public var ChatListView_mc:ChatListView;
 		public var FaceButton:Button;
 
-		private const MaxBg:int = 3;//最大背景
-		private var bHide:int = 0;//0正常最大到三
+		private const MaxBg:int = 3;//Max background
+		private var bHide:int = 0;//0 is normal, max up to 3
 
 		public var ChatBg_mc:MovieClip;
 		private var mc_lock:MovieClip
@@ -60,7 +60,7 @@
 		public var chatIndexMax:int = 0;
 		public var _chatHistoryArr:Array = new Array(100);
 
-		public var bShowBg:Boolean = false;//是否显示背景
+		public var bShowBg:Boolean = false;//Whether to display background
 
 		public var trumpet_mc:chat_Trumpet;
 
@@ -71,16 +71,16 @@
 		private var _timer:int;
         private var _eventType:int;
 		
-		public var nCurrentChannel:int=1;//当前频道
+		public var nCurrentChannel:int=1;//Current channel
 		
-		private const TrumpetChannel:int=7;//传音
-		private const TipsChannel:int=6;//提示
-		private const SystemChannel:int=5;//系统 
-		private const PrivateChannel:int=4;//私聊
-		private const NearChannel:int=1;//附近
-		private const GuildChannel:int=2;//公会
-		private const TeamChannel:int=3;//队伍
-		private const WorldChannel:int=0;//世界
+		private const TrumpetChannel:int=7;//Horn/Broadcast
+		private const TipsChannel:int=6;//Prompt/Tip
+		private const SystemChannel:int=5;//System 
+		private const PrivateChannel:int=4;//Whisper
+		private const NearChannel:int=1;//Nearby
+		private const GuildChannel:int=2;//Guild
+		private const TeamChannel:int=3;//Party
+		private const WorldChannel:int=0;//World
 		
 		private var timerUpdate:uint=0;
 		override protected function configUI():void
@@ -130,17 +130,17 @@
 			btn_set.itemid=2;
 
 			SetChatCtrlVisible(false);
-			UCSetDropDownListIndex(1);//设置聊天频道
+			UCSetDropDownListIndex(1);//Set chat channel
 
 			trumpet_mc.visible = false;
 			trumpet_mc.txt_trumpet.listItem_tf.wordWrap = true;
-			//UCUpdateTrumpetMsg("的的大的大的的的得到的大的掉的大的的得到的大的掉的大的的得到的大的掉的大的的得到的大的掉的大掉的大掉的大",true,false);
+			//UCUpdateTrumpetMsg("Placeholder keyboard-mash test text...",true,false);
 			timer=new Timer(60000);
 			timer.stop();
 			UCSetDropDownList([0,0,0,0,0,0,0]);
 			stageChangeHandler(null);
 			//UCShowPrivateTabEffect(4);
-			//chatText.appendHtml(" <a href='event:,18,89900003,181HA03,1,I,HA0,HA0,A,22,1,0,0,0,0,0,0,0,0,0,0,0'><u><font color='#ffffff' >&lt;古朴的乌木剑&gt;</font></u></a> ");
+			//chatText.appendHtml(" <a href='event:,18,89900003,181HA03,1,I,HA0,HA0,A,22,1,0,0,0,0,0,0,0,0,0,0,0'><u><font color='#ffffff' >&lt;Antique Ebony Sword&gt;</font></u></a> ");
 			/*this.Test();
 			TimerManager.getInstance().add(3000,Test);*/
 
@@ -171,7 +171,7 @@
 		private function onRollOverChatPanel( e:MouseEvent ):void
 		{
 			ExternalInterface.call( "ASonRollChatPanel",true);
-			clearTimeout(timerUpdate);//清楚定时器
+			clearTimeout(timerUpdate);//Clear timer
 			SetChatCtrlVisible(true);
 			ChatListView_mc.ISScroll=false;
 		}
@@ -189,7 +189,7 @@
 			}
 			ExternalInterface.call( "ASonRollChatPanel",false);
 			SetChatCtrlVisible(false);
-			timerUpdate=setTimeout(ScrollHandler,61);//间隔61毫秒执行滚动聊天事件
+			timerUpdate=setTimeout(ScrollHandler,61);//Execute scroll chat event every 61ms
 		}
 		
 		private function ScrollHandler():void
@@ -274,14 +274,14 @@
 
 				if (chatText && root.stage.focus == chatText)
 				{
-					root.stage.focus =null;//发送聊天内容的时候焦点干掉
+					root.stage.focus =null;//Clear focus when sending chat message
 				}
 			}
 		}
 
 		private function onChatInputKeyUp(e:KeyboardEvent):void
 		{
-			//按↑的时候，将箭头置于末尾
+			//When pressing Up arrow, move cursor to the end
 			if ((e as KeyboardEvent).keyCode == Keyboard.UP)
 			{
 				chatText.textField.setSelection(chatText.textField.text.length,chatText.textField.text.length);
@@ -377,7 +377,7 @@
 		}
 */
 		private function SelectFace(index:int):void
-		{//插入表情后，影藏背景输入提示
+		{//Hide background input placeholder after inserting an emote
 		    this.InputBlock_mc.show(false);
 			chatText.InsertFace( index );
 			SetTextInputFocus();
@@ -405,13 +405,13 @@
 							{
 								(chatTab.getChildByName("chatTabEffect") as MovieClip).gotoAndStop(1);
 							}
-							chatTab.addEventListener(ButtonEvent.CLICK,ClickChannelTab );//切换聊天频道
+							chatTab.addEventListener(ButtonEvent.CLICK,ClickChannelTab );//Switch chat channel
 						}
 					   _TabList.push(chatTab);
 					}
 					if(checkBtn)
 					{
-						checkBtn.addEventListener(ButtonEvent.CLICK,FilterChannelTab );//切换聊天频道
+						checkBtn.addEventListener(ButtonEvent.CLICK,FilterChannelTab );//Switch chat channel
 						checkBtn.itemid=i;
 					}
 				}
@@ -423,7 +423,7 @@
 			var radioBtn:CheckBox=e.currentTarget as CheckBox;
 			if(radioBtn)
 			{
-				ExternalInterface.call("ASHideTips_PlainText",radioBtn );//隐藏tips
+				ExternalInterface.call("ASHideTips_PlainText",radioBtn );//Hide tooltips
 				var str:String="MMOGame.Chat.ShowChannel";
 			    if(radioBtn && radioBtn.selected==true)
 			    {
@@ -443,7 +443,7 @@
 		}
 		
 		private function ClickChannelTab( e:ButtonEvent ):void
-		{//切换当前频道
+		{//Switch current channel
 			var btn:Button=e.currentTarget as Button;
 			if (btn)
 			{
@@ -456,29 +456,29 @@
 				ExternalInterface.call( "ASChatChannelChange",nCurrentChannel);
 				UCSetDropDownListIndex(nCurrentChannel);
 				UCShowPrivateName();
-				SetTextInputFocus();//设置焦点;
+				SetTextInputFocus();//Set focus;
 				bShowBg = true;
 			}
 		}
 		
 		private function ChangeChnnelByTab():void
-		{//Tab切换频道
+		{//Tab switches channel
 		    ChangeChanelClear();
 		    nCurrentChannel++;
 			if(nCurrentChannel>this.TrumpetChannel)
 			{
-				nCurrentChannel=this.WorldChannel;//切换到世界频道
+				nCurrentChannel=this.WorldChannel;//Switch to World channel
 			}
 			if(nCurrentChannel>this.PrivateChannel)
 			{
-				nCurrentChannel=this.TrumpetChannel;//跳到传音频道 
+				nCurrentChannel=this.TrumpetChannel;//Switch to Broadcast channel 
 			}
 			UCSetDropDownListIndex(nCurrentChannel);
 			ExternalInterface.call( "ASChatChannelChange",nCurrentChannel);
 		}
 		
 		private function ChangeChanelClear():void
-		{//改变当前频道
+		{//Change current channel
 			if (nCurrentChannel == PrivateChannel)
 			{
 			   chatText.clear();
@@ -488,7 +488,7 @@
 		}
 
 		public function getHide():Boolean
-		{//获取窗口状态
+		{//Get window state
 			var bl:Boolean=false;
 			if(bHide==MaxBg)
 			{
@@ -529,7 +529,7 @@
 					_chatHistoryArr[chatIndex % 100] = chatText.text;
 				}
 				ExternalInterface.call( "ASSendChat", chatText.text);
-				this.ClearTextInputFocus();//发送聊天内容的时候焦点干掉
+				this.ClearTextInputFocus();//Clear focus when sending chat message
 			}
 			chatText.clear();
 			
@@ -576,12 +576,12 @@
 		{
 		    if(this.btn_set && this.btn_set.selected==true){
 				playEffect(true);
-				return;//当锁定状态不处理回车事件
+				return;//Ignore Enter key when locked
 			}
 			SetChatCtrlVisible(v);
 			bShowBg = v;
 			if (v)
-			{//设置文本
+			{//Set text
 			    SetTextInputFocus();
 				UCShowPrivateName();
 				ExternalInterface.call( "ASChatChannelChange",nCurrentChannel);
@@ -595,7 +595,7 @@
 				PopFace.visible = false;
 			}
 			if(bShowBg==false && this.InputBlock_mc)
-			{//只有等于影藏的时候才处理
+			{//Only handle when hidden
 				this.InputBlock_mc.visible=false;
 			}
 		}
@@ -682,7 +682,7 @@
 			bHide ++;
 			if(bHide>MaxBg)
 			{
-				bHide=0;//重新开始计算
+				bHide=0;//Restart calculation
 			}
 			var bl:Boolean=getHide();
             TopLable_mc.visible = !bl;
@@ -706,9 +706,9 @@
 		}
 
 		private function UpdateTextShowArea():void
-		{//更新文本显示区域
-		    var _y:int=0;//正常为0
-			var _h:int=this.cavasHeight-180;//高度上限
+		{//Update text display area
+		    var _y:int=0;//0 for normal
+			var _h:int=this.cavasHeight-180;//Max height
 		    switch(bHide)
 			{
 				case 0:
@@ -742,7 +742,7 @@
 			ChatListView_mc.UpdateView();
 		}
 		
-		//清空频道信息
+		//Clear channel messages
 		private function clearChatHandler(e:MouseEvent):void
 		{
 			ExternalInterface.call( "ASChatCleanAll");
@@ -753,10 +753,10 @@
 		{
 			this.removeEventListener(MouseEvent.MOUSE_OVER, onRollOverChatPanel);
 			this.removeEventListener(MouseEvent.MOUSE_OUT, onRollOutChatPanel);
-			this.playEffect(false);//关闭动画
+			this.playEffect(false);//Close animation
 			var bl:Boolean=this.btn_set.selected;
 			if(bl==true)
-			{//锁定的时候（锁定的时候聊天不滚动）
+			{//When locked (chat does not scroll while locked)
 				SetChatCtrlVisible(false);
 				this.TopLable_mc.visible=false;
 				ChatListView_mc.mouseChildren=false;
@@ -764,7 +764,7 @@
 				this.mouseEnabled=false;
 			}
 			else
-			{//解锁
+			{//Unlock
 			    this.mouseEnabled=true;
 				this.TopLable_mc.visible=true;
 				ChatListView_mc.mouseChildren=true;
@@ -776,12 +776,12 @@
 		}
 		
 	    public function UCSetDropDownList(dat:Array):void
-		{//设置频道选中项
+		{//Set selected channel item
 		    this.TopLable_mc.updateTAbCheckBox(dat);
 		}
 
 		public function UCSetDropDownListIndex(idx:int):void
-		{//重置当前频道 
+		{//Reset current channel 
 			this.nCurrentChannel=idx;
 			if(InputBlock_mc)
 			{
@@ -905,7 +905,7 @@
 		for (var i=0; i<8; i++)
 		{
 		var item:Object = new Object  ;
-		item.htmlText =i+ "<img src='img://MMO_UIIcon.ChatChannelIcon.ChatChannelWorld' vspace='0'/><FONT COLOR='#ff8000'> <a href='event:,4,4769,1231s'><u><FONT COLOR='#6ae6fc'>[1231s]</FONT></u></a> :   <a href='event:,3,99910113,1B48F5D,1,3,B00,B00,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,26'><u><font color='#ffffff' >&lt;短斧&gt;</font></u></a>  </FONT>";
+		item.htmlText =i+ "<img src='img://MMO_UIIcon.ChatChannelIcon.ChatChannelWorld' vspace='0'/><FONT COLOR='#ff8000'> <a href='event:,4,4769,1231s'><u><FONT COLOR='#6ae6fc'>[1231s]</FONT></u></a> :   <a href='event:,3,99910113,1B48F5D,1,3,B00,B00,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,26'><u><font color='#ffffff' >&lt;Hatchet&gt;</font></u></a>  </FONT>";
 		itemsData.push(item);
 		}
 		//UCClearChatMsg();

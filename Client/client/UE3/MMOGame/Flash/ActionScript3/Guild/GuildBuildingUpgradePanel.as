@@ -1,5 +1,5 @@
 ﻿//
-// 家族总揽
+// Guild Overview
 //
 package ActionScript3.Guild
 {
@@ -155,7 +155,7 @@ package ActionScript3.Guild
 				if (building_req > 0)
 				{
 					colorText = guild_building_data.guild_building_pre_building_level_req > guild_building_data.guild_building_pre_building_level ? "<font color='#FF0000'>" : "<font color='#FFFFFF'>";
-					guild_building_pre_tf.htmlText = guild_building_data.guild_building_pre_building + ":"  + colorText + String(guild_building_data.guild_building_pre_building_level_req) + "级" + "</font>";
+					guild_building_pre_tf.htmlText = guild_building_data.guild_building_pre_building + ":"  + colorText + String(guild_building_data.guild_building_pre_building_level_req) + " Lv." + "</font>";
 				}
 				
 				colorText = guild_building_data.guild_building_money_req > guild_building_data.guild_money ? "<font color='#FF0000'>" : "<font color='#FFFFFF'>";

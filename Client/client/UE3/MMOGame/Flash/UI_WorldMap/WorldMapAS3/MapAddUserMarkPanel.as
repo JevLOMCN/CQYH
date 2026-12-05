@@ -59,7 +59,7 @@
 			{
 				var shareTargetData:MapDropDownListData = new MapDropDownListData ;
 				shareTargetData.inputedID1 = i;
-				shareTargetData.label = "对象" + i;
+				shareTargetData.label = "Target" + i;
 				shareTargetDatas.push(shareTargetData);
 			}
 			UpdateWorldMapShareUserMarkkList(shareTargetDatas);*/
@@ -138,7 +138,7 @@
 		}
 		public function close():void
 		{
-			FocusHandler.getInstance().setFocus(null);//关闭焦点
+			FocusHandler.getInstance().setFocus(null);//Clear focus
 		}
 		private function hide():void
 		{

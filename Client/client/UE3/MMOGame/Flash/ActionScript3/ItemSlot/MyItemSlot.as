@@ -39,7 +39,7 @@ package ActionScript3.ItemSlot
 	public class MyItemSlot extends Button
 	{
 		[Inspectable(type = "Boolean",name = "_bDisableDrag")]
-		var bDisableDrag = false;//不能拖动
+		var bDisableDrag = false;//Not draggable
 
 		/** Determines if the button dispatches "click" events when pressed down and held. */
 		[Inspectable(defaultValue = "false")]
@@ -53,13 +53,13 @@ package ActionScript3.ItemSlot
 		}
 
 		[Inspectable(type = "Boolean",name = "_bWithBG")]
-		var bWithBG = false;//显示背景
+		var bWithBG = false;//Display background
 
 		[Inspectable(type = "Boolean",name = "_isHotBar")]
-		var isHotBar = false;//是快捷热面板
+		var isHotBar = false;//Is quick-hotkey panel
 
 		//[Inspectable(type="Number", name="_EquipID")]
-		public var SlotType:int = -1;//ESlotPanelType  0:包裹 1:技能快捷栏 2:人物装备 3:技能面板。4：NPC商店 5,仓库  6, Stall 所处的面板大类 7，符文Tip 非常规
+		public var SlotType:int = -1;//ESlotPanelType 0:Bag 1:Skill Bar 2:Character Equip 3:Skill Panel 4:NPC Shop 5:Warehouse 6:Stall (panel category) 7:Rune Tip (non-standard)
 		//public var PanelType:int = -1; // TipsFromType
 		public var itemtype:String;
 		public var useLargeIcon:Boolean = false;
@@ -74,7 +74,7 @@ package ActionScript3.ItemSlot
 		public var itemColor:Number = 0;
 		public var containerID:int = -1;
 		public var slotID:int = -1;
-		public var EquipID = 0;//装备栏的几号洞 0:无 1:武器，2：上衣 3：裤子 4：鞋子 5：头盔头发
+		public var EquipID = 0;//Equipment slot index 0:None 1:Weapon 2:Top 3:Pants 4:Shoes 5:Helmet/Hair
 		public var SoulCount:int = 0;
 		public var SoulInfo:Array;
 		public var _select_border:MovieClip;
@@ -84,14 +84,14 @@ package ActionScript3.ItemSlot
 		public var lock_mc:MovieClip;
 		public var colorFrame:MovieClip;
 
-		var isLocked:Boolean = false;//是否锁定(还没学到的技能，未解锁的格子)，禁止移动操作
+		var isLocked:Boolean = false;//Whether locked (unlearned skill or locked slot); disables drag/move
 		var isUnusable:Boolean = false;
 		var Mode = 0;
 		var _dragStarted = false;
 		var bOver = false;
 		var bPressed = false;
 
-		//cd计时
+		//CD timer
 		var bCDing = false;
 		var cdTimer:Timer;
 		var cdTotalMiniSec:uint = 0;
@@ -101,7 +101,7 @@ package ActionScript3.ItemSlot
 		public var abnormity_mc:UILoader;
 		public var Veins_mc:MovieClip;
 		public var itemSlotIcon:MyIconConponent;
-		public var CDNum:TextField;//定义外部使用或摆放的控件，用public
+		public var CDNum:TextField;//Define externally used or placed controls as public
 		public var CDUnit:TextField;
 		public var keyBind:TextField;
 		public var valueAmount:TextField;
@@ -125,7 +125,7 @@ package ActionScript3.ItemSlot
 		{
 			super.configUI();
 			this.removeEventListener(InputEvent.INPUT, handleInput);
-			// 移除键盘监听事件;
+			// Remove keyboard event listener;
 			this.addEventListener( ButtonEvent.PRESS, OnMouseDown );
 			this.addEventListener( ButtonEvent.RELEASE_OUTSIDE, OnDragRelease );
 			this.addEventListener( ButtonEvent.CLICK, OnDragInSlot );
@@ -283,7 +283,7 @@ package ActionScript3.ItemSlot
 				{
 					unusable_mc.scaleX = 1 / this.scaleX;
 
-					//居中
+					//Centered
 					unusable_mc.x = ( width/scaleX - unusable_mc.width )/2 ;
 				}
 
@@ -298,7 +298,7 @@ package ActionScript3.ItemSlot
 				if (this.scaleY >= 1)
 				{
 					unusable_mc.scaleY = 1 / this.scaleY;
-					//居中
+					//Centered
 					unusable_mc.y = ( height/scaleY - unusable_mc.height )/2 ;
 				}
 			}
@@ -308,7 +308,7 @@ package ActionScript3.ItemSlot
 		{
 			if ((evt as MouseEventEx).buttonIdx == 1)
 			{
-				//没必要这里判断 全部提交到US里去 需要处理的再处理 
+				//No need to check here; forward everything to UnrealScript to handle as needed 
 				ExternalInterface.call("MouseRightClickItem", this, this.SlotType, this.containerID, this.slotID );
 				ExternalInterface.call("ASHideTips");
 			}
@@ -436,7 +436,7 @@ package ActionScript3.ItemSlot
 			}
 
 			//
-			var nframe:uint = passedMiniSec / cdTotalMiniSec * 240;//240为动画总帧数
+			var nframe:uint = passedMiniSec / cdTotalMiniSec * 240;//240 is the total number of animation frames
 			coolDown.gotoAndStop(nframe);
 
 			//
@@ -457,7 +457,7 @@ package ActionScript3.ItemSlot
 		{
 			if ( cdTotalMiniSec > 0 )
 			{
-				//已有倒计时在运行，先停掉
+				//Countdown already running, stop it first
 				StopCDTimer();
 			}
 
@@ -622,7 +622,7 @@ package ActionScript3.ItemSlot
 
 		override public function set selected(value:Boolean):void
 		{
-			//super.selected = value;// 这行代码会导致选中后显示不对
+			//super.selected = value;// This line causes incorrect display after selection
 			if (_select_border==null)
 			{
 				_select_border = (getChildByName("_select_border") as MovieClip);

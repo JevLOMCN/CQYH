@@ -71,7 +71,7 @@ package ActionScript3.Quest
 			
 			for (var i:uint = 0; i < ary.length; ++i)
 			{
-				// 如果有ItemGroup展开时，将其后面的数据也一同显示，直到遇到下一个ItemGroup再判定
+				// When an ItemGroup is expanded, show its following items until the next ItemGroup is encountered
 				var dat:QuestData = ary[i] as QuestData;
 				if(dat.quest_item_type == QuestData.quest_item_type_group && dat.quest_is_expanded)
 				{
@@ -102,7 +102,7 @@ package ActionScript3.Quest
 			{
 				var dat:QuestData = ary[i] as QuestData;				
 					
-				// 如果有ItemGroup展开时，将其后面的数据也一同显示，直到遇到下一个ItemGroup再判定
+				// When an ItemGroup is expanded, show its following items until the next ItemGroup is encountered
 				
 				if(dat.quest_item_type == QuestData.quest_item_type_group)
 				{

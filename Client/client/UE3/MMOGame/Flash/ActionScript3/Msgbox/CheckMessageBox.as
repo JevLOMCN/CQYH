@@ -38,7 +38,7 @@
 			}
 		}
 		
-		//控制关闭按钮显示隐藏
+		//Control visibility of the close button
 		public function UCShowCloseBtn(bool:Boolean):void
 		{
 			this.MyWindowsFrame_mc.btn_close.visible=bool;

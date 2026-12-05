@@ -15,7 +15,7 @@
 		override protected function configUI():void
 		{
 			super.configUI();
-			//增加赋值回调
+			// Add data-assignment callback
 			if (this && this.updateDataCallBack == null)
 			{
 				this.updateDataCallBack = updateData;

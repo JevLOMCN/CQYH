@@ -172,7 +172,7 @@
 		
 		public function UCSetLoadingProgressBar_reset():void
 		{
-			//tF_title.text = "欢迎试玩《传奇永恒》";
+			//tF_title.text = "Welcome to the Legend Eternal demo";
 			//tF_title.x = ((width - tF_title.width) / 2);//already fix in fla file,no need change more.
 			castbar_mc.setDivide(0,1);
 			castbar_mc.hideShine();

@@ -13,7 +13,7 @@
 	import flash.external.ExternalInterface;
 	import scaleform.clik.controls.Button;
 
-	//这里用直接寻址，间接寻址有点怪问题
+	//Use direct addressing here; indirect addressing has weird issues
 	public class MyTipNormalButton extends Button
 	{
 		
@@ -23,7 +23,7 @@
 		{
 			super.configUI();
 			
-			//button的tips先停用
+			//Disable button tooltips for now
 			this.addEventListener( MouseEvent.ROLL_OVER, ShowTips);
 			this.addEventListener( MouseEvent.ROLL_OUT, HideTips);
 			

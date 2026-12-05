@@ -65,7 +65,7 @@ import scaleform.clik.controls.Button;
 	}
 	
 	
-	//configUI()这个调用非常晚啊，比外部的初始化赋值都晚
+	//configUI() is called very late, even after external initialization assignments
 	override protected  function configUI():void {
 		super.configUI();
 		this.addEventListener(ButtonEvent.PRESS ,DragIn);
@@ -189,7 +189,7 @@ import scaleform.clik.controls.Button;
 		if(!bDrag)
 		{ return;}
 		
-		//旧方法不行了
+		//Old method no longer works
 		
 		bDrag = false;
 		return;

@@ -126,7 +126,7 @@
 			}
 			LOG('configUI: ' + txt_debugInfo);
 			
-			this.tabTitle.tf_name.text="出售者";
+			this.tabTitle.tf_name.text="Seller";
 			var prevPage:Button = getPrevPageButton();
 			if(null != prevPage)
 				prevPage.addEventListener(MouseEvent.CLICK, onPrevPageClick, false, 0, true);
@@ -193,7 +193,7 @@
 			{
 				case VIEW_TYPE_CATEGORY_LIST:
 				{
-					btn_head.label = "高级搜索";
+					btn_head.label = "Advanced Search";
 					treeView.visible = false;
 					search_page.visible = false;
 					item_category_list.visible = true;
@@ -204,7 +204,7 @@
 				}
 				case VIEW_TYPE_RESULT_LIST:
 				{
-					btn_head.label = "返回";
+					btn_head.label = "Back";
 					treeView.visible = true;
 					search_page.visible = false;
 					item_category_list.visible = false;
@@ -213,7 +213,7 @@
 				}
 				case VIEW_TYPE_ADVANCED_SEARCH:
 				{
-					btn_head.label = "返回";
+					btn_head.label = "Back";
 					treeView.visible = false;
 					search_page.visible = true;
 					item_category_list.visible = false;
@@ -303,7 +303,7 @@
 			var dat:AuctionItemData = dp[item_list.selectedIndex];
 			if((dat.FixedPrice > 0) && (dat.FixedPrice <= auction_money.getMoney()))
 			{
-				//竞标价大于一口价
+				// Bid price exceeds buyout price
 				ExternalInterface.call( "ASViewPage_AuctionClick", dat.AuctionID, dat.FixedPrice,1);
 			}
 			else
@@ -395,7 +395,7 @@
 			var itemsData:Array = new Array();
 			
 			var dat:AuctionItemCategoryData = new AuctionItemCategoryData();
-			dat.label = "标题0";
+			dat.label = "Title 0";
 			dat.index = 0;							
 			dat.mainTypeValue = 0;				
 			dat.subTypeValue = 0;
@@ -407,7 +407,7 @@
 			itemsData.push(dat);
 			
 			dat = new AuctionItemCategoryData();
-			dat.label = "汉字1";
+			dat.label = "Text 1";
 			dat.index = 1;				
 			dat.mainTypeValue = 0;				
 			dat.subTypeValue = 1;
@@ -419,7 +419,7 @@
 			itemsData.push(dat);
 			
 			dat = new AuctionItemCategoryData();
-			dat.label = "汉字2";
+			dat.label = "Text 2";
 			dat.index = 2;
 			dat.mainTypeValue = 0;				
 			dat.subTypeValue = 2;
@@ -431,7 +431,7 @@
 			itemsData.push(dat);
 			
 			dat = new AuctionItemCategoryData();
-			dat.label = "标题3";
+			dat.label = "Title 3";
 			dat.index = 3;
 			dat.mainTypeValue = 1;				
 			dat.subTypeValue = 0;
@@ -443,7 +443,7 @@
 			itemsData.push(dat);
 			
 			dat = new AuctionItemCategoryData();
-			dat.label = "汉字4";
+			dat.label = "Text 4";
 			dat.index = 4;
 			dat.mainTypeValue = 1;				
 			dat.subTypeValue = 1;
@@ -455,7 +455,7 @@
 			itemsData.push(dat);
 			
 			dat = new AuctionItemCategoryData();
-			dat.label = "标题5";
+			dat.label = "Title 5";
 			dat.index = 5;
 			dat.mainTypeValue = 2;				
 			dat.subTypeValue = 0;
@@ -467,7 +467,7 @@
 			itemsData.push(dat);
 			
 			dat = new AuctionItemCategoryData();
-			dat.label = "汉字6";
+			dat.label = "Text 6";
 			dat.index = 6;
 			dat.mainTypeValue = 2;				
 			dat.subTypeValue = 1;
@@ -479,7 +479,7 @@
 			itemsData.push(dat);
 			
 			dat = new AuctionItemCategoryData();
-			dat.label = "汉字7";
+			dat.label = "Text 7";
 			dat.index = 7;
 			dat.mainTypeValue = 2;				
 			dat.subTypeValue = 2;
@@ -559,7 +559,7 @@
 			
 					//TestTreeItemView();
 					
-					// 只要有一个展开
+					// As long as at least one is expanded
 					for(var i:int = 0; i < provider.getRoot().length; ++i)
 					{
 						var dat:AuctionItemCategoryData = provider.getRoot()[i] as AuctionItemCategoryData;
@@ -631,7 +631,7 @@
 		{
 			sort_view.resetSort();
 			_auctionListContrl.resetSortType();
-			tabTitle.tf_price.text = "价格(竞拍价)"
+			tabTitle.tf_price.text = "Price (Bid)"
 		}
 		
 		function onPriceSort(evt:MouseEvent):void
@@ -760,13 +760,13 @@
 				{
 					
 					dat.AuctionID = i;
-					dat.ItemName = "神奇的道具" + i.toString();
+					dat.ItemName = "Magic Item" + i.toString();
 					dat.ItemLevel = i;
 					dat.FixedPrice = 0;
 					dat.CurrentAuctionPrice = (i - 1) % 8;
 					dat.ItemData = new ItemSlotData();
-					dat.Seller = "卖家姓名八个字八个字卖家姓名八个字八个字" + i.toString();
-					dat.Buyer = "当前出价" + dat.BuyerID.toString();
+					dat.Seller = "Seller Name Test Very Long Name" + i.toString();
+					dat.Buyer = "Current Bid" + dat.BuyerID.toString();
 					dat.IsAuction = true;
 					dat.IsMyAuction = true;
 				}
@@ -774,13 +774,13 @@
 				{
 					
 					dat.AuctionID = i;
-					dat.ItemName = "神奇的道具" + i.toString();
+					dat.ItemName = "Magic Item" + i.toString();
 					dat.ItemLevel = i;
 					dat.FixedPrice = i;
 					dat.CurrentAuctionPrice = (i - 1) % 8;
 					dat.ItemData = new ItemSlotData();
-					dat.Seller = "卖家姓名八个字八个字" + i.toString();
-					dat.Buyer = "当前出价当前出价当前出价当前出价" + dat.BuyerID.toString();
+					dat.Seller = "Seller Name Test Long" + i.toString();
+					dat.Buyer = "Current Bid Current Bid Test" + dat.BuyerID.toString();
 					dat.IsAuction = false;
 					dat.IsMyAuction = false;
 					dat.CurrentTabPage = 2;
@@ -795,19 +795,19 @@
 				switch(dat.ItemColor)
 				{
 				case 0:
-					dat.ItemName = "<font color='#F2FBFF'>白品</font>";
+					dat.ItemName = "<font color='#F2FBFF'>White</font>";
 					break;
 				case 1:
-					dat.ItemName = "<font color='#1EFF00'>绿品</font>";
+					dat.ItemName = "<font color='#1EFF00'>Green</font>";
 					break;
 				case 2:
-					dat.ItemName = "<font color='#0070DD'>蓝品</font>";
+					dat.ItemName = "<font color='#0070DD'>Blue</font>";
 					break;
 				case 3:
-					dat.ItemName = "<font color='#A335EE'>紫品</font>";
+					dat.ItemName = "<font color='#A335EE'>Purple</font>";
 					break;
 				case 4:
-					dat.ItemName = "<font color='#FF8000'>橙品</font>";
+					dat.ItemName = "<font color='#FF8000'>Orange</font>";
 					break;
 				}
 				

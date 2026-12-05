@@ -154,7 +154,7 @@
 			 CurXiuLianAll.visible= false;
 			 convert_times_mc['convert_times_tf'].text = "0/0";
 			 xp_progress_tf.text = "0/0";
-			 hint_tf.text = "此处可放置装魂瓶";
+			 hint_tf.text = "Place a Soul Vessel here";
 			 //convert_times_mc.visible = false;
 			//trace("--------------->instance check:　", viphintClip_tf, speedHint_tf, needTime_tf);
 			// viphintClip_tf.gotoAndStop("normal");
@@ -193,13 +193,13 @@
 			}
 		}
 		
-		//更新当前总魂值
+		//Update current total soul points
 		public function UCUpdateSoulValue( soulValue:String)
 		{
 			curSoulall_tf.text = soulValue;
 		}
 		
-		//更新当前总修炼值
+		//Update current total cultivation points
 		public function UCUpdateXiulianValue(soulValue:String)
 		{
 			CurXiuLianAll.text = soulValue;
@@ -210,7 +210,7 @@
 			//txt_debugInfo.appendText("\n" + info);
 		}
 
-		//更新境界经验条
+		//Update realm EXP bar
 		public function UCUpdateExpProBar(curValue:int, maxValue:int)
 		{
 			_progressStr = curValue.toString() + "/" + maxValue.toString();
@@ -274,7 +274,7 @@
 			_prevMaxValue = maxValue;
 		}
 		
-		//更显当前境界属性
+		//Update current realm attributes
 		public function UCUpdateStateAll(sLevel:String,sPluseValue:String,sReductionValue:String)
 		{
 			curLevel_tf.text = sLevel;
@@ -282,13 +282,13 @@
 			reduction_tf.text = sReductionValue;
 		}
 		
-		//显示升级到最高的警告
+		//Show max-level reached warning
 		public function UCShowMaxLevelWarnText(bVisible:Boolean):void
 		{
 			warn_max_levell_tf.visible = bVisible;
 		}
 		
-		//更显当前境界等级 及字符串显示
+		//Update current realm level and text display
 		public function UCUpdateStateLevel(nHeavenLevel:int,sHeavenText:String)
 		{
 			curStateIndex = nHeavenLevel;
@@ -296,14 +296,14 @@
 			UpdateHeavenState();
 		}
 		
-		//更新当前境界星数及字符串显示
+		//Update current realm stars and text display
 		public function UCUpdateStateLevelStarNum(nStarNum:int,sStarText:String)
 		{
 			curStarNum = nStarNum;
 			HeavenLevel_tf.text = sStarText;
 			UpdateHeavenState();
 		}
-		//播放动画类型
+		//Animation playback type
 		public function UCPlayMainAnimation(nIndex:int)
 		{
 			 convertOk_mc.visible = true;
@@ -330,11 +330,11 @@
 		public function UCSetSoulBottleProgress(curValue:int, maxValue:int):void
 		{
 			if(curValue == 0 && maxValue == 0){
-				UCSetSoulBottleHintText("此处可放置装魂瓶");
+				UCSetSoulBottleHintText("Place a Soul Vessel here");
 				bottle_info_text_mc.visible = false;
 			}else{
 				//locale
-				UCSetSoulBottleHintText('您已放置装魂瓶');
+				UCSetSoulBottleHintText('Soul Vessel placed');
 				_soulBottleTf_mc.text = curValue.toString() + "/" + maxValue.toString() + "( " + (int(curValue * 100 / maxValue )).toString() + "% )";
 				bottle_info_text_mc.visible = true;
 			}

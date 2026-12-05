@@ -9,7 +9,7 @@
 		override protected function configUI():void
 		{
 			super.configUI();
-            (tabTitle.getChildByName("tf_dec") as TextField).text="成就点数";
+            (tabTitle.getChildByName("tf_dec") as TextField).text="Achievement Points";
 		}
 	}
 

@@ -121,7 +121,7 @@
 			(parent as JourneyTracePanel).updateScrollingView(toTop);
 			(parent as JourneyTracePanel).checkGuidePosition();
 			
-			// 为引导临时写的，以后重做
+			// Written temporarily for tutorial; redo later
 			for(i = 0; i < _numOfGroup; i++)
 			{
 				if(_itemGroup[i].isShowingGuide)

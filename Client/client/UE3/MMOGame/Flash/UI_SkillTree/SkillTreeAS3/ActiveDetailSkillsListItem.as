@@ -29,7 +29,7 @@
 			SkillSlot.addEventListener(MouseEvent.ROLL_OVER, onRollOverSkillSlot);
 			SkillSlot.addEventListener(MouseEvent.ROLL_OUT, onRollOutSkillSlot);
 			
-			// 这里一定要注意设置回调处理函数
+			// Be sure to set the callback handler here
 			setUpdateDataCallBack(UpdateData);
 		}
 		//

@@ -24,7 +24,7 @@
 		override protected function configUI():void 
 		{
 			super.configUI();
-			checkboxFilter_mc.label="可用物品筛选";
+			checkboxFilter_mc.label="Usable Items Filter";
 			checkboxFilter_mc.validateNow();
             checkboxFilter_mc.addEventListener(ButtonEvent.CLICK,OnShopFilterToggle);
 			//NPCShopList0.SetCD(1,3600);
@@ -56,13 +56,13 @@
 			if(dat.Achiecement==true)
 			{
 				updateShow(true);
-				txt_title.text="成就点数";
+				txt_title.text="Achievement Points";
 				txt_num.htmlText=dat.AchiecementNum;
 			}
 			else if(dat.Faith==true)
 			{
 				updateShow(true);
-				txt_title.text="道义值";
+				txt_title.text="Virtue Points";
 				txt_num.htmlText=dat.FaithNum;
 			}
 			else

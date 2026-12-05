@@ -26,7 +26,7 @@
 		{
 			super.configUI();
 			//MyWindowsFrame_mc.btn_close.visible=false;
-			MyWindowsFrame_mc.tF_windowTitle.text="退出游戏";
+			MyWindowsFrame_mc.tF_windowTitle.text="Exit Game";
 			MyWindowsFrame_mc.InfoDragButton_mc.visible=false;
 			//visible = false;
 			
@@ -37,7 +37,7 @@
 			quit_tk.addEventListener(TimerEvent.TIMER, OnTimeHandle);
 			quit_tk.stop();
 			stageChangeHandler(null);
-			//UCInitQuitTimer("将在", 10, "秒后关闭...");
+			//UCInitQuitTimer("Will close in ", 10, "s until close...");
 		}
 		
 		override protected function stageChangeHandler(evt:ParamEvent):void
@@ -63,7 +63,7 @@
 		}
 		public function OnTimeHandle()
 		{
-			//不可见即是停止计时
+			//Hidden means timer stopped
 			if(visible==false)
 			{
 				quit_tk.stop();

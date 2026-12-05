@@ -77,7 +77,7 @@
 			}
 			else
 			{
-				// 1为心练 2为魂练
+				// 1: Mind training, 2: Soul training
 				ExternalInterface.call("ASStopPracticeAndClose",NowActiveId,1 );
 			}
 		}

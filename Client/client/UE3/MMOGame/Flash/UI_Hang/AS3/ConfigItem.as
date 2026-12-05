@@ -29,8 +29,8 @@
 		public var btn_confirm:Button;
 		public var btn_cancel:Button;
 		public var btn_default:Button;
-		public var itemConfigArr:Array;//正常显示的列表项
-		public var dic:Dictionary;//存放不需要显示的列表数组
+		public var itemConfigArr:Array;// Normally displayed list items
+		public var dic:Dictionary;// Array storing hidden list items
 		override protected function configUI():void
 		{
 			super.configUI();
@@ -91,7 +91,7 @@
             dropMenu.validateNow();
 		}
 		
-		//模糊匹配文本
+		// Fuzzy match text
 		private function textChange(evt:Event):void
 		{
 			var searchStr:String = evt.target.text;
@@ -133,7 +133,7 @@
 				filterItemType(type);
 			}
 		}
-		//根据道具类型查找数据
+		// Find data by item type
 		private function filterItemType(type:int):void
 		{
 			if(type==0)
@@ -156,10 +156,10 @@
 		}
 		
 		public function updateArr(dat:Array):void
-		{//找出相同的名称的元素放在
+		{// Find elements with matching names and place them in
 			if(dat)
 			{
-				var vList:Array=dat.filter(noVisible);//过滤不需要显示的元素
+				var vList:Array=dat.filter(noVisible);// Filter out elements that should not be displayed
 				function noVisible(item:Object,index:int,arr:Array):Boolean
 				{
 					if(item.visible==true)
@@ -252,7 +252,7 @@
 			}
 		}
 		
-		//请求读取 道具默认配置
+		// Request to load default item config
 		private function OnDefault(evt:MouseEvent):void
 		{
 			clear();
@@ -272,9 +272,9 @@
 		private function OnApply(evt:MouseEvent):void
 		{
 			var dp_List1:Array = getList(0);
-			ExternalInterface.call("ASApplyHangItemConfig",dp_List1);//请求外挂道具配置
+			ExternalInterface.call("ASApplyHangItemConfig",dp_List1);// Request helper/auto-play item config
 		}
-		//获取列表数组
+		// Get list array
 		private function getList(_type:int):Array
 		{
 			var dp_List1:Array = list.dataProvider as Array;
@@ -333,7 +333,7 @@
 		{
 			var itemsData:Array = new Array();
             for (var i:int = 0; i < 4; i++) {
-                itemsData.push({label:"全部分类 " + i, index:i});
+                itemsData.push({label:"All Categories " + i, index:i});
             }
 			setMenuData(itemsData);
 		}
@@ -351,7 +351,7 @@
 			   item.itemType=i;
 			   if(i%2==0)
 			   {
-				   item.itemName="道具0";
+				   item.itemName="Item 0";
 				   if(i==0)
 				   {
 					  item.visible=true; 
@@ -364,7 +364,7 @@
 			   }
 			   else
 			   {
-				   item.itemName="道具1";
+				   item.itemName="Item 1";
 				   	if(i==1)
 				   {
 					  item.visible=true; 

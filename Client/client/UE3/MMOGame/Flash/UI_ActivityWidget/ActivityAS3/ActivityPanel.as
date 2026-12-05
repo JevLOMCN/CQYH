@@ -96,7 +96,7 @@ package UI_ActivityWidget.ActivityAS3{
 			
 			activity_team_tips.visible = false;
 			//activity_info_radio.selected = true;
-			activity_info_radio.visible = false;//当前版本只有活动信息，不需要显示此选项
+			activity_info_radio.visible = false;// Current version only has event info; no need to show this option
 			activity_team_radio.visible = false;
 			//CQ_OB version 
 //			btn_RandJoin.enabled = btn_create.enabled = false;

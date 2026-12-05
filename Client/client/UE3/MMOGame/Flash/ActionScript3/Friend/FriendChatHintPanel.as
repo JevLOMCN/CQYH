@@ -41,7 +41,7 @@
 			this.y=cavasHeight-80;
 		}
 		
-		//设置显示聊天对象头像
+		//Set chat target avatar display
 		public function setHead(Career:int,Sex:int):void
 		{
 			setHintBtnImg(Career,Sex);
@@ -112,7 +112,7 @@
 			}
 		}
 		
-		//在List更新后执行回调到这里
+		//Callback executed here after List updates
 		private function UpdateChatListPos():void
 		{
 			if( FriendChatList && FriendChatHintButton )

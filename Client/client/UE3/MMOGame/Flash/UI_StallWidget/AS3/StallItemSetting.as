@@ -70,7 +70,7 @@
 			
 			txt_update_time_left.visible = false;
 			record_list_mc.visible = false;
-			btn_stall_record.label = "交易记录";
+			btn_stall_record.label = "Trade History";
 			btn_arrange.visible = false;
 		}
 		
@@ -95,7 +95,7 @@
 			if(nValue >= 10000)
 			{
 				gold_s += Math.floor(nValue / 10000).toString();
-				gold_s += "万";
+				gold_s += "0k";
 			}
 			if(nValue%10000 > 0 || nValue == 0)
 				gold_s += (nValue % 10000).toString();
@@ -171,14 +171,14 @@
 		
 		private function onViewStallRecord(evt:ButtonEvent):void
 		{
-			if(record_list_mc.visible == false)//点击显示交易记录
+			if(record_list_mc.visible == false)//Click to show trade history
 			{
 				ExternalInterface.call( "ASViewStallRecord" );
 				setAllSlotVisible(false);
 				record_list_mc.visible = true;
-				btn_stall_record.label = "关闭记录";
+				btn_stall_record.label = "Close History";
 			}
-			else//点击关闭交易记录
+			else//Click to close trade history
 			{
 				hideStallRecordList();
 			}
@@ -186,12 +186,12 @@
 		
 		private function hideStallRecordList():void
 		{
-			if(record_list_mc.visible == true)//关闭交易记录
+			if(record_list_mc.visible == true)//Close trade history
 			{
 				ExternalInterface.call( "ASHideStallRecord" );
 				setAllSlotVisible(true);
 				record_list_mc.visible = false;
-				btn_stall_record.label = "交易记录";
+				btn_stall_record.label = "Trade History";
 			}
 		}
 		

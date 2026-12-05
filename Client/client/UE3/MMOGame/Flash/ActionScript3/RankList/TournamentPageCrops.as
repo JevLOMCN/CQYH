@@ -34,7 +34,7 @@
 		{
 			super.configUI();
 
-			(tabTitle.getChildByName("tf_dec") as TextField).text="队伍配置";
+			(tabTitle.getChildByName("tf_dec") as TextField).text="Team Setup";
 		}
 		
 		public function UpdateTournamentListData( data:Array ):void

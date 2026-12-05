@@ -84,7 +84,7 @@
 					if(txtName)
 						txtName.text = obj.Name;
 					
-					//职业
+					//Class
 					var chapter:MovieClip = TeamMate.getChildByName("chapter") as MovieClip ;
 					if(chapter)
 					{
@@ -104,7 +104,7 @@
 					if(offLineTag)
 						offLineTag.visible = !obj.OnLine;
 						
-					//在线
+					//Online
 					if(obj.OnLine)
 					{
 						//HP
@@ -123,12 +123,12 @@
 						maskHp.width = 0.001 * maskHPWidth;
 					}
 					
-					//队长
+					//Party leader
 					var leader:MovieClip = TeamMate.getChildByName("tag_teamleader") as MovieClip;
 					if(leader)
 						leader.visible = obj.IsLeader;
 					
-					//头像
+					//Avatar
 					var res:String = "img://MMOUIFaceIcon.Player.class";
 					var headIcon:Button = TeamMate.getChildByName("playerHeadIcon") as Button;
 					if(headIcon)

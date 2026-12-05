@@ -52,9 +52,9 @@
 			{
 				visible = true;
 				UCSetBattleTimeLeftText(300);
-				UCSetTipsRecordText("您目前战绩  一连胜");
+				UCSetTipsRecordText("Current Record: 1 Win Streak");
 				UCSetProgressText("");
-				UCSetFightButton('寻找对手', true);
+				UCSetFightButton('Finding Opponent', true);
 			}
 		}
 		
@@ -64,15 +64,15 @@
 			//test
 			if( isDebugTest )
 			{
-				UCSetTipsRecordText("您目前战绩  六连胜");
-				UCSetProgressText("正在比赛",  65);
+				UCSetTipsRecordText("Current Record: 6 Win Streak");
+				UCSetProgressText("In Match",  65);
 				UCSetFightButton('', false);
 				
 				/*
-				updateProgressText('正在寻找对手...');
+				updateProgressText('Finding opponent...');
 				fighting_btn.visible = false;
 				setTimeout(function(){
-						   updateProgressText("正在比赛中", 119);
+						   updateProgressText("In match", 119);
 						   setTimeout(function(){
 									  showResultMovie(false);
 									  },3000);

@@ -99,7 +99,7 @@
 			curSlotData.HaveData=true;
 			curSlotData.iconName="img://" + iconName;
 			curSlotData.itemTemplateID=inItemID;
-			//SlotData.slotType=slotItem.SlotType;//主意S大小写（坑爹的）
+			//SlotData.slotType=slotItem.SlotType;// Watch the capitalization of S (tricky!)
 			//SlotData.EquipID=slotItem.EquipID;
 			//slotItem.SetDataObj(curSlotData);
 			reward_slot.UpdateData();

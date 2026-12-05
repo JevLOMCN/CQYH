@@ -91,13 +91,13 @@
 					if(object.index==skillId)
 					{
 						dropMenu.selectedIndex = i;
-						break;//跳出循环
+						break;// Break out of loop
 					}
 				}
 			}
 		}
 		
-		//请求读取 道具默认配置
+		// Request to load default item config
 		private function OnDefault(evt:MouseEvent):void
 		{
 			ExternalInterface.call("ASHangConfigSkillData", this);
@@ -138,7 +138,7 @@
 				}
 			}
 			
-			ExternalInterface.call("ASApplyHangSkillConfig",dat);//请求外挂道具配置
+			ExternalInterface.call("ASApplyHangSkillConfig",dat);// Request helper/auto-play item config
 		}
 		
 		public function hide():void
@@ -160,7 +160,7 @@
 			dat.timer=4;
 			dat.skillId=1;
             for (var i:int = 0; i < 8; i++) {
-                dat.skillArr.push({label:"技能列表 " + i, index:3+i});
+                dat.skillArr.push({label:"Skill List " + i, index:3+i});
             }
 			setData(dat);
 			setMenuData(dat.skillArr,6);

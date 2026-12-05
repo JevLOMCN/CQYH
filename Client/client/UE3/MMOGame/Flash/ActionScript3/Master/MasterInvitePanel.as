@@ -30,13 +30,13 @@
 		{
 			this.ShowMode="BC";
 			super.configUI();
-			this.SetWindowTitle("收徒邀请");
+			this.SetWindowTitle("Apprentice Invite");
 			chk_tip.addEventListener(ButtonEvent.CLICK,clickHandler);
 			btn_ok.addEventListener(MouseEvent.CLICK,okHandler);
 			btn_no.addEventListener(MouseEvent.CLICK,closeHandler);
 			this.addEventListener(ComponentEvent.HIDE,hideHandler);
 			//UCUpdateHelloMasterInfo({RoleName:"deaa",Level:12,num:5});
-			//UCUpdateHelloMasterName({RoleName:"222",Level:12,ClassName:"法师",num:5});
+			//UCUpdateHelloMasterName({RoleName:"222",Level:12,ClassName:"Mage",num:5});
 		}
 		private function hideHandler(evt:Event):void
 		{
@@ -72,24 +72,24 @@
 			Id=dat.Id;
 			//if(dat.RoleName is undefined)
 			//{
-				//tf_playerName.htmlText="<font color='#FFF79A'>姓名</font>   未知玩家";
+				//tf_playerName.htmlText="<font color='#FFF79A'>Name</font>   Unknown Player";
 			//}
 			//else
 			//{
-				tf_playerName.htmlText="<font color='#FFF79A'>姓名</font>"+dat.RoleName;
+				tf_playerName.htmlText="<font color='#FFF79A'>Name</font>"+dat.RoleName;
 			//}
 			
-		    tf_level.htmlText="<font color='#FFF79A'>等级</font>"+dat.Level.toString();
-			tf_class.htmlText="<font color='#FFF79A'>职业</font>"+dat.ClassName;
-			tf_num.htmlText="<font color='#FFF79A'>名师值</font>"+dat.num;
+		    tf_level.htmlText="<font color='#FFF79A'>Level</font>"+dat.Level.toString();
+			tf_class.htmlText="<font color='#FFF79A'>Class</font>"+dat.ClassName;
+			tf_num.htmlText="<font color='#FFF79A'>Master Pts</font>"+dat.num;
 			head_icon.source=dat.HeadIcon;
 			head_icon.visible=true;
 		}
 		
 		public function UCUpdateHelloMasterName(dat:Object):void
 		{
-			tf_playerName.htmlText="<font color='#FFF79A'>姓名</font>"+dat.RoleName;
-			tf_class.htmlText="<font color='#FFF79A'>职业</font>"+dat.ClassName;
+			tf_playerName.htmlText="<font color='#FFF79A'>Name</font>"+dat.RoleName;
+			tf_class.htmlText="<font color='#FFF79A'>Class</font>"+dat.ClassName;
 			head_icon.source=dat.HeadIcon;
 			head_icon.visible=true;
 		}

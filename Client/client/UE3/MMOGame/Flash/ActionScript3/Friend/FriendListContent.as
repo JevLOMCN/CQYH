@@ -39,17 +39,17 @@
 		//var _ListArray:Array;		
 		var MaxGroup:int;
 		
-		//好友组的三位一体模式，因为as中没有struct
-		//好友列表组的组，SetFriendNum
+		//Triad pattern for friend groups, since AS3 has no struct
+		//Group of friend list groups, SetFriendNum
 		//var _GroupFriendListArray:Array;
-		//好友分组的标题组
+		//Header group for friend categories
 		//var _GroupFriendTitleArray:Array;
-		//好友分组的内容组
+		//Content group for friend categories
 		//var _GroupFriendContentArray:Array;
 		
-		private var titleDic:Dictionary;//标题
-		private var listDic:Dictionary;//列表
-		private var contentDic:Dictionary;//内容
+		private var titleDic:Dictionary;//Title
+		private var listDic:Dictionary;//List
+		private var contentDic:Dictionary;//Content
 		
 		public var PlayerTips:MovieClip;
 
@@ -60,7 +60,7 @@
 		}
 		
 		private function initData():void
-		{//初始化数据
+		{//Initialize data
 			MaxGroup = ContactListStatic.MaxGroup;
 			if(titleDic==null)
 			{
@@ -205,7 +205,7 @@
 				var Title:MovieClip = tile.titleMc;
 				_ListContentHeight+=Title.height;
 				Title.y=yy;
-				contentMc = contentDic[i];//自己的内容
+				contentMc = contentDic[i];//Own content
 				contentMc.y=Title.y+Title.height;
 				if (contentMc.visible)
 				{
@@ -231,7 +231,7 @@
 				}
 				var GroupId:int = Item.itemid;
 				if((evt as MouseEventEx).buttonIdx == 0)
-				{//左键
+				{//Left-click
 					if (evt.target is Button)
 					{
 						contentDic[GroupId].visible = ! contentDic[GroupId].visible;
@@ -251,7 +251,7 @@
 			}
 		}
 		
-		//生成新的，如果已有就只是改个名
+		//Create new, or just rename if it already exists
 		public function CreateNewGroup( GroupName:String , GroupId:int ):void
 		{
 			initData();
@@ -265,13 +265,13 @@
 			}
 
 			if (titleDic[GroupId] != null && titleDic[GroupId] != undefined)
-			{//已有,改个名
+			{//Already exists, rename it
 				titleDic[GroupId].titleName = GroupName;
 				_SetFriendGroupNum( GroupId );
 				return;
 			}
 
-			//创建默认的“好友group”Title
+			//Create default "Friends group" Title
 			if (! NewGroupTitle)
 			{
 				NewGroupTitle = new _classTitleRef  ;
@@ -288,7 +288,7 @@
 				NewGroupTitle.itemid = GroupId;
 			}
 
-			//创建默认的“好友group”Content
+			//Create default "Friends group" Content
 			if (! NewGroupContent)
 			{
 				NewGroupContent = new MovieClip  ;
@@ -301,14 +301,14 @@
 				NewGroupContent.itemid = GroupId;
 			}
 
-			//初始化名单内容
+			//Initialize list content
 			_SetFriendGroupNum( GroupId );
 		}
 		
 		public function DeleteGroup( GroupId:int ):void
 		{
 			initData();
-			//初始化名单内容
+			//Initialize list content
 			if(titleDic[GroupId])
 			{
 				titleDic[GroupId].onlineNum = 0;

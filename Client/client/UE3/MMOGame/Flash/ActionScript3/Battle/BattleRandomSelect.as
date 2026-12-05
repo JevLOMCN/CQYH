@@ -17,13 +17,13 @@
 	
 	public class BattleRandomSelect extends UIComponent
 	{
-		//战场列表
+		//Battleground list
 		public var BattlesList_mc:ScrollingList;
-		//战场描述
+		//Battleground description
 		public var BtlDescTf:TextField;
-		//物品奖励
+		//Item rewards
 		public var BtlAwardItemsIcon0:IconSlot;
-		//经验奖励
+		//EXP reward
 		public var BtlAwardExpTf:TextField;
 		
 		override protected function configUI():void
@@ -41,7 +41,7 @@
 				battleItemData.BattleID = i;
 				battleItemData.BattleIconIdx = i;
 				battleItemData.BattleSelected = false;//Boolean(i % 2);
-				battleItemData.BattleName = "战场" + i;
+				battleItemData.BattleName = "Battleground" + i;
 				itemsData.push(battleItemData);
 			}
 			updateBattlesList(itemsData);

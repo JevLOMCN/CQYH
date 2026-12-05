@@ -15,25 +15,25 @@
 
 	public class BattlePanel extends MyPanel
 	{
-		//拖动按钮
+		//Drag button
 		public var BtnDragBattlePanel:Button;
-		//首先可入
+		//Enterable first
 		public var BtlQuickSelectBtn:Button;
 		
-		//战场选择按钮
+		//Battleground selection button
 		public var BtlBtns0:RadioButton;
 		public var BtlBtns1:RadioButton;
 		
-		//随机战场
+		//Random battleground
 		public var RandomSelect_mc:BattleRandomSelect;
-		//自选战场
+		//Custom battleground
 		public var FreeSelect_mc:BattleFreeSelect;
 		
-		//团队加入
+		//Raid/Team join
 		public var BtlTeamJoinBtn:Button;
-		//个人加入
+		//Solo join
 		public var BtlSingleJoinBtn:Button;
-		//离开
+		//Away
 		public var BtlLeaveBtn:Button;
 		
 		//
@@ -50,13 +50,13 @@
 			BtlBtns0.addEventListener( MouseEvent.CLICK, function _SelectBattle(e:Event){ SelectBattle(e,0);} );
 			BtlBtns1.addEventListener( MouseEvent.CLICK, function _SelectBattle(e:Event){ SelectBattle(e,1);} );
 			
-			//BtlTeamJoinBtn.label = "小队加入";
+			//BtlTeamJoinBtn.label = "Party Join";
 			BtlTeamJoinBtn.addEventListener( "click", TeamJoin );
 			
-			//BtlSingleJoinBtn.label = "个人加入";
+			//BtlSingleJoinBtn.label = "Solo Join";
 			BtlSingleJoinBtn.addEventListener( "click", SingleJoin );
 			
-			//BtlLeaveBtn.label = "离开队列";
+			//BtlLeaveBtn.label = "Leave Queue";
 			BtlLeaveBtn.addEventListener( "click", Leave );
 			
 			//

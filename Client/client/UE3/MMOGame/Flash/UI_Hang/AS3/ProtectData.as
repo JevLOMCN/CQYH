@@ -2,10 +2,10 @@
 	
 	public class ProtectData {
         
-		public var isSelect:Boolean;//是否选中
-		public var id:int;//道具id
-		public var num:int;//体力或者魔法值
-		public var timer:int;//延迟时间
+		public var isSelect:Boolean;// Whether selected
+		public var id:int;// Item ID
+		public var num:int;// HP or MP value
+		public var timer:int;// Delay time
 		public function ProtectData() {
 			// constructor code
 		}

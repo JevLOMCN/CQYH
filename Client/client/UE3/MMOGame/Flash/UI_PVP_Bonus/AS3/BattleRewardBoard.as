@@ -100,7 +100,7 @@
 				var battleState:int = resultData.battleState;
 				battle_result_mc.gotoAndStop('result_' + battleState);
 				validChildrenInstance();
-				//未参赛
+				//Not entered
 				if(battleState == 0){
 					if(txt_no_result != null){
 						txt_no_result.text = resultData.battleInfo;
@@ -112,7 +112,7 @@
 						txt_battle_info_2.text = resultData.rewardInfo;
 					}
 					var hasRewardData:Boolean = false;
-					//有奖励
+					//Has reward
 					var curOperateSlot:MySlot;
 					if( resultData.battleReward ){
 						var len:int = resultData.battleReward.length;
@@ -136,14 +136,14 @@
 							//ExternalInterface.call('ASTrace', "Get Arena Award - "+ rewardData.itemID +","+rewardData.iconName );
 							
 							if( rewardData.itemID < 10 ){
-								//是钱
+								//Is currency
 								if(txt_number_of_reward_coins != null){
 									txt_number_of_reward_coins.visible = true;
 									txt_number_of_reward_coins.htmlText = rewardData.iconName;
 								}
 							}
 							else{
-								//是物品
+								//Is item
 								if(itemSlotIdx < NUMBER_OF_SLOT_INSTANCE){
 									curOperateSlot = (this['reward_slot_' + itemSlotIdx] as MySlot);
 									if( curOperateSlot )
@@ -168,10 +168,10 @@
 						}
 					}
 					
-					//无奖励
+					//No reward
 					if( txt_battle_info_3 != null ){
 						if(!hasRewardData){
-							txt_battle_info_3.text = "无";
+							txt_battle_info_3.text = "None";
 							txt_battle_info_3.visible = true;
 						}else{
 							txt_battle_info_3.visible = false;
@@ -206,7 +206,7 @@
 			curSlotData.HaveData=true;
 			curSlotData.iconName="img://" + iconName;
 			curSlotData.itemTemplateID=inItemID;
-			//SlotData.slotType=slotItem.SlotType;//主意S大小写（坑爹的）
+			//SlotData.slotType=slotItem.SlotType;// Watch the capitalization of S (tricky!)
 			//SlotData.EquipID=slotItem.EquipID;
 			//slotItem.SetDataObj(curSlotData);
 			slotItem.UpdateData();

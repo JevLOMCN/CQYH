@@ -101,8 +101,8 @@
 			}
 
 			//test
-			//var a:Object = { label:"总结", index:0, type:0, deepth:0, visible:true ,MemberRoleId:11, MemberName:"1",MemberClass:"战士",MemberBattleCount:20,MemberGrade:"1-3",MemberRate:"56%"};
-			//var b:Object = { label:"总结", index:0, type:0, deepth:0, visible:true ,MemberRoleId:21, MemberName:"2",MemberClass:"战士",MemberBattleCount:22,MemberGrade:"1-3",MemberRate:"56%"};
+			//var a:Object = { label:"Summary", index:0, type:0, deepth:0, visible:true ,MemberRoleId:11, MemberName:"1",MemberClass:"Warrior",MemberBattleCount:20,MemberGrade:"1-3",MemberRate:"56%"};
+			//var b:Object = { label:"Summary", index:0, type:0, deepth:0, visible:true ,MemberRoleId:21, MemberName:"2",MemberClass:"Warrior",MemberBattleCount:22,MemberGrade:"1-3",MemberRate:"56%"};
 			
 			//TeamList.dataProvider = new TreeDataProvider([ a , a , a , b , b ]);
 
@@ -187,33 +187,33 @@
 				}
 			}
 			/*
-			_btnSingle[0] = "名字";
-			_btnSingle[1] = "职业";
-			_btnSingle[2] = "个人场次";
-			_btnSingle[3] = "胜-负";
-			_btnSingle[4] = "胜率";
+			_btnSingle[0] = "Name";
+			_btnSingle[1] = "Class";
+			_btnSingle[2] = "Solo Matches";
+			_btnSingle[3] = "W-L";
+			_btnSingle[4] = "Win Rate";
 			
-			_btnTeam[0] = "名字";
-			_btnTeam[1] = "职业";
-			_btnTeam[2] = "个人场次";
-			_btnTeam[3] = "胜-负";
-			_btnTeam[4] = "个人贡献点";
+			_btnTeam[0] = "Name";
+			_btnTeam[1] = "Class";
+			_btnTeam[2] = "Solo Matches";
+			_btnTeam[3] = "W-L";
+			_btnTeam[4] = "Personal Contribution";
 			
 			_frameTeam[0] = "5V5";
-			_frameTeam[1] = "积分";
-			_frameTeam[2] = "排名";
-			_frameTeam[3] = "战队";
-			_frameTeam[4] = "队伍场次";
-			_frameTeam[5] = "胜-负";
-			_frameTeam[6] = "个人场次";
+			_frameTeam[1] = "Points";
+			_frameTeam[2] = "Rank";
+			_frameTeam[3] = "Team";
+			_frameTeam[4] = "Team Matches";
+			_frameTeam[5] = "W-L";
+			_frameTeam[6] = "Solo Matches";
 			
 			_frameSingle[0] = "1V1";
-			_frameSingle[1] = "积分";
-			_frameSingle[2] = "排名";
-			_frameSingle[3] = "个人";
-			_frameSingle[4] = "场次";
-			_frameSingle[5] = "胜-负";
-			_frameSingle[6] = "胜率";
+			_frameSingle[1] = "Points";
+			_frameSingle[2] = "Rank";
+			_frameSingle[3] = "Solo";
+			_frameSingle[4] = "Matches";
+			_frameSingle[5] = "W-L";
+			_frameSingle[6] = "Win Rate";
 			*/
 		}
 

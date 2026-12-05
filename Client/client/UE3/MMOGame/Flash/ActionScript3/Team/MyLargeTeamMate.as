@@ -75,7 +75,7 @@
 					if(txtName)
 						txtName.text = obj.Name;
 					
-					//在线
+					//Online
 					if(obj.OnLine)
 					{
 						TeamMate.gotoAndStop("normal");
@@ -92,7 +92,7 @@
 							txtName.textColor =  0xFFF5DE ;
 						}
 						
-						//血量条
+						//HP bar
 						var fill_mc:MovieClip = TeamMate.getChildByName("fill_mc") as MovieClip;
 						if(fill_mc)
 							fill_mc.width = obj.HPPecent*110;
@@ -104,7 +104,7 @@
 						txtName.textColor = 0x62605C;
 					}
 					
-					//队长
+					//Party leader
 					var leader:MovieClip = TeamMate.getChildByName("tag_teamleader") as MovieClip;
 					if(leader)
 						leader.visible = obj.IsLeader;

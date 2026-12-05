@@ -78,7 +78,7 @@
 		public function set scrollV( value:Number ):void {
 			_scrollV = value;
 			
-			//原来是1-100，要弄成0-100
+			//Originally 1-100, needs to be 0-100
 			var percent = (value-1)*100/99;
 			dispatchEvent( new SliderEvent(SliderEvent.VALUE_CHANGE, false, true, percent) );
 		}

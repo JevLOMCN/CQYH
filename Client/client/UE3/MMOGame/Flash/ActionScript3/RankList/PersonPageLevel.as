@@ -13,7 +13,7 @@
 		}
 		
 		override public function clear():void
-		{//还原数据
+		{//Restore data
 		    category0_btn_mc.selected=true;
 			super.clear();
 		}

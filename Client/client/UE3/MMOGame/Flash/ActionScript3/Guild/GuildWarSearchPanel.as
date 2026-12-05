@@ -1,5 +1,5 @@
 ﻿//
-// 家族创建
+// Create Guild
 //
 package ActionScript3.Guild
 {

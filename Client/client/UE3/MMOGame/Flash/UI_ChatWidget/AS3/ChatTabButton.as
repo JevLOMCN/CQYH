@@ -13,7 +13,7 @@
 			super.configUI();
 		}
 		
-		//更新复选框选中状态(默认全部选中)
+		// Update checkbox checked states (all checked by default)
 		public function updateTAbCheckBox(dat:Array):void
 		{
 			var i:int=0;
@@ -48,7 +48,7 @@
 		}
 		
 		public function clear():void
-		{//清空特效
+		{// Clear effects
 			
 		}
 	}

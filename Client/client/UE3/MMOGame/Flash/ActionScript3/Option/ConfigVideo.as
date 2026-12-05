@@ -326,7 +326,7 @@
 				gpu_drop_list.selectedIndex = dat.GPU_List_Selected_Idx;
 			}
 				
-			window_mode.datastring = "窗口=全屏";
+			window_mode.datastring = "Windowed=Fullscreen";
 			window_mode.SplitData();
 			window_mode.selectedIndex = dat.WndFullscreen;
 			

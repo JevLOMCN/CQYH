@@ -3,7 +3,7 @@ Created:2013/06
 Filename: TextWithTipControl
 file ext:as
 Author:hemu@snda
-Purpose:Tips系统View 用于显示文字且带有Tip的控件
+Purpose: Tips System View control for displaying text with a tooltip
 *********************************************************************/
 
 package ActionScript3.Tips

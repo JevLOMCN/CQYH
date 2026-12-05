@@ -58,7 +58,7 @@
 			///ExternalInterface.call( "RegisterHeroInfo", this);
 
 			//this.visible = false;
-			//var HeroObj:Object = {HasHero:true,Level:12,Name:"草上飞",ClassID:2,IsSummon:true};
+			//var HeroObj:Object = {HasHero:true,Level:12,Name:"Grass Runner",ClassID:2,IsSummon:true};
 
 			//SetHeroInfo(HeroObj);
 		}

@@ -24,7 +24,7 @@
 			mc.itemid=i;
 		}
 		
-		//更新
+		//Update
 		public function updatePetSkill(statue:int):void
 		{
 			type=statue;

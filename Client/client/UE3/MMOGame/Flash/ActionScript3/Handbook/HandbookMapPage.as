@@ -63,7 +63,7 @@ package ActionScript3.Handbook
 			map_boss_1_mc = boss_list_mc.map_boss_1_mc;
 			map_boss_2_mc = boss_list_mc.map_boss_2_mc;
 			map_boss_3_mc = boss_list_mc.map_boss_3_mc;
-			goto_position_tf.htmlText = "<u>立即前往<u>";
+			goto_position_tf.htmlText = "<u>Go Now<u>";
 			goto_position_tf.addEventListener(MouseEvent.CLICK, onGotoPositionClick, false, 0, true);
 			btn_gotoMap.addEventListener(MouseEvent.CLICK, onGotoMapClick, false, 0, true);
 			

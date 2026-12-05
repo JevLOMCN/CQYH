@@ -51,7 +51,7 @@
 			NewMc.gotoAndStop( 1 );
 			NewMc.visible = false;
 				
-			// 这里一定要注意设置回调处理函数
+			// Be sure to set the callback handler here
 			setUpdateDataCallBack(UpdateData);
 		}
 
@@ -175,8 +175,8 @@
 				super.handleMouseRelease( event );
 			}
 			else{
-				//为了在disable下发送点击消息,非disable下在ListEvent.ITEM_CLICK中处理
-				//不调用super.handleMouseRelease( event )将没有ListEvent.ITEM_CLICK事件
+				//To send click events when disabled; when enabled, handled in ListEvent.ITEM_CLICK
+				//Not calling super.handleMouseRelease( event ) prevents ListEvent.ITEM_CLICK from firing
 				ExternalInterface.call( "ASSetSkill", ListItemData.SkillSlotType, ListItemData.SkillID );
 			}
 			

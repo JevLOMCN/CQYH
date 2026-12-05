@@ -9,7 +9,7 @@
 		override protected function configUI():void
 		{
 			super.configUI();
-            (tabTitle.getChildByName("tf_dec") as TextField).text="PK值";
+            (tabTitle.getChildByName("tf_dec") as TextField).text="PK Points";
 		}
 	}
 

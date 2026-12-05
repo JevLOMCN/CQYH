@@ -4,7 +4,7 @@ package UI_AuctionHouse.AS {
 	import ActionScript3.Slot.ItemSlotData;
 	public class AuctionItemData extends Object
 	{
-		public var AuctionID:int; // ID号
+		public var AuctionID:int; // ID number
 		public var ItemData:ItemSlotData;// = new ItemSlotData();
 		public var ItemName:String = "";
 		public var ItemLevel:int = 0;
@@ -15,10 +15,10 @@ package UI_AuctionHouse.AS {
 		public var BuyerID:int = -1;
 		public var ForceDisplayBuyer:Boolean = false;
 		
-		public var StackCount:int = 1; // 堆叠数量，用于显示单价时切换
+		public var StackCount:int = 1; // Stack count, used for toggling unit price display
 		public var ShowUnitPrice:Boolean = false;
 		public var CurrentAuctionPrice:int = 0;
-		public var FixedPrice:int = 0; // 一口价		
+		public var FixedPrice:int = 0; // Buyout price		
 		public var TimeLeft:int = 0;
 		
 		public var ItemColor:int = 0;
@@ -26,8 +26,8 @@ package UI_AuctionHouse.AS {
 		public var AuctionSubType:int = 0;		
 		public var ItemTemplateID:int = 0;
 		
-		public var IsAuction:Boolean = false;//是否已经竞价
-		public var IsMyAuction:Boolean = false;//我的竞价是最高
+		public var IsAuction:Boolean = false;// Whether already bid on
+		public var IsMyAuction:Boolean = false;// Whether my bid is the highest
 		public var CurrentTabPage = 0;
 		
 		public var UnitPrice_Auction:int = 0;

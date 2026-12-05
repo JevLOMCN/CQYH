@@ -67,7 +67,7 @@
 			noButton_mc.addEventListener( "click", StallSetNo );
 			
 			TaxRate = TAX_RATE;
-			SetWindowTitle("物品出售");
+			SetWindowTitle("Sell Item");
 		}
 		
 		public function InitPanel(tData:Object)
@@ -85,7 +85,7 @@
 				TaxRate = tData.TaxRate;
 			}
 
-			//买
+			//Buy
 			if(tData.PanelType == 0)
 			{
 				tF_Price.enabled = false;
@@ -241,12 +241,12 @@
 				if(total >= HUNDRED_MILLION_YI)
 				{
 					res += Math.floor(total / HUNDRED_MILLION_YI ).toString();
-					res += "亿";
+					res += "00M";
 				}
 				if(total % HUNDRED_MILLION_YI >= TEN_THOUSAND_WAN)
 				{
 					res += Math.floor(total % HUNDRED_MILLION_YI / TEN_THOUSAND_WAN ).toString();
-					res += "万";
+					res += "0k";
 				}
 			}
 			

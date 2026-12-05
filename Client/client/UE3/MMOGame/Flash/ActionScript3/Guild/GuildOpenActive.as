@@ -18,11 +18,11 @@
 		public var txt_silver:TextField;
 		public var active_dec:TextField;
 		public var txt_build:TextField;
-		public var ActiveID:int;//活动ID
+		public var ActiveID:int;//Event ID
 		override protected function configUI():void
 		{
 			super.configUI();
-			this.SetWindowTitle("开启活动");
+			this.SetWindowTitle("Start Event");
 			this.visible=false;
 			clear();
 			this.MyWindowsFrame_mc.btn_close.RemoveAddedEventListener();

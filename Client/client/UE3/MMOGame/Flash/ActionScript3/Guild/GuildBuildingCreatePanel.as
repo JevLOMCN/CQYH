@@ -1,5 +1,5 @@
 ﻿//
-// 家族总揽
+// Guild Overview
 //
 package ActionScript3.Guild
 {
@@ -55,7 +55,7 @@ package ActionScript3.Guild
 			this.ShowMode="BC";
 			super.configUI();
 			clear();
-			this.SetWindowTitle("建筑建造");
+			this.SetWindowTitle("Construct Building");
 			guild_building_list_mc.selectedIndex = 0;
 			guild_building_list_mc.addEventListener(ListEvent.INDEX_CHANGE, onListItemChange, false, 0, true);
 			guild_building_list_mc.addEventListener(ListEvent.ITEM_CLICK, onListItemClick, false, 0, true);
@@ -172,7 +172,7 @@ package ActionScript3.Guild
 				{
 					guild_building_pre_building_mc.source = String(data.guild_building_pre_building_icon);
 					colorText = data.guild_building_pre_building_level_req > data.guild_building_pre_building_level ? "<font color='#FF0000'>" : "<font color='#FFFFFF'>";
-					guild_building_pre_building_level_tf.htmlText = data.guild_building_pre_building + ":"  + colorText + String(data.guild_building_pre_building_level_req) + "级" + "</font>";
+					guild_building_pre_building_level_tf.htmlText = data.guild_building_pre_building + ":"  + colorText + String(data.guild_building_pre_building_level_req) + " Lv." + "</font>";
 				}
 			}
 		}

@@ -1,5 +1,5 @@
 ﻿//
-// 家族总揽
+// Guild Overview
 //
 package ActionScript3.Guild
 {
@@ -124,7 +124,7 @@ package ActionScript3.Guild
 			guild_sum_member_count_tf.text = String(data.guild_member_count) + "/" + String(data.guild_max_member_count);
 			guild_sum_money_tf.text = String(data.guild_money);
 			if(data.guild_announce)
-			  change_enounce_panel_mc.updateEnounce(data.guild_announce);//公会宣言
+			  change_enounce_panel_mc.updateEnounce(data.guild_announce);//Guild manifesto
 			
 			guild_sum_contribute_tf.text = String(data.guild_contribute);
 			//guild_sum_gongxun_tf.text = String(data.guild_achievement);

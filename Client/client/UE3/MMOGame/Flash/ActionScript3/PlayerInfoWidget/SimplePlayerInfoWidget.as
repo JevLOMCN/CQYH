@@ -22,9 +22,9 @@
 		{
 			super.configUI();
             MyWindowsFrame_mc.InfoDragButton_mc.visible=false;
-			this.SetWindowTitle("玩家信息");
+			this.SetWindowTitle("Player Info");
 			(MyWindowsFrame_mc.getChildByName("divide") as MovieClip).visible=false;
-			//var dat:Object = { IsVip:false , RoleName:"a" , Level:25 , ClassName:"刺客"};
+			//var dat:Object = { IsVip:false , RoleName:"a" , Level:25 , ClassName:"Assassin"};
 			//UpdatePlayerInfo(dat);
 		}
 

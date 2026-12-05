@@ -13,8 +13,8 @@
 	
 	public class ActiveSkillListItemTitle extends UIComponent
 	{
-		private const KEY_NAME_MOUSE_LEFT:String = "左";
-		private const KEY_NAME_MOUSE_RIGHT:String = "右";
+		private const KEY_NAME_MOUSE_LEFT:String = "L";
+		private const KEY_NAME_MOUSE_RIGHT:String = "R";
 		
 		private const KEYFRAME_LABEL_TYPE_SMALL:String = "type_small";
 		private const KEYFRAME_LABEL_TYPE_BIG:String   = "type_big";

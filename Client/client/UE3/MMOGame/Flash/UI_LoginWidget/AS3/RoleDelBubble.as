@@ -53,11 +53,11 @@
 			var str:String = "";
 			timek.text = "";
 			if (h > 0)
-				str += h + "小时";
+				str += h + "h";
 			if (m > 0)
-				str += m + "分";
+				str += m + "m";
 			if (s > 0)
-				str += s + "秒";
+				str += s + "s";
 			timek.text = str;
 			tk_value--;
 		}

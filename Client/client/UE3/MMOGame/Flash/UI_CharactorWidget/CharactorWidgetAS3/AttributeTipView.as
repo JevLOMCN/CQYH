@@ -13,7 +13,7 @@
 		override protected function configUI():void
 		{
 			super.configUI();
-			MyWindowsFrame_mc.tF_windowTitle.text="其他属性";
+			MyWindowsFrame_mc.tF_windowTitle.text="Other Stats";
 			MyWindowsFrame_mc.btn_close.addEventListener(MouseEvent.CLICK,closeHandler);
 		}
 		

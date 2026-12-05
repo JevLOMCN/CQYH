@@ -11,7 +11,7 @@
 		override protected function configUI():void
 		{
 			super.configUI();
-			(tabTitle.getChildByName("tf_dec") as TextField).text="体格战斗力";
+			(tabTitle.getChildByName("tf_dec") as TextField).text="Physique CP";
 		}
 	}
 

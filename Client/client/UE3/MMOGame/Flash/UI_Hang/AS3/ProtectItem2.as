@@ -59,7 +59,7 @@
 			checkBox.selected=dat.isSelect;
 			txt_num.text=dat.num.toString();
 			txt_timer.text=dat.timer.toString();
-			itemid=dat.id;//绑定道具id
+			itemid=dat.id;// Bound item ID
 		}
 		
 		override public function updateMenuData(dat:Array):void

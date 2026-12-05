@@ -45,8 +45,8 @@
 			{
 				var rune_data:Object = handbook_data.handbook_data0[0];
 				rune_icon_mc.SetData(rune_data.skill_id, rune_data.skill_icon);
-				rune_level_tf.htmlText = "洗炼等级：" + handbook_data.handbook_text2;
-				rune_effect_tf.htmlText = "技能效果：" + handbook_data.handbook_text0;
+				rune_level_tf.htmlText = "Refine Level: " + handbook_data.handbook_text2;
+				rune_effect_tf.htmlText = "Skill Effect: " + handbook_data.handbook_text0;
 				
 				rune_effect_tf.height = rune_effect_tf.numLines * ConstansDefine.TEXT_HEIGHT_ONE_LINE + ConstansDefine.MARGIN;
 				

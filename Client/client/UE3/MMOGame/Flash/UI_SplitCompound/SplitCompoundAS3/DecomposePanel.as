@@ -20,7 +20,7 @@
 		override protected function configUI():void
 		{
 			super.configUI();
-			SetWindowTitle("分解结果");
+			SetWindowTitle("Salvage Results");
 			if(this.MyWindowsFrame_mc.getChildByName("divide")!=null){
 				(this.MyWindowsFrame_mc.getChildByName("divide")).visible=false;
 			}

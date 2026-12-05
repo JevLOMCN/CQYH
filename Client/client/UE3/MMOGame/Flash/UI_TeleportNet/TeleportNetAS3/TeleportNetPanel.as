@@ -129,7 +129,7 @@
 				nodeMapItemData.deepth = 0;
 				nodeMapItemData.visible = true;
 					
-				nodeMapItemData.MapName = "地图" + i;
+				nodeMapItemData.MapName = "Map" + i;
 				itemsData.push(nodeMapItemData);
 					
 				for (var j:int = 1; j <= i; j++)
@@ -151,7 +151,7 @@
 					nodeItemData.NodeID = i*100 + j;
 					nodeItemData.CostType = j%2;
 					nodeItemData.Cost = j*10;
-					nodeItemData.NodeName = "传送点" + j;
+					nodeItemData.NodeName = "Waypoint" + j;
 					//nodeItemData.PicName = "DstPb0" + (j%2+1);
 					nodeItemData.ShowState = (int)(i==num && j==num);
 					

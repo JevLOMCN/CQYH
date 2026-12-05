@@ -82,7 +82,7 @@
 		{
 			ExternalInterface.call( "ASClickOpenExchangePanel", this);
 		}
-		//播放动画类型
+		//Animation playback type
 		public function UCPlayPractiseAnimation(nIndex:int)
 		{
 			 getGasFx_mc.gotoAndPlay("start");

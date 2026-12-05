@@ -71,7 +71,7 @@
 		public function SetHour(timeLeft:int):void
 		{
 			var hour:int = (timeLeft/HOUR);
-			var val:String = hour.toString()+"小时";
+			var val:String = hour.toString()+" hr";
 			SetTimeLeft(val,WHITE);
 		}
 		
@@ -80,7 +80,7 @@
 			var minute:int = Math.ceil((timeLeft/MINUTE)%MINUTE);
 			if(CheckMinute(minute))
 			{
-				var val:String = minute.toString()+"分钟"
+				var val:String = minute.toString()+" min"
 				SetTimeLeft(val,RED);
 			}
 			else

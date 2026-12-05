@@ -57,7 +57,7 @@
 			var itemData:DailySignInRewardItemData = data as DailySignInRewardItemData;
 			if(itemData != null)
 			{
-				this.label = itemData.SignInIdx.toString() + "天";
+				this.label = "Day " + itemData.SignInIdx.toString();
 				this.selected = itemData.IsCurSignInDay;
 				if(itemData.IsCurSignInDay)
 				{

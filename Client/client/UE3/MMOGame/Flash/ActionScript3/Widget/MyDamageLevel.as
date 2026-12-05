@@ -53,25 +53,25 @@
 		override protected function configUI():void
 		{
 			super.configUI();
-			_AttackClass = getDefinitionByName("Attack") as Class;//白色数字
-			//_AttackedClass = getDefinitionByName("Attacked") as Class;//红色数字
-			_CriticalClass = getDefinitionByName("Critical") as Class;//黄色数字
-			_CriticaledClass = getDefinitionByName("Criticaled") as Class;//红色数字
-			_DodgeClass = getDefinitionByName("Dodge") as Class;//闪避
-			_MissClass = getDefinitionByName("Miss") as Class;//未命中
-			_ImmunityClass = getDefinitionByName("Immunity") as Class;//免疫
-			_ParryClass = getDefinitionByName("Parry") as Class;//招架
-			_BlockClass = getDefinitionByName("Block") as Class;//格挡
-			//_ExpClass = getDefinitionByName("XpGet") as Class;//经验值获得
-			//_MoneyClass = getDefinitionByName("GlodGet") as Class;//金币获得
-			//_RestoreClass = getDefinitionByName("HpGet") as Class;//加血
+			_AttackClass = getDefinitionByName("Attack") as Class;//White numbers
+			//_AttackedClass = getDefinitionByName("Attacked") as Class;// Red numbers
+			_CriticalClass = getDefinitionByName("Critical") as Class;//Yellow numbers
+			_CriticaledClass = getDefinitionByName("Criticaled") as Class;//Red numbers
+			_DodgeClass = getDefinitionByName("Dodge") as Class;//Dodge
+			_MissClass = getDefinitionByName("Miss") as Class;//Miss
+			_ImmunityClass = getDefinitionByName("Immunity") as Class;//Immune
+			_ParryClass = getDefinitionByName("Parry") as Class;//Parry
+			_BlockClass = getDefinitionByName("Block") as Class;//Block
+			//_ExpClass = getDefinitionByName("XpGet") as Class;// EXP gained
+			//_MoneyClass = getDefinitionByName("GlodGet") as Class;// Gold gained
+			//_RestoreClass = getDefinitionByName("HpGet") as Class;// HP restore
 
-			//_MoneyExClass = getDefinitionByName("MoneyEx") as Class;//金币获得
+			//_MoneyExClass = getDefinitionByName("MoneyEx") as Class;// Gold gained
 			var i:uint = 0;
 			var tempMc:MyAttackDamage;
 			var tempExp:MyDamageNumber;
 			for (i=0; i<_AttackPoolMax; i++)
-			{//伤害数组
+			{//Damage array
 				tempMc = new _AttackClass   as MyAttackDamage;
 				tempMc.removeEnable = false;
 				tempMc.visible = false;
@@ -79,7 +79,7 @@
 				_AttackPool.push(tempMc);
 			}
 			for (i=0; i<_ExpPoolMax; i++)
-			{//经验数组
+			{//EXP array
 				tempExp = new _CriticalClass   as MyDamageNumber;
 				tempExp.removeEnable = false;
 				tempExp.visible = false;
@@ -93,7 +93,7 @@
 			//AddNewDodge(0,0,0,0,0,0);
 			//AddNewExp(0,0,100,1,1,1);
 			//AddNewAttack(0,0,23456,0,0,0);
-			//this.AddMoneyEx(1,0,0,1000,"绑金",1,1,1);
+			//this.AddMoneyEx(1,0,0,1000,"Bound Gold",1,1,1);
 			//AddNewCritical(0,0,123,0,0,0);
 		}
 
@@ -176,7 +176,7 @@
 			if (tempMc)
 			{
 				tempMc.count = value;
-				tempMc.TxtType = 5;//闪避
+				tempMc.TxtType = 5;//Dodge
 				tempMc.NumType = 0;
 				ExternalInterface.call( "ASSetTweenData", tempMc.gObj, "Dodge" );
 				AddLevel( tempMc , Posx , Posy ,X,Y,Z);
@@ -328,26 +328,26 @@
 			{
 				tempMc.count = value;
 				tempMc.NumType = 3;
-				if (moneyName=="成就点")
+				if (moneyName=="Achievement Points" || moneyName=="成就点")
 				{
 					tempMc.TxtType = 3;
 				}
-				else if (moneyName=="道义值")
+				else if (moneyName=="Virtue Points" || moneyName=="道义值")
 				{
 					tempMc.TxtType = 4;
 					tempMc.NumType = 4;
 				}
-				else if(moneyName=="公会贡献")
+				else if (moneyName=="Guild Contribution" || moneyName=="公会贡献")
 				{
 					tempMc.TxtType = 9;
 					tempMc.NumType = 4;
 				}
-				else if (moneyName=="名师值")
+				else if (moneyName=="Master Points" || moneyName=="名师值")
 				{
 					tempMc.TxtType = 8;
 					tempMc.NumType = 4;
 				}
-				else if (moneyName=="经验值")
+				else if (moneyName=="EXP" || moneyName=="经验值")
 				{
 					tempMc.TxtType = 1;
 				}

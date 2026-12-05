@@ -160,7 +160,7 @@ package ActionScript3.Slot
 				return;
 			}
 			
-			//非拖动
+			//Not dragging
 			if ( isLeftMouseBtn() ){
 				SetState("over");
 			}
@@ -172,7 +172,7 @@ package ActionScript3.Slot
 			{
 				return;
 			}
-			//拖动状态
+			//Dragging state
 			if ( isLeftMouseBtn() ){
 				releaseDrag( event.target as MySlot  );
 			}

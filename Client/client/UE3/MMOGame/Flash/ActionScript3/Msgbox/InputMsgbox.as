@@ -46,7 +46,7 @@
 		override protected function configUI():void 
 		{
 			super.configUI();
-            //this.MyWindowsFrame_mc.tF_windowTitle.text="标题";
+            //this.MyWindowsFrame_mc.tF_windowTitle.text="Title";
 			this.MyWindowsFrame_mc.tF_windowTitle.filters=null;
 			this.MyWindowsFrame_mc.tF_windowTitle.textColor=0xfff5de;
 			this.MyWindowsFrame_mc.content.y=40+(80-this.MyWindowsFrame_mc.content.textHeight)/2;

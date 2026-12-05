@@ -16,13 +16,13 @@
 	public class MessageDeathWidget extends MyPanel
 	{
 
-		//场合
+		//Occasion/Context
 		static var S_Normal:Number = 1;
 		static var S_Battle:Number = 2;
 		static var S_Dungeons:Number = 3;
 		static var S_PVP:Number = 4;
 
-		//复活方式
+		//Revive method
 		static var revive_Around:Number = 1;
 		static var revive_Coin:Number = 2;
 		static var revive_Free:Number = 3;
@@ -148,12 +148,12 @@
 		{
 			reviveCountDownWaiting = reviveCountDownWaiting - 1;
 			tF_timeCounterWaiting.text = "" + reviveCountDownWaiting;
-			tF_Revive3.text = "免费复活" + "(" + reviveCountDownWaiting + ")";
+			tF_Revive3.text = "Free Revive" + "(" + reviveCountDownWaiting + ")";
 			
 			if (reviveCountDownWaiting <= 0)
 			{
 				setRevive_FreeEnable(true);
-				tF_Revive3.text = "免费复活";
+				tF_Revive3.text = "Free Revive";
 				reviveCountDownWaiting = 0;
 				timerCountDownWaiting.stop();
 				timeCountStart();
@@ -278,7 +278,7 @@
 			ExternalInterface.call( "SetTextByID",tF_Revive2_Info,"MMOGame.reviveDialog.textRevive2Info");
 			ExternalInterface.call( "SetTextByID",tF_Revive3_Info,"MMOGame.reviveDialog.textRevive3Info");
 
-			//得到复活币道具数量;
+			//Get revive token item count;
 			ExternalInterface.call("GetItemCountByID",this,"itemCount", reqObject.ReqItemID);// 100001);
 			tF_Revive1_Info.text = ""+reqObject.ReqItemCount+  "/" + itemCount ;
 			tF_Revive1.textColor=0xffffff;
@@ -289,7 +289,7 @@
 			else
 				updateBtnPos(false);
 			
-			//得到游戏币数量
+			//Get in-game currency count
 			ExternalInterface.call("GetPlayerGold",this,"playerMoney");
 			tF_Revive2_Info.text = ""+ reqObject.ReqMoney;// + playerMoney ;
 			if (playerMoney>=reqObject.ReqMoney && reqObject.PlayerKilled)
@@ -303,7 +303,7 @@
 			}
 			
 			
-			//得到死亡复活倒计时
+			//Get death revive countdown
 			
 			//tF_Revive1.textColor=tF_Revive1_Info.textColor=0x686868;
 			//tF_Revive2.textColor=tF_Revive2_Info.textColor=0x686868;

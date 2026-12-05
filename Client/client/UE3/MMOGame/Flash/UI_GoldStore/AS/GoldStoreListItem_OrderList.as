@@ -15,9 +15,9 @@
 		private const RED:uint = 0xFF0000;
 		private const WHITE:uint = 0xFFFFFF;
 		
-		private static const ORDER_STATE_STRING:Array = ["无效", "未成交", "主动撤单", "系统撤单", "成交"];
+		private static const ORDER_STATE_STRING:Array = ["Invalid", "Unfilled", "Canceled", "System Canceled", "Filled"];
 		private static const ORDER_STATE_VALID:int = 1;
-		private static const ORDER_STATE_STRING_PARTIAL:String = "部分成交";
+		private static const ORDER_STATE_STRING_PARTIAL:String = "Partial Fill";
 		
 		public function GoldStoreListItem_OrderList()
 		{
@@ -90,7 +90,7 @@
 		private function SetHour(timeLeft:int):void
 		{
 			var hour:int = (timeLeft/HOUR);
-			var val:String = hour.toString()+"小时";
+			var val:String = hour.toString()+" hr";
 			SetTimeLeft(val,WHITE);
 		}
 		
@@ -99,7 +99,7 @@
 			var minute:int = Math.ceil((timeLeft/MINUTE)%MINUTE);
 			if(CheckMinute(minute))
 			{
-				var val:String = minute.toString()+"分钟"
+				var val:String = minute.toString()+" min"
 				SetTimeLeft(val,RED);
 			}
 			else

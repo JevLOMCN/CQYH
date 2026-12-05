@@ -31,10 +31,10 @@
 		public var Container:Array;
 		public var ItemData:TreeListData;
 		
-		//树节点类型
-		public const SUBNODE:int = 0;                                   	//子节点
-		public const PARENTNODE_EX:int = 1;							//可展开的父节点
-		public const PARENTNODE:int = 2;								//不可展开的父节点
+		//Tree node type
+		public const SUBNODE:int = 0;                                   	//Child node
+		public const PARENTNODE_EX:int = 1;							//Expandable parent node
+		public const PARENTNODE:int = 2;								//Non-expandable parent node
 		
 		override protected function configUI():void
 		{
@@ -65,7 +65,7 @@
 				fbnMarkData.type = SUBNODE;
 				fbnMarkData.deepth =0;
 				fbnMarkData.visible = true;
-				fbnMarkData.label = "副本名字" + idx;
+				fbnMarkData.label = "Dungeon Name" + idx;
 				
 				itemsData.push(fbnMarkData);
 			}
@@ -83,9 +83,9 @@
 					data0.Id = index0;
 					data0.RankIndex = index0.toString();
 					data0.OnLine = false;
-					data0.RoleName = "饿狼传说";
+					data0.RoleName = "Fatal Fury";
 					data0.Job = "2/1";
-					data0.Grades = "无敌" + index0;
+					data0.Grades = "Invincible" + index0;
 					data0.Level = "20000" + index0;
 					TournamentLadderData.push(data0);
 				}
@@ -99,7 +99,7 @@
 					var data1:TournamentCorpsItemListData = new TournamentCorpsItemListData;
 					data1.Id = index1;
 					data1.RankIndex = index1.toString();
-					data1.CorpsName = "饿狼传说";
+					data1.CorpsName = "Fatal Fury";
 					data1.Captain = "2/1";
 					data1.Grades = "20000" + index1;
 					tournamentCorpsData.push(data1);
@@ -119,9 +119,9 @@
 					data3.Id = index3;
 					data3.OnLine = false;
 					data3.RankIndex = index3.toString();
-					data3.RoleName = "饿狼传说";
+					data3.RoleName = "Fatal Fury";
 					data3.Job = "2/1";
-					data3.GuildName = "无敌" + index3;
+					data3.GuildName = "Invincible" + index3;
 					data3.Level = "20000" + index3;
 					data3.KillNum = String(30000 + index3);
 					TournamentKillData.push(data3);
@@ -137,9 +137,9 @@
 					data4.Id = index4;
 					data4.OnLine = false;
 					data4.RankIndex = index4.toString();
-					data4.RoleName = "饿狼传说";
+					data4.RoleName = "Fatal Fury";
 					data4.Job = "2/1";
-					data4.GuildName = "无敌" + index4;
+					data4.GuildName = "Invincible" + index4;
 					data4.Level = "20000" + index4;
 					data4.PKValue = String(30000 + index4);
 					TournamentPKData.push(data4);

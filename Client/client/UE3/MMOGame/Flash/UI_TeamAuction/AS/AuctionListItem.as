@@ -25,7 +25,7 @@
 			giveup_btn.addEventListener(MouseEvent.CLICK, ClickGiveUp);
 		}
 
-		//放弃全部
+		//Pass all
 		private function ClickGiveUp(e:MouseEvent):void 
 		{
 			ExternalInterface.call("ASTeamAuctionListGiveUp",itemIndex);

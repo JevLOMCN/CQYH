@@ -3,7 +3,7 @@
 	import flash.display.DisplayObject;
 	import flash.utils.Dictionary;
 	/**
-	 *  动态创建组件的通用入口，缓存创建的对象，不再重复创建和销毁，减少垃圾回收次数。
+	 *  Generic entry point for dynamically creating components; caches created objects to avoid repeated creation/destruction and reduce GC.
 	 * @author wangpenghe.phil
 	 * 
 	 */	

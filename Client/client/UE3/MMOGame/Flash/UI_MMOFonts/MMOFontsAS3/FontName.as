@@ -13,11 +13,11 @@
 //		public var Content:String = "";
 
 		public var AodCustom:String = "CQYH_Number";
-		public var NewContent:String = "Source Han Sans CN Medium"; //"方正兰亭中黑_GBK";
+		public var NewContent:String = "Source Han Sans CN Medium"; //"FZLanTingHei-DB-GBK";
 		public var Story:String = "方正魏碑_GBK";
 		public var TitleFont:String = "Microsoft YaHei";//"Microsoft TaHei";		
-		//public var Content:String = "思源黑体 CN Medium";
-		//public var Content1:String = "思源黑体 CN Regular";
+		//public var Content:String = "Source Han Sans CN Medium";
+		//public var Content1:String = "Source Han Sans CN Regular";
 	}
 }
 

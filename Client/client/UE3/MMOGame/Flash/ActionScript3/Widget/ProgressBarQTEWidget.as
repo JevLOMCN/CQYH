@@ -14,8 +14,8 @@
 		var timeMax:Number = 4000;
 		var timeCur:Number = 4000;
 		var timeDelay:Number = 0;
-		var MaxFrame:Number = 241;//圆盘帧数
-		var TimeFrame:Number = 33;//时间侦听间隔
+		var MaxFrame:Number = 241;//Dial frame count
+		var TimeFrame:Number = 33;//Timer listener interval
 		public var btnQteTop:MovieClip;
 		public var mask_mc:MovieClip;
 		public var qteProcessBar_mc:MovieClip;

@@ -3,7 +3,7 @@
 	Filename: 	StudentDetailData
 	file ext:	as
 	Author:		hemu@snda
-	Purpose:	师徒系统View StudentDetailData数据包
+	Purpose:	Mentorship System View StudentDetailData data packet
 *********************************************************************/
 
 package ActionScript3.Master{
@@ -19,12 +19,12 @@ package ActionScript3.Master{
 		public var CongratulateType:String;
 		public var bMaster:Boolean;
 		public var congCount:int;
-		public var exp:int;//奖励经验
-		public var gold:int;//奖励金币
-		public var MasterValue:int;//名师值
-		//暂时留着 可用作以后的标记已经出师徒弟
-		public var nState:int;//0是没有达到出师条件  1是达到了出师条件  2 申请出师
+		public var exp:int;//Reward EXP
+		public var gold:int;//Reward Gold
+		public var MasterValue:int;//Master Points
+		//Keep for now; can be used later to mark graduated apprentices
+		public var nState:int;//0: Graduation reqs not met, 1: Graduation reqs met, 2: Graduation requested
 		public var bLeaveMaster:Boolean;
-		public var bSelfReward:Boolean; //已经出师的徒弟变成了师傅
+		public var bSelfReward:Boolean; //Graduated apprentice who became a master
 	}
 }

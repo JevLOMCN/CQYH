@@ -27,7 +27,7 @@
 		public var bg1:MovieClip;
 		public var down:MovieClip;
 		public var right:MovieClip;
-		public var TabFunction:Function = null;// 使用通用框时，赋值此函数来响应tab按键
+		public var TabFunction:Function = null;// When using the generic dialog, assign this function to handle the Tab key
 
 		public static var TabNum:int = 4;
 

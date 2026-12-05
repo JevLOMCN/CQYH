@@ -41,7 +41,7 @@
 			}
 			
 			visible =true;
-			ExternalInterface.call("ShowTips",TipsType,TipsIdx ,Item );//代码里把tips.visible设true
+			ExternalInterface.call("ShowTips",TipsType,TipsIdx ,Item );//Set tips.visible = true in code
 		}
 	}
 }

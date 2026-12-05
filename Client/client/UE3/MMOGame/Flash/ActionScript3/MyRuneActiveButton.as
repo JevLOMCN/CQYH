@@ -63,7 +63,7 @@
 
 		public function ActivateRune()
 		{
-			//按钮enable有问题
+			//Button enable property has an issue
 			if( !enabled )
 				return;
 			RuneSlot = int ( name.substring( name.length-1 ) );
@@ -71,13 +71,13 @@
 			ExternalInterface.call("ASActivateRune",RuneSlot);
 		}
 
-		//激活按钮默认不显示 除非
+		//Activate button is hidden by default unless...
 		function OnThisHover()
 		{
 			tF_runeDuration.visible =false;
 			visible = true;
 			//ExternalInterface.call( "ShowTips",6,RuneSlot,this );
-      ExternalInterface.call("ASShowTips_RuneActive", this );//代码里把tips.visible设true	
+      ExternalInterface.call("ASShowTips_RuneActive", this );//Set tips.visible = true in code	
 			
 		}
 

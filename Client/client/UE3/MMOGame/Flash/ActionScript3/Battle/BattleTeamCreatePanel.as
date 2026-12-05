@@ -30,12 +30,12 @@
 		
 		public var FlagBgList:Array;
 		
-		//一行4个
+		//4 per row
 		const CountPerline = 4; 
-		//旗子背景间隔的宽度 高度
+		//Flag background spacing width and height
 		const FlagBgSpaceWidth = 60;
 		const FlagBgSpaceHeight = 64;
-		//旗子前标识间隔的宽度 高度
+		//Flag front emblem spacing width and height
 		const FlagIconSpaceWidth = 60;
 		const FlagIconSpaceHeight = 44;
 		

@@ -34,10 +34,10 @@
 		//public var PersonPageEquipPower_mc:PersonPagePower;
 		//public var PersonPageHeavenPower_mc:PersonPagePower;
 		
-		//树节点类型
-		public const SUBNODE:int = 0;                                   	//子节点
-		public const PARENTNODE_EX:int = 1;							//可展开的父节点
-		public const PARENTNODE:int = 2;								//不可展开的父节点
+		//Tree node type
+		public const SUBNODE:int = 0;                                   	//Child node
+		public const PARENTNODE_EX:int = 1;							//Expandable parent node
+		public const PARENTNODE:int = 2;								//Non-expandable parent node
 		
 		public function PowerContent()
 		{
@@ -84,7 +84,7 @@
 				fbnMarkData.type = SUBNODE;
 				fbnMarkData.deepth =0;
 				fbnMarkData.visible = true;
-				fbnMarkData.label = "副本名字" + idx;
+				fbnMarkData.label = "Dungeon Name" + idx;
 				
 				itemsData.push(fbnMarkData);
 			}
@@ -110,9 +110,9 @@
 					data0.Id = index0;
 					data0.RankIndex = index0.toString();
 					data0.OnLine = false;
-					data0.RoleName = "饿狼传说";
+					data0.RoleName = "Fatal Fury";
 					data0.Job = "2/1";
-					data0.GuildName = "无敌" + index0;
+					data0.GuildName = "Invincible" + index0;
 					data0.Level = "20000" + index0;
 					personLevelData.push(data0);
 				}
@@ -126,9 +126,9 @@
 					var data1:PersonPowerItemListData = new PersonPowerItemListData;
 					data1.Id = index1;
 					data1.RankIndex = index1.toString();
-					data1.RoleName = "饿狼传说";
+					data1.RoleName = "Fatal Fury";
 					data1.Job = "2/1";
-					data1.GuildName = "无敌" + index1;
+					data1.GuildName = "Invincible" + index1;
 					data1.Level = "20000" + index1;
 					data1.Power = String(30000 + index1);
 					personPowerData.push(data1);
@@ -144,9 +144,9 @@
 					data2.Id = index2;
 					data2.OnLine = false;
 					data2.RankIndex = index2.toString();
-					data2.RoleName = "饿狼传说";
+					data2.RoleName = "Fatal Fury";
 					data2.Job = "2/1";
-					data2.GuildName = "无敌" + index2;
+					data2.GuildName = "Invincible" + index2;
 					data2.Level = "20000" + index2;
 					data2.Found = int(30000 + index2);
 					personRichData.push(data2);
@@ -162,9 +162,9 @@
 					data3.Id = index3;
 					data3.OnLine = false;
 					data3.RankIndex = index3.toString();
-					data3.RoleName = "饿狼传说";
+					data3.RoleName = "Fatal Fury";
 					data3.Job = "2/1";
-					data3.GuildName = "无敌" + index3;
+					data3.GuildName = "Invincible" + index3;
 					data3.Level = "20000" + index3;
 					data3.Grades = String(30000 + index3);
 					personAchievementData.push(data3);
@@ -181,9 +181,9 @@
 					data4.Id = index4;
 					data4.OnLine = false;
 					data4.RankIndex = index4.toString();
-					data4.RoleName = "饿狼传说";
+					data4.RoleName = "Fatal Fury";
 					data4.Job = "2/1";
-					data4.GuildName = "无敌" + index4;
+					data4.GuildName = "Invincible" + index4;
 					data4.Level = "20000" + index4;
 					data4.Grades = String(30000 + index4);
 					personMasterData.push(data4);
@@ -261,7 +261,7 @@
 						
 					var maxPage:int = data.MaxPage;
 					var range0:Boolean,range1:Boolean ,range2:Boolean ,range3:Boolean , range4:Boolean , range5:Boolean = false;
-					//更新rangeRadiobtn
+					//Update rangeRadiobtn
 					if(maxPage > 15)
 					{
 						range0 = range1 = range2 = range3 = range4 = range5 = true;

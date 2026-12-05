@@ -80,7 +80,7 @@
 		
 		//test code
 		private static const VALUE_FOR_TPYE:Array = [0,1,2,3];
-		private static const TITLE_FOR_TYPE:Array = ["发型","发色","脸型","肤色"];
+		private static const TITLE_FOR_TYPE:Array = ["Hairstyle","Hair Color","Face Shape","Skin Tone"];
 		private static const NUM_FOR_TYPE:Array = [2,2,8,8];
 		
 		private function getTestData():Array

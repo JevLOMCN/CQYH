@@ -1,5 +1,5 @@
 ﻿//
-// 家族战开始
+// Guild War Start
 //
 package ActionScript3.Guild
 {

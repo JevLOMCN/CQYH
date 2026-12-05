@@ -36,7 +36,7 @@
 		
 		override protected  function configUI():void 
 		{			
-			ShowMode="BC";//居中往左偏
+			ShowMode="BC";//Centered, slightly offset left
 			super.configUI();
 			btn_reply.addEventListener(MouseEvent.CLICK, onReplyMail);
 			btn_delete.addEventListener(MouseEvent.CLICK, onDeleteMail);

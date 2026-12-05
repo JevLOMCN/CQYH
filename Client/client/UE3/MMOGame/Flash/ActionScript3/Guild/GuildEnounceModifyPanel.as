@@ -12,7 +12,7 @@
 		override protected function configUI():void
 		{
 			super.configUI();
-			this.SetWindowTitle("更改宣言");
+			this.SetWindowTitle("Edit Manifesto");
 			txt_name.textField.maxChars=30;
 			txt_name.textField.wordWrap=true;
 			txt_name.textField.multiline=true;
@@ -30,7 +30,7 @@
 			txt_name.textField.maxChars=30;
 		}
 		
-		//更新宣言
+		//Update manifesto
 		public function updateEnounce(dat:String):void
 		{
 			txt_name.htmlText=dat;

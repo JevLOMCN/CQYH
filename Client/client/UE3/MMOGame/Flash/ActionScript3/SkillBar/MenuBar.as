@@ -37,13 +37,13 @@
 		private const MenuNum:int = 11;
 		private const ChildMenuNum:int = 4;
 		public const RightMenuStartIdx:int = 1000;
-		//右边菜单
+		//Right menu
 		private var RightMenuArr:Array;
 		private var RightUnionList:Array;
 		private var RightMenuButtonList:Array;
 		private var SHowRightMenu:int = 0;
 
-		//左边菜单
+		//Left menu
 		private var LeftMenuArr:Array;
 		private var LeftUnionList:Array;
 		private var LeftMenuButtonList:Array;
@@ -51,7 +51,7 @@
 		private var curChildMenuIdx = 0;
 		private var curChildMenuType = 0;
 		/*
-		获得新物品 飞入背包效果
+		Effect for new item flying into bag
 		*/
 		private var newBagItemList:Array;
 		public var bagNewItem0_mc:MyItemSlot;
@@ -66,7 +66,7 @@
 		var newItemTimer_DelayStart:Timer = new Timer(50,0);
 		var newItemTimer_DelayStart_ing:Boolean = false;
 
-		// 新功能开启效果
+		// New feature unlock effect
 		public var new_system_mc:MovieClip;
 		public var ok_mc:Button;
 		private var new_system_dest_x:int;
@@ -121,8 +121,8 @@
 				}
 			}
 
-			/*           var a:Object = {iconName:"mall",MenuVisible:true, menuType:5 , componentList:[],childMenuList:[{menuName:"包裹",menuType:1,MenuVisible:true ,iconName:"mail",keyName:"B",panelName:"Bag"},{menuName:"英雄",MenuVisible:true,menuType:10 ,iconName:"hero",keyName:"Y",panelName:"Hero"}]};
-			var b:Object = {iconName:"mail",MenuVisible:false, menuType:4 ,componentList:["mail_num","envelop"], childMenuList:[{menuName:"包裹",MenuVisible:true,menuType:11 ,iconName:"hero",keyName:"B",panelName:"Bag"}]};
+			/*           var a:Object = {iconName:"mall",MenuVisible:true, menuType:5 , componentList:[],childMenuList:[{menuName:"Bag",menuType:1,MenuVisible:true ,iconName:"mail",keyName:"B",panelName:"Bag"},{menuName:"Heroic",MenuVisible:true,menuType:10 ,iconName:"hero",keyName:"Y",panelName:"Hero"}]};
+			var b:Object = {iconName:"mail",MenuVisible:false, menuType:4 ,componentList:["mail_num","envelop"], childMenuList:[{menuName:"Bag",MenuVisible:true,menuType:11 ,iconName:"hero",keyName:"B",panelName:"Bag"}]};
 			SetLeftMenuData( [ a ,b,a,a,a,a] );
 			SetRightMenuData([ a,a ,b,a,a,a]);*/
 
@@ -145,7 +145,7 @@
 			bagNewItem1_mc.mouseEnabled = false;
 
 
-			// 新功能开启效果
+			// New feature unlock effect
 			new_system_mc.visible = false;
 			ok_mc.visible = false;
 			ok_mc.addEventListener(MouseEvent.CLICK, onBtClickOk);
@@ -729,7 +729,7 @@
 							}
 						}
 					}
-					//把不用的给隐藏掉
+					//Hide unused elements
 					for (j = l; j < ChildMenuNum; j++)
 					{
 						childMenu = MenuListChild.getChildByName( "MenuSlot"+j ) as MenuSlotBtn;

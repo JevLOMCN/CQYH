@@ -1,5 +1,5 @@
 ﻿//
-//成就系统图标
+//Achievement System: Icon
 //
 package  ActionScript3.Achievement
 {

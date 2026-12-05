@@ -1,5 +1,5 @@
 ﻿//
-// 家族外交信息
+// Guild Diplomacy Info
 //
 package ActionScript3.Guild
 {
@@ -56,9 +56,9 @@ package ActionScript3.Guild
 			{
 				var obj:Object={};
 				obj.guild_id=i;
-				obj.guild_name="玩家"+i;
+				obj.guild_name="Player"+i;
 				obj.guild_level=i;
-				obj.guild_leader_name="职业"+i;
+				obj.guild_leader_name="Class"+i;
 				obj.guild_member_count="20"+i;
 				obj.guild_left_time="2010";
 				arr.push(obj);
@@ -124,7 +124,7 @@ package ActionScript3.Guild
 			guild_apply_ally_agree_mc.enabled = data.guild_rights_foreign;
 			guild_apply_ally_refuse_mc.enabled = data.guild_rights_foreign;
 			
-			// 这里有诡异事情: 拒绝按钮无论设置有效还是无效, 表现都是灰态, 这里强制设一下状态
+			// Weird bug here: reject button always looks grayed out regardless of enabled state; force state update here
 			if (guild_apply_ally_refuse_mc.enabled)
 			{
 				guild_apply_ally_refuse_mc.gotoAndStop("up");

@@ -43,15 +43,15 @@
 			{
 				if(classesLevel>=classesLevelMin && classesLevel<=classesLevelMax)
 				{
-					if(cType==0)//全部
+					if(cType==0)//All
 					{
 						bVisible = true;						
 					}			
-					else if(cType==1 && Have)//可用
+					else if(cType==1 && Have)//Available
 					{
 						bVisible = true;						
 					}
-					else if(cType==2 && Have)//已有
+					else if(cType==2 && Have)//Already exists
 					{
 						bVisible = true;						
 					}
@@ -61,7 +61,7 @@
 					}
 				}
 			}
-			//已得到，但是不可用的例子
+			//Example of obtained but unusable item
 			if(cType==1 && BaseSlot_mc.SlotData.isUnusable)
 			{
 				bVisible = false;					

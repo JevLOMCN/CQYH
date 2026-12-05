@@ -55,7 +55,7 @@
 
 		public var EquipSlotEnhanceInfoMc:MovieClip;
 
-		//战斗力信息
+		//Combat power info
 		public var AttributePanel:MovieClip;
 		
 		const EnumMale:int = 1;
@@ -130,7 +130,7 @@
 				itemQuality = new Array  ;
 				itemIcon = new Array  ;
 
-				//品质列表
+				//Quality list
 				var qualityMc:MyItemSlotComponentQuality;
 				for (var i:int = 0; i < slotNum; i++)
 				{
@@ -140,7 +140,7 @@
 						itemQuality.push( qualityMc );
 					}
 				}
-				//icon列表
+				//Icon list
 				var iconMc:MyItemSlotComponentIcon;
 				for (i = 0; i < slotNum; i++)
 				{
@@ -148,12 +148,12 @@
 					if (iconMc)
 					{
 						itemIcon.push( iconMc );
-						//根据fla的尺寸把内部uiloader调整了下
+						//Adjusted inner UILoader based on FLA dimensions
 						iconMc.initSize();
 					}
 				}
 
-				//slot列表
+				//Slot list
 				for (i = 0; i < slotNum; i++)
 				{
 					var slot:MyItemSlot = showPanel_mc.getChildByName( "itemSlot_"+i ) as MyItemSlot;
@@ -190,10 +190,10 @@
 			//test;
 			//( itemSlot[6] as MyItemSlot ).SetData( 1 , "Bracelet.png" , 0 , "bb" , 4 , 1 , 1);
 			//( itemSlot[14] as MyItemSlot ).SetData( 1 , "Bracelet.png" , 0 , "bb" , 3 , 1 , 1);
-//			UpdateBaseInfo( { classText:"职业", levelText:"XX级" , name:"东方不败" , classId:3 , sex:1 } );
+//			UpdateBaseInfo( { classText:"Class", levelText:"Lv. XX" , name:"Dongfang Bubai" , classId:3 , sex:1 } );
 //			UpdateBattlePoint( { battlePoint:888,lifePoint:777,damagePoint:666 } );
-			//var obj0 = { titleName:"攻击属性", attriList:[{ itemName:"攻击", itemValue:"1"}] };
-			//var obj1 = { titleName:"防御属性", attriList:[{ itemName:"防御", itemValue:"1"},{ itemName:"魔法", itemValue:"999"}] };
+			//var obj0 = { titleName:"Attack Stats", attriList:[{ itemName:"Attack", itemValue:"1"}] };
+			//var obj1 = { titleName:"Defense Stats", attriList:[{ itemName:"Defense", itemValue:"1"},{ itemName:"Magic", itemValue:"999"}] };
 			//var dat:Array = [obj0,obj0,obj0,obj0,obj0,obj0,obj0,obj0];
 
 			//SetAttributeData(dat);
@@ -205,7 +205,7 @@
 			//showPanel_mc.attributeView
 		}
 
-        //基础属性
+        //Base attributes
 		public function SetAttributeItem( attriData:Object ):void
 		{
 			if ( AttributePanel && attriData )
@@ -269,10 +269,10 @@
 			if (AttributePanel)
 			{
 				_attributePanelHeight=0;
-				updateBaseAttribute(attriData[0],AttributePanel);//基础属性
+				updateBaseAttribute(attriData[0],AttributePanel);//Base attributes
 //				clearAttributePanel();
 //				_attributePanelHeight=0;
-//				updateAttribute(attriData[0],0,AttributePanel);//攻击属性 数组第一条为攻击属性
+//				updateAttribute(attriData[0],0,AttributePanel);// Attack stats; first array entry is attack stats
 			}
 			if(showPanel_mc.attributeView.list.AttributeContent){
 				_attributePanelHeight=0;

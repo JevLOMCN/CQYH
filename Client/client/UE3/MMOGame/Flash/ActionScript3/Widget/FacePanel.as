@@ -10,7 +10,7 @@
 	{
 		public var clickfunc:Function;
 
-		static var FaceNum:int = 20;//目前24个
+		static var FaceNum:int = 20;//Currently 24
 
 		override protected function configUI():void
 		{

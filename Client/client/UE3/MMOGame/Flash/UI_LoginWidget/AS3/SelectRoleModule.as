@@ -69,7 +69,7 @@
 			setGroupButton();
 			role3.SetData(null);
 			stageChangeHandler(null);
-			//SetLeftGameTime("剩余时间：",10000000);
+			//SetLeftGameTime("Time Left: ",10000000);
 		}
 
 		private function downHandler(evt:MouseEvent):void
@@ -268,7 +268,7 @@
 			ExternalInterface.call("ASTurnBtnUp");
 
 		}
-        //进入游戏
+        //Enter game
 		public function PushEnter(evt:MouseEvent):void
 		{
 			ExternalInterface.call("ASEnterGame",ListRoleGrp.selectedIndex);
@@ -283,7 +283,7 @@
 			}
 		}
 		
-		//时间转换成秒分时
+		//Convert time to hours, minutes, seconds
 		private function timerConvert(sceond:int):String
 		{
 			var h:int=Math.floor(sceond/3600);
@@ -295,11 +295,11 @@
 			}
 			if(h>0)
 			{
-				return h+"小时"+m+"分钟";
+				return h+" hr"+m+" min";
 			}
 			else
 			{
-				return m+"分钟";
+				return m+" min";
 			}
 		}
 		
@@ -311,11 +311,11 @@
 				var dat:RoleInfoData=new RoleInfoData();
 				dat.HasRole=true;
 				dat.Career=i;
-				dat.CareerName="刺客"+i;
+				dat.CareerName="Assassin"+i;
 				dat.Level=i+"";
 				dat.OverTime=0;
 				dat.RoleID=i;
-				dat.RoleName="法海"+i;
+				dat.RoleName="Fahai"+i;
 				dat.Sex=0;
 				arr.push(dat);
 			}

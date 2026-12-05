@@ -48,9 +48,9 @@
 			{
 				var data:UTListItemData = new UTListItemData;
 				data.iconName = "" ;
-				data.equipName = "屠龙刀" + index;
+				data.equipName = "Dragon Slayer Blade" + index;
 				data.level = index.toString() ;
-				data.signer = "张无忌" + index;
+				data.signer = "Zhang Wuji" + index;
 				data.all = (3000 + index).toString();
 				data.leftTime = "2013-12-" + index;
 				searchItemData.push(data);
@@ -61,15 +61,15 @@
 		private function InitData():void
 		{
 			if(null != equipname_btn_mc)
-				equipname_btn_mc.label = "装备名字";
+				equipname_btn_mc.label = "Gear Name";
 			if(null != level_btn_mc)
-				level_btn_mc.label = "等级";
+				level_btn_mc.label = "Level";
 			if(null != signer_btn_mc)
-				signer_btn_mc.label = "签名人";
+				signer_btn_mc.label = "Signer";
 			if(null != price_btn_mc)
-				price_btn_mc.label = "当前价格";
+				price_btn_mc.label = "Current Price";
 			if(null != lefttime_btn_mc)
-				lefttime_btn_mc.label = "剩余时间";
+				lefttime_btn_mc.label = "Time Left";
 			
 			if(null != mysign_list_mc)
 			{
@@ -78,7 +78,7 @@
 			
 			if(null != bid_btn_mc)
 			{
-				bid_btn_mc.label = "竞标";
+				bid_btn_mc.label = "Bid";
 				bid_btn_mc.addEventListener(MouseEvent.CLICK, OnBid);
 			}
 			

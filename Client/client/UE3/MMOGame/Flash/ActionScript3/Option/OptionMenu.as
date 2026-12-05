@@ -44,7 +44,7 @@
 			exit_duplicate.addEventListener("click",OnExitDuplicateMap);
 			return_game.addEventListener("click",OnReturnGame);
 			assist.addEventListener(MouseEvent.CLICK,onClickAssist);
-			//UCShowExitDuplicateButton(true,"测试");
+			//UCShowExitDuplicateButton(true,"Test");
 			lineMenu.visible=false;
 			stageChangeHandler(null);
 /*			var linesDatas:Array = new Array();
@@ -52,10 +52,10 @@
 			{
 				var singleLineData:SceneLinesDropDownListData = new SceneLinesDropDownListData ;
 				singleLineData.lineID = j*10;
-				singleLineData.label = singleLineData.lineID + "线";
+				singleLineData.label = singleLineData.lineID + " Ch.";
 				linesDatas.push(singleLineData);
 			}
-			UCUpdateLine("矿洞一区",linesDatas);*/
+			UCUpdateLine("Mine Zone 1",linesDatas);*/
 		}
 		
 		override protected function stageChangeHandler(evt:ParamEvent):void

@@ -27,21 +27,21 @@ package ActionScript3.Slot
 		private var _selected:Boolean = false;
 		
 
-		//兼容旧的数据
-		//这个功能很奇特，且是固定的，用于在代码中ASDragRelease 判定是slot类型的控件还是普通控件，用于拖拽辨认
+		//Compatible with legacy data
+		//Special fixed behavior used by ASDragRelease to distinguish slot controls from normal controls during drag-and-drop
 		public var itemtype:String = "itemslot";
 		
 		public var EquipID:int = -1;
 		public var slotType:int  = -1;
 		public var SlotType:int= -1;
-		public var slotIndex:int = -1;//两者相同
+		public var slotIndex:int = -1;//Both are identical
 
-		//public var SlotType:int= -1;//用于与老的兼容
+		//public var SlotType:int= -1;// For legacy compatibility
 		public var containerID:int = -1;
 		public var slotID:int = -1;
 		public var ItemTemplateID:int = -1;
 
-        public var isLocked:Boolean = false;//是否锁定(还没学到的技能，未解锁的格子)，禁止移动操作
+        public var isLocked:Boolean = false;//Whether locked (unlearned skill or locked slot); disables drag/move
         public var isUnusable:Boolean = false;
 
 		public var iconName:String= "";

@@ -42,7 +42,7 @@
 		//
 		public var memberInfoMc:MovieClip;
 		//public var tf_leftTime:TextField;
-		static var PLAY_TIME_MAX:Number = 10000;//10秒
+		static var PLAY_TIME_MAX:Number = 10000;//10 seconds
 		public var PlayTimeLeft:Number = PLAY_TIME_MAX;
 		public var timerCountDown:Timer = new Timer(500);
 		
@@ -66,20 +66,20 @@
 			/*
 			var awardItemSlot:IconSlot;
 			awardItemSlot = awardItemAni1_mc.getChildByName( "AnimSlotShow_mc" ) as IconSlot;
-			awardItemSlot.SetData( 1, 1, "", "奖品" );
+			awardItemSlot.SetData( 1, 1, "", "Reward" );
 			
 			awardItemSlot = awardItemAni2_mc.getChildByName( "AnimSlotShow_mc" ) as IconSlot;
-			awardItemSlot.SetData( 1, 1, "", "奖品" );
+			awardItemSlot.SetData( 1, 1, "", "Reward" );
 			
 			awardItemSlot = awardItemAni3_mc.getChildByName( "AnimSlotShow_mc" ) as IconSlot;
-			awardItemSlot.SetData( 1, 1, "", "奖品" );
+			awardItemSlot.SetData( 1, 1, "", "Reward" );
 			*/
 			
 			//
-			//closeBtn_mc.label = "退出界面";
+			//closeBtn_mc.label = "Exit UI";
 			//closeBtn_mc.addEventListener( "click", NextToFBExit );
 			//
-			//backFBSummaryBtn_mc.label = "查看评分";
+			//backFBSummaryBtn_mc.label = "View Score";
 			//backFBSummaryBtn_mc.addEventListener( "click", BackToClick );
 			//
 			ExternalInterface.call( "RegisterFBAward", this );
@@ -113,7 +113,7 @@
 				awardItem.visible = true;
 				awardItem.gotoAndPlay(1);
 				var awardItemSlot:IconSlot = awardItem.getChildByName( "AnimSlotShow_mc" ) as IconSlot;
-				awardItemSlot.SetData( 1, 1, "0.TGA", "奖品"+idx );
+				awardItemSlot.SetData( 1, 1, "0.TGA", "Reward"+idx );
 			}
 			*/
 		}
@@ -124,7 +124,7 @@
 			PlayTimeLeft = time;
 			timerCountDown.start();
 			//
-			//tf_leftTime.text = PlayTimeLeft + "秒";
+			//tf_leftTime.text = PlayTimeLeft + "s";
 		}
 		function OverTimerHandle( e:Event )
 		{
@@ -136,7 +136,7 @@
 				PlayTimeUp();
 			}
 			//
-			//tf_leftTime.text = PlayTimeLeft + "秒";
+			//tf_leftTime.text = PlayTimeLeft + "s";
 			//ExternalInterface.call( "ASTrace", visible );
 		}
 		public function PlayTimeUp()

@@ -21,7 +21,7 @@
 		{
 			ShowMode="BC";
 			super.configUI();
-			this.SetWindowTitle("游戏设置");
+			this.SetWindowTitle("Game Settings");
 			tab_hang.addEventListener(MouseEvent.CLICK,clickHangHandler);
 			clickHangHandler(null);
 			tab_game.addEventListener(MouseEvent.CLICK,clickGameHandler);
@@ -58,29 +58,29 @@
 			tabGame.visible=false;
 			tabInput.visible=true;
 		}
-		//设置外挂道具配置
+		// Set helper/auto-play item config
 		public function SetHangItemConfig(dat:Array):void
 		{
 			tabAssist.config1.setItemData(dat);
 		}
-		//设置外挂道具下拉菜单选项
+		// Set helper/auto-play item dropdown options
 		public function SetHangMenuData(dat:Array):void
 		{
 			tabAssist.config1.setMenuData(dat);
 		}
 		
-		//设置保护配置属性
+		// Set protection config properties
 		public function SetProtectData(dat:Array):void
 		{
 			tabAssist.config2.SetProtectData(dat);
 		}
-		//设置保护配置下拉菜单道具列表
+		// Set protection config dropdown item list
 		public function setProtectItemData(dat:Array):void
 		{
 			tabAssist.config2.setItemData(dat);
 		}
 		
-		//设置游戏显示数据
+		// Set game display data
 		public function SetConfigGameData(dat:Object):void
 		{
 			tabGame.config0.setConfigData(dat as ConfigGameData);
@@ -90,13 +90,13 @@
 			tabInput.config1.setConfigData(dat as ConfigGameData);
 		}
 		
-		//设置技能配置数据
+		// Set skill config data
 		public function SetConfigSkillData(dat:Object):void
 		{
 			tabAssist.config0.setData(dat as SkillConfigData);
 		}
 		
-		//设置帮助数据
+		// Set help data
 		public function SetConfigHelpData(dat:Object):void
 		{
 			tabAssist.config3.setData(dat as String);

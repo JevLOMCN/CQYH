@@ -1,5 +1,5 @@
 ﻿//
-// 成就系统个人成就列表
+// Achievement System: Personal achievement list
 //
 package ActionScript3.Achievement 
 {
@@ -46,7 +46,7 @@ package ActionScript3.Achievement
 			for (var i:int = 0; i < 10; i++)
 			{
 				var stat_data:Object = new Object;
-				stat_data.stat_name = "成就统计"+i;
+				stat_data.stat_name = "Achievement Stats"+i;
 				stat_data.stat_value = 888;
 				achievement_stat_item_data.push(stat_data);
 			}

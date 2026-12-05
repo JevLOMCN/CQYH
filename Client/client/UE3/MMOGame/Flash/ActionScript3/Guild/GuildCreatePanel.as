@@ -1,5 +1,5 @@
 ﻿//
-// 家族创建
+// Create Guild
 //
 package ActionScript3.Guild
 {
@@ -32,15 +32,15 @@ package ActionScript3.Guild
 			ShowMode="BC";
 			super.configUI();
             guild_create_name_mc.textField.maxChars=12;
-			MyWindowsFrame_mc.tF_windowTitle.text="创建公会 ";
+			MyWindowsFrame_mc.tF_windowTitle.text="Create Guild ";
 			guild_create_ok_mc.addEventListener(MouseEvent.CLICK, onBtClickOk);
 			guild_create_cancel_mc.addEventListener(MouseEvent.CLICK, onBtClickClose);
 			btn_close.RemoveAddedEventListener();
 			btn_close.addEventListener(MouseEvent.CLICK , onBtClickClose);
 			guild_create_announce_mc.textField.wordWrap=true;
 			guild_create_announce_mc.textField.multiline=true;
-			guild_create_name_mc.defaultText="(最多8个汉字)";
-			guild_create_announce_mc.defaultText="请输入公会宣言（最多30个汉字）";
+			guild_create_name_mc.defaultText="(Max 8 chars)";
+			guild_create_announce_mc.defaultText="Enter guild manifesto (max 30 chars)";
 			updateTextFormat(true,guild_create_name_mc);
 			updateTextFormat(true,guild_create_announce_mc);
 			guild_create_name_mc.addEventListener(FocusEvent.FOCUS_IN,focusinHandler);

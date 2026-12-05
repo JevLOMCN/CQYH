@@ -3,7 +3,7 @@
 	Filename: 	CommonTipData
 	file ext:	as
 	Author:		hemu@snda
-	Purpose:	Tips系统View CommonTipData数据包
+	Purpose:	Tips System View CommonTipData data packet
 *********************************************************************/
 
 package ActionScript3.Tips{

@@ -9,7 +9,7 @@
 		override protected function configUI():void
 		{
 			super.configUI();
-			(tabTitle.getChildByName("tf_dec") as TextField).text="经验获取";
+			(tabTitle.getChildByName("tf_dec") as TextField).text="EXP Gained";
 		}
 		
 		override public function UpdateGuildListData( dat:Array ):void

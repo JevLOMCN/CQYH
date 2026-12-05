@@ -128,19 +128,19 @@
 
 		private function onLinkOverCallBack(e:TextEventEx):void
 		{
-			var commandParameter:Array = e.text.split(",");//获取event:后面的内容的数组
+			var commandParameter:Array = e.text.split(",");//Get array of values following "event:"
 			ExternalInterface.call( "ASLinkOverCallBack", commandParameter);
 		}
 
 		private function onLinkOutCallBack(e:TextEventEx):void
 		{
-			var commandParameter:Array = e.text.split(",");//获取event:后面的内容的数组
+			var commandParameter:Array = e.text.split(",");//Get array of values following "event:"
 			ExternalInterface.call( "ASLinkOutCallBack", commandParameter);
 		}
 
 		private function onLinkCallBack(e:TextEvent):void
 		{
-			var commandParameter:Array = e.text.split(",");//获取event:后面的内容的数组
+			var commandParameter:Array = e.text.split(",");//Get array of values following "event:"
 			ExternalInterface.call( "ASLinkCallBack", commandParameter);
 		}
 
@@ -154,7 +154,7 @@
 		}
 		
 		override public function clear():void
-		{//切换标签页的时候清空上一个
+		{//Clear previous tab when switching tabs
 			quest_title_tf.htmlText="";
 			quest_desc_caption_mc.visible=false;
 			quest_desc_tf.htmlText = "";
@@ -172,17 +172,17 @@
 
 		public function updateQuestDetailData(detail_data:QuestDetailData):void
 		{
-			// 任务标题
+			// Quest title
 			quest_title_tf.htmlText = detail_data.quest_caption;
 			
-			// 任务描述
+			// Quest description
 			quest_desc_caption_mc.visible=true;
 			var title_tf:TextField = quest_desc_caption_mc.getChildByName("textField") as TextField;
 			title_tf.htmlText = detail_data.quest_desc_caption;
 			
 			quest_desc_tf.htmlText = detail_data.quest_desc;
 
-			// 环任务描述
+			// Loop quest description
 			quest_circle_tf.visible = false;
 			quest_circle_tf.text = "";
 			if (detail_data.quest_circle != "")
@@ -191,7 +191,7 @@
 				quest_circle_tf.text = detail_data.quest_circle;
 			}
 			
-			// 任务条件/目标
+			// Quest conditions/objectives
 			var i:int = 0;
 			var target_mc:MovieClip;
 			var target_tf:TextField;
@@ -236,7 +236,7 @@
 				}
 			}
 
-			// 任务交付
+			// Quest turn-in
 			quest_submit_caption_mc.visible = false;
 			title_tf = quest_submit_caption_mc.getChildByName("textField") as TextField;  
 			title_tf.autoSize = flash.text.TextFieldAutoSize.LEFT;
@@ -246,7 +246,7 @@
 			quest_submit_tf.htmlText = detail_data.quest_submit;
 			quest_submit_tf.height = quest_submit_tf.textHeight;
 			
-			// 任务奖励
+			// Quest rewards
 			quest_award_caption_mc.visible = true;
 			title_tf = quest_award_caption_mc.getChildByName("textField") as TextField;
 			title_tf.htmlText = detail_data.quest_award_caption;
@@ -315,7 +315,7 @@
 				}
 			}
 			quest_award_other_mc.visible=true;
-            // 经验
+            // EXP
 			var exp_title_tf:TextField = quest_award_other_mc.getChildByName("award_exp_title") as TextField;
 			exp_title_tf.text = detail_data.quest_award_exp_caption;
 			exp_title_tf.width = exp_title_tf.textWidth + 5;
@@ -325,7 +325,7 @@
 			exp_title_tf.visible = detail_data.quest_award_exp > 0;
 			exp_tf.visible = detail_data.quest_award_exp > 0;
 			
-			// 货币
+			// Currency
 			var money_title_tf:TextField = quest_award_other_mc.getChildByName("award_money_caption") as TextField;
 			money_title_tf.text = detail_data.quest_award_money_caption;
 			money_title_tf.width = money_title_tf.textWidth + 5;
@@ -344,7 +344,7 @@
 			money_title_tf.visible = detail_data.quest_award_money_ex != "";
 			money_tf.visible = detail_data.quest_award_money_ex != "";
 			
-			// 活跃度
+			// Activity
 			var act_title_tf:TextField = quest_award_other_mc.getChildByName("award_activity_title") as TextField;
 			act_title_tf.text = detail_data.quest_award_activity_caption;
 			act_title_tf.width = act_title_tf.textWidth + 5;
@@ -366,16 +366,16 @@
 			var title_heigh = 29;
 			var section_spacing = 10;
 
-			// 任务标题
+			// Quest title
 			var next_pos:int = quest_title_tf.y + quest_title_tf.height + section_spacing;
 			next_pos += section_spacing * 2;
 
-			// 任务描述
+			// Quest description
 			quest_desc_caption_mc.y = next_pos;
 			quest_desc_tf.y = quest_desc_caption_mc.y + title_heigh;
 			next_pos = quest_desc_tf.y + quest_desc_tf.height;
 
-			// 环任务描述
+			// Loop quest description
 			if (quest_circle_tf.visible)
 			{
 				quest_circle_tf.y = next_pos;
@@ -394,7 +394,7 @@
 			}
 			//next_pos += section_spacing * 2;
 
-			// 任务交付
+			// Quest turn-in
 			//quest_submit_caption_mc.y = next_pos + section_spacing;
 			//next_pos = quest_submit_caption_mc.y + title_heigh;
 
@@ -403,7 +403,7 @@
 
 			next_pos += section_spacing * 2;
 
-			// 任务奖励
+			// Quest rewards
 			quest_award_caption_mc.y = next_pos;
 			if (quest_award_list_mc.visible)
 			{
@@ -416,7 +416,7 @@
 				next_pos = quest_award_caption_mc.y + title_heigh;
 			}
 
-			// 可选任务奖励
+			// Optional quest rewards
 			if (quest_award_select_caption_tf.visible)
 			{
 				quest_award_select_caption_tf.y = next_pos;
@@ -425,7 +425,7 @@
 				next_pos += section_spacing;
 			}
 
-			// 钱，经验，帮贡
+			// Gold, EXP, Guild Contribution
 			quest_award_other_mc.y = next_pos;
 			var sub_pos:int = 0;
 			var exp_title_tf:TextField = quest_award_other_mc.getChildByName("award_exp_title") as TextField;

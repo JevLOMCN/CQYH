@@ -1,5 +1,5 @@
 ﻿//
-// 家族副本结束
+// Guild Dungeon End
 //
 package ActionScript3.Guild
 {

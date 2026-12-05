@@ -66,9 +66,9 @@
 
 			ExternalInterface.call( "RegisterArenaQueue", this );
 
-			//SetHint( {title:"1V1排队",content:"耐心等待"} );
+			//SetHint( {title:"1v1 Queue",content:"Please wait patiently"} );
 			//setTeamNum(1);
-			//setTeamMember( 0 , "haha" , "刺客" , 20 , false);
+			//setTeamMember( 0 , "haha" , "Assassin" , 20 , false);
 		}
 
 		function clickIcon( e:Event )

@@ -19,7 +19,7 @@
 		{
 			this.ShowMode="BC";
 			super.configUI();
-			this.SetWindowTitle("结盟公会");
+			this.SetWindowTitle("Allied Guilds");
 			_pages=new Page(PAGESIZE);
 			page_mc.addEventListener(ParamEvent.PAGE_CHANGE,pageHandler);
 /*			var i:int=0;

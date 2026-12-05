@@ -35,7 +35,7 @@
 		{
 			ExternalInterface.call("ASHideTips_ConsumeItem");
 		}
-		//minItemNum 需要道具数量 ,myItemNum 我的道具数量
+		//minItemNum = required item count, myItemNum = owned item count
 		public function SetData(inItemTemplateID:int,iniconName:String,initemColor:int,inslotType:int):void
 		{
 			iconName = iniconName;

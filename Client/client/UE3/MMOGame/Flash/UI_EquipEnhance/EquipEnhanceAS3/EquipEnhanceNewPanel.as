@@ -87,9 +87,9 @@
 		
 		var curSelect:int = -1;
 		public var _over:MovieClip;
-		public var lastSelect:MovieClip;//上一次选中
-		public var iconover:MovieClip;//悬停
-		public var light:MovieClip;//发光
+		public var lastSelect:MovieClip;// Previous selection
+		public var iconover:MovieClip;// Hover
+		public var light:MovieClip;// Glow
 		private var sp:MovieClip;
 		public var bevel:BevelFilter= StyleType.getInstance().getBevel();
 		public var shade:DropShadowFilter=StyleType.getInstance().getDropShadow();
@@ -185,7 +185,7 @@
 		function test1()
 		{
 			var dt:EquipSlotPropertyData = new EquipSlotPropertyData();
-			dt.EquipEnhanceProperty0_0 = "力量+1";
+			dt.EquipEnhanceProperty0_0 = "STR +1";
 			dt.EquipSlotName = "longhu";
 			dt.LevelDesc = "luj";
 			dt.EnhanceDesc = "hehe";
@@ -375,14 +375,14 @@
 						itemLevel1.gotoAndStop(equipSlotData.EnhcClass+1);
 					}
 					if(equipSlotData.CurLevel>0){
-						slotLevel_cur.text = equipSlotData.CurLevel+"级";
+						slotLevel_cur.text = "Lv. " + equipSlotData.CurLevel;
 					}else{
 						slotLevel_cur.text ="";
 					}
                     
 				}
 
-				//根据品质设定颜色
+				// Set color based on quality
 				if(equipSlot_name)
 				{
 					equipSlot_name.text = equipSlotData.EquipSlotName;

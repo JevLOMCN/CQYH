@@ -19,11 +19,11 @@
 			this.focusable = false;
 			//this.addEventListener(Event.REMOVED_FROM_STAGE, onRmoved );
 /*			var dat1:Object = new Object();
-			dat1.htmlText = "<a href='event:,3,10340141,34CA71,1,3,E00,E00,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8I'><u><font color='#A335EE' >&lt;精铁法刃&gt;</font></u></a><br>";
+			dat1.htmlText = "<a href='event:,3,10340141,34CA71,1,3,E00,E00,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8I'><u><font color='#A335EE' >&lt;Refined Iron Spellblade&gt;</font></u></a><br>";
 						var dat2:Object = new Object();
-			dat2.htmlText = "<a href='event:,3,10340142,34CA71,1,3,E00,E00,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,95'><u><font color='#00CC00' >&lt;法师武器&gt;</font></u></a><br>";
+			dat2.htmlText = "<a href='event:,3,10340142,34CA71,1,3,E00,E00,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,95'><u><font color='#00CC00' >&lt;Mage Weapon&gt;</font></u></a><br>";
 						var dat3:Object = new Object();
-			dat3.htmlText = "<img src='img://MMO_UIIcon.ChatChannelIcon.ChatChannelWorld'/><FONT COLOR='#ff8000'> <a href='event:,4,4769,1231s'><u><FONT COLOR='#6ae6fc'>[1231s]</FONT></u></a> :   <a href='event:,3,99910113,1B48F5D,1,3,B00,B00,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,26'><u><font color='#ffffff' >&lt;短斧&gt;</font></u></a>  </FONT><br>";*/
+			dat3.htmlText = "<img src='img://MMO_UIIcon.ChatChannelIcon.ChatChannelWorld'/><FONT COLOR='#ff8000'> <a href='event:,4,4769,1231s'><u><FONT COLOR='#6ae6fc'>[1231s]</FONT></u></a> :   <a href='event:,3,99910113,1B48F5D,1,3,B00,B00,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,26'><u><font color='#ffffff' >&lt;Hatchet&gt;</font></u></a>  </FONT><br>";*/
 			
 			for(var i=0;i<MaxItem;i++)
 			{
@@ -57,7 +57,7 @@
 			}			
 		}*/
 		
-		//清除环形循环器显示数据，不清理item控件
+		//Clear ring buffer display data without destroying item controls
 		public function ClearItem():void
 		{
 			ListIndex = -1;
@@ -73,7 +73,7 @@
 			}
 		}
 		
-		//环形循环器，最多MaxItem个，ListIndex会一直累加
+		//Ring buffer with up to MaxItem entries; ListIndex increments continuously
 		public function AddItem(data:Object):void
 		{
 			ListIndex++;
@@ -84,7 +84,7 @@
 			}
 		}
 		
-		//获取在显示队列里的项，最多MaxItem个，超过MaxItem会取余数
+		//Get item in display queue (up to MaxItem; wraps around via modulo)
 		public function GetItem(index:int):ChatListItem
 		{
 			if(index>=0 && index<=ListIndex){

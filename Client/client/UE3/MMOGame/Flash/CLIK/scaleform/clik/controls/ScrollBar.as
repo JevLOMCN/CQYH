@@ -115,8 +115,8 @@ package scaleform.clik.controls {
 //			//trace("setscaleYsuper.height:"+super.height );
 //			//if (rotation == 0) { height = super.height; }
 //			height = tempH;
-//			//最早的这个函数，是UIComponent里的，super指向的是MovieClip的height，那个height是int，而UICompoent的height是方法，调用的是_height，所以会有super.height和height的区别。
-//			//此处极其扭曲怪异，按理第一次设height时super.height也会正确。但其间打了无数trace始终不知道super.height何时会被KO掉，于是我重载出个函数改回去。这样应该就不会错了
+//			// Originally this function is in UIComponent; super refers to MovieClip.height (an int), whereas UIComponent.height is a getter/setter using _height, hence the difference between super.height and height.
+//			// Very weird quirk here: setting height the first time should also set super.height properly, but despite endless traces I could not tell when super.height gets clobbered, so I overrode a function to restore it.
 //		}
         
     // Public Getter / Setters:

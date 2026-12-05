@@ -18,7 +18,7 @@
 
 		override protected function configUI():void
 		{
-			ShowMode="TC";//顶部居中
+			ShowMode="TC";//Top center
 			super.configUI();
 			this.mouseChildren=false;
 			this.enabled=false;

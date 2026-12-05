@@ -77,7 +77,7 @@
 /*				if(data.lvText==0){
 				    enemyname_mc.text = data.targetName;
 				}else{
-					enemyname_mc.text = data.targetName+"("+data.lvText+"级)";
+					enemyname_mc.text = data.targetName+"("+data.lvText+" Lv.)";
 				}*/
 				if( data.textColor >= 0 )
 				{
@@ -112,14 +112,14 @@
 		public function HPTail( newPercent:Number ,startTail:Boolean, curHp:Number, maxHp:Number,showPercent:Boolean ):void
 		{
 			startTail = false;
-			if( startTail )//开始拖尾
+			if( startTail )//Start trail effect
 			{
 				HPBarTail_mc.hpTailMask.x = HPBar_mc.hpMask.x;
 				bStartTail = true;
 				delaytime = 100;
 			}
 			( HPBar_mc.hpMask as MovieClip ).scaleX = newPercent;
-			HPBar_mc.shine.x = HPBar_mc.hpMask.x + HPBar_mc.hpMask.width-7;//闪光的位置不大对
+			HPBar_mc.shine.x = HPBar_mc.hpMask.x + HPBar_mc.hpMask.width-7;//Flash position is slightly off
 			if(showPercent)
 			{
 				var percentN:Number = Math.ceil(newPercent*100);

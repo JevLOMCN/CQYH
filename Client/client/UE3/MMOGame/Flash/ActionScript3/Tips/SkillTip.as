@@ -3,7 +3,7 @@ Created:2013/04/18
 Filename: SkillTip
 file ext:as
 Author:hemu@snda
-Purpose:Tips系统View SkillTip控件
+Purpose: Tips System View SkillTip control
 *********************************************************************/
 
 package ActionScript3.Tips
@@ -76,7 +76,7 @@ package ActionScript3.Tips
 			this.mouseEnabled=false;
 //			if (tf_NextLevel)
 //			{
-//				tf_NextLevel.htmlText = "<font color='#FF0000'>下一级</font>";
+//				tf_NextLevel.htmlText = "<font color='#FF0000'>Next Level</font>";
 //			}
 			TipWidth = mc_Bg.width;
 			
@@ -181,40 +181,40 @@ package ActionScript3.Tips
 			var skillData:Object = new Object  ;
 
 			skillData.Id = 1;
-			skillData.CombineLevel = "21级";
-			skillData.NextLevel = "<font color='#FF0000'>下一级</font>";
-			skillData.SkillName = "魂斩";
+			skillData.CombineLevel = "Lv. 21";
+			skillData.NextLevel = "<font color='#FF0000'>Next Level</font>";
+			skillData.SkillName = "Soul Slash";
 			skillData.IconName = "1.tga";
 
 			skillData.SkillDescribe = "";
 			for (i = 0; i < count; ++ i)
 			{
-				skillData.SkillDescribe +=  " 对前方目标发动强力挥砍,有20%几率将目标击退或导致其硬直!";
+				skillData.SkillDescribe +=  " Unleashes a powerful slash at targets ahead, with a 20% chance to knock back or stagger them!";
 			}
 
-			skillData.MainSpeciality = "我是主特性";
-			skillData.SecondSpeciality = "我是二特性，二特性较长较二较长较二较长较二";
-			skillData.ThirdSpeciality = "我是三特性";
+			skillData.MainSpeciality = "I am Main Trait";
+			skillData.SecondSpeciality = "I am Trait 2, and Trait 2 is quite long for testing layout";
+			skillData.ThirdSpeciality = "I am Trait 3";
 			
 
 			skillData.HasRune = false;
-			skillData.RuneName = "愤恨";
-			skillData.RuneLev = "铭文等级： 2级";
-			skillData.RuneDescribe = "符文技能描述，怎么说呢，这。。。。我要换行，支持html，起码撑到2行吧"
+			skillData.RuneName = "Resentment";
+			skillData.RuneLev = "Inscription Level: Lv. 2";
+			skillData.RuneDescribe = "Rune skill description test text... needs line wrapping and HTML support across at least 2 lines"
 			
-			skillData.SkillLevel = "";//"5级";
-			skillData.SkillCost = "";//"消耗怒气：8点 ";
-			skillData.CDTime = "";//"冷却时间：10秒 ";
-			skillData.SkillUnlock = "";//"解锁于人物等级9级 ";
-			skillData.UseMethod = "释放方式：点击释放";
-			skillData.AttackRange = "";//"技能距离：原地";
-			skillData.EffectRange = "";//"技能范围：3米";
+			skillData.SkillLevel = "";//"Lv. 5";
+			skillData.SkillCost = "";//"Rage Cost: 8 ";
+			skillData.CDTime = "";//"Cooldown: 10s ";
+			skillData.SkillUnlock = "";//"Unlocks at Character Lv. 9 ";
+			skillData.UseMethod = "Cast Type: Click to Cast";
+			skillData.AttackRange = "";//"Skill Range: Self";
+			skillData.EffectRange = "";//"Skill Area: 3m";
 			skillData.EffectRangeTexPath = "";//"img://MMO_UIIcon.icon.blank";
-			skillData.DescriptiveWords = "我是简短描述";
+			skillData.DescriptiveWords = "I am a short description";
 			
 			skillData.HasUpLevNeed = true;
-			skillData.UpLevNeedSoul = "<p><font color='#FF0000'>需要魂 12222</p>";
-			skillData.UpLevNeedLev = "<p><font color='#FF0000'>需要等级 3333</p>";
+			skillData.UpLevNeedSoul = "<p><font color='#FF0000'>Required Soul 12222</p>";
+			skillData.UpLevNeedLev = "<p><font color='#FF0000'>Required Level 3333</p>";
 
 			updateData( skillData );
 		}*/
@@ -268,7 +268,7 @@ package ActionScript3.Tips
 				tf_CombineLevel.htmlText = TipData.CombineLevel;
 			}
 			
-			//第一块
+			//Block 1
 			if( TipData.MainSpeciality.length > 0 ){
 				tf_MainSpeciality.visible = true;
 				tf_MainSpeciality.htmlText = TipData.MainSpeciality;
@@ -317,8 +317,8 @@ package ActionScript3.Tips
 //				tf_SkillUnlock.visible = true;
 //			}
 			
-			//第二块
-			//符文技能
+			//Block 2
+			//Rune skill
 			if( TipData.HasRune ){
 				if( tf_RuneName  ){
 					tf_RuneName.visible = true;
@@ -347,7 +347,7 @@ package ActionScript3.Tips
 				}
 			}
 			
-			//第三块
+			//Block 3
 			/*
 			var isShowDividingLine2:Boolean = false;
 			if( TipData.SkillLevel.length > 0 ){
@@ -483,7 +483,7 @@ package ActionScript3.Tips
 				nY = nY + tf_SkilDescribe.textHeight + nSpace;
 			}
 			
-			//铭文
+			//Inscription
 			var hasRuneInfo:Boolean = false;
 			if( tf_RuneName && tf_RuneLevel )
 			{

@@ -141,7 +141,7 @@
 				skillItemData.IsNew = ( i == 2 || i == 5);
 				skillItemData.IsRecommend = ( i == 4 );
 				skillItemData.IsCurrent = ( i == 3 );
-				skillItemData.SkillName = "技能" + i;
+				skillItemData.SkillName = "Skill" + i;
 				skillItemData.SkillLv = i;
 				skillItemData.SkillRequireLv = i*2;
 				skillItemData.IsDisabled = ( i > 4 );
@@ -235,7 +235,7 @@
 				SkillSlot.source = "img://" + iconName;
 			}
 			
-			//主技能更新了，老的符文技能也没意义了
+			//Main skill updated, so old rune skills are no longer relevant
 			SetSkillRune( false, "", 0, -1 );
 		}
 		//==========================================================================================
@@ -389,7 +389,7 @@
 			ExternalInterface.call( "ASHideTips_AutoSetSkillBtn" );
 		}
 		//=================================================================
-		//铸魂
+		//Soul Forge
 		public function MakeEquipRune( e:Event )
 		{
 			ExternalInterface.call("ASMakeEquipRune", _SettingBtnType );

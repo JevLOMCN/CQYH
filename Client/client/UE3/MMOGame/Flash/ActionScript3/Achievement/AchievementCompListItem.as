@@ -52,7 +52,7 @@ package ActionScript3.Achievement
 		
 		function showTips(e:Event)
 		{
-			ExternalInterface.call("ASShowTips_PlainText_WithString", this, "成就点数");
+			ExternalInterface.call("ASShowTips_PlainText_WithString", this, "Achievement Points");
 		}
 		
 		public function onItemRollOut(e:Event)

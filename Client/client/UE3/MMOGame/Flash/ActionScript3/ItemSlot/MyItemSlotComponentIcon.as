@@ -27,7 +27,7 @@
 		{
 			switch( slotId )
 			{
-					case E_NES_MAIN_HAND://武器
+					case E_NES_MAIN_HAND://Weapon
 					return "img://MMO_UIIcon.DefaultEquipBg.IconBg_Weapon";
 					break;
 /*					case E_NES_LEG:
@@ -106,7 +106,7 @@
 		
 		override public function SetData( inquantity:Number, iniconName:String , initemIndex:int, initemtype:String, initemColor:int, incontainerID:int, inslotID:int )
 		{
-			//去掉缩放，拉伸控件本身
+			//Remove scaling and stretch the control itself
 			if( UILoader_mc && iniconName == "" )
 			{
 				if(incontainerID==6){

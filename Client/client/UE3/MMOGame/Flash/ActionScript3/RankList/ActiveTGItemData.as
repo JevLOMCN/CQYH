@@ -4,7 +4,7 @@
 	public class ActiveTGItemData extends BaseRankItemData
 	{
 
-		public var Layer:String;//第几层
+		public var Layer:String;//Layer/Floor number
 		public var TextTimer:int;
 
 	}

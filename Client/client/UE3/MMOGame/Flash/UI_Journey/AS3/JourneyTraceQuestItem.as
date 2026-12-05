@@ -72,7 +72,7 @@
 			quest_trace_caption_tf.addEventListener(scaleform.gfx.TextEventEx.LINK_MOUSE_OVER , onLinkOverCallBack);
 			quest_trace_caption_tf.addEventListener(scaleform.gfx.TextEventEx.LINK_MOUSE_OUT, onLinkOutCallBack);
 			quest_trace_caption_tf.styleSheet = new StyleSheet  ;
-			quest_trace_caption_tf.autoSize = flash.text.TextFieldAutoSize.NONE;// 自动高度
+			quest_trace_caption_tf.autoSize = flash.text.TextFieldAutoSize.NONE;// Auto height
 			quest_trace_caption_tf.wordWrap = false;
 			
 			quest_trace_detail_tf.addEventListener(TextEvent.LINK, onLinkCallBack);
@@ -169,7 +169,7 @@
 			{
 				sp = "0";
 			}
-			quest_trace_time_tf.text = "剩余时间:" + hp + h.toString() + ":" + mp + m.toString() + ":" + sp + s.toString();
+			quest_trace_time_tf.text = "Time Left:" + hp + h.toString() + ":" + mp + m.toString() + ":" + sp + s.toString();
 		}
 
 		private function setQuestType(quest_type:int):void
@@ -229,7 +229,7 @@
 				var item_height:int = 0;
 				var next_pos:int = 0;
 				
-				// 新任务
+				// New quest
 				quest_trace_new_mc.visible = quest_trace_data.quest_is_new;
 				if (quest_trace_data.quest_is_new)
 				{
@@ -237,7 +237,7 @@
 					quest_trace_data.quest_is_new = false;
 				}
 				
-				// 任务道具
+				// Quest item
 //				quest_trace_item_mc.visible = false;
 //				if (quest_trace_data.quest_item_id > 0)
 //				{
@@ -247,7 +247,7 @@
 //					quest_trace_item_mc.setIconImg("img://" + quest_trace_data.quest_item_icon);
 //				}
 				
-				// 任务标题
+				// Quest title
 				//quest_trace_caption_tf.y = 0;
 				//quest_trace_type_mc.visible = true;
 				setQuestType(quest_trace_data.quest_type);
@@ -260,10 +260,10 @@
 				item_height += quest_trace_caption_tf.height;
 				next_pos = quest_trace_caption_tf.y + quest_trace_caption_tf.height;
 				
-				// 延迟完成按钮
+				// Delayed completion button
 //				quest_trace_complete_mc.visible = quest_trace_data.quest_is_delay_complete;
 				
-				// 任务描述
+				// Quest description
 				quest_trace_detail_tf.y = next_pos;
 				quest_trace_detail_tf.visible = quest_trace_expand && !quest_trace_data.quest_is_delay_complete;
 				quest_trace_detail_tf.htmlText = quest_trace_data.quest_detail;
@@ -274,7 +274,7 @@
 					next_pos = quest_trace_detail_tf.y + quest_trace_detail_tf.textHeight + 3;
 				}
 				
-				// 任务目标
+				// Quest objective
 				var i:int = 0;
 				for (i = 0; i < max_quest_trace_target_count; ++ i)
 				{
@@ -289,14 +289,14 @@
 								target_mc.y = next_pos;
 								target_mc.visible = quest_trace_expand && !quest_trace_data.quest_is_delay_complete;
 								if(target_mc.quest_trace_target_data && target_mc.isLine==true && quest_trace_data.quest_id==target_mc.quest_id)
-								{//当前只更新数量
+								{//Currently only updates quantity
 								    
 									target_mc.quest_trace_target_data.quest_target_progress_cur=quest_trace_data.quest_targets[i].quest_target_progress_cur;
 									target_mc.updateProgressData();
 								}
 								else
 								{
-									target_mc.quest_id=quest_trace_data.quest_id;//设置任务ID
+									target_mc.quest_id=quest_trace_data.quest_id;//Set quest ID
 									target_mc.setQuestTraceTargetData(quest_trace_data.quest_targets[i]);
 								}
 								
@@ -311,9 +311,9 @@
 					}
 				}
 				
-				// 限时任务
+				// Timed quest
 				quest_trace_time_tf.y = next_pos;
-				updateTimeLimit(quest_trace_data.quest_time_limit);//更新时间
+				updateTimeLimit(quest_trace_data.quest_time_limit);//Update time
 				quest_trace_time_tf.visible = quest_trace_time_tf.visible && quest_trace_expand && !quest_trace_data.quest_is_delay_complete;
 				if (quest_trace_time_tf.visible)
 				{
@@ -328,7 +328,7 @@
 					quest_trace_reduce_mc.visible = false;
 				}
 				
-				// 任务奖励
+				// Quest rewards
 		 		quest_trace_award_0_mc.visible = false;
 				quest_trace_award_1_mc.visible = false;
 				quest_trace_award_2_mc.visible = false;
@@ -448,7 +448,7 @@
 		
 		private function onLinkCallBack(e:TextEvent):void
 		{
-			var commandParameter:Array = e.text.split(",");//获取event:后面的内容的数组
+			var commandParameter:Array = e.text.split(",");//Get array of values following "event:"
 
 			ExternalInterface.call( "ASTrace", "ASLinkCallBack:" + commandParameter.toString());
 			ExternalInterface.call( "ASLinkCallBack", commandParameter);
@@ -457,7 +457,7 @@
 
 		private function onLinkOverCallBack(e:TextEventEx):void
 		{
-			var commandParameter:Array = e.text.split(",");//获取event:后面的内容的数组
+			var commandParameter:Array = e.text.split(",");//Get array of values following "event:"
 
 			ExternalInterface.call( "ASTrace", "ASLinkOverCallBack:" + commandParameter.toString());
 			ExternalInterface.call( "ASLinkOverCallBack", commandParameter);
@@ -465,7 +465,7 @@
 
 		private function onLinkOutCallBack(e:TextEventEx):void
 		{
-			var commandParameter:Array = e.text.split(",");//获取event:后面的内容的数组
+			var commandParameter:Array = e.text.split(",");//Get array of values following "event:"
 
 			ExternalInterface.call( "ASTrace", "ASLinkOutCallBack:" + commandParameter.toString());
 			ExternalInterface.call( "ASLinkOutCallBack", commandParameter);

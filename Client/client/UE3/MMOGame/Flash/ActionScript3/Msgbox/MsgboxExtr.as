@@ -65,7 +65,7 @@
 			super.configUI();
 			this.MyWindowsFrame_mc.content.y=40+(100-this.MyWindowsFrame_mc.content.textHeight)/2;
 			setTxt(this.MyWindowsFrame_mc.content);
-			this.SetWindowTitle("提示");
+			this.SetWindowTitle("Notice");
 			if( noButton_mc )
 				noButton_mc.addEventListener(MouseEvent.CLICK,ClickNo );
 			if( yesButton_mc )

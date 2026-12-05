@@ -24,7 +24,7 @@
 		{
 			super.configUI();
 			
-			// 这里一定要注意设置回调处理函数
+			// Be sure to set the callback handler here
 			setUpdateDataCallBack(updateItemData);
 			btn_play.addEventListener(ButtonEvent.CLICK,clickHandler);
 		}
@@ -44,7 +44,7 @@
 				ActiveId=obj.ID;
 				active_name.text = obj.active_name;
 				active_timer.text = obj.active_timer;
-				if(obj.active_timer == "待定")
+				if(obj.active_timer == "TBD" || obj.active_timer == "待定")
 				{
 					active_timer.textColor = 0x84ec60;
 				}
@@ -77,17 +77,17 @@
 				}
 				case 1:
 				{
-					str="<font color='#84ec60'>已开启</font>";
+					str="<font color='#84ec60'>Active</font>";
 					break;
 				}
 				case 2:
 				{
-					str="<font color='#84ec60'>已结束</font>";
+					str="<font color='#84ec60'>Ended</font>";
 					break;
 				}
 				case 3:
 				{
-					str="<font color='#fb4e1a'>无权开启</font>";
+					str="<font color='#fb4e1a'>No Permission</font>";
 					break;
 				}
 			}

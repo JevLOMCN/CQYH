@@ -38,14 +38,14 @@
 			super.configUI();
 			IsInitTime = false;
 			//
-			//BeginToShowBubble( "万一碰到顶拔猫，阿金也只有" );
+			//BeginToShowBubble( "If he runs into a tough cat, Jin can only..." );
 			//BeginToShowBubble( "eee" );
 		}
 		//
 		public function ShowBubble( bubbleText:String )
 		{
 			var charCnt:uint;
-			//所有字数宽度
+			//Total character width
 			tf_TalkContent.width = 4098;
 			tf_TalkContent.htmlText = bubbleText;
 			var inputTextW = tf_TalkContent.textWidth + 16;
@@ -82,7 +82,7 @@
 			var charCnt:uint;
 			//
 			bCanShow = true;
-			//显示倒计时
+			//Display countdown
 			showTime = MAX_TIME;
 			if( !IsInitTime ){
 				IsInitTime = true;
@@ -92,7 +92,7 @@
 			
 			this.alpha = 1;
 			
-			//所有字数宽度
+			//Total character width
 			tf_TalkContent.width = MAX_WIDTH;
 			
 			var fomatedBubbleText:String = FormatBubbleText( bubbleText );
@@ -202,7 +202,7 @@
 			
 			TextW = rtnWidth;
 			
-			//太短
+			//Too short
 			if( TextW < MIN_WIDTH ){
 				TextW = MIN_WIDTH;
 			}
@@ -243,15 +243,15 @@
 			TextW = rtnWidth;
 			TextH = ORIGIN_TEXT_H;
 			
-			//修正宽高
+			//Adjust width and height
 			lastCharW = ( isCharChn ? chnW : enW );
 			if( TextW > MAX_WIDTH ){
-				//太宽
+				//Too wide
 				TextH += Math.floor( ( TextW -1 ) / MAX_WIDTH ) * ONE_WORD_H + ONE_WORD_H;
 				//trace( "Too wide : " + Math.floor( TextW / MAX_WIDTH ) + "width: " + TextW );
 				TextW = MAX_WIDTH;
 			}
-			//太短
+			//Too short
 			if( TextW < MIN_WIDTH ){
 				TextW = MIN_WIDTH;
 			}

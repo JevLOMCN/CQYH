@@ -16,9 +16,9 @@
 	
 	public class FBTaskPanel extends MyPanel
 	{
-		//副本
+		//Dungeon
 		public var FBTitleTf:TextField;
-		//副本进度列表
+		//Dungeon progress list
 		public var FBTaskScrollListMc:ScrollingList;
 		
 		override protected function configUI():void
@@ -45,13 +45,13 @@
 		//
 		function Test()
 		{
-			FBTitleTf.text = "副本： 牛逼副本";
+			FBTitleTf.text = "Dungeon: Awesome Dungeon";
 			
 			var itemsData:Array = new Array();
 			for (var i:int = 1; i <= 5; i++)
 			{
 				var itemData:FBTaskListItemData = new FBTaskListItemData ;
-				itemData.TaskTitle = ( i <= 1 ? "牛叉进度" : "进度条件"+i );
+				itemData.TaskTitle = ( i <= 1 ? "Awesome Progress" : "Progress Req."+i );
 				itemData.CurInt = ( i <= 1 ? 0 : 7 - i );
 				itemData.TargetInt = 5;
 				

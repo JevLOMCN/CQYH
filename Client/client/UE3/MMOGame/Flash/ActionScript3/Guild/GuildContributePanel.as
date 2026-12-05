@@ -1,5 +1,5 @@
 ﻿//
-// 家族申请（结盟/敌对）
+// Guild Request (Alliance/Hostility)
 //
 package ActionScript3.Guild
 {

@@ -37,7 +37,7 @@
 			this.filters= [getGlow()];
 		}
 
-		//闪烁
+		//Flash/Blink
 		public function Flicker()
 		{
 			
@@ -56,7 +56,7 @@
 			componentList.splice( 0 , componentList.length );
 		}*/
 		
-		//添加子菜单
+		//Add submenu
 		public function AddComponent( comp:String ):void
 		{
 			componentList=[];

@@ -1,5 +1,5 @@
 ﻿//
-// 家族资金捐献
+// Guild Funds Donation
 //
 package ActionScript3.Guild
 {
@@ -22,7 +22,7 @@ package ActionScript3.Guild
 		override protected function configUI():void
 		{
 			super.configUI();
-			this.SetWindowTitle("资金捐献");
+			this.SetWindowTitle("Donate Funds");
 			guild_money_contribute_input_mc.textField.restrict="0-9";
 			guild_money_contribute_input_mc.addEventListener(Event.CHANGE,changeHandler);
 			guild_money_contribute_max = 4294967295;

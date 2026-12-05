@@ -29,7 +29,7 @@ package ActionScript3.Slot
 		override protected function configUI():void
 		{
 			super.configUI();
-			SlotContral = new MySlotContral();//初始化控制器
+			SlotContral = new MySlotContral();//Initialize controller
 			mouseChildren = false;
 			doubleClickEnabled = true;
 			//this.addEventListener(Event.REMOVED_FROM_STAGE, onRmoved );
@@ -124,7 +124,7 @@ package ActionScript3.Slot
 		{
 			super._UpdateData();
 
-			//动态创建
+			//Dynamic creation
 			_CreateRenderClass();
 
 			if(SlotData)
@@ -132,7 +132,7 @@ package ActionScript3.Slot
 				SlotData.slotWidth = width;
 				SlotData.slotHeight = height;
 			}
-			//传递数据
+			//Pass data
 			if (SlotRender!=null)
 			{
 				SlotRender.SetDataObj(SlotData);

@@ -18,7 +18,7 @@
 		public var coolDown_mc:MovieClip;
 		public var selected_mc:MovieClip;
 		
-		public var coolDown_tf:TextField; //定义外部使用或摆放的控件，用public
+		public var coolDown_tf:TextField; //Define externally used or placed controls as public
 		public var keyBind:TextField;
 		
         public var cd:CoolDown;
@@ -151,7 +151,7 @@
 		{
 			if(cd && cd.isCDing())
 			{
-				var denominator = 237;//遮挡帧数用作分母
+				var denominator = 237;//Occlusion frame count used as denominator
 				var process = cd.getProcess(denominator);				
 				
 				coolDown_mc.gotoAndStop(1+process);
@@ -168,7 +168,7 @@
 					coolDown_tf.text = String( countDownSec );
 				}
 				
-				//自测试
+				//Self-test
 				if(process==denominator){
 					cd.stopCD(renderCD);
 				}

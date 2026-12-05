@@ -23,7 +23,7 @@ package ActionScript3.ItemSlot {
 
 	public class MyItemSlot_Character extends MyItemSlot
 	{
-		//人物面板里的格子，空的也会有tips
+		//Slots in the character panel still show tooltips even when empty
 		override protected function RollOver(evt:MouseEvent):void
 		{
 			var targSlot:MyItemSlot = Extensions.getMouseTopMostEntity() as MyItemSlot;

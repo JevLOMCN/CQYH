@@ -64,7 +64,7 @@
 		
 		protected function onLinkCallBack(e:TextEvent)
 		{
-			var commandParameter:Array = e.text.split(",");//获取event:后面的内容的数组
+			var commandParameter:Array = e.text.split(",");//Get array of values following "event:"
 			
 			ExternalInterface.call( "ASTrace", "ASLinkCallBack:" + commandParameter.toString());
 			ExternalInterface.call( "ASLinkCallBack", commandParameter);
@@ -73,7 +73,7 @@
 		
 		protected function onLinkOverCallBack(e:TextEventEx)
 		{
-			var commandParameter:Array = e.text.split(",");//获取event:后面的内容的数组
+			var commandParameter:Array = e.text.split(",");//Get array of values following "event:"
 			
 			ExternalInterface.call( "ASTrace", "ASLinkOverCallBack:" + commandParameter.toString());
 			ExternalInterface.call( "ASLinkOverCallBack", commandParameter);
@@ -82,7 +82,7 @@
 		
 		protected function onLinkOutCallBack(e:TextEventEx)
 		{
-			var commandParameter:Array = e.text.split(",");//获取event:后面的内容的数组
+			var commandParameter:Array = e.text.split(",");//Get array of values following "event:"
 			
 			ExternalInterface.call( "ASTrace", "ASLinkOutCallBack:" + commandParameter.toString());
 			ExternalInterface.call( "ASLinkOutCallBack", commandParameter);

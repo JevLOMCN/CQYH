@@ -22,7 +22,7 @@
 		
 		public var _listbg:MovieClip;
 		public var _norank:MovieClip;
-		public var IsShowRank:Boolean=false;//是否显示排名
+		public var IsShowRank:Boolean=false;//Whether to display rank
 		//public var power_mc:RankContent_Power;
 		
 		//public var updateRank_txt_mc:TextField;
@@ -89,7 +89,7 @@
 			//power_mc.visible = false;
 			active_mc.clear();
 			if(IsShowRank==true)
-			   ExternalInterface.call("ASActivityTabClick");// 打开活动榜单
+			   ExternalInterface.call("ASActivityTabClick");// Open event leaderboard
 		}
 		
 		private function OnPersonTabClick(evt:MouseEvent):void
@@ -226,7 +226,7 @@
 			//var day:Number = now.getDate();
 			//var hours:Number = now.getHours()+1;
 			
-			//var time_Text:String = year + "-" + month + "-" + day + " " + hours +":00" + " " +"更新榜单"
+			//var time_Text:String = year + "-" + month + "-" + day + " " + hours +":00" + " " +"Update Leaderboard"
 			//updateRank_txt_mc.text = timeUpdate;
 			
 		}

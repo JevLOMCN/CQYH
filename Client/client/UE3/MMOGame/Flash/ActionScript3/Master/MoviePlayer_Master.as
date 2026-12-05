@@ -3,7 +3,7 @@
 	Filename: 	MoviePlayer_Master
 	file ext:	as
 	Author:		hemu@snda
-	Purpose:	师徒系统View MoviePlayer_Master
+	Purpose:	Mentorship System View MoviePlayer_Master
 *********************************************************************/
 
 package ActionScript3.Master

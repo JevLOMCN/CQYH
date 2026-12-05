@@ -50,7 +50,7 @@
 			this.y=cavasHeight-140;
 		}
 		
-		//关闭提示
+		//Close notice
 		private function closeHandler(evt:MouseEvent):void
 		{
 			ExternalInterface.call("ASCloseHurtTips");
@@ -67,7 +67,7 @@
 		}
 		
 		private function downHandler(e:MouseEvent):void
-		{//显示详细数据
+		{//Show detailed data
 			bool=!bool;
 			this.parent.getChildByName("hurt_tips").visible=bool;
 			ExternalInterface.call("ASViewPage_ClickHurtTips");
@@ -75,7 +75,7 @@
 		
 		
 		private function clickHandler(e:MouseEvent):void 
-		{//清空伤害数据
+		{//Clear damage data
 			ExternalInterface.call("ASViewPage_ClickHurtClear");
 		}
 		
@@ -107,7 +107,7 @@
 			hurtAll_Text = getHurtText(hurts);
 
 			
-			hurt_count.text = hurtAll_Text + "("+ hurt_Second + "/" + "秒" + ")";
+			hurt_count.text = hurtAll_Text + "("+ hurt_Second + "/" + "s" + ")";
 		}
 		
 		public function getHurtText(hurt:Number):String

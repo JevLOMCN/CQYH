@@ -120,7 +120,7 @@
 			handbook_tab_rune_mc.addEventListener(MouseEvent.CLICK, onTabClickRune);
 			handbook_tab_spirit_mc.addEventListener(MouseEvent.CLICK, onTabClickSpirit);
 			
-			// 临时屏蔽
+			// Temporarily disabled
 			handbook_tab_spirit_mc.visible = false;
 			
 			//handbook_list_mc.addEventListener(ListEvent.INDEX_CHANGE, onListIndexChanged, false, 0, true);
@@ -156,8 +156,8 @@
 				function():void
 				{
 /*					var type_list:Array = new Array();
-					type_list.push("普通");
-					type_list.push("精英");
+					type_list.push("Normal");
+					type_list.push("Elite");
 					type_list.push("BOSS");
 					UCUpdateHandbookType(type_list);
 					UCUpdateHandbookProgress(2, 10);*/
@@ -509,7 +509,7 @@
 			for (i = 0; i < dataLength; ++ i)
 			{
 				handbook_list_data = new Object;
-				handbook_list_data.label = "第" + i + "级";
+				handbook_list_data.label = "Lv. " + i;
 				handbook_list_data.index = i;
 				handbook_list_data.type = 1;
 				handbook_list_data.deepth = 0;
@@ -552,8 +552,8 @@
 			var handbook_data:HandbookData = new HandbookData;
 			handbook_data.handbook_ui_type = handbook_monster;
 			handbook_data.handbook_text0 = "10-20";
-			handbook_data.handbook_text1 = "矿洞一层";
-			handbook_data.handbook_text2 = "矿洞一层有个怪物，很难被打死，击杀能掉不少好装备，需要组队前往。矿洞一层有个怪物，很难被打死，击杀能掉不少好装备，需要组队前往。矿洞一层有个怪物，很难被打死，击杀能掉不少好装备，需要组队前往。矿洞一层有个怪物，很难被打死，击杀能掉不少好装备，需要组队前往。矿洞一层有个怪物，很难被打死，击杀能掉不少好装备，需要组队前往。矿洞一层有个怪物，很难被打死，击杀能掉不少好装备，需要组队前往。";
+			handbook_data.handbook_text1 = "Mine Level 1";
+			handbook_data.handbook_text2 = "There is a tough monster in Mine Level 1 that drops great gear and requires a party to defeat. There is a tough monster in Mine Level 1 that drops great gear and requires a party to defeat. There is a tough monster in Mine Level 1 that drops great gear and requires a party to defeat. There is a tough monster in Mine Level 1 that drops great gear and requires a party to defeat. There is a tough monster in Mine Level 1 that drops great gear and requires a party to defeat. There is a tough monster in Mine Level 1 that drops great gear and requires a party to defeat.";
 			var i:int = 0;
 			handbook_data.handbook_data0 = new Array();
 //			var skillObj:Object;
@@ -582,7 +582,7 @@
 			var handbook_data:HandbookData = new HandbookData;
 			handbook_data.handbook_ui_type = handbook_map;
 			handbook_data.handbook_text0 = "0.tga";
-			handbook_data.handbook_text1 = "矿洞一层,是比奇矿区的入口，遍布各种初级僵尸怪，当然也有不少值得挑战的小BOSS,越是深入,越能发现不少奇怪的生物，矿洞一层,是比奇矿区的入口，遍布各种初级僵尸怪，当然也有不少值得挑战的小BOSS,越是深入,越能发现不少奇怪的生物，矿洞一层,是比奇矿区的入口，遍布各种初级僵尸怪，当然也有不少值得挑战的小BOSS,越是深入,越能发现不少奇怪的生物，";
+			handbook_data.handbook_text1 = "Mine Level 1 is the entrance to the Bichon mining district, crawling with low-level zombies and several mini-bosses worth challenging. The deeper you venture, the stranger the creatures become. Mine Level 1 is the entrance to the Bichon mining district, crawling with low-level zombies and several mini-bosses worth challenging. The deeper you venture, the stranger the creatures become. Mine Level 1 is the entrance to the Bichon mining district, crawling with low-level zombies and several mini-bosses worth challenging. The deeper you venture, the stranger the creatures become.";
 			var i:int = 0;
 			handbook_data.handbook_data0 = new Array();
 			var resourceObj:Object;
@@ -610,9 +610,9 @@
 		{
 			var handbook_data:HandbookData = new HandbookData;
 			handbook_data.handbook_ui_type = handbook_npc;
-			handbook_data.handbook_text0 = "一个机智的少年";
-			handbook_data.handbook_text1 = "<u>矿洞一层<u>";
-			handbook_data.handbook_text2 = "父亲在矿洞失踪，每时每刻都在想着去矿洞深处寻找父亲。";
+			handbook_data.handbook_text0 = "A witty young man";
+			handbook_data.handbook_text1 = "<u>Mine Level 1<u>";
+			handbook_data.handbook_text2 = "His father went missing in the mines, and he thinks constantly about venturing deep inside to find him.";
 			UCUpdateHandbookInfo(handbook_data);
 		}
 		
@@ -620,7 +620,7 @@
 		{
 			var handbook_data:HandbookData = new HandbookData;
 			handbook_data.handbook_ui_type = handbook_story;
-			handbook_data.handbook_text0 = "矿洞一层,是比奇矿区的入口，遍布各种初级僵尸怪，当然也有不少值得挑战的小BOSS,越是深入,越能发现不少奇怪的生物，";
+			handbook_data.handbook_text0 = "Mine Level 1 is the entrance to the Bichon mining district, crawling with low-level zombies and several mini-bosses worth challenging. The deeper you venture, the stranger the creatures become.";
 			UCUpdateHandbookInfo(handbook_data);
 		}
 		
@@ -647,8 +647,8 @@
 		{
 			var handbook_data:HandbookData = new HandbookData;
 			handbook_data.handbook_ui_type = handbook_stone;
-			handbook_data.handbook_text0 = "卷轴合成，怪物掉落";
-			handbook_data.handbook_text2 = "比奇矿洞一层,是比奇矿区的入口，遍布各种初级僵尸怪，当然也有不少值得挑战的小BOSS,越是深入,越能发现不少奇怪的生物，杀死这些怪物，能有不错的收获，特别是灵石，为装备镶嵌灵力强大的宝石，能让你的升级降魔之路增添不少助力，其中，对于一个使用近程武器的战士来说，最为重要的宝石就是力量宝石了。杀死这些怪物，能有不错的收获，特别是灵石，为装备镶嵌灵力强大的宝石，能让你的升级降魔之路增添不少助力，其中，对于一个使用近程武器的战士来说，最为重要的宝石就是力量宝石了。杀死这些怪物，能有不错的收获，特别是灵石，为装备镶嵌灵力强大的宝石，能让你的升级降魔之路增添不少助力，其中，对于一个使用近程武器的战士来说，最为重要的宝石就是力量宝石了。";
+			handbook_data.handbook_text0 = "Scroll Crafting, Monster Drops";
+			handbook_data.handbook_text2 = "Bichon Mine Level 1 is the entrance to the Bichon mining district, crawling with low-level zombies and several mini-bosses worth challenging. The deeper you venture, the stranger the creatures become. Slaying them yields solid rewards—especially Spirit Stones. Socketing powerful gems into your gear will greatly aid your leveling and demon-slaying journey; for a melee Warrior, the most vital gem is the Strength Gem. Slaying them yields solid rewards—especially Spirit Stones. Socketing powerful gems into your gear will greatly aid your leveling and demon-slaying journey; for a melee Warrior, the most vital gem is the Strength Gem. Slaying them yields solid rewards—especially Spirit Stones. Socketing powerful gems into your gear will greatly aid your leveling and demon-slaying journey; for a melee Warrior, the most vital gem is the Strength Gem.";
 			handbook_data.handbook_data0 = new Array();
 			handbook_data.handbook_data1 = new Array();
 			var levelStr:String;
@@ -656,12 +656,12 @@
 			var i:int = 0;
 			for (i = 0; i < 9; ++ i)
 			{
-				levelStr = (i + 1).toString() + "级";
+				levelStr = (i + 1).toString() + " Lv.";
 				handbook_data.handbook_data1.push(levelStr);
 				stoneObj = new Object();
 				stoneObj['stone_icon'] = i % 2 > 0 ? "0.tga" : "1.tga";
 				stoneObj['stone_id']   = i;
-				stoneObj['stone_effect']   = "体力上限 +" + 100 * (i + 1);
+				stoneObj['stone_effect']   = "Max HP +" + 100 * (i + 1);
 				handbook_data.handbook_data0.push(stoneObj);
 			}
 			UCUpdateHandbookInfo(handbook_data);
@@ -694,13 +694,13 @@
 			var equipObj:Object = {};
 			equipObj['equip_icon'] = "1.tga";
 			equipObj['equip_id'] = 1;
-			equipObj['equip_part'] = '双手剑';
-			equipObj['equip_class'] = '战士';
+			equipObj['equip_part'] = 'Greatsword';
+			equipObj['equip_class'] = 'Warrior';
 			equipObj['equip_level'] = 35;
 			equipObj['equip_rune'] = 5;
 			equipObj['equip_prop'] = '150-666';
-			equipObj['equip_suit_prop'] = '2件：力量+80\n4件：力量+200\n6件：力量+350\n8件：力量+500';
-			handbook_data['handbook_text2'] = '一直以来，战士中级套装就是为此而存在，它比新手套装的品级要高得多，<br>整个套装的属性加成总共超过1000点力量，对于刚刚出道的战士们，是相当不错的。';
+			equipObj['equip_suit_prop'] = '2 pcs: STR +80\n4 pcs: STR +200\n6 pcs: STR +350\n8 pcs: STR +500';
+			handbook_data['handbook_text2'] = 'The intermediate Warrior set was created for this very purpose. Far superior in grade to the novice set,<br>its total bonuses exceed 1,000 Strength, making it an excellent choice for rising warriors.';
 			handbook_data.handbook_data0[0] = equipObj;
 			UCUpdateHandbookInfo(handbook_data);
 		}
@@ -717,18 +717,18 @@
 //			var i:int = 0;
 //			for (i = 0; i < 9; ++ i)
 //			{
-//				levelStr = (i + 1).toString() + "级";
+//				levelStr = (i + 1).toString() + " Lv.";
 //				handbook_data.handbook_data1.push(levelStr);
 //				runeObj = new Object();
 //				runeObj['skill_icon'] = i % 2 > 0 ? "1.tga" : "0.tga";
 //				runeObj['skill_id'] = i;
-//				runeObj['skill_effect'] = "降低敌人50%的移动，持续3秒攻击造成" + 35 * (i+1) + "%的伤害";;
+//				runeObj['skill_effect'] = "Reduces enemy movement by 50% for 3s; attack deals " + 35 * (i+1) + "% damage";;
 //				runeObj['rune_icon'] = i % 2 > 0 ? "0.tga" : "1.tga";
 //				runeObj['rune_id'] = i;
-//				runeObj['rune_class'] = '战士';
-//				runeObj['rune_weapon'] = '剑盾';
-//				runeObj['rune_color'] = "紫色";
-//				runeObj['rune_effect']   = "发动技能时，可将最多" + 9 * (i + 1) + "个敌人, 一直以来，从出生到现在，作为一名战士都渴望拥有一套能大幅提升自己属性的装备，战士中级套装就是为此而存在，它比新手套装的品级要高得多，整个套装的属性加成总共超过1000点力量，对于刚刚出道的战士们，是相当不错的。一直以来，从出生到现在，作为一名战士都渴望拥有一套能大幅提升自己属性的装备，战士中级套装就是为此而存在，它比新手套装的品级要高得多，整个套装的属性加成总共超过1000点力量，对于刚刚出道的战士们，是相当不错的。";//拉到身边，击中后下次攻击该敌人必暴击。";
+//				runeObj['rune_class'] = 'Warrior';
+//				runeObj['rune_weapon'] = 'Sword & Shield';
+//				runeObj['rune_color'] = "Purple";
+//				runeObj['rune_effect']   = "When casting, pulls up to " + 9 * (i + 1) + " enemies... [sample Warrior intermediate set long test text]";// Pulls to your side; next attack against the hit enemy is a guaranteed crit.";
 //				handbook_data.handbook_data0.push(runeObj);
 //			}
 			var runeObj:Object = {};
@@ -736,8 +736,8 @@
 			runeObj['rune_id'] = 0;
 			handbook_data.handbook_data0 = [];
 			handbook_data.handbook_data0[0] = runeObj;
-			handbook_data.handbook_text0 = "将精神之力附着在护身符上，远程攻击目标";
-			handbook_data.handbook_text1 = "可伤害目标灵魂，夺取其能量恢复自身。";
+			handbook_data.handbook_text0 = "Infuses a talisman with spiritual power to attack targets from afar";
+			handbook_data.handbook_text1 = "Damages the target soul and drains its energy to restore yourself.";
 			
 			UCUpdateHandbookInfo(handbook_data);
 		}
@@ -746,8 +746,8 @@
 		{
 			var handbook_data:HandbookData = new HandbookData;
 			handbook_data.handbook_ui_type = handbook_spirit;
-			handbook_data.handbook_text0 = "龙卫心法练气合成";
-			handbook_data.handbook_text1 = "比奇矿洞一层,是比奇矿区的入口，遍布各种初级僵尸怪，当然也有不少值得挑战的小BOSS,越是深入,越能发现不少奇怪的生物，杀死这些怪物，能有不错的收获，特别是灵石，为装备镶嵌灵力强大的宝石，能让你的升级降魔之路增添不少助力，其中，对于一个使用近程武器的战士来说，最为重要的宝石就是力量宝石了。";
+			handbook_data.handbook_text0 = "Dragon Guard Art Qi Crafting";
+			handbook_data.handbook_text1 = "Bichon Mine Level 1 is the entrance to the Bichon mining district, crawling with low-level zombies and several mini-bosses worth challenging. The deeper you venture, the stranger the creatures become. Slaying them yields solid rewards—especially Spirit Stones. Socketing powerful gems into your gear will greatly aid your leveling and demon-slaying journey; for a melee Warrior, the most vital gem is the Strength Gem.";
 			handbook_data.handbook_data0 = new Array();
 			handbook_data.handbook_data1 = new Array();
 			var levelStr:String;
@@ -755,11 +755,11 @@
 			var i:int = 0;
 			for (i = 0; i < 9; ++ i)
 			{
-				levelStr = (i + 1).toString() + "级";
+				levelStr = (i + 1).toString() + " Lv.";
 				handbook_data.handbook_data1.push(levelStr);
 				spiritObj = new Object();
 				spiritObj['spirit_icon'] = i % 2 > 0 ? "0.tga" : "1.tga";
-				spiritObj['spirit_effect']   = "怒气满时，提升" + (7 * (i + 1)) + "%的移动速度";
+				spiritObj['spirit_effect']   = "At full rage, increases " + (7 * (i + 1)) + "% Movement Speed";
 				handbook_data.handbook_data0.push(spiritObj);
 			}
 			UCUpdateHandbookInfo(handbook_data);

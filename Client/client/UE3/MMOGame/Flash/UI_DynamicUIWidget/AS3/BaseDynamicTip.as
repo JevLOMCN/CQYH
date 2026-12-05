@@ -9,7 +9,7 @@
 	import flash.text.TextFormat;
 
 	/**
-	 * 基础Tip 
+	 * Base Tip 
 	 * @author kongxiangwen.robey
 	 * 
 	 */	

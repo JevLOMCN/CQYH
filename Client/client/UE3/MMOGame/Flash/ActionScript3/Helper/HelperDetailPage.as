@@ -44,21 +44,21 @@
 
 		function onLinkOverCallBack(e:TextEventEx):void
 		{
-			var commandParameter:Array = e.text.split(",");//获取event:后面的内容的数组
+			var commandParameter:Array = e.text.split(",");//Get array of values following "event:"
 			ExternalInterface.call( "ASTrace", "ASLinkOverCallBack:" + commandParameter.toString());
 			ExternalInterface.call( "ASLinkOverCallBack", commandParameter);
 		}
 
 		function onLinkOutCallBack(e:TextEventEx):void
 		{
-			var commandParameter:Array = e.text.split(",");//获取event:后面的内容的数组
+			var commandParameter:Array = e.text.split(",");//Get array of values following "event:"
 			ExternalInterface.call( "ASTrace", "ASLinkOutCallBack:" + commandParameter.toString());
 			ExternalInterface.call( "ASLinkOutCallBack", commandParameter);
 		}
 
 		function onLinkCallBack(e:TextEvent):void
 		{
-			var commandParameter:Array = e.text.split(",");//获取event:后面的内容的数组
+			var commandParameter:Array = e.text.split(",");//Get array of values following "event:"
 			ExternalInterface.call( "ASLinkCallBack", commandParameter);
 		}
 
@@ -80,10 +80,10 @@
 
 		public function updateHelperDetailData(detail_data:Object):void
 		{
-			// 帮助标题
+			// Help title
 			//helper_title_tf.htmlText = detail_data.helper_title;
 			
-			// 帮助描述
+			// Help description
 			helper_desc_tf.autoSize = TextFieldAutoSize.LEFT;
 			helper_desc_tf.wordWrap = true;
 			helper_desc_tf.htmlText = detail_data.helper_desc;
@@ -92,11 +92,11 @@
 			var title_heigh = 29;
 			var section_spacing = 10;
 
-			// 任务标题
+			// Quest title
 			//var next_pos:int = helper_title_tf.y + helper_title_tf.height + section_spacing;
 			//next_pos += section_spacing * 2;
 
-			// 任务描述
+			// Quest description
 			//helper_desc_tf.y = next_pos + title_heigh;
 			var next_pos:int = helper_desc_tf.y + helper_desc_tf.height;
 			

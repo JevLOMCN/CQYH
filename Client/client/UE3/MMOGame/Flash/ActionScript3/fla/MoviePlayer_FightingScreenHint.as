@@ -15,10 +15,10 @@
 			super.configUI();
 			
 			ScreenPopUpBoxMsgAOGMc.visible = false;
-			//ScreenPopUpBoxMsgAOGMc.UCSetMsgInfo( 1, "获得技能", "牛逼技能", "0.TGA", "");
-			//ScreenPopUpBoxMsgAOGMc.UCSetMsgInfo( 2, "您已获得了", "主动技能槽解锁", "", "1键");
-			//ScreenPopUpBoxMsgAOGMc.UCSetMsgInfo( 3, "多重箭", "等级升到2级", "0.TGA", "");
-			//ScreenPopUpBoxMsgAOGMc.UCSetMsgInfo( 6, "通关", "XXX副本难度", "", "" );
+			//ScreenPopUpBoxMsgAOGMc.UCSetMsgInfo( 1, "Learned Skill", "Awesome Skill", "0.TGA", "");
+			//ScreenPopUpBoxMsgAOGMc.UCSetMsgInfo( 2, "You have obtained ", "Active Skill Slot Unlocked", "", "Key 1");
+			//ScreenPopUpBoxMsgAOGMc.UCSetMsgInfo( 3, "Multi-Shot", "Reached Level 2", "0.TGA", "");
+			//ScreenPopUpBoxMsgAOGMc.UCSetMsgInfo( 6, "Cleared", "XXX Dungeon Difficulty", "", "" );
 			//trace( "----------------Begin Time:", getTimer() );
 		}				
 	}

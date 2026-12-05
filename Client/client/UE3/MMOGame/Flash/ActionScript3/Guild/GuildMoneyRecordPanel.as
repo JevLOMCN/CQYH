@@ -1,5 +1,5 @@
 ﻿//
-// 家族资金记录
+// Guild Funds Log
 //
 package ActionScript3.Guild
 {

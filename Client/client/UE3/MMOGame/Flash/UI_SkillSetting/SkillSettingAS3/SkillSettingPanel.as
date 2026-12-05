@@ -37,9 +37,9 @@
 			
 			//
 			RestAllSkillBtn.addEventListener( MouseEvent.CLICK, RestAllSkills );
-			//RestAllSkillBtn.textField.text = "重置";
+			//RestAllSkillBtn.textField.text = "Reset";
 			OpenSkillTreeBtn.addEventListener( MouseEvent.CLICK, OpenSkillTree );
-			//OpenSkillTreeBtn.label = "技能总览";
+			//OpenSkillTreeBtn.label = "Skill Overview";
 			CheckSkillBtn.addEventListener( MouseEvent.CLICK, CheckSkill );
 			
 			Skill0.SettingBtnType = 0;
@@ -51,20 +51,20 @@
 			
 			/*
 			//test
-			Skill0.SetSkill( true, false, "试验技能1", 1, "", 10003 );
+			Skill0.SetSkill( true, false, "Trial Skill 1", 1, "", 10003 );
 			//
-			Skill1.SetSkill( true, false, "试验技能2", 2, "", 10004 );
-			Skill1.SetSkillRune( true, "符文技能2", 3, 1 );
+			Skill1.SetSkill( true, false, "Trial Skill 2", 2, "", 10004 );
+			Skill1.SetSkillRune( true, "Rune Skill 2", 3, 1 );
 			Skill1.ActiveAutoSetBtn( true );
 			Skill1.ActiveFastMakeEquipRune( true );
 			//
-			Skill2.SetSkill( true, true, "试验技能3", 3, "", 10005 );
+			Skill2.SetSkill( true, true, "Trial Skill 3", 3, "", 10005 );
 			//
-			Skill3.SetSkill( false, true, "试验技能4", 4, "", 10006 );
+			Skill3.SetSkill( false, true, "Trial Skill 4", 4, "", 10006 );
 			//
-			Skill4.SetSkill( false, true, "试验技能5", 5, "", 10007 );
+			Skill4.SetSkill( false, true, "Trial Skill 5", 5, "", 10007 );
 			//
-			Skill5.SetSkill( false, true, "试验技能6", 6, "", 10008 );
+			Skill5.SetSkill( false, true, "Trial Skill 6", 6, "", 10008 );
 			*/
 		}
 		

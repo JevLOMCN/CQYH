@@ -46,10 +46,10 @@
 		public var nextpage_btn_mc:Button;
 		public var page_txt_mc:TextField;
 		
-		//树节点类型
-		public const SUBNODE:int = 0;                                   	//子节点
-		public const PARENTNODE_EX:int = 1;							//可展开的父节点
-		public const PARENTNODE:int = 2;								//不可展开的父节点
+		//Tree node type
+		public const SUBNODE:int = 0;                                   	//Child node
+		public const PARENTNODE_EX:int = 1;							//Expandable parent node
+		public const PARENTNODE:int = 2;								//Non-expandable parent node
 		
 		public function SearchPanel()
 		{
@@ -71,7 +71,7 @@
 				fbnMarkData.type = SUBNODE;
 				fbnMarkData.deepth =1;
 				fbnMarkData.visible = true;
-				fbnMarkData.label = "副本名字" + idx;
+				fbnMarkData.label = "Dungeon Name" + idx;
 				
 				itemsData.push(fbnMarkData);
 			}
@@ -96,9 +96,9 @@
 			{
 				var data:UTListItemData = new UTListItemData;
 				data.iconName = "" ;
-				data.equipName = "屠龙刀" + index;
+				data.equipName = "Dragon Slayer Blade" + index;
 				data.level = index.toString() ;
-				data.signer = "张无忌" + index;
+				data.signer = "Zhang Wuji" + index;
 				data.all = (3000 + index).toString();
 				data.leftTime = "2013-12-" + index;
 				searchItemData.push(data);
@@ -117,33 +117,33 @@
 			if(null != job_DropdownMenu_mc)
 			{
 				job_DropdownMenu_mc.addEventListener(ListEvent.INDEX_CHANGE, OnJobChange);
-				var jobData:Array = ["全部",  "战士", "刺客", "法师","弓手"];
+				var jobData:Array = ["All",  "Warrior", "Assassin", "Mage","Archer"];
 				UpdateJobData(jobData);
 			}
 			
 			if(null != quality_DropdownMenu_mc)
 			{
 				quality_DropdownMenu_mc.addEventListener(ListEvent.INDEX_CHANGE, OnQualityChange);
-				var qualityData:Array = ["全部",  "普通", "精通", "稀有","史诗", "传承"];
+				var qualityData:Array = ["All",  "Common", "Masterwork", "Rare","Epic", "Heirloom"];
 				UpdateQualityData(qualityData);
 			}
 			
 			if(null != canuse_checkbtn_mc)
 			{
-				canuse_checkbtn_mc.label = "可用装备";
+				canuse_checkbtn_mc.label = "Usable Gear";
 				canuse_checkbtn_mc.selected = false;
 				canuse_checkbtn_mc.addEventListener(MouseEvent.CLICK, OnCanUse);
 			}
 			
 			if(null != search_btn_mc)
 			{
-				search_btn_mc.label = "搜索";
+				search_btn_mc.label = "Search";
 				search_btn_mc.addEventListener(MouseEvent.CLICK, OnSearch);
 			}
 			
 			if(null != reset_btn_mc)
 			{
-				reset_btn_mc.label = "重置";
+				reset_btn_mc.label = "Reset";
 				reset_btn_mc.addEventListener(MouseEvent.CLICK, OnReset);
 			}
 			
@@ -154,7 +154,7 @@
 			
 			if(null != bid_btn_mc)
 			{
-				bid_btn_mc.label = "竞标";
+				bid_btn_mc.label = "Bid";
 				bid_btn_mc.addEventListener(MouseEvent.CLICK, OnBid);
 			}
 			
@@ -165,31 +165,31 @@
 			
 			if(null != equipname_btn_mc)
 			{
-				equipname_btn_mc.label = "装备名字";
+				equipname_btn_mc.label = "Gear Name";
 				equipname_btn_mc.addEventListener(MouseEvent.CLICK, OnEqiupNameSort);
 			}
 			
 			if(null != level_btn_mc)
 			{
-				level_btn_mc.label = "等级";
+				level_btn_mc.label = "Level";
 				level_btn_mc.addEventListener(MouseEvent.CLICK, OnLevelSort);
 			}
 			
 			if(null != signer_btn_mc)
 			{
-				signer_btn_mc.label = "签名人";
+				signer_btn_mc.label = "Signer";
 				signer_btn_mc.addEventListener(MouseEvent.CLICK, OnSignerSort);
 			}
 			
 			if(null != price_btn_mc)
 			{
-				price_btn_mc.label = "当前价格";
+				price_btn_mc.label = "Current Price";
 				price_btn_mc.addEventListener(MouseEvent.CLICK, OnPriceSort);
 			}
 			
 			if(null != lefttime_btn_mc)
 			{
-				lefttime_btn_mc.label = "剩余时间";
+				lefttime_btn_mc.label = "Time Left";
 				lefttime_btn_mc.addEventListener(MouseEvent.CLICK, OnLeftTimeSort);
 			}
 			

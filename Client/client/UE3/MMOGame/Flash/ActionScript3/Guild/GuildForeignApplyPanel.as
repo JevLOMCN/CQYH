@@ -1,5 +1,5 @@
 ﻿//
-// 家族申请（结盟/敌对）
+// Guild Request (Alliance/Hostility)
 //
 package ActionScript3.Guild
 {
@@ -29,7 +29,7 @@ package ActionScript3.Guild
 		override protected function configUI():void
 		{
 			super.configUI();
-			guild_apply_time_mc.dataProvider = new DataProvider(["1天","3天","7天","30天"]);
+			guild_apply_time_mc.dataProvider = new DataProvider(["1 Day","3 Days","7 Days","30 Days"]);
 			guild_apply_time_mc.addEventListener(Event.CHANGE,onChangeSelect);
 			guild_apply_time_mc.selectedIndex = 0;
 			guild_apply_money_tf.htmlText = "";
@@ -40,7 +40,7 @@ package ActionScript3.Guild
 		{
 			txt_name.textField.maxChars=12;
 			updateTextFormat(true);
-			txt_name.defaultText="(最多8个中文)";
+			txt_name.defaultText="(Max 8 chars)";
 		}
 		
 		public function setApplyType(type:int):void
@@ -48,17 +48,17 @@ package ActionScript3.Guild
 			guild_apply_type = type;
 			if ((guild_apply_type == c_guild_apply_ally))
 			{
-				this.SetWindowTitle("申请结盟");
-		        guild_apply_name_cap_tf.text = "结盟公会名称";
-		        guild_apply_time_cap_tf.text = "结盟时间";
-		        guild_apply_money_cap_tf.text = "结盟费用";
+				this.SetWindowTitle("Request Alliance");
+		        guild_apply_name_cap_tf.text = "Allied Guild Name";
+		        guild_apply_time_cap_tf.text = "Alliance Duration";
+		        guild_apply_money_cap_tf.text = "Alliance Cost";
 			}
 			else
 			{
-				this.SetWindowTitle("申请敌对");
-		        guild_apply_name_cap_tf.text = "敌对公会名称";
-		        guild_apply_time_cap_tf.text = "敌对时间";
-		        guild_apply_money_cap_tf.text = "敌对费用";
+				this.SetWindowTitle("Declare Hostility");
+		        guild_apply_name_cap_tf.text = "Hostile Guild Name";
+		        guild_apply_time_cap_tf.text = "Hostility Duration";
+		        guild_apply_money_cap_tf.text = "Hostility Cost";
 			}
 			guild_apply_time_mc.selectedIndex = 0;
 			guild_apply_money_tf.htmlText = "";

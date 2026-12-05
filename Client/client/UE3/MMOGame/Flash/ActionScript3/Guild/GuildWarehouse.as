@@ -73,7 +73,7 @@
 				
 			if(LogButton)
 			{
-				LogButton.label = "仓库信息";
+				LogButton.label = "Storage Info";
 				LogButton.addEventListener( MouseEvent.CLICK , clickLogButton  );
 			}
 
@@ -82,7 +82,7 @@
 				var logBg = log.getChildByName("MyWindowsFrame_mc") as MovieClip;
 				if( logBg )
 				{
-					logBg.tF_windowTitle.text="仓库信息";
+					logBg.tF_windowTitle.text="Storage Info";
 					LogClose = logBg.getChildByName("btn_close");
 				}
 				

@@ -156,7 +156,7 @@ package ActionScript3.Achievement
 		
 		function showTips(e:Event)
 		{
-			ExternalInterface.call("ASShowTips_PlainText_WithString", this, "成就点数");
+			ExternalInterface.call("ASShowTips_PlainText_WithString", this, "Achievement Points");
 		}
 		
 		public function onItemRollOut(e:Event)
@@ -171,7 +171,7 @@ package ActionScript3.Achievement
 		
 		private function onShowTraceTips(evt:MouseEvent):void
 		{
-			ExternalInterface.call("ASShowTips_PlainText_WithString", this, "成就追踪");
+			ExternalInterface.call("ASShowTips_PlainText_WithString", this, "Track Achievement");
 		}
 		
 		public function onBtClickDetail():void
@@ -182,7 +182,7 @@ package ActionScript3.Achievement
 		
 		public function updateListLayout(resetPosition:Boolean):void
 		{
-			// 刷新列表布局
+			// Refresh list layout
 			var list_panel:AchievementList = achievement_item_parent as AchievementList;
 			list_panel.updateListLayout(achievement_item_data.achievement_id, resetPosition);
 		}
@@ -439,7 +439,7 @@ package ActionScript3.Achievement
 			{
 				return;
 			}
-			// 细节
+			// Details
 			if (data.achievement_detail == 1)
 			{
 				achievement_condition_0_mc.label = data.achievement_condition_name0;
@@ -464,7 +464,7 @@ package ActionScript3.Achievement
 				achievement_progress_mc.setProgressPercent(percent);
 			}
 			
-			// 奖励
+			// Reward
 			achievement_reward_title_tf.text = String("");
 			achievement_reward_exp_tf.text = String("");
 			if (data.achievement_reward_type == 1)

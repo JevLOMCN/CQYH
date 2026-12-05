@@ -46,7 +46,7 @@
 		
 		public function InitObject(Obj0:MovieClip,Obj1:MovieClip,Obj2:MovieClip,Obj3:MovieClip,Obj4:MovieClip,Obj5:MovieClip):void
 		{
-			//设计原图格局
+			//Original design layout
 			Object0=Obj0;
 			Object1=Obj1;
 			Object2=Obj2;

@@ -1,5 +1,5 @@
 ﻿//
-// 家族解散
+// Disband Guild
 //
 package ActionScript3.Guild
 {
@@ -15,7 +15,7 @@ package ActionScript3.Guild
 		override protected function configUI():void
 		{
 			super.configUI();
-			this.SetWindowTitle("主动解散");
+			this.SetWindowTitle("Disband Guild");
 			guild_dissolve_input_mc.textField.maxChars=2;
 		}
 		

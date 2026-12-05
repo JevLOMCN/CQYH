@@ -50,7 +50,7 @@
 		public var HintMarkSelf:Boolean=true;
 		public var HideSkillEffect_CameraShake:Boolean=true;
 		
-		public var taskModeType:int=0;//任务模式类型
+		public var taskModeType:int=0;// Quest mode type
 
 	}
 	

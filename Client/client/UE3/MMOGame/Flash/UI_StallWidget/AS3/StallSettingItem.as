@@ -53,7 +53,7 @@ package UI_StallWidget.AS3
 		
 		override public function set selected(value:Boolean):void
 		{
-			//super.selected = value;	// 这行代码会导致选中后显示不对
+			//super.selected = value;	// This line causes incorrect display after selection
 //			if(_select_border==null)
 //			{
 //				_select_border = (getChildByName("_select_border") as MovieClip);

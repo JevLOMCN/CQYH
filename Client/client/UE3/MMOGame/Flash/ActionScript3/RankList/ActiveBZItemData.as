@@ -2,7 +2,7 @@
 	
 	public class ActiveBZItemData extends BaseRankItemData {
 
-		public var num:int;//第几层
+		public var num:int;//Layer/Floor number
 
 	}
 	

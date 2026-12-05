@@ -16,29 +16,29 @@
 		public var MakeEnhanceSuccessAnim_mc:MovieClip;
 		//
 		public var MakeEnhanceItem_mc:MyItemSlot;
-		//所需材料Icon
+		// Required material icon
 		public var MakeEnhanceMatCsm_mc1:MyItemSlotShow;
 		public var MakeEnhanceMatCsm_mc2:MyItemSlotShow;
 		public var MakeEnhanceMatCsm_mc3:MyItemSlotShow;
-		//强化费
+		// Enhancement fee
 		public var MakeEnhanceMnyType_mc:MovieClip;
 		public var MakeEnhanceMnyCsm_tf:TextField;
-		//当前强化等级
+		// Current enhancement level
 		public var MakeEnhanceCurDgr_tf:TextField;
-		//最大强化等级
+		// Max enhancement level
 		public var MakeEnhanceMaxDgr_tf:TextField;
-		//强化按钮
+		// Enhance button
 		public var MakeEnhance_btn:Button;
-		//取消
+		// Cancel
 		public var ExitEnhance_btn:Button;
-		//当前强化装备属性
+		// Current enhanced gear attributes
 		public var CurEnhanceProp_tf0:TextField;
 		//public var CurEnhancePropValue_tf0:TextField;
 		public var CurEnhanceProp_tf1:TextField;
 		//public var CurEnhancePropValue_tf1:TextField;
 		public var CurEnhanceProp_tf2:TextField;
 		//public var CurEnhancePropValue_tf2:TextField;
-		//下一级强化装备属性
+		// Next level enhanced gear attributes
 		public var MakeEnhanceProp_tf0:TextField;
 		//public var MakeEnhancePropValue_tf0:TextField;
 		public var MakeEnhanceProp_tf1:TextField;

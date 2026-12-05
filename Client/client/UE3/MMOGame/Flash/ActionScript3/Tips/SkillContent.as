@@ -28,7 +28,7 @@
 			return y + height;
 		}
 		
-		//设置铭文数据
+		//Set inscription data
 		public function setSkillData(skillIconType:String,skillName:String,  skillDec:String):void
 		{
 			clear();

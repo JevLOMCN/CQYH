@@ -276,7 +276,7 @@
 				}
 				else
 				{
-					// 可以直接接取/完成的任务
+					// Quests that can be accepted/completed directly
 					quest_share_bt_mc.visible = true;
 					quest_abort_bt_mc.visible = true;
 					
@@ -321,7 +321,7 @@
 				quest_data.quest_id = i;
 				quest_data.quest_is_compassable = (i % 3) == 0;
 				quest_data.quest_type = QuestData.quest_type_trunk;
-				quest_data.quest_caption = "【主线】Trunk Quest" + i;
+				quest_data.quest_caption = "[Main] Trunk Quest" + i;
 				quest_data.quest_can_abort = i % 2 == 0;
 				quest_data.quest_can_share = i % 3 == 0;
 								quest_data.quest_is_traceable=true;
@@ -342,7 +342,7 @@
 				quest_data.quest_item_type = QuestData.quest_item_type_item;
 				quest_data.quest_id = i;
 				quest_data.quest_type = QuestData.quest_type_branch;
-				quest_data.quest_caption = "【支线】Branch Quest" + i;
+				quest_data.quest_caption = "[Side] Branch Quest" + i;
 								quest_data.quest_is_traceable=true;
 				quest_data.quest_is_traced=true;
 				itemsData.push(quest_data);
@@ -361,7 +361,7 @@
 				quest_data.quest_item_type = QuestData.quest_item_type_item;
 				quest_data.quest_id = i;
 				quest_data.quest_type = QuestData.quest_type_daily;
-				quest_data.quest_caption = "【活动】Daily Quest" + i;
+				quest_data.quest_caption = "[Event] Daily Quest" + i;
 				quest_data.quest_is_traceable=true;
 				quest_data.quest_is_traced=true;
 				itemsData.push(quest_data);
@@ -374,8 +374,8 @@
 			
 			testDetailData.quest_id = 888;
 			testDetailData.quest_type = 2;
-			testDetailData.quest_caption = "任务标题";
-			testDetailData.quest_conditions_caption = "任务目标";
+			testDetailData.quest_caption = "Quest Title";
+			testDetailData.quest_conditions_caption = "Quest Objective";
 			testDetailData.quest_conditions = new Array;
 			for(var k:int = 0; k < 8; ++k)
 			{
@@ -384,13 +384,13 @@
 			
 			testDetailData.quest_targets = null;
 			
-			testDetailData.quest_desc_caption = "任务描述";
-			testDetailData.quest_desc = "quest_desc<u>underline</u><a href='event:123,12,3.15,4.24,7.2'>伏地魔伏地魔</a>伏地魔伏地魔伏地魔伏地魔伏地魔伏地魔伏地魔伏地魔伏地魔伏地魔伏地魔伏地魔伏地魔伏地魔伏地魔伏地魔伏地魔伏地魔伏地魔伏地魔伏地魔伏地魔伏地魔伏地魔伏地魔伏地魔伏地魔伏地魔伏地魔伏地魔伏地魔伏地魔\n这是测试";
+			testDetailData.quest_desc_caption = "Quest Description";
+			testDetailData.quest_desc = "quest_desc<u>underline</u><a href='event:123,12,3.15,4.24,7.2'>Voldemort</a> test placeholder text repeated\nThis is a test";
 			//<img src='img_SysTitleText_warehouse'>
-			testDetailData.quest_submit_caption = "交付NPC";
-			testDetailData.quest_submit = "完成后找<u><a href='event:,2,6009,2'>村长</a></u>谈话";
+			testDetailData.quest_submit_caption = "Turn-in NPC";
+			testDetailData.quest_submit = "Talk to the <u><a href='event:,2,6009,2'>Village Chief</a></u> when complete";
 			
-			testDetailData.quest_award_caption = "任务奖励";
+			testDetailData.quest_award_caption = "Quest Rewards";
 			testDetailData.quest_awards = new Array;
 			
 			var n:int;
@@ -405,7 +405,7 @@
 				testDetailData.quest_awards.push(iconDat);
 			}
 			
-			testDetailData.quest_award_select_caption = "您还可以选择一个奖励";
+			testDetailData.quest_award_select_caption = "You may also choose one reward";
 			testDetailData.quest_award_select = new Array;
 			for(n = 0; n < 4; ++n)
 			{
@@ -416,10 +416,10 @@
 				testDetailData.quest_award_select.push(iconDat);
 			}
 			
-			testDetailData.quest_award_money_caption = "奖励很长的很长的金钱：";
+			testDetailData.quest_award_money_caption = "Reward Gold (very long): ";
 			testDetailData.quest_award_money ="169530";
 			
-			testDetailData.quest_award_exp_caption = "奖励经验值:";
+			testDetailData.quest_award_exp_caption = "Reward EXP:";
 			testDetailData.quest_award_exp = 169530;				
 			
 			this.UCUpdateQuestDetailData(testDetailData);

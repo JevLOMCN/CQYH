@@ -28,7 +28,7 @@
 				var Item:Button = this.getChildByName("PlayerAnswer"+i) as Button;
 				if( Item )
 				{
-					Item.itemid = i; //这个似乎无所谓……值是特殊的
+					Item.itemid = i; //This seems not to matter... the value is special
 					addEventListener( "click",clickAnswer );
 				}
 			}
@@ -63,7 +63,7 @@
 		function onLinkCallBack(e:TextEvent)
 		{
 			trace("-----------onLinkCallBack");
-			var commandParameter:Array = e.text.split(","); //获取event:后面的内容的数组
+			var commandParameter:Array = e.text.split(","); //Get array of values following "event:"
 			ExternalInterface.call( "ASLinkCallBack", commandParameter);
 		}
 

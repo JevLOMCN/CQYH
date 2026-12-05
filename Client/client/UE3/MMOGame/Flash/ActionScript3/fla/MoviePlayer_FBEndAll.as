@@ -23,7 +23,7 @@
 			//test
 			FBAwards_mc.visible = false;
 			for( var i:int = 1; i <= 8; ++i ){
-				FBSummary_mc.SetFBAchievement( i, "副本评价点"+i, "评价点描述"+i, i%4 );
+				FBSummary_mc.SetFBAchievement( i, "Dungeon Rating Points"+i, "Rating point description"+i, i%4 );
 			}
 			*/
 		}

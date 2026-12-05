@@ -303,7 +303,7 @@
 				var listItem:ActiveDetailSkillsListItemData = new ActiveDetailSkillsListItemData ;
 				//
 
-				listItem.SkillName = "测试符文技能"+itemIdx
+				listItem.SkillName = "Test Rune Skill"+itemIdx
 				listItem.SkillID = itemIdx + 1000
 				listItem.SkillIconName = "";
 				++itemIdx;

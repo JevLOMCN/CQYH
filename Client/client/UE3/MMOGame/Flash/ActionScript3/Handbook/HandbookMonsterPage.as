@@ -154,7 +154,7 @@ package ActionScript3.Handbook
 					detail_mc.drop_list_mc.visible = false;
 				}
 				
-				// 临时处理, 只有boss显示按钮
+				// Temporary workaround: only show button for bosses
 				btn_goto_map.visible = false;
 				if (handbook_data.handbook_type == 3)
 				{

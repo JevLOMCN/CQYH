@@ -223,7 +223,7 @@
 				//Skillbar_mc.SkillBarSwitch_mc.addEventListener("click",arrow2);
 				//Skillbar_mc.MenuSlot0_mc.addEventListener("click",arrow1);
 				Skillbar_mc.x= 0;
-				//留底的有5pixel  全部干掉
+				//Remove the 5-pixel bottom padding completely
 				//Skillbar_mc.y= this.y-Skillbar_mc.height+5;
 			}
 			if( Combo_mc )
@@ -361,7 +361,7 @@
 			stage.scaleMode="exactFit";
 
 			this.addEventListener( Event.ENTER_FRAME ,UpdateFrame );
-			//this.addEventListener( MouseEvent.MOUSE_MOVE ,OnMouseMove ); mousemove必须在控件之上
+			//this.addEventListener( MouseEvent.MOUSE_MOVE ,OnMouseMove ); mousemove must be on the control
 
 			//PackagePanel_mc.itemslot_11_mc.ItemButton_mc.addEventListener("click",this,"PressItem");
 			initStage();
@@ -395,7 +395,7 @@
 		//	Hint_mc._visible = true;
 		//	Hint_mc.gotoAndStop("FinAttack");
 		//	Hint_mc.HintLabel_mc.gotoAndPlay(1);
-			//_root.ChatPanel_mc.InputBlock_mc.TextInput_mc.AddItemText("如意金箍棒",11);
+			//_root.ChatPanel_mc.InputBlock_mc.TextInput_mc.AddItemText("Ruyi Jingu Bang",11);
 			//ActiveChatBox(true);
 			//trace( mouse_mc.getDepth());
 
@@ -601,12 +601,12 @@ function ShotText( sText,colorFont,colorfilter, Posx,Posy,TextSize,speedx,speedy
 	
 	/*root.createTextField("HP_txt"+TextList.length,root.getNextHighestDepth(),Posx,Posy,200,50);
 
-	//注意！一个层只能有一个
+	//Note! Only one instance per layer is allowed
 	
 	var HP_txt = root["HP_txt"+TextList.length];
 	
 	HP_txt.multiline = false;
-	HP_txt.wordWrap = false;//自动换行
+	HP_txt.wordWrap = false;//Word wrap
 	HP_txt.border = false;
 	HP_txt.embedFonts = true;	
 	HP_txt.type = "dynamic";
@@ -665,19 +665,19 @@ function ShotText( sText,colorFont,colorfilter, Posx,Posy,TextSize,speedx,speedy
 			}
 		}
 
-//处理右键响应
+//Handle right-click response
 /*_global.gfxExtensions = true;
 var mouseHandle:Object = {};
 mouseHandle.onMouseDown = function ( button:Number,targetPath:String,mouseIdx:Number,x:Number,y:Number,dblclick:Boolean)
 {
 	
-	if( button == 2)//右键
+	if( button == 2)//Right-click
 	{
 		
 		//trace("bb");
 		var  dropDir = mouse_mc._droptarget;
 		
-		var  dropItem:MyItemSlot = MyItemSlot( eval(dropDir));//判断鼠标下的是否是myitemslot
+		var  dropItem:MyItemSlot = MyItemSlot( eval(dropDir));//Check if the object under the mouse is a MyItemSlot
 		if( dropItem == null)
 		{
 			dropItem = MyItemSlot( eval(dropDir)._parent._parent);
@@ -766,7 +766,7 @@ function UpdateFrame()
 	}
 	else if(  mouse_mc.dropTarget != null && !bMouseOnUI && mouse_mc.dropTarget.visible )
 	{
-		UC = GetLastTopUIComponent( mouse_mc.dropTarget ); //这个检测有点耗啊
+		UC = GetLastTopUIComponent( mouse_mc.dropTarget ); //This check is a bit expensive
 		if( UC != null && UC.MaskUI )
 		{
 			bMouseOnUI = true;
@@ -813,13 +813,13 @@ function UpdateFrame()
 */
 }
 
-public function ChangeTips() //最好别用这个
+public function ChangeTips() //Better not to use this
 {
 	UpdateTips();
 	tooltips_mc.visible = true;
 }
 
-function UpdateTips()//最好别用这个
+function UpdateTips()//Better not to use this
 {
 	tooltips_mc.x = root.mouseX - 1;
 	tooltips_mc.x = Math.max( 0,tooltips_mc.x);

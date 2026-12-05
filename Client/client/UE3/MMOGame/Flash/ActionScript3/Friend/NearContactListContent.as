@@ -7,7 +7,7 @@
 		{
 			super.configUI();
 			//test
-			//var data:Object = { name:"最近联系人",lv:20,classTxt:"ass",location:"?",sign:"hehe",roleId:11,stats:1,iconPath:""};
+			//var data:Object = { name:"Recent Contacts",lv:20,classTxt:"ass",location:"?",sign:"hehe",roleId:11,stats:1,iconPath:""};
 			//SetNearListData( [data,data,data,data,data,data] );
 			//addEventListener( SliderEvent.VALUE_CHANGE , ScrollChangeHandler );
 		}
@@ -52,7 +52,7 @@
 					Item.name = "nearContactListRender" + Lenth;
 					Item.itemid = Lenth;
 
-					Item.itemdataid = NearGroupConst;//这个值右键菜单要用，区别好友groupid
+					Item.itemdataid = NearGroupConst;//Used by context menu to distinguish friend groupId
 					Item.addEventListener( MouseEvent.CLICK , ClickFriendItem ); //ClickNearContactItem
 					Item.addEventListener( MouseEvent.DOUBLE_CLICK , DClickNearContactItem );
 					Item.doubleClickEnabled = true;

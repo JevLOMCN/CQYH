@@ -59,7 +59,7 @@
 		{
 			ShowMode = ConfigConstants.PANEL_SHOW_MODE_BC;
 			super.configUI();
-			SetWindowTitle("装备重铸");
+			SetWindowTitle("Equipment Reforge");
 			equipPart_weapon_btn.addEventListener(ButtonEvent.CLICK, onSelectEquipPart);
 			equipPart_helmet_btn.addEventListener(ButtonEvent.CLICK, onSelectEquipPart);
 			equipPart_coat_btn.addEventListener(ButtonEvent.CLICK, onSelectEquipPart);
@@ -209,7 +209,7 @@
 			{
 				_resultSlotData = new ItemSlotData();
 				_resultSlotData.iconName = "0.tga";
-				UCEquipRemakeResult({itemSlotData:_resultSlotData, itemName:"装备" + _equipIdx});
+				UCEquipRemakeResult({itemSlotData:_resultSlotData, itemName:"Equipment" + _equipIdx});
 			}
 		}
 		

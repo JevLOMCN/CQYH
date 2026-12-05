@@ -54,7 +54,7 @@
 		{
 			checkBox.selected=dat.isSelect;
 			txt_num.text=dat.num.toString();
-			id=dat.id;//绑定道具id
+			id=dat.id;// Bound item ID
 		}
 		override public function updateMenuData(dat:Array):void
 		{
@@ -86,11 +86,11 @@
 		{
 			if(bl)
 			{
-				txt_dec.text="MP低于";
+				txt_dec.text="MP below";
 			}
 			else
 			{
-				txt_dec.text="HP低于";
+				txt_dec.text="HP below";
 			}
 		}
 	}

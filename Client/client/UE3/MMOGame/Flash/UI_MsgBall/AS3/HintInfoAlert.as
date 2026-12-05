@@ -23,7 +23,7 @@
 			msgNumBg.mouseEnabled=false;
 		}
 		
-		//重写宽度，这样每帧的图片宽高不一致的问题将解决
+		//Override width to fix mismatched frame image dimensions
 		override public function setActualSize(newWidth:Number, newHeight:Number):void {
 				if (super.width != newWidth || _width != newWidth) {
 					super.width = _width = newWidth;

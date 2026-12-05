@@ -9,11 +9,11 @@
 		override protected function configUI():void
 		{
 			super.configUI();
-            (tabTitle.getChildByName("tf_dec") as TextField).text="总战力值";
+            (tabTitle.getChildByName("tf_dec") as TextField).text="Total CP";
 		}
 		
 		override public function clear():void
-		{//还原数据
+		{//Restore data
 		    category0_btn_mc.selected=true;
 			super.clear();
 		}

@@ -1,7 +1,7 @@
 ﻿package UI_GoldStore.AS
 {
 	/**
-	 * 客户端下发的数据是以点券为单位的，UI界面显示又以元宝或者RMB为单位进行显示，100点券 = 1 元宝 
+	 * Data from client is in Points; UI displays in Ingots or RMB (100 Points = 1 Ingot) 
 	 * @author wangpenghe.phil
 	 * 
 	 */	
@@ -17,8 +17,8 @@
 		public static const EXCHANGE_TYPE_BUY:int  = 1;
 		public static const EXCHANGE_TYPE_SELL:int = 2;
 		
-		public static const MONEY_UNIT_HUNDERD_MILLION:String = "亿";
-		public static const MONEY_UNIT:String = "万";
+		public static const MONEY_UNIT_HUNDERD_MILLION:String = "00M";
+		public static const MONEY_UNIT:String = "0k";
 		
 		private static const HUNDRED_MILLION:int = 100000000;
 		private static const TEN_THOUSAND:int    = 10000;
@@ -43,7 +43,7 @@
 			return 	formatValue.toFixed(2);
 		}
 		
-		//不能截断，因为存在String“6.6”转换成 Number = 6.59999999的情况，此时需要四舍五入取整
+		//Do not truncate: String "6.6" can convert to Number 6.59999999, so round to nearest integer
 		public static function goldToCoupon(goldValue:Number):int
 		{
 			return Math.round(goldValue * GOLD_TO_COUPON_RATE);
@@ -74,11 +74,11 @@
 			{
 				if(moneyType == MONEY_TYPE_GOLD)
 				{
-					res += couponToGold(goldToCoupon(num % TEN_THOUSAND), false);//小数%运算后需要重新格式化数据
+					res += couponToGold(goldToCoupon(num % TEN_THOUSAND), false);//Reformat data after floating-point modulo operation
 				}
 				else if(moneyType == MONEY_TYPE_RMB)
 				{
-					res += couponToCash(cashToCoupon(num % TEN_THOUSAND), false);//小数%运算后需要重新格式化数据
+					res += couponToCash(cashToCoupon(num % TEN_THOUSAND), false);//Reformat data after floating-point modulo operation
 				}
 				else
 				{

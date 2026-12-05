@@ -70,7 +70,7 @@
 			var item:ActivityTeamMemberItem = null;
 			if(type == 0)
 			{
-				//活动
+				// Event
 				for(i = 0; i < 5; ++i)
 				{
 					item = getChildByName("member_item" + i) as ActivityTeamMemberItem;
@@ -89,7 +89,7 @@
 			}
 			else
 			{
-				//副本
+				// Dungeon
 				for(i = 0; i < 5; ++i)
 				{
 					item = getChildByName("member_item" + i) as ActivityTeamMemberItem;

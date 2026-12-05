@@ -1,5 +1,5 @@
 ﻿//
-// 家族查找
+// Find Guild
 //
 package ActionScript3.Guild
 {
@@ -83,9 +83,9 @@ package ActionScript3.Guild
 			var i:int=0;
 			for(i=0;i<20;i++){
 				obj={};
-				obj.member_name="金戒指"+i;
+				obj.member_name="Gold Ring"+i;
 				obj.member_level=i;
-				obj.member_job="法师";
+				obj.member_job="Mage";
 				obj.member_kill_count=i;
 				obj.member_dead_times=i;
 				obj.member_achieve=i;

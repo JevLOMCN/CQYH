@@ -62,22 +62,22 @@
 			{
 				case 0:
 				{
-					(tabTitle.getChildByName("tf_foods") as TextField).text="粮食储备";
+					(tabTitle.getChildByName("tf_foods") as TextField).text="Food Reserve";
 					break;
 				}
 				case 1:
 				{
-					(tabTitle.getChildByName("tf_foods") as TextField).text="木材储备";
+					(tabTitle.getChildByName("tf_foods") as TextField).text="Wood Reserve";
 					break;
 				}
 				case 2:
 				{
-					(tabTitle.getChildByName("tf_foods") as TextField).text="石料储备";
+					(tabTitle.getChildByName("tf_foods") as TextField).text="Stone Reserve";
 					break;
 				}
 				case 3:
 				{
-					(tabTitle.getChildByName("tf_foods") as TextField).text="铁矿储备";
+					(tabTitle.getChildByName("tf_foods") as TextField).text="Iron Ore Reserve";
 					break;
 				}
 			}

@@ -44,7 +44,7 @@
 			var itemsData:Array = new Array();
 			for (var i:int = 1; i < 28; i++)
 			{
-				itemsData.push({label:"货币名字 " + i, index:i ,type:0, deepth:0, visible:true, WeeklyMoney:i, WeeklyMoneyLimit:100, Money:i, MoneyTypeString:"E_MONEYTYPE_BF", Tips1:"Tips1", Tips2:"Tips2" });
+				itemsData.push({label:"Currency Name " + i, index:i ,type:0, deepth:0, visible:true, WeeklyMoney:i, WeeklyMoneyLimit:100, Money:i, MoneyTypeString:"E_MONEYTYPE_BF", Tips1:"Tips1", Tips2:"Tips2" });
 			}
 
 			updateMoneyData(itemsData);

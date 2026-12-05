@@ -35,7 +35,7 @@ package ActionScript3.Friend
 			this.addEventListener(MouseEvent.ROLL_OUT,outHandler);
 			tabclose0.addEventListener(MouseEvent.CLICK, OnCloseChatWindow);
 			
-			// 这里一定要注意设置回调处理函数
+			// Be sure to set the callback handler here
 			setUpdateDataCallBack( updateData );
 			visible = false;
 		}

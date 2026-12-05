@@ -9,7 +9,7 @@
 		{
 			super.configUI();
 			
-			tF_title.text = "测试测试";
+			tF_title.text = "Test Test";
 			tF_title.x = ( width - tF_title.width ) / 2;
 			//trace( "FBSummaryProgressBar:  "+castbar_mc.fill_mc.width );
 			

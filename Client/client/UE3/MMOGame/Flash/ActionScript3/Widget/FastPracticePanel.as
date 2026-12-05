@@ -84,7 +84,7 @@
 			}
 			else
 			{
-				// 1为心练 2为魂练
+				// 1: Mind training, 2: Soul training
 				ExternalInterface.call("ASStopPracticeAndClose",NowActiveId,2 );
 			}
 		}
@@ -108,13 +108,13 @@
 			ExternalInterface.call("ASStopPractice",NowActiveId );
 		}
 		
-		//魂练既然开始传入 则一定开始
+		//Once soul training input starts, it must begin
 		public function SetFastPracticeData( inActiveId:int, inPrecent:int )
 		{
 			trace("SetFastPracticeData() ActiveId:" , inActiveId , "  InPercent:" , inPrecent );
 			NowActiveId = inActiveId;
 			this.visible = true;
-			//只有面板开着的状态才会魂练
+			//Soul training only runs while the panel is open
 			ListGroup.setSelectedButtonByIndex( 0 );
 		}
 		

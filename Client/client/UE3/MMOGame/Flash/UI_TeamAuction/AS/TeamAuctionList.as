@@ -17,7 +17,7 @@
 		override protected function configUI():void
 		{
 			super.configUI();
-			SetWindowTitle("组队拍卖");
+			SetWindowTitle("Party Auction");
 			giveUpAll_btn.addEventListener(MouseEvent.CLICK, ClickGiveUpAll);
 			AcutionList_lst.addEventListener(ListEvent.ITEM_CLICK, handleListItemClick, false, 0, true);
 		}
@@ -29,7 +29,7 @@
 			AcutionList_lst.invalidateData();
 		}
 		
-		//放弃全部
+		//Pass all
 		private function ClickGiveUpAll(e:MouseEvent):void 
 		{
 			ExternalInterface.call("ASTeamAuctionGiveUpAll");

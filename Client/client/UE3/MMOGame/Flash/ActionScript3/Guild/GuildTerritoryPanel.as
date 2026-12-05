@@ -1,5 +1,5 @@
 ﻿//
-// 家族
+// Guild/Clan
 //
 package ActionScript3.Guild
 {

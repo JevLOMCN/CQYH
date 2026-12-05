@@ -39,9 +39,9 @@
 		const slotNum:int = 15;
         public var itemLevel:MovieClip;
 		public var _over:MovieClip;
-		public var lastSelect:MovieClip;//上一次选中
-		public var iconover:MovieClip;//悬停
-		public var light:MovieClip;//发光
+		public var lastSelect:MovieClip;//Previous selection
+		public var iconover:MovieClip;//Hover
+		public var light:MovieClip;//Glow
 		private var sp:MovieClip;
 		public var bevel:BevelFilter= StyleType.getInstance().getBevel();
 		public var shade:DropShadowFilter=StyleType.getInstance().getDropShadow();

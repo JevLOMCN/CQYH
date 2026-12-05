@@ -12,7 +12,7 @@
 	
 	public class DeathWidget extends MyPanel{
 
-		//复活方式
+		// Revive method
 		private static var revive_Free:Number = 3;
 		
         public var btn_Revive_Coin:Button;
@@ -86,7 +86,7 @@
 		private function timeWaitingStart():void
 		{
 			setRevive_FreeEnable(false);
-			tF_Title3.text="秒后，可以免费复活";
+			tF_Title3.text="s until free revive";
 			reviveCountDownWaiting = reqObject.WaitTime;
 			tF_timeCounter.text="" + reviveCountDownWaiting;
 			timerCountDownWaiting.start();

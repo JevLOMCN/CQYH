@@ -68,7 +68,7 @@
 			vipPageShop.updateShopBtnState(dat);
 		}
 		
-		//设置VIP道具
+		//Set VIP item
 		public function UCSetVipItem(dat:Array):void
 		{
 			var i:int=0;
@@ -79,7 +79,7 @@
 			}
 		}
 		
-		//设置VIP描述内容
+		//Set VIP description content
 	    public function UCSetVIPPanelPage_Data(dat:Array):void
 		{
 			_vipItem.updateListData(dat);
@@ -90,13 +90,13 @@
 			btn_vip.label=dat;
 		}
 		
-		//更新VIP时间
+		//Update VIP duration
 		public function UCupdateVIPTitle(dat:String):void
 		{
 			tf_title.htmlText=dat;
 		}
 		
-		//更新玩家背包金币数量
+		//Update player bag gold amount
 		public function UCupdateMoney(dat:String):void
 		{
 			txtGold.htmlText=dat;
@@ -115,7 +115,7 @@
 				var goods:VipGoods=new VipGoods();
 				goods.ItemID=i;
 				goods.ItemCost=i+100+"";
-				goods.ItemName="道具名称"+i;
+				goods.ItemName="Item Name"+i;
 				goods.ItemIcon="<IMG SRC='img://MMO_UIIcon.MoneyIcon.MoneyBullion'>";
 				arr.push(goods);
 			}

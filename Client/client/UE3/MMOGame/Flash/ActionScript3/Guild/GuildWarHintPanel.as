@@ -1,5 +1,5 @@
 ﻿//
-// 家族战进行中
+// Guild War In Progress
 //
 package ActionScript3.Guild
 {

@@ -7,22 +7,22 @@
 		public var auto_adjust_perf:Boolean;
 		public var notice_auto_adjust:Boolean;
 		
-		//每隔多久
+		//Interval duration
 		public var adjust_interval_check:Number = 30;
 		public var adjust_interval_check_Min:Number = 0;
 		public var adjust_interval_check_Max:Number = 0;
 		public var adjust_interval_check_Step:Number = 0;
-		//自动调节的临界帧率
+		//Threshold FPS for auto-adjustment
 		public var adjust_FPS_check:Number = 25;
 		public var adjust_FPS_check_Min:Number = 0;
 		public var adjust_FPS_check_Max:Number = 0;
 		public var adjust_FPS_check_Step:Number = 0;
-		//后台帧率限制
+		//Background FPS limit
 		public var backend_FPS_limit:Number = 10;
 		public var backend_FPS_limit_Min:Number = 0;
 		public var backend_FPS_limit_Max:Number = 0;
 		public var backend_FPS_limit_Step:Number = 0;
-		//cpu使用率限制
+		//CPU usage limit
 		public var CPU_usage_limit:Number = 1;
 		public var CPU_usage_limit_Min:Number = 0;
 		public var CPU_usage_limit_Max:Number = 0;

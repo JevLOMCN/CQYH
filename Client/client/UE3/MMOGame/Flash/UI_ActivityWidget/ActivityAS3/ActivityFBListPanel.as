@@ -134,11 +134,11 @@ package UI_ActivityWidget.ActivityAS3
 					
 					var tActivityData:ActivityData = new ActivityData  ;
 					tActivityData.Id = i*3;
-					tActivityData.Name = String( "寻宝" + i );
+					tActivityData.Name = String( "Treasure Hunt " + i );
 					tActivityData.PersonNum = String(i);
 					tActivityData.Activity = i%4 + 21 ;
 					tActivityData.CompleteState = String( i%6 + "/6");
-					tActivityData.State = "进行中";
+					tActivityData.State = "In Progress";
 					
 					itemsData.push(tActivityData);
 					

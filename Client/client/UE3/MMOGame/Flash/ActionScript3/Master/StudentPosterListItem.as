@@ -38,7 +38,7 @@ package ActionScript3.Master
 			//this.addEventListener(MouseEvent.ROLL_OVER, onRollOver);
 			//this.addEventListener(MouseEvent.ROLL_OUT, onRollOut);
 			//mask_btnStudent_mc.addEventListener(MouseEvent.CLICK,onRightStudentMenuClick);
-			// 这里一定要注意设置回调处理函数
+			// Be sure to set the callback handler here
 			setUpdateDataCallBack(updateData);
 		}
 
@@ -52,7 +52,7 @@ package ActionScript3.Master
 				tF_name_master.text = Student_data.Name;
 				//tF_level.text = String( Student_data.Level );
 				tF_profession.text = String( Student_data.Profession );
-				tf_status.text = Student_data.bCanApply?"可邀请":"已邀请";
+				tf_status.text = Student_data.bCanApply?"Invitable":"Invited";
 				tf_status.textColor = Student_data.bCanApply?TEXT_COLOR_WHITE:TEXT_COLOR_GREEN;
 				//this.selected = Student_data.IsSelected;
 			}

@@ -70,19 +70,19 @@
 			justKill_mc.visible = false;
 			clearClip();
 				
-			//连斩
+			//Multi-Kill
 			if(nType == 0)
 			{
 				GenerateNumber(nCount);
 				killMore_mc.visible = true;
 			}
-			//瞬间击杀
+			//Instant Kill
 			else if(nType == 1)
 			{
 				GenerateNumber(nCount);
 				justKill_mc.visible = true;
 			}
-			//大杀特杀 
+			//Killing Spree 
 			else if(nType == 2)
 			{
 				if(nCount < 3 )

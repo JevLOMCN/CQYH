@@ -1,5 +1,5 @@
 ﻿//
-// 家族总揽
+// Guild Overview
 //
 package ActionScript3.Guild
 {
@@ -14,7 +14,7 @@ package ActionScript3.Guild
 		override protected function configUI():void
 		{
 			super.configUI();
-			this.SetWindowTitle("招募会员");
+			this.SetWindowTitle("Recruit Members");
 			txt_name.textField.addEventListener(KeyboardEvent.KEY_UP, onInputOver, false, 0, true);
 		}
 		override protected function onBtClickOk(evt:MouseEvent):void
@@ -27,7 +27,7 @@ package ActionScript3.Guild
 		{
 			txt_name.textField.maxChars=12;
 			updateTextFormat(true);
-			txt_name.defaultText="(最多8个汉字)";
+			txt_name.defaultText="(Max 8 chars)";
 		}
 		
 		protected function onInputOver(event:KeyboardEvent):void 
@@ -36,25 +36,25 @@ package ActionScript3.Guild
 			for (var i=0; i < control.text.length; ++ i)
 			{
 				var code:uint = control.text.charCodeAt(i);
-				// 数字
+				// Numbers
 				if (code >= 48 && code <= 57)
 				{
 					continue;
 				}
 			
-				// 小写字母
+				// Lowercase letters
 				if (code >= 97 && code <= 122)
 				{
 					continue;
 				}
 			
-				// 大写字母
+				// Uppercase letters
 				if (code >= 65 && code <= 90)
 				{
 					continue;
 				}
 			
-				// 汉字
+				// Chinese characters
 				if (code >= 19968 && code <= 40869)
 				{
 					continue;

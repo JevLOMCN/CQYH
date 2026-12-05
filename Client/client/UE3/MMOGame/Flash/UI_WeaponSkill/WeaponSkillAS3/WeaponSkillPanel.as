@@ -18,9 +18,9 @@
 	
 	public class WeaponSkillPanel extends MyPanel
 	{
-		public var WeaponSlotMc:MyItemSlot;//武器 
+		public var WeaponSlotMc:MyItemSlot;//Weapon 
 		public var btn_baptize:Button;
-		public var txt_gold:TextField;//显示金币数量
+		public var txt_gold:TextField;//Show gold amount
 		public var ItemslotMc:MyItemSlot;
 		public var skillitem0:SkillItem;
 		public var skillitem1:SkillItem;
@@ -53,8 +53,8 @@
 		{
 			var arr:Array=[];
 			var obj:Object=new WeaponSkillData();
-			obj.skillName="技能名称";
-			obj.skillDec="技能描述技能描述技能描述技能描述技能描述技能描述技能描述技能描述技能描述";
+			obj.skillName="Skill Name";
+			obj.skillDec="Skill description placeholder text...";
 			obj.iconName="1.TGA";
 			obj.skillID=10010;
 			obj.tipsType=12;
@@ -122,12 +122,12 @@
 			}
 		}
 		
-				//控制特效哪一条播放
+				//Controls which effect track plays
 		public function UCUpdateEffect(dat:int):void
 		{
 			mc_effect.gotoAndStop(1);
 			mc_effect.visible=false;
-			effectId=dat;//特效
+			effectId=dat;//Effect
 		    ExternalInterface.call( "ASTrace", "UCUpdateEffect"+dat);
 			mc_effect.y=188+(dat*97);
 			mc_effect.visible=true;
@@ -152,7 +152,7 @@
 			ExternalInterface.call( "ASClickToTryGetWeaponSkill");
 		}
 		
-		//更新铭文数据
+		//Update inscription data
 		public function UCUpdateSkillInfoOfWeapon(dat:Array):void
 		{
 			clear();
@@ -171,10 +171,10 @@
 				}
 			}
 		}
-		//更新公会贡献
+		//Update Guild Contribution
 		public function UCSetGuildNeeds(dat:String):void
 		{
-			txt_num.htmlText="<font color='#fbd671'>公会贡献: </font>"+dat;
+			txt_num.htmlText="<font color='#fbd671'>Guild Contribution: </font>"+dat;
 		}
 		public function clear():void
 		{
@@ -184,7 +184,7 @@
 			skillitem1.visible=false;
 		}
 		
-		//显示隐藏公会贡献UI
+		//Toggle Guild Contribution UI visibility
 		public function UCSetIsGuildEdition(bl:Boolean):void
 		{
 			if(bl==true)
@@ -204,13 +204,13 @@
 			txt_num.visible=bl;
 		}
 		
-		//设置更新金币数量
+		//Set/update gold amount
 		public function UCSetMoneyNeed(dat:String):void
 		{
-			txt_gold.htmlText="<font color='#fbd671'>金币: </font>"+dat;
+			txt_gold.htmlText="<font color='#fbd671'>Gold: </font>"+dat;
 		}
 
-		//设置武器变灰
+		//Gray out weapon
 		public function GraySlot(isGray:Boolean ):void
 		{
 			if (isGray)

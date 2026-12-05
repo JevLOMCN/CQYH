@@ -21,7 +21,7 @@
 			{
 				var dat:HurtItemData = new HurtItemData();
 				dat.RankID = i;
-				dat.SkillName = "技能名称"+i.toString();
+				dat.SkillName = "Skill Name"+i.toString();
 				dat.SkillHurt = i;
 				dat.SkillHurtValue = 100+"%";
 				itemsData.push(dat);

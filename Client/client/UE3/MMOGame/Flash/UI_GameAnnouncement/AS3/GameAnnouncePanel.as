@@ -16,7 +16,7 @@
 		{
 			ShowMode="BC";
 			super.configUI();
-			this.SetWindowTitle("更新公告");
+			this.SetWindowTitle("Patch Notes");
 			btn_ok.addEventListener(MouseEvent.CLICK,closeHandler);
 		}
 		

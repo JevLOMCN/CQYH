@@ -20,8 +20,8 @@
 
 	public class FamePanel extends UIComponent
 	{
-		private static const DESCRIPTION_PREFIX_HTML_TEXT:String 		= "<font color='#FFEDC5' size='14'>称号描述：</font>";
-		private static const RESTRICTION_PREFIX_HTML_TEXT:String 		= "<font color='#FFEDC5' size='14'>限制条件：</font>";
+		private static const DESCRIPTION_PREFIX_HTML_TEXT:String 		= "<font color='#FFEDC5' size='14'>Title Description: </font>";
+		private static const RESTRICTION_PREFIX_HTML_TEXT:String 		= "<font color='#FFEDC5' size='14'>Requirements: </font>";
 
 		private static const TEXT_SINGLE_LINE_HEIGHT:Number = 22;
 		private static const MARGIN_DIVIDE:Number = 2;
@@ -256,7 +256,7 @@
 				//ExternalInterface.call( "SetTextByID",tF_description,"MMOGame.Title.TitleScript"+data.ID);
 				ExternalInterface.call( "TimeDisplay",tF_timeLeft,data.ValidTime);
 				tF_description.htmlText =  DESCRIPTION_PREFIX_HTML_TEXT + data.titleScript;
-				tF_ability.htmlText 	= data.AttrString;//需要你确认附加属性数据是否会造成多余换行
+				tF_ability.htmlText 	= data.AttrString;//Please confirm whether extra attribute data causes unintended line breaks
 				tF_restriction.htmlText =  RESTRICTION_PREFIX_HTML_TEXT + data.ConditionString;
 				tF_description_mc.visible 	  = (data.titleScript != "");
 				tF_ability_mc.visible 		  = (data.AttrString != "");
@@ -299,9 +299,9 @@
 				btn_UseCurrentTitle.enabled = false;
 				data_divide_mc.visible = false;
 				tF_description_mc.visible = tF_ability_mc.visible = tF_restriction_mc.visible = tF_timeLeft_mc.visible = false;
-//				tF_description.htmlText =  DESCRIPTION_PREFIX_HTML_TEXT + "称号描述详细内容123";
-//				tF_ability.htmlText 	= "力量+2";
-//				tF_restriction.htmlText =  RESTRICTION_PREFIX_HTML_TEXT + "PK值不能超过150";
+//				tF_description.htmlText =  DESCRIPTION_PREFIX_HTML_TEXT + "Detailed title description content 123";
+//				tF_ability.htmlText 	= "STR +2";
+//				tF_restriction.htmlText =  RESTRICTION_PREFIX_HTML_TEXT + "PK Points cannot exceed 150";
 //				tF_description_mc.visible 	  = true;
 //				tF_ability_mc.visible 		  = true;
 //				tF_restriction_mc.visible 	  = false;

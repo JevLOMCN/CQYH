@@ -101,7 +101,7 @@
 
 		public function ShowTips( Item:MovieClip , TipsType:int , TipsIdx:int ):void
 		{
-			//全部关闭显示 调用到哪个再自行显示 
+			//Hide all by default; show whichever one is called 
 			CloseAll();
 			if (Item.parent)
 			{
@@ -116,7 +116,7 @@
 			//ExternalInterface.call("ShowTips",TipsType,TipsIdx ,Item );
 		}
 		
-		//额外物品tips
+		//Extra item tooltips
 		public function UpdateExtraItemTips( idx:int, itemData:Object ):void
 		{
 			if( idx < 0 || idx >= MaxExtraItemTipsCnt ){
@@ -206,54 +206,54 @@
 		private function TestCompare()
 		{var itemData:ItemTipData = new ItemTipData  ;
 			itemData.Id = 1;
-			itemData.ItemName = "匕首";
+			itemData.ItemName = "Dagger";
 			itemData.IconName = "MMO_Weapons_Z_Icon.W_Z_2h_l01";
-			itemData.PartName = "手部";
+			itemData.PartName = "Hands";
 			itemData.IsEquiped = true;
-			itemData.Bind="已绑定";
+			itemData.Bind="Bound";
 			itemData.ColorName = "lv3";
-			itemData.Profession = "刺客";
+			itemData.Profession = "Assassin";
 			itemData.Power = "50000";
 			itemData.ItemLevel = " <font color = '#00ff00'>10</font>";
-			itemData.RequireLevel = "<font color = '#ffffff'>物品等级：20</font>";
+			itemData.RequireLevel = "<font color = '#ffffff'>Item Level: 20</font>";
 
-			itemData.MainParameter = "<p><font>最小物理攻击：90-99</font></p>";
-			itemData.MainParameter +=  "<p><font>力量：99</font></p>";
-			itemData.MainParameter +=  "<p><font>速度：99</font></p>";
-			itemData.MainParameter +=  "<p><font>耐力：99</font></p>";
+			itemData.MainParameter = "<p><font>Min Physical ATK: 90-99</font></p>";
+			itemData.MainParameter +=  "<p><font>STR: 99</font></p>";
+			itemData.MainParameter +=  "<p><font>SPD: 99</font></p>";
+			itemData.MainParameter +=  "<p><font>STA: 99</font></p>";
 			itemData.bUnIdentified = true;
-			/*itemData.RandomParameter = "<p><font>随机属性</font></p>";
-			itemData.RandomParameter +=  "<p><font>随机属性</font></p>";
-			itemData.RandomParameter +=  "<p><font>随机属性</font></p>";*/
-			itemData.EnhanceParameter = "<p><font>速度+5</font></p>";
-			itemData.EnhanceParameter +=  "<p><font>力量+5</font></p>";
-			itemData.EnhanceParameter +=  "<p><font>攻击+5</font></p>";
-			itemData.EnhanceParameter +=  "<p><font>防御+5</font></p>";
-			itemData.EnhanceParameter +=  "<p><font>强化+5</font></p>";
-			itemData.EnhanceParameter +=  "<p><font>智力+5</font></p>";
-			itemData.WeightParameter="<p><font>负重+5</font></p>";
-			itemData.LuckyParameter = "<font >幸运+1</font>";
+			/*itemData.RandomParameter = "<p><font>Random Attributes</font></p>";
+			itemData.RandomParameter +=  "<p><font>Random Attributes</font></p>";
+			itemData.RandomParameter +=  "<p><font>Random Attributes</font></p>";*/
+			itemData.EnhanceParameter = "<p><font>SPD +5</font></p>";
+			itemData.EnhanceParameter +=  "<p><font>STR +5</font></p>";
+			itemData.EnhanceParameter +=  "<p><font>ATK +5</font></p>";
+			itemData.EnhanceParameter +=  "<p><font>DEF +5</font></p>";
+			itemData.EnhanceParameter +=  "<p><font>Enhance +5</font></p>";
+			itemData.EnhanceParameter +=  "<p><font>INT +5</font></p>";
+			itemData.WeightParameter="<p><font>Weight +5</font></p>";
+			itemData.LuckyParameter = "<font >Luck +1</font>";
 			itemData.bShowSuit = false;
-			itemData.SuitParameter = "<p><font  >6件：最大物理攻击 200%</font></p><p><font  >牛</font></p><p><font  >牛B铠甲</font></p><p><font  >牛护腿</font></p><p><font  >牛护手</font></p><p><font  >牛拖鞋</font></p>";
-			itemData.SuitParameter +=  "<p><font  >2件套装：牛A +100</font></p><p><font  >3件套装：牛B +200</font></p><p><font  >5件套装：牛C +300</font></p>";
+			itemData.SuitParameter = "<p><font  >6 pcs: Max Physical Attack 200%</font></p><p><font  >Ox</font></p><p><font  >Awesome Armor</font></p><p><font  >Ox Leggings</font></p><p><font  >Ox Gauntlets</font></p><p><font  >Ox Slippers</font></p>";
+			itemData.SuitParameter +=  "<p><font  >2-Piece Set: Awesome A +100</font></p><p><font  >3-Piece Set: Awesome B +200</font></p><p><font  >5-Piece Set: Awesome C +300</font></p>";
 
-			//itemData.SoulParameter = "<font >毁天灭地</font>";
+			//itemData.SoulParameter = "<font >Worldbreaker</font>";
 			//itemData.SoulIconName = "img://MMO_UIIcon.icon.blank";
-			//itemData.GemParameter = "<font >毁天灭地1</font>";
+			//itemData.GemParameter = "<font >Worldbreaker 1</font>";
 			//itemData.GemIconName = "img://MMO_UIIcon.icon.blank";
 			itemData.ShowSkill = true;
-			//itemData.SkillSlotCnt = "<p><font>铭文孔数：</font><font color = '#00ff00'>1/5</font></p>";
+			//itemData.SkillSlotCnt = "<p><font>Inscription Slots: </font><font color = '#00ff00'>1/5</font></p>";
 			itemData.SkillName = new Array();
-			itemData.SkillName.push("惊天动地");
+			itemData.SkillName.push("Earthshattering");
 			itemData.SkillIconName = new Array();
 			itemData.SkillIconName.push("0.TGA");
 			itemData.SkillDesc = new Array();
-			itemData.SkillDesc.push("铭文描述铭文描述铭文描述铭文描述铭文描述铭文描述铭文描述铭文描述铭文描述铭文描述铭文描述铭文描述铭文描述铭文描述铭文描述铭文描述铭文描述铭文描述铭文描述铭文描述铭文描述铭文描述铭文描述铭文描述");
+			itemData.SkillDesc.push("Inscription description. Inscription description. Inscription description. Inscription description. Inscription description. Inscription description.");
 			
 			itemData.ShowSoul = false;
 			itemData.SoulName = new Array();
-			itemData.SoulName.push("<font color = '#ffff00'>力量+100</font>");
-			itemData.SoulName.push("<font color = '#ff0000'>未镶嵌的红色孔</font>");
+			itemData.SoulName.push("<font color = '#ffff00'>STR +100</font>");
+			itemData.SoulName.push("<font color = '#ff0000'>Empty Red Socket</font>");
 			itemData.SoulIconType = new Array();
 			itemData.SoulIconType.push("soul2");
 			itemData.SoulIconType.push("soul1");
@@ -262,9 +262,9 @@
 			itemData.SoulIconName.push("");
 			itemData.SoulIconName.push("");
 			
-			itemData.WeatherParameter = "打雷了";
-			itemData.AddParameter = "我是说明物品的";
-			itemData.SignParameter = "<font >已被<font color = '#00ff00'>犀利哥</font>签名</font>";
+			itemData.WeatherParameter = "Thunderstrike";
+			itemData.AddParameter = "Sample item description";
+			itemData.SignParameter = "<font >Signed by <font color = '#00ff00'>Brother Sharp</font></font>";
 			itemData.Duration = "<font  >99/100</font>";
 			//itemData.Price = "9999";
 			itemData.ExpireTime = "1987-10-19";
@@ -273,8 +273,8 @@
 			itemData.ForbidSell="";
 			//itemData.MoneType = "gold";
 			itemData.Money = "1<IMG  SRC='img://MMO_UIIcon.MoneyIcon.MoneyGold_S'>";
-			itemData.ForbidDecompose = "<font color = '#ff0000'>禁止分解</font>";
-			itemData.ForbidTrade = "<font color = '#ff0000'>禁止交易</font>";
+			itemData.ForbidDecompose = "<font color = '#ff0000'>Cannot Salvage</font>";
+			itemData.ForbidTrade = "<font color = '#ff0000'>Cannot Trade</font>";
 			itemData.bShowItemEffect = false;
 			itemData.ReputationText = "omg\nomg";
 			
@@ -286,35 +286,35 @@
 		{var itemData:ItemTipData = new ItemTipData  ;
 			itemData.IsCompare = false;
 			itemData.Id = 1;
-			itemData.ItemName = "奔雷头盔";
+			itemData.ItemName = "Thunderbolt Helmet";
 			itemData.IconName = "0.TAG";
-			itemData.PartName = "<font color='#fff9f2' >头盔</font>";
+			itemData.PartName = "<font color='#fff9f2' >Helmet</font>";
 			itemData.IsEquiped = false;
 			itemData.IsEquip = true;
 			itemData.Bind="";
 			itemData.ColorName = "lv3";
-			itemData.Profession = "<p>战士 </p>";
+			itemData.Profession = "<p>Warrior </p>";
 			itemData.Power = "92";
-			itemData.ItemLevel = "<p align='left'><font color='#9d9d9d' >物品等级:25级</font></p>"
-			itemData.RequireLevel = "需要等级:36级";
+			itemData.ItemLevel = "<p align='left'><font color='#9d9d9d' >Item Level: Lv. 25</font></p>"
+			itemData.RequireLevel = "Required Level: Lv. 36";
 
-			itemData.MainParameter = "<font color='#ffffff' ><p>魔法防御力 25</p></font>";
+			itemData.MainParameter = "<font color='#ffffff' ><p>Magic Defense 25</p></font>";
 			itemData.bUnIdentified = false;
-			itemData.RandomParameter = "<p align='left'><font color='#1eff00' >生命上限+24</font></p><p align='left'><font color='#1eff00' >体质+40</font></p>";
-			itemData.EnhanceParameter = "<p align='left'><font color='#C7B377' >强化等级: </font><font color='#1eff00' >神龙纹+10</font></p><font color='#71d5ff' >生命上限+15%</p><br></p></font>";
+			itemData.RandomParameter = "<p align='left'><font color='#1eff00' >Max HP +24</font></p><p align='left'><font color='#1eff00' >VIT +40</font></p>";
+			itemData.EnhanceParameter = "<p align='left'><font color='#C7B377' >Enhance Level: </font><font color='#1eff00' >Divine Dragon Crest +10</font></p><font color='#71d5ff' >Max HP +15%</p><br></p></font>";
 			itemData.LuckyParameter = "";
 			
 			itemData.bShowSuit = true;
-			itemData.SuitParameter = "<p align='left'><font color='#ffd100' >战士意志( 2/7 )</font></p><p align='left'><font color='#fff468' >奔雷头盔</font></p><p align='left'><font color='#fff468' >暗金肩甲</font></p><p align='left'><font color='#9d9d9d' >屠魔战甲</font></p><p align='left'><font color='#9d9d9d' >龙鳞腿甲</font></p><p align='left'><font color='#9d9d9d' >破魂腰带</font></p><p align='left'><font color='#9d9d9d' >雷霆腕甲</font></p><p align='left'><font color='#9d9d9d' >风雷战靴</font></p><p align='left'><font color='#fff468' >2件:生命上限+120</font></p><p align='left'><font color='#9d9d9d' >4件:物理暴击率+3%</font></p><p align='left'><font color='#9d9d9d' >7件:暴击伤害倍率+20%</font></p>";
+			itemData.SuitParameter = "<p align='left'><font color='#ffd100' >Warrior Will ( 2/7 )</font></p><p align='left'><font color='#fff468' >Thunderbolt Helmet</font></p><p align='left'><font color='#fff468' >Dark Gold Pauldrons</font></p><p align='left'><font color='#9d9d9d' >Demon Slayer Armor</font></p><p align='left'><font color='#9d9d9d' >Dragonscale Greaves</font></p><p align='left'><font color='#9d9d9d' >Soulbreaker Belt</font></p><p align='left'><font color='#9d9d9d' >Thunder Bracers</font></p><p align='left'><font color='#9d9d9d' >Storm Boots</font></p><p align='left'><font color='#fff468' >2 pcs: Max HP +120</font></p><p align='left'><font color='#9d9d9d' >4 pcs: Physical Crit Rate +3%</font></p><p align='left'><font color='#9d9d9d' >7 pcs: Crit Damage Multiplier +20%</font></p>";
 
-			//itemData.SoulParameter = "<font >毁天灭地</font>";
+			//itemData.SoulParameter = "<font >Worldbreaker</font>";
 			//itemData.SoulIconName = "img://MMO_UIIcon.icon.blank";
-			//itemData.GemParameter = "<font >毁天灭地1</font>";
+			//itemData.GemParameter = "<font >Worldbreaker 1</font>";
 			//itemData.GemIconName = "img://MMO_UIIcon.icon.blank";
 			itemData.ShowSkill = false;/*
-			itemData.SkillSlotCnt = "<p><font>铭文孔数：</font><font color = '#00ff00'>1/5</font></p>";
+			itemData.SkillSlotCnt = "<p><font>Inscription Slots: </font><font color = '#00ff00'>1/5</font></p>";
 			itemData.SkillName = new Array();
-			itemData.SkillName.push("惊天动地");
+			itemData.SkillName.push("Earthshattering");
 			itemData.SkillIconType = new Array();
 			itemData.SkillIconType.push("Slot0");
 			itemData.SkillIconName = new Array();
@@ -322,8 +322,8 @@
 			*/
 			itemData.ShowSoul = true;
 			itemData.SoulName = new Array();
-			itemData.SoulName.push("<font color = '#ffff00'>力量+100</font>");
-			itemData.SoulName.push("<font color = '#ff0000'>未镶嵌的红色孔</font>");
+			itemData.SoulName.push("<font color = '#ffff00'>STR +100</font>");
+			itemData.SoulName.push("<font color = '#ff0000'>Empty Red Socket</font>");
 			itemData.SoulIconType = new Array();
 			itemData.SoulIconType.push("soul2");
 			itemData.SoulIconType.push("soul1");
@@ -333,14 +333,14 @@
 			itemData.SoulIconName.push("");
 			
 			itemData.WeatherParameter = "";
-			itemData.AddParameter = "<font color='#ffffff' >以英雄之名，予你强者的护持。大匠师倾力打造的圣盔，如天魔临世，势不可挡。</p><br></p>";
+			itemData.AddParameter = "<font color='#ffffff' >In the name of heroes, receive the protection of the mighty. A sacred helm forged by a grandmaster, unstoppable as a descending demon.</p><br></p>";
 			itemData.SignParameter = "";
-			itemData.Duration = "<font color='#ffe599' >耐久:</font><p align='left'><font color='#ffe599' >21/150</font></p>";
+			itemData.Duration = "<font color='#ffe599' >Durability: </font><p align='left'><font color='#ffe599' >21/150</font></p>";
 			itemData.ExpireTime = "";
 			itemData.Damage = 0;
 			itemData.Life = 0;
 			itemData.ForbidSell="";
-			itemData.Money = "<font color='#ffe599' >回收价:</font>2160<IMG  SRC='img://MMO_UIIcon.MoneyIcon.MoneyGold_S'/>";
+			itemData.Money = "<font color='#ffe599' >Sell Price: </font>2160<IMG  SRC='img://MMO_UIIcon.MoneyIcon.MoneyGold_S'/>";
 			itemData.ForbidDecompose = "";
 			itemData.ForbidTrade = "";
 			itemData.bShowItemEffect = false;
@@ -350,4 +350,4 @@
 			//testItem.updateData(itemData);
 		}
 	}
-}//代码里把tips.visible设true
+}//Set tips.visible = true in code

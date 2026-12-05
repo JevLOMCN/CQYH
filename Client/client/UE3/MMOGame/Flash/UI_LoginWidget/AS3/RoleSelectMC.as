@@ -51,7 +51,7 @@
 		}*/
 		
 		public function RequestJump2CreateRole(evt:MouseEvent):void
-		{//进入新建角色界面
+		{//Enter character creation screen
 		    this.dispatchEvent(new Event("JumpCreateRole"));
 			ExternalInterface.call( "ASRequestJump2CreateRole");
 			

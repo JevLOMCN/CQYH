@@ -1,5 +1,5 @@
 ﻿//
-// 公会建筑升级
+// Guild building upgrade
 //
 package ActionScript3.Guild
 {
@@ -66,7 +66,7 @@ package ActionScript3.Guild
 		{
 			this.ShowMode="BC";
 			super.configUI();
-			this.SetWindowTitle("建筑升级");
+			this.SetWindowTitle("Upgrade Building");
 			guild_building_upgrade_bt_mc.addEventListener(MouseEvent.CLICK, onBtClickUpgrade);
 			guild_building_destroy_bt_mc.addEventListener(MouseEvent.CLICK, onBtClickDestroy);
 		}
@@ -245,13 +245,13 @@ package ActionScript3.Guild
 				guild_building_pre_building_level_tf.htmlText = "";
 				var building_req:int = data.guild_building_pre_building_level_req;
 
-				tf_dec.text="升级材料";
+				tf_dec.text="Upgrade Materials";
 				if (data.guild_building_level >= data.guild_building_top_level)
 				{
 						guild_building_pre_building_mc.visible=false;
 						guild_building_pre_building_level_tf.visible=false;
 						mc_title.visible=false;
-						tf_dec.text="提示";
+						tf_dec.text="Notice";
 						guild_money_mc.visible=false;
 						guild_herb_mc.visible=false;
 						guild_wood_mc.visible=false;
@@ -273,7 +273,7 @@ package ActionScript3.Guild
 					{
 						guild_building_pre_building_mc.source = String(data.guild_building_pre_building_icon);
 					    colorText = data.guild_building_pre_building_level_req > data.guild_building_pre_building_level ? "<font color='#FF0000'>" : "<font color='#FFFFFF'>";
-					    guild_building_pre_building_level_tf.htmlText = data.guild_building_pre_building + ":"  + colorText + String(data.guild_building_pre_building_level_req) + "级" + "</font>";
+					    guild_building_pre_building_level_tf.htmlText = data.guild_building_pre_building + ":"  + colorText + String(data.guild_building_pre_building_level_req) + " Lv." + "</font>";
 					}
 				}
 			}

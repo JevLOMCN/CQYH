@@ -35,7 +35,7 @@
 			quest_trace_accepted_tab_mc.addEventListener(MouseEvent.CLICK, onTabClickAcceptedQuest);
 			quest_trace_available_tab_mc.addEventListener(MouseEvent.CLICK, onTabClickAvailableQuest);
 			
-			// 关闭按钮要用来切换展开;
+			// Close button is used to toggle expand/collapse;
 			btn_close.CloseTargetPanel = null;
 			btn_close.RemoveAddedEventListener();
 			btn_close.addEventListener(MouseEvent.CLICK, onExpandTracePanel);
@@ -100,12 +100,12 @@
 				var questData:QuestTraceData = new QuestTraceData;
 				questData.quest_id = i;
 				questData.quest_type = (i - 1) % 5;
-				questData.quest_caption = "复仇复仇" + i;
+				questData.quest_caption = "Vengeance Vengeance" + i;
 				questData.quest_level = "20"
 				questData.quest_is_new = i % 3 == 0;
 				questData.quest_is_delay_complete = i % 2 == 0;
 				questData.quest_failed = false;
-				questData.quest_detail = "任务描述<a href=\"event:npc,1234\"><font color='#1C91D4' size='14'>测试</font></a>";
+				questData.quest_detail = "Quest Description<a href=\"event:npc,1234\"><font color='#1C91D4' size='14'>Test</font></a>";
 				questData.quest_time_limit = 100 + i;
 				
 				questData.quest_targets = new Array();
@@ -113,7 +113,7 @@
 				for (j = 0; j < (i % 9); j ++)
 				{
 					var targetData:QuestTraceTargetData = new QuestTraceTargetData;
-					targetData.quest_target_desc = "-杀15只<a href=\"event:npc,1234\"><font color='#1C91D4' size='14'>强壮的的平原蛮牛</font></a><font color='#F0E154' size='14'>(" + 0 + "/8)</font>";
+					targetData.quest_target_desc = "-Kill 15 <a href=\"event:npc,1234\"><font color='#1C91D4' size='14'>Mighty Plains Bulls</font></a><font color='#F0E154' size='14'>(" + 0 + "/8)</font>";
 					targetData.quest_target_progress_type = j % 3;
 					targetData.quest_target_progress_cur = 5;
 					targetData.quest_target_progress_max = 10;
@@ -133,12 +133,12 @@
 /*				var questData:QuestTraceData = new QuestTraceData;
 				questData.quest_id = 12;
 				questData.quest_type = (12 - 1) % 5;
-				questData.quest_caption = "复仇复仇" + 12;
+				questData.quest_caption = "Vengeance Vengeance" + 12;
 				questData.quest_level = "20"
 				questData.quest_is_new = 12 % 3 == 0;
 				questData.quest_is_delay_complete = 12 % 2 == 0;
 				questData.quest_failed = false;
-				questData.quest_detail = "任务描述<a href=\"event:npc,1234\"><font color='#1C91D4' size='14'>测试</font></a>";
+				questData.quest_detail = "Quest Description<a href=\"event:npc,1234\"><font color='#1C91D4' size='14'>Test</font></a>";
 				questData.quest_time_limit = 100 + 12;
 				
 				questData.quest_targets = new Array();*/
@@ -146,7 +146,7 @@
 				for (j = 0; j < (12 % 9); j ++)
 				{
 					var targetData:QuestTraceTargetData = new QuestTraceTargetData;
-					targetData.quest_target_desc = "-杀15只<a href=\"event:npc,1234\"><font color='#1C91D4' size='14'>强壮的的平原蛮牛</font></a><font color='#F0E154' size='14'>(" + 0 + "/8)</font>";
+					targetData.quest_target_desc = "-Kill 15 <a href=\"event:npc,1234\"><font color='#1C91D4' size='14'>Mighty Plains Bulls</font></a><font color='#F0E154' size='14'>(" + 0 + "/8)</font>";
 					targetData.quest_target_progress_type = j % 3;
 		    		targetData.quest_target_progress_cur = 5;
 		    		targetData.quest_target_progress_max = 10;
@@ -252,8 +252,8 @@
 		}
 		
 		public function UCAddAcceptedQuest(dat:QuestTraceData,index:int):void
-		{//你有新的任务
-		     //在第几个位置显示
+		{//You have a new quest
+		     //Slot position index to display at
 			newQuestData=dat;
 			var i:int=0;
 			var j:int=0;
@@ -350,7 +350,7 @@
 		}
 		
 		public function UCSetFocus():void
-		{//只有TextField才需要有焦点，其他设置焦点管理接口将不在处理
+		{//Only TextField needs focus; other focus-manager calls will be ignored
 			//FocusHandler.getInstance().setFocus(quest_trace_list_mc);
 		}
 	}

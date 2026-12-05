@@ -15,7 +15,7 @@
 	{						
 		public var list_item_lv1:AuctionListItem_ItemCategory_Lv1;
 		//public var list_item_lv2:AuctionListItem_ItemCategory_Lv2;
-		public var list_item_lv2:AuctionListItem_ItemCategory_Lv3; // 特殊命名注意
+		public var list_item_lv2:AuctionListItem_ItemCategory_Lv3; // Note: special naming
 		
 		public function AuctionListItem_ItemCategory()
 		{

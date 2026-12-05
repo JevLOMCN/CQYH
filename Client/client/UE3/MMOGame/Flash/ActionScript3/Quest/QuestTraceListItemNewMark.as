@@ -10,7 +10,7 @@
 	{
 		public var _quest_id:int;
 		
-		// 这个类的控制在帧上
+		// This class is controlled on timeline frames
 		public function startPlay()
 		{
 			this.gotoAndPlay(2);

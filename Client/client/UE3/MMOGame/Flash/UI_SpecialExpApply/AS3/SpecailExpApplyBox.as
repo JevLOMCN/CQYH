@@ -33,7 +33,7 @@ package UI_SpecialExpApply.AS3
 		{
 			ShowMode = ConfigConstants.PANEL_SHOW_MODE_BC;
 			super.configUI();
-			SetWindowTitle("历练");
+			SetWindowTitle("Training");
 			txt_input_hour.textField.restrict = ConfigConstants.RESTRICT_OF_MONEY_INPUT;
 			txt_input_hour.addEventListener(Event.CHANGE, onInputChange);
 			btn_apply.addEventListener(ButtonEvent.CLICK, onApplyExperience);

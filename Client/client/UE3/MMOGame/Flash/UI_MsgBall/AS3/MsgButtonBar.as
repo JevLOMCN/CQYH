@@ -25,7 +25,7 @@
 	public class MsgButtonBar extends MyPanel {
 		
 		const ButtonNum:int = 5;
-		const _movieLenght:int = 100; //新按钮动画漂移距离
+		const _movieLenght:int = 100; //Drift distance for new button animation
 		const _movieTime:int = 1500;
 		
 		var ButtonList:Array;
@@ -50,8 +50,8 @@
 			_msgbarBg.mouseEnabled=false;
 			_msgbarBg.mouseChildren=false;
 			stageChangeHandler(null);
-			//addNewButton({type:5,num:1,tips:"邮件"});
-			//addNewButton({type:1,num:1,tips:"公会"});
+			//addNewButton({type:5,num:1,tips:"Mail"});
+			//addNewButton({type:1,num:1,tips:"Guild"});
 		}
 		
 		override protected function stageChangeHandler(evt:ParamEvent):void
@@ -134,7 +134,7 @@
 				var _type:int=btn.itemid;
 				if(_type==_curMsgListType && MsgScrollingList.visible==true)
 				{
-					hide();//如果单击同一个按钮
+					hide();//If clicking the same button
 				}
 				else
 				{
@@ -173,8 +173,8 @@
 				{
 					if( ButtonList[i].type == dat.type )
 					{
-						//新加的重复，就更新下数量，可以补个闪
-						//原来要求角标是1就不显示，但这时在tween中改visible有时会无效，我估计和tween有关。暂时先不搞这个
+						//Duplicate addition: just update quantity (could add a flash effect)
+						//Originally badge count 1 should be hidden, but toggling visible during a tween sometimes fails; skipping this for now
 						if( dat.num <= 0 )
 						{
 							ButtonList[i].widget.msgNumBg.vislble = false;
@@ -190,7 +190,7 @@
 						return;
 					}
 				}
-				//用个容器装button和那个列表，这样就能一起动了
+				//Wrap the button and list in a container so they move together
 				var union:MovieClip = new MovieClip();
 				var curType:int=dat.type;
 				if(curType==0 || curType==6){
@@ -259,11 +259,11 @@
 					this.addChild( union );
 					updateButton();
 					//sound
-					if(curType == 9)//仇人
+					if(curType == 9)//Enemies
 					{
 						playSound("Gem_Set_Reg_Cue");
 					}
-					else//TODO:临时方案，需要区分细化
+					else//TODO: Temporary workaround, needs refinement
 					{
 						playSound("iMessage");
 					}

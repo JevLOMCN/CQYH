@@ -22,7 +22,7 @@
 
 		public function setCreateSexGrp(sex:int):void
 		{
-			if(sex==1) //男
+			if(sex==1) //Male
 			{
 				male.selected =true;
 			}
@@ -34,7 +34,7 @@
 		
 		public function setCreateSexGrpEx(sex:int):void
 		{
-			if(sex==1) //男
+			if(sex==1) //Male
 			{
 				male.selected =true;
 				male.enabled = true;

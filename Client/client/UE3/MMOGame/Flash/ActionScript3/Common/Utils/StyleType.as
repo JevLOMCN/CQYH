@@ -22,7 +22,7 @@
 			return _instance;
 		}
 		/**
-		 * 获取斜角滤镜
+		 * Get bevel filter
 		 * @return 
 		 * 
 		 */
@@ -34,7 +34,7 @@
 		}
 		
 		/**
-		 * 获取投影滤镜 
+		 * Get drop-shadow filter 
 		 * @return 
 		 * 
 		 */		
@@ -45,7 +45,7 @@
 		}
 		
 		/**
-		 * 获取发光滤镜 
+		 * Get glow filter 
 		 * @return 
 		 * 
 		 */		
@@ -56,7 +56,7 @@
 		}
 		
 		/**
-		 * 获取黑白滤镜 
+		 * Get grayscale filter 
 		 * @return 
 		 * 
 		 */		
@@ -78,7 +78,7 @@
 		}
 		
 		/**
-		 * 获取文本样式 
+		 * Get text style 
 		 * @return 
 		 * 
 		 */		

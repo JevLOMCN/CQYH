@@ -51,7 +51,7 @@
 			
 			quest_reward_detail_mc.setupScrollBar(this.quest_reward_detail_sb_mc);
 
-			// 悬赏
+			// Bounty
 			quest_reward_upgrade_bt_mc.addEventListener(MouseEvent.CLICK, onBtClickUpgradeAwardQuestLimit);
 			quest_reward_refresh_bt_mc.addEventListener(MouseEvent.CLICK, onBtClickRefreshAwardQuest);
 			quest_reward_complete_bt_mc.addEventListener(MouseEvent.CLICK, onBtClickCompleteAwardQuest);
@@ -186,7 +186,7 @@
 		
 		public function UCUpdateRewardQuestRefreshTime(hour:int, min:int, sec:int)
 		{
-			quest_reward_left_time_tf.text = hour.toString() + "小时" + min.toString() + "分";
+			quest_reward_left_time_tf.text = hour.toString() + "h" + min.toString() + "m";
 		}
 	}
 }

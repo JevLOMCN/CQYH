@@ -18,7 +18,7 @@
 	{
 		private static const TEXT_COLOR_GREEN:uint = 0x84ec60;
 		private static const TEXT_COLOR_WHITE:uint = 0xFFFFFF;
-		private static const NORMAL_STATE_TEXT:String = "可申请";
+		private static const NORMAL_STATE_TEXT:String = "Available";
 		public var tF_name_master:TextField;
 		//public var tF_level:TextField;
 		public var tF_profession:TextField;
@@ -42,7 +42,7 @@
 			this.mouseEnabled = true;
 			addEventListener(MouseEvent.CLICK, onRightMenuClick);
 
-			// 这里一定要注意设置回调处理函数
+			// Be sure to set the callback handler here
 			setUpdateDataCallBack( updateData );
 		}
 		

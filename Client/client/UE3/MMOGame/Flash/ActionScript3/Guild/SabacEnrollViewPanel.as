@@ -1,5 +1,5 @@
 ﻿//
-// 家族查看
+// View Guild
 //
 package ActionScript3.Guild
 {
@@ -39,8 +39,8 @@ package ActionScript3.Guild
 			//guild_view_list_mc.addEventListener(ListEvent.INDEX_CHANGE, onListItemChange, false, 0, true);
 			//guild_view_list_mc.addEventListener(ListEvent.ITEM_CLICK, onListItemClick, false, 0, true);
 
-			tabTitle.txt_sort0.text="攻城时间";
-			tabTitle.txt_sort1.text="公会名称";
+			tabTitle.txt_sort0.text="Siege Time";
+			tabTitle.txt_sort1.text="Guild Name";
 			UCUpdateSabacEnrollList([],1);
 			//testData();
 		}
@@ -58,12 +58,12 @@ package ActionScript3.Guild
 			for(i=0;i<3;i++)
 			{
 				var obj:Object={};
-				obj.guild_name="公会名"+i;
-				obj.guild_start_time="2010年2月5日";
+				obj.guild_name="Guild Name"+i;
+				obj.guild_start_time="Feb 5, 2010";
 				obj.guild_level=i;
 				obj.guild_member_count=i;
-				obj.guild_leader_name="玩家名"+i;
-				obj.guild_create_time="2010年2月5日";
+				obj.guild_leader_name="Player Name"+i;
+				obj.guild_create_time="Feb 5, 2010";
 				arr.push(obj);
 			}
 			UCUpdateSabacEnrollList(arr,1);

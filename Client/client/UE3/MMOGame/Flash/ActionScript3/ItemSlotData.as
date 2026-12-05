@@ -4,7 +4,7 @@ package ActionScript3 {
 
 public class ItemSlotData extends Object
 {
-	//用于查询用名字，和slot实例名对应，便于查找slot
+	//Used for name lookup, matching the slot instance name for easy retrieval
 	public var slotName:String = "";
 	
 	public var quantity:Number = 1;

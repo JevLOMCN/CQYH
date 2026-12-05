@@ -2,9 +2,9 @@
 	
 	public class ItemData {
 
-        public var index:int;//道具ID
-		public var label:String;//道具名称
-		public var itemType:int;// 道具类型
+        public var index:int;// Item ID
+		public var label:String;// Item name
+		public var itemType:int;// Item type
 		public function ItemData() {
 			// constructor code
 		}

@@ -95,8 +95,8 @@
 			EnterFBBtn.addEventListener( MouseEvent.CLICK, clickEnterFB );
 			
 			//test
-			//FBDescribleTf.htmlText = "掩埋在风沙之中的古老神殿，机关密布，异兽横行，似乎封尘着某些过去的秘密。墙壁上斑驳的文字，淡淡的诉说着那些被不愿提及的记忆—从踏入神殿开始，仿佛陷入了一段无法清醒的噩梦。";
-			//SetFBDescription( "  掩埋在风沙之中的古老神殿，机关密布，异兽横行，似乎封尘着某些过去的秘密。墙壁上斑驳的文字，淡淡的诉说着那些被不愿提及的记忆—从踏入神殿开始，仿佛陷入了一段无法清醒的噩梦。");
+			//FBDescribleTf.htmlText = "An ancient temple buried beneath wind and sand, teeming with traps and strange beasts, sealing away secrets of the past. Mottled inscriptions along its walls faintly recount memories best forgotten—the moment you step inside, you fall into an inescapable nightmare.";
+			//SetFBDescription( "  An ancient temple buried beneath wind and sand, teeming with traps and strange beasts, sealing away secrets of the past. Mottled inscriptions along its walls faintly recount memories best forgotten—the moment you step inside, you fall into an inescapable nightmare.");
 		}
 		//
 		function ChangeFBBrance( e:Event, idx:int )

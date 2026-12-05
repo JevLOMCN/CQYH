@@ -32,7 +32,7 @@
 			txt_hint.mouseEnabled = false;
 			btn_stall_update.addEventListener(ButtonEvent.CLICK, onConfirmStallUpdate);
 			ddm_stall_update_time.addEventListener(ListEvent.INDEX_CHANGE, onTimeListChangeSelect);
-			SetWindowTitle("摊位升级");
+			SetWindowTitle("Stall Upgrade");
 		//	UCSetUpdateTimeListData(["1d","2d",'3d',"14d"]);
 		}
 		

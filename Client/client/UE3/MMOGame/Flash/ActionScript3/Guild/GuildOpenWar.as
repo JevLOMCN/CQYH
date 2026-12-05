@@ -16,11 +16,11 @@
 		public var txt_crystal:TextField;
 		public var txt_silver:TextField;
 		public var active_dec:TextField;
-		public var GuildID:int;//活动ID
+		public var GuildID:int;//Event ID
 		override protected function configUI():void
 		{
 			super.configUI();
-			this.SetWindowTitle("宣战");
+			this.SetWindowTitle("Declare War");
 			this.visible=false;
 			
 			clear();

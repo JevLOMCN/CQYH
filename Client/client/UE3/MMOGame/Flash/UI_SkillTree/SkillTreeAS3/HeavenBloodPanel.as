@@ -73,7 +73,7 @@
 			trace(">>>>>>>>>>>>>>> HeavenBloodTabPanel::configUI  end ");
 		}
 		
-		//播放动画类型
+		//Animation playback type
 		public function UCUpdateBloodSlotState(nPanel:int,nIndex:int,nState:int)
 		{
 			 if(nCurIndexPanel == 0)

@@ -46,10 +46,10 @@ package ActionScript3.Mall
 			notice_mc = noticeClip_mc.getChildByName("notice_tf") as TextField;
 			/*var tNotice = new Array;
 			
-			var tstr:String = String("<font color = '#14a800'>[0时57分]</font>wanjia购买了<font color = '#1EFF00'><a href='event:,3,2'><u>银</u></a></font>");
-			tstr = String("<font color = '#14a800'>[0时57分]</font>wanjia购买了<font color = '#1EFF00'><a href='event:,3,2'><u>银1</u></a></font>");
-			tstr = String("<font color = '#14a800'>[0时57分]</font>wanjia购买了<font color = '#1EFF00'><a href='event:,3,2'><u>银2</u></a></font>");
-			tstr = String("<font color = '#14a800'>[0时57分]</font>wanjia购买了<font color = '#1EFF00'><a href='event:,3,2'><u>银3</u></a></font>");
+			var tstr:String = String("<font color = '#14a800'>[0h 57m]</font>wanjia bought <font color = '#1EFF00'><a href='event:,3,2'><u>Silver</u></a></font>");
+			tstr = String("<font color = '#14a800'>[0h 57m]</font>wanjia bought <font color = '#1EFF00'><a href='event:,3,2'><u>Silver 1</u></a></font>");
+			tstr = String("<font color = '#14a800'>[0h 57m]</font>wanjia bought <font color = '#1EFF00'><a href='event:,3,2'><u>Silver 2</u></a></font>");
+			tstr = String("<font color = '#14a800'>[0h 57m]</font>wanjia bought <font color = '#1EFF00'><a href='event:,3,2'><u>Silver 3</u></a></font>");
 			 
 			tNotice.push(tstr);*/
 
@@ -182,7 +182,7 @@ package ActionScript3.Mall
 		function onLinkOverCallBack(e:TextEventEx)
 		{
 			trace("onLinkOverCallBack");;
-			var commandParameter:Array = e.text.split(",");//获取event:后面的内容的数组
+			var commandParameter:Array = e.text.split(",");//Get array of values following "event:"
 			ExternalInterface.call( "ASTrace", "ASLinkOverCallBack:" + commandParameter.toString());
 			ExternalInterface.call( "ASLinkOverCallBack", commandParameter);
 		}
@@ -190,7 +190,7 @@ package ActionScript3.Mall
 		function onLinkOutCallBack(e:TextEventEx)
 		{
 			trace("onLinkOutCallBack");
-			var commandParameter:Array = e.text.split(",");//获取event:后面的内容的数组
+			var commandParameter:Array = e.text.split(",");//Get array of values following "event:"
 			ExternalInterface.call( "ASTrace", "ASLinkOutCallBack:" + commandParameter.toString());
 			ExternalInterface.call( "ASLinkOutCallBack", commandParameter);
 		}
@@ -198,7 +198,7 @@ package ActionScript3.Mall
 		function onLinkCallBack(e:TextEvent)
 		{
 			trace("onLinkCallBack");
-			var commandParameter:Array = e.text.split(",");//获取event:后面的内容的数组
+			var commandParameter:Array = e.text.split(",");//Get array of values following "event:"
 			ExternalInterface.call( "ASLinkCallBack", commandParameter);
 		}
 	}

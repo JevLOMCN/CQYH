@@ -88,7 +88,7 @@
 			dat.lv_max = parseInt(filter_lv_max.text);
 			dat.lv_min = parseInt(filter_lv_min.text);
 			
-			//eidt by wph:传奇版本中装备没有颜色之分 ，保留数据接口，使用默认值0
+			// edit by wph: In the Legend (Mir) version gear has no color tiers; keep the data interface with default value 0
 			//dat.item_color_idx = filter_item_color.selectedIndex - 1;
 			//dat.auction_status = filter_auction_status.selectedIndex;
 			
@@ -106,7 +106,7 @@
 			filter_lv_min.text = dat.lv_min.toString();
 			filter_lv_max.text = dat.lv_max.toString();
 			
-			//eidt by wph:传奇版本中装备没有颜色之分 
+			// edit by wph: In the Legend (Mir) version gear has no color tiers 
 //			filter_item_color.dataList = dat.item_color_list;
 //			filter_item_color.SplitData();
 //			filter_item_color.selectedIndex = dat.item_color_idx;
@@ -119,22 +119,22 @@
 		public function DefaultFillData(dat:SearchFilterData)
 		{			
 			dat.item_name = "";
-			dat.player_class_list.push("所有职业");
-			dat.player_class_list.push("战士");
-			dat.player_class_list.push("法师");
-			dat.player_class_list.push("道士");
-			//dat.player_class_list.push("弓手");
+			dat.player_class_list.push("All Classes");
+			dat.player_class_list.push("Warrior");
+			dat.player_class_list.push("Mage");
+			dat.player_class_list.push("Taoist");
+			//dat.player_class_list.push("Archer");
 			
-			// 保持和DefaultUIColor.ini中的道具品质色一致的顺序和颜色值
-			dat.item_color_list.push("所有品质");			
-			dat.item_color_list.push("<font color='#F2FBFF'>白品</font>");
-			dat.item_color_list.push("<font color='#1EFF00'>绿品</font>");
-			dat.item_color_list.push("<font color='#0070DD'>蓝品</font>");
-			dat.item_color_list.push("<font color='#A335EE'>紫品</font>");
-			dat.item_color_list.push("<font color='#FF8000'>橙品</font>");
-			dat.auction_status_list.push("所有状态");
-			dat.auction_status_list.push("已出价");
-			dat.auction_status_list.push("未出价");
+			// Keep order and color values consistent with item quality colors in DefaultUIColor.ini
+			dat.item_color_list.push("All Qualities");			
+			dat.item_color_list.push("<font color='#F2FBFF'>White</font>");
+			dat.item_color_list.push("<font color='#1EFF00'>Green</font>");
+			dat.item_color_list.push("<font color='#0070DD'>Blue</font>");
+			dat.item_color_list.push("<font color='#A335EE'>Purple</font>");
+			dat.item_color_list.push("<font color='#FF8000'>Orange</font>");
+			dat.auction_status_list.push("All Statuses");
+			dat.auction_status_list.push("Bid Placed");
+			dat.auction_status_list.push("No Bids");
 		}
 		
 		public function Test()
@@ -144,7 +144,7 @@
 				var dat:SearchFilterData = new SearchFilterData();
 				DefaultFillData(dat);
 				
-				dat.item_name = "什么样的武器才够厉害";
+				dat.item_name = "What kind of weapon is strong enough";
 				dat.auction_status = 1;
 				dat.item_color_idx = 2;				
 				dat.player_class_idx = 3;

@@ -13,15 +13,15 @@
 	
 	public class BattleFreeSelect extends UIComponent
 	{
-		//战场图
+		//Battleground map
 		public var BattleNameTf:TextField;
-		//战场图
+		//Battleground map
 		public var BtlPicImgLoder:UILoader;
-		//战场描述
+		//Battleground description
 		public var BtlDescTf:TextField;
-		//物品奖励
+		//Item rewards
 		public var BtlAwardItemsIcon0:IconSlot;
-		//经验奖励
+		//EXP reward
 		public var BtlAwardExpTf:TextField;
 		
 		override protected function configUI():void

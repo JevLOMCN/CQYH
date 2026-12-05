@@ -71,15 +71,15 @@
 			_curState = state;
 			switch(state){
 				case STATE_REGISTRATION:
-					//UCSetTitleOfWindow('公平竞技场');
-					UCSetTopTipsText("您的最高连胜：");
-					UCSetTopTipAdditionalText("十八连胜");
-					UCSetTotalBonusText("1,000万");
-					UCSetTotalCostText('20万');
-					UCSetPlayerNameText("测试玩家七个字");
-					UCSetBottomTipsText("参赛报名需花费");
+					//UCSetTitleOfWindow('Fair Arena');
+					UCSetTopTipsText("Your Best Win Streak: ");
+					UCSetTopTipAdditionalText("18 Win Streak");
+					UCSetTotalBonusText("10M");
+					UCSetTotalCostText('200k');
+					UCSetPlayerNameText("Test Player Name");
+					UCSetBottomTipsText("Entry Fee: ");
 					UCSetTicketCostText('5,000');
-					UCSetActionButton('报名参赛');
+					UCSetActionButton('Register');
 					//UCSetRewardRanksData([800,2250,3750,5000]);
 					UCSetEntryRewardsRank(2,0.8);
 					//data 3 int ,2 string
@@ -90,19 +90,19 @@
 						newRewardViewItemData = new RewardItemData();
 						newRewardViewItemData.itemID = 100 + i;
 						newRewardViewItemData.iconName = "0.TGA";
-						newRewardViewItemData.description = "奖品"+i+","+"OO"+","+"XX";
-						newRewardViewItemData.rewardMnyRequire = (i+1)*10000+"万";
+						newRewardViewItemData.description = "Reward "+i+","+"OO"+","+"XX";
+						newRewardViewItemData.rewardMnyRequire = (i+1)*10000+"0k";
 						testDataArray.push( newRewardViewItemData );
 					}
 					UCSetRewardItemListData(testDataArray);
 					
-					UCSetBattleRewardsRankInfo(['1025万','125万','25万','5万']);
+					UCSetBattleRewardsRankInfo(['10.25M','1.25M','250k','50k']);
 					UCSetBattleResult(getTestResult(0));
 					break;
 				case STATE_ENTRY:
-					UCSetBottomTipsText("报名已成功");
+					UCSetBottomTipsText("Registered Successfully");
 					UCSetTicketCostText('', false);
-					UCSetActionButton('取消参赛');
+					UCSetActionButton('Withdraw');
 					UCSetBattleResult(getTestResult(2));
 					UCSetEntryRewardsRank(1,0.3);
 					
@@ -121,17 +121,17 @@
 			var newRewardData:BattleRewardData;
 			switch(state){
 				case 0:
-					result.battleInfo = "比赛结果尚未产生";
+					result.battleInfo = "Match results not yet available";
 					break;
 				case 1:
 					result.topStreak = '20';
-					result.myStreak = "未参赛";
-					result.rewardInfo = "无";
+					result.myStreak = "Not Entered";
+					result.rewardInfo = "None";
 					break;
 				case 2:
 					result.topStreak = '20';
 					result.myStreak = "12";
-					result.rewardInfo = "未获奖";
+					result.rewardInfo = "No Prize";
 					if( result.battleReward == null ){
 						result.battleReward = new Array();
 					}
@@ -149,7 +149,7 @@
 				case 3:
 					result.topStreak = '20';
 					result.myStreak = "19";
-					result.rewardInfo = "一等奖";
+					result.rewardInfo = "1st Prize";
 					if( result.battleReward == null ){
 						result.battleReward = new Array();
 					}

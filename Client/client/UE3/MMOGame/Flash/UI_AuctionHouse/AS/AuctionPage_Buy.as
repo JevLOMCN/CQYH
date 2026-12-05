@@ -53,7 +53,7 @@
 
 		var _auctionListContrl:AuctionListItem_Control;
 		//var _auctionFailedListContrl:AuctionListItem_Control;
-		//var _currentSelectBuyingList:Boolean; // 当前选择的是哪个表
+		//var _currentSelectBuyingList:Boolean; // Which list is currently selected
 		
 		public var sort_buy:Auction_Sort;
 	//	public var sort_failed:Auction_Sort;
@@ -148,13 +148,13 @@
 				{
 					
 					dat.AuctionID = i;
-					dat.ItemName = "神奇的道具" + i.toString();
+					dat.ItemName = "Magic Item" + i.toString();
 					dat.ItemLevel = i;
 					dat.FixedPrice = 0;
 					dat.CurrentAuctionPrice = (i - 1) % 8;
 					dat.ItemData = new ItemSlotData();
-					dat.Seller = "当前出价" + i.toString();
-					dat.Buyer = "当前出价" + dat.BuyerID.toString();
+					dat.Seller = "Current Bid" + i.toString();
+					dat.Buyer = "Current Bid" + dat.BuyerID.toString();
 					dat.IsAuction = true;
 					dat.IsMyAuction = true;
 				}
@@ -162,13 +162,13 @@
 				{
 					
 					dat.AuctionID = i;
-					dat.ItemName = "神奇的道具神奇的道具" + i.toString();
+					dat.ItemName = "Magic Item Magic Item" + i.toString();
 					dat.ItemLevel = i;
 					dat.FixedPrice = i;
 					dat.CurrentAuctionPrice = (i - 1) % 8;
 					dat.ItemData = new ItemSlotData();
-					dat.Seller = "卖家" + i.toString();
-					dat.Buyer = "当前出价" + dat.BuyerID.toString();
+					dat.Seller = "Seller" + i.toString();
+					dat.Buyer = "Current Bid" + dat.BuyerID.toString();
 					dat.IsAuction = false;
 					dat.IsMyAuction = false;
 					dat.CurrentTabPage = 2;
@@ -191,7 +191,7 @@
 
 		public function updateUI(selIdx:int, buyingList:Boolean, fixedPrice:int)
 		{
-			btn_auction.enabled = selIdx != -1 && !buyingList; // 只有不是在拍卖列表中的才能再次拍卖
+			btn_auction.enabled = selIdx != -1 && !buyingList; // Only items not currently in the auction list can be auctioned again
 			btn_fixedprice_buy.enabled = (selIdx != -1) && (fixedPrice > 0);
 		}
 		
@@ -211,7 +211,7 @@
 					var obj:AuctionItemData = provider.requestItemAt(event.index) as AuctionItemData;
 					this.auction_money.setMoney(obj.getNextAuctionPrice());
 					
-					//判断当前状态
+					// Check current status
 					if(btn_bidding.selected == true)
 						updateUI(event.index, true, obj.FixedPrice);
 					else
@@ -374,8 +374,8 @@
 		{
 			sort_buy.resetSort();
 			//sort_failed.resetSort();
-			tabTitle.tf_price.text = "价格(竞拍价)";
-			//hdr_price_current_fail.label = "价格(竞拍价)";
+			tabTitle.tf_price.text = "Price (Bid)";
+			//hdr_price_current_fail.label = "Price (Bid)";
 			_auctionListContrl.resetSortType();
 			//_auctionFailedListContrl.resetSortType();
 		}

@@ -1,5 +1,5 @@
 ﻿//
-// 家族查看列表节点
+// Guild View List Item
 //
 package ActionScript3.Guild
 {

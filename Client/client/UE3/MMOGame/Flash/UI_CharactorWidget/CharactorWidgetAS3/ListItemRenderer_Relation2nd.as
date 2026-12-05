@@ -30,7 +30,7 @@
 			if (data && data.deepth ==1)
 			{
 				visible = true;
-				//更新文字
+				// Update text
 				titleName.text 	= data.label;
 				TipsObj.title 	= data.label;
 				TipsObj.text  	= data.tips;

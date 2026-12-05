@@ -1,5 +1,5 @@
 ﻿//
-// 家族外交信息
+// Guild Diplomacy Info
 //
 package ActionScript3.Guild
 {
@@ -64,7 +64,7 @@ package ActionScript3.Guild
 			for (var i:int = 0; i < 10; i++)
 			{
 				var item_data:Object = new Object;
-				item_data.guild_name = "联盟列表"+i;
+				item_data.guild_name = "Alliance List"+i;
 				item_data.guild_level = 1;
 				item_data.guild_member_count = 10;
 				item_data.guild_left_time = 10;

@@ -1,5 +1,5 @@
 ﻿//
-// 家族查看
+// View Guild
 //
 package ActionScript3.Guild
 {
@@ -46,7 +46,7 @@ package ActionScript3.Guild
 		public var guild_view_apply_mc : Button;
 		public var guild_view_war_mc : Button;
 		
-		public var war:GuildOpenWar;//宣战请求
+		public var war:GuildOpenWar;//War declaration request
 		
 		public var guild_view_name_tf : TextField;
 		public var guild_view_leader_tf : TextField;

@@ -44,16 +44,12 @@
 				
 			if(null != ok_btn_mc)
 			{
-				ok_btn_mc.label = "确定";
+				ok_btn_mc.label = "Confirm";
 				ok_btn_mc.addEventListener(MouseEvent.CLICK, OnOKClick);
 			}
 			
 			if(null != desc_txt_mc)
-				desc_txt_mc.text = "1、在出售价格栏位中输入价格开始拍卖，交易成功之后将会收取一定比例的交易税\
-												2、实际的竞标价格大于出售价格，多余的部分由买方承担\
-												3、装备一旦上架后将无法修改价格也无法取消，请慎重填写价格\
-												4、拍卖时限到后，出价最高者获得装备，成交金币（扣除交易税）通过邮件发放，如无人竞\
-												     拍则退回装备";
+				desc_txt_mc.text = "1. Enter a price in the sale price field to start the auction. A transaction tax will be deducted upon a successful sale.\n2. If the actual bid price exceeds the sale price, the buyer covers the difference.\n3. Once listed, the price cannot be modified and the auction cannot be canceled. Please enter the price carefully.\n4. When the auction ends, the highest bidder receives the gear and the gold (minus tax) is sent via mail. Unsold gear is returned.";
 		}
 		
 		function OnOKClick():void

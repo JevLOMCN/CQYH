@@ -3,7 +3,7 @@ Created:2013/07
 Filename: DropItemHint
 file ext:as
 Author:hemu@snda
-Purpose:Tips系统 掉落拾取（其实是个按钮，并不是真正的Tip 延续习惯）
+Purpose: Tips System Drop Pickup (actually a button, not a real Tip; kept by convention)
 *********************************************************************/
 
 package ActionScript3.Tips

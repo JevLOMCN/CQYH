@@ -58,8 +58,8 @@
 		{
 			super.configUI();
 
-			btn_confirm.label="确认";
-			btn_cancel.label="取消";
+			btn_confirm.label="Confirm";
+			btn_cancel.label="Cancel";
 
 			btn_confirm.addEventListener( "click",ConfirmAbilityBtn );
 			btn_cancel.addEventListener( "click",CancelAbilityBtn );
@@ -100,11 +100,11 @@
 			var newPos:int =  tObj.x + tObj.width / 2.0 -110;
 			//Tween 
 
-			//背面光
+			//Backlight
 			mcHighLight.x = newPos-mcHighLight.width / 2.0;
-			//定位小箭头
+			//Position small arrow
 			innerFrameArrow_mc.x = newPos-innerFrameArrow_mc.width / 2.0 
-				//通知刷新
+				//Notify refresh
 				CurrentAvartaSlotId = id;
 			ExternalInterface.call("ASSetCurrentAvarta",CurrentAvartaSlotId );
 		}
@@ -114,7 +114,7 @@
 			trace("ConfirmAbilityBtn()::");
 			parent['SpellConsole'].visible=true  ;
 			parent['AvartaModify'].visible=false ;
-			//  CurrentAvartaSlotId 上换成了 SelectAbilityId
+			//  Replaced CurrentAvartaSlotId with SelectAbilityId
 			ExternalInterface.call("ASConfirmAvarta");
 		}
 		

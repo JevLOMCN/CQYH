@@ -31,7 +31,7 @@
 			if (data && data.deepth ==2)
 			{
 				visible = true;
-				//更新文字
+				// Update text
 				titleName.text = data.label;
 				TipsObj.title 	= data.label;
 				TipsObj.text  	= data.tips;		
@@ -43,7 +43,7 @@
 				else{
 					TrackCheck_mc.selected = false;
 				}
-				//		//更新展开符号
+				//		// Update expand symbol
 				//		if (lastType!=data.type)
 				//		{
 				//			lastType = data.type;
@@ -62,7 +62,7 @@
 				//					break;
 				//			}
 				//		}
-				//更新声望条
+				// Update reputation bar
 				bar.updateData(data);
 				
 			}

@@ -173,7 +173,7 @@ package ActionScript3.Slot
 				return;
 			}
 			
-			//非拖动
+			//Not dragging
 			if ( isLeftMouseBtn(event) ){
 				if(_mouseDrag == false){
 					_mouseDown = false;
@@ -189,7 +189,7 @@ package ActionScript3.Slot
 			{
 				return;
 			}
-			//拖动状态
+			//Dragging state
 			if ( isLeftMouseBtn(event) ){
 				var targObject:DisplayObject = Extensions.getMouseTopMostEntity();
 				var targSlot:MySlot		= 	 targObject as MySlot;

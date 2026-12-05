@@ -46,7 +46,7 @@
 			var helper_list_item:Object = null;
 			
 			helper_list_item = new Object;
-			helper_list_item.label = "第" + 0 + "级";
+			helper_list_item.label = "No. " + 0 + " Lv.";
 			helper_list_item.index = 0;
 			helper_list_item.type = 1;
 			helper_list_item.deepth = 0;
@@ -57,7 +57,7 @@
 			helper_list.push(helper_list_item);
 			
 			helper_list_item = new Object;
-			helper_list_item.label = "第" + 1 + "级";
+			helper_list_item.label = "No. " + 1 + " Lv.";
 			helper_list_item.index = 1;
 			helper_list_item.type = 1;
 			helper_list_item.deepth = 1;
@@ -68,7 +68,7 @@
 			helper_list.push(helper_list_item);
 			
 			helper_list_item = new Object;
-			helper_list_item.label = "第" + 2 + "级";
+			helper_list_item.label = "No. " + 2 + " Lv.";
 			helper_list_item.index = 2;
 			helper_list_item.type = 1;
 			helper_list_item.deepth = 0;
@@ -79,7 +79,7 @@
 			helper_list.push(helper_list_item);
 			
 			helper_list_item = new Object;
-			helper_list_item.label = "第" + 3 + "级";
+			helper_list_item.label = "No. " + 3 + " Lv.";
 			helper_list_item.index = 3;
 			helper_list_item.type = 1;
 			helper_list_item.deepth = 1;
@@ -90,7 +90,7 @@
 			helper_list.push(helper_list_item);
 			
 			helper_list_item = new Object;
-			helper_list_item.label = "第" + 4 + "级";
+			helper_list_item.label = "No. " + 4 + " Lv.";
 			helper_list_item.index = 4;
 			helper_list_item.type = 1;
 			helper_list_item.deepth = 1;
@@ -101,7 +101,7 @@
 			helper_list.push(helper_list_item);
 			
 			helper_list_item = new Object;
-			helper_list_item.label = "第" + 5 + "级";
+			helper_list_item.label = "No. " + 5 + " Lv.";
 			helper_list_item.index = 5;
 			helper_list_item.type = 1;
 			helper_list_item.deepth = 0;
@@ -112,7 +112,7 @@
 			helper_list.push(helper_list_item);
 			
 			helper_list_item = new Object;
-			helper_list_item.label = "第" + 6 + "级";
+			helper_list_item.label = "No. " + 6 + " Lv.";
 			helper_list_item.index = 6;
 			helper_list_item.type = 1;
 			helper_list_item.deepth = 1;

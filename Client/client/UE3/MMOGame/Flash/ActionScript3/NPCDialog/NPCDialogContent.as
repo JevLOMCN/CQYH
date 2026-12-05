@@ -28,7 +28,7 @@
 		public var _btn_abort:Button;
 		public var _btn_close_diag:Button;
 		
-		// 用于新手引导挂接控件
+		// Used to attach controls for beginner tutorial
 		public var _guide_quest:MovieClip;
 		public var _guide_npc:MovieClip;
 		
@@ -50,7 +50,7 @@
         public var btn_hit:Button;
 		public var _award_select_title_txt:TextField;
 		public var _award_select_mc:MovieClip;
-		public var _awardTitleBg_mc:MovieClip; //任务奖励标题背景
+		public var _awardTitleBg_mc:MovieClip; //Quest reward title background
 
 		public var _parentPanel:INPCDialogPanel;
 
@@ -209,7 +209,7 @@
 		function onLinkCallBack(e:TextEvent)
 		{
 			playSound("menu_click");
-			var commandParameter:Array = e.text.split(",");//获取event:后面的内容的数组
+			var commandParameter:Array = e.text.split(",");//Get array of values following "event:"
 
 			ExternalInterface.call( "ASTrace", "ASLinkCallBack:" + commandParameter.toString());
 			ExternalInterface.call( "ASLinkCallBack", commandParameter);
@@ -218,7 +218,7 @@
 		function onLinkOverCallBack(e:TextEventEx)
 		{
 			playSound("menu_highlight");
-			var commandParameter:Array = e.text.split(",");//获取event:后面的内容的数组
+			var commandParameter:Array = e.text.split(",");//Get array of values following "event:"
 
 			ExternalInterface.call( "ASTrace", "ASLinkOverCallBack:" + commandParameter.toString());
 			ExternalInterface.call( "ASLinkOverCallBack", commandParameter);
@@ -226,7 +226,7 @@
 
 		function onLinkOutCallBack(e:TextEventEx)
 		{
-			var commandParameter:Array = e.text.split(",");//获取event:后面的内容的数组
+			var commandParameter:Array = e.text.split(",");//Get array of values following "event:"
 
 			ExternalInterface.call( "ASTrace", "ASLinkOutCallBack:" + commandParameter.toString());
 			ExternalInterface.call( "ASLinkOutCallBack", commandParameter);
@@ -250,7 +250,7 @@
 			{
 				--_currentPageIndx;
 				ExternalInterface.call( "ASNPCDialogPage", _currentPageIndx );
-				updatePageBtnVisible();// 先更新，后面任务页面会隐藏
+				updatePageBtnVisible();// Update first; quest page will be hidden later
 				updateToPage(_currentPageIndx);
 			}
 		}
@@ -487,7 +487,7 @@
 							//ExternalInterface.call("ASTrace", "************ updateDiagContent 8:" + opt.option_icon);						
 							if(opt.option_icon.length > 0)
 							{
-								// 不正确的source参数会出问题
+								// An invalid source parameter will cause issues
 								iconLoader.source = opt.option_icon;
 							}
 							
@@ -553,16 +553,16 @@
 /*				if ((dat.quest_awards != null && dat.quest_awards.length) > 0
 					|| (dat.quest_award_select != null && dat.quest_award_select.length > 0))
 				{
-					// 离上面的文本框多20像素
+					// 20 pixels below the text box above
 
 				}
 				else
 				{
-					// 只显示金钱和经验，需要靠下显示
+					// Only show gold and EXP; align lower
 					
 				}*/
 				
-				// _awardTitleBg_mc 高度单独算
+				// Calculate _awardTitleBg_mc height separately
 				nextY = this._awardTitleBg_mc.y + 30;				
 
 				if (dat.quest_awards != null && dat.quest_awards.length > 0)
@@ -573,7 +573,7 @@
 					
 					this._award_mc.visible = true;
 					this._award_mc.y = nextY;
-					nextY +=  C_AwardItemHeight;//this._award_mc.height; SlotItem有闪光特效
+					nextY +=  C_AwardItemHeight;//this._award_mc.height; SlotItem has a glow effect
 
 					for (i = 0; i < dat.quest_awards.length; ++i)
 					{
@@ -598,10 +598,10 @@
 				if (dat.quest_award_select != null && dat.quest_award_select.length > 0)
 				{
 					this._award_select_title_txt.visible = true;
-					this._award_select_title_txt.text = "您可以得到以下奖励：";
+					this._award_select_title_txt.text = "You can receive the following rewards:";
 					if (dat.quest_award_select.length > 1)
 					{
-						this._award_select_title_txt.text = "你可以从下列奖励中选择一个：";
+						this._award_select_title_txt.text = "You can choose one of the following rewards:";
 					}
 					this._awardTitleBg_mc.visible = true;
 					this._award_select_title_txt.y = nextY;
@@ -661,7 +661,7 @@
 				
 				nextY = _award_exp_caption.y + _award_exp_caption.height + 12;
 				
-				// 只算Y，X摆放时决定
+				// Calculate Y only; X is determined during placement
 				this._btn_accept.y = nextY;
 				this._btn_reject.y = nextY;
 				this._btn_submit.y = nextY;

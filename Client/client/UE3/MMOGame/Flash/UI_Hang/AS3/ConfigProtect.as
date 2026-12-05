@@ -51,7 +51,7 @@
 			}
 		}
 		
-		//请求读取 道具默认配置
+		// Request to load default item config
 		private function OnDefault(evt:MouseEvent):void
 		{
 			ExternalInterface.call("ASProtectConfiglData", this);
@@ -76,10 +76,10 @@
 				dat=mc.getProtectData();
 				arr.push(dat);
 			}
-			ExternalInterface.call("ASApplyProtectConfig",arr);//请求保护配置
+			ExternalInterface.call("ASApplyProtectConfig",arr);// Request protection config
 		}
 		
-		//设置保护数据
+		// Set protection data
 		public function SetProtectData(dat:Array):void
 		{
 			if(dat)
@@ -99,7 +99,7 @@
 		}
 		
 		public function setItemData(dat:Array):void
-		{//设置道具数据
+		{// Set item data
 		    if(dat)
 			{
 				var i:int=2;
@@ -144,7 +144,7 @@
 			 for (var i:int = 0; i < 20; i++) {
 				 var dat:ItemData=new ItemData();
 				 dat.index=i;
-				 dat.label="道具名称"+i;
+				 dat.label="Item Name "+i;
 				 if(i<6)
 				 {
 					 dat.itemType=1;

@@ -67,7 +67,7 @@
 		{
 			super.configUI();
 			root.stage.removeEventListener(Event.RESIZE,_ReSizeStage);
-			root.stage.addEventListener( Event.RESIZE , _ReSizeStage );//只监听父容器的舞台大小改变
+			root.stage.addEventListener( Event.RESIZE , _ReSizeStage );//Only listen to stage resize events on the parent container
 		}
 		
 		public function GetMouseTopMostEntity()

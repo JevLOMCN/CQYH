@@ -23,7 +23,7 @@
 			this.addEventListener(MouseEvent.ROLL_OVER, onRollOverListItem);
 			this.addEventListener(MouseEvent.ROLL_OUT, onRollOutListItem);
 			
-			// 这里一定要注意设置回调处理函数
+			// Be sure to set the callback handler here
 			setUpdateDataCallBack(updateData);
 		}
 

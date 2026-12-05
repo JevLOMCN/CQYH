@@ -33,7 +33,7 @@
 			//ExternalInterface.call("ASRegisterLoginModule", this);
 			startLogo.addEventListener("LogoMovieEnd",logoMovieEndHandler);
 			startLogo.gotoAndStop(1);
-			//ExternalInterface.call("SetFirstOpenGame",this,"IsFirstOpenGame" );//可以删除的
+			//ExternalInterface.call("SetFirstOpenGame",this,"IsFirstOpenGame" );// Can be deleted
 			btn_mc.btn_Settings.addEventListener(MouseEvent.CLICK,clickSetting );
 			btn_mc.btn_Quit.addEventListener(MouseEvent.CLICK,clickQuit );
 			btn_mc.btn_mainpage.addEventListener(MouseEvent.CLICK,clickMain);
@@ -43,7 +43,7 @@
 			GameDispathcher.getInstance().addEventListener(ParamEvent.STAGECHANGE,stageChangeHandler);
 			stageChangeHandler(null);
 			//ShowLoginInputBoxes(false);
-			//updateNotice("亲爱的玩家，您好： ");
+			//updateNotice("Dear Player, hello: ");
 		}
 		
 		public function logoMovieEndHandler(evt:Event):void
@@ -126,7 +126,7 @@
 			ExternalInterface.call("ASPlayCGBik");
 		}
 		private function clickRecharge(e:MouseEvent):void
-		{//充值
+		{//Top up
 			ExternalInterface.call("ASGameRecharge");
 		}
 
@@ -141,12 +141,12 @@
 		}
 
 		private function clickMain(e:MouseEvent):void
-		{//注册账号
+		{//Register account
 			ExternalInterface.call("ASLoginMainHome");
 		}
 
 		private function clickEditPwd(e:MouseEvent):void
-		{//修改密码
+		{//Change password
 			ExternalInterface.call("ASLoginEditPwd");
 		}
 

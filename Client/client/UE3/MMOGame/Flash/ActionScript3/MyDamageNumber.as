@@ -18,7 +18,7 @@
 	public class MyDamageNumber extends UIComponent
 	{
 		public var count:int;
-		public var NumType:int=0;//数字类型
+		public var NumType:int=0;//Number type
 		public var TxtType:int=0;
 		public var bNeedUpdate:Boolean;
 		
@@ -32,16 +32,16 @@
 		
 		public var dynamicX:Number = 0;
 		public var dynamicY:Number = 0;
-		//		public var yellow_mc:Class;//金色数字
-		//		public var red_mc:Class;//黄色数字
-		//		public var white_mc:MovieClip=new MovieClip();//白色数字
-		//		public var blue_mc:Class;//黄色数字
-		//        public var green_mc:Class;//绿色数字
+		//		public var yellow_mc:Class;// Gold numbers
+		//		public var red_mc:Class;// Yellow numbers
+		//		public var white_mc:MovieClip=new MovieClip();// White numbers
+		//		public var blue_mc:Class;// Yellow numbers
+		//        public var green_mc:Class;// Green numbers
 		//		public var xpClass:Class;
 		//		public var goldClass:Class;
-		//		public var AchieveClass:Class;//成就 
-		//		public var MoralClass:Class;//道义值
-		//		public var DodgeClass:Class;//闪避
+		//		public var AchieveClass:Class;// Achievement 
+		//		public var MoralClass:Class;// Virtue Points
+		//		public var DodgeClass:Class;// Dodge
 		
 		public var gObj:GravityObj = new GravityObj();
 		public var removeEnable:Boolean = true;
@@ -61,7 +61,7 @@
 		//			yellow_mc=getDefinitionByName("CriticalChar") as Class;
 		//			red_mc=getDefinitionByName("AttackedChar") as Class;
 		//			blue_mc=getDefinitionByName("BlockChar") as Class;
-		//			green_mc=getDefinitionByName("HpGetChar") as Class;//加血
+		//			green_mc=getDefinitionByName("HpGetChar") as Class;// HP restore
 		//			xpClass=getDefinitionByName("XpTxt") as Class;
 		//			goldClass=getDefinitionByName("GoldTxt") as Class;
 		//			AchieveClass=getDefinitionByName("AchieveTxt") as Class;
@@ -266,11 +266,11 @@
 				}
 				if(NumType==1)
 				{
-					attack_mc.x=-((i*25)>>1);//让伤害数字居中
+					attack_mc.x=-((i*25)>>1);//Center damage numbers
 				}
 				else
 				{
-					attack_mc.x=-(attack_mc.width>>1);//让伤害数字居中
+					attack_mc.x=-(attack_mc.width>>1);//Center damage numbers
 				}
 				origWidth = attack_mc.width;
 				origHeight = attack_mc.height;

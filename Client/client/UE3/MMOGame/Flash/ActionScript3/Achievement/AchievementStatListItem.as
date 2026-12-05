@@ -20,7 +20,7 @@ package ActionScript3.Achievement
 		{
 			super.configUI();
 			
-			// 这里一定要注意设置回调处理函数
+			// Be sure to set the callback handler here
 			setUpdateDataCallBack(updateItemData);
 		}
 		

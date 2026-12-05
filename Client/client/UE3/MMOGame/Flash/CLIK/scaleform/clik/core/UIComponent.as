@@ -92,7 +92,7 @@ package scaleform.clik.core {
 		// UI Elements:
 		public var constraints:Constraints;
 
-		//这两个itemid和iteminfo是传递控件的属性用，一般做响应的返回用
+		//These two (itemid and iteminfo) pass control properties, usually returned in callbacks
         [Inspectable(type="String", name="SoundTheme",defaultValue="default")]
 		public var _soundTheme:String = "default"; 
 
@@ -100,7 +100,7 @@ package scaleform.clik.core {
 		public var itemid:Number = 0; 
 		public var iteminfoid:Number = 0;
 		public var itemdataid:Number = 0;
-		//bg_mc现在临时用于通用窗体的 over响应来吃掉上层消息  早晚我要改掉它
+		//bg_mc is temporarily used for generic window hover handling to swallow upper-layer events; I will refactor this eventually
 		//var bg_mc:UIComponent;
 		public var MaskUI:Boolean = true;
 

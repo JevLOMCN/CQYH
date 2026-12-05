@@ -21,7 +21,7 @@
 			btn_recharge.addEventListener(MouseEvent.CLICK, onRechargeClick);
 			btn_sold.addEventListener(MouseEvent.CLICK, onSoldClick);
 			
-			txt_num_of_cash.visible = false;//wph@2015-10-30 人民币交易暂时屏蔽
+			txt_num_of_cash.visible = false;//wph@2015-10-30 RMB trading temporarily disabled
 		}
 		
 		public function UCSetPlayerMoney(dat:int)

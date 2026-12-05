@@ -10,7 +10,7 @@
 		public var taoist_0:Boolean=false;
 		public var autoTimer:Boolean=false;
 		public var timer:int=0;
-		public var skillId:int;//选中的技能ID
+		public var skillId:int;// Selected skill ID
 		public var skillArr:Array=[];
 		public function SkillConfigData() {
 			// constructor code

@@ -1,5 +1,5 @@
 ﻿//
-// 家族总揽
+// Guild Overview
 //
 package ActionScript3.Guild
 {
@@ -88,7 +88,7 @@ package ActionScript3.Guild
 			guild_bank_all_input_mc.addEventListener(ButtonEvent.CLICK, onToggleClickAllInput);
 			guild_bank_all_output_mc.addEventListener(ButtonEvent.CLICK, onToggleClickAllOutput);
 			
-			guild_bank_post_mc.datastring = "会长=副会长=长老=监事=理事=执事=会员";
+			guild_bank_post_mc.datastring = "Leader=Vice Leader=Elder=Supervisor=Director=Deacon=Member";
 			guild_bank_post_mc.SplitData();
 			guild_post = 0;
 			

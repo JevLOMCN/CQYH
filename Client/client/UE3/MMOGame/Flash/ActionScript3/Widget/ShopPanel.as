@@ -208,7 +208,7 @@
 		
 		private function ClickRepair(evt:MouseEvent):void
 		{
-			if( (evt as MouseEventEx).buttonIdx == 0)//左键
+			if( (evt as MouseEventEx).buttonIdx == 0)//Left-click
 			{
 				ExternalInterface.call( "ASNPCShopRepair" );
 			}
@@ -216,7 +216,7 @@
 		
 		private function ClickRepairAll(evt:MouseEvent):void
 		{
-			if( (evt as MouseEventEx).buttonIdx == 0)//左键
+			if( (evt as MouseEventEx).buttonIdx == 0)//Left-click
 			{
 				ExternalInterface.call( "ASNPCShopRepairAll" );
 			}
@@ -262,7 +262,7 @@
 			}
 		}
 		
-		//控制复选框默认值
+		//Control checkbox default value
 		public function UCSelectFilter(shopId:int):void
 		{
 			if(shopId == SKILL_SHOP || shopId == POSY_SHOP)
@@ -272,7 +272,7 @@
 			ShopContent.updateShow(false);
 		}
 		
-		//更新成就道义值
+		//Update achievement and virtue points
 		public function UCUpdateText(num:String):void
 		{
 			ShopContent.updateText(num);

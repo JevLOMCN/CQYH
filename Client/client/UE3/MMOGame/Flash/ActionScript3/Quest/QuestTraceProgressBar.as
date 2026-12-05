@@ -1,5 +1,5 @@
 ﻿//
-// 成就系统： 任务追踪进度条 
+// Achievement System: Quest tracking progress bar 
 //
 package  ActionScript3.Quest
 {

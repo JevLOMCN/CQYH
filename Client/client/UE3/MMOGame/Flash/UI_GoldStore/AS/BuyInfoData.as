@@ -5,8 +5,8 @@ package UI_GoldStore.AS {
 	
 	public class BuyInfoData extends Object
 	{
-		public var buy_UnitPrice:int; //单价
-		public var buy_Number:int; //寄售数量
-		public var buy_TotalPrice:int; //总点券
+		public var buy_UnitPrice:int; //Unit price
+		public var buy_Number:int; //Listed quantity
+		public var buy_TotalPrice:int; //Total Points
 	};
 }

@@ -3,7 +3,7 @@ Created:2013/04/17
 Filename: SkillTipData
 file ext:as
 Author:hemu@snda
-Purpose:Tips系统View SkillTipData数据包
+Purpose: Tips System View SkillTipData data packet
 *********************************************************************/
 
 package ActionScript3.Tips
@@ -14,10 +14,10 @@ package ActionScript3.Tips
 		public var Id:int;
 		public var IsNext:Boolean;
 		public var SkillName:String;
-		public var SkillLevel:String;  //等级要颜色？没问题
+		public var SkillLevel:String;  //Need colored level text? No problem
 		public var IconName:String;
 		public var SkillCost:String;
-		public var CDTime:String; 		//装备类型 Wired
+		public var CDTime:String; 		//Equipment type Wired
 		public var SkillUnlock:String;
 		
 		public var SkillDescribe:String;

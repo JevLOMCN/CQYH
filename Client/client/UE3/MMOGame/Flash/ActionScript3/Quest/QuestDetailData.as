@@ -58,7 +58,7 @@
 		public var quest_award_activity_icon:String;
 		public var quest_award_activity:int;
 		
-		public var quest_is_urgent:Boolean=false;// 是否显示紧急事件
-		public var quest_urgent:String="";//紧急事件内容
+		public var quest_is_urgent:Boolean=false;// Whether to display urgent event
+		public var quest_urgent:String="";//Urgent event content
 	}
 }
