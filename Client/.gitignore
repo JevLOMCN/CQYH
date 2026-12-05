@@ -436,3 +436,10 @@ __pycache__/
 
 # Generated FaceFX Studio log
 /client/UE3/Engine/EditorResources/FaceFX/Logs/FaceFxStudioLog.html
+
+# Generated encry tool build outputs and intermediates
+/client/UE3/Development/Tools/encry/Debug/
+/client/UE3/Development/Tools/encry/Release/
+/client/UE3/Development/Tools/encry/encry/Debug/
+/client/UE3/Development/Tools/encry/encry/Release/
+/client/UE3/Development/Tools/encry/encry/encry/
