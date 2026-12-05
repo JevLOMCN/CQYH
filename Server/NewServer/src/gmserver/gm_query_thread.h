@@ -17,7 +17,6 @@
 #include "../dbserver/db/db_load_role.h"
 #include "../dbserver/db/db_save_role.h"
 
-struct MYSQL;
 struct DBSetting;
 
 class CGMQueryThread : public CThread

@@ -97,8 +97,13 @@ function(cqyh_copy_runtime_dlls tgt)
                 "-DRUNTIME_DLLS=$<TARGET_RUNTIME_DLLS:${tgt}>"
                 "-DDESTINATION=$<TARGET_FILE_DIR:${tgt}>"
                 -P "${CQYH_SERVER_DIR}/cmake/CopyRuntimeDlls.cmake"
-            COMMAND ${CMAKE_COMMAND} -E copy_if_different ${CQYH_MYSQL_RUNTIME_DLLS} $<TARGET_FILE_DIR:${tgt}>
             VERBATIM)
+        # Empty with the legacy MySQL 5.1 client, whose DLL goes through TARGET_RUNTIME_DLLS above.
+        if(CQYH_MYSQL_RUNTIME_DLLS)
+            add_custom_command(TARGET ${tgt} POST_BUILD
+                COMMAND ${CMAKE_COMMAND} -E copy_if_different ${CQYH_MYSQL_RUNTIME_DLLS} $<TARGET_FILE_DIR:${tgt}>
+                VERBATIM)
+        endif()
 
         # The VC++ 2013 (v120) runtime the prebuilt DLLs and executables depend on; the repo ships both flavours.
         set(redist "${CQYH_SERVER_DIR}/NewServer/bin")
