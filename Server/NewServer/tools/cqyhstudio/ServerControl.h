@@ -57,6 +57,8 @@ namespace CQYHStudio {
         property bool    LaunchTerminal;
         // false = the optional servers (gm, mgate, mobile) are never started by Start All.
         property bool    OptionalEnabled;
+        // "Debug" = <ExeBase>_d.exe, "Release" = <ExeBase>.exe. Start uses only that build; the other is ignored.
+        property String^ Configuration;
         static bool IsOptional(int index);
 
         static int Count();

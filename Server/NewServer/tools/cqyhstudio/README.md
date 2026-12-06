@@ -34,18 +34,19 @@ The exe lands in `build/vs2022/NewServer/tools/cqyhstudio/<config>/CQYHStudio.ex
 | --- | --- |
 | Dashboard | Servers running vs expected, accounts / roles / guilds / yuanbao totals, roles per server group, roles created in the last 7 days |
 | Servers | Start / stop / restart each server (or all), 3 s status poll, per-server log tail, "Open Config" opens the server's `globalconfig\*.lua` |
+| Client | Launches the game client (`MMOGame.exe`): architecture (Win64 / Win32), configuration (Release / Debug / Shipping), renderer (DX11 / DX9), window mode, resolution, `-log`, `-sdot`, `-novsync`, `-nosplash`, the server to connect to (`-ip=area,group,ip,port,ip,port,name`) and extra arguments. Shows the exact command line; Launch, Stop, Copy command, Open folder, Open logs. The client folder is set under Settings |
 | Accounts | `user` + `role` tables: search, sort, characters of the selected account, ban / unban (freezes its characters through the `gm` table), delete account. Passwords are never read. Double-click a character to jump to it on the Characters page |
 | Characters | Every character with class, level, sex, guild, account, times and ban state; search / sort / show deleted. Double-click (or Enter) opens the character window |
 | Run Script | Run SQL against a chosen schema |
 | Database | Schema / table browser with inline cell editing, DDL, indexes |
-| Settings | Servers path, MySQL connection, game schema, XAML root |
+| Settings | Servers path, client path, MySQL connection, game schema, XAML root |
 
 ## Servers
 
 Start order (same as `start_servers_d.bat`): guardserver (from `_GUARD`, `cmd` argument), nameserver,
 dbserver, manageserver, datalogserver, gameserver, loginserver, balanceserver, gateserver. gmserver,
 mgateserver and mobileserver are optional (checkbox). Each is launched with `NewServer\bin` as the working
-directory, from `<name>\<name>64.exe` or `<name>64_d.exe` (the newer one if both exist). Logs are read from
+directory, from `<name>\<name>64_d.exe` (Debug, the default) or `<name>\<name>64.exe` (Release), chosen with the Debug / Release drop-down on the Servers page. Logs are read from
 `NewServer\bin\log\<yyyy_MM_dd>\<prefix>_*.log`.
 
 ## Layout
@@ -54,6 +55,7 @@ directory, from `<name>\<name>64.exe` or `<name>64_d.exe` (the newer one if both
 | --- | --- |
 | `Program.cpp` | STA entry point, creates the WPF `Application` |
 | `MainWindow.h/.cpp` | Shell, navigation, Servers / Database / Settings pages |
+| `ClientPanel.h/.cpp` | Client page: builds the command line and launches / stops the game client |
 | `ServerControl.h/.cpp` | Server definitions, WMI status, start / stop, log and config lookup |
 | `ServerDashboard.h/.cpp` | Dashboard page |
 | `PlayerAdmin.h/.cpp` | Accounts and Characters pages, ban dialog, character window |

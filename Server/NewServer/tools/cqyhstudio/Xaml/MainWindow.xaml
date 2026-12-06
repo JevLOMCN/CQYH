@@ -63,6 +63,7 @@
                              ItemContainerStyle="{StaticResource NavItemStyle}">
                         <ListBoxItem Tag="Dashboard.xaml"  Content="Dashboard"/>
                         <ListBoxItem Tag="Servers.xaml"    Content="Servers"/>
+                        <ListBoxItem Tag="Client.xaml"     Content="Client"/>
                         <ListBoxItem Tag="Accounts.xaml"   Content="Accounts"/>
                         <ListBoxItem Tag="Characters.xaml" Content="Characters"/>
                         <ListBoxItem Tag="GameData.xaml"   Content="Game Data"/>

@@ -12,6 +12,7 @@ endif()
 set(_studio_sources
     AssemblyInfo.cpp
     CharacterData.cpp
+    ClientPanel.cpp
     DbBridge.cpp
     DbBrowser.cpp
     GameData.cpp
@@ -27,7 +28,7 @@ set(_studio_sources
 
 add_executable(cqyhstudio WIN32 ${_studio_sources}
     # headers + data listed so they show up in the solution
-    MainWindow.h CharacterData.h GameData.h GmPanel.h DbBridge.h DbBrowser.h MySqlClient.h PlayerAdmin.h ServerControl.h ServerDashboard.h
+    MainWindow.h CharacterData.h ClientPanel.h GameData.h GmPanel.h DbBridge.h DbBrowser.h MySqlClient.h PlayerAdmin.h ServerControl.h ServerDashboard.h
     StudioLog.h StudioLogNative.h StudioSettings.h ToolConfig.h
     README.md CQYHStudio.config.json)
 

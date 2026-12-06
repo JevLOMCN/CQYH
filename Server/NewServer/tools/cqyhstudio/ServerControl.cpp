@@ -113,21 +113,15 @@ namespace CQYHStudio {
         return nullptr;
     }
 
-    // Newest existing <ExeBase>.exe / <ExeBase>_d.exe of that server.
+    // <ExeBase>_d.exe (Configuration "Debug", the default) or <ExeBase>.exe ("Release") of that server;
+    // nullptr when that build does not exist.
     String^ ServerControl::ExePath(ServerDef^ def)
     {
         if (String::IsNullOrWhiteSpace(ServersPath)) return nullptr;
         String^ dir = Path::Combine(ServersPath, def->Folder);
-        String^ best = nullptr;
-        DateTime bestTime = DateTime::MinValue;
-        for each (String^ suffix in gcnew array<String^> { ".exe", "_d.exe" })
-        {
-            String^ file = Path::Combine(dir, def->ExeBase + suffix);
-            if (!File::Exists(file)) continue;
-            DateTime t = File::GetLastWriteTimeUtc(file);
-            if (best == nullptr || t > bestTime) { best = file; bestTime = t; }
-        }
-        return best;
+        bool release = String::Equals(Configuration, "Release", StringComparison::OrdinalIgnoreCase);
+        String^ file = Path::Combine(dir, def->ExeBase + (release ? ".exe" : "_d.exe"));
+        return File::Exists(file) ? file : nullptr;
     }
 
     // def index -> pids of running matching processes (and start times by pid).
