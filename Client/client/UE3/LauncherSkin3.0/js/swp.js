@@ -11,6 +11,9 @@ function loadData(_url, data, fn) {
 }
 
 function loadLunboData() {
+	// Remote (sdo) banner removed: nothing to fetch, just release the page's ajax gate.
+	window.ajaxRequestCount++;
+	return;
 	// 生成随机时间戳
 	var timestamp = new Date().getTime();
 	$.ajax({

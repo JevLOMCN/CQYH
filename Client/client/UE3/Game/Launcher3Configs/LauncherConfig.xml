@@ -4,7 +4,7 @@
 		  GameName='CQYH'
 		  GameIDName="991002359_8857_v3"
 		  GameIco="Launcher3Modules\game.ico"
-	      GameDownloadConfigPath="https://127.0.0.1/v3launcher"
+	      GameDownloadConfigPath=""
 	/>
 	<MainForm
 		  Web='LauncherSkin3.0/index.html'
@@ -48,7 +48,7 @@
 	<!-- ShowMainWindowOnUpdateComplete：缺省或不写：不弹出主窗口；仅当值为 1 时，更新完成且启用开始按钮后弹出主窗口 -->
 	<Func Life="0" UpdateAll="0" ShowMainWindowOnUpdateComplete="1"/>
 
-	<LogInfo Url="http://127.0.0.1/report3.php"/>
+	<LogInfo Url=""/>
 	<!--增加了Launcher启动之前的预处理选项，目前支持清理游戏自身相关进程，以及清除其他进程-->
 	<!--CleanSelfGameOption节点为清理影响到Launcher是否要启动的游戏相关进程选项，SelfGameFileName为待清理的进程名，
   多个请用“|”分割；UserCheckTipInfo为确认信息，若为空，不会有确认弹窗，选择不结束相关进程，Launcher则不会启动；

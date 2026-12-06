@@ -39,6 +39,10 @@ var NewsManager = {
 	},
 	// 加载所有数据
 	loadAllData: function() {
+		// Remote (sdo) news removed: show the empty state and release the page's ajax gate.
+		this.processAllData({});
+		window.ajaxRequestCount++;
+		return;
 		var self = this;
 		// 生成随机时间戳
 		var timestamp = new Date().getTime();

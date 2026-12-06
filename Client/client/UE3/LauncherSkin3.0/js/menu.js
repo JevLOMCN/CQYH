@@ -12,41 +12,10 @@ var bottomMenus = {
 }
 
 var rtMenus = {
-    "Data": [{
-        "Id": 376073,
-        "HomeImagePath": "./images/rt/gw.png",
-        "OutLink": "https://cq.web.sdo.com/web4/guide/default.aspx",
-        "SortIndex": 0,
-        "Title": "Official Website"
-    }, {
-        "Id": 372357,
-        "HomeImagePath": "./images/rt/zc.png",
-        "OutLink": "https://cq.web.sdo.com/register/index.html",
-        "Title": "Register Account"
-    }, {
-        "Id": 372356,
-        "HomeImagePath": "./images/rt/kf.png",
-        "OutLink": "http://kf.sdo.com/",
-        "Title": "Support Center"
-    }, {
-        "Id": 372355,
-        "HomeImagePath": "./images/rt/cq.png",
-        "OutLink": "https://pay.sdo.com/item/GWPAY-991002359",
-        "Title": "Top Up"
-    }, {
-        "Id": 372354,
-        "HomeImagePath": "./images/rt/zlz.png",
-        "OutLink": "https://actcq.web.sdo.com/project/2016/web/0428dataStation/index.html",
-        "Title": "Wiki"
-    }, {
-        "Id": 372353,
-        "HomeImagePath": "./images/rt/qa.png",
-        "OutLink": "https://cq.web.sdo.com/web4/content.aspx?id=387457",
-        "Title": "Client Update FAQ"
-    }],
+    "Data": [],
     "Code": "0",
     "Message": "",
-    "PageCount": 2,
-    "TotalCount": 6,
-    "RecordCount": 6
+    "PageCount": 0,
+    "TotalCount": 0,
+    "RecordCount": 0
 }
