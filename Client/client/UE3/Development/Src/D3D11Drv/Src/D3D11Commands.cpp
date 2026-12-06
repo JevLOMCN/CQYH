@@ -223,11 +223,16 @@ void FD3D11DynamicRHI::SetSamplerState(FVertexShaderRHIParamRef VertexShaderRHI,
 	DYNAMIC_CAST_D3D11RESOURCE(SamplerState,NewState);
 	DYNAMIC_CAST_D3D11RESOURCE(Texture,NewTexture);
 
-	ID3D11ShaderResourceView* SRV = NewTexture->View;
+	ID3D11ShaderResourceView* SRV = NewTexture->GetShaderResourceView();
 	Direct3DDeviceIMContext->VSSetShaderResources(TextureIndex,1,&SRV);
 
 	ID3D11SamplerState* CachedState = GetCachedSamplerState(NewState);
 	Direct3DDeviceIMContext->VSSetSamplers(SamplerIndex,1,&CachedState);
+
+	if (NewTexture->RenderTargetView != NULL || NewTexture->DepthStencilView != NULL)
+	{
+		NewTexture->BoundShaderResourceSlots[SF_Vertex].AddUniqueItem(TextureIndex);
+	}
 }
 // NVCHANGE_END : ASH - VTF fixed for D3D11
 
@@ -425,7 +430,7 @@ void FD3D11DynamicRHI::SetSamplerState(FGeometryShaderRHIParamRef GeometryShader
 	checkSlow(SamplerIndex != USHRT_MAX); // oscar@snda
 	Direct3DDeviceIMContext->GSSetSamplers(SamplerIndex, 1, &CachedState);
 
-	if (NewTexture->RenderTargetView != NULL)
+	if (NewTexture->RenderTargetView != NULL || NewTexture->DepthStencilView != NULL)
 	{
 		NewTexture->BoundShaderResourceSlots[SF_Geometry].AddUniqueItem(TextureIndex);
 	}
@@ -461,7 +466,7 @@ void FD3D11DynamicRHI::SetSamplerState(FComputeShaderRHIParamRef ComputeShaderRH
 	checkSlow(SamplerIndex != USHRT_MAX); // oscar@snda
 	Direct3DDeviceIMContext->CSSetSamplers(SamplerIndex, 1, &CachedState);
 
-	if (NewTexture->RenderTargetView != NULL)
+	if (NewTexture->RenderTargetView != NULL || NewTexture->DepthStencilView != NULL)
 	{
 		NewTexture->BoundShaderResourceSlots[SF_Compute].AddUniqueItem(TextureIndex);
 	}
@@ -484,6 +489,11 @@ void FD3D11DynamicRHI::SetSamplerState(FVertexShaderRHIParamRef VertexShaderRHI,
 	ID3D11SamplerState* CachedState = GetCachedSamplerState(NewState);
 	checkSlow(SamplerIndex != USHRT_MAX); // oscar@snda
 	Direct3DDeviceIMContext->VSSetSamplers(SamplerIndex,1,&CachedState);
+
+	if (NewTexture->RenderTargetView != NULL || NewTexture->DepthStencilView != NULL)
+	{
+		NewTexture->BoundShaderResourceSlots[SF_Vertex].AddUniqueItem(TextureIndex);
+	}
 }
 
 /**
@@ -516,7 +526,7 @@ void FD3D11DynamicRHI::SetSamplerState(FDomainShaderRHIParamRef DomainShaderRHI,
 	checkSlow(SamplerIndex != USHRT_MAX); // oscar@snda
 	Direct3DDeviceIMContext->DSSetSamplers(SamplerIndex,1,&CachedState);
 
-	if (NewTexture->RenderTargetView != NULL)
+	if (NewTexture->RenderTargetView != NULL || NewTexture->DepthStencilView != NULL)
 	{
 		NewTexture->BoundShaderResourceSlots[SF_Domain].AddUniqueItem(TextureIndex);
 	}
@@ -552,7 +562,7 @@ void FD3D11DynamicRHI::SetSamplerState(FHullShaderRHIParamRef HullShaderRHI,UINT
 	checkSlow(SamplerIndex != USHRT_MAX); // oscar@snda
 	Direct3DDeviceIMContext->HSSetSamplers(SamplerIndex,1,&CachedState);
 
-	if (NewTexture->RenderTargetView != NULL)
+	if (NewTexture->RenderTargetView != NULL || NewTexture->DepthStencilView != NULL)
 	{
 		NewTexture->BoundShaderResourceSlots[SF_Hull].AddUniqueItem(TextureIndex);
 	}
@@ -880,8 +890,14 @@ void FD3D11DynamicRHI::SetBlendState(FBlendStateRHIParamRef NewStateRHI)
 
 void FD3D11DynamicRHI::SetMRTBlendState(FBlendStateRHIParamRef NewStateRHI, UINT TargetIndex)
 {
-	//@todo: MRT support for D3D11
-	check(0);
+	check(TargetIndex < D3D11_SIMULTANEOUS_RENDER_TARGET_COUNT);
+	DYNAMIC_CAST_D3D11RESOURCE(BlendState,NewState);
+
+	CurrentBlendState.IndependentBlendEnable = TRUE;
+	CurrentBlendState.RenderTarget[TargetIndex] = NewState->BlendDesc.RenderTarget[0];
+	CurrentBlendFactor = NewState->BlendFactor;
+	ID3D11BlendState* CachedState = GetCachedBlendState(CurrentBlendState,CurrentColorWriteEnable);
+	Direct3DDeviceIMContext->OMSetBlendState(CachedState,(FLOAT*)&CurrentBlendFactor,0xFFFFFFFF);
 }
 
 void FD3D11DynamicRHI::SetRenderTarget( FSurfaceRHIParamRef NewRenderTargetRHI, FSurfaceRHIParamRef NewDepthStencilTargetRHI)

@@ -8,6 +8,16 @@
 // for CalcUnfocusedPercent()
 #include "DepthOfFieldCommon.usf"
 
+// Sanitize NaN/Inf/negative HDR values so a bad skill/particle pixel never blooms into a black square (SM3 & SM5 safe).
+float3 SanitizeGatherHDRColor(float3 C)
+{
+	return float3(
+		(C.r >= 0.0f) ? min(C.r, 65503.0f) : 0.0f,
+		(C.g >= 0.0f) ? min(C.g, 65503.0f) : 0.0f,
+		(C.b >= 0.0f) ? min(C.b, 65503.0f) : 0.0f
+	);
+}
+
 
 /** [x] CustomColorScale */
 half4 GatherParams;
@@ -134,6 +144,7 @@ void MainGatherDOF(
 	{
 		// Sample scene color/depth (1) and accumulate average
 		half4 SceneColorAndDepth1 = CalcSceneColorAndDepthDOFBloomInput(OffsetUVs[ChunkIndex].xy);
+		SceneColorAndDepth1.rgb = SanitizeGatherHDRColor(SceneColorAndDepth1.rgb);
 		//AvgSceneColorAndDepth += SceneColorAndDepth1;
 
 		//shan@snda
@@ -147,6 +158,7 @@ void MainGatherDOF(
 		
 		// Sample scene color/depth (2) and accumulate average
 		half4 SceneColorAndDepth2 = CalcSceneColorAndDepthDOFBloomInput(OffsetUVs[ChunkIndex].wz);
+		SceneColorAndDepth2.rgb = SanitizeGatherHDRColor(SceneColorAndDepth2.rgb);
 		//AvgSceneColorAndDepth += SceneColorAndDepth2;
 
 		//shan@snda
@@ -163,7 +175,7 @@ void MainGatherDOF(
 	//AvgSceneColorAndDepth = AvgSceneColorAndDepth / NUM_SAMPLES;
 
 	//shan@snda
-	AvgSceneColorAndDepth = AvgSceneColorAndDepth / sampleWeight;
+	AvgSceneColorAndDepth = (sampleWeight > 1e-5f) ? (AvgSceneColorAndDepth / sampleWeight) : 0;
 	avgpercent			  = avgpercent/NUM_SAMPLES;
 	half ClampedUnfocusedPercent = avgpercent;
 	//shan@snda
@@ -172,6 +184,8 @@ void MainGatherDOF(
 
 	//scale output down to fit in the [0-1] range of the fixed point filter buffer
 	OutColor = float4(AvgSceneColorAndDepth.rgb * ClampedUnfocusedPercent, ClampedUnfocusedPercent) / MAX_SCENE_COLOR;
+	OutColor.rgb = SanitizeGatherHDRColor(OutColor.rgb);
+	OutColor.a = (OutColor.a >= 0.0f) ? min(OutColor.a, 1.0f) : 0.0f;
 
 #if PS3
 	OutColor = isnan(OutColor) ? half4(0,0,0,0) : OutColor;
@@ -210,6 +224,9 @@ void MainGatherDOF(
 		SceneColor2 = SceneColor2 * TranslColor2.a + TranslColor2.rgb;
 #endif
 
+		SceneColor1 = SanitizeGatherHDRColor(SceneColor1);
+		SceneColor2 = SanitizeGatherHDRColor(SceneColor2);
+
 		AvgBloomColor += ComputeBloomColor(SceneColor1);
 		AvgBloomColor += ComputeBloomColor(SceneColor2);
 	}
@@ -218,7 +235,7 @@ void MainGatherDOF(
 	AvgBloomColor = AvgBloomColor * BloomScaleAndThreshold.x / NUM_SAMPLES;
 
 	//scale output down to fit in the [0-1] range of the fixed point filter buffer, alpha is unused
-	OutColor = float4(AvgBloomColor, 0.0f) / MAX_SCENE_COLOR;
+	OutColor = float4(SanitizeGatherHDRColor(AvgBloomColor / MAX_SCENE_COLOR), 0.0f);
 
 #if PS3
 	OutColor = isnan(OutColor) ? half4(0,0,0,0) : OutColor;

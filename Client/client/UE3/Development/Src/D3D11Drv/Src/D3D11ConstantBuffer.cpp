@@ -175,15 +175,9 @@ void FD3D11DynamicRHI::InitConstantBuffers()
 	for(INT BufferIndex = 0;BufferIndex < MAX_CONSTANT_BUFFER_SLOTS;BufferIndex++)
 	{
 		UINT Size = GConstantBufferSizes[BufferIndex];
-		UINT SubBuffers = 1;
-		if(BufferIndex == GLOBAL_CONSTANT_BUFFER_INDEX)
-		{
-			SubBuffers = 5;
-		}
-
-		// Vertex shader can have subbuffers for index==0.  This is from Epic's original design for the auto-fit of size to
-		//	reduce the update costs of the buffer.
-		VSConstantBuffers.AddItem(new FD3D11ConstantBuffer(this,Size,SubBuffers));
+		// Keep VS global constant buffer at full MAX_GLOBAL_CONSTANT_BUFFER_SIZE (SubBuffers = 1) so
+		// large vertex shader cbuffer bindings never hit a smaller sub-buffer (D3D11 id=351).
+		VSConstantBuffers.AddItem(new FD3D11ConstantBuffer(this,Size,1));
 
 		PSConstantBuffers.AddItem(new FD3D11ConstantBuffer(this,Size));
 		HSConstantBuffers.AddItem(new FD3D11ConstantBuffer(this,Size));
