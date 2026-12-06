@@ -6,6 +6,583 @@
 #include "EnginePrivate.h"
 #include "UnConsoleTools.h"
 
+#if _WINDOWS && !CONSOLE
+/**
+ * Lightweight native Win32 progress overlay shown when compiling missing shaders at startup/load.
+ */
+class FShaderCompileProgressUI
+{
+public:
+	FShaderCompileProgressUI()
+		: BatchTotal(0)
+		, BatchCompleted(0)
+		, MaterialsCompleted(0)
+		, TotalShadersCompleted(0)
+		, OverallCurrent(0)
+		, OverallTotal(0)
+		, ThreadCount(1)
+		, bBatchActive(FALSE)
+		, bThreadClosing(FALSE)
+		, bPostStartupCornerMode(FALSE)
+		, FirstBatchTick(0)
+		, LastActivityTick(0)
+		, ThreadHandle(NULL)
+		, WindowHandle(NULL)
+		, TitleFont(NULL)
+		, BodyFont(NULL)
+		, SmallFont(NULL)
+	{
+	}
+
+	static UBOOL ShouldShow()
+	{
+		if (GIsUnattended || GIsSilent || GIsRequestingExit)
+		{
+			return FALSE;
+		}
+		if (ParseParam(appCmdLine(), TEXT("unattended")) || ParseParam(appCmdLine(), TEXT("nullrhi")))
+		{
+			return FALSE;
+		}
+		if (ParseParam(appCmdLine(), TEXT("ShowCompileProgress")))
+		{
+			return TRUE;
+		}
+		if (GIsEditor || GIsUCC)
+		{
+			return FALSE;
+		}
+		return TRUE;
+	}
+
+	void SetOverallProgress(INT InCurrent, INT InTotal, const TCHAR* InLabel)
+	{
+		FScopeLock Lock(&CritSec);
+		OverallCurrent = InCurrent;
+		OverallTotal = InTotal;
+		OverallLabel = (InLabel && InLabel[0]) ? InLabel : TEXT("");
+		if (ThreadHandle != NULL)
+		{
+			LastActivityTick = GetTickCount();
+		}
+	}
+
+	void ClearOverallProgress()
+	{
+		FScopeLock Lock(&CritSec);
+		OverallCurrent = 0;
+		OverallTotal = 0;
+		OverallLabel = TEXT("");
+		if (ThreadHandle != NULL)
+		{
+			LastActivityTick = GetTickCount();
+		}
+	}
+
+	void BeginBatch(EShaderPlatform Platform, const TCHAR* InMaterialName, INT InBatchTotal, INT InThreadCount)
+	{
+		if (!ShouldShow() || InBatchTotal <= 0)
+		{
+			return;
+		}
+
+		HANDLE StaleThread = NULL;
+		{
+			FScopeLock Lock(&CritSec);
+			if (bThreadClosing && ThreadHandle != NULL)
+			{
+				StaleThread = ThreadHandle;
+				ThreadHandle = NULL;
+				bThreadClosing = FALSE;
+			}
+		}
+
+		if (StaleThread != NULL)
+		{
+			WaitForSingleObject(StaleThread, 2000);
+			CloseHandle(StaleThread);
+		}
+
+		{
+			FScopeLock Lock(&CritSec);
+			if (Platform == SP_PCD3D_SM5)
+			{
+				PlatformLabel = TEXT("DirectX 11");
+			}
+			else if (Platform == SP_PCD3D_SM3)
+			{
+				PlatformLabel = TEXT("DirectX 9");
+			}
+			else
+			{
+				PlatformLabel = ShaderPlatformToText(Platform, TRUE);
+			}
+
+			MaterialName = (InMaterialName && InMaterialName[0]) ? InMaterialName : TEXT("Global / Deferred");
+			BatchTotal = InBatchTotal;
+			BatchCompleted = 0;
+			ThreadCount = Max<INT>(1, InThreadCount);
+			bBatchActive = TRUE;
+			LastActivityTick = GetTickCount();
+
+			if (ThreadHandle == NULL)
+			{
+				MaterialsCompleted = 0;
+				TotalShadersCompleted = 0;
+				FirstBatchTick = LastActivityTick;
+				bPostStartupCornerMode = GIsRunning;
+				bThreadClosing = FALSE;
+				ThreadHandle = CreateThread(NULL, 0, &StaticThreadProc, this, 0, NULL);
+			}
+		}
+	}
+
+	void OnJobFinished()
+	{
+		FScopeLock Lock(&CritSec);
+		if (bBatchActive)
+		{
+			BatchCompleted++;
+			TotalShadersCompleted++;
+			LastActivityTick = GetTickCount();
+		}
+	}
+
+	void EndBatch()
+	{
+		FScopeLock Lock(&CritSec);
+		if (bBatchActive)
+		{
+			bBatchActive = FALSE;
+			MaterialsCompleted++;
+			LastActivityTick = GetTickCount();
+		}
+	}
+
+private:
+	enum
+	{
+		ClientWidth = 540,
+		ClientHeight = 204,
+		TimerId = 1,
+		TimerIntervalMs = 100,
+		IdleCloseDelayMs = 1500
+	};
+
+	static DWORD WINAPI StaticThreadProc(LPVOID Param)
+	{
+		return static_cast<FShaderCompileProgressUI*>(Param)->RunThread();
+	}
+
+	static LRESULT CALLBACK StaticWndProc(HWND Hwnd, UINT Msg, WPARAM WParam, LPARAM LParam)
+	{
+		FShaderCompileProgressUI* Instance = reinterpret_cast<FShaderCompileProgressUI*>(GetWindowLongPtrW(Hwnd, GWLP_USERDATA));
+		if (Msg == WM_NCCREATE)
+		{
+			const CREATESTRUCTW* CreateInfo = reinterpret_cast<const CREATESTRUCTW*>(LParam);
+			Instance = static_cast<FShaderCompileProgressUI*>(CreateInfo->lpCreateParams);
+			SetWindowLongPtrW(Hwnd, GWLP_USERDATA, reinterpret_cast<LONG_PTR>(Instance));
+			return TRUE;
+		}
+		if (Instance != NULL)
+		{
+			return Instance->HandleMessage(Hwnd, Msg, WParam, LParam);
+		}
+		return DefWindowProcW(Hwnd, Msg, WParam, LParam);
+	}
+
+	DWORD RunThread()
+	{
+		HINSTANCE ModuleInst = GetModuleHandleW(NULL);
+		const TCHAR* ClassName = TEXT("UE3ShaderCompileProgressWnd");
+
+		WNDCLASSW Wc;
+		appMemzero(&Wc, sizeof(Wc));
+		Wc.lpfnWndProc = &StaticWndProc;
+		Wc.hInstance = ModuleInst;
+		Wc.hCursor = LoadCursorW(NULL, IDC_WAIT);
+		Wc.lpszClassName = ClassName;
+		RegisterClassW(&Wc);
+
+		UBOOL bCornerMode = FALSE;
+		{
+			FScopeLock Lock(&CritSec);
+			bCornerMode = bPostStartupCornerMode;
+		}
+
+		const DWORD Style = bCornerMode
+			? (WS_POPUP | WS_CAPTION | WS_BORDER)
+			: (WS_POPUP | WS_CAPTION | WS_BORDER | WS_VISIBLE);
+		const DWORD ExStyle = bCornerMode
+			? (WS_EX_TOPMOST | WS_EX_NOACTIVATE)
+			: WS_EX_TOPMOST;
+		RECT WindowRect = { 0, 0, ClientWidth, ClientHeight };
+		AdjustWindowRectEx(&WindowRect, Style, FALSE, ExStyle);
+
+		const INT FullW = WindowRect.right - WindowRect.left;
+		const INT FullH = WindowRect.bottom - WindowRect.top;
+		const INT ScreenW = GetSystemMetrics(SM_CXSCREEN);
+		const INT ScreenH = GetSystemMetrics(SM_CYSCREEN);
+		const INT PosX = bCornerMode
+			? Max<INT>(0, ScreenW - FullW - 20)
+			: Max<INT>(0, (ScreenW - FullW) / 2);
+		const INT PosY = bCornerMode
+			? Max<INT>(0, ScreenH - FullH - 60)
+			: Max<INT>(0, (ScreenH - FullH) / 2);
+
+		TitleFont = CreateFontW(-16, 0, 0, 0, FW_SEMIBOLD, FALSE, FALSE, FALSE, DEFAULT_CHARSET, OUT_DEFAULT_PRECIS, CLIP_DEFAULT_PRECIS, CLEARTYPE_QUALITY, DEFAULT_PITCH | FF_SWISS, TEXT("Segoe UI"));
+		BodyFont = CreateFontW(-14, 0, 0, 0, FW_NORMAL, FALSE, FALSE, FALSE, DEFAULT_CHARSET, OUT_DEFAULT_PRECIS, CLIP_DEFAULT_PRECIS, CLEARTYPE_QUALITY, DEFAULT_PITCH | FF_SWISS, TEXT("Segoe UI"));
+		SmallFont = CreateFontW(-13, 0, 0, 0, FW_NORMAL, FALSE, FALSE, FALSE, DEFAULT_CHARSET, OUT_DEFAULT_PRECIS, CLIP_DEFAULT_PRECIS, CLEARTYPE_QUALITY, DEFAULT_PITCH | FF_SWISS, TEXT("Segoe UI"));
+
+		HWND Hwnd = CreateWindowExW(
+			ExStyle,
+			ClassName,
+			TEXT("Compiling Shaders"),
+			Style,
+			PosX,
+			PosY,
+			FullW,
+			FullH,
+			NULL,
+			NULL,
+			ModuleInst,
+			this
+			);
+
+		if (Hwnd != NULL)
+		{
+			{
+				FScopeLock Lock(&CritSec);
+				WindowHandle = Hwnd;
+			}
+
+			if (bCornerMode)
+			{
+				ShowWindow(Hwnd, SW_SHOWNOACTIVATE);
+			}
+
+			SetTimer(Hwnd, TimerId, TimerIntervalMs, NULL);
+
+			MSG Msg;
+			while (GetMessageW(&Msg, NULL, 0, 0) > 0)
+			{
+				TranslateMessage(&Msg);
+				DispatchMessageW(&Msg);
+			}
+		}
+
+		if (TitleFont) { DeleteObject(TitleFont); TitleFont = NULL; }
+		if (BodyFont) { DeleteObject(BodyFont); BodyFont = NULL; }
+		if (SmallFont) { DeleteObject(SmallFont); SmallFont = NULL; }
+
+		{
+			FScopeLock Lock(&CritSec);
+			WindowHandle = NULL;
+			bThreadClosing = FALSE;
+			if (ThreadHandle != NULL)
+			{
+				CloseHandle(ThreadHandle);
+				ThreadHandle = NULL;
+			}
+		}
+
+		return 0;
+	}
+
+	LRESULT HandleMessage(HWND Hwnd, UINT Msg, WPARAM WParam, LPARAM LParam)
+	{
+		switch (Msg)
+		{
+		case WM_TIMER:
+			if (WParam == TimerId)
+			{
+				UBOOL bShouldClose = FALSE;
+				{
+					FScopeLock Lock(&CritSec);
+					const DWORD IdleMs = GetTickCount() - LastActivityTick;
+					if (GIsRequestingExit || (!bBatchActive && IdleMs >= IdleCloseDelayMs))
+					{
+						bShouldClose = TRUE;
+						bThreadClosing = TRUE;
+					}
+				}
+				if (bShouldClose)
+				{
+					KillTimer(Hwnd, TimerId);
+					DestroyWindow(Hwnd);
+				}
+				else
+				{
+					InvalidateRect(Hwnd, NULL, FALSE);
+				}
+				return 0;
+			}
+			break;
+
+		case WM_PAINT:
+			PaintWindow(Hwnd);
+			return 0;
+
+		case WM_ERASEBKGND:
+			return 1;
+
+		case WM_DESTROY:
+			PostQuitMessage(0);
+			return 0;
+		}
+		return DefWindowProcW(Hwnd, Msg, WParam, LParam);
+	}
+
+	void PaintWindow(HWND Hwnd)
+	{
+		FString LocalPlatform;
+		FString LocalMaterial;
+		FString LocalOverallLabel;
+		INT LocalCompleted = 0;
+		INT LocalTotal = 1;
+		INT LocalMaterialsDone = 0;
+		INT LocalTotalShaders = 0;
+		INT LocalOverallCurrent = 0;
+		INT LocalOverallTotal = 0;
+		INT LocalThreads = 1;
+		UBOOL bLocalActive = FALSE;
+		DWORD ElapsedMs = 0;
+
+		{
+			FScopeLock Lock(&CritSec);
+			LocalPlatform = PlatformLabel;
+			LocalMaterial = MaterialName;
+			LocalOverallLabel = OverallLabel;
+			LocalTotal = Max<INT>(1, BatchTotal);
+			LocalCompleted = Clamp<INT>(BatchCompleted, 0, LocalTotal);
+			LocalMaterialsDone = MaterialsCompleted + (bBatchActive ? 1 : 0);
+			LocalTotalShaders = TotalShadersCompleted;
+			LocalOverallTotal = Max<INT>(0, OverallTotal);
+			LocalOverallCurrent = LocalOverallTotal > 0 ? Clamp<INT>(OverallCurrent, 0, LocalOverallTotal) : 0;
+			LocalThreads = Max<INT>(1, ThreadCount);
+			bLocalActive = bBatchActive;
+			ElapsedMs = GetTickCount() - FirstBatchTick;
+		}
+
+		PAINTSTRUCT Ps;
+		HDC PaintDC = BeginPaint(Hwnd, &Ps);
+		if (!PaintDC)
+		{
+			return;
+		}
+
+		RECT ClientRect;
+		GetClientRect(Hwnd, &ClientRect);
+		const INT W = Max<INT>(1, ClientRect.right - ClientRect.left);
+		const INT H = Max<INT>(1, ClientRect.bottom - ClientRect.top);
+
+		HDC MemDC = CreateCompatibleDC(PaintDC);
+		HBITMAP BackBmp = CreateCompatibleBitmap(PaintDC, W, H);
+		HGDIOBJ OldBmp = SelectObject(MemDC, BackBmp);
+
+		HBRUSH BgBrush = CreateSolidBrush(RGB(24, 28, 36));
+		FillRect(MemDC, &ClientRect, BgBrush);
+		DeleteObject(BgBrush);
+
+		SetBkMode(MemDC, TRANSPARENT);
+		HGDIOBJ OldFont = SelectObject(MemDC, TitleFont ? TitleFont : GetStockObject(DEFAULT_GUI_FONT));
+
+		// Header left
+		const FString HeaderText = LocalPlatform.Len() > 0
+			? FString::Printf(TEXT("Compiling Shaders (%s)..."), *LocalPlatform)
+			: FString(TEXT("Compiling Shaders..."));
+		SetTextColor(MemDC, RGB(242, 245, 250));
+		RECT HeaderRect = { 20, 12, W - 100, 34 };
+		DrawTextW(MemDC, *HeaderText, HeaderText.Len(), &HeaderRect, DT_LEFT | DT_VCENTER | DT_SINGLELINE | DT_END_ELLIPSIS);
+
+		// Elapsed MM:SS right
+		const DWORD TotalSec = ElapsedMs / 1000;
+		const FString ElapsedText = FString::Printf(TEXT("%02u:%02u"), TotalSec / 60, TotalSec % 60);
+		SetTextColor(MemDC, RGB(154, 166, 186));
+		RECT ElapsedRect = { W - 100, 12, W - 20, 34 };
+		DrawTextW(MemDC, *ElapsedText, ElapsedText.Len(), &ElapsedRect, DT_RIGHT | DT_VCENTER | DT_SINGLELINE);
+
+		HBRUSH TrackBrush = CreateSolidBrush(RGB(42, 48, 60));
+		HBRUSH BorderBrush = CreateSolidBrush(RGB(72, 82, 102));
+
+		if (LocalOverallTotal > 0)
+		{
+			// Overall multi-package label and progress bar
+			if (BodyFont)
+			{
+				SelectObject(MemDC, BodyFont);
+			}
+			const FString OverallText = LocalOverallLabel.Len() > 0
+				? FString::Printf(TEXT("Overall: %s   (%d / %d packages)"), *LocalOverallLabel, LocalOverallCurrent, LocalOverallTotal)
+				: FString::Printf(TEXT("Overall Progress   (%d / %d packages)"), LocalOverallCurrent, LocalOverallTotal);
+			SetTextColor(MemDC, RGB(205, 214, 228));
+			RECT OverallLabelRect = { 20, 38, W - 20, 56 };
+			DrawTextW(MemDC, *OverallText, OverallText.Len(), &OverallLabelRect, DT_LEFT | DT_VCENTER | DT_SINGLELINE | DT_END_ELLIPSIS | DT_NOPREFIX);
+
+			RECT OverallBarRect = { 20, 58, W - 20, 82 };
+			FillRect(MemDC, &OverallBarRect, TrackBrush);
+			const INT OverallBarW = OverallBarRect.right - OverallBarRect.left;
+			const INT OverallFillW = (INT)(((SQWORD)OverallBarW * (SQWORD)LocalOverallCurrent) / (SQWORD)LocalOverallTotal);
+			if (OverallFillW > 0)
+			{
+				RECT OverallFillRect = { OverallBarRect.left, OverallBarRect.top, OverallBarRect.left + OverallFillW, OverallBarRect.bottom };
+				HBRUSH OverallFillBrush = CreateSolidBrush(RGB(46, 184, 114));
+				FillRect(MemDC, &OverallFillRect, OverallFillBrush);
+				DeleteObject(OverallFillBrush);
+			}
+			FrameRect(MemDC, &OverallBarRect, BorderBrush);
+			const INT OverallPct = (INT)(((SQWORD)LocalOverallCurrent * 100) / (SQWORD)LocalOverallTotal);
+			const FString OverallBarText = FString::Printf(TEXT("%d / %d (%d%%)"), LocalOverallCurrent, LocalOverallTotal, OverallPct);
+			SetTextColor(MemDC, RGB(248, 250, 252));
+			DrawTextW(MemDC, *OverallBarText, OverallBarText.Len(), &OverallBarRect, DT_CENTER | DT_VCENTER | DT_SINGLELINE);
+
+			// Current material label and bar
+			const FString MaterialText = bLocalActive
+				? FString::Printf(TEXT("Material: %s   (Materials: %d, Threads: %d)"), *LocalMaterial, LocalMaterialsDone, LocalThreads)
+				: FString::Printf(TEXT("Preparing next batch...   (Materials: %d, Threads: %d)"), LocalMaterialsDone, LocalThreads);
+			SetTextColor(MemDC, RGB(205, 214, 228));
+			RECT MaterialRect = { 20, 92, W - 20, 110 };
+			DrawTextW(MemDC, *MaterialText, MaterialText.Len(), &MaterialRect, DT_LEFT | DT_VCENTER | DT_SINGLELINE | DT_END_ELLIPSIS | DT_NOPREFIX);
+
+			RECT BarRect = { 20, 112, W - 20, 136 };
+			FillRect(MemDC, &BarRect, TrackBrush);
+			const INT BarWidth = BarRect.right - BarRect.left;
+			const INT FillWidth = (INT)(((SQWORD)BarWidth * (SQWORD)LocalCompleted) / (SQWORD)LocalTotal);
+			if (FillWidth > 0)
+			{
+				RECT FillRectArea = { BarRect.left, BarRect.top, BarRect.left + FillWidth, BarRect.bottom };
+				HBRUSH FillBrush = CreateSolidBrush(RGB(56, 152, 236));
+				FillRect(MemDC, &FillRectArea, FillBrush);
+				DeleteObject(FillBrush);
+			}
+			FrameRect(MemDC, &BarRect, BorderBrush);
+			const INT Pct = (INT)(((SQWORD)LocalCompleted * 100) / (SQWORD)LocalTotal);
+			const FString ProgressText = FString::Printf(TEXT("%d / %d (%d%%)"), LocalCompleted, LocalTotal, Pct);
+			SetTextColor(MemDC, RGB(248, 250, 252));
+			DrawTextW(MemDC, *ProgressText, ProgressText.Len(), &BarRect, DT_CENTER | DT_VCENTER | DT_SINGLELINE);
+
+			if (SmallFont)
+			{
+				SelectObject(MemDC, SmallFont);
+			}
+			const FString FooterText = FString::Printf(TEXT("Building shader cache (first run only) - Total shaders compiled: %d"), LocalTotalShaders);
+			SetTextColor(MemDC, RGB(144, 156, 176));
+			RECT FooterRect = { 20, 152, W - 20, 184 };
+			DrawTextW(MemDC, *FooterText, FooterText.Len(), &FooterRect, DT_LEFT | DT_VCENTER | DT_SINGLELINE | DT_END_ELLIPSIS);
+		}
+		else
+		{
+			// Single-bar fallback (map load / on-demand compiles)
+			if (BodyFont)
+			{
+				SelectObject(MemDC, BodyFont);
+			}
+			const FString MaterialText = bLocalActive
+				? FString::Printf(TEXT("Material: %s   (Materials: %d, Threads: %d)"), *LocalMaterial, LocalMaterialsDone, LocalThreads)
+				: FString::Printf(TEXT("Preparing next batch...   (Materials: %d, Threads: %d)"), LocalMaterialsDone, LocalThreads);
+			SetTextColor(MemDC, RGB(205, 214, 228));
+			RECT MaterialRect = { 20, 46, W - 20, 66 };
+			DrawTextW(MemDC, *MaterialText, MaterialText.Len(), &MaterialRect, DT_LEFT | DT_VCENTER | DT_SINGLELINE | DT_END_ELLIPSIS | DT_NOPREFIX);
+
+			RECT BarRect = { 20, 72, W - 20, 98 };
+			FillRect(MemDC, &BarRect, TrackBrush);
+			const INT BarWidth = BarRect.right - BarRect.left;
+			const INT FillWidth = (INT)(((SQWORD)BarWidth * (SQWORD)LocalCompleted) / (SQWORD)LocalTotal);
+			if (FillWidth > 0)
+			{
+				RECT FillRectArea = { BarRect.left, BarRect.top, BarRect.left + FillWidth, BarRect.bottom };
+				HBRUSH FillBrush = CreateSolidBrush(RGB(56, 152, 236));
+				FillRect(MemDC, &FillRectArea, FillBrush);
+				DeleteObject(FillBrush);
+			}
+			FrameRect(MemDC, &BarRect, BorderBrush);
+			const INT Pct = (INT)(((SQWORD)LocalCompleted * 100) / (SQWORD)LocalTotal);
+			const FString ProgressText = FString::Printf(TEXT("%d / %d (%d%%)"), LocalCompleted, LocalTotal, Pct);
+			SetTextColor(MemDC, RGB(248, 250, 252));
+			DrawTextW(MemDC, *ProgressText, ProgressText.Len(), &BarRect, DT_CENTER | DT_VCENTER | DT_SINGLELINE);
+
+			if (SmallFont)
+			{
+				SelectObject(MemDC, SmallFont);
+			}
+			const FString FooterText = GIsRunning
+				? FString::Printf(TEXT("Compiling shaders on demand - Total shaders compiled: %d"), LocalTotalShaders)
+				: FString::Printf(TEXT("Building shader cache (first run only) - Total shaders compiled: %d"), LocalTotalShaders);
+			SetTextColor(MemDC, RGB(144, 156, 176));
+			RECT FooterRect = { 20, 114, W - 20, 144 };
+			DrawTextW(MemDC, *FooterText, FooterText.Len(), &FooterRect, DT_LEFT | DT_VCENTER | DT_SINGLELINE | DT_END_ELLIPSIS);
+		}
+
+		DeleteObject(TrackBrush);
+		DeleteObject(BorderBrush);
+
+		SelectObject(MemDC, OldFont);
+		BitBlt(PaintDC, 0, 0, W, H, MemDC, 0, 0, SRCCOPY);
+		SelectObject(MemDC, OldBmp);
+		DeleteObject(BackBmp);
+		DeleteDC(MemDC);
+
+		EndPaint(Hwnd, &Ps);
+	}
+
+	FCriticalSection CritSec;
+	FString PlatformLabel;
+	FString MaterialName;
+	FString OverallLabel;
+	INT BatchTotal;
+	INT BatchCompleted;
+	INT MaterialsCompleted;
+	INT TotalShadersCompleted;
+	INT OverallCurrent;
+	INT OverallTotal;
+	INT ThreadCount;
+	UBOOL bBatchActive;
+	UBOOL bThreadClosing;
+	UBOOL bPostStartupCornerMode;
+	DWORD FirstBatchTick;
+	DWORD LastActivityTick;
+	HANDLE ThreadHandle;
+	HWND WindowHandle;
+	HFONT TitleFont;
+	HFONT BodyFont;
+	HFONT SmallFont;
+};
+
+static FShaderCompileProgressUI GShaderCompileProgressUI;
+
+void appSetShaderCompileOverallProgress(INT CurrentStep, INT TotalSteps, const TCHAR* PhaseLabel)
+{
+	GShaderCompileProgressUI.SetOverallProgress(CurrentStep, TotalSteps, PhaseLabel);
+}
+
+void appClearShaderCompileOverallProgress()
+{
+	GShaderCompileProgressUI.ClearOverallProgress();
+}
+
+class FShaderCompileProgressScope
+{
+public:
+	FShaderCompileProgressScope(EShaderPlatform Platform, const TCHAR* MaterialName, INT BatchTotal, INT ThreadCount)
+	{
+		GShaderCompileProgressUI.BeginBatch(Platform, MaterialName, BatchTotal, ThreadCount);
+	}
+
+	~FShaderCompileProgressScope()
+	{
+		GShaderCompileProgressUI.EndBatch();
+	}
+};
+#else
+void appSetShaderCompileOverallProgress(INT, INT, const TCHAR*) {}
+void appClearShaderCompileOverallProgress() {}
+class FShaderCompileProgressScope
+{
+public:
+	FShaderCompileProgressScope(EShaderPlatform, const TCHAR*, INT, INT) {}
+};
+#endif
+
 // Set to 1 to debug ShaderCompilerWorker.exe. Set a breakpoint in LaunchWorker() to get the cmd-line.
 #define DEBUG_SHADERCOMPILEWORKER 0
 
@@ -310,7 +887,7 @@ DWORD FShaderCompileThreadRunnable::Run()
 	while (TRUE)
 	{
 		// Break out of the loop if the main thread is signaling us to.
-		if (Manager->KillThreadsCounter.GetValue() != 0)
+		if (Manager->KillThreadsCounter.GetValue() != 0 || GIsRequestingExit)
 		{
 			break;
 		}
@@ -785,6 +1362,9 @@ void FShaderCompilingThreadManager::BeginCompilingThreadLoop(UINT CurrentThreadI
 			{
 				CurrentJob.bSucceeded = BeginCompileResult;
 			}
+#if _WINDOWS && !CONSOLE
+			GShaderCompileProgressUI.OnJobFinished();
+#endif
 #else
 			{
 				appErrorf(TEXT("Attempted to compile \'%s\' shader for platform %d on console."),*CurrentJob.SourceFilename,CurrentJob.Target.Platform);
@@ -1170,6 +1750,39 @@ void FShaderCompilingThreadManager::FinishWorkerCompile(INT BatchedJobId, UINT T
 	}
 }
 
+void appStopShaderCompilingThreads()
+{
+	if (GShaderCompilingThreadManager != NULL)
+	{
+		GShaderCompilingThreadManager->StopWorkerThreads();
+	}
+}
+
+void FShaderCompilingThreadManager::StopWorkerThreads()
+{
+	if (Threads.Num() <= 1)
+	{
+		Threads.Empty();
+		return;
+	}
+
+	// Signal the threads to break out of their loop
+	KillThreadsCounter.Increment();
+	for (INT ThreadIndex = 1; ThreadIndex < Threads.Num(); ThreadIndex++)
+	{
+		// Wait for the thread to exit
+		Threads(ThreadIndex).Thread->WaitForCompletion();
+		// Report any unhandled exceptions by the thread
+		Threads(ThreadIndex).CheckHealth();
+		// Destroy the thread
+		GThreadFactory->Destroy(Threads(ThreadIndex).Thread);
+	}
+	// All threads have terminated
+	Threads.Empty();
+	// Reset the kill counter
+	KillThreadsCounter.Reset();
+}
+
 /** Flushes all pending jobs for the given material. */
 void FShaderCompilingThreadManager::FinishCompiling(TArray<TRefCountPtr<FShaderCompileJob> >& Results, const TCHAR* InMaterialName, UBOOL bForceLogErrors, UBOOL bInDebugDump)
 {
@@ -1188,18 +1801,21 @@ void FShaderCompilingThreadManager::FinishCompiling(TArray<TRefCountPtr<FShaderC
 		UBOOL bRetryCompile = FALSE;
 		do
 		{
-			// Calculate how many Threads we should use for compiling shaders
-			INT NumShaderCompilingThreads = (!bHasNGPJobs && bAllowMultiThreadedShaderCompile) ? Max<INT>(1,GNumHardwareThreads - NumUnusedShaderCompilingThreads) : 1;
+			// Limit shader compilation to half of the available hardware threads so the game stays responsive.
+			const INT MaxShaderCompileThreads = Max<INT>(1, GNumHardwareThreads / 2);
+			INT NumShaderCompilingThreads = (!bHasNGPJobs && bAllowMultiThreadedShaderCompile) ? Max<INT>(1, Min<INT>(MaxShaderCompileThreads, GNumHardwareThreads - NumUnusedShaderCompilingThreads)) : 1;
 			// Don't use multiple threads if we are dumping debug data or there are less jobs in the queue than the threshold.
 			if (bDebugDump || (UINT)CompileQueue.Num() < ThreadedShaderCompileThreshold)
 			{
 				NumShaderCompilingThreads = 1;
 			}
+#if !_WIN64
 			// SM5 compiles run inside this (32-bit) process, so limit how many run at once to keep the address space in check.
 			if (CompileQueue.Num() > 0 && CompileQueue(0)->Target.Platform == SP_PCD3D_SM5)
 			{
 				NumShaderCompilingThreads = Min<INT>(NumShaderCompilingThreads, 3);
 			}
+#endif
 
 			NextShaderToBeginCompiling.Reset();
 			NextShaderToFinishCompiling.Reset();
@@ -1241,26 +1857,12 @@ void FShaderCompilingThreadManager::FinishCompiling(TArray<TRefCountPtr<FShaderC
 			}
 
 			const DOUBLE StartBeginCompileTime = appSeconds();
+			FShaderCompileProgressScope ProgressScope((EShaderPlatform)CompileQueue(0)->Target.Platform, CurrentMaterialName, CompileQueue.Num(), NumShaderCompilingThreads);
 
 			// Recreate threads if necessary
 			if (Threads.Num() != NumShaderCompilingThreads)
 			{
-				// Stop the shader compiling threads
-				// Signal the threads to break out of their loop
-				KillThreadsCounter.Increment();
-				for(INT ThreadIndex = 1;ThreadIndex < Threads.Num();ThreadIndex++)
-				{
-					// Wait for the thread to exit
-					Threads(ThreadIndex).Thread->WaitForCompletion();
-					// Report any unhandled exceptions by the thread
-					Threads(ThreadIndex).CheckHealth();
-					// Destroy the thread
-					GThreadFactory->Destroy(Threads(ThreadIndex).Thread);
-				}
-				// All threads have terminated
-				Threads.Empty();
-				// Reset the kill counter
-				KillThreadsCounter.Reset();
+				StopWorkerThreads();
 
 				// Create the shader compiling threads
 				for(INT ThreadIndex = 0;ThreadIndex < NumShaderCompilingThreads;ThreadIndex++)
@@ -1270,7 +1872,6 @@ void FShaderCompilingThreadManager::FinishCompiling(TArray<TRefCountPtr<FShaderC
 					// Index 0 is the main thread, it does not need a runnable thread
 					if (ThreadIndex > 0)
 					{
-						warnf( NAME_Error, TEXT("*********************************************************************************************"));
 						ThreadRunnable->Thread = GThreadFactory->CreateThread(ThreadRunnable, *ThreadName, 0, 0, 0, TPri_Normal);
 					}
 				}

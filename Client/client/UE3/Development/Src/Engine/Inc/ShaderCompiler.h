@@ -94,6 +94,13 @@ extern EShaderPlatform ShaderPlatformFromText( const TCHAR* PlatformName );
 /** Returns TRUE if debug viewmodes are allowed for the given platform. */
 extern UBOOL AllowDebugViewmodes(EShaderPlatform Platform = GRHIShaderPlatform);
 
+/** Updates overall multi-package shader compilation progress for the Windows progress overlay. */
+extern void appSetShaderCompileOverallProgress(INT CurrentStep, INT TotalSteps, const TCHAR* PhaseLabel = NULL);
+/** Clears overall shader compilation progress when a multi-package phase finishes. */
+extern void appClearShaderCompileOverallProgress();
+/** Stops and joins all shader compiling worker threads before shutdown. */
+extern void appStopShaderCompilingThreads();
+
 /** Converts UE3::EPlatformType console platforms to the appropriate EShaderPlatform, otherwise returns SP_PCD3D_SM3. */
 extern EShaderPlatform ShaderPlatformFromUE3Platform(UE3::EPlatformType UE3Platform);
 
@@ -512,6 +519,9 @@ private:
 
 public:
 	
+	/** Stops and joins any spawned worker threads. */
+	void StopWorkerThreads();
+
 	/** Returns the absolute path to the shader PDB directory */
 	static FString GetShaderPDBPath();
 

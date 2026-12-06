@@ -1093,13 +1093,22 @@ void AsyncPreloadPackageList(const TArray<FString>& PackageNames)
  * 
  * @param PackageNames The list of package names to load
  */
-void LoadPackageList(const TArray<FString>& PackageNames)
+static void LoadPackageListWithProgress(const TArray<FString>& PackageNames, INT OverallOffset, INT OverallTotal)
 {
 	// Iterate over all native script packages and fully load them.
 	for( INT PackageIndex=0; PackageIndex<PackageNames.Num(); PackageIndex++ )
 	{
+		if (OverallTotal > 0)
+		{
+			appSetShaderCompileOverallProgress(OverallOffset + PackageIndex + 1, OverallTotal, *FFilename(PackageNames(PackageIndex)).GetBaseFilename());
+		}
 		UObject* Package = UObject::LoadPackage(NULL, *PackageNames(PackageIndex), LOAD_None);
 	}
+}
+
+void LoadPackageList(const TArray<FString>& PackageNames)
+{
+	LoadPackageListWithProgress(PackageNames, 0, 0);
 }
 
 /**
@@ -1191,8 +1200,10 @@ void LoadStartupPackages()
 		}
 	}
 
+	const INT TotalStartupPackages = NativeScriptPackages.Num() + NonNativeStartupPackages.Num();
+
 	// Load the native script packages.
-	LoadPackageList(NativeScriptPackages);
+	LoadPackageListWithProgress(NativeScriptPackages, 0, TotalStartupPackages);
 
 	if( !GUseSeekFreeLoading && !GIsEditor )
 	{
@@ -1218,7 +1229,8 @@ void LoadStartupPackages()
 #endif
 
 	// Load the other startup packages.
-	LoadPackageList(NonNativeStartupPackages);
+	LoadPackageListWithProgress(NonNativeStartupPackages, NativeScriptPackages.Num(), TotalStartupPackages);
+	appClearShaderCompileOverallProgress();
 
 	warnf( NAME_Init,TEXT("Finished loading startup packages in %.2f seconds"), appSeconds() - StartTime);
 }

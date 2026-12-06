@@ -234,7 +234,7 @@ INT UPrecompileShadersCommandlet::Main(const FString& Params)
 	if (!Parse(*Params, TEXT("PLATFORM="), Platform))
 	{
 		SET_WARN_COLOR(COLOR_YELLOW);
-		warnf(TEXT("Usage: PrecompileShaders platform=<platform> [package=<package> [-depends]] [-refcache] [-skipmaps]\n   Platform is ps3, xbox360, allpc, pc_sm3, allpc, or all\n   Specifying no package will look in all packages\n   -depends will also look in dependencies of the package"));
+		warnf(TEXT("Usage: PrecompileShaders platform=<platform> [package=<package> [-depends]] [-refcache] [-skipmaps]\n   Platform is ps3, xbox360, allpc, pc_sm3, pc_sm5, or all\n   Specifying no package will look in all packages\n   -depends will also look in dependencies of the package"));
 		CLEAR_WARN_COLOR();
 		return 1;
 	}
@@ -263,9 +263,13 @@ INT UPrecompileShadersCommandlet::Main(const FString& Params)
 	{
 		ShaderPlatforms.AddItem(SP_PCD3D_SM3);
 	}
-	if( !ShaderUtils::ShouldForceSM3ShadersOnPC() )
+	if (Platform == TEXT("pc_sm5"))
 	{
-		if (bCompileForAllPlatforms || Platform == TEXT("allpc") || Platform == TEXT("pc_sm5"))
+		ShaderPlatforms.AddItem(SP_PCD3D_SM5);
+	}
+	else if( !ShaderUtils::ShouldForceSM3ShadersOnPC() )
+	{
+		if (bCompileForAllPlatforms || Platform == TEXT("allpc"))
 		{
 			ShaderPlatforms.AddItem(SP_PCD3D_SM5);
 		}
@@ -527,8 +531,9 @@ INT UPrecompileShadersCommandlet::Main(const FString& Params)
 			continue;
 		}
 
+		appSetShaderCompileOverallProgress(PackageIndex + 1, PackageList.Num(), *FFilename(PackageList(PackageIndex)).GetBaseFilename());
 		SET_WARN_COLOR(COLOR_GREEN);
-		warnf(TEXT("Loading %s..."), *PackageList(PackageIndex));
+		warnf(TEXT("[%d/%d] Loading %s..."), PackageIndex + 1, PackageList.Num(), *PackageList(PackageIndex));
 		CLEAR_WARN_COLOR();
 
 		ULinkerLoad* PackageLinker = NULL;
@@ -676,6 +681,8 @@ INT UPrecompileShadersCommandlet::Main(const FString& Params)
 	UObject::CollectGarbage(RF_Native);
 	GCTime += appSeconds() - StartGCTime;
 
+	appClearShaderCompileOverallProgress();
+
 	DOUBLE StartCacheSavingTime = appSeconds();
 	// save out the local shader caches
 	SaveLocalShaderCaches();
@@ -787,6 +794,7 @@ INT UPrecompileShadersCommandlet::Main(const FString& Params)
 		}
 	}
 
+	appStopShaderCompilingThreads();
 	return 0;
 }
 IMPLEMENT_CLASS(UPrecompileShadersCommandlet)
@@ -823,9 +831,13 @@ INT UDumpShadersCommandlet::Main(const FString& Params)
 	{	
 		ShaderPlatforms.AddItem(SP_WIIU);
 	}
-	if( !ShaderUtils::ShouldForceSM3ShadersOnPC() )
+	if (Platform == TEXT("pc_sm5"))
 	{
-		if (bCompileForAllPlatforms || Platform == TEXT("allpc") || Platform == TEXT("pc_sm5"))
+		ShaderPlatforms.AddItem(SP_PCD3D_SM5);
+	}
+	else if( !ShaderUtils::ShouldForceSM3ShadersOnPC() )
+	{
+		if (bCompileForAllPlatforms || Platform == TEXT("allpc"))
 		{
 			ShaderPlatforms.AddItem(SP_PCD3D_SM5);
 		}
@@ -984,8 +996,9 @@ INT UDumpShadersCommandlet::Main(const FString& Params)
 			continue;
 		}
 
+		appSetShaderCompileOverallProgress(PackageIndex + 1, PackageList.Num(), *FFilename(PackageList(PackageIndex)).GetBaseFilename());
 		SET_WARN_COLOR(COLOR_GREEN);
-		warnf(TEXT("Loading %s..."), *PackageList(PackageIndex));
+		warnf(TEXT("[%d/%d] Loading %s..."), PackageIndex + 1, PackageList.Num(), *PackageList(PackageIndex));
 		CLEAR_WARN_COLOR();
 
 		// Load the package's linker.
