@@ -8,6 +8,16 @@
 #include "MotionBlurCommon.usf"
 #include "Random.usf"
 
+// Sanitize NaN/Inf/negative HDR values so a bad skill/particle pixel never produces a black square (SM3 & SM5 safe).
+float3 SanitizeUberHDRColor(float3 C)
+{
+	return float3(
+		(C.r >= 0.0f) ? min(C.r, 65503.0f) : 0.0f,
+		(C.g >= 0.0f) ? min(C.g, 65503.0f) : 0.0f,
+		(C.b >= 0.0f) ? min(C.b, 65503.0f) : 0.0f
+	);
+}
+
 // quarter res Depth of Field
 sampler2D FilterColor0Texture;
 // quarter res Bloom
@@ -175,8 +185,8 @@ float3 ToneMapping(float3 ColorSrc, float4 ColorLuminance)
 
 	Lw -= black_luminance;
 
-	// Black pixels and the exact black point must not evaluate 0 / 0.
-	if (Lw <= 1e-6f)
+	// Black pixels and the exact black point must not evaluate 0 / 0 (also catch NaN).
+	if (!(Lw > 1e-6f))
 	{
 		return 0.0f;
 	}
@@ -469,10 +479,12 @@ void Main(
 	}
 #endif
 
-	// Bloom
-	half3 BloomContribution = MAX_SCENE_COLOR * tex2D(FilterColor1Texture,QuarterResUV).rgb * BloomTintAndScreenBlendThreshold.rgb;
+	DOFResult = SanitizeUberHDRColor(DOFResult);
 
-	half Luminance = dot(DOFResult.rgb, half3(.3f, .59f, .11f));
+	// Bloom
+	half3 BloomContribution = SanitizeUberHDRColor(MAX_SCENE_COLOR * tex2D(FilterColor1Texture,QuarterResUV).rgb * BloomTintAndScreenBlendThreshold.rgb);
+
+	half Luminance = max(dot(DOFResult.rgb, half3(.3f, .59f, .11f)), 0.0f);
 	// Use an exponential function that converges on 0 slowly
 	// This minimizes the halo creates by the screen blend when the source image is a bright gradient
 	half BloomScreenBlendFactor = saturate(BloomTintAndScreenBlendThreshold.a * exp2(-3 * Luminance));
@@ -480,7 +492,7 @@ void Main(
 	BloomContribution *= BloomScreenBlendFactor;
 	DOFResult += BloomContribution;
 
-	half3 LinearColor = DOFResult;
+	half3 LinearColor = SanitizeUberHDRColor(DOFResult);
 
 	// tranform HDR color (0..x) to LDR color (0..1)
 	half3 GammaColor = TonemapAndGammaCorrect(LinearColor);
@@ -557,7 +569,7 @@ void UberHalfResMain(
 
 		//ONE LAYER		
 		// the following two lines fix dark borders with strong DOF radius
-		half WeightSum = FocusedWeight + UnfocusedSceneColorAndWeight.a;
+		half WeightSum = max(FocusedWeight + UnfocusedSceneColorAndWeight.a, 1e-4f);
 		UnfocusedSceneColor = (FocusedSceneColorAndDepth.rgb * FocusedWeight + UnfocusedSceneColorAndWeight.rgb) / WeightSum;
 
 		FullResWeight *= FocusedWeight;
@@ -604,5 +616,6 @@ void UberHalfResMain(
 #endif
 
 	// / MAX_SCENE_COLOR to range compress the color into the target texture format
+	UnfocusedSceneColor = SanitizeUberHDRColor(UnfocusedSceneColor);
 	OutColor = float4(UnfocusedSceneColor / MAX_SCENE_COLOR, FullResWeight);
 }

@@ -9,6 +9,16 @@
 #include "DepthOfFieldCommon.usf"
 //shan@snda
 
+// Sanitize NaN/Inf/negative HDR values so a bad skill/particle pixel never blooms into a black square (SM3 & SM5 safe).
+float3 SanitizeFilterHDRColor(float3 C)
+{
+	return float3(
+		(C.r >= 0.0f) ? min(C.r, 65503.0f) : 0.0f,
+		(C.g >= 0.0f) ? min(C.g, 65503.0f) : 0.0f,
+		(C.b >= 0.0f) ? min(C.b, 65503.0f) : 0.0f
+	);
+}
+
 #ifndef NUM_SAMPLES
 #define NUM_SAMPLES 4
 #endif
@@ -63,6 +73,8 @@ void Main(
 	}
 
 	// RETURN_COLOR not needed unless writing to SceneColor;
+	Sum.rgb = SanitizeFilterHDRColor(Sum.rgb);
+	Sum.a = (Sum.a >= 0.0f) ? min(Sum.a, 65503.0f) : 0.0f;
 	OutColor = Sum;
 }
 
@@ -89,12 +101,12 @@ void DownsampleScene(
 		{
 			{
 				float2 UV = InOffsetUVs[SampleIndex / 2].xy;
-				Sum.rgb += FixupSceneColor(tex2D(FilterTexture, UV)).rgb;
+				Sum.rgb += SanitizeFilterHDRColor(FixupSceneColor(tex2D(FilterTexture, UV)).rgb);
 			
 			}
 			{
 				float2 UV = InOffsetUVs[SampleIndex / 2].wz;
-				Sum.rgb += FixupSceneColor(tex2D(FilterTexture, UV)).rgb;
+				Sum.rgb += SanitizeFilterHDRColor(FixupSceneColor(tex2D(FilterTexture, UV)).rgb);
 			}
 		}
 		Sum.rgb *= 0.25f;
@@ -140,6 +152,8 @@ void DownsampleScene(
 	
 
 	// RETURN_COLOR not needed unless writing to SceneColor;
+	Sum.rgb = SanitizeFilterHDRColor(Sum.rgb);
+	Sum.a = (Sum.a >= 0.0f) ? min(Sum.a, 65503.0f) : 0.0f;
 	OutColor = Sum;
 }
 
@@ -202,9 +216,13 @@ float3 rgb2hsv( float3 rgb )
 	float  delta = maxc - minc;
 
 	hsv.z = maxc;
-	hsv.y = maxc != 0.0f ? delta / maxc : 0.0f;
+	hsv.y = (maxc > 1e-6f) ? (delta / maxc) : 0.0f;
 	
-	if ( rgb.r == maxc )
+	if (delta <= 1e-6f)
+	{
+		hsv.x = 0.0f;
+	}
+	else if ( rgb.r == maxc )
 	{
 		hsv.x =  ( rgb.g - rgb.b ) / delta;
 	}
@@ -234,7 +252,7 @@ float3 hsv2rgb( float3 hsv )
 	else
 	{
 		if ( 1.0 <= hsv.x )
-			hsv -= 1.0f;
+			hsv.x -= 1.0f;
 		hsv.x *= 6.0;
 		float i = floor( hsv.x );
 		float f = hsv.x - i;
@@ -285,8 +303,8 @@ float3 hsv2rgb( float3 hsv )
 float3 ToneMapping(float3 ColorSrc, float4 ColorLuminance)
 {
 
-	float avg_luminance = ColorLuminance.a;
-	float white_luminance = ColorLuminance.g;
+	float avg_luminance = max(ColorLuminance.a, 1e-4f);
+	float white_luminance = max(ColorLuminance.g, 1e-4f);
 	float black_luminance = ColorLuminance.b;
 
 	float middle_gray = ColorLuminance.r;
@@ -297,6 +315,11 @@ float3 ToneMapping(float3 ColorSrc, float4 ColorLuminance)
 
 	Lw -= black_luminance;
 
+	if (!(Lw > 1e-6f))
+	{
+		return 0.0f;
+	}
+
 	float Ld = 0;
 
 	if (Lw > 0.0f)
@@ -306,7 +329,7 @@ float3 ToneMapping(float3 ColorSrc, float4 ColorLuminance)
 	}
 	
 	float3 ColorMapped = ColorSrc * Ld / Lw;
-	return ColorMapped;
+	return max(ColorMapped, 0.0f);
 
 }
 
@@ -360,6 +383,7 @@ void DownsampleSceneforDof(
 
 				//shan@snda
 				tempColor = FixupSceneColor(tex2D(FilterTexture, UV));
+				tempColor.rgb = SanitizeFilterHDRColor(tempColor.rgb);
 				TempDepth[ SampleIndex ] = tempColor.a;
 				tempColor = ClampColor( tempColor );
 				tempPercent = CalcUnfocusedPercent( DecodeFloatW( tempColor.a ) );
@@ -376,6 +400,7 @@ void DownsampleSceneforDof(
 
 				//shan@snda
 				tempColor = FixupSceneColor(tex2D(FilterTexture, UV));
+				tempColor.rgb = SanitizeFilterHDRColor(tempColor.rgb);
 				TempDepth[ SampleIndex + 1 ] = tempColor.a;
 				tempColor = ClampColor( tempColor );
 				tempPercent = CalcUnfocusedPercent( DecodeFloatW( tempColor.a ) );
@@ -434,5 +459,7 @@ void DownsampleSceneforDof(
 	}
 
 	// RETURN_COLOR not needed unless writing to SceneColor;
+	Sum.rgb = SanitizeFilterHDRColor(Sum.rgb);
+	Sum.a = (Sum.a >= 0.0f) ? min(Sum.a, 65503.0f) : 0.0f;
 	OutColor = Sum;
 }
