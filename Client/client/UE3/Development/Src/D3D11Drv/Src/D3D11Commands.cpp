@@ -168,7 +168,7 @@ void FD3D11DynamicRHI::SetTextureParameter(FPixelShaderRHIParamRef PixelShaderRH
 	// Trying to set a valid texture with a NULL shader resource view is probably a code mistake
 	checkSlow(!NewTexture || SRV);
 	Direct3DDeviceIMContext->PSSetShaderResources(TextureIndex,1,&SRV);
-	if (NewTexture->RenderTargetView != NULL)
+	if (NewTexture->RenderTargetView != NULL || NewTexture->DepthStencilView != NULL)
 	{
 		NewTexture->BoundShaderResourceSlots[SF_Pixel].AddUniqueItem(TextureIndex);
 	}
@@ -839,6 +839,7 @@ void FD3D11DynamicRHI::SetDepthState(FDepthStateRHIParamRef NewStateRHI)
 		}	
 		else
 		{
+			CurrentDepthSurface->UnsetTextureReferences(this);
 			CurrentDepthStencilTarget = CurrentDepthSurface->DepthStencilView;
 		}
 

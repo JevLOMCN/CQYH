@@ -305,9 +305,15 @@ FDepthDrawingPolicy::FDepthDrawingPolicy(
 		{
 			// [ming@snda
 #if GDrawDepthForPrePass
-			bNeedsPixelShader = TRUE;
-
-			PixelShader = InMaterialResource.GetShader<TDepthOnlySolidPixelShader>(InVertexFactory->GetType());
+			if (!GSupportsDepthTextures)
+			{
+				bNeedsPixelShader = TRUE;
+				PixelShader = InMaterialResource.GetShader<TDepthOnlySolidPixelShader>(InVertexFactory->GetType());
+			}
+			else
+			{
+				PixelShader = NULL;
+			}
 #else
 			PixelShader = NULL;
 #endif
@@ -458,7 +464,14 @@ FPositionOnlyDepthDrawingPolicy::FPositionOnlyDepthDrawingPolicy(
 
 	// [ming@snda
 #if GDrawDepthForPrePass
-	PixelShader = InMaterialResource.GetShader<TDepthOnlySolidPixelShader>(InVertexFactory->GetType());
+	if (!GSupportsDepthTextures)
+	{
+		PixelShader = InMaterialResource.GetShader<TDepthOnlySolidPixelShader>(InVertexFactory->GetType());
+	}
+	else
+	{
+		PixelShader = NULL;
+	}
 #endif
 	// ming@snda]
 }
@@ -557,7 +570,10 @@ void FDepthDrawingPolicyFactory::AddStaticMesh(FScene* Scene,FStaticMesh* Static
 	{
 	// [ NVCHANGE_BEGIN_JC - TESSELLATION
 		// Skip depth-only pass for the tessellated meshes, because tessellation's expensive.
-		if(Material->GetD3D11TessellationMode() != MTM_NoTessellation && GNV_DisableTessPrePass)
+		// Never skip tessellated meshes from PrePass when GOnePassDominantLightV2 is active:
+		// dominant light shadows project onto SceneDepthZ before the base pass, so skipping
+		// tessellated Landscape/terrain leaves SceneDepthZ empty and drops shadows on terrain.
+		if(!GOnePassDominantLightV2 && Material->GetD3D11TessellationMode() != MTM_NoTessellation && GNV_DisableTessPrePass)
 		{
 			return;
 		}

@@ -3400,8 +3400,9 @@ void FSceneRenderer::RenderDominantLightShadowsForBasePass(UINT DPGIndex)
 		SCOPED_DRAW_EVENT(EventDominantShadows)(DEC_SCENE_ITEMS,TEXT("Dominant light shadows"));
 
 		// ming@snda
-		//if (DPGIndex == SDPG_World)
-		if (DPGIndex == SDPG_World && !GOnePassDominantLightV2)
+		// On DX11 (GSupportsDepthTextures), SceneDepthZ is a dedicated surface and must be resolved
+		// before ShadowProjectionPixelShader samples SceneDepthTexture.
+		if (DPGIndex == SDPG_World && (!GOnePassDominantLightV2 || GSupportsDepthTextures))
 		{
 			//@todo - can this scene depth resolve be combined with the one done after the base pass?
 			GSceneRenderTargets.ResolveSceneDepthTexture();

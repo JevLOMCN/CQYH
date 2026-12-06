@@ -202,7 +202,7 @@ void MainOnePassPointLightPS(
 	}
 
 	half FadedShadow = lerp(1.0f, Square(Shadow), ShadowFadeFraction);
-	OutColor = EncodeLightAttenuation(Square(FadedShadow));
+	OutColor = EncodeLightAttenuation(FadedShadow);
 }
 
 #endif // #if SM5_PROFILE

@@ -966,7 +966,7 @@ void FSceneRenderTargets::BeginRenderingPrePass( UBOOL bWriteColor )
 	// Disable color writes since we only want z depths
 	// [ming@snda
 #if GOnePassDominantLightV2
-	if( !bWriteColor )
+	if( !bWriteColor || GSupportsDepthTextures )
 	{
 #endif
 	RHISetColorWriteEnable(FALSE);
@@ -983,7 +983,7 @@ void FSceneRenderTargets::FinishRenderingPrePass( UBOOL bWriteColor )
 	// Re-enable color writes
 	// [ming@snda
 #if GOnePassDominantLightV2
-	if( !bWriteColor )
+	if( !bWriteColor || GSupportsDepthTextures )
 	{
 #endif
 		RHISetColorWriteEnable(TRUE);

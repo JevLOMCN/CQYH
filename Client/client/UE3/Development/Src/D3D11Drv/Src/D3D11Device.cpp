@@ -232,7 +232,8 @@ FD3D11DynamicRHI::FD3D11DynamicRHI(IDXGIFactory* InDXGIFactory,D3D_FEATURE_LEVEL
 	GPixelCenterOffset = 0.0f;	// Note that in D3D11, there is no half-texel offset (ala DX9)	
 	GSupportsVertexInstancing = TRUE;
 	GSupportsDepthTextures = TRUE;
-	GSupportsHardwarePCF = TRUE;
+	// ShadowProjectionCommon.usf's HardwarePCF() uses SM3 texDepth2Dproj without a ComparisonState sampler.
+	GSupportsHardwarePCF = FALSE;
 	GSupportsFetch4 = FALSE;
 	GSupportsFPFiltering = TRUE;
 	GSupportsVertexTextureFetch = TRUE;
@@ -252,7 +253,7 @@ FD3D11DynamicRHI::FD3D11DynamicRHI(IDXGIFactory* InDXGIFactory,D3D_FEATURE_LEVEL
 	GPixelFormats[ PF_DepthStencil	].PlatformFormat	= DXGI_FORMAT_R24G8_TYPELESS;
 	GPixelFormats[ PF_DepthStencil	].BlockBytes		= 4;
 	GPixelFormats[ PF_ShadowDepth	].PlatformFormat	= DXGI_FORMAT_R24G8_TYPELESS;
-	GPixelFormats[ PF_FilteredShadowDepth ].PlatformFormat = DXGI_FORMAT_D24_UNORM_S8_UINT;//DXGI_FORMAT_R24_UNORM_X8_TYPELESS;
+	GPixelFormats[ PF_FilteredShadowDepth ].PlatformFormat = DXGI_FORMAT_R24G8_TYPELESS;
 	GPixelFormats[ PF_R32F			].PlatformFormat	= DXGI_FORMAT_R32_FLOAT;
 	GPixelFormats[ PF_G16R16		].PlatformFormat	= DXGI_FORMAT_R16G16_UNORM;
 	GPixelFormats[ PF_G16R16F		].PlatformFormat	= DXGI_FORMAT_R16G16_FLOAT;

@@ -791,6 +791,7 @@ static void SetBlendState(ESimpleElementBlendMode BlendMode)
 		break;
     case SE_BLEND_AlphaComposite:
         RHISetBlendState(TStaticBlendState<BO_Add,BF_One,BF_InverseSourceAlpha,BO_Add,BF_One,BF_InverseSourceAlpha>::GetRHI());
+        break;
 	case SE_BLEND_AlphaOnly:
 		RHISetBlendState( TStaticBlendState<BO_Add, BF_Zero, BF_One, BO_Add, BF_SourceAlpha, BF_DestAlpha>::GetRHI() );
         break;

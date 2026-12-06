@@ -1496,11 +1496,6 @@ public:
 				return FALSE;
 			}
 		}
-
-		if(GRHIShaderPlatform == SP_PCD3D_SM5)
-		{
-			return FALSE;
-		}
 #endif
 // NVCHANGE_END_JC - Adding DX11 HBAO ]
 

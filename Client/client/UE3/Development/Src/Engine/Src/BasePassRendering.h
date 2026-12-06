@@ -616,7 +616,7 @@ public:
 					// since the transparent objects write opacity to alpha, opaque objects shouldn't use depth in this situation
 					if( bShouldOverwriteTranslucentAlpha )
 					{
-						RHISetBlendState(TStaticBlendState<BO_Add,BF_One,BF_Zero,BO_Add,BF_SourceColor,BF_Zero>::GetRHI());
+						RHISetBlendState(TStaticBlendState<BO_Add,BF_One,BF_Zero,BO_Add,BF_SourceAlpha,BF_Zero>::GetRHI());
 					}
 					else
 					{

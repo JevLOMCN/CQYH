@@ -486,7 +486,7 @@ FLOAT					GBloomWeightLarge				= -1;						/* see "GBloomWeightLarge" console com
 UBOOL                   GDrawGFx                        = TRUE;                     /* TRUE: Render GFx, FALSE: Disable GFx rendering */
 // [ NVCHANGE_BEGIN_JC - Adding DX11 HBAO
 #if NV_ENABLE_HBAO
-UBOOL					GAllowHBAO = TRUE;
+UBOOL					GAllowHBAO = FALSE;
 #endif
 // NVCHANGE_END_JC - Adding DX11 HBAO ]
 

@@ -110,14 +110,14 @@ namespace
 		}
 		FResolveAlphaMaskPixelShader() {}
 
-		void SetParameters(FD3D11Surface* SourceSurface,ID3D11DeviceContext* Direct3DDeviceContext,FParameter)
+		void SetParameters(FD3D11Surface* SourceSurface,ID3D11DeviceContext* Direct3DDeviceContext,UINT SingleSampleIndex)
 		{
 			const UINT TextureIndex = UnresolvedSurfaceParameter.GetBaseIndex();
 
 			ID3D11ShaderResourceView* SRV = SourceSurface->ShaderResourceView;
 			Direct3DDeviceContext->PSSetShaderResources(TextureIndex,1,&SRV);
 
-			//SetPixelShaderValue(GetPixelShader(),SingleSampleIndexParameter,SingleSampleIndex);
+			SetPixelShaderValue(GetPixelShader(),SingleSampleIndexParameter,SingleSampleIndex);
 
 			SourceSurface->BoundShaderResourceSlots[SF_Pixel].AddUniqueItem(TextureIndex);
 		}
@@ -135,6 +135,44 @@ namespace
 		FShaderParameter SingleSampleIndexParameter;
 	};
 	IMPLEMENT_SHADER_TYPE(,FResolveAlphaMaskPixelShader,TEXT("ResolvePixelShader"),TEXT("MainAlphaMask"),SF_Pixel,0,0);
+
+	class FResolveAlphaMask2DPixelShader : public FShader
+	{
+		DECLARE_SHADER_TYPE(FResolveAlphaMask2DPixelShader,Global);
+	public:
+
+		typedef FDummyResolveParameter FParameter;
+
+		static UBOOL ShouldCache(EShaderPlatform Platform) { return Platform == SP_PCD3D_SM5; }
+
+		FResolveAlphaMask2DPixelShader(const ShaderMetaType::CompiledShaderInitializerType& Initializer):
+			FShader(Initializer)
+		{
+			UnresolvedSurfaceParameter.Bind(Initializer.ParameterMap,TEXT("UnresolvedSurface2D"));
+		}
+		FResolveAlphaMask2DPixelShader() {}
+
+		void SetParameters(FD3D11Surface* SourceSurface,ID3D11DeviceContext* Direct3DDeviceContext,FParameter)
+		{
+			const UINT TextureIndex = UnresolvedSurfaceParameter.GetBaseIndex();
+
+			ID3D11ShaderResourceView* SRV = SourceSurface->ShaderResourceView;
+			Direct3DDeviceContext->PSSetShaderResources(TextureIndex,1,&SRV);
+
+			SourceSurface->BoundShaderResourceSlots[SF_Pixel].AddUniqueItem(TextureIndex);
+		}
+
+		virtual UBOOL Serialize(FArchive& Ar)
+		{
+			UBOOL bShaderHasOutdatedParameters = FShader::Serialize(Ar);
+			Ar << UnresolvedSurfaceParameter;
+			return bShaderHasOutdatedParameters;
+		}
+
+	private:
+		FShaderResourceParameter UnresolvedSurfaceParameter;
+	};
+	IMPLEMENT_SHADER_TYPE(,FResolveAlphaMask2DPixelShader,TEXT("ResolvePixelShader"),TEXT("MainAlphaMask2D"),SF_Pixel,0,0);
 
 	/**
 	 * A vertex shader for rendering a textured screen element.
@@ -468,6 +506,51 @@ void FD3D11DynamicRHI::CopyToResolveTarget(FSurfaceRHIParamRef SourceSurfaceRHI,
 			D3D11_TEXTURE2D_DESC ResolveTargetDesc;
 			ResolveTargetResource->GetDesc(&ResolveTargetDesc);
 
+			if( ResolveParams.bUseAlphaMask && ResolveTarget2D && ResolveTarget2D->RenderTargetView && SourceSurface->ShaderResourceView )
+			{
+				D3D11_TEXTURE2D_DESC SourceSurfaceDesc;
+				SourceSurface->Resource->GetDesc(&SourceSurfaceDesc);
+
+				const FResolveRect SourceRect = GetDefaultRect(ResolveParams.Rect,SourceSurfaceDesc.Width,SourceSurfaceDesc.Height);
+				const FResolveRect DestRect = GetDefaultRect(ResolveParams.Rect,ResolveTargetDesc.Width,ResolveTargetDesc.Height);
+				const UINT8 SavedColorWriteEnable0 = CurrentColorWriteEnable[0];
+				CurrentColorWriteEnable[0] = D3D11_COLOR_WRITE_ENABLE_ALL;
+
+				if(SourceSurfaceDesc.SampleDesc.Count > 1)
+				{
+					ResolveSurfaceUsingShader<FResolveAlphaMaskPixelShader>(
+						SourceSurface,
+						ResolveTarget2D,
+						ResolveTarget2D->RenderTargetView,
+						ResolveTarget2D->DepthStencilView,
+						ResolveTargetDesc,
+						SourceRect,
+						DestRect,
+						Direct3DDeviceIMContext,
+						0
+						);
+				}
+				else
+				{
+					ResolveSurfaceUsingShader<FResolveAlphaMask2DPixelShader>(
+						SourceSurface,
+						ResolveTarget2D,
+						ResolveTarget2D->RenderTargetView,
+						ResolveTarget2D->DepthStencilView,
+						ResolveTargetDesc,
+						SourceRect,
+						DestRect,
+						Direct3DDeviceIMContext,
+						FDummyResolveParameter()
+						);
+				}
+
+				CurrentColorWriteEnable[0] = SavedColorWriteEnable0;
+				ID3D11BlendState* RestoredBlendState = GetCachedBlendState(CurrentBlendState,CurrentColorWriteEnable);
+				Direct3DDeviceIMContext->OMSetBlendState(RestoredBlendState,(FLOAT*)&CurrentBlendFactor,0xFFFFFFFF);
+				return;
+			}
+
 			if(	FeatureLevel == D3D_FEATURE_LEVEL_11_0 
 			&& (ResolveTargetDesc.BindFlags & D3D11_BIND_DEPTH_STENCIL)
 			&& GSystemSettings.UsesMSAA())
@@ -534,11 +617,104 @@ void FD3D11DynamicRHI::CopyFromResolveTargetRectFast(FSurfaceRHIParamRef DestSur
 	TShaderMapRef<FScreenPixelShader> ScreenPixelShader(GetGlobalShaderMap());
 }
 
-void FD3D11DynamicRHI::CopyFromResolveTarget(FSurfaceRHIParamRef DestSurface)
+void FD3D11DynamicRHI::CopyFromResolveTarget(FSurfaceRHIParamRef DestSurfaceRHI)
 {
 	// these need to be referenced in order for the FScreenVertexShader/FScreenPixelShader types to not be compiled out on PC
 	TShaderMapRef<FScreenVertexShader> ScreenVertexShader(GetGlobalShaderMap());
 	TShaderMapRef<FScreenPixelShader> ScreenPixelShader(GetGlobalShaderMap());
+
+	DYNAMIC_CAST_D3D11RESOURCE(Surface,DestSurface);
+	if( DestSurface &&
+		DestSurface->Resource &&
+		DestSurface->ResolveTarget2D &&
+		DestSurface->Resource != DestSurface->ResolveTarget2D->Resource )
+	{
+		SCOPED_DRAW_EVENT(Event)(DEC_SCENE_ITEMS,TEXT("D3D11 CopyFromResolveTarget"));
+
+		DestSurface->UnsetTextureReferences(this);
+
+		D3D11_TEXTURE2D_DESC DestDesc;
+		DestSurface->Resource->GetDesc(&DestDesc);
+
+		if( DestDesc.SampleDesc.Count == 1 )
+		{
+			Direct3DDeviceIMContext->CopySubresourceRegion(
+				DestSurface->Resource,
+				0,
+				0,
+				0,
+				0,
+				DestSurface->ResolveTarget2D->Resource,
+				0,
+				NULL
+				);
+		}
+		else if( DestSurface->RenderTargetView )
+		{
+			D3D11_VIEWPORT SavedViewport;
+			UINT NumSavedViewports = 1;
+			Direct3DDeviceIMContext->RSGetViewports(&NumSavedViewports,&SavedViewport);
+
+			const UINT8 SavedColorWriteEnable0 = CurrentColorWriteEnable[0];
+			CurrentColorWriteEnable[0] = D3D11_COLOR_WRITE_ENABLE_ALL;
+			RHISetBlendState(TStaticBlendState<>::GetRHI());
+			RHISetDepthState(TStaticDepthState<FALSE,CF_Always>::GetRHI());
+			RHISetStencilState(TStaticStencilState<>::GetRHI());
+			RHISetRasterizerState(TStaticRasterizerState<FM_Solid,CM_None>::GetRHI());
+
+			ID3D11RenderTargetView* DestRTV = DestSurface->RenderTargetView;
+			Direct3DDeviceIMContext->OMSetRenderTargets(1,&DestRTV,NULL);
+
+			D3D11_VIEWPORT TempViewport;
+			TempViewport.MinDepth = 0.0f;
+			TempViewport.MaxDepth = 1.0f;
+			TempViewport.TopLeftX = 0;
+			TempViewport.TopLeftY = 0;
+			TempViewport.Width = (FLOAT)DestDesc.Width;
+			TempViewport.Height = (FLOAT)DestDesc.Height;
+			Direct3DDeviceIMContext->RSSetViewports(1,&TempViewport);
+
+			FTexture TempTexture;
+			TempTexture.SamplerStateRHI = TStaticSamplerState<SF_Point,AM_Clamp,AM_Clamp,AM_Clamp>::GetRHI();
+			TempTexture.TextureRHI = DestSurface->ResolveTarget2D;
+
+			static FGlobalBoundShaderState CopyFromResolveBoundShaderState;
+			ScreenPixelShader->SetParameters(&TempTexture);
+			SetGlobalBoundShaderState(
+				CopyFromResolveBoundShaderState,
+				GScreenVertexDeclaration.VertexDeclarationRHI,
+				*ScreenVertexShader,
+				*ScreenPixelShader,
+				sizeof(FScreenVertex)
+				);
+
+			FScreenVertex Vertices[4];
+			Vertices[0].Position = FVector2D( 1.0f,  1.0f); Vertices[0].UV = FVector2D(1.0f, 0.0f);
+			Vertices[1].Position = FVector2D( 1.0f, -1.0f); Vertices[1].UV = FVector2D(1.0f, 1.0f);
+			Vertices[2].Position = FVector2D(-1.0f,  1.0f); Vertices[2].UV = FVector2D(0.0f, 0.0f);
+			Vertices[3].Position = FVector2D(-1.0f, -1.0f); Vertices[3].UV = FVector2D(0.0f, 1.0f);
+
+			RHIDrawPrimitiveUP(PT_TriangleStrip,2,Vertices,sizeof(Vertices[0]));
+
+			DestSurface->ResolveTarget2D->UnsetTextureReferences();
+
+			ID3D11RenderTargetView* RTArray[D3D11_SIMULTANEOUS_RENDER_TARGET_COUNT];
+			for(UINT RenderTargetIndex = 0;RenderTargetIndex < D3D11_SIMULTANEOUS_RENDER_TARGET_COUNT;++RenderTargetIndex)
+			{
+				RTArray[RenderTargetIndex] = CurrentRenderTargets[RenderTargetIndex];
+			}
+			Direct3DDeviceIMContext->OMSetRenderTargets(
+				D3D11_SIMULTANEOUS_RENDER_TARGET_COUNT,
+				RTArray,
+				CurrentDepthStencilTarget
+				);
+			Direct3DDeviceIMContext->RSSetViewports(NumSavedViewports,&SavedViewport);
+
+			CurrentColorWriteEnable[0] = SavedColorWriteEnable0;
+			ID3D11BlendState* RestoredBlendState = GetCachedBlendState(CurrentBlendState,CurrentColorWriteEnable);
+			Direct3DDeviceIMContext->OMSetBlendState(RestoredBlendState,(FLOAT*)&CurrentBlendFactor,0xFFFFFFFF);
+		}
+	}
 }
 
 /**

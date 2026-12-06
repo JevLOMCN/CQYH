@@ -91,6 +91,7 @@ static D3D11_BLEND_OP TranslateBlendOp(EBlendOperation BlendOp)
 	case BO_Subtract: return D3D11_BLEND_OP_SUBTRACT;
 	case BO_Min: return D3D11_BLEND_OP_MIN;
 	case BO_Max: return D3D11_BLEND_OP_MAX;
+	case BO_ReverseSubtract: return D3D11_BLEND_OP_REV_SUBTRACT;
 	default: return D3D11_BLEND_OP_ADD;
 	};
 }
@@ -108,7 +109,21 @@ static D3D11_BLEND TranslateBlendFactor(EBlendFactor BlendFactor)
 	case BF_InverseDestAlpha: return D3D11_BLEND_INV_DEST_ALPHA;
 	case BF_DestColor: return D3D11_BLEND_DEST_COLOR;
 	case BF_InverseDestColor: return D3D11_BLEND_INV_DEST_COLOR;
+	case BF_ConstantBlendColor: return D3D11_BLEND_BLEND_FACTOR;
 	default: return D3D11_BLEND_ZERO;
+	};
+}
+
+/** D3D11 forbids *_COLOR blend factors on SrcBlendAlpha/DestBlendAlpha; map them to *_ALPHA. */
+static D3D11_BLEND TranslateAlphaBlendFactor(EBlendFactor BlendFactor)
+{
+	switch(BlendFactor)
+	{
+	case BF_SourceColor: return D3D11_BLEND_SRC_ALPHA;
+	case BF_InverseSourceColor: return D3D11_BLEND_INV_SRC_ALPHA;
+	case BF_DestColor: return D3D11_BLEND_DEST_ALPHA;
+	case BF_InverseDestColor: return D3D11_BLEND_INV_DEST_ALPHA;
+	default: return TranslateBlendFactor(BlendFactor);
 	};
 }
 
@@ -229,6 +244,7 @@ FBlendStateRHIRef FD3D11DynamicRHI::CreateBlendState(const FBlendStateInitialize
 	FD3D11BlendState* BlendState = new FD3D11BlendState;
 	appMemzero(&BlendState->BlendDesc,sizeof(D3D11_BLEND_DESC));
 
+	BlendState->BlendFactor = Initializer.ConstantBlendColor;
 	BlendState->BlendDesc.AlphaToCoverageEnable = FALSE;
 	BlendState->BlendDesc.IndependentBlendEnable = TRUE;
 	BlendState->BlendDesc.RenderTarget[0].BlendEnable = 
@@ -238,8 +254,8 @@ FBlendStateRHIRef FD3D11DynamicRHI::CreateBlendState(const FBlendStateInitialize
 	BlendState->BlendDesc.RenderTarget[0].SrcBlend = TranslateBlendFactor(Initializer.ColorSourceBlendFactor);
 	BlendState->BlendDesc.RenderTarget[0].DestBlend = TranslateBlendFactor(Initializer.ColorDestBlendFactor);
 	BlendState->BlendDesc.RenderTarget[0].BlendOpAlpha = TranslateBlendOp(Initializer.AlphaBlendOperation);
-	BlendState->BlendDesc.RenderTarget[0].SrcBlendAlpha = TranslateBlendFactor(Initializer.AlphaSourceBlendFactor);
-	BlendState->BlendDesc.RenderTarget[0].DestBlendAlpha = TranslateBlendFactor(Initializer.AlphaDestBlendFactor);
+	BlendState->BlendDesc.RenderTarget[0].SrcBlendAlpha = TranslateAlphaBlendFactor(Initializer.AlphaSourceBlendFactor);
+	BlendState->BlendDesc.RenderTarget[0].DestBlendAlpha = TranslateAlphaBlendFactor(Initializer.AlphaDestBlendFactor);
 
 	for(UINT RenderTargetIndex = 1;RenderTargetIndex < D3D11_SIMULTANEOUS_RENDER_TARGET_COUNT;++RenderTargetIndex)
 	{
@@ -267,13 +283,13 @@ FBlendStateRHIRef FD3D11DynamicRHI::CreateMRTBlendState(const FMRTBlendStateInit
 
 		BlendState->BlendDesc.RenderTarget[i].BlendEnable = 
 			MRTBlendState.ColorBlendOp != BO_Add || MRTBlendState.ColorDestBlend != BF_Zero || MRTBlendState.ColorSrcBlend != BF_One ||
-			MRTBlendState.ColorBlendOp != BO_Add || MRTBlendState.AlphaDestBlend != BF_Zero || MRTBlendState.AlphaSrcBlend != BF_One;
+			MRTBlendState.AlphaBlendOp != BO_Add || MRTBlendState.AlphaDestBlend != BF_Zero || MRTBlendState.AlphaSrcBlend != BF_One;
 		BlendState->BlendDesc.RenderTarget[i].BlendOp = TranslateBlendOp(MRTBlendState.ColorBlendOp);
 		BlendState->BlendDesc.RenderTarget[i].SrcBlend = TranslateBlendFactor(MRTBlendState.ColorSrcBlend);
 		BlendState->BlendDesc.RenderTarget[i].DestBlend = TranslateBlendFactor(MRTBlendState.ColorDestBlend);
 		BlendState->BlendDesc.RenderTarget[i].BlendOpAlpha = TranslateBlendOp(MRTBlendState.AlphaBlendOp);
-		BlendState->BlendDesc.RenderTarget[i].SrcBlendAlpha = TranslateBlendFactor(MRTBlendState.AlphaSrcBlend);
-		BlendState->BlendDesc.RenderTarget[i].DestBlendAlpha = TranslateBlendFactor(MRTBlendState.AlphaDestBlend);
+		BlendState->BlendDesc.RenderTarget[i].SrcBlendAlpha = TranslateAlphaBlendFactor(MRTBlendState.AlphaSrcBlend);
+		BlendState->BlendDesc.RenderTarget[i].DestBlendAlpha = TranslateAlphaBlendFactor(MRTBlendState.AlphaDestBlend);
 	}
 
 	return BlendState;
