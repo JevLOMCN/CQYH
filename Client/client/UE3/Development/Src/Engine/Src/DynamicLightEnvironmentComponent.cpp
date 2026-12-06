@@ -1621,16 +1621,25 @@ void FDynamicLightEnvironmentState::CreateEnvironmentLightList(ULightComponent* 
 			&& CompositeShadowInfo.ShadowDirection.SizeSquared() > DELTA)
 		{
 			// Use a shadow color that lets through light proportional to the shadowing not represented by the dominant shadow direction.
-			FLinearColor DominantShadowIntensityRatio(
-				Min(1.0f,(CompositeShadowInfo.TotalShadowIntensity.R - CompositeShadowInfo.DominantShadowIntensity.R) / Max(CompositeShadowInfo.TotalShadowIntensity.R,DELTA)),
-				Min(1.0f,(CompositeShadowInfo.TotalShadowIntensity.G - CompositeShadowInfo.DominantShadowIntensity.G) / Max(CompositeShadowInfo.TotalShadowIntensity.G,DELTA)),
-				Min(1.0f,(CompositeShadowInfo.TotalShadowIntensity.B - CompositeShadowInfo.DominantShadowIntensity.B) / Max(CompositeShadowInfo.TotalShadowIntensity.B,DELTA))
-				);
+			// When using a forced fixed shadow direction with no light-environment shadow intensity yet, fall back to MaxModulatedShadowColor instead of pitch black.
+			FLinearColor DominantShadowIntensityRatio;
+			if (Component->bFixShadowDirection && CompositeShadowInfo.TotalShadowIntensity.GetLuminance() <= DELTA)
+			{
+				DominantShadowIntensityRatio = Component->MaxModulatedShadowColor;
+			}
+			else
+			{
+				DominantShadowIntensityRatio = FLinearColor(
+					Min(1.0f,(CompositeShadowInfo.TotalShadowIntensity.R - CompositeShadowInfo.DominantShadowIntensity.R) / Max(CompositeShadowInfo.TotalShadowIntensity.R,DELTA)),
+					Min(1.0f,(CompositeShadowInfo.TotalShadowIntensity.G - CompositeShadowInfo.DominantShadowIntensity.G) / Max(CompositeShadowInfo.TotalShadowIntensity.G,DELTA)),
+					Min(1.0f,(CompositeShadowInfo.TotalShadowIntensity.B - CompositeShadowInfo.DominantShadowIntensity.B) / Max(CompositeShadowInfo.TotalShadowIntensity.B,DELTA))
+					);
 
-			// Clamp the modulated shadow intensity
-			DominantShadowIntensityRatio.R = Min(DominantShadowIntensityRatio.R, Component->MaxModulatedShadowColor.R);
-			DominantShadowIntensityRatio.G = Min(DominantShadowIntensityRatio.G, Component->MaxModulatedShadowColor.G);
-			DominantShadowIntensityRatio.B = Min(DominantShadowIntensityRatio.B, Component->MaxModulatedShadowColor.B);
+				// Clamp the modulated shadow intensity
+				DominantShadowIntensityRatio.R = Min(DominantShadowIntensityRatio.R, Component->MaxModulatedShadowColor.R);
+				DominantShadowIntensityRatio.G = Min(DominantShadowIntensityRatio.G, Component->MaxModulatedShadowColor.G);
+				DominantShadowIntensityRatio.B = Min(DominantShadowIntensityRatio.B, Component->MaxModulatedShadowColor.B);
+			}
 
 			// Fade the modulated shadow out as the DLE gets closer to the dominant shadow transition
 			// This ensures that there is only one dynamic shadow affecting the DLE most of the time

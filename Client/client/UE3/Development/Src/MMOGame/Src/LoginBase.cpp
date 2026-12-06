@@ -86,6 +86,115 @@ INT LoginBase::GetLoginPort()
 
 
 
+/** Configures fixed directional modulated shadow parameters on a LightEnvironment for the login stage. */
+static void ConfigureLoginLightEnvironment(UDynamicLightEnvironmentComponent* LightEnv, const FRotator& RefRotation)
+{
+	if (!LightEnv)
+	{
+		return;
+	}
+
+	FVector Forward, Right, Up;
+	FRotationMatrix(RefRotation).GetAxes(Forward, Right, Up);
+	// Match Login_n's upper-front-right key light so the character casts a grounded shadow
+	// back and slightly left onto the carved stone platform.
+	const FVector ShadowDir = (Forward * 0.65f - Right * 0.35f + Up * 1.45f).SafeNormal();
+
+	LightEnv->SetEnabled(TRUE);
+	LightEnv->bDynamic = TRUE;
+	LightEnv->bCastShadows = TRUE;
+	LightEnv->bFixShadowDirection = TRUE;
+	LightEnv->FixedShadowDirection = ShadowDir;
+	LightEnv->MaxModulatedShadowColor = FLinearColor(0.35f, 0.35f, 0.35f, 1.0f);
+	LightEnv->MinShadowAngle = 25.0f;
+	LightEnv->ResetEnvironment();
+}
+
+/** Ensures non-hidden mesh components on a login stage actor use the shared LightEnvironment and cast shadows. */
+static void EnsureActorMeshesCastShadow(AActor* Actor, UDynamicLightEnvironmentComponent* LightEnv, UMeshComponent* SkipComp = NULL)
+{
+	if (!Actor || !LightEnv)
+	{
+		return;
+	}
+
+	for (INT Idx = 0; Idx < Actor->AllComponents.Num(); ++Idx)
+	{
+		UMeshComponent* MeshComp = Cast<UMeshComponent>(Actor->AllComponents(Idx));
+		if (!MeshComp || MeshComp == SkipComp || MeshComp->HiddenGame)
+		{
+			continue;
+		}
+
+		if (USkeletalMeshComponent* SkelComp = Cast<USkeletalMeshComponent>(MeshComp))
+		{
+			if (!SkelComp->SkeletalMesh)
+			{
+				continue;
+			}
+		}
+		else if (UStaticMeshComponent* StaticComp = Cast<UStaticMeshComponent>(MeshComp))
+		{
+			if (!StaticComp->StaticMesh)
+			{
+				continue;
+			}
+		}
+
+		if (MeshComp->LightEnvironment != LightEnv)
+		{
+			MeshComp->SetLightEnvironment(LightEnv);
+		}
+		if (!MeshComp->CastShadow || !MeshComp->bCastDynamicShadow)
+		{
+			MeshComp->CastShadow = TRUE;
+			MeshComp->bCastDynamicShadow = TRUE;
+			MeshComp->BeginDeferredReattach();
+		}
+	}
+}
+
+/** Enables grounded LightEnvironment modulated shadows for characters on the login selection/creation stage. */
+static void ConfigureLoginActorShadow(AMMOActor* Actor, const FRotator& RefRotation)
+{
+	if (!Actor || !Actor->LightEnvironment)
+	{
+		return;
+	}
+
+	ConfigureLoginLightEnvironment(Actor->LightEnvironment, RefRotation);
+	UMeshComponent* SkipComp = Actor->IsA(AMMOPlayer::StaticClass()) ? Actor->Mesh : NULL;
+	EnsureActorMeshesCastShadow(Actor, Actor->LightEnvironment, SkipComp);
+}
+
+/** Enables grounded LightEnvironment modulated shadows on all SkeletalMeshActor showcase characters (e.g. Mage/Warrior/Taoist in Login_n). */
+static void ConfigureLoginSkeletalMeshActors(const FRotator& RefRotation)
+{
+	for (TActorInstanceIterator<ASkeletalMeshActor> It; *It; ++It)
+	{
+		ASkeletalMeshActor* SkelActor = *It;
+		if (!SkelActor || !SkelActor->SkeletalMeshComponent || !SkelActor->SkeletalMeshComponent->SkeletalMesh)
+		{
+			continue;
+		}
+
+		UDynamicLightEnvironmentComponent* DynLightEnv = Cast<UDynamicLightEnvironmentComponent>(SkelActor->LightEnvironment);
+		if (!DynLightEnv)
+		{
+			DynLightEnv = ConstructObject<UDynamicLightEnvironmentComponent>(UDynamicLightEnvironmentComponent::StaticClass(), SkelActor);
+			SkelActor->LightEnvironment = DynLightEnv;
+			SkelActor->AttachComponent(DynLightEnv);
+		}
+
+		ConfigureLoginLightEnvironment(DynLightEnv, RefRotation);
+		EnsureActorMeshesCastShadow(SkelActor, DynLightEnv);
+		for (INT AttachIdx = 0; AttachIdx < SkelActor->Attached.Num(); ++AttachIdx)
+		{
+			EnsureActorMeshesCastShadow(SkelActor->Attached(AttachIdx), DynLightEnv);
+		}
+	}
+}
+
 //---------------------------------------------------------------------------
 void LoginBase::SelectRole( INT id )
 {
@@ -123,6 +232,7 @@ void LoginBase::SelectRole( INT id )
 	// reset location
 	FVector NewLocation = PlayerStartPostion + FVector(0, 0, MainPlayer->GetCollisionHeight());
 	MainPlayer->SetLocation(NewLocation);
+	ConfigureLoginActorShadow(MainPlayer, PlayerStartRotation);
 }
 
 void LoginBase::SetCreateApperance()
@@ -137,10 +247,12 @@ void LoginBase::SetCreateApperance()
 
 	FVector NewLocation = PlayerStartPostion + FVector(0, 0, MainPlayer->GetCollisionHeight());
 	MainPlayer->SetLocation( NewLocation );
+	ConfigureLoginActorShadow(MainPlayer, PlayerStartRotation);
 }
 
 void LoginBase::UpdateCreateRole()
 {
+    ConfigureLoginSkeletalMeshActors(PlayerStartRotation);
     HideAllCreateShowActors();
 
 	ANPC* showActor = NULL;
@@ -153,6 +265,7 @@ void LoginBase::UpdateCreateRole()
 	    return;
 
 	SetHiddenInLogin( showActor, FALSE );
+	ConfigureLoginActorShadow(showActor, PlayerStartRotation);
 
 	CreateShowCharacter = showActor;
 	//Idle start
@@ -273,6 +386,9 @@ void LoginBase::CreateListRoleIni()
         ++tempIter;
     }
 
+    ConfigureLoginActorShadow(MainPlayer, PlayerStartRotation);
+    ConfigureLoginSkeletalMeshActors(PlayerStartRotation);
+
     CreateShowActors.Remove( 0, CreateShowActors.Num() );
     CreateShowActors.AddZeroed( EPCT_None*2 );
 
@@ -281,8 +397,7 @@ void LoginBase::CreateListRoleIni()
     {
         ANPC* showActor = (*tempNPCIter);
         showActor->WorldInfo  = MainPlayer->WorldInfo;
-        //turn off own LightEnvironment
-        //showActor->LightEnvironment->SetEnabled( FALSE );
+        ConfigureLoginActorShadow(showActor, PlayerStartRotation);
         static_cast<AActor*>( showActor )->setPhysics( PHYS_Walking );
         static_cast<AActor*>( showActor )->SetCollision( true, false, true );
 
