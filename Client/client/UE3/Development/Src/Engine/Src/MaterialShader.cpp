@@ -805,7 +805,7 @@ void FMaterialPixelShaderParameters::Set(FShader* PixelShader,const FMaterialRen
 			checkSlow(UniformResourceParameter.Index < UniformExpressionSet.UniformCubeTextureExpressions.Num());
 			const FTexture* Value = NULL;
 			UniformExpressionSet.UniformCubeTextureExpressions(UniformResourceParameter.Index)->GetTextureValue(MaterialRenderContext,MaterialRenderContext.Material,Value);
-			if (!Value)
+			if (!Value || !Value->IsTextureCube())
 			{
 				Value = GWhiteTextureCube;
 			}

@@ -184,6 +184,9 @@ public:
 	* @return The resource's friendly name.
 	*/
 	virtual FString GetFriendlyName() const { return TEXT("FTexture"); }
+
+	/** @return TRUE if TextureRHI is backed by a cubemap SRV. */
+	virtual UBOOL IsTextureCube() const { return FALSE; }
 };
 
 /**

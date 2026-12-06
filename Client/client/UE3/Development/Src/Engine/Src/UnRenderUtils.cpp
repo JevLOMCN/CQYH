@@ -365,6 +365,9 @@ public:
 	{
 		return 1;
 	}
+
+	/** @return TRUE if TextureRHI is backed by a cubemap SRV. */
+	virtual UBOOL IsTextureCube() const { return TRUE; }
 };
 
 FTexture* GWhiteTextureCube = new TGlobalResource<FWhiteTextureCube>;

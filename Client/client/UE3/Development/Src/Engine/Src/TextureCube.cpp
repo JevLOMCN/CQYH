@@ -446,6 +446,9 @@ public:
 		return Owner->SizeY;
 	}
 
+	/** @return TRUE if TextureRHI is backed by a cubemap SRV. */
+	virtual UBOOL IsTextureCube() const { return TRUE; }
+
 private:
 	/** Local copy/ cache of mip data. Only valid between creation and first call to InitRHI */
 	void* MipData[6][MAX_TEXTURE_MIP_COUNT];

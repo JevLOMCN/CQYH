@@ -614,6 +614,9 @@ public:
 		return this;
 	}
 
+	/** @return TRUE if TextureRHI is backed by a cubemap SRV. */
+	virtual UBOOL IsTextureCube() const { return TRUE; }
+
 	// FRenderResource interface.
 
 	/**

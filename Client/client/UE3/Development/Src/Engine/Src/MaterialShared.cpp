@@ -7366,7 +7366,7 @@ void FShaderFrequencyUniformExpressionValues::Update(
 		{
 			const FTexture* Value = NULL;
 			UniformExpressions.Uniform2DTextureExpressions(VectorIndex)->GetTextureValue(MaterialRenderContext,MaterialRenderContext.Material,Value);
-			if (!Value)
+			if (!Value || Value->IsTextureCube())
 			{
 				Value = GWhiteTexture;
 			}
