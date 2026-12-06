@@ -30,6 +30,7 @@ namespace CQYHStudio {
         {
             m_settings->ClientPath = ClientPanel::DetectClientPath(baseDir);
         }
+        ServerControl::LauncherClientPath = m_settings->ClientPath;
 
         m_xamlRoot = ResolveXamlRoot();
         LoadTheme();
@@ -750,6 +751,7 @@ namespace CQYHStudio {
 
             m_settings->ServersPath = serversPathBox->Text->Trim();
             m_settings->ClientPath  = safe_cast<TextBox^>(FindRequired(m_currentPage, "ClientPathBox"))->Text->Trim();
+            ServerControl::LauncherClientPath = m_settings->ClientPath;
             m_settings->DbHost      = dbHostBox->Text->Trim();
             m_settings->DbPort      = port;
             m_settings->DbUser      = dbUserBox->Text->Trim();

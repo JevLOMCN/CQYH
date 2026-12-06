@@ -61,6 +61,10 @@ namespace CQYHStudio {
         property String^ Configuration;
         static bool IsOptional(int index);
 
+        // UE3 client folder. When set, every Snapshot() also rewrites LauncherSkin3.0\js\cache\8857\server.json so the
+        // launcher's server list shows the real state (green = online, grey = maintenance). Empty = do nothing.
+        static property String^ LauncherClientPath;
+
         static int Count();
         static String^ NameOf(int index);
 
@@ -96,6 +100,8 @@ namespace CQYHStudio {
 
         Dictionary<int, List<int>^>^ Find(Dictionary<int, DateTime>^ started);
         bool UnderServersPath(String^ exePath);
+        // Writes the launcher server list status (see LauncherClientPath). Never throws.
+        static void PublishLauncherStatus(List<ServerRow^>^ rows);
         String^ ExePath(ServerDef^ def);
         String^ FindTerminal();            // wt.exe: bundled Server\terminal-*\ first, else PATH; nullptr if none   // newest existing <ExeBase>[_d].exe, or nullptr
     };

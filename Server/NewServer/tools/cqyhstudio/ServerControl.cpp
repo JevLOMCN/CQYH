@@ -226,7 +226,54 @@ namespace CQYHStudio {
             else { row->Status = (exe == nullptr && !String::IsNullOrWhiteSpace(ServersPath)) ? "Not built" : "Stopped"; }
             rows->Add(row);
         }
+        if (wmiError == nullptr) PublishLauncherStatus(rows);
         return rows;
+    }
+
+    // Keeps the launcher's server list honest: the single "Legend" entry connects to 127.0.0.1:8701 (balanceserver),
+    // so it is online only when the login chain is running and that port accepts a connection.
+    void ServerControl::PublishLauncherStatus(List<ServerRow^>^ rows)
+    {
+        try
+        {
+            String^ client = LauncherClientPath;
+            if (String::IsNullOrWhiteSpace(client)) return;
+            String^ file = Path::Combine(client, "LauncherSkin3.0\\js\\cache\\8857\\server.json");
+            if (!File::Exists(file)) return;
+
+            bool dbUp = false, gameUp = false, loginUp = false;
+            for each (ServerRow^ r in rows)
+            {
+                bool up = String::Equals(r->Status, "Running");
+                if (String::Equals(r->Name, "dbserver")) dbUp = up;
+                else if (String::Equals(r->Name, "gameserver")) gameUp = up;
+                else if (String::Equals(r->Name, "loginserver")) loginUp = up;
+            }
+            bool online = dbUp && gameUp && loginUp;
+            if (online)
+            {
+                System::Net::Sockets::TcpClient^ tcp = gcnew System::Net::Sockets::TcpClient();
+                try
+                {
+                    IAsyncResult^ ar = tcp->BeginConnect("127.0.0.1", 8701, nullptr, nullptr);
+                    online = ar->AsyncWaitHandle->WaitOne(500) && tcp->Connected;
+                }
+                catch (Exception^) { online = false; }
+                finally { tcp->Close(); }
+            }
+
+            String^ text = File::ReadAllText(file, System::Text::Encoding::UTF8);
+            String^ replacement = online ? "\"status\":\"Online\",\"statusCode\":5" : "\"status\":\"Maintenance\",\"statusCode\":4";
+            String^ updated = System::Text::RegularExpressions::Regex::Replace(text, "\"status\":\"[^\"]*\",\"statusCode\":\\d+", replacement);
+            if (!String::Equals(updated, text))
+            {
+                String^ tmp = file + ".tmp";
+                File::WriteAllText(tmp, updated, gcnew System::Text::UTF8Encoding(false));
+                File::Delete(file);
+                File::Move(tmp, file);
+            }
+        }
+        catch (Exception^) {}
     }
 
     // The globalconfig\*.lua file that holds that server's own settings (global_config.lua includes all of them).
