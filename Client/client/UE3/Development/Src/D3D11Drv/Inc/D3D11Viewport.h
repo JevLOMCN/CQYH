@@ -32,6 +32,7 @@ private:
 	HWND WindowHandle;
 	UINT SizeX;
 	UINT SizeY;
+	UINT SwapChainBufferCount;
 	UBOOL bIsFullscreen;
 	UBOOL bIsValid;
 	TRefCountPtr<IDXGISwapChain> SwapChain;

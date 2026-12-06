@@ -45,6 +45,7 @@ FD3D11Viewport::FD3D11Viewport(FD3D11DynamicRHI* InD3DRHI,HWND InWindowHandle,UI
 	WindowHandle(InWindowHandle),
 	SizeX(InSizeX),
 	SizeY(InSizeY),
+	SwapChainBufferCount(2),
 	bIsFullscreen(bInIsFullscreen),
 	bIsValid(TRUE)
 {
@@ -74,12 +75,20 @@ FD3D11Viewport::FD3D11Viewport(FD3D11DynamicRHI* InD3DRHI,HWND InWindowHandle,UI
 	SwapChainDesc.SampleDesc.Count = 1;
 	SwapChainDesc.SampleDesc.Quality = 0;
 	SwapChainDesc.BufferUsage = DXGI_USAGE_RENDER_TARGET_OUTPUT;
-	SwapChainDesc.BufferCount = 1;
+	SwapChainDesc.BufferCount = SwapChainBufferCount;
 	SwapChainDesc.OutputWindow = WindowHandle;
 	SwapChainDesc.Windowed = !bIsFullscreen;
-	SwapChainDesc.SwapEffect = DXGI_SWAP_EFFECT_DISCARD;
+	// Prefer DXGI_SWAP_EFFECT_FLIP_DISCARD (value 4) on Windows 10/11, falling back to DXGI_SWAP_EFFECT_DISCARD if unavailable.
+	SwapChainDesc.SwapEffect = (DXGI_SWAP_EFFECT)4;
 	SwapChainDesc.Flags = DXGI_SWAP_CHAIN_FLAG_ALLOW_MODE_SWITCH;
-	VERIFYD3D11RESULT(D3DRHI->GetFactory()->CreateSwapChain(DXGIDevice,&SwapChainDesc,SwapChain.GetInitReference()));
+	HRESULT SwapChainResult = D3DRHI->GetFactory()->CreateSwapChain(DXGIDevice,&SwapChainDesc,SwapChain.GetInitReference());
+	if (FAILED(SwapChainResult))
+	{
+		SwapChainBufferCount = 1;
+		SwapChainDesc.BufferCount = SwapChainBufferCount;
+		SwapChainDesc.SwapEffect = DXGI_SWAP_EFFECT_DISCARD;
+		VERIFYD3D11RESULT(D3DRHI->GetFactory()->CreateSwapChain(DXGIDevice,&SwapChainDesc,SwapChain.GetInitReference()));
+	}
 
 	// Set the DXGI message hook to not change the window behind our back.
 	D3DRHI->GetFactory()->MakeWindowAssociation(WindowHandle,DXGI_MWA_NO_WINDOW_CHANGES);
@@ -126,7 +135,7 @@ void FD3D11Viewport::Resize(UINT InSizeX,UINT InSizeY,UBOOL bInIsFullscreen)
 		SizeY = InSizeY;
 
 		// Resize the swap chain.
-		VERIFYD3D11RESULT(SwapChain->ResizeBuffers(1,SizeX,SizeY,DXGI_FORMAT_R8G8B8A8_UNORM,DXGI_SWAP_CHAIN_FLAG_ALLOW_MODE_SWITCH));
+		VERIFYD3D11RESULT(SwapChain->ResizeBuffers(SwapChainBufferCount,SizeX,SizeY,DXGI_FORMAT_R8G8B8A8_UNORM,DXGI_SWAP_CHAIN_FLAG_ALLOW_MODE_SWITCH));
 	}
 
 	if(bIsFullscreen != bInIsFullscreen)
