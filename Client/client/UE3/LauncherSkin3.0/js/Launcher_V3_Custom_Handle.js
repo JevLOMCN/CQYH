@@ -251,7 +251,13 @@ var LauncherAPI = {
 		var tmp_area_id = LauncherAPI.selectAreaJson.id
 		LauncherSDK.SetFileCookie(LauncherAPI.cacheAreaIndexKey, tmp_area_id, 30);
 		$("#last_area_name").text($("#current_area_name").text())
-		LauncherSDK.Minimize();
+		// Honour the "close button" setting: first value of settingInfo is 0 = minimize to tray, 1 = exit program.
+		var closeMode = String(LauncherAPI.settingInfo || "0").split(",")[0]
+		if (closeMode == "1") {
+			setTimeout(function() { LauncherSDK.Close() }, 300)
+		} else {
+			LauncherSDK.Minimize();
+		}
 	},
 	"defalutClickArea": function() {
 		var areaId = LauncherSDK.GetFileCookie(LauncherAPI.cacheAreaIndexKey)
