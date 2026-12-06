@@ -3,7 +3,7 @@
 	<GameInfo
 		  GameName='CQYH'
 		  GameIDName="991002359_8857_v3"
-		  GameIco="LauncherModules\game.ico"
+		  GameIco="Launcher3Modules\game.ico"
 	      GameDownloadConfigPath="https://127.0.0.1/v3launcher"
 	/>
 	<MainForm
@@ -11,7 +11,7 @@
 		/>
 	<!-- 配置Launcher主程序的路径，以及工作目录，不同项目组可以自行配置-->
 	<!--BootLauncherPreDisplayAnimaPath="LauncherConfigs\LauncherPreDisplay.avi" LauncherModel="1"-->
-	<LauncherMainAppInfo LauncherMainAppPath="LauncherModules\Launcher.dat" LauncherMainAppWorkDir=".\" />
+	<LauncherMainAppInfo LauncherMainAppPath="Launcher3Modules\Launcher.dat" LauncherMainAppWorkDir=".\" />
 	<!--BootExePreUpdateOK为前置更新完成后启动的App，当LauncherModel启动模式为1时，需要配置此项，否则可忽略-->
 	<!--ExitPopupMonitorExe：游戏退出弹框监视进程名称；ExitPopupUrl：弹框网页地址；ExitPopupW/ExitPopupH：网页内容宽高-->
 	<StartGame
@@ -26,7 +26,7 @@
 		ExitPopupH="550"
 	/>
 	<!-- 配置全文件修复工具所使用的组件目录，必须与Launcher.dat在相同目录下-->
-	<RepairEngineInfo RepairEngineDir="LauncherModules" />
+	<RepairEngineInfo RepairEngineDir="Launcher3Modules" />
 	<Update>	
 		<SubUpdate
 				UpdateName="zone991002359_8857_v3"

@@ -64,3 +64,5 @@ Client/client/UE3/MMOGame/Config/MMOUIHD.ini
 Client/client/UE3/MMOGame/Config/MMOEditorUserSettings.ini
 /Client/client/UE3/Development/Tools/UnrealSwarm/AgentInterface/bin/Debug
 *.bak-pre-rebuild
+/Client/client/UE3/LauncherSkin3.0/cookie
+/Client/client/UE3/.sentry-native
