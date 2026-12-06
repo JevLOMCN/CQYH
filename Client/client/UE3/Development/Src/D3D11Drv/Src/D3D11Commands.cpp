@@ -890,8 +890,14 @@ void FD3D11DynamicRHI::SetBlendState(FBlendStateRHIParamRef NewStateRHI)
 
 void FD3D11DynamicRHI::SetMRTBlendState(FBlendStateRHIParamRef NewStateRHI, UINT TargetIndex)
 {
-	//@todo: MRT support for D3D11
-	check(0);
+	check(TargetIndex < D3D11_SIMULTANEOUS_RENDER_TARGET_COUNT);
+	DYNAMIC_CAST_D3D11RESOURCE(BlendState,NewState);
+
+	CurrentBlendState.IndependentBlendEnable = TRUE;
+	CurrentBlendState.RenderTarget[TargetIndex] = NewState->BlendDesc.RenderTarget[0];
+	CurrentBlendFactor = NewState->BlendFactor;
+	ID3D11BlendState* CachedState = GetCachedBlendState(CurrentBlendState,CurrentColorWriteEnable);
+	Direct3DDeviceIMContext->OMSetBlendState(CachedState,(FLOAT*)&CurrentBlendFactor,0xFFFFFFFF);
 }
 
 void FD3D11DynamicRHI::SetRenderTarget( FSurfaceRHIParamRef NewRenderTargetRHI, FSurfaceRHIParamRef NewDepthStencilTargetRHI)
