@@ -1,0 +1,915 @@
+body,
+dl,
+dd,
+ul,
+ol,
+li,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+form,
+header,
+section,
+article,
+footer {
+    padding: 0;
+    margin: 0;
+}
+
+body,
+button,
+input,
+select,
+textarea {
+    font: 12px/1.5 tahoma, sans-serif
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-size: 100%
+}
+
+em,
+b {
+    font-style: normal
+}
+
+a {
+    text-decoration: none
+}
+
+a:hover {
+    text-decoration: none
+}
+
+img {
+    border: 0
+}
+
+html,
+body {
+    background-color: transparent;
+    -o-user-select: none;
+    -khtml-user-select: none;
+    -webkit-user-select: none;
+    -ms-user-select: none;
+    user-select: none
+}
+
+button,
+input,
+select,
+textarea {
+    font-size: 100%;
+    outline: none
+}
+
+table {
+    border-collapse: collapse;
+    border-spacing: 0
+}
+
+td,
+th,
+ul,
+ol {
+    padding: 0
+}
+
+li {
+    list-style: none
+}
+
+.clearfix:after,
+.clearfix:before {
+    content: ".";
+    display: block;
+    height: 0;
+    clear: both;
+    visibility: hidden;
+}
+
+.clearfix {
+    zoom: 1
+}
+
+/* content */
+.wrap {
+    position: relative;
+    width: 1280px;
+    height: 730px;
+    overflow: hidden;
+    background: url(../images/wrap.jpg) no-repeat;
+}
+
+.btn-minimize,
+.btn-close {
+    position: absolute;
+    top: 0;
+    display: block;
+    width: 40px;
+    height: 40px;
+    text-indent: -999em;
+    background: url(../images/icon.png) no-repeat;
+}
+
+.btn-minimize {
+    right: 40px;
+    background-position: -1200px 0;
+}
+
+.btn-close {
+    right: 0px;
+    background-position: -1240px 0;
+}
+
+.btn-minimize:hover {
+    background-color: #353535;
+    /* background-position: -1200px -40px; */
+}
+
+.btn-close:hover {
+    background-color: #f55b31;
+    /* background-position: -1240px -40px; */
+}
+
+.nav {
+    width: 100%;
+    height: 40px;
+    background-color: #101010;
+}
+
+.logo_sq {
+    position: absolute;
+    z-index: 40;
+    top: 8px;
+    left: 32px;
+    display: block;
+    width: 80px;
+    height: 23px;
+    text-indent: -999em;
+    background: url(../images/logo1.png) no-repeat;
+}
+
+.logo_nc {
+    position: absolute;
+    z-index: 40;
+    top: 12px;
+    left: 149px;
+    display: block;
+    width: 34px;
+    height: 19px;
+    text-indent: -999em;
+    background: url(../images/logo2.png) no-repeat;
+}
+
+.game_version_current {
+    position: absolute;
+    z-index: 30;
+    left: 946px;
+    bottom: 16px;
+    color: #bebdbb;
+    font-size: 12px;
+    line-height: 22px;
+}
+
+.game_version_current span {
+    display: inline-block;
+    margin-right: 10px;
+}
+
+
+.gameControl {
+    position: absolute;
+    z-index: 30;
+    top: 548px;
+    left: 932px;
+    width: 265px;
+}
+
+.choose-wrap {
+    position: relative;
+    width: 265px;
+    height: 37px;
+    background: url(../images/icon.png) no-repeat 0 0;
+}
+
+.choose-wrap .choose-server-btn {
+    position: absolute;
+    top: 5px;
+    left: 18px;
+    display: block;
+    width: 63px;
+    height: 22px;
+    text-indent: -999em;
+    background: url(../images/icon.png) no-repeat 0 -37px;
+}
+
+.choose-wrap .choose-server-btn:hover {
+    background-position: -252px -37px;
+}
+
+.choose-wrap .choose-name {
+    position: relative;
+    width: 165px;
+    padding-left: 50px;   
+}
+
+.choose-wrap .choose-name p {
+    text-align: center;
+    font-size: 12px;
+    color: #fff;
+    line-height: 32px;
+}
+
+.choose-wrap .choose-name em {
+    position: absolute;
+    top: 5px;
+    right: -63px;
+    display: block;
+    width: 63px;
+    height: 22px;
+    text-indent: -999em;
+
+}
+
+.choose-wrap .choose-name em.tag1 {
+    background: url(../images/icon.png) no-repeat -63px -37px;
+}
+
+.choose-wrap .choose-name em.tag2 {
+    background: url(../images/icon.png) no-repeat -126px -37px;
+}
+
+.choose-wrap .choose-name em.tag3 {
+    background: url(../images/icon.png) no-repeat -189px -37px;
+}
+
+.choose-wrap .more {
+    position: absolute;
+    top: 7px;
+    right: 18px;
+    width: 17px;
+    height: 19px;
+    background: url(../images/icon.png) no-repeat -315px -37px;
+}
+
+.choose-wrap .more:hover, .choose-wrap .more.active {
+    background-position: -332px -37px;
+}
+
+.choose-wrap .more span {
+    width: 17px;
+    height: 19px;
+    display: block;
+    text-indent: -999em;
+    cursor: pointer;
+}
+
+.hideMore {
+    position: absolute;
+    top: -98px;
+    right: 0;
+    width: 124px;
+    height: 103px;
+    display: none;
+}
+
+.hideMore.show {
+    display: block;
+}
+
+.hideMore .box {
+    width: 124px;
+    height: 88px;
+    background: url(../images/icon.png) no-repeat -681px -135px;
+}
+
+.hideMore .box dl {
+    padding: 8px;
+    padding-bottom: 2px;
+}
+
+.hideMore .box dd {
+    float: left;
+    width: 100%;
+    height: 33px;
+    margin-bottom: 6px;
+}
+
+.hideMore .box dd a {
+    display: block;
+    width: 100%;
+    height: 33px;
+    line-height: 33px;
+    color: #b7b8bd;
+    font-size: 12px;
+    text-align: center;
+
+}
+
+.hideMore .box dd a:hover, .hideMore .box dd.active a {
+    color: #101010;
+    background: url(../images/icon.png) no-repeat -452px -223px;
+}
+
+.startGameWrap {
+    position: absolute;
+    z-index: 20;
+    top: 47px;
+    left: 19px;
+    width: 226px;
+    height: 60px;
+}
+
+.game_button li {
+    position: relative;
+    width: 100%;
+    height: 60px;
+    display: none;
+}
+
+.game_button li a {
+    display: block;
+    width: 100%;
+    height: 100%;
+    text-indent: -999em;
+    background: url(../images/icon.png) no-repeat;
+}
+
+.game_button li a.btn_startGame.btn_start_enable {
+    background-position: 0 -59px;
+}
+
+.game_button li a.btn_startGame.btn_start_disable, .game_button li a.btn_startGame.btn_start_disable:hover {
+    cursor: default;
+    background-position: -630px -59px;
+}
+
+.game_button li a.btn_startGame.btn_start_enable:hover {
+    background-position: -226px -59px;
+}
+
+.game_button li a.btn_patch {
+    background-position: 0 -269px;
+}
+
+.game_button li a.btn_patch:hover {
+    background-position: -226px -269px;
+}
+
+.game_button li a.btn_update {
+    background-position: 0 -129px;
+}
+
+.game_button li a.btn_update:hover {
+    background-position: -226px -129px;
+}
+
+.game_button li a.btn_check {
+    background-position: 0 -199px;
+}
+
+.game_button li a.btn_check:hover {
+    background-position: -226px -199px;
+}
+
+.game_button li a.btn_updating {
+    background: url(../images/btn-updating.png) no-repeat;
+    background-position: -17px -15px;
+}
+
+.agree_mod {
+    position: absolute;
+    top: -53px;
+    left: 0;
+    display: none;
+    width: 227px;
+    height: 48px;
+    padding: 4px 0 3px 0;
+    background: url(../images/icon.png) no-repeat -856px -267px;
+}
+
+.agree_mod.show {
+    display: block;
+}
+
+.agree_mod dd {
+    position: relative;
+    line-height: 22px;
+    font-size: 12px;
+    color: #f5f5f5;
+    padding-left: 22px;
+    cursor: pointer;
+}
+
+.agree_mod dd a {
+    color: #ffce73;
+    display: inline-block;
+    width: auto;
+    height: auto;
+    text-indent: 0;
+    background-image: none;
+}
+
+.agree_mod dd a:hover {
+    text-decoration: underline;
+}
+
+.game_button li.show {
+    display: block;
+}
+
+.agree_mod dd i {
+    position: absolute;
+    top: 4px;
+    left: 5px;
+    display: block;
+    width: 14px;
+    height: 14px;
+    background: url(../images/icon.png) no-repeat -856px -199px;
+}
+
+.agree_mod dd.checked i {
+    background-position: -856px -213px;
+}
+
+.container {
+    position: relative;
+}
+
+.news {
+    position: absolute;
+    top: 165px;
+    left: 31px;
+    width: 463px;
+    height: 349px;
+    /* background: url(../images/news.png) no-repeat; */
+}
+
+.client_main {
+    position: absolute;
+    top: 555px;
+    left: 31px;
+    width: 900px;
+    display: none;
+}
+
+.client_main.show{
+    display: block;
+}
+
+.game_progress_current_message {
+    height: 30px;
+    line-height: 22px;
+    color: #bebdbb;
+    font-size: 12px;
+}
+
+.game_progress_bg {
+    position: relative;
+    width: 809px;
+    height: 20px;
+    background: url(../images/icon.png) no-repeat 0 -339px;
+}
+
+.game_progress_all {
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    width: 671px;
+    height: 12px;
+    background: url(../images/game_progress_all.png) repeat-x;
+}
+
+.game_progress_all p {
+    width: auto;
+    height: 12px;
+    background-color: #00b3e9;
+}
+
+.game_progress_message {
+    position: absolute;
+    top: -30px;
+    left: 696px;
+    width: 220px;
+}
+
+.game_progress_per {
+    height: 30px;
+    line-height: 28px;
+    font-size: 20px;
+    font-weight: bold;
+    color: #74dfff;
+}
+
+.game_progress_time {
+    line-height: 20px;
+    font-size: 12px;
+    color: #bebdbb;
+}
+
+.service_wrap {
+    position: absolute;
+    top: 40px;
+    left: 0;
+    z-index: 20;
+    width: 1280px;
+    height: 690px;
+    display: none;
+}
+
+.service_wrap.show {
+    display: block;
+}
+
+.leftBar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 176px;
+    height: 690px;
+    background: url(../images/leftBar_bg.png) repeat;
+}
+
+.rightContent {
+    position: absolute;
+    top: 0;
+    left: 176px;
+    width: 1104px;
+    height: 690px;
+    background: url(../images/rightContent_bg.png) repeat;
+}
+
+.lastTimes {
+    padding: 38px 0 34px 0;
+    text-align: center;
+    font-size: 18px;
+    height: 46px;
+    line-height: 46px;
+    color: #fff;
+    display: none;
+}
+
+.lastTimes.show {
+    display: block;
+}
+
+.backHome {
+    position: absolute;
+    left: 50px;
+    bottom: 88px;
+    display: block;
+    width: 76px;
+    line-height: 24px;
+    text-decoration: underline;
+    text-align: center;
+    color: #b6b6b6;
+}
+
+.backHome:hover {
+    text-decoration: underline;
+}
+
+.group_list {
+    position: absolute;
+    top: 118px;
+    left: 0;
+    width: 176px;
+}
+
+.group_list li {
+    float: left;
+    width: 100%;
+    height: 46px;
+    margin-bottom: 32px;
+}
+
+.group_list li a {
+    display: block;
+    width: 100%;
+    height: 100%;
+    text-indent: -999em;
+    background: url(../images/icon.png) no-repeat;
+}
+
+.group_list li.groupV3 a {
+    display: block;
+    width: 100%;
+    height: 100%;
+    text-indent: 0em;
+    background: url(../images/icon.png) no-repeat;
+    color: white;
+    text-align: center;
+    background-color: #2a1e1a;
+    line-height: 46px;
+    background-position: 0 47px;
+}
+
+.group_list li.groupV3.active a {
+    color: white;
+    background-color: #957453;
+}
+
+.group_list li.group1 a {
+    background-position: 0 -359px;
+}
+
+.group_list li.group2 a {
+    background-position: 0 -437px;
+}
+
+.group_list li.group3 a {
+    background-position: 0 -515px;
+}
+
+.group_list li.group1.active a, .group_list li.group1:hover a {
+    background-position: -176px -359px;
+}
+
+.group_list li.group2.active a, .group_list li.group2:hover a {
+    background-position: -176px -437px;
+}
+
+.group_list li.group3.active a, .group_list li.group3:hover a {
+    background-position: -176px -515px;
+}
+
+#serverWrap .mod {
+    display: none;
+}
+
+#serverWrap .mod.show {
+    display: block;
+}
+
+.service_name {
+    left: 32px;
+    width: 687px;
+    padding-left: 27px;
+}
+
+
+.lastLoginArea {
+    position: relative;
+    display: none;
+    width: 205px;
+    height: 42px;
+    background: url(../images/icon.png) no-repeat;
+    background-position: -352px -359px;
+    cursor: pointer;
+    color: #fff;
+}
+
+#lastLoginArea {
+    height: 80px;
+    padding-top: 36px;
+}
+
+.lastLoginArea.show, .service_name.show {
+    display: block;
+}
+
+.service_name.pos1 {
+    top: 121px;
+}
+
+.service_name.pos2 {
+    top: 201px;
+}
+
+.service_name.pos3 {
+    top: 281px;
+}
+
+.service_name li {
+    float: left;
+    display: inline;
+    position: relative;
+    width: 205px;
+    height: 42px;
+    padding: 5px;
+    margin: 0 14px 29px 0;
+    background: url(../images/icon.png) no-repeat;
+    background-position: -557px -359px;
+    cursor: pointer;
+    color: #fff;
+}
+
+.service_name li span {
+    display: inline;
+    padding-left: 29px;
+    font-size: 16px;
+    line-height: 42px;
+
+}
+
+.service_name li em {
+    position: absolute;
+    top: 8px;
+    right: 9px;
+    display: block;
+    width: 61px;
+    height: 16px;
+    line-height: 14px;
+    font-size: 12px;
+    font-weight: bold;
+    text-align: center;
+    background: url(../images/icon.png) no-repeat;
+}
+
+/* 经典版 */
+.service_name li em.em_1 {
+    background-position: -772px -443px;
+}
+
+/* 永恒版 */
+.service_name li em.em_2 {
+    background-position: -772px -401px;
+}
+
+/* 正式版 */
+.service_name li em.em_3 {
+    background-position: -772px -485px;
+}
+
+/* 比赛服 */
+.service_name li em.em_4 {
+    background-position: -772px -527px;
+}
+
+/* 比赛服未开启 */
+.service_name li.disOpen em.em_4 {
+    background-position: -772px -569px;
+}
+
+/* 选中 */
+.service_name li.active em {
+    background-position: -772px -359px;
+}
+
+/* 推荐 */
+.service_name li.bg2 {
+    background-position: -557px -411px;
+}
+
+/* 比赛服未开启 */
+.service_name li.disOpen {
+    cursor: default;
+    background-position: -557px -463px;
+}
+
+/* 选中 */
+.service_name li.active {
+
+    background-position: -557px -515px;
+}
+
+.service_name li.active span {
+    color: #101010;
+}
+
+.match_title {
+    width: 644px;
+    height: 34px;
+    padding-left: 32px;
+    padding-bottom: 11px;
+    background: url(../images/match_title.png) no-repeat 32px 0;
+}
+
+.match_title span {
+    float: left;
+    display: block;
+    width: 232px;
+    line-height: 34px;
+    color: #fff;
+    font-size: 14px;
+    text-align: center;
+}
+
+.clear {
+    height: 0px;
+    background-color: transparent;
+    overflow: hidden;
+    clear: both;
+}
+
+.pop {
+    display: none;
+    position: absolute;
+    top: 50%;
+    left: 40%;
+    z-index: 200;
+    width: 640px;
+    height: 245px;
+    margin: -122.5px 0 0 -203.5px;
+    background: url(../images/pop.png);
+    background-color: #211f1f;
+}
+
+.pop .close {
+    position: absolute;
+    top: 5px;
+    right: 9px;
+    display: block;
+    width: 15px;
+    height: 15px;
+    background: url(../images/pop-close.png) no-repeat;
+}
+
+#pop-common .content {
+    padding-top: 93px;
+    height: 83px;
+    text-align: center;
+    font-size: 14px;
+    line-height: 18px;
+    color: #fff;
+}
+
+#pop-alert .content {
+    padding-top: 80px;
+    height: 80px;
+    text-align: center;
+    font-size: 14px;
+    line-height: 30px;
+    color: #fff;
+}
+
+#pop-alert-txt .content {
+    padding-top: 80px;
+    height: 80px;
+    text-align: center;
+    font-size: 14px;
+    line-height: 30px;
+    color: #fff;
+}
+
+#pop-alert .content span{
+    color: #f3d69b;
+}
+
+.pop .tips{
+    position: relative;
+    padding-left: 55px;
+    font-size: 12px;
+    line-height: 14px;
+    color: #fff;
+}
+
+.pop .tips span{
+    display: inline-block;
+    padding-left: 25px;
+    cursor: pointer;
+}
+
+.pop .tips em{
+    position: absolute;
+    top: 0;
+    left: 55px;
+    display: block;
+    width: 14px;
+    height: 14px;
+    cursor: pointer;
+    background: url(../images/check_bg.png) no-repeat;
+}
+
+.pop .tips em.checked{
+    background-position: 0 bottom;
+}
+
+.pop .btn-area {
+    padding-bottom: 25px;
+    text-align: center;
+}
+
+.pop .btn-area a {
+    display: inline-block;
+    width: 105px;
+    height: 33px;
+    margin: 0 18px;
+    background: url(../images/pop-btn.png) no-repeat;
+}
+
+.pop .btn-area a.pop-confirm-btn {
+    background-position: 0 0;
+}
+
+.pop .btn-area a.pop-confirm-btn2 {
+    background-position: 0 0;
+}
+
+.pop .btn-area a.pop-exit-btn {
+    background-position: 0 -33px;
+}
+
+.pop .btn-area a.pop-help-btn {
+    background-position: 0 -66px;
+}

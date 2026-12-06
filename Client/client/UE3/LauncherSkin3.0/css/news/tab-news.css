@@ -1,0 +1,327 @@
+@charset "UTF-8";
+*,
+ol,
+ul {
+	margin: 0;
+	padding: 0;
+}
+.fl,
+.fr {
+	display: inline;
+}
+img {
+	-ms-interpolation-mode: bicubic;
+}
+body {
+	overflow-x: hidden;
+	font-family: "微软雅黑";
+}
+a {
+	outline: 0;
+	text-decoration: none;
+}
+ol,
+ul {
+	list-style: none;
+}
+.fl {
+	float: left;
+}
+.fr {
+	float: right;
+}
+.swpbox {
+	width: 865px;
+	height: 305px;
+}
+.lunch {
+	overflow: hidden;
+	zoom: 1;
+	width: 100%;
+	height: 100%;
+	/* background: #141416; */
+}
+.lfbox {
+	position: relative;
+	width: 402px;
+	height: 100%;
+	float: left;
+	background: #2e2b21;
+	border-radius: 10px 0px 0px 10px;
+}
+.lfbox .smLunbo,
+.lfbox .smLunbo .lundiv {
+	width: 400px;
+	height: 100%;
+	overflow: hidden;
+	position: relative;
+	background: #101010;
+	border-radius: 10px;
+}
+.lfbox .smLunbo .lundiv li {
+	width: 400px;
+	height: 100%;
+	overflow: hidden;
+	position: absolute;
+	left: 0;
+	top: 0;
+	display: none;
+}
+.lfbox .smLunbo .lundiv li a {
+	display: block;
+	width: 400px;
+	height: 100%;
+	overflow: hidden;
+}
+.lfbox .smLunbo .lundiv li img {
+	width: 400px;
+	height: 100%;
+	display: block;
+	border: 0;
+}
+.lfbox .smLunbo .lundiv li.dis {
+	display: block;
+}
+.lfbox .smLunbo .lunsrol {
+	height: 10px;
+	position: absolute;
+	overflow: hidden;
+	right: 15px;
+	bottom: 8px;
+}
+.lfbox .smLunbo .lunsrol li {
+	float: left;
+	margin-left: 8px;
+	width: 10px;
+	height: 10px;
+	background: #101010;
+	cursor: pointer;
+	border-radius: 100px;
+	-webkit-border-radius: 100px;
+	-ms-border-radius: 50%;
+}
+.lfbox .smLunbo .lunsrol li.on {
+	background: #c90001;
+	width: 20px;
+	height: 10px;
+	-ms-border-top-left-radius: 2em;
+	-ms-border-top-right-radius: 2em;
+	-ms-border-bottom-right-radius: 2em;
+	-ms-border-bottom-left-radius: 2em;
+	border-radius: 2em;
+	-webkit-border-radius: 2em;
+}
+.rtbox {
+	width: 450px;
+    height: 305px;
+    float: left;
+    position: absolute;
+    background: #101010;
+    line-height: 1.2;
+    left: 402px;
+	border-radius: 0px 10px 10px 0px;
+	padding: 0px 6px;
+}
+.rtbox .listTop {
+	padding-right: 12px;
+}
+.rtbox .listTop a {
+	display: block;
+	cursor: pointer;
+	color: #c90001;
+}
+.rtbox .listTop a:hover {
+	color: #f00a0c;
+}
+.rtbox .listTop .time {
+	color: #fff;
+	font-size: 12px;
+	padding-bottom: 2px;
+}
+.rtbox .listTop .tit {
+	font-size: 18px;
+	font-weight: 700;
+	height: 50px;
+	overflow: hidden;
+	cursor: pointer;
+}
+.rtbox .listTop .line {
+	width: 40px;
+	height: 1px;
+	background: #fff;
+	margin-top: 5px;
+}
+.rtbox .listUl {
+	padding-right: 0;
+	margin-top: 10px;
+	height: 240px;
+	overflow: hidden;
+	position: relative;
+	width: 230px;
+}
+
+.rtbox .listUl li.act a {
+	color: #fff;
+	line-height: 26px;
+}
+.rtbox .listUl a {
+	color: #c6c6c6;
+	line-height: 26px;
+}
+.rtbox .listUl a:hover {
+	color: #fff;
+	text-decoration: none;
+	display: inline-block;
+	width: fit-content;
+	line-height: 26px;
+	border-bottom: 1px solid #fff;
+}
+
+
+.rtbox .listUl a.Red {
+	color: #eb5800;
+}
+
+.rtbox .listUl a.Blue {
+	color: #05bbe9;
+}
+
+.rtbox .listUl a.Red:hover {
+	color: #ff7320;
+	text-decoration: none;
+	display: inline-block;
+	width: fit-content;
+	line-height: 26px;
+	border-bottom: 1px solid #ff7320;
+}
+
+.rtbox .listUl a.Blue:hover {
+	color: #5cdeff;
+	text-decoration: none;
+	display: inline-block;
+	width: fit-content;
+	line-height: 26px;
+	border-bottom: 1px solid #5cdeff;
+}
+
+.rtbox .listUl {
+	width: 226px;
+	margin-top: 7px;
+}
+
+.rtbox .listTop a {
+	color: #ededed;
+}
+.rtbox .listTop a:hover {
+	color: #ffffff;
+}
+.lfbox .smLunbo .lunsrol li.on {
+	background: #eca427;
+}
+
+/* 标签页导航样式 */
+.rtbox .tab-nav {
+	width: 100%;
+	height: 35px;
+	border-bottom: 1px solid #333;
+	overflow: hidden;
+	padding: 10px 0px;
+}
+.rtbox .tab-nav .tab-item {
+	float: left;
+	height: 35px;
+	line-height: 35px;
+	padding: 0 15px;
+	color: #8a8a8a;
+	font-size: 14px;
+	cursor: pointer;
+	text-decoration: none;
+	border-bottom: 2px solid transparent;
+	margin-right: 5px;
+	font-size: 16px;
+	font-weight: bold;
+}
+.rtbox .tab-nav .tab-item:hover {
+	color: #f4b140;
+}
+.rtbox .tab-nav .tab-item.active {
+	color: #f4b140;
+	border-bottom: none;
+	background-image: url('../../images/new_nav_bottom.png');
+	background-position: center bottom;
+	background-repeat: no-repeat;
+}
+/* 标签页内容区 */
+.rtbox .tab-content {
+	width: 100%;
+	height: 245px;
+	position: relative;
+}
+.rtbox .tab-content .tab-pane {
+	display: none;
+	width: 100%;
+	height: 100%;
+}
+.rtbox .tab-content .tab-pane.active {
+	display: block;
+}
+/* 列表样式调整 */
+.rtbox .listUl {
+	padding-right: 0;
+	margin-top: 0;
+	overflow: hidden;
+	position: relative;
+	width: 100%;
+}
+.rtbox .listUl li {
+	font-size: 13px;
+	padding: 0px 5px 5px 5px;
+	height: 30px;
+	line-height: 30px;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	color: #c6c6c6;
+}
+.rtbox .listUl li a {
+	display: block;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+.rtbox .listUl li:hover {
+	color: #fff;
+	text-decoration: none;
+}
+/* 分页样式 */
+.rtbox .pagination {
+	width: 100%;
+	height: 30px;
+	margin-top: 10px;
+	text-align: center;
+	line-height: 30px;
+}
+.rtbox .pagination a {
+	display: inline-block;
+	padding: 0 8px;
+	margin: 0 3px;
+	color: #8a8a8a;
+	font-size: 12px;
+	cursor: pointer;
+	text-decoration: none;
+}
+.rtbox .pagination a:hover {
+	color: #f4b140;
+}
+.rtbox .pagination a.active {
+	color: #f4b140;
+	font-weight: bold;
+}
+.rtbox .pagination a.disabled {
+	color: #555;
+	cursor: not-allowed;
+}
+.rtbox {
+	background: url('../../images/rtboxbg.png') center top;
+}
+

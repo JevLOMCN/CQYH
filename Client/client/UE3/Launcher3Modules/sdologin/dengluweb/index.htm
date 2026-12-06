@@ -1,0 +1,134 @@
+﻿<!doctype html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>提示</title>
+
+<script src="js/app.js"></script>
+
+	<style>
+		body {
+			margin: 0;
+			background: #fff;
+		}
+		.bg-box {
+			width: 100%;
+		}
+		.bg-box img {
+			width: 100%;
+		}
+		.content-box .content-1 {
+			color: #333333;
+			font-family: "HYFengShangHei";
+			font-size: 20px;
+			font-weight: bold;
+			text-align: center;
+		}
+		.content-box .content-2 {
+			margin-top: 14px;
+			color: #999999;
+			font-family: "PingFang SC";
+			font-size: 16px;
+			text-align: center;
+		}
+		
+		.action-box {
+			text-align: center;     /* 让 inline-block 水平居中 */
+			margin-top: 50px;
+			font-size: 0;           /* 去除 inline-block 间隙 */
+		}
+
+		.btn-box {
+			display: inline-block;  /* 让两个按钮一行显示 */
+			vertical-align: middle;
+			width: 186px;
+			height: 50px;
+			line-height: 50px;      /* 垂直居中 */
+			border-radius: 4px;
+			text-align: center;
+			font-family: "PingFang SC";
+			font-size: 16px;
+			font-weight: 500;
+			box-sizing: border-box;
+			margin: 0 2px;         /* 两个按钮的水平间距 */
+		}
+		.left-btn {
+			border: 1px solid #E5004F;
+			color: #E5004F;
+			background: #fff;
+		}
+
+		.right-btn {
+			border: 1px solid #E5004F;
+			background: #E5004F;
+			color: #fff;
+		}
+
+		
+		.hover-box:hover {
+			cursor: pointer;
+			opacity: .9;
+		}
+	</style>
+</head>
+<body>
+
+	<div class="bg-box">
+		<img src="./bg.png" alt="">
+	</div>
+	<div class="content-box">
+		<div class="content-1">加载失败~</div>
+		<div class="content-2">抱歉，页面好像迷路了～试试刷新一下吧</div>
+	</div>
+	<div class="action-box">
+	  <table align="center">
+		<tr>
+		  <td>
+			<div class="btn-box left-btn hover-box" id="backBtn">返回</div>
+		  </td>
+		  <td width="30"></td>
+		  <td>
+			<div class="btn-box right-btn hover-box" id="reloadBtn">重新加载</div>
+		  </td>
+		</tr>
+	  </table>
+	</div>
+
+	<script>
+		var backBtn = document.getElementById('backBtn');
+		var reloadBtn = document.getElementById('reloadBtn');
+		
+		backBtn.onclick = function() {
+				// do something back
+		        <!-- if (typeof window.external === "undefined") { -->
+					<!-- alert("❌ Window.Extern is undefined"); -->
+					<!-- return; -->
+				<!-- } -->
+				<!-- else{ -->
+					<!-- alert("❌ Window.Extern available"); -->
+				<!-- } -->
+
+				<!-- if (typeof window.external.System === "undefined") { -->
+					<!-- alert("❌ System is undefined"); -->
+				<!-- } else { -->
+					<!-- alert("✅ System is available"); -->
+				<!-- } -->
+				
+				if (typeof window.external.Action === "undefined") {
+					<!-- alert("❌ System.Action is undefined"); -->
+				} else {
+					<!-- alert("✅ System.Action.Action is available"); -->
+					window.external.Action.OnCloseRegisterAndLoginResult();
+				}
+				
+
+		};
+		reloadBtn.onclick = function() {
+			// do something reload
+			<!-- alert(navigator.userAgent); -->
+			<!-- alert(document.documentMode); -->
+			window.external.Action.OnLoadRegisterAndLoginResult();
+		};
+	</script>
+</body>
+</html>

@@ -1,0 +1,487 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<title>Legend Forever Launcher</title>
+		<link rel="stylesheet" href="css/main.css" />
+    
+    <link rel="stylesheet" href="css/jquery.mCustomScrollbar.min.css">
+    <link rel="stylesheet" href="css/custom.css">
+    <!--[if IE 7]>
+    <style type="text/css">
+      #has_area_name2 {
+        display: inline;
+        zoom: 1;
+      }
+    </style>
+    <![endif]-->
+	</head>
+	<body>
+    <div style="display: none;">
+      <div id="localVersionOriginalVal"></div>
+      <div id="localVersionVal"></div>
+      <div id="minVersionVal"></div>
+      <div id="mustVersionVal"></div>
+      <div id="maxVersionVal"></div>
+      <div id="viewVersionVal"></div>
+      <div id="backVersionVal"></div>
+      <div id="backSizeVal"></div>
+    </div>
+    <!-- 遮罩层 -->
+    <!-- <div class="server_box_overlay"></div> -->
+    <div class="fflunch_wap moveable">
+      <div class="fflunch">
+        <!-- logo -->
+        <div class="logo">
+          <a class="open-url" href="https://cq.web.sdo.com/web4/guide/default.aspx" target="_blank"></a>
+        </div>
+        <!-- 顶部导航 -->
+        <!-- <div class="head_nav clearfix">
+          <a class="open-url" href="https://ff.web.sdo.com/" target="_blank">官方网站</a>
+          <a class="open-url" href="https://ff.web.sdo.com/date/na/pay/index.html" target="_blank">购卡充值</a>
+          <a class="open-url" href="https://kf.sdo.com/" target="_blank">客服中心</a>
+          <a class="open-url" href="https://ff.web.sdo.com/ff14risingstones/index.html" target="_blank">官方论坛</a>
+        </div> -->
+        <!-- 设置区域 -->
+        <div class="head_operate clearfix">
+          <!-- <a id="btn_refresh" class="btn btn_setting" alt="刷新" href="javascript:;">刷新</a> -->
+          <!-- 24-10-11 -->
+          <a id="btn_setting" class="btn btn_setting no_move" href="javascript:;">Settings<span class="setting_tips_icon"></span></a>
+          <a id="btn_min" class="btn btn_min no_move" href="javascript:;">Minimize</a>
+          <a id="btn_close" class="btn btn_close no_move" href="javascript:;">Close</a>
+        </div>
+        <!-- 主元素 -->
+        <div class="m_Box rel">
+          
+          <!-- 轮播区 -->
+          <div class="swpbox">
+            <div class="lunch">
+              <div class="lfbox">
+                <div class="smLunbo">
+                  <ul class="lundiv" id="lundiv"></ul>
+                  <ul class="lunsrol" id="lunsrol"></ul>
+                </div>
+              </div>
+              <div id="news_div" class="rtbox">
+                
+              </div>
+            </div>
+          </div>
+          <!-- 选项区 -->
+          <div class="chobox" id="choboxMain" show="0">
+            <!-- 更换大区 -->
+            <div class="back_choose_area clearfix">
+              <!-- 更换大区按钮 -->
+              <div class="area_update_box mr15">
+                <a id="area_update_btn" class="no_move" href="javascript:;"></a>
+              </div>
+              <!-- 当前选择的大区 -->
+              <div class="bg_areaname clearfix mr20">
+                <div class="txtcls">Selected server:</div>
+                <div id="has_area_name" class="has_area_name">—</div>
+              </div>
+              <div class="ck64_box clearfix act no_move" style="padding-top: 4px;">
+                <div class="ck_icon"></div>
+                <div class="ck_lable" style="font-size: 15px;">Launch 64-bit client</div>
+              </div>
+            </div>
+            <!-- 开始更新 -->
+            <div class="update_box clearfix">
+
+              <div class="update_box_lfcls">
+                <!-- 版本号 -->
+                <div class="petachbox clearfix">
+                  <div class="patch" id="newVersion" style="padding-bottom:2px;">Base version</div>
+
+                </div>
+                <!-- 更新进度条 -->
+                <div class="barbox clearfix">
+                  <!-- <div class="arrow_left"></div> -->
+                  <div class="bar_bg">
+                    <!-- 进度条 -->
+                    <div id="bar_line" style="overflow:hidden;">
+                      <div id="bar_line_div" class="bar_line bar_line_div"></div>
+                      <img id="bar_line_img" class="bar_line" style="display: none;" src="images/bar_bg.gif"/>
+                    </div>
+                  </div>
+                  <!-- <div class="arrow_right"></div> -->
+                </div>
+                <!-- 更新数值 -->
+                <div class="updateNumber clearfix">
+                  <div id="ProgressNum" class="txtcls">0%</div>
+                  <div id="download_size" class="txtcls mr15">0/0</div>
+                  <div id="download_speed" class="txtcls mr15"></div>
+                </div>
+                <!-- 新增合并提示 -->
+                <div id="updateTips" class="updateTips clearfix">Merging may take a while. Please be patient and do not interrupt or cancel.</div>
+              </div>
+              <!-- 开始更新按钮 -->
+              <div class="btn_status btn_update_new_box no_move">
+                <a id="btn_update_new_n" href="javascript:;"></a>
+              </div>
+              <!-- 取消更新按钮 -->
+              <div class="btn_status btn_cancel_new_box no_move">
+                <a id="btn_cancel_new_n" href="javascript:;"></a>
+              </div>
+              <!-- 取消更新中 -->
+              <div class="btn_status btn_canceling_new_box no_move">
+                <a id="btn_canceling_new_n" href="javascript:;"></a>
+              </div>
+              <!-- 更新中 -->
+              <div class="btn_status btn_upgrading_new_box no_move">
+                <a href="javascript:;" id="btn_upgrading_new_n" style="cursor: default;"></a>
+              </div>
+            </div>
+
+            <!-- 启动游戏 -->
+            <div class="begin_box clearfix">
+              <div class="w100 clearfix">
+                <!-- 启动游戏按钮 -->
+                <div class="btn_status btn_begin_box no_move">
+                  <a id="btn_begin_n" href="javascript:;"></a>
+                </div>
+                <!-- 维护中 -->
+                <div class="btn_status ending_box no_move">
+                  <a id="ending_n" href="javascript:;"></a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- 大区弹窗选项区 -->
+        <div class="server_box">
+          <div class="server_box_container clearfix">
+            <!-- 左侧区域分类导航 -->
+            <div class="server_nav_left">
+              <div class="server_nav_title"></div>
+              <div class="server_nav_item_recommend">Recommended</div>
+              <div class="server_nav_list" id="serverNavList">
+                <!-- <div class="server_nav_item server_nav_item_active" id="level_1_1" data-area-id="1">绿色版2.0</div>
+                <div class="server_nav_item" id="level_1_2" data-area-id="2">绿色版</div>
+                <div class="server_nav_item" id="level_1_3" data-area-id="3">极速版</div>
+                <div class="server_nav_item" id="level_1_4" data-area-id="4">经典版</div> -->
+              </div>
+            </div>
+            
+            <!-- 中央服务器选择面板 -->
+            <div class="server_panel_main">
+              <!-- 图例说明 -->
+              <div class="server_legend no_move" id="alist_backbtn" rel="backhome"></div>
+              <div class="server_list_grid_recommend" id="areaSlist_recommend">
+
+              </div>
+              <!-- 服务器列表网格 -->
+              <div class="server_list_grid" id="areaSlist">
+                
+              </div>
+              
+              <!-- 底部操作按钮 -->
+              <div class="server_panel_actions" style="clear: both;">
+                <div class="server_alter_area_name">
+                  <span style="margin-left: 13px;">Last selected server:</span>
+                  <span id="has_area_name2">---<span class="server_status_dot legend_dot_smooth" style="margin: 0px 5px;"></span></span>
+                </div>
+                <!-- 确定选择 -->
+                <div id="server_confirm_btn" class="server_btn server_btn_confirm no_move"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- 24-10-11 -->
+        <!-- 弹窗区域 -->
+        <!-- 头部设置 -->
+        <div class="mask_setting_operate">
+          <ul class="mask_setting_ul">
+            <li><a id="btn_sever_setting" href="javascript:;" class="no_move">System Settings</a></li>
+            <li><a id="btn_patch_setting" class="btn_patch_setting no_move" href="javascript:;">Pre-download<span class="tips_icon"></span></a></li>
+            <li><a id="btn_repair_setting" href="javascript:;" class="no_move">Repair Client</a></li>
+            <li class="li_line"></li>
+            <!-- <li><a id="btn_account_setting" href="javascript:;">切换账号</a></li> -->
+            <li><a id="btn_out_setting" href="javascript:;" class="no_move">Exit</a></li>
+          </ul>
+        </div>
+        <!-- 弹窗外层 -->
+        <!-- System Settings -->
+        <div class="maskcls mask_sever">
+          <div class="maskcont">
+            <div class="sever_setting_box">
+              <div class="sever_info">
+                <div class="sever_tit">System Settings</div>
+                <div class="sever_line_box">
+                  <div class="sever_line_tit">Close Button Behavior</div>
+                  <div class="ck_line clearfix">
+                    <!-- ck_box点击选择加act -->
+                    <div class="ck_box mr60 clearfix act no_move" data="1">
+                      <div class="ck_icon no_move"></div>
+                      <div class="ck_lable no_move">Minimize to system tray</div>
+                    </div>
+                    <div class="ck_box clearfix no_move" data="0">
+                      <div class="ck_icon no_move"></div>
+                      <div class="ck_lable no_move">Exit program</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="sever_line_box">
+                  <div class="sever_line_tit">Pre-download package location</div>
+                  <div class="patch_box clearfix">
+                    <div class="patch_url">
+                      <!-- id=patch_host内容是预下载地址 -->
+                      <p class="patch_host" id="patch_host">-</p>
+                      <p>Pre-downloaded content is installed automatically at the next official version update, then cleaned up.</p>
+                    </div>
+                    <div class="mask_btn patch_look" id="btn_open_dir">
+                      <a href="javascript:;">View</a>
+                    </div>
+                  </div>
+                </div>
+                <div class="sever_line_box">
+                  <div class="sever_line_tit">Display scale<span class="sptxt">(*Takes effect after restart)</span></div>
+                  <div class="dk_line clearfix">
+                    <div class="dpi_box mr60 clearfix" data="0.75">
+                      <div class="dpi_icon"></div>
+                      <div class="dpi_lable">75%</div>
+                    </div>
+                    <div class="dpi_box mr60 clearfix act" data="1">
+                      <div class="dpi_icon"></div>
+                      <div class="dpi_lable">100%</div>
+                    </div>
+                    <div class="dpi_box mr60 clearfix" data="1.25">
+                      <div class="dpi_icon"></div>
+                      <div class="dpi_lable">125%</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="sever_line_box last_chid_mb0">
+                  <div class="sever_line_tit">Download Speed</div>
+                  <div class="dk_line clearfix">
+                  <div class="dk_box dk_box1 mr60 clearfix act no_move" data="1">
+                    <div class="dk_icon"></div>
+                    <div class="dk_lable">Full speed</div>
+                  </div>
+                  <div class="dk_box dk_box2 clearfix no_move" data="2">
+                    <div class="dk_icon"></div>
+                    <div class="dk_input no_move"><input id="speed_limit" value="200"></div>
+                    <div class="dk_lable">KB / S</div>
+                  </div>
+                </div>
+                </div>
+              </div>
+              <div class="sever_setting_box_line"></div>
+              <div class="sever_saveclose_box no_move">
+                <a href="javascript:;" class="sever_save" id="sever_save"></a>
+                <a href="javascript:;" class="sever_close" id="sever_close"></a>
+              </div>
+              <a href="javascript:;" class="mask_close no_move"></a>
+            </div>
+          </div>
+        </div>
+        <!-- Pre-download弹窗 -->
+        <div class="maskcls mask_patch">
+          <div class="maskcont">
+            <div class="patch_setting_box">
+              <div class="patch_info">
+                <div class="mask_t_tit">Pre-download</div>
+
+                <!-- 自行调用，根据程序状态显示指定的class,no_patch_cls,has_patch_cls,down_patch_cls -->
+                <!-- 没有版本 -->
+                <div class="patch_line_box no_patch_cls">
+                  <div class="patch_des">
+                    <div class="no_patch_txt">No version is available for pre-download</div>
+                    <div class="s_line"></div>
+                  </div>
+                  <div class="mask_btn no_patch_btn">
+                    <a href="javascript:;" id="no_patch_btn">OK</a>
+                  </div>
+                </div>
+                <!-- 有Pre-download -->
+                <div class="patch_line_box has_patch_cls">
+                  <div class="patch_des">
+                    <div class="has_patch_txt">A new pre-download version is available. Package size: <span id="sp_has_num"></span><br>
+                      Pre-download now? Downloading does not affect gameplay.</div>
+                    <div class="s_line"></div>
+                    <div class="phas_box clearfix" id="back_version_msg">
+                      <div class="phas_icon"></div>
+                      <div class="phas_lable">Do not ask again for this version</div>
+                    </div>
+                  </div>
+                  <div class="mask_btn_two clearfix">
+                    <div class="mask_btn has_patch_down">
+                      <a href="javascript:;" id="has_patch_down">Start download</a>
+                    </div>
+                    <div class="mask_btn has_patch_no">
+                      <a href="javascript:;" id="has_patch_no">No, thanks</a>
+                    </div>
+                  </div>
+                </div>
+                <!-- 开始预下载 -->
+                <div class="patch_line_box down_patch_cls">
+                  <div class="patch_des">
+                    <!-- 自行判断展示以下文字及事件 -->
+                    <div class="patch_txt" id="download_size">
+                      <span id="back_download_msg">Download paused</span>
+                      <span id="back_download_msg_success" style="display: none;">Download complete</span>
+                    </div>
+                    <div class="patch_progress">
+                      <!-- 进度条设置patch_progress_line的百分比 -->
+                      <div id="back_bar_line" class="patch_progress_line" style="width: 0%;"></div>
+                      <div id="back_bar_num" class="patch_progress_num">0%</div>
+                    </div>
+                    <div class="patch_time" style="width: 564px;overflow: hidden;">
+                      <span id="bakc_download_remaining_time" style="float: left;">Time left: 00:00:00</span>
+                      <span class="right-group" style="float: right;">
+                        <span id="back_speed" style="margin-left: 10px;"></span>
+                        <span id="back_download_size"></span>
+                      </span>
+                    </div>
+                    <div class="patch_time" id="bakc_download_remaining_time_success" style="display: none;">Will be installed automatically at the next official version update</div>
+                  </div>
+                  <div class="mask_btn down_patch_btn">
+                    <!-- 自行判断展示以下按钮及事件 -->
+                    <a href="javascript:;" class="back_down_btn" id="down_patch_stop">Pause download</a>
+                    <a href="javascript:;" class="back_down_btn" id="down_patch_stop_disabled" style="display: none;">Pausing...</a>
+                    <a href="javascript:;" class="back_down_btn" id="down_patch_start" style="display: none;">Resume download</a>
+                    <a href="javascript:;" class="back_down_btn" id="down_patch_over" style="display: none;">OK</a>
+                  </div>
+                </div>
+
+              </div>
+              <a href="javascript:;" class="mask_close"></a>
+            </div>
+          </div>
+        </div>
+        <!-- Repair Client -->
+        <div class="maskcls mask_repair">
+          <div class="maskcont">
+            <div class="repair_setting_box">
+              <div class="repair_info">
+                <div class="mask_t_tit">Repair Client</div>
+                <!-- 自行调用，根据程序状态显示指定的class,has_repair_cls,down_repair_cls -->
+                <!-- 是否修复 -->
+                <div class="repair_line_box has_repair_cls">
+                  <div class="patch_des">
+                    <div class="has_patch_txt">The game client is about to be repaired. Local files are checked one by one<br>and damaged files are downloaded again. Start the repair?</div>
+                    <div class="s_line"></div>
+                  </div>
+                  <div class="mask_btn_two clearfix">
+                    <div class="mask_btn has_repair_down">
+                      <a href="javascript:;" id="has_repair_down">Start repair</a>
+                    </div>
+                    <div class="mask_btn has_repair_no">
+                      <a href="javascript:;" id="has_repair_no">Not now</a>
+                    </div>
+                  </div>
+                </div>
+                <!-- 修复下载 -->
+                <div class="repair_line_box down_repair_cls">
+                  <div class="patch_des">
+                    <!-- 自行判断展示以下文字及事件 -->
+                    <div id="repair_type" style="display: none;"></div>
+                    <div class="patch_txt" id="download_repair"></div>
+                    <div class="patch_progress">
+                      <!-- 进度条设置patch_progress_line的百分比 -->
+                      <div class="patch_progress_plastic_num" style="display: none;"></div>
+                      <div class="patch_progress_line" id="patch_progress_line" style="width: 0%;"></div>
+                      <div class="patch_progress_num" id="patch_progress_num">0%</div>
+                    </div>
+                  </div>
+                  <div class="mask_btn repair_patch_btn">
+                    <!-- 自行判断展示以下按钮及事件 -->
+                    <a href="javascript:;" class="repair_btn" style="display: block;">Repairing</a>
+                    <a href="javascript:;" class="repair_btn repair_btn_complete">Done</a>
+                    <a href="javascript:;" class="repair_btn repair_btn_complete_disabled" style="background-position: -10px -441px;">Done</a>
+                  </div>
+                </div>
+              </div>
+              <a href="javascript:;" class="mask_close"></a>
+            </div>
+          </div>
+        </div>
+        <!-- 24-10-11 -->
+      </div>
+      <div class="fflunch_rtnav">
+        <div class="rt_cls_top"></div>
+        <!-- 展开 -->
+        <div class="rt_cls">
+          <div class="rt_close">
+            <div class="rt_close_icon"><a id="btn_rt_close" class="btn_rt_close" href="javascript:;"></a></div>
+          </div>
+          <div class="rt_line_ul" id="rt_line_ul">
+            
+          </div>
+          <div class="rt_ge"></div>
+          <div class="rt_bottom_ul" id="rt_bottom_ul">
+            
+          </div>
+        </div>
+        <!-- 关闭 -->
+        <!-- <div class="rt_open_line">
+          <a id="btn_rt_open" class="btn_rt_open" href="javascript:;"></a>
+        </div> -->
+      </div>
+      <!-- 关闭 -->
+      <div class="rt_open_line no_move">
+        <a id="btn_rt_open" class="btn_rt_open no_move" href="javascript:;"></a>
+      </div>
+    </div>
+	</body>
+
+  <script type="text/javascript" src="js/jquery-1.11.1.min.js"></script>
+  <script type="text/javascript" src="js/jquery.mCustomScrollbar.concat.min.js"></script>
+  <script type="text/javascript" src="js/crypto-js.min.js"></script>
+  <script type="text/javascript" src="js/json2.min.js"></script>
+  <script type="text/javascript">
+    window.ajaxCount = 2
+    window.ajaxRequestCount = 0
+
+    $(document).ready(function () {
+      $("#choboxMain").hide();
+      setTimeout(function() {
+        $("#choboxMain").show();
+        $("#choboxMain").data("show", 1);
+      }, 5000);
+    });
+  </script>
+
+  <script type="text/javascript" src="js/main.js"></script>
+
+  <script type="text/javascript" src="js/news/tab-news.js"></script>
+  <!-- <script type="text/javascript" src="js/news/simple-news.js"></script> -->
+  <script type="text/javascript" src="js/menu.js"></script>
+  <script type="text/javascript" src="js/rtnav.js"></script>
+  <script type="text/javascript" src="js/swp.js"></script>
+
+  <script type="text/javascript" src="js/Launcher_V3_SDK.js"></script>
+  <script type="text/javascript" src="js/ApiHandle.js"></script>
+  <script type="text/javascript" src="js/Launcher_V3_Custom_Handle.js"></script>
+
+  <script type="text/javascript">  
+    function clearCookies() {
+        var cookies = document.cookie.split(";");
+        for (var i = 0; i < cookies.length; i++) {
+            var cookie = cookies[i];
+            var eqPos = cookie.indexOf("=");
+            var name = eqPos > -1 ? cookie.substr(0, eqPos) : cookie;
+            LauncherSDK.DelCookie(name)
+        }
+    }
+
+    $(document).ready(function () {
+      function checkAjax() {
+        if ($("#choboxMain").data("show") == 1) return
+        setTimeout(function() {
+          if (window.ajaxRequestCount >= window.ajaxCount) {
+            $("#choboxMain").show();
+            $("#choboxMain").data("show", 1);
+          } else {
+            checkAjax();
+          }
+        }, 600);
+      }
+      checkAjax();
+
+      LauncherAPI.init();
+
+
+    });
+  </script>
+</html>

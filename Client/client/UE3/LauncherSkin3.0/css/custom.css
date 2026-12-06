@@ -1,0 +1,550 @@
+body {
+    zoom: 100%;
+    width: 1576px;
+    height: 796px;
+    color: #4e4e50;
+}
+/**
+* 右侧菜单栏背景颜色
+*/
+.rt_cls {
+    background: #1f1914;
+}
+
+/**
+* 右侧菜单栏收缩颜色
+*/
+.rt_open_line {
+    /* background: #1f1914; */
+    position: absolute;
+    top: 369px;
+    right: -13px;
+}
+
+/**
+* 右侧菜单栏文字颜色
+*/
+.a.rt_item_a .rt_item_txt {
+    color: #cb9b6b;
+}
+
+/**
+* 右侧菜单栏文字颜色 选中
+*/
+a.rt_item_a:hover .rt_item_txt{
+    color: #f4b140;
+}
+
+.rt_item:hover {
+    
+    background-image: url(../images/rt_line_bg_hover.png);
+}
+
+
+/**
+* 头部导航栏 字体颜色
+*/
+.head_nav a {
+    color: #8d8d8d;
+}
+
+/**
+* 更新内容文字颜色
+*/
+.patch {
+    color: #f3b13e;
+}
+
+/**
+* 更新数值颜色
+*/
+.updateNumber .txtcls {
+    color: #f3b13e;
+}
+
+/**
+* 设置浮窗背景颜色
+*/
+.mask_setting_operate {
+    border: 4px solid #8b7b69;
+    background: #101010;
+}
+
+/**
+* 设置浮窗文字颜色
+*/
+.mask_setting_ul li a {
+    color: #b6b6b6;
+}
+
+/**
+* 设置弹框颜色
+*/
+.sever_setting_box {
+    border: 4px solid #8b7b69;
+    background: #101010;
+}
+
+/**
+* 设置弹框颜色  系统设置 文字颜色
+*/
+.sever_tit {
+    color: #f3b13e;
+}
+
+
+/**
+* 预下载文字颜色
+*/
+.patch_url p.patch_host {
+    color: #f3b13e;
+}
+
+/**
+* 预下载 弹框颜色
+*/
+.patch_setting_box {
+    border: 4px solid #8b7b69;
+    background: #101010;
+}
+
+/**
+* 修复 弹框颜色
+*/
+.repair_setting_box {
+    border: 4px solid #8b7b69;
+    background: #101010;
+}
+
+
+.mask_t_tit {
+    color: #f3b13e;
+}
+
+/**
+* 预下载提示
+*/
+.phas_lable {
+    color: #f3b13e;
+}
+
+.patch_progress_line {
+    background: #f3b13e;
+}
+
+/**
+* 服务器选择弹框新结构样式
+*/
+.server_box_container {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+/* 左侧区域分类导航 */
+.server_nav_left {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 157px;
+    height: 100%;
+    text-align: center;
+}
+
+.server_nav_title {
+    height: 36px;
+}
+
+.server_nav_list {
+    padding: 10px 0;
+    margin-top: 52px;
+}
+
+.server_list_grid_recommend {
+    overflow-y: auto;
+    zoom: 1;
+    height: 71px;
+}
+
+.server_nav_item_recommend {
+    padding: 0px 20px;
+    font-size: 22px;
+    color: #f0d281;
+    cursor: pointer;
+    position: relative;
+    transition: all 0.3s;
+    height: 50px;
+    line-height: 50px;
+    margin-bottom: 2px;
+    font-weight: bold;
+}
+
+.server_nav_item {
+    padding: 15px 20px;
+    font-size: 19px;
+    color: #dfb386;
+    cursor: pointer;
+    position: relative;
+    height: 50px;
+    line-height: 50px;
+    margin-bottom: 2px;
+    background-image: url('../images/menu_line.png');
+    background-position: center bottom;
+    background-repeat: no-repeat;
+}
+
+.server_nav_item:hover {
+    color: #f4b140;
+}
+
+.server_nav_item_active {
+    color: #f4b140;
+    font-weight: bold;
+}
+
+.server_status_line {
+    float: left;
+    font-size: 18px;
+    font-weight: 200;
+}
+
+
+
+/* 中央服务器选择面板 */
+.server_panel_main {
+    position: absolute;
+    left: 157px;
+    top: 0;
+    width: 888px;
+    height: 100%;
+}
+
+.server_panel_title {
+    font-size: 24px;
+    font-weight: bold;
+    color: #fff;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+/* 图例说明 */
+.server_legend {
+    height: 36px;
+    width: 37px;
+    background-image: url('../images/area_close.png');
+    position: relative;
+    left: 840px;
+    top: 11px;
+    cursor: pointer;
+    z-index: 1000;
+}
+.server_legend:hover {
+    height: 36px;
+    width: 37px;
+    background-image: url('../images/area_close_hover.png');
+}
+
+.legend_item {
+    display: inline-block;
+    margin-right: 20px;
+    margin-bottom: 5px;
+}
+
+.legend_dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-right: 5px;
+}
+
+.legend_dot_preregister {
+    background: #4a90e2; /* 蓝色 - 预注册 */
+    background: url('../images/icon.png') no-repeat -323px -789px;
+}
+
+.legend_dot_hot {
+    background: #e74c3c; /* 红色 - 火爆 */
+    background: url('../images/icon.png') no-repeat -323px -773px;
+}
+
+.legend_dot_smooth {
+    background: #27ae60; /* 绿色 - 流畅 */
+    background: url('../images/icon.png') no-repeat -323px -758px;
+}
+
+.legend_dot_maintenance {
+    background: #95a5a6; /* 灰色 - 维护 */
+    background: url('../images/icon.png') no-repeat -323px -804px;
+}
+
+/* 服务器列表网格 */
+.server_list_grid {
+    height: 485px;
+    overflow-y: auto;
+    zoom: 1;
+    position: relative;
+}
+
+/* 自定义滚动条样式 */
+.server_list_grid::-webkit-scrollbar {
+    width: 8px;
+}
+
+.server_list_grid::-webkit-scrollbar-track {
+    background: rgba(177, 126, 56, 0.1);
+    border-radius: 4px;
+}
+
+.server_list_grid::-webkit-scrollbar-thumb {
+    background: rgba(243, 177, 62, 0.6);
+    border-radius: 4px;
+}
+
+.server_list_grid::-webkit-scrollbar-thumb:hover {
+    background: rgba(243, 177, 62, 0.8);
+}
+
+/* 服务器分类标题 */
+.server_list_grid_title {
+    text-align: center;
+    color: #dfb386;
+    font-size: 18px;
+    font-weight: bold;
+    margin: 15px 0 15px 0;
+    position: relative;
+    padding: 0 20px;
+}
+
+/* IE7 不支持 :before/:after，改用真实节点实现两侧装饰线 */
+.server_list_grid_title_txt {
+    position: relative;
+    z-index: 1;
+    display: inline-block;
+}
+
+.server_list_grid_title_line {
+    position: absolute;
+    top: 50%;
+    display: block;
+    height: 20px;
+    margin-top: -10px;
+    background-repeat: no-repeat;
+    background-position: center center;
+}
+
+.server_list_grid_title_line_l {
+    left: 55px;
+    width: 328px;
+    background-image: url('../images/game_name_line.png');
+}
+
+.server_list_grid_title_line_r {
+    right: 12px;
+    width: 400px;
+    background-image: url('../images/game_name_line2.png');
+}
+
+/* 服务器列表容器 */
+.server_list_grid_items {
+    zoom: 1;
+}
+
+.server_list_grid_items:after {
+    content: "";
+    display: table;
+    clear: both;
+}
+
+.server_list_grid:after {
+    content: "";
+    display: table;
+    clear: both;
+}
+
+.server_item {
+    float: left;
+    width: 264px;
+    /* 为了让右上角标签“看起来凸出一半”，整体高度略增，预留上边透明区域 */
+    height: 48px;
+    margin: 0px 0px 0px 22px;
+    cursor: pointer;
+    position: relative;
+    line-height: 46px;
+    padding-top: 12px;
+    color: #dfb386;
+    background-image: url('../images/area_item_back.png');
+    /* 背景下移，保证可见区域还是原来的 46px 高度，看起来像上方凸出标签 */
+    background-position: 0 12px;
+    background-repeat: no-repeat;
+}
+
+.server_item_recommend {
+    margin: 0px 0px 0px 22px;
+}
+
+.server_item:hover {
+    color: #241d15;
+    background-image: url('../images/area_item_back_hover.png');
+    background-position: 0 12px;
+}
+
+.server_item_active {
+    color: #241d15;
+    background-image: url('../images/area_item_back_hover.png');
+    background-position: 0 12px;
+}
+
+/* 服务器标签 - 右上角凸出一半 */
+.server_item_tag {
+    position: absolute;
+    top: 3px;
+    right: -10px;
+    width: 23px;
+    height: 28px;
+    background-image: url('../images/tag_new.png');
+    background-repeat: no-repeat;
+    background-position: center center;
+    z-index: 10;
+}
+
+.server_status_dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    vertical-align: middle;
+    margin: 20px 4px 0px 5px;
+}
+
+.server_name {
+    font-size: 15px;
+    font-weight: bold;
+    width: 70%;
+    float: left;
+    text-align: center;
+}
+
+.server_status_txt {
+    font-size: 15px;
+    font-weight: bold;
+    width: 30%;
+    float: left;
+}
+
+
+/* 底部操作按钮 */
+.server_panel_actions {
+    margin-top: 10px;
+    text-align: center;
+    position: relative;
+}
+
+.server_btn {
+    font-weight: bold;
+    text-align: center;
+    text-decoration: none;
+    border-radius: 20px;
+    cursor: pointer;
+    border: none;
+}
+
+.server_btn_confirm {
+  position: absolute;
+  overflow: hidden;
+  right: 25px;
+  top: 22px;
+  width: 226px;
+  height: 50px;
+  display: block;
+  background: url(../images/icon.png) no-repeat -50px -953px;
+}
+
+.server_btn_confirm:hover {
+    background: url('../images/icon.png') no-repeat -50px -1032px;
+}
+
+.server_alter_area_name {
+    position: absolute;
+    top: 32px;
+    right: 284px;
+    width: 304px;
+    height: 30px;
+    font-size: 14px;
+    text-align: left;
+    color: #dfb386;
+    line-height: 30px;
+    background-image: url('../images/area_alter_confirm_name.png');
+}
+
+#has_area_name2 {
+    display: inline-block;
+    width: 150px;
+    text-align: center;
+}
+
+.server_btn_back {
+    background: rgba(177, 126, 56, 0.2);
+    color: #f4b140;
+    border: 1px solid rgba(177, 126, 56, 0.4);
+
+    padding: 10px 30px;
+    font-size: 16px;
+}
+
+.server_btn_back:hover {
+    background: rgba(177, 126, 56, 0.3);
+    border-color: rgba(244, 177, 64, 0.6);
+    color: #fff;
+}
+
+/* 自定义滚动条黄色主题 - 一直高亮显示 */
+.mCS-my-theme.mCSB_scrollTools .mCSB_dragger .mCSB_dragger_bar {
+    background-color: #342a22 !important;
+    opacity: 1 !important;
+    filter: alpha(opacity=100) !important; /* IE8 */
+}
+
+.mCS-my-theme.mCSB_scrollTools .mCSB_dragger:hover .mCSB_dragger_bar {
+    background-color: #342a22 !important;
+    opacity: 1 !important;
+    filter: alpha(opacity=100) !important;
+}
+
+.mCS-my-theme.mCSB_scrollTools .mCSB_dragger:active .mCSB_dragger_bar,
+.mCS-my-theme.mCSB_scrollTools .mCSB_dragger.mCSB_dragger_onDrag .mCSB_dragger_bar {
+    background-color: #342a22 !important;
+    opacity: 1 !important;
+    filter: alpha(opacity=100) !important;
+}
+
+.mCS-my-theme.mCSB_scrollTools .mCSB_draggerRail {
+    background-color: #1f1914 !important;
+    opacity: 1 !important;
+    filter: alpha(opacity=100) !important;
+}
+
+/* 确保滚动条工具一直显示 */
+.mCS-my-theme.mCSB_scrollTools {
+    opacity: 1 !important;
+    filter: alpha(opacity=100) !important;
+}
+
+.mCS-my-theme.mCSB_scrollTools .mCSB_draggerContainer {
+    opacity: 1 !important;
+    filter: alpha(opacity=100) !important;
+}
+
+.mCSB_scrollTools .mCSB_draggerRail {
+    width: 8px;
+}
+.mCSB_scrollTools .mCSB_dragger .mCSB_dragger_bar {
+    width: 8px;
+}
+
+.mCSB_inside>.mCSB_container {
+    margin-right: 0px !important;
+}
+.mCSB_container.mCS_no_scrollbar_y.mCS_y_hidden {
+    margin-right: 0 !important;
+}

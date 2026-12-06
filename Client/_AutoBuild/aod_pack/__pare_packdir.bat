@@ -28,8 +28,9 @@ robocopy %srcDir%Binaries\ %packDirBin%Binaries\ *.* /MT:128
 
 robocopy %srcDir%Binaries\ %packDirBin%Binaries\ *.* /E /MT:128
 robocopy %srcDir%Engine\ %packDirBin%Engine\ *.* /E /MT:128
-robocopy %srcDir%LauncherSkin2.0\ %packDirBin%LauncherSkin2.0\ *.* /E /MT:128
-robocopy %srcDir%LauncherUpdate\ %packDirBin%LauncherUpdate\ *.* /E /MT:128
+robocopy %srcDir%LauncherSkin3.0\ %packDirBin%LauncherSkin3.0\ *.* /E /MT:128
+robocopy %srcDir%Launcher3SkinPre\ %packDirBin%Launcher3SkinPre\ *.* /E /MT:128
+robocopy %srcDir%Launcher3Update\ %packDirBin%Launcher3Update\ *.* /E /MT:128
 robocopy %srcDir%SDO\ %packDirBin%SDO\ *.* /E /MT:128
 robocopy %srcDir%MMOGame\Config\ %packDirBin%MMOGame\Config\ *.* /E /MT:128
 robocopy %srcDir%MMOGame\Content\CursorAni\ %packDirBin%MMOGame\Content\CursorAni\ *.* /E /MT:128

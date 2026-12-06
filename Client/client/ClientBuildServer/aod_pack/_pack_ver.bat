@@ -50,10 +50,11 @@ rem pause
 robocopy %srcDir% %packDirBin% *.*
 robocopy %srcDir%Binaries\ %packDirBin%Binaries\ *.* /E /MT:128
 robocopy %srcDir%Engine\ %packDirBin%Engine\ *.* /E /MT:128
-robocopy %srcDir%LauncherSkin2.0\ %packDirBin%LauncherSkin2.0\ *.* /E /MT:128
-robocopy %srcDir%LauncherUpdate\ %packDirBin%LauncherUpdate\ *.* /E /MT:128
-robocopy %srcDir%LauncherConfigs\ %packDirBin%LauncherConfigs\ *.* /E /MT:128
-robocopy %srcDir%LauncherModules\ %packDirBin%LauncherModules\ *.* /E /MT:128
+robocopy %srcDir%LauncherSkin3.0\ %packDirBin%LauncherSkin3.0\ *.* /E /MT:128
+robocopy %srcDir%Launcher3SkinPre\ %packDirBin%Launcher3SkinPre\ *.* /E /MT:128
+robocopy %srcDir%Launcher3Update\ %packDirBin%Launcher3Update\ *.* /E /MT:128
+robocopy %srcDir%Launcher3Configs\ %packDirBin%Launcher3Configs\ *.* /E /MT:128
+robocopy %srcDir%Launcher3Modules\ %packDirBin%Launcher3Modules\ *.* /E /MT:128
 robocopy %srcDir%SDO\ %packDirBin%SDO\ *.* /E /MT:128
 
 robocopy %srcDir%MMOGame\Account\ %packDirBin%MMOGame\Account\ *.* /E /MT:128

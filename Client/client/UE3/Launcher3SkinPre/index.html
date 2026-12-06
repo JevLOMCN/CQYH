@@ -1,0 +1,99 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+    
+    <title>Loading</title>
+    <style type="text/css">
+        html, body {
+            width: 327px;
+            height: 331px;
+            padding: 0px;
+            margin: 0px;
+        }
+        body {
+            zoom: 100%;
+            *display: inline;  /* IE7 hack */
+        }
+        /* 背景图片 */
+        .loading {
+            width: 327px;
+            height: 331px;
+            background: url(image/loading_1.png) no-repeat center top;
+            position: relative;
+        }
+
+        /* 进度条 */
+        .ProgressNum {
+            left: 62px;
+            top: 283px;
+            width: 202px;
+            height: 14px;
+            position: relative;
+            display: none;
+        }
+
+        .ProgressNum div {
+            width: 0;
+            height: 100%;
+            background-image: url('image/loading_bar_combined.png');
+            position: absolute;
+        }
+
+        /* 进度条文字 */
+        #Message {
+            position: absolute;
+            width: 327px;
+            top: 251px;
+            text-align: center;
+            font-size: 18px;
+            font-family: SIMHEI;
+            color: white;
+        }
+
+        /* 关闭按钮 */
+        #btn_close {
+            position: absolute;
+            left: 237px;
+            top: 107px;
+            background-image: url('image/Btn_close_2.png');
+            background-repeat: no-repeat;
+            width: 30px;
+            height: 30px;
+            cursor: pointer;
+            display: none;
+        }
+
+        #main_body {
+            background-repeat: no-repeat;
+        }
+
+    </style>
+
+</head>
+
+<body onload=onBodyLoad()>
+<div class="wrap moveable" id="main_body">
+    <div id="loading" class="loading" >
+        <div class="ProgressNum" id="ProgressNum">
+            <div id="div_progress_all" style="width: 0%;"></div>
+        </div>
+        <a class="btn_close" id="btn_close" href="javascript:;" title="关闭"></a>
+        <div id="Message" ></div>
+    </div>
+    <script type="text/javascript" src="./../LauncherSkin3.0/js/json2.min.js"></script>
+    <script type="text/javascript" src="./../LauncherSkin3.0/js/jquery-1.11.1.min.js"></script>
+    <script type="text/javascript" src="./../LauncherSkin3.0/js/Launcher_V3_SDK.js"></script>
+	<script type="text/javascript" src="./../LauncherSkin3.0/js/ApiHandle.js"></script>
+    <script type="text/javascript" src="js/Launcher_V3_Custom_Handle.js"></script>
+    <script type="text/javascript">
+        function onBodyLoad() {
+            LauncherAPI.init()
+        }
+        function onOk() {
+            LauncherSDK.Close();
+        }
+    </script>
+</div>
+</body>
+</html>

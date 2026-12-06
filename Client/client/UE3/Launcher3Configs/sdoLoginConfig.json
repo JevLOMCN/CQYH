@@ -1,0 +1,11 @@
+{
+    "app_id": 791000829,
+    "app_name": "LauncherV3",
+    "app_ver": "0.0.0.1",
+    "area_id": 1,
+    "group_id": 1,
+    "css_id": "ff",
+    "callback_url": "http://www.sdo.com",
+    "game_id": 100001900,
+	"support": 0
+}

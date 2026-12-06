@@ -158,8 +158,8 @@ copy  %cookedSrcDir%MMOGame\Movies\06.bik    %targCookVerDir%MMOGame\Movies\06.b
 
 robocopy  %cookedSrcDir%MMOGame\Splash\PC\    %targCookVerDir%MMOGame\Splash\PC\ Splash.png
 robocopy  %cookedSrcDir%SDO\    %targCookVerDir%SDO\ *.* /MT:128 /E /NFL
-robocopy  %cookedSrcDir%Launcher\    %targCookVerDir%\ *.* /MT:128 /E /NFL
-robocopy  %cookedSrcDir%LauncherRelease\ %targCookVerDir%\ *.*  /E /NFL
+rem (launcher 2.0 removed) robocopy  %cookedSrcDir%Launcher\    %targCookVerDir%\ *.* /MT:128 /E /NFL
+rem (launcher 2.0 removed) robocopy  %cookedSrcDir%LauncherRelease\ %targCookVerDir%\ *.*  /E /NFL
 robocopy  %cookedSrcDir%Binaries\Win32\GPK\    %targCookVerDir%Binaries\Win32\GPK\ *.* /MT:128 /E /NFL
 rem #xcopy  %cookedSrcDir%Binaries\Win32\*.dll    %targCookVerDir%Binaries\Win32\    /S /F /Y /R /Q
 copy  %cookedSrcDir%Binaries\Win32\MMOGame-Win32-Shipping.exe    %targCookVerDir%Binaries\Win32\MMOGame-Win32-Shipping.exe /Y

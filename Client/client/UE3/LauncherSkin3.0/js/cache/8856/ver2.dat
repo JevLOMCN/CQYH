@@ -1,0 +1,205 @@
+{
+"baseUrl":"https://cq.autopatch.sdo.com/v3launcher/build/791001113/8856/diff",
+"backupBaseUrl":"https://cq.autopatch.sdo.com/v3launcher/build/791001113/8856/diff",
+"areas":[
+   {
+      "back" : "0.0.0.0",
+      "id" : "0",
+      "max" : "0.0.0.30",
+      "min" : "0.0.0.30",
+      "must" : "0.0.0.30"
+   }
+]
+,
+"packages":[
+		{
+		   "fileListUrl" : "/0.0.0.0-0.0.0.1-9ddb20d7ffdd47acab5b3388f031376b/791001113_0.0.0.0-0.0.0.1_FileList.dat",
+		   "forcetype" : 0,
+		   "from" : "0.0.0.0",
+		   "md5" : "EDF56B9B8CF8B9A76B13ECF15DCCBF28",
+		   "name" : "patch-0.0.0.0-0.0.0.1",
+		   "to" : "0.0.0.1",
+		   "versionView" : "0.0.0.1"
+		},
+		{
+		   "fileListUrl" : "/0.0.0.1-0.0.0.2-939f2282ff6342db92cb855d5f02d59d/791001113_0.0.0.1-0.0.0.2_FileList.dat",
+		   "forcetype" : 0,
+		   "from" : "0.0.0.1",
+		   "md5" : "94F859961EF5891E400A278B3976980E",
+		   "name" : "patch-0.0.0.1-0.0.0.2",
+		   "to" : "0.0.0.2",
+		   "versionView" : "0.0.0.2"
+		},
+		{
+		   "fileListUrl" : "/0.0.0.2-0.0.0.3-faccec4c0ecb4bd6bd6c7a2ca92469d9/791001113_0.0.0.2-0.0.0.3_FileList.dat",
+		   "forcetype" : 0,
+		   "from" : "0.0.0.2",
+		   "md5" : "491935C64AA8451766CBC626D89D4DF4",
+		   "name" : "patch-0.0.0.2-0.0.0.3",
+		   "to" : "0.0.0.3",
+		   "versionView" : "0.0.0.3"
+		},
+		{
+		   "fileListUrl" : "/0.0.0.3-0.0.0.4-1faee5e867904864b412bc5e0d6e7060/791001113_0.0.0.3-0.0.0.4_FileList.dat",
+		   "forcetype" : 0,
+		   "from" : "0.0.0.3",
+		   "md5" : "A8D55309F93DBB3EEA87D32F58EB7C5E",
+		   "name" : "patch-0.0.0.3-0.0.0.4",
+		   "to" : "0.0.0.4",
+		   "versionView" : "0.0.0.4"
+		},
+		{
+		   "fileListUrl" : "/0.0.0.4-0.0.0.5-6e8d663e5d0f412ea09ceb1f5870b4c4/791001113_0.0.0.4-0.0.0.5_FileList.dat",
+		   "forcetype" : 0,
+		   "from" : "0.0.0.4",
+		   "md5" : "97BF02BEC3CABA054E54FAA4B313F460",
+		   "name" : "patch-0.0.0.4-0.0.0.5",
+		   "to" : "0.0.0.5",
+		   "versionView" : "0.0.0.5"
+		},
+		{
+		   "fileListUrl" : "/0.0.0.5-0.0.0.6-9a582801b573482192f43890a8c836e8/791001113_0.0.0.5-0.0.0.6_FileList.dat",
+		   "forcetype" : 0,
+		   "from" : "0.0.0.5",
+		   "md5" : "24AFBA490DA9417C2D22B40661701313",
+		   "name" : "patch-0.0.0.5-0.0.0.6",
+		   "to" : "0.0.0.6",
+		   "versionView" : "0.0.0.6"
+		},
+		{
+		   "fileListUrl" : "/0.0.0.6-0.0.0.7-a266b6be40a544aab5f68d6acb7bf228/791001113_0.0.0.6-0.0.0.7_FileList.dat",
+		   "forcetype" : 0,
+		   "from" : "0.0.0.6",
+		   "md5" : "48C59E94549A0346102ADD7EA4299813",
+		   "name" : "patch-0.0.0.6-0.0.0.7",
+		   "to" : "0.0.0.7",
+		   "versionView" : "0.0.0.7"
+		},
+		{
+		   "fileListUrl" : "/0.0.0.7-0.0.0.8-1b3867de1d244415a43cf5f88fbc9185/791001113_0.0.0.7-0.0.0.8_FileList.dat",
+		   "forcetype" : 0,
+		   "from" : "0.0.0.7",
+		   "md5" : "68E7C8EB3F9714C8BCC0093CD2EE674A",
+		   "name" : "patch-0.0.0.7-0.0.0.8",
+		   "to" : "0.0.0.8",
+		   "versionView" : "0.0.0.8"
+		},
+		{
+		   "fileListUrl" : "/0.0.0.8-0.0.0.10-b5c62d7111d246729575cd8fb8a6d19f/791001113_0.0.0.8-0.0.0.10_FileList.dat",
+		   "forcetype" : 0,
+		   "from" : "0.0.0.8",
+		   "md5" : "C41233C4B430C5312B1CC768F35699BD",
+		   "name" : "patch-0.0.0.8-0.0.0.10",
+		   "to" : "0.0.0.10",
+		   "versionView" : "0.0.0.10"
+		},
+		{
+		   "fileListUrl" : "/0.0.0.10-0.0.0.11-758f5ac3020b4bb59316cee0ca3263a4/791001113_0.0.0.10-0.0.0.11_FileList.dat",
+		   "forcetype" : 0,
+		   "from" : "0.0.0.10",
+		   "md5" : "26D2913CC5D0644A9AACCAD9D499D6CE",
+		   "name" : "patch-0.0.0.10-0.0.0.11",
+		   "to" : "0.0.0.11",
+		   "versionView" : "0.0.0.11"
+		},
+		{
+		   "fileListUrl" : "/0.0.0.11-0.0.0.12-55b0d2233f8b4f9c81a6832c642e8a83/791001113_0.0.0.11-0.0.0.12_FileList.dat",
+		   "forcetype" : 0,
+		   "from" : "0.0.0.11",
+		   "md5" : "23755132188BCF8328522F59301C86ED",
+		   "name" : "patch-0.0.0.11-0.0.0.12",
+		   "to" : "0.0.0.12",
+		   "versionView" : "0.0.0.12"
+		},
+		{
+		   "fileListUrl" : "/0.0.0.12-0.0.0.13-4ed58f8cb6c94d999d6ac01b1d57cdb3/791001113_0.0.0.12-0.0.0.13_FileList.dat",
+		   "forcetype" : 0,
+		   "from" : "0.0.0.12",
+		   "md5" : "B7EF654F388B2CB1C394E0AE80DF7CFC",
+		   "name" : "patch-0.0.0.12-0.0.0.13",
+		   "to" : "0.0.0.13",
+		   "versionView" : "0.0.0.13"
+		},
+		{
+		   "fileListUrl" : "/0.0.0.13-0.0.0.14-7b8bd085638341a5a9f57838053bd305/791001113_0.0.0.13-0.0.0.14_FileList.dat",
+		   "forcetype" : 0,
+		   "from" : "0.0.0.13",
+		   "md5" : "296715A9A90F02B2A3C3F4888372CC56",
+		   "name" : "patch-0.0.0.13-0.0.0.14",
+		   "to" : "0.0.0.14",
+		   "versionView" : "0.0.0.14"
+		},
+		{
+		   "fileListUrl" : "/0.0.0.14-0.0.0.15-4ac7d974a5bd4b69911d33edee235991/791001113_0.0.0.14-0.0.0.15_FileList.dat",
+		   "forcetype" : 0,
+		   "from" : "0.0.0.14",
+		   "md5" : "A3B25D3DC5B7AA5895FB383641A400F9",
+		   "name" : "patch-0.0.0.14-0.0.0.15",
+		   "to" : "0.0.0.15",
+		   "versionView" : "0.0.0.15"
+		},
+		{
+		   "fileListUrl" : "/0.0.0.15-0.0.0.16-e9c42c01fdb34746881997885ae631e1/791001113_0.0.0.15-0.0.0.16_FileList.dat",
+		   "forcetype" : 0,
+		   "from" : "0.0.0.15",
+		   "md5" : "7AE0FF040561147DD396FA1F7030E38F",
+		   "name" : "patch-0.0.0.15-0.0.0.16",
+		   "to" : "0.0.0.16",
+		   "versionView" : "0.0.0.16"
+		},
+		{
+		   "fileListUrl" : "/0.0.0.16-0.0.0.17-01b42e1f94b049339106056ac6e2b6fc/791001113_0.0.0.16-0.0.0.17_FileList.dat",
+		   "forcetype" : 0,
+		   "from" : "0.0.0.16",
+		   "md5" : "FA206799A8C8106C3914E8C451E70A26",
+		   "name" : "patch-0.0.0.16-0.0.0.17",
+		   "to" : "0.0.0.17",
+		   "versionView" : "0.0.0.17"
+		},
+		{
+		   "fileListUrl" : "/0.0.0.17-0.0.0.25-c95c57d4c7114d538145e2ce78058a93/791001113_0.0.0.17-0.0.0.25_FileList.dat",
+		   "forcetype" : 0,
+		   "from" : "0.0.0.17",
+		   "md5" : "0FE49CEC0006AA1404D3685C06C5FBE5",
+		   "name" : "patch-0.0.0.17-0.0.0.25",
+		   "to" : "0.0.0.25",
+		   "versionView" : "0.0.0.25"
+		},
+		{
+		   "fileListUrl" : "/0.0.0.25-0.0.0.27-5e297879c1eb43439de1be11946735d7/791001113_0.0.0.25-0.0.0.27_FileList.dat",
+		   "forcetype" : 0,
+		   "from" : "0.0.0.25",
+		   "md5" : "1DC826E8A7525554D43D1C2320F4498C",
+		   "name" : "patch-0.0.0.25-0.0.0.27",
+		   "to" : "0.0.0.27",
+		   "versionView" : "0.0.0.27"
+		},
+		{
+		   "fileListUrl" : "/0.0.0.27-0.0.0.28-b03185e09e7a4590b2b780a3157987c1/791001113_0.0.0.27-0.0.0.28_FileList.dat",
+		   "forcetype" : 0,
+		   "from" : "0.0.0.27",
+		   "md5" : "C7404B6D042CBC757BEA28B66C132D19",
+		   "name" : "patch-0.0.0.27-0.0.0.28",
+		   "to" : "0.0.0.28",
+		   "versionView" : "0.0.0.28"
+		},
+		{
+		   "fileListUrl" : "/0.0.0.28-0.0.0.29-00dc5ad3b4c847c99a71fe3e7f33e91c/791001113_0.0.0.28-0.0.0.29_FileList.dat",
+		   "forcetype" : 0,
+		   "from" : "0.0.0.28",
+		   "md5" : "CF28B6B68E9A4DAC202100B145AEC1F9",
+		   "name" : "patch-0.0.0.28-0.0.0.29",
+		   "to" : "0.0.0.29",
+		   "versionView" : "0.0.0.29"
+		},
+		{
+			"fileListUrl":"/0.0.0.29-0.0.0.30-79563dac3ecc4c968037bb81a34122fd/791001113_0.0.0.29-0.0.0.30_FileList.dat",
+			"forcetype":0,
+			"from":"0.0.0.29",
+			"md5":"3C827FD64CAEA015B01D55F17C119BF4",
+			"name":"patch-0.0.0.29-0.0.0.30",
+			"versionView":"0.0.0.30",
+			"to":"0.0.0.30"
+		}
+	]
+}

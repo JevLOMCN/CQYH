@@ -12,8 +12,9 @@ rem xcopy /S /F /Y /R /Q'
 robocopy %srcDir%Binaries\*.* %packDirBin%Binaries\
 robocopy %srcDir%Binaries\*.* %packDirBin%Binaries\ /E
 robocopy %srcDir%Engine\*.* %packDirBin%Engine\ /E
-robocopy %srcDir%LauncherSkin2.0\*.* %packDirBin%LauncherSkin2.0\ /E
-robocopy %srcDir%LauncherUpdate\*.* %packDirBin%LauncherUpdate\ /E
+robocopy %srcDir%LauncherSkin3.0\*.* %packDirBin%LauncherSkin3.0\ /E
+robocopy %srcDir%Launcher3SkinPre\*.* %packDirBin%Launcher3SkinPre\ /E
+robocopy %srcDir%Launcher3Update\*.* %packDirBin%Launcher3Update\ /E
 robocopy %srcDir%SDO\*.* %packDirBin%SDO\ /E
 robocopy %srcDir%MMOGame\Config\*.* %packDirBin%MMOGame\Config\ /E
 robocopy %srcDir%MMOGame\Content\CursorAni\*.* %packDirBin%MMOGame\Content\CursorAni\ /E

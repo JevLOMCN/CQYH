@@ -44,8 +44,8 @@ copy   %cookedSrcDir%MMOGame\Movies\FirstLogin.bik   %targCookVerDir%MMOGame\Mov
 
 robocopy   %cookedSrcDir%MMOGame\Splash\   %targCookVerDir%MMOGame\Splash\ *.* /MT:128 /E
 robocopy   %cookedSrcDir%SDO\   %targCookVerDir%SDO\ *.* /MT:128 /E
-robocopy   %cookedSrcDir%Launcher\   %targCookVerDir%\ *.* /MT:128 /E
-xcopy   %cookedSrcDir%LauncherRelease\*.*   %targCookVerDir%\   /S /F /Y /R /Q
+rem (launcher 2.0 removed) robocopy   %cookedSrcDir%Launcher\   %targCookVerDir%\ *.* /MT:128 /E
+rem (launcher 2.0 removed) xcopy   %cookedSrcDir%LauncherRelease\*.*   %targCookVerDir%\   /S /F /Y /R /Q
 robocopy   %cookedSrcDir%Binaries\Win32\GPK\   %targCookVerDir%Binaries\Win32\GPK\ *.* /MT:128 /E
 copy   %cookedSrcDir%Binaries\Win32\MMOGame-Win32-Shipping.exe   %targCookVerDir%Binaries\Win32\MMOGame.exe /Y
 robocopy   %cookedSrcDir%Binaries\   %targCookVerDir%Binaries\ AutoReporter*.*

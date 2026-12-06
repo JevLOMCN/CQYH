@@ -1,0 +1,65 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LauncherConfig>
+	<GameInfo
+		  GameName='CQYH'
+		  GameIDName="991002359_8857_v3"
+		  GameIco="LauncherModules\game.ico"
+	      GameDownloadConfigPath="https://127.0.0.1/v3launcher"
+	/>
+	<MainForm
+		  Web='LauncherSkin3.0/index.html'
+		/>
+	<!-- 配置Launcher主程序的路径，以及工作目录，不同项目组可以自行配置-->
+	<!--BootLauncherPreDisplayAnimaPath="LauncherConfigs\LauncherPreDisplay.avi" LauncherModel="1"-->
+	<LauncherMainAppInfo LauncherMainAppPath="LauncherModules\Launcher.dat" LauncherMainAppWorkDir=".\" />
+	<!--BootExePreUpdateOK为前置更新完成后启动的App，当LauncherModel启动模式为1时，需要配置此项，否则可忽略-->
+	<!--ExitPopupMonitorExe：游戏退出弹框监视进程名称；ExitPopupUrl：弹框网页地址；ExitPopupW/ExitPopupH：网页内容宽高-->
+	<StartGame
+		GameExe="..\Binaries\Win32\MMOGame.exe"
+		GameExe64="..\Binaries\Win64\MMOGame.exe"
+		BootExePreUpdateOK="..\Binaries\Win32\MMOGame.exe"
+		GameLoader="GranAge.exe"
+		ExitPopupMonitorExe="..\Binaries\Win32\MMOGame.exe"
+		ExitPopupMonitorExe64="..\Binaries\Win64\MMOGame.exe"
+		ExitPopupUrl=""
+		ExitPopupW="800"
+		ExitPopupH="550"
+	/>
+	<!-- 配置全文件修复工具所使用的组件目录，必须与Launcher.dat在相同目录下-->
+	<RepairEngineInfo RepairEngineDir="LauncherModules" />
+	<Update>	
+		<SubUpdate
+				UpdateName="zone991002359_8857_v3"
+				UpdateUrl="http://127.0.0.1/lcher/"
+				AppPath=""
+				DownloadPath="update_pack/"
+				Type=""
+			/>
+		<ExecModule>UpdaterPList.dll</ExecModule>
+		<!--PatchMergeDllName为配置自定义差异更新组件，如果不需要自定义差异更新，此处不要配置，会有默认差异更新组件来做更新-->
+		<!--<PatchMergeDllName>SpkPatch.dll</PatchMergeDllName>-->
+		<!--DiffAlgorithmModName为自定义差异算法模块名，适用于仅自定义差异算法，但增加，删除文件的更新仍用缺省操作的需求，
+    PatchMergeDllName优先级高于DiffAlgorithmModName，若配置PatchMergeDllName，且不是XDelta3WrapFactory.dll，
+    则DiffAlgorithmModName将失效-->
+		<DiffAlgorithmModName>XDelta3WrapFactory.dll</DiffAlgorithmModName>
+
+	</Update>
+	
+	<!-- ShowMainWindowOnUpdateComplete：缺省或不写：不弹出主窗口；仅当值为 1 时，更新完成且启用开始按钮后弹出主窗口 -->
+	<Func Life="0" UpdateAll="0" ShowMainWindowOnUpdateComplete="1"/>
+
+	<LogInfo Url="http://127.0.0.1/report3.php"/>
+	<!--增加了Launcher启动之前的预处理选项，目前支持清理游戏自身相关进程，以及清除其他进程-->
+	<!--CleanSelfGameOption节点为清理影响到Launcher是否要启动的游戏相关进程选项，SelfGameFileName为待清理的进程名，
+  多个请用“|”分割；UserCheckTipInfo为确认信息，若为空，不会有确认弹窗，选择不结束相关进程，Launcher则不会启动；
+  CheckOpportunity表示检测的时机，0为启动Launcher时立即检测，1为在发现有更新时检测-->
+	<!--CleanOtherAppOption为不需要确认，OtherAppFileNames为直接清理的进程名，多个请用‘|’号分割，
+  OnlyCheckInWorkDirApp为是否仅检测当前游戏目录下相关进程，1为是，0为否；AppDirKeyWords为进程所在目录关键字过滤；
+  若要清除的进程中，不是所有的进程OnlyCheckInWorkDirApp和AppDirKeyWords属性相同，请再配置一个CleanOtherAppOption节点；
+  CheckOpportunity和CleanSelfGameOption节点中的含义相同-->
+	<LauncherStartPreOperation>
+		<CleanSelfGameOption SelfGameFileName="" UserCheckTipInfo="" CheckOpportunity="0"/>
+		<CleanOtherAppOption OtherAppFileNames="" OnlyCheckInWorkDirApp="" AppDirKeyWords="" CheckOpportunity="0"/>
+		<CleanOtherAppOption OtherAppFileNames="" OnlyCheckInWorkDirApp="" AppDirKeyWords="" CheckOpportunity="0"/>
+	</LauncherStartPreOperation>	
+</LauncherConfig>
