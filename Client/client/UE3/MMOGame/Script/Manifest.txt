@@ -1301,6 +1301,7 @@
     4 MMOUISoulEmbed MMOGame [] []
     4 MMOUISoulLevelUp MMOGame [] []
     4 MMOUITradeP2P MMOGame [] []
+    4 MMOUIVehicleBook MMOGame [] []
     4 MMOUIWarehouse MMOGame [] []
     4 MMOUIWeaponExpPanel MMOGame [] []
     4 MMOUIWeaponSkill MMOGame [] []
