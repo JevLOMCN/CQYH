@@ -925,7 +925,8 @@ void FD3D9DynamicRHI::UpdateD3DDeviceFromViewports( UBOOL bForceUpdate )
 				// This disables the check so filtering optimizations take place all the time.
 				if (GGPUAdapterID.VendorId == GGPUVendorATI)
 				{
-					UBOOL bDisableATITextureFilterOptimizationChecks = TRUE;
+					// Default off on modern AMD DXNAVI drivers: 0x7fa02001 is an IEEE NaN 2007 Catalyst hack.
+					UBOOL bDisableATITextureFilterOptimizationChecks = FALSE;
 					GConfig->GetBool(TEXT("Engine.ISVHacks"), TEXT("DisableATITextureFilterOptimizationChecks"), bDisableATITextureFilterOptimizationChecks, GEngineIni);
 					if (bDisableATITextureFilterOptimizationChecks)
 					{
