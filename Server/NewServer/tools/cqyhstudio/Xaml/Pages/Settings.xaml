@@ -16,7 +16,7 @@
             <Border Style="{StaticResource CardStyle}">
                 <StackPanel>
                     <TextBlock Text="SERVERS" Style="{StaticResource CardTitleStyle}"/>
-                    <TextBlock Text="Servers path" Style="{StaticResource MutedTextStyle}" Margin="0,0,0,4"/>
+                    <TextBlock Text="Servers path (CQYH\Server\NewServer\bin)" Style="{StaticResource MutedTextStyle}" Margin="0,0,0,4"/>
                     <Grid>
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="*"/>
@@ -25,6 +25,23 @@
                         <TextBox x:Name="ServersPathBox" Grid.Column="0" Margin="0,0,8,0"
                                  ToolTip="The NewServer\bin folder (holds global_config.lua and the dbserver, gameserver, ... folders)"/>
                         <Button x:Name="BrowseServersButton" Grid.Column="1" Content="Browse..."/>
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <!-- Client -->
+            <Border Style="{StaticResource CardStyle}">
+                <StackPanel>
+                    <TextBlock Text="CLIENT" Style="{StaticResource CardTitleStyle}"/>
+                    <TextBlock Text="Client path (CQYH\Client\client\UE3)" Style="{StaticResource MutedTextStyle}" Margin="0,0,0,4"/>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBox x:Name="ClientPathBox" Grid.Column="0" Margin="0,0,8,0"
+                                 ToolTip="The Client\client\UE3 folder (holds Binaries\Win64 and MMOGame). Used by the Client page."/>
+                        <Button x:Name="BrowseClientButton" Grid.Column="1" Content="Browse..."/>
                     </Grid>
                 </StackPanel>
             </Border>

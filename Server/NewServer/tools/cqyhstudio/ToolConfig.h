@@ -52,6 +52,30 @@ struct ToolConfig
     // Servers page: Start All / Start launch the optional servers (gm, mgate, mobile) only when true.
     bool ServerOptionalEnabled;
 
+    // Servers page: which build to start - "Debug" (<name>64_d.exe) or "Release" (<name>64.exe).
+    std::wstring ServerConfig;
+
+    // Client page. ClientPath is the UE3 folder of the game client (the one holding Binaries\Win64 and MMOGame\).
+    // Empty = auto-detect by walking up from the exe looking for Client\client\UE3.
+    std::wstring ClientPath;
+    std::wstring ClientArch;        // "Win64" | "Win32"
+    std::wstring ClientConfig;      // "Release" | "Debug" | "Shipping"
+    std::wstring ClientRenderer;    // "dx11" | "dx9" | "default"
+    std::wstring ClientWindowMode;  // "default" | "windowed" | "fullscreen"
+    int  ClientResX;                // 0 = leave to the game's own settings
+    int  ClientResY;
+    bool ClientShowLog;             // -log console window
+    bool ClientSdot;                // -sdot (skip the seller's login SDK)
+    bool ClientNoSplash;
+    bool ClientNoVSync;
+    bool ClientConnect;             // pass -ip=... so the login screen targets the server below
+    int  ClientAreaId;
+    int  ClientGroupId;
+    std::wstring ClientHost;
+    int  ClientPort;
+    std::wstring ClientServerName;
+    std::wstring ClientExtraArgs;
+
     // Loads from configPath (a JSON file). If the file doesn't exist, can't be
     // opened, or fails to parse, returns a ToolConfig with the defaults
     // (does NOT throw). Missing or mistyped members keep their defaults.

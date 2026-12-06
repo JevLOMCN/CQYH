@@ -26,6 +26,10 @@ namespace CQYHStudio {
         {
             m_settings->ServersPath = DetectServersPath(baseDir);
         }
+        if (String::IsNullOrWhiteSpace(m_settings->ClientPath))
+        {
+            m_settings->ClientPath = ClientPanel::DetectClientPath(baseDir);
+        }
 
         m_xamlRoot = ResolveXamlRoot();
         LoadTheme();
@@ -356,6 +360,15 @@ namespace CQYHStudio {
                 }
                 m_gameData->Show(page);
             }
+            else if (String::Equals(pageFile, "Client.xaml", StringComparison::OrdinalIgnoreCase))
+            {
+                if (m_client == nullptr)
+                {
+                    m_client = gcnew ClientPanel(m_window, m_settings, gcnew System::Action<String^>(this, &MainWindow::SetStatus),
+                                                 gcnew System::Action(this, &MainWindow::SaveSettingsFile));
+                }
+                m_client->Show(page);
+            }
             else if (String::Equals(pageFile, "GmPanel.xaml", StringComparison::OrdinalIgnoreCase))
             {
                 m_gm = gcnew GmPanel(m_window, m_settings, gcnew System::Action<String^>(this, &MainWindow::SetStatus));
@@ -428,6 +441,9 @@ namespace CQYHStudio {
         TextBlock^   statusText     = safe_cast<TextBlock^>(FindRequired(page, "SettingsStatusText"));
 
         int port = m_settings->DbPort;
+
+        safe_cast<TextBox^>(FindRequired(page, "ClientPathBox"))->Text = m_settings->ClientPath;
+        safe_cast<Button^>(FindRequired(page, "BrowseClientButton"))->Click += gcnew RoutedEventHandler(this, &MainWindow::OnBrowseClientClick);
 
         serversPathBox->Text = m_settings->ServersPath;
         dbHostBox->Text      = m_settings->DbHost;
@@ -658,6 +674,55 @@ namespace CQYHStudio {
         }
     }
 
+    void MainWindow::OnBrowseClientClick(Object^ /*sender*/, RoutedEventArgs^ /*e*/)
+    {
+        if (m_currentPage == nullptr)
+        {
+            return;
+        }
+
+        try
+        {
+            TextBox^ clientPathBox = safe_cast<TextBox^>(FindRequired(m_currentPage, "ClientPathBox"));
+
+            System::Windows::Forms::FolderBrowserDialog^ dialog = gcnew System::Windows::Forms::FolderBrowserDialog();
+            try
+            {
+                dialog->Description = "Select the client's UE3 folder (Client\\client\\UE3: the one containing Binaries and MMOGame)";
+                dialog->ShowNewFolderButton = false;
+                if (!String::IsNullOrWhiteSpace(clientPathBox->Text) && Directory::Exists(clientPathBox->Text))
+                {
+                    dialog->SelectedPath = clientPathBox->Text;
+                }
+
+                if (dialog->ShowDialog() == System::Windows::Forms::DialogResult::OK)
+                {
+                    clientPathBox->Text = dialog->SelectedPath;
+                }
+            }
+            finally
+            {
+                delete dialog;
+            }
+        }
+        catch (Exception^ ex)
+        {
+            SetStatus("Browse failed: " + ex->Message);
+        }
+    }
+
+    void MainWindow::SaveSettingsFile()
+    {
+        try
+        {
+            m_settings->Save(m_configPath);
+        }
+        catch (Exception^)
+        {
+            // Best-effort; the settings are also saved on exit.
+        }
+    }
+
     void MainWindow::OnSaveSettingsClick(Object^ /*sender*/, RoutedEventArgs^ /*e*/)
     {
         if (m_currentPage == nullptr)
@@ -684,6 +749,7 @@ namespace CQYHStudio {
             }
 
             m_settings->ServersPath = serversPathBox->Text->Trim();
+            m_settings->ClientPath  = safe_cast<TextBox^>(FindRequired(m_currentPage, "ClientPathBox"))->Text->Trim();
             m_settings->DbHost      = dbHostBox->Text->Trim();
             m_settings->DbPort      = port;
             m_settings->DbUser      = dbUserBox->Text->Trim();
@@ -755,6 +821,9 @@ namespace CQYHStudio {
         m_srvOptional->IsChecked = m_settings->ServerOptionalEnabled;   // before the handler is attached
         m_srvOptional->Checked   += gcnew RoutedEventHandler(this, &MainWindow::OnSrvOptionalChanged);
         m_srvOptional->Unchecked += gcnew RoutedEventHandler(this, &MainWindow::OnSrvOptionalChanged);
+        m_srvBuild         = safe_cast<ComboBox^>(FindRequired(page, "SrvBuildBox"));
+        m_srvBuild->SelectedIndex = String::Equals(m_settings->ServerConfig, "Release", StringComparison::OrdinalIgnoreCase) ? 1 : 0;   // before the handler is attached
+        m_srvBuild->SelectionChanged += gcnew SelectionChangedEventHandler(this, &MainWindow::OnSrvBuildChanged);
         m_srvLaunchMode    = safe_cast<ComboBox^>(FindRequired(page, "SrvLaunchModeBox"));
         m_srvLaunchMode->SelectedIndex = m_settings->ServerLaunchTerminal ? 2 : (m_settings->ServerLaunchHidden ? 1 : 0);   // before the handler is attached
         m_srvLaunchMode->SelectionChanged += gcnew SelectionChangedEventHandler(this, &MainWindow::OnSrvLaunchModeChanged);
@@ -783,6 +852,7 @@ namespace CQYHStudio {
         m_servers->LaunchHidden = m_settings->ServerLaunchHidden;
         m_servers->LaunchTerminal = m_settings->ServerLaunchTerminal;
         m_servers->OptionalEnabled = m_settings->ServerOptionalEnabled;
+        m_servers->Configuration = m_settings->ServerConfig;
 
         if (String::IsNullOrWhiteSpace(m_settings->ServersPath))
         {
@@ -795,6 +865,25 @@ namespace CQYHStudio {
         m_srvTimer->Start();
 
         StartServerWorker(String::Empty, nullptr);
+    }
+
+    // Debug (0) / Release (1): which exe the next Start launches; remembered.
+    void MainWindow::OnSrvBuildChanged(Object^ /*sender*/, SelectionChangedEventArgs^ /*e*/)
+    {
+        if (m_srvBuild == nullptr || m_servers == nullptr)
+        {
+            return;
+        }
+        String^ config = (m_srvBuild->SelectedIndex == 1) ? "Release" : "Debug";
+        m_servers->Configuration = config;
+        m_settings->ServerConfig = config;
+        try { m_settings->Save(m_configPath); } catch (Exception^) {}
+        if (m_srvStatusText != nullptr)
+        {
+            m_srvStatusText->Text = config + " build selected: Start launches the " + (config == "Release" ? "<name>64.exe" : "<name>64_d.exe")
+                + " of each server. Servers that are already running keep running.";
+        }
+        StartServerWorker(String::Empty, nullptr);   // refresh the grid so "Not built" reflects the chosen build
     }
 
     // Open External (0) / Open Internal (1): applies to the next Start and is remembered.

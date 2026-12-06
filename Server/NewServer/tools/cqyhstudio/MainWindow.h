@@ -42,6 +42,7 @@
 #include "PlayerAdmin.h"
 #include "GameData.h"
 #include "GmPanel.h"
+#include "ClientPanel.h"
 #include "ServerDashboard.h"
 #include "StudioLog.h"
 
@@ -116,12 +117,15 @@ namespace CQYHStudio {
         void OnWindowKeyDown(Object^ sender, System::Windows::Input::KeyEventArgs^ e);
         void OnWindowClosing(Object^ sender, System::ComponentModel::CancelEventArgs^ e);
         void OnBrowseServersClick(Object^ sender, RoutedEventArgs^ e);
+        void OnBrowseClientClick(Object^ sender, RoutedEventArgs^ e);
+        void SaveSettingsFile();
         void OnSaveSettingsClick(Object^ sender, RoutedEventArgs^ e);
 
         // ---- Accounts page (PlayerAdmin) / Dashboard -----------------------------------
         PlayerAdmin^ m_players;
         GameDataBrowser^ m_gameData;   // Game Data page
         GmPanel^         m_gm;         // GM Commands page
+        ClientPanel^     m_client;     // Client page (launcher)
         ServerDashboard^ m_dashboard;   // Dashboard page: server status + database totals
         String^      m_pendingCharSearch;   // set by Accounts (double-click a character), consumed by the Characters page
         void EnsurePlayers();
@@ -205,9 +209,11 @@ namespace CQYHStudio {
         Button^     m_srvConfig;
         void OnSrvConfigClick(Object^ sender, RoutedEventArgs^ e);
         ComboBox^   m_srvLaunchMode;
+        ComboBox^   m_srvBuild;
         CheckBox^   m_srvOptional;
         void OnSrvOptionalChanged(Object^ sender, RoutedEventArgs^ e);
         void OnSrvLaunchModeChanged(Object^ sender, SelectionChangedEventArgs^ e);
+        void OnSrvBuildChanged(Object^ sender, SelectionChangedEventArgs^ e);
         Button^     m_srvStartAll;  Button^ m_srvStopAll;  Button^ m_srvStart;  Button^ m_srvStop;  Button^ m_srvRestart;  Button^ m_srvRefresh;
 
         // Log panel under the grid: tail of the selected server's newest log file.

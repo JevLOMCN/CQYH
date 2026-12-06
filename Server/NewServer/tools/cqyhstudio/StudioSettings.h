@@ -37,6 +37,28 @@ namespace CQYHStudio {
         bool    ServerLaunchTerminal;
         bool    ServerOptionalEnabled;
 
+        String^ ServerConfig;   // "Debug" | "Release"
+
+        // Client page (see ToolConfig.h for the meaning of each field)
+        String^ ClientPath;
+        String^ ClientArch;
+        String^ ClientConfig;
+        String^ ClientRenderer;
+        String^ ClientWindowMode;
+        int     ClientResX;
+        int     ClientResY;
+        bool    ClientShowLog;
+        bool    ClientSdot;
+        bool    ClientNoSplash;
+        bool    ClientNoVSync;
+        bool    ClientConnect;
+        int     ClientAreaId;
+        int     ClientGroupId;
+        String^ ClientHost;
+        int     ClientPort;
+        String^ ClientServerName;
+        String^ ClientExtraArgs;
+
         StudioSettings()
             : ServersPath(String::Empty)
             , DbHost(String::Empty)
@@ -53,6 +75,25 @@ namespace CQYHStudio {
             , ServerLaunchHidden(true)
             , ServerLaunchTerminal(false)
             , ServerOptionalEnabled(false)
+            , ServerConfig("Debug")
+            , ClientPath(String::Empty)
+            , ClientArch("Win64")
+            , ClientConfig("Release")
+            , ClientRenderer("dx11")
+            , ClientWindowMode("default")
+            , ClientResX(0)
+            , ClientResY(0)
+            , ClientShowLog(true)
+            , ClientSdot(true)
+            , ClientNoSplash(false)
+            , ClientNoVSync(false)
+            , ClientConnect(true)
+            , ClientAreaId(1)
+            , ClientGroupId(1)
+            , ClientHost("127.0.0.1")
+            , ClientPort(8701)
+            , ClientServerName("Legend")
+            , ClientExtraArgs(String::Empty)
         {
         }
 
@@ -78,6 +119,25 @@ namespace CQYHStudio {
             settings->ServerLaunchHidden = native.ServerLaunchHidden;
             settings->ServerLaunchTerminal = native.ServerLaunchTerminal;
             settings->ServerOptionalEnabled = native.ServerOptionalEnabled;
+            settings->ServerConfig     = ToManaged(native.ServerConfig);
+            settings->ClientPath       = ToManaged(native.ClientPath);
+            settings->ClientArch       = ToManaged(native.ClientArch);
+            settings->ClientConfig     = ToManaged(native.ClientConfig);
+            settings->ClientRenderer   = ToManaged(native.ClientRenderer);
+            settings->ClientWindowMode = ToManaged(native.ClientWindowMode);
+            settings->ClientResX       = native.ClientResX;
+            settings->ClientResY       = native.ClientResY;
+            settings->ClientShowLog    = native.ClientShowLog;
+            settings->ClientSdot       = native.ClientSdot;
+            settings->ClientNoSplash   = native.ClientNoSplash;
+            settings->ClientNoVSync    = native.ClientNoVSync;
+            settings->ClientConnect    = native.ClientConnect;
+            settings->ClientAreaId     = native.ClientAreaId;
+            settings->ClientGroupId    = native.ClientGroupId;
+            settings->ClientHost       = ToManaged(native.ClientHost);
+            settings->ClientPort       = native.ClientPort;
+            settings->ClientServerName = ToManaged(native.ClientServerName);
+            settings->ClientExtraArgs  = ToManaged(native.ClientExtraArgs);
             return settings;
         }
 
@@ -101,6 +161,25 @@ namespace CQYHStudio {
             native.ServerLaunchHidden = ServerLaunchHidden;
             native.ServerLaunchTerminal = ServerLaunchTerminal;
             native.ServerOptionalEnabled = ServerOptionalEnabled;
+            native.ServerConfig     = ToNative(ServerConfig);
+            native.ClientPath       = ToNative(ClientPath);
+            native.ClientArch       = ToNative(ClientArch);
+            native.ClientConfig     = ToNative(ClientConfig);
+            native.ClientRenderer   = ToNative(ClientRenderer);
+            native.ClientWindowMode = ToNative(ClientWindowMode);
+            native.ClientResX       = ClientResX;
+            native.ClientResY       = ClientResY;
+            native.ClientShowLog    = ClientShowLog;
+            native.ClientSdot       = ClientSdot;
+            native.ClientNoSplash   = ClientNoSplash;
+            native.ClientNoVSync    = ClientNoVSync;
+            native.ClientConnect    = ClientConnect;
+            native.ClientAreaId     = ClientAreaId;
+            native.ClientGroupId    = ClientGroupId;
+            native.ClientHost       = ToNative(ClientHost);
+            native.ClientPort       = ClientPort;
+            native.ClientServerName = ToNative(ClientServerName);
+            native.ClientExtraArgs  = ToNative(ClientExtraArgs);
             native.Save(ToNative(path));
         }
 

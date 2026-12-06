@@ -3206,7 +3206,7 @@ enum EEGambleType
     E_egt_RuneRogue         =14,
     E_egt_RuneArcher        =15,
     E_egt_RuneTaoist        =16,
-    E_egt_Reserved01        =17,
+    E_egt_GambleItem        =17,
     E_egt_Potion            =18,
     E_egt_Reserved03        =19,
     E_egt_Reserved04        =20,
@@ -3242,7 +3242,7 @@ enum EEGambleType
     op(E_egt_RuneRogue) \
     op(E_egt_RuneArcher) \
     op(E_egt_RuneTaoist) \
-    op(E_egt_Reserved01) \
+    op(E_egt_GambleItem) \
     op(E_egt_Potion) \
     op(E_egt_Reserved03) \
     op(E_egt_Reserved04) \

@@ -1,0 +1,138 @@
+<UserControl xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="../Theme.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+    <!-- Launches the UE3 game client (MMOGame.exe) with chosen options. Logic: ClientPanel.cpp. The client folder is set on the Settings page. -->
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel MaxWidth="900" HorizontalAlignment="Left">
+
+            <!-- Which exe -->
+            <Border Style="{StaticResource CardStyle}">
+                <StackPanel>
+                    <TextBlock Text="CLIENT" Style="{StaticResource CardTitleStyle}"/>
+                    <TextBlock x:Name="ClientPathText" Style="{StaticResource MutedTextStyle}" TextWrapping="Wrap"/>
+                    <Grid Margin="0,10,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="110"/>
+                            <ColumnDefinition Width="170"/>
+                            <ColumnDefinition Width="30"/>
+                            <ColumnDefinition Width="110"/>
+                            <ColumnDefinition Width="170"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <TextBlock Grid.Row="0" Grid.Column="0" Text="Architecture" Style="{StaticResource MutedTextStyle}" VerticalAlignment="Center"/>
+                        <ComboBox x:Name="ClientArch" Grid.Row="0" Grid.Column="1" Margin="0,0,0,8">
+                            <ComboBoxItem Content="Win64"/>
+                            <ComboBoxItem Content="Win32"/>
+                        </ComboBox>
+
+                        <TextBlock Grid.Row="0" Grid.Column="3" Text="Configuration" Style="{StaticResource MutedTextStyle}" VerticalAlignment="Center"/>
+                        <ComboBox x:Name="ClientConfig" Grid.Row="0" Grid.Column="4" Margin="0,0,0,8">
+                            <ComboBoxItem Content="Release"/>
+                            <ComboBoxItem Content="Debug"/>
+                            <ComboBoxItem Content="Shipping"/>
+                        </ComboBox>
+
+                        <TextBlock Grid.Row="1" Grid.Column="0" Text="Renderer" Style="{StaticResource MutedTextStyle}" VerticalAlignment="Center"/>
+                        <ComboBox x:Name="ClientRenderer" Grid.Row="1" Grid.Column="1">
+                            <ComboBoxItem Content="DirectX 11"/>
+                            <ComboBoxItem Content="DirectX 9"/>
+                            <ComboBoxItem Content="Game default"/>
+                        </ComboBox>
+                    </Grid>
+                    <TextBlock x:Name="ClientExeText" Margin="0,10,0,0" TextWrapping="Wrap"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Display -->
+            <Border Style="{StaticResource CardStyle}">
+                <StackPanel>
+                    <TextBlock Text="DISPLAY" Style="{StaticResource CardTitleStyle}"/>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                        <TextBlock Text="Window" Width="110" Style="{StaticResource MutedTextStyle}" VerticalAlignment="Center"/>
+                        <ComboBox x:Name="ClientWindowMode" Width="170">
+                            <ComboBoxItem Content="Game default"/>
+                            <ComboBoxItem Content="Windowed"/>
+                            <ComboBoxItem Content="Fullscreen"/>
+                        </ComboBox>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                        <TextBlock Text="Resolution" Width="110" Style="{StaticResource MutedTextStyle}" VerticalAlignment="Center"/>
+                        <ComboBox x:Name="ClientResPreset" Width="170"/>
+                        <TextBlock Text="Width" Style="{StaticResource MutedTextStyle}" VerticalAlignment="Center" Margin="16,0,6,0"/>
+                        <TextBox x:Name="ClientResX" Width="70" ToolTip="0 or empty = the game's own setting"/>
+                        <TextBlock Text="Height" Style="{StaticResource MutedTextStyle}" VerticalAlignment="Center" Margin="12,0,6,0"/>
+                        <TextBox x:Name="ClientResY" Width="70" ToolTip="0 or empty = the game's own setting"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal">
+                        <CheckBox x:Name="ClientNoVSync" Content="Disable VSync (-novsync)" Margin="0,0,20,0"/>
+                        <CheckBox x:Name="ClientNoSplash" Content="No splash screen (-nosplash)"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- Server to connect to -->
+            <Border Style="{StaticResource CardStyle}">
+                <StackPanel>
+                    <TextBlock Text="CONNECTION" Style="{StaticResource CardTitleStyle}"/>
+                    <CheckBox x:Name="ClientConnect" Content="Pass -ip= so the login screen targets this server" Margin="0,0,0,8"/>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                        <TextBlock Text="Host" Width="110" Style="{StaticResource MutedTextStyle}" VerticalAlignment="Center"/>
+                        <TextBox x:Name="ClientHost" Width="170"/>
+                        <TextBlock Text="Login port" Style="{StaticResource MutedTextStyle}" VerticalAlignment="Center" Margin="16,0,6,0"/>
+                        <TextBox x:Name="ClientPort" Width="70"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="Area / group" Width="110" Style="{StaticResource MutedTextStyle}" VerticalAlignment="Center"/>
+                        <TextBox x:Name="ClientAreaId" Width="50"/>
+                        <TextBlock Text="/" VerticalAlignment="Center" Margin="6,0"/>
+                        <TextBox x:Name="ClientGroupId" Width="50"/>
+                        <TextBlock Text="Server name" Style="{StaticResource MutedTextStyle}" VerticalAlignment="Center" Margin="16,0,6,0"/>
+                        <TextBox x:Name="ClientServerName" Width="170"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- Debug / extra -->
+            <Border Style="{StaticResource CardStyle}">
+                <StackPanel>
+                    <TextBlock Text="OPTIONS" Style="{StaticResource CardTitleStyle}"/>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                        <CheckBox x:Name="ClientShowLog" Content="Log console window (-log)" Margin="0,0,20,0"/>
+                        <CheckBox x:Name="ClientSdot" Content="Skip the SDO login SDK (-sdot)"/>
+                    </StackPanel>
+                    <TextBlock Text="Extra arguments" Style="{StaticResource MutedTextStyle}" Margin="0,0,0,4"/>
+                    <TextBox x:Name="ClientExtraArgs" ToolTip="Appended to the command line as typed"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Launch -->
+            <Border Style="{StaticResource CardStyle}">
+                <StackPanel>
+                    <TextBlock Text="LAUNCH" Style="{StaticResource CardTitleStyle}"/>
+                    <TextBlock Text="Command line" Style="{StaticResource MutedTextStyle}" Margin="0,0,0,4"/>
+                    <TextBox x:Name="ClientCommandText" IsReadOnly="True" TextWrapping="Wrap" FontFamily="Consolas"/>
+                    <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                        <Button x:Name="ClientLaunchButton" Content="Launch client" Style="{StaticResource PrimaryButtonStyle}" Margin="0,0,8,0"/>
+                        <Button x:Name="ClientStopButton" Content="Stop client" Margin="0,0,8,0"/>
+                        <Button x:Name="ClientCopyButton" Content="Copy command" Margin="0,0,8,0"/>
+                        <Button x:Name="ClientFolderButton" Content="Open folder" Margin="0,0,8,0"/>
+                        <Button x:Name="ClientLogButton" Content="Open logs" Margin="0,0,12,0"/>
+                        <TextBlock x:Name="ClientStatusText" Style="{StaticResource MutedTextStyle}" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

@@ -93,6 +93,25 @@ namespace
         config.ServerLaunchHidden = true;
         config.ServerLaunchTerminal = false;
         config.ServerOptionalEnabled = false;
+        config.ServerConfig = L"Debug";
+        config.ClientPath = L"";
+        config.ClientArch = L"Win64";
+        config.ClientConfig = L"Release";
+        config.ClientRenderer = L"dx11";
+        config.ClientWindowMode = L"default";
+        config.ClientResX = 0;
+        config.ClientResY = 0;
+        config.ClientShowLog = true;
+        config.ClientSdot = true;
+        config.ClientNoSplash = false;
+        config.ClientNoVSync = false;
+        config.ClientConnect = true;
+        config.ClientAreaId = 1;
+        config.ClientGroupId = 1;
+        config.ClientHost = L"127.0.0.1";
+        config.ClientPort = 8701;
+        config.ClientServerName = L"Legend";
+        config.ClientExtraArgs = L"";
     }
 
     std::wstring GetParentDirectory(const std::wstring& path)
@@ -192,6 +211,25 @@ ToolConfig ToolConfig::Load(const std::wstring& configPath)
         ReadBool(document, "ServerLaunchHidden", config.ServerLaunchHidden);
     ReadBool(document, "ServerLaunchTerminal", config.ServerLaunchTerminal);
         ReadBool(document, "ServerOptionalEnabled", config.ServerOptionalEnabled);
+        ReadString(document, "ServerConfig", config.ServerConfig);
+        ReadString(document, "ClientPath", config.ClientPath);
+        ReadString(document, "ClientArch", config.ClientArch);
+        ReadString(document, "ClientConfig", config.ClientConfig);
+        ReadString(document, "ClientRenderer", config.ClientRenderer);
+        ReadString(document, "ClientWindowMode", config.ClientWindowMode);
+        ReadInt(document, "ClientResX", config.ClientResX);
+        ReadInt(document, "ClientResY", config.ClientResY);
+        ReadBool(document, "ClientShowLog", config.ClientShowLog);
+        ReadBool(document, "ClientSdot", config.ClientSdot);
+        ReadBool(document, "ClientNoSplash", config.ClientNoSplash);
+        ReadBool(document, "ClientNoVSync", config.ClientNoVSync);
+        ReadBool(document, "ClientConnect", config.ClientConnect);
+        ReadInt(document, "ClientAreaId", config.ClientAreaId);
+        ReadInt(document, "ClientGroupId", config.ClientGroupId);
+        ReadString(document, "ClientHost", config.ClientHost);
+        ReadInt(document, "ClientPort", config.ClientPort);
+        ReadString(document, "ClientServerName", config.ClientServerName);
+        ReadString(document, "ClientExtraArgs", config.ClientExtraArgs);
     }
     catch (...)
     {
@@ -231,6 +269,25 @@ void ToolConfig::Save(const std::wstring& configPath) const
         AddBool(document, "ServerLaunchHidden", ServerLaunchHidden);
     AddBool(document, "ServerLaunchTerminal", ServerLaunchTerminal);
         AddBool(document, "ServerOptionalEnabled", ServerOptionalEnabled);
+        AddString(document, "ServerConfig", ServerConfig);
+        AddString(document, "ClientPath", ClientPath);
+        AddString(document, "ClientArch", ClientArch);
+        AddString(document, "ClientConfig", ClientConfig);
+        AddString(document, "ClientRenderer", ClientRenderer);
+        AddString(document, "ClientWindowMode", ClientWindowMode);
+        AddInt(document, "ClientResX", ClientResX);
+        AddInt(document, "ClientResY", ClientResY);
+        AddBool(document, "ClientShowLog", ClientShowLog);
+        AddBool(document, "ClientSdot", ClientSdot);
+        AddBool(document, "ClientNoSplash", ClientNoSplash);
+        AddBool(document, "ClientNoVSync", ClientNoVSync);
+        AddBool(document, "ClientConnect", ClientConnect);
+        AddInt(document, "ClientAreaId", ClientAreaId);
+        AddInt(document, "ClientGroupId", ClientGroupId);
+        AddString(document, "ClientHost", ClientHost);
+        AddInt(document, "ClientPort", ClientPort);
+        AddString(document, "ClientServerName", ClientServerName);
+        AddString(document, "ClientExtraArgs", ClientExtraArgs);
 
         rapidjson::StringBuffer buffer;
         rapidjson::PrettyWriter<rapidjson::StringBuffer> writer(buffer);

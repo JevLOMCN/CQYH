@@ -2493,7 +2493,7 @@ enum EEGambleType
 	E_egt_RuneRogue                   <DisplayName="E_egt_RuneRogue">,
 	E_egt_RuneArcher                  <DisplayName="E_egt_RuneArcher">,
 	E_egt_RuneTaoist                  <DisplayName="E_egt_RuneTaoist">,
-	E_egt_Reserved01                  <DisplayName="E_egt_Reserved01">,
+	E_egt_GambleItem                  <DisplayName="E_egt_GambleItem">,
 	E_egt_Potion                      <DisplayName="E_egt_Potion">,
 	E_egt_Reserved03                  <DisplayName="E_egt_Reserved03">,
 	E_egt_Reserved04                  <DisplayName="E_egt_Reserved04">,

@@ -24,6 +24,11 @@
             <Button x:Name="SrvRefreshButton" Content="Refresh" Margin="0,0,8,8"/>
             <CheckBox x:Name="SrvOptionalCheck" Content="Optional (gm, mgate, mobile)" IsChecked="False" Margin="0,0,12,8" VerticalAlignment="Center"
                       ToolTip="When unchecked, Start All / Start never launch gmserver, mgateserver and mobileserver (Stop All still stops them)"/>
+            <ComboBox x:Name="SrvBuildBox" Width="110" Margin="0,0,8,8" SelectedIndex="0"
+                      ToolTip="Which build Start uses: Debug runs [name]64_d.exe, Release runs [name]64.exe. Servers that are already running are not affected.">
+                <ComboBoxItem Content="Debug"/>
+                <ComboBoxItem Content="Release"/>
+            </ComboBox>
             <ComboBox x:Name="SrvLaunchModeBox" Width="200" Margin="0,0,8,8" SelectedIndex="0"
                       ToolTip="External: each server opens its own console window. Internal: started hidden (watch the log panel below). Terminal: every server is a tab of one Windows Terminal window.">
                 <ComboBoxItem Content="Open External" Tag="0"/>
