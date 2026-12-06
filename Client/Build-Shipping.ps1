@@ -37,8 +37,6 @@ if (-not $OutputDir) {
 if (-not $SkipScripts) {
     Write-Host 'Step 1: Building Release and compiling script packages against plaintext configs...'
     & (Join-Path $PSScriptRoot 'Build-Client.ps1') -Platform $Platform -Configuration Release
-} else {
-    & (Join-Path $PSScriptRoot 'Build-WxWidgets.ps1') -Platform $Platform -Configuration Release
 }
 
 Write-Host 'Step 2: Building Shipping binaries...'
@@ -49,7 +47,7 @@ try {
         $label = "$targetPlatform-Shipping"
         $log = Join-Path $logDirectory "$label.log"
         Write-Host "Building $label (log: $log)"
-        & cmd.exe /d /c "Targets\Build.bat MMOGame $targetPlatform Shipping -NoXGE > `"$log`" 2>&1"
+        & cmd.exe /d /c "Targets\Build.bat MMOGame $targetPlatform Shipping -DEFINE WITH_LEAN_AND_MEAN_UE3=1 -NoXGE > `"$log`" 2>&1"
         if ($LASTEXITCODE -ne 0) {
             $failed += $label
             Get-Content $log -Tail 20 | Out-Host
@@ -91,7 +89,7 @@ foreach ($relDir in $runtimeDirs) {
         continue
     }
     $dstDir = Join-Path $resolvedOutput $relDir
-    & robocopy $srcDir $dstDir /E /NFL /NDL /NJH /NJS /NP /XF *.pdb *.ilk *.exp *.lib | Out-Null
+    & robocopy $srcDir $dstDir /E /A-:R /NFL /NDL /NJH /NJS /NP /XF *.pdb *.ilk *.exp *.lib | Out-Null
     # robocopy exit codes 0-7 indicate success (bits 0-2: copied/extra/mismatch)
     if ($LASTEXITCODE -ge 8) {
         throw "robocopy failed for '$relDir' with exit code $LASTEXITCODE"

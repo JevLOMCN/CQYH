@@ -115,6 +115,9 @@ foreach ($relDir in $configDirs) {
     $iniFiles = Get-ChildItem -Path $srcDir -Filter "*.ini" -File
     foreach ($file in $iniFiles) {
         $dstFile = Join-Path $dstDir $file.Name
+        if (Test-Path -LiteralPath $dstFile) {
+            (Get-Item -LiteralPath $dstFile).IsReadOnly = $false
+        }
         # Passing 2 path args (argc == 3) triggers DoEncode in encry.exe.
         & $encryPath $file.FullName $dstFile | Out-Null
         if ($LASTEXITCODE -ne 0) {

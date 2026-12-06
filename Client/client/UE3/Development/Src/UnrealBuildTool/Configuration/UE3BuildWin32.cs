@@ -256,14 +256,10 @@ namespace UnrealBuildTool
 			if (!IsBuildingDedicatedServer())
             {
 				FinalLinkEnvironment.AdditionalLibraries.Add( "d3d9.lib" );
-
-                if (!UE3BuildConfiguration.bCompileLeanAndMeanUE3)  // zhaojun@snda
-                {
-                    FinalLinkEnvironment.AdditionalLibraries.Add( "d3d11.lib" );
-                    FinalLinkEnvironment.DelayLoadDLLs.Add("d3d11.dll");        
-                    FinalLinkEnvironment.AdditionalLibraries.Add("dxgi.lib");   
-                    FinalLinkEnvironment.DelayLoadDLLs.Add( "dxgi.dll" );       
-                }
+                FinalLinkEnvironment.AdditionalLibraries.Add( "d3d11.lib" );
+                FinalLinkEnvironment.DelayLoadDLLs.Add("d3d11.dll");
+                FinalLinkEnvironment.AdditionalLibraries.Add("dxgi.lib");
+                FinalLinkEnvironment.DelayLoadDLLs.Add( "dxgi.dll" );
 			}
 
 			// Link against D3DX
