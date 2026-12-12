@@ -666,6 +666,7 @@ wxString WxListView::GetColumnItemText(long Index, long Column)
 
 BEGIN_EVENT_TABLE(WxSpinCtrlReal, wxPanel)
 	EVT_MOUSE_EVENTS(WxSpinCtrlReal::OnMouseEvent)
+	EVT_MOUSE_CAPTURE_LOST(WxSpinCtrlReal::OnMouseCaptureLost)
 	EVT_TEXT_ENTER(IDT_SPINCTRLREAL, WxSpinCtrlReal::OnText)
 	EVT_BUTTON(IDB_SPIN_UP, WxSpinCtrlReal::OnSpin)
 	EVT_BUTTON(IDB_SPIN_DOWN, WxSpinCtrlReal::OnSpin)
@@ -845,6 +846,13 @@ void WxSpinCtrlReal::OnMouseEvent(wxMouseEvent& InEvent)
 		// Change the cursor to a NS drag cursor when the user mouses over it so that they can tell that there is a drag opportunity here.
 		wxSetCursor(wxCURSOR_SIZENS);
 	}
+}
+
+void WxSpinCtrlReal::OnMouseCaptureLost(wxMouseCaptureLostEvent& InEvent)
+{
+	wxSetCursor(wxNullCursor);
+	SetBackgroundColour(wxSystemSettings::GetColour(wxSYS_COLOUR_3DFACE));
+	Refresh();
 }
 
 void WxSpinCtrlReal::OnSpin(wxCommandEvent& InEvent)

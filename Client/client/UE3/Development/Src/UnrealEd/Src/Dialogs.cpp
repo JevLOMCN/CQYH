@@ -1344,7 +1344,7 @@ void WxDlgBindHotkeys::BuildCommands()
 							VisibleBindingControls.AddItem(PanelWidgets);
 						}
 						PanelSizer->Add(ItemPanel, 0, wxEXPAND);
-						PanelSizer->RecalcSizes();
+						ItemPanel->Fit();
 
 						ItemSize = ItemPanel->GetSize().GetHeight();
 					}

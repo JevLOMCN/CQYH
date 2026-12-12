@@ -80,7 +80,6 @@ protected:
 	/** Called when the browser window receives focus */
 	void OnReceiveFocus( wxFocusEvent& Event );
 
-	UBOOL				bAreWindowsInitialized;
 	wxSplitterWindow*	SplitterWindow;
 	WxDataBrowserHost*	DataBrowser;
 	WxPropertyWindowHost* PropertyWindowHost;

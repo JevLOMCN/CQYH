@@ -20,7 +20,7 @@
  *      https://udn.epicgames.com/Three/MeshSimplificationTool
  */
 
-BEGIN_EVENT_TABLE( WxMeshSimplificationWindow, wxPanel )
+BEGIN_EVENT_TABLE( WxMeshSimplificationWindow, wxScrolledWindow )
 	EVT_BUTTON( ID_MeshSimp_SimplifyButton, WxMeshSimplificationWindow::OnSimplifyButton )
 	EVT_CHECKBOX( ID_MeshSimp_RecalcNormalsCheckBox, WxMeshSimplificationWindow::OnRecalcNormalsCheckBox )
 END_EVENT_TABLE()
@@ -131,8 +131,8 @@ WxMeshSimplificationWindow::WxMeshSimplificationWindow( WxStaticMeshEditor* InSt
 								this,						// Parent window
 								ID_MeshSimp_QualitySlider,	// Event ID
 								1,							// Current value
-								1,							// Min value
-								1,							// Max value
+								0,							// Min value
+								100,						// Max value
 								wxDefaultPosition,			// Position
 								wxDefaultSize,				// Size
 								SliderFlags );				// Flags

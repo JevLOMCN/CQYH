@@ -488,7 +488,7 @@ public:
 		long style = 0,
 		const wxValidator& validator = wxDefaultValidator,
 		const wxString& name = wxComboBoxNameStr) :
-	wxComboBox(parent,id,value,pos,size,n,choices,style,validator,name)
+	wxComboBox(parent,id,value,pos,size,(n > 0 && choices != NULL) ? n : 0,choices,style,validator,name)
 	{
 	}
 
@@ -521,6 +521,14 @@ public:
 // oscar@snda
 	void AppendEx(const FString& DisplayName);
 	int FindStringEx(const FString& s) const;
+
+#if UE3_WX32
+	virtual void DoClear()
+	{
+		wxComboBox::DoClear();
+		RealNameList.Empty();
+	}
+#endif
 
 protected:
 
@@ -616,6 +624,8 @@ protected:
 
 	/** Event handler for mouse events. */
 	void OnMouseEvent(wxMouseEvent& InEvent);
+
+	void OnMouseCaptureLost(wxMouseCaptureLostEvent& InEvent);
 
 	/** Event handler for the spin buttons. */
 	void OnSpin(wxCommandEvent& InEvent);

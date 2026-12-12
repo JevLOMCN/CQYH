@@ -544,6 +544,16 @@ bool WxObjectPathNameDropTarget::OnDropText( wxCoord MouseX, wxCoord MouseY, con
 		}
 	}
 
+	if ( DroppedAssets.Num() == 0 && !Text.IsEmpty() )
+	{
+		wxTextDataObject* dobj = (wxTextDataObject*)GetDataObject();
+		if ( dobj != NULL && dobj->GetText().IsEmpty() )
+		{
+			dobj->SetText( Text );
+		}
+		ParseDroppedAssetString();
+	}
+
 	ClearDroppedAssetData();
 	FIntPoint ViewportOrigin, ViewportSize;
 	ViewportClient->GetViewportDimensions(ViewportOrigin, ViewportSize);

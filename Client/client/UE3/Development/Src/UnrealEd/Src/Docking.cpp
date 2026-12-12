@@ -488,6 +488,7 @@ WxDockingContainer::WxDockingContainer( wxWindow* InParent, wxWindowID InID )
 WxDockingContainer::~WxDockingContainer()
 {
 	Notebook->Destroy();
+	Notebook = NULL;
 
 	FWindowUtil::SavePosSize( TEXT("DockingContainer"), this );
 }
@@ -650,22 +651,27 @@ WxDockingDataContainer::WxDockingDataContainer( wxWindow* InParent, wxWindowID I
 WxDockingDataContainer::~WxDockingDataContainer()
 {
 	Notebook->Destroy();
+	Notebook = NULL;
 
 	FWindowUtil::SavePosSize( TEXT("DockingDataContainer"), this );
 }
 
 void WxDockingDataContainer::OnSize( wxSizeEvent& In )
 {	
-	UBOOL Maximized = this->IsMaximized();
-	UBOOL Minimized = this->IsIconized();
-
-	if( !Minimized && !Maximized )
+	if (Notebook != NULL)
 	{
-		wxRect rc = this->GetRect();
-		FString Wk = *FString::Printf( TEXT("%d,%d,%d,%d"), rc.GetX(), rc.GetY(), rc.GetWidth(), rc.GetHeight() );
-		GConfig->SetString( TEXT("WindowPosManager"), TEXT("DockingDataContainer"), *Wk, GEditorUserSettingsIni );
+		UBOOL Maximized = this->IsMaximized();
+		UBOOL Minimized = this->IsIconized();
+
+		if( !Minimized && !Maximized )
+		{
+			wxRect rc = this->GetRect();
+			FString Wk = *FString::Printf( TEXT("%d,%d,%d,%d"), rc.GetX(), rc.GetY(), rc.GetWidth(), rc.GetHeight() );
+			GConfig->SetString( TEXT("WindowPosManager"), TEXT("DockingDataContainer"), *Wk, GEditorUserSettingsIni );
+		}
+
+		Notebook->SetSize( GetClientRect() );
 	}
-	Notebook->SetSize( GetClientRect() );
 }
 
 void WxDockingDataContainer::OnActivate( wxActivateEvent& Event )
@@ -673,13 +679,16 @@ void WxDockingDataContainer::OnActivate( wxActivateEvent& Event )
 	WxFloatingFrame::OnActivate(Event);
 	if ( Event.GetActive() )
 	{
-		// Make sure we have at least one browser window to set focus to
-		if( Notebook->GetPageCount() > (size_t)Notebook->GetSelection() )
+		if (Notebook != NULL)
 		{
-			WxBrowser* dw = (WxBrowser*)Notebook->GetPage( Notebook->GetSelection() );
-			if ( dw != NULL )
+			// Make sure we have at least one browser window to set focus to
+			if( Notebook->GetPageCount() > (size_t)Notebook->GetSelection() )
 			{
-				dw->SetFocus();
+				WxBrowser* dw = (WxBrowser*)Notebook->GetPage( Notebook->GetSelection() );
+				if ( dw != NULL )
+				{
+					dw->SetFocus();
+				}
 			}
 		}
 	}
@@ -714,18 +723,24 @@ void WxDockingDataContainer::OnPageAboutToChange( wxNotebookEvent& In )
 
 void WxDockingDataContainer::OnPageChanged(	wxNotebookEvent& In )
 {
-	WxBrowser* dw = (WxBrowser*)Notebook->GetPage( In.GetSelection() );
-	dw->Activated();
-	dw->SetParentCaption();
+	if (Notebook != NULL)
+	{
+		WxBrowser* dw = (WxBrowser*)Notebook->GetPage( In.GetSelection() );
+		dw->Activated();
+		dw->SetParentCaption();
+	}
 }
 
 void WxDockingDataContainer::OnCommand( wxCommandEvent& In )
 {
-	wxWindow* win = Notebook->GetPage( Notebook->GetSelection() );
-	// An unhandled child command must not bubble back and be reposted.
-	wxCommandEvent Forwarded(In);
-	Forwarded.StopPropagation();
-	::wxPostEvent( win, Forwarded );
+	if (Notebook != NULL)
+	{
+		wxWindow* win = Notebook->GetPage( Notebook->GetSelection() );
+		// An unhandled child command must not bubble back and be reposted.
+		wxCommandEvent Forwarded(In);
+		Forwarded.StopPropagation();
+		::wxPostEvent( win, Forwarded );
+	}
 }
 
 void WxDockingDataContainer::OnClose( wxCloseEvent& In )
@@ -755,14 +770,17 @@ void WxDockingDataContainer::UI_FloatWindow( wxUpdateUIEvent& In )
 */
 void WxDockingDataContainer::UI_RemoveWindow(wxUpdateUIEvent& Event)
 {
-	// Figure out which page is selected
-	INT Index = Notebook->GetSelection();
-	// Get the pointer to that browser so we can get the dock id
-	WxBrowser* Page = (WxBrowser*)Notebook->GetPage(Index);
-	// Enable it based upon state
-	Event.Enable(Page->IsFloating() ||
-		(Page->IsDocked() && 
-		GUnrealEd->GetDataBrowserManager()->IsCanonicalBrowser(Page->GetDockID()) == FALSE));
+	if (Notebook != NULL)
+	{
+		// Figure out which page is selected
+		INT Index = Notebook->GetSelection();
+		// Get the pointer to that browser so we can get the dock id
+		WxBrowser* Page = (WxBrowser*)Notebook->GetPage(Index);
+		// Enable it based upon state
+		Event.Enable(Page->IsFloating() ||
+			(Page->IsDocked() && 
+			GUnrealEd->GetDataBrowserManager()->IsCanonicalBrowser(Page->GetDockID()) == FALSE));
+	}
 }
 
 /**
@@ -773,14 +791,17 @@ void WxDockingDataContainer::UI_RemoveWindow(wxUpdateUIEvent& Event)
 */
 void WxDockingDataContainer::UI_CloneWindow(wxUpdateUIEvent& Event)
 {
-	// Figure out which page is selected
-	INT Index = Notebook->GetSelection();
-	// Get the pointer to that browser so we can get the dock id
-	WxBrowser* Page = (WxBrowser*)Notebook->GetPage(Index);
-	// Enable it based upon whether it can be cloned and the number of browsers
-	// in the manager is acceptable
-	Event.Enable(Page->IsClonable() &&
-		GUnrealEd->GetBrowserManager()->GetBrowserCount() <
-		(IDM_BROWSER_END - IDM_BROWSER_START));
+	if (Notebook != NULL)
+	{
+		// Figure out which page is selected
+		INT Index = Notebook->GetSelection();
+		// Get the pointer to that browser so we can get the dock id
+		WxBrowser* Page = (WxBrowser*)Notebook->GetPage(Index);
+		// Enable it based upon whether it can be cloned and the number of browsers
+		// in the manager is acceptable
+		Event.Enable(Page->IsClonable() &&
+			GUnrealEd->GetBrowserManager()->GetBrowserCount() <
+			(IDM_BROWSER_END - IDM_BROWSER_START));
+	}
 }
 // oscar@snda

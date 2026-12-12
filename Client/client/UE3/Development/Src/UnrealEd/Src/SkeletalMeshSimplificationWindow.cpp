@@ -11,7 +11,7 @@
 #include "AnimSetViewer.h"
 #include "SimplygonMeshUtilities.h"
 
-BEGIN_EVENT_TABLE( WxSkeletalMeshSimplificationWindow, wxPanel )
+BEGIN_EVENT_TABLE( WxSkeletalMeshSimplificationWindow, wxScrolledWindow )
 	EVT_BUTTON( ID_MeshSimp_SimplifyButton, WxSkeletalMeshSimplificationWindow::OnSimplifyButton )
 	EVT_CHECKBOX( ID_MeshSimp_RecalcNormalsCheckBox, WxSkeletalMeshSimplificationWindow::OnRecalcNormalsCheckBox )
 END_EVENT_TABLE()
@@ -74,7 +74,7 @@ WxSkeletalMeshSimplificationWindow::WxSkeletalMeshSimplificationWindow( WxAnimSe
 				wxBoxSizer* HSizer = new wxBoxSizer( wxHORIZONTAL );
 
 				// NOTE: Proper min/max/value settings will be filled in later in UpdateControls()
-				QualitySlider = new wxSlider( this, ID_MeshSimp_QualitySlider, 1, 1, 1, wxDefaultPosition, wxDefaultSize, wxSL_HORIZONTAL | wxSL_LABELS );
+				QualitySlider = new wxSlider( this, ID_MeshSimp_QualitySlider, 1, 0, 100, wxDefaultPosition, wxDefaultSize, wxSL_HORIZONTAL | wxSL_LABELS );
 				HSizer->Add( QualitySlider, 1, wxEXPAND | wxALL, BorderSize );
 				QualityGroupVSizer->Add( HSizer, 0, wxEXPAND | wxALL, 0 );
 			}
@@ -168,7 +168,7 @@ WxSkeletalMeshSimplificationWindow::WxSkeletalMeshSimplificationWindow( WxAnimSe
 					wxStaticText* Label = new wxStaticText( this, -1, *LocalizeUnrealEd("MeshSimp_BoneTargetPercentage") );
 					BoxSizer->Add( Label, 0, wxALL | wxALIGN_CENTER_VERTICAL, BorderSize );
 					// NOTE: Proper min/max/value settings will be filled in later in UpdateControls()
-					BonePercentageSlider = new wxSlider( this, -1, 1, 1, 1, wxDefaultPosition, wxDefaultSize, wxSL_HORIZONTAL | wxSL_LABELS );
+					BonePercentageSlider = new wxSlider( this, -1, 1, 0, 100, wxDefaultPosition, wxDefaultSize, wxSL_HORIZONTAL | wxSL_LABELS );
 					BoxSizer->Add( BonePercentageSlider, 1, wxALL | wxEXPAND , BorderSize );
 					BoneLodVSizer->Add( BoxSizer, 0, wxEXPAND | wxALL, 0 );
 				}

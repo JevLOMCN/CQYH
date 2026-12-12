@@ -4531,6 +4531,27 @@ UBOOL FEditorLevelViewportClient::InputKey(FViewport* Viewport,INT ControllerId,
 
 	if( ( Key == KEY_MouseScrollUp || Key == KEY_MouseScrollDown ) && Event == IE_Pressed )
 	{
+#if _WINDOWS
+		// Ignore mouse wheel zoom/dolly if the cursor is hovering over another UI window
+		// (e.g. WPF Content Browser, Data Browser, Property Window, or combo dropdown)
+		// unless this viewport actively holds mouse capture (such as RMB flight camera speed).
+		if ( !Viewport->HasMouseCapture() )
+		{
+			HWND ViewportHwnd = (HWND)Viewport->GetWindow();
+			if ( ViewportHwnd != NULL )
+			{
+				POINT CursorPos;
+				if ( ::GetCursorPos( &CursorPos ) )
+				{
+					HWND WindowUnderCursor = ::WindowFromPoint( CursorPos );
+					if ( WindowUnderCursor != ViewportHwnd && !::IsChild( ViewportHwnd, WindowUnderCursor ) )
+					{
+						return TRUE;
+					}
+				}
+			}
+		}
+#endif
 		if ( IsOrtho() )
 		{
 			// Scrolling the mousewheel up/down zooms the orthogonal viewport in/out.

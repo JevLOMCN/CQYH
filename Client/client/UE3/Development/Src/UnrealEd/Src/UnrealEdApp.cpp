@@ -3,6 +3,15 @@
  */
 
 #include "UnrealEd.h"
+#if UE3_WX32
+#include <wx/xrc/xh_richtext.h>
+#include <wx/xrc/xh_aui.h>
+
+static void UE3WxAssertHandler(const wxString& File, int Line, const wxString& Func, const wxString& Cond, const wxString& Msg)
+{
+	warnf(TEXT("wxWidgets Assert [%s:%d in %s]: (%s) %s"), File.wc_str(), Line, Func.wc_str(), Cond.wc_str(), Msg.wc_str());
+}
+#endif
 #include "DlgActorFactory.h"
 #include "DlgBuildProgress.h"
 #include "DlgGeometryTools.h"
@@ -670,6 +679,13 @@ bool WxUnrealEdApp::OnInit()
 		appHideSplash();
 		return 0;
 	}
+
+#if UE3_WX32
+	wxSetAssertHandler(UE3WxAssertHandler);
+	wxImage::SetDefaultLoadFlags(wxImage::GetDefaultLoadFlags() & ~wxImage::Load_Verbose);
+	wxXmlResource::Get()->AddHandler(new wxRichTextCtrlXmlHandler());
+	wxXmlResource::Get()->AddHandler(new wxAuiXmlHandler());
+#endif
 
 
 	// Register all callback notifications

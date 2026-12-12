@@ -195,6 +195,11 @@ void WxReferencedAssetsBrowser::Create(INT DockID,const TCHAR* FriendlyName,
 	// Let our base class start up the windows
 	WxBrowser::Create(DockID,FriendlyName,Parent);
 
+	// WxBrowser::Create sets bAreWindowsInitialized = TRUE before our child controls exist.
+	// Keep it FALSE during construction because wxToolBar::Realize() in wxWidgets 3.2
+	// synchronously sends EVT_SIZE to the parent window.
+	bAreWindowsInitialized = FALSE;
+
 	// make sure the shared selection set has been created
 	GetSelection();
 
@@ -234,6 +239,9 @@ void WxReferencedAssetsBrowser::Create(INT DockID,const TCHAR* FriendlyName,
 	ListView->InsertColumn( COLHEADER_Class,	*LocalizeUnrealEd("Class"), wxLIST_FORMAT_LEFT, ColumnWidth[COLHEADER_Class] );
 
 	MainSizer->Fit(this);
+	
+	// All child controls are now valid; LoadSettings() triggers the initial OnSize() layout.
+	bAreWindowsInitialized = TRUE;
 	LoadSettings();
 }
 
@@ -1185,7 +1193,7 @@ void WxReferencedAssetsBrowser::OnSize(wxSizeEvent& In)
 {
 	// During the creation process a sizing message can be sent so don't
 	// handle it until we are initialized
-	if (bAreWindowsInitialized)
+	if (bAreWindowsInitialized && ToolBar != NULL && MainSplitter != NULL)
 	{
 		const wxRect rc = GetClientRect();
 		const wxRect rcT = ToolBar->GetClientRect();

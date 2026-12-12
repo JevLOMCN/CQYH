@@ -7,7 +7,7 @@ Copyright 1998-2013 Epic Games, Inc. All Rights Reserved.
 #include "StaticMeshEditor.h"
 #include "D3D9MeshUtils.h"
 
-BEGIN_EVENT_TABLE(WxGenerateUVsWindow, wxPanel)
+BEGIN_EVENT_TABLE(WxGenerateUVsWindow, wxScrolledWindow)
 	EVT_BUTTON( ID_DialogGenerateUVOptions_Apply, WxGenerateUVsWindow::OnApply )
 	EVT_COMBOBOX( ID_DialogGenerateUVOptions_LODCombo, WxGenerateUVsWindow::OnChangeLODCombo )
 	EVT_RADIOBOX( ID_DialogGenerateUVOptions_GenerationMode, WxGenerateUVsWindow::OnChangeGenerationMode )

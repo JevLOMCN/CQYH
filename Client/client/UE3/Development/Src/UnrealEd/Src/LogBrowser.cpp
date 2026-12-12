@@ -11,6 +11,7 @@ BEGIN_EVENT_TABLE( WxLogBrowser, WxBrowser )
 END_EVENT_TABLE()
 
 WxLogBrowser::WxLogBrowser(void)
+	: LogWindow(NULL)
 {
 }
 
@@ -48,7 +49,7 @@ void WxLogBrowser::OnSize( wxSizeEvent& In )
 {
 	// During the creation process a sizing message can be sent so don't
 	// handle it until we are initialized
-	if (bAreWindowsInitialized)
+	if (bAreWindowsInitialized && LogWindow != NULL)
 	{
 		wxRect rc = GetClientRect();
 

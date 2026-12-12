@@ -15,6 +15,8 @@
 #include "ContentBrowserShared.h"
 #include "DataBrowserShared.h" // oscar@snda
 
+static const wxEventType EVT_UE3_SELECT_ALL_TEXT = wxNewEventType();
+
 ///////////////////////////////////////////////////////////////////////////////////////////////////
 //
 // Equation evaluation.
@@ -2762,7 +2764,7 @@ UPropertyInputText::WxPropertyItemTextCtrl::WxPropertyItemTextCtrl( wxWindow* pa
 					   long style)
 					   : WxTextCtrl(parent, id, value, pos, size, style)
 {
-	wxEvtHandler::Connect(wxID_ANY, ID_SELECT_ALL_TEXT, wxCommandEventHandler(UPropertyInputText::WxPropertyItemTextCtrl::OnSelectAllText));
+	wxEvtHandler::Connect(wxID_ANY, EVT_UE3_SELECT_ALL_TEXT, wxCommandEventHandler(UPropertyInputText::WxPropertyItemTextCtrl::OnSelectAllText));
 }
 
 /**
@@ -2786,7 +2788,7 @@ void UPropertyInputText::WxPropertyItemTextCtrl::OnChangeFocus(wxFocusEvent &Eve
 		// We've received focus, so make sure all text gets selected
 		wxCommandEvent TxtEvent;
 		TxtEvent.SetEventObject(this);
-		TxtEvent.SetEventType(ID_SELECT_ALL_TEXT);
+		TxtEvent.SetEventType(EVT_UE3_SELECT_ALL_TEXT);
 		wxEvtHandler::AddPendingEvent(TxtEvent);
 
 		HostWindow->ClearActiveFocus();
@@ -3500,6 +3502,8 @@ public:
 	/** Event handler for mouse events. */
 	void OnMouseEvent(wxMouseEvent& InEvent);
 
+	void OnMouseCaptureLost(wxMouseCaptureLostEvent& InEvent);
+
 	/** Event handler for the spin buttons. */
 	void OnSpin(wxCommandEvent& InEvent);
 
@@ -3561,6 +3565,7 @@ private:
 
 BEGIN_EVENT_TABLE(WxNumericPropertySpinner, wxPanel)
 	EVT_MOUSE_EVENTS(OnMouseEvent)
+	EVT_MOUSE_CAPTURE_LOST(WxNumericPropertySpinner::OnMouseCaptureLost)
 	EVT_BUTTON(IDB_SPIN_UP, WxNumericPropertySpinner::OnSpin)
 	EVT_BUTTON(IDB_SPIN_DOWN, WxNumericPropertySpinner::OnSpin)
 END_EVENT_TABLE()
@@ -3762,6 +3767,18 @@ void WxNumericPropertySpinner::OnMouseEvent(wxMouseEvent& InEvent)
 		// Change the cursor to a NS drag cursor when the user mouses over it so that they can tell that there is a drag opportunity here.
 		wxSetCursor(wxCURSOR_SIZENS);
 	}
+}
+
+void WxNumericPropertySpinner::OnMouseCaptureLost(wxMouseCaptureLostEvent& InEvent)
+{
+	if (bSpinningMultipleValues && PropertyInput && PropertyInput->TextCtrl)
+	{
+		PropertyInput->Equation = TEXT("");
+		PropertyInput->TextCtrl->SetValue(TEXT(""));
+	}
+	wxSetCursor(wxNullCursor);
+	SetBackgroundColour(wxSystemSettings::GetColour(wxSYS_COLOUR_3DFACE));
+	Refresh();
 }
 
 void WxNumericPropertySpinner::OnSpin(wxCommandEvent& InEvent)
@@ -4427,6 +4444,9 @@ public:
 	 * Mouse message for the RangedSlider
 	 */
 	void OnMouseEvent( wxMouseEvent& In );
+
+	void OnMouseCaptureLost(wxMouseCaptureLostEvent& InEvent);
+
 	/**
 	 *	Empty background clear, so wx doesn't clear our draw proxy work
 	 */
@@ -4494,6 +4514,7 @@ private:
 
 BEGIN_EVENT_TABLE(WxRangedSlider, wxPanel)
 	EVT_MOUSE_EVENTS(WxRangedSlider::OnMouseEvent)
+	EVT_MOUSE_CAPTURE_LOST(WxRangedSlider::OnMouseCaptureLost)
 	EVT_ERASE_BACKGROUND(WxRangedSlider::OnDrawBackground)
 	EVT_CHAR(WxRangedSlider::OnChar)
 END_EVENT_TABLE()
@@ -4639,6 +4660,15 @@ void WxRangedSlider::OnMouseEvent( wxMouseEvent& InEvent )
 				PropertyItem->Update();
 			}
 		}
+	}
+}
+
+void WxRangedSlider::OnMouseCaptureLost(wxMouseCaptureLostEvent& InEvent)
+{
+	wxSetCursor(wxNullCursor);
+	if (PropertyItem)
+	{
+		PropertyItem->Refresh();
 	}
 }
 
@@ -5261,7 +5291,7 @@ void UPropertyInput_DynamicCombo::CreateControls( WxPropertyControl* InItem, UCl
 
 	wxRect ComboRect = GetComboRect(InRC);
 
-	ComboBox = new WxComboBox(InItem, ID_PROPWINDOW_COMBOBOX, TEXT(""), ComboRect.GetPosition(), ComboRect.GetSize(), -1, NULL, wxCB_DROPDOWN|wxTE_PROCESS_ENTER|wxTE_PROCESS_TAB);
+	ComboBox = new WxComboBox(InItem, ID_PROPWINDOW_COMBOBOX, TEXT(""), ComboRect.GetPosition(), ComboRect.GetSize(), 0, NULL, wxCB_DROPDOWN|wxTE_PROCESS_ENTER|wxTE_PROCESS_TAB);
 	//use this as the last rect size that was set
 	LastResizeRect = ComboRect;
 
@@ -5516,7 +5546,7 @@ void UPropertyInputCombo::CreateControls( WxPropertyControl* InItem, UClass* InB
 	}
 
 	wxRect ComboRect = GetComboRect(InRC);
-	ComboBox = new WxPassNavigationComboBox( InItem, ID_PROPWINDOW_COMBOBOX, TEXT(""), ComboRect.GetPosition(), ComboRect.GetSize(), -1, NULL, style | wxWANTS_CHARS );
+	ComboBox = new WxPassNavigationComboBox( InItem, ID_PROPWINDOW_COMBOBOX, TEXT(""), ComboRect.GetPosition(), ComboRect.GetSize(), 0, NULL, style | wxWANTS_CHARS );
 	//use this as the last rect size that was set
 	LastResizeRect = ComboRect;
 
@@ -5589,10 +5619,11 @@ void UPropertyInputCombo::CreateControls( WxPropertyControl* InItem, UClass* InB
 	if ( PropertyTreeNode->GetReadAddress( PropertyTreeNode, PropertyTreeNode->HasNodeFlags(EPropertyNodeFlags::SingleSelectOnly), Addresses ) )
 	{
 		bContainsMultipleValueString = FALSE;
- // oscar@snda
-		//Index = ComboBox->FindString( *CurrentTextValue );
-		Index = ((WxComboBox*)ComboBox)->FindStringEx( CurrentTextValue );
- // oscar@snda
+		Index = ComboBox->FindString( *CurrentTextValue );
+		if ( Index == wxNOT_FOUND )
+		{
+			Index = ((WxComboBox*)ComboBox)->FindStringEx( CurrentTextValue );
+		}
 	}
 	else
 	{
@@ -5600,7 +5631,10 @@ void UPropertyInputCombo::CreateControls( WxPropertyControl* InItem, UClass* InB
 		ComboBox->Insert(*LocalizeUnrealEd("MultiplePropertyValues"), 0);
 	}
 
-	ComboBox->Select( Index >= 0 ? Index : 0 );
+	if ( ComboBox->GetCount() > 0 )
+	{
+		ComboBox->Select( Index >= 0 ? Index : 0 );
+	}
 
 	ParentResized( InItem, InRC );
 

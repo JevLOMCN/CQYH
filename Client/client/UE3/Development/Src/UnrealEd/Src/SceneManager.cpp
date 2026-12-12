@@ -284,8 +284,7 @@ void WxSelectAllListBox::OnChar( wxKeyEvent& Event )
 
 
 WxSceneManager::WxSceneManager()
-	:	bAreWindowsInitialized( FALSE )
-	,	PropertyWindow(NULL)
+	:	PropertyWindow(NULL)
 	,	TypeFilter_Combo(NULL)
 	,	TypeFilter_Selection(NULL)
 	,	ShowBrushes_Check(NULL)
@@ -296,6 +295,7 @@ WxSceneManager::WxSceneManager()
 	,	bUpdateOnActivated( FALSE )
 	,	Level_List(NULL)
 {
+	bAreWindowsInitialized = FALSE;
 	Panel = NULL;
 	MenuBar = NULL;
 
@@ -316,6 +316,8 @@ WxSceneManager::WxSceneManager()
 void WxSceneManager::Create(INT DockID,const TCHAR* FriendlyName,wxWindow* Parent)
 {
 	WxBrowser::Create(DockID,FriendlyName,Parent);
+
+	bAreWindowsInitialized = FALSE;
 
 	// Main Panel
 	Panel = new wxPanel( this, SM_ID_PANEL);

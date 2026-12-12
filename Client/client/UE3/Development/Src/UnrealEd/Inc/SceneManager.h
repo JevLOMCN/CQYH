@@ -107,9 +107,6 @@ public:
 	virtual void Serialize(FArchive& Ar);
 
 protected:
-	/** TRUE once the scene manager has been initialized. */
-	UBOOL					bAreWindowsInitialized;
-
 	/** Displays properties of currently selected object(s). */
 	WxPropertyWindowHost*	PropertyWindow;
 

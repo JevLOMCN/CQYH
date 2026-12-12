@@ -28,6 +28,8 @@ typedef FObjectPropertyNode::TObjectIterator		TPropObjectIterator;
 /** Internal convenience type. */
 typedef FObjectPropertyNode::TObjectConstIterator	TPropObjectConstIterator;
 
+static const wxEventType EVT_UE3_PROPERTYWINDOW_REBUILD = wxNewEventType();
+
 ///////////////////////////////////////////////////////////////////////////////
 //
 // Helper Functions
@@ -125,8 +127,6 @@ WxPropertyRequiredToolWindow::~WxPropertyRequiredToolWindow(void)
  */
 void WxPropertyRequiredToolWindow::Create( wxWindow* InParent)
 {
-	wxEvtHandler::Connect(wxID_ANY, ID_PROPWINDOW_FILTER_TEXTBOX, wxCommandEventHandler(WxPropertyRequiredToolWindow::OnFilterChanged));
-
 	const bool bWasCreationSuccessful = wxWindow::Create( InParent, -1, wxDefaultPosition, wxDefaultSize, wxCLIP_CHILDREN );
 
 	wxBoxSizer* FilterWindowSizer = new wxBoxSizer(wxHORIZONTAL);
@@ -1735,7 +1735,7 @@ void WxPropertyWindow::Create( wxWindow* InParent, FNotifyHook* InNotifyHook )
 #endif // oscar@snda
 
 	//register event for handling rebuild messages
-	wxEvtHandler::Connect(wxID_ANY, ID_UI_PROPERTYWINDOW_REBUILD, wxCommandEventHandler(WxPropertyWindow::OnRebuild));
+	wxEvtHandler::Connect(wxID_ANY, EVT_UE3_PROPERTYWINDOW_REBUILD, wxCommandEventHandler(WxPropertyWindow::OnRebuild));
 	wxEvtHandler::Connect(wxID_ANY, ID_TOGGLE_SHOW_HIDDEN_PROPERTIES, wxCommandEventHandler(WxPropertyWindow::OnSetShowHiddenProperties));
 
 	//when maps change, Null out all property windows that 
@@ -2983,7 +2983,7 @@ void WxPropertyWindow::Rebuild(UObject* IfContainingObject)
 void WxPropertyWindow::PostRebuild(UObject* IfContainingObject)
 {
 	wxCommandEvent Event;
-	Event.SetEventType(ID_UI_PROPERTYWINDOW_REBUILD);
+	Event.SetEventType(EVT_UE3_PROPERTYWINDOW_REBUILD);
 	Event.SetEventObject(this);
 	Event.SetClientData(IfContainingObject);
 	GetEventHandler()->AddPendingEvent(Event);

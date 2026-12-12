@@ -65,9 +65,10 @@ WxMaskedBitmap::WxMaskedBitmap(const FString& InFilename)
 UBOOL WxMaskedBitmap::Load(const FString& InFilename)
 {
 	const UBOOL bRet = WxBitmap::Load( InFilename );
-
-	SetMask( new wxMask( *this, wxColor(192,192,192) ) );
-
+	if ( bRet && IsOk() )
+	{
+		SetMask( new wxMask( *this, wxColor(192,192,192) ) );
+	}
 	return bRet;
 }
 

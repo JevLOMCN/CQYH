@@ -659,6 +659,25 @@ UBOOL FLinkedObjViewportClient::InputKey(FViewport* Viewport, INT ControllerId, 
 	}
 	else if ( (Key == KEY_MouseScrollDown || Key == KEY_MouseScrollUp) && Event == IE_Pressed )
 	{
+#if _WINDOWS
+		if ( !Viewport->HasMouseCapture() )
+		{
+			HWND ViewportHwnd = (HWND)Viewport->GetWindow();
+			if ( ViewportHwnd != NULL )
+			{
+				POINT CursorPos;
+				if ( ::GetCursorPos( &CursorPos ) )
+				{
+					HWND WindowUnderCursor = ::WindowFromPoint( CursorPos );
+					if ( WindowUnderCursor != ViewportHwnd && !::IsChild( ViewportHwnd, WindowUnderCursor ) )
+					{
+						return TRUE;
+					}
+				}
+			}
+		}
+#endif
+
 		// Mousewheel up/down zooms in/out.
 		const FLOAT DeltaZoom = (Key == KEY_MouseScrollDown ? -LinkedObjectEditor_ZoomIncrement : LinkedObjectEditor_ZoomIncrement );
 // oscar@snda
@@ -1812,7 +1831,10 @@ void WxLinkedObjEd::OnSize( wxSizeEvent& In )
 
 void WxLinkedObjEd::RefreshViewport()
 {
-	LinkedObjVC->Viewport->Invalidate();
+	if ( LinkedObjVC && LinkedObjVC->Viewport )
+	{
+		LinkedObjVC->Viewport->Invalidate();
+	}
 }
 
 void WxLinkedObjEd::DrawObjects(FViewport* Viewport, FCanvas* Canvas)

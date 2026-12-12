@@ -44,6 +44,7 @@ END_EVENT_TABLE()
 
 /** Constructor */
 WxDataBrowserSplitter::WxDataBrowserSplitter()
+	: SplitterWindow(NULL), DataBrowser(NULL), PropertyWindowHost(NULL)
 {
 	bAreWindowsInitialized = FALSE;
 }
@@ -68,6 +69,8 @@ void WxDataBrowserSplitter::Create( INT DockID, const TCHAR* FriendlyName, wxWin
 	// Call parent implementation
 	WxBrowser::Create( DockID, FriendlyName, Parent);
 
+	bAreWindowsInitialized = FALSE;
+
 	// 	WxBrowser* browser = new WxBrowser();
 	// 	browser->Create(InPaneID, *InFriendlyName,InParent);
 // 	wxBoxSizer* topSizer = new wxBoxSizer(wxHORIZONTAL);
@@ -75,7 +78,6 @@ void WxDataBrowserSplitter::Create( INT DockID, const TCHAR* FriendlyName, wxWin
 	this->LoadWindowState(0);
 
  	SplitterWindow = new MySplitterWindow(this);
-	bAreWindowsInitialized = TRUE;
  
  	wxScrolledWindow* left = new wxScrolledWindow(SplitterWindow);
  	//left->SetBackgroundColour(*wxRED);
@@ -104,6 +106,7 @@ void WxDataBrowserSplitter::Create( INT DockID, const TCHAR* FriendlyName, wxWin
 	// 	browser->SetSizer(topSizer);
 	// 	browser->SetAutoLayout( true );
 
+	bAreWindowsInitialized = TRUE;
 
 #if WITH_MANAGED_CODE
 	HWND BrowserTabHandle = (HWND)this->GetHandle();
@@ -156,7 +159,7 @@ void WxDataBrowserSplitter::Activated()
 
 void WxDataBrowserSplitter::UpdateSplitter(int nPos)
 {
-	if(bAreWindowsInitialized)
+	if(bAreWindowsInitialized && SplitterWindow && SplitterWindow->GetWindow1() && SplitterWindow->GetWindow2() && DataBrowser && PropertyWindowHost)
 	{
 		int nBorder = 5;
 		SplitterWindow->SetSize( GetClientRect() );
