@@ -778,7 +778,11 @@ BEGIN_EVENT_TABLE( WxCurveEditor, wxWindow )
 END_EVENT_TABLE()
 
 WxCurveEditor::WxCurveEditor( wxWindow* InParent, wxWindowID InID, UInterpCurveEdSetup* InEdSetup )
-: wxWindow( InParent, InID )
+	: wxWindow( InParent, InID )
+    , EdSetup( InEdSetup )
+    , CurveEdVC( NULL )
+    , ToolBar( NULL )
+    , bIsInitialized( FALSE )
 {
 	CurveEdVC = new FCurveEdViewportClient(this);
 
@@ -810,7 +814,9 @@ WxCurveEditor::WxCurveEditor( wxWindow* InParent, wxWindowID InID, UInterpCurveE
 	ScrollBar_Vert = new wxScrollBar(this, ID_CURVE_VERT_SCROLL_BAR, wxDefaultPosition, wxDefaultSize, wxSB_VERTICAL);
 
 	// Setup the initial metrics for the scroll bar
+	bIsInitialized = TRUE;
 	AdjustScrollBar();
+	SendSizeEvent();
 
 
 	RightClickCurveIndex = INDEX_NONE;
@@ -873,6 +879,12 @@ WxCurveEditor::~WxCurveEditor()
 
 void WxCurveEditor::OnSize( wxSizeEvent& In )
 {
+	if ( !bIsInitialized || CurveEdVC == NULL )
+    {
+        In.Skip();
+        return;
+    }
+
 	// Window dimensions may have changed, so we'll update the scroll bar
 	AdjustScrollBar();
 
@@ -1832,6 +1844,11 @@ void WxCurveEditor::UpdateScrollBar(INT Vert)
  */
 void WxCurveEditor::AdjustScrollBar()
 {
+	if ( !bIsInitialized || EdSetup == NULL || CurveEdVC == NULL )
+    {
+        return;
+    }
+
 	if( ScrollBar_Vert != NULL )
 	{
 		// Grab the height of the client window
@@ -2373,6 +2390,11 @@ INT WxCurveEditor::AddNewKeypoint( INT InCurveIndex, INT InSubIndex, const FIntP
  */
 UINT WxCurveEditor::ComputeCurveLabelEntryListContentHeight() const
 {
+	if ( !bIsInitialized || EdSetup == NULL || CurveEdVC == NULL )
+    {
+        return 0;
+    }
+
 	INT HeightInPixels = 0;
 
 	// Loop through labels adding height contribution

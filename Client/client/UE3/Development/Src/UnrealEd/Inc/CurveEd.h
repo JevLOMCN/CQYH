@@ -285,6 +285,8 @@ public:
 	/** True if all curve tangents should be shown, otherwise only the selected key's tangents will be visible. */
 	UBOOL bShowAllCurveTangents;
 
+	UBOOL bIsInitialized;
+
 	FCurveEdNotifyInterface*	NotifyObject;
 
 	FIntPoint					LabelOrigin2D;
