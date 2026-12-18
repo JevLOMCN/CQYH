@@ -5,6 +5,7 @@
 #include "string_ex.h"
 #include "time_ex.h"
 #include "guild_config.h"
+#include "ws_guild_donation_policy.h"
 
 #include "role_data_mgr.h"
 #include "onlinerole/online_role_data.h"
@@ -622,8 +623,10 @@ BOOL CMsGuild::Destory()
             tempItemInfo.Load(pItemInfo->szItemBuffer);
 
             const ITEM_DATA* itemdata = NULL;
-            if (tempItemInfo.m_nTemplateID < 99)
+            if (tempItemInfo.m_nTemplateID < 99) {
+                pItemInfo = GetStorage().GetNextConSlotItem();
                 continue;
+            }
 
             itemdata = GetItemData(tempItemInfo.m_nTemplateID);
             LOG_CHECK_ERROR(itemdata);
@@ -877,13 +880,12 @@ INT32 CMsGuild::RoleDeliverApplication(MS_ONLINE_ROLE_DATA &onlineRoleData)
     PROCESS_ERROR_RET_CODE( !_IsInGuildAppList(onlineRoleData.pRoleData->dwRoleID), errGuildAlreadyApply);
 
     // add
-    ++onlineRoleData.pRoleData->byApplicationCount;
-
     nRetCode = _AddRoleJoinGuildApp(onlineRoleData.pRoleData->dwRoleID);
     LOG_PROCESS_ERROR_RET_CODE(nRetCode, errGuildApplyGuildFailed);
+    ++onlineRoleData.pRoleData->byApplicationCount;
 
     // notify
-    nRetCode = CMessageHandler::GetInstance().DoClientGuildNotifyNtf(this, GUILD_NOTIFY_ROLE_APP, G_POS_RIGHT_INVITE);
+    nRetCode = CMessageHandler::GetInstance().DoClientGuildNotifyNtf(this, GUILD_NOTIFY_ROLE_APP, G_POS_RIGHT_RECRUIT);
     LOG_PROCESS_ERROR_RET_CODE(nRetCode, errGuildMsgError);
 
     nRetCode = CMessageHandler::GetInstance().DoClientApplyToJoinGuildAck(onlineRoleData.dwCliSessionID, m_dwID);
@@ -1162,22 +1164,32 @@ INT32 CMsGuild::DisbandGuild(MS_ONLINE_ROLE_DATA &onlineRoleData)
     CMsGuildMember  *poMsGuildMember = NULL;
     char        szMailContent[MAIL_CONTENT_LEN] = {0};
     const MAIL_TEMPLATE_DATA* mail_data = CDataManager<MAIL_TEMPLATE_DATA>::GetInstance().GetData(mtiGuildDisband);
-    LOG_PROCESS_ERROR(mail_data);
 
     poMsGuildMember = GetMember(onlineRoleData.pRoleData->dwRoleID);
     LOG_PROCESS_ERROR_RET_CODE(poMsGuildMember, errGuildNotMember);
 
     LOG_PROCESS_ERROR_RET_CODE(poMsGuildMember->GetPosition() == GUILD_POSITION_LEADER, errGuildNoRight);
-    LOG_PROCESS_ERROR_RET_CODE(GetLevel() < g_GuildConfig.nGuildDisbandLevelLimit, errGuildGuildHighLevel);
-    PROCESS_ERROR_RET_CODE(0 == m_nAllianceNum, errGuildDelHaveAlliance);
-    PROCESS_ERROR_RET_CODE(0 == m_nEnemyNum, errGuildDelHaveEnemy);
+    // Check these before deleting diplomacy, mailing or changing any member.
+    PROCESS_ERROR_RET_CODE(!IsOccupiedSabac(), errSabacOccupied);
+    PROCESS_ERROR_RET_CODE(GetWarCharacter()==GUILD_WAR_NONE && GetIntruderNum()==0, errGuildCannotDisbandInWar);
+    // Only the authenticated leader can dissolve the guild, at any level.
+    // Snapshot IDs before removing both sides of each diplomatic relation.
+    {
+        std::vector<UINT32> allies,enemies;
+        for(int i=0;i<m_nAllianceNum;++i)allies.push_back(m_arrAlliance[i].dwGuildID);
+        for(int i=0;i<m_nEnemyNum;++i)enemies.push_back(m_arrEnemy[i].dwGuildID);
+        for(const auto id:allies)CMsGuildMgr::GetInstance().DelAlliance(GetID(),id);
+        for(const auto id:enemies)CMsGuildMgr::GetInstance().DelEnemy(GetID(),id);
+    }
 
-    snprintf(szMailContent, MAIL_CONTENT_LEN, mail_data->m_szMailContent, onlineRoleData.pRoleData->szRoleName, GetName());
-    nRetCode = BroadcastMail(mail_data->m_szMailSubject, szMailContent);
-    LOG_PROCESS_ERROR_RET_CODE(nRetCode, errGuildSendMailFailed);
+    if(mail_data) {
+        snprintf(szMailContent, MAIL_CONTENT_LEN, mail_data->m_szMailContent, onlineRoleData.pRoleData->szRoleName, GetName());
+        nRetCode = BroadcastMail(mail_data->m_szMailSubject, szMailContent);
+        LOG_CHECK_ERROR(nRetCode); // Notification delivery cannot veto dissolution.
+    }
 
 	nRetCode = CRankListMgr::GetInstance().DelRankNode(m_nSvrGroupID, m_dwID);
-	LOG_PROCESS_ERROR(nRetCode);
+	LOG_CHECK_ERROR(nRetCode);
 
     nRetCode = CMsGuildMgr::GetInstance().DestroyGuild(this);
     LOG_PROCESS_ERROR_RET_CODE(nRetCode, errGuildDestoryFailed);
@@ -1538,7 +1550,9 @@ INT32 CMsGuild::Contribute(MS_ONLINE_ROLE_DATA &onlineRoleData, INT32 nType, INT
         nRetCode = AddMoney(nMoney, GUILD_CHEST_CONTRIBUTE);
         LOG_PROCESS_ERROR_RET_CODE(nRetCode, errGuildAddMoneyFailed);
         nRetCode = AddGuildChestEvent(GUILD_CHEST_CONTRIBUTE, onlineRoleData.pRoleData->dwRoleID, nMoney, 0, 0);
-        LOG_PROCESS_ERROR_RET_CODE(nRetCode, errGuildAddChestEventFailed);
+        // The vault save is committed above. A history notification failure
+        // must not turn the accepted donation into a client-retriable failure.
+        LOG_CHECK_ERROR(nRetCode);
         break;
     case GUILD_ATTR_WOOD:
         nRetCode = AddWood(nMoney);
@@ -3784,7 +3798,7 @@ INT32 CMsGuild::_DiplomatAlliance(MS_ONLINE_ROLE_DATA &onlineRoleData, CMsGuild 
     INT32   nRetCode = 0;
     INT32   nResult = errUnknownError;
     LOG_PROCESS_ERROR_RET_CODE(nTimeType > GUILD_DIPLOMAT_TIME_BEGIN && nTimeType < GUILD_DIPLOMAT_TIME_END, errGuildDiplomatTimeError);
-    PROCESS_ERROR_RET_CODE(g_GuildConfig.nAllianceConsumeMoney[nTimeType - 1] < GetMoney() , errGuildMoneyLack);
+    PROCESS_ERROR_RET_CODE(g_GuildConfig.nAllianceConsumeMoney[nTimeType - 1] <= GetMoney() , errGuildMoneyLack);
 
     PROCESS_ERROR_RET_CODE(m_nAllianceNum < GUILD_MAX_ALLIANCE_NUM, errGuildAllianceFull);
     PROCESS_ERROR_RET_CODE(pMsTargetGuild->m_nAllianceNum < GUILD_MAX_ALLIANCE_NUM, errGuildAllianceFull);
@@ -3830,7 +3844,7 @@ INT32 CMsGuild::_DiplomatEnemy(MS_ONLINE_ROLE_DATA &onlineRoleData, CMsGuild *pM
     const MAIL_TEMPLATE_DATA* mail_data = NULL;
 
     LOG_PROCESS_ERROR_RET_CODE(nTimeType > GUILD_DIPLOMAT_TIME_BEGIN && nTimeType < GUILD_DIPLOMAT_TIME_END, errGuildDiplomatTimeError);
-    PROCESS_ERROR_RET_CODE(g_GuildConfig.nEnemyConsumeMoney[nTimeType - 1] < GetMoney(), errGuildMoneyLack);
+    PROCESS_ERROR_RET_CODE(g_GuildConfig.nEnemyConsumeMoney[nTimeType - 1] <= GetMoney(), errGuildMoneyLack);
 
     LOG_PROCESS_ERROR_RET_CODE(m_nEnemyNum < GUILD_MAX_ENEMY_NUM, errGuildAllianceFull);
     LOG_PROCESS_ERROR_RET_CODE(pMsTargetGuild->m_nEnemyNum < GUILD_MAX_ENEMY_NUM, errGuildAllianceFull);
@@ -4011,14 +4025,11 @@ BOOL CMsGuild::AddMoney(INT32 nMoney, GUILD_HISTORY_EVENT_TYPE eReason, BOOL bIs
     INT32   nMaxMoney = 0;
     INT32   nOldMoney = m_nGuildMoney;
 
-    LOG_PROCESS_ERROR(nMoney >= 0);
+    LOG_PROCESS_ERROR(nMoney >= 0 && nOldMoney >= 0);
     nMaxMoney = GetMaxStorage(GUILD_B_STORAGE);
     LOG_PROCESS_ERROR(nMaxMoney > 0);
     
-    if (m_nGuildMoney + nMoney > nMaxMoney)
-        m_nGuildMoney = nMaxMoney;
-    else
-        m_nGuildMoney += nMoney;
+    m_nGuildMoney = cqyh::guild::VaultAfterDonation(nOldMoney, nMaxMoney, nMoney);
 
     if (bIsSave)
     {

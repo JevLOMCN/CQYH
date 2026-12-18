@@ -138,6 +138,7 @@ public:
 	BOOL DoObjectDisappear(CSceneObject* poSceneObject, CRegion* poDestRegion, INT32 nDisappearType);
 	BOOL DoObjectDisappearList(CRole* poRole, CRegion* poDestRegion);
 	BOOL DoSyncRoleData(CRole* poRole, CRole* poDataRole, UINT32 dwCRC);
+    BOOL SendRoleAppearance(CRole* viewer, CRole* actor, UINT32 crc, bool visualOnly);
 	BOOL DoSyncNpcData(CRole* poRole, CNpc* poDataNpc, UINT32 dwCRC);
     BOOL BroadcastNpcData(CNpc* poDataNpc);
     BOOL DoSyncPetData(CRole* poRole, CNpc *poDataNpc, UINT32 dwCRC);
@@ -178,6 +179,9 @@ public:
 	BOOL DoCharExCastSpell(CSceneObject* poFromObj, CSpellInstance* poSpellInstance, CCharacter* poCaster);
 	BOOL DoCharCastSpell(CSceneObject* poFromObj, CSpellInstance* poSpellInstance, CCharacter* poCaster);
 	BOOL DoCastOver(CRole* poRole, INT32 nSpellID, INT32 nSerialID);
+    BOOL DoReplacedSwingResponse(CRole* role, INT32 request, INT32 serial);
+	void ReplayDeferredCastSpell(CRole* role, const char* request) { OnCastSpellEx(role, request); }
+    void ReplayBattleSpell(CRole* role,const char* request,bool switched) { if(switched)OnCastSwitchSpell(role,request);else OnCastSpellEx(role,request); }
 //	BOOL DoCharSpellPreEffect(CCharacter* poTarget, CBullet* poBullet);
 	BOOL DoCharSpellEffect(CCharacter* poTarget, CBullet* poBullet);
 	BOOL DoCharAuraEffect(CCharacter* poTarget, CAuraInstance* poAura);
@@ -194,6 +198,7 @@ public:
 	BOOL DoSyncHp(CCharacter* poChar);
 	BOOL DoSyncMp(CRole* poRole);
 	BOOL DoAddCooldown(CRole* poRole, UINT32 dwCooldownID, INT32 nCooldownFrm);
+	BOOL DoSyncSpellCharges(CRole*,UINT16 spell,UINT8 charges,UINT32 rechargeMS);
 	BOOL DoChangePkMode(CRole* poRole);
 	BOOL DoEnterCombat(CCharacter* poChar);
 	BOOL DoLeaveCombat(CCharacter* poChar);
@@ -275,6 +280,7 @@ public:
     BOOL DoGetExerciseExp(CRole* poRole, INT32 nHour, INT32 nExp);
 
     BOOL DoSyncRoleAttrData(CRole* poRole, CRole* poTargetRole, UINT32 dwCRC);
+    BOOL DoCommerceNotify(CRole* role, UINT16 clientMessage, const void* data, UINT32 length);
 	BOOL DoSyncRoleEquipData(CRole* poRole, CRole* poTargetRole, UINT32 dwCRC);
     BOOL DoSyncRoleSpiritData(CRole* poRole, CRole* poTargetRole, UINT32 dwCRC);
     BOOL DoSyncRoleSpellData(CRole* poRole, CRole* poTargetRole, UINT32 dwCRC);
@@ -358,8 +364,19 @@ public:
 
 	// misc
 	BOOL DoErrorCodeNotify(CRole* poRole, INT32 nErrCode, INT32 nParam1, INT32 nParam2);
+    BOOL DoTalentData(CRole* role,BOOL full,INT32 slot);
+    BOOL DoTalentAttributes(CRole* role);
+    void OnWsTalent(CRole* role,const char* data);
+    void OnWsDragon(CRole* role,const char* data);
+    BOOL DoWsDragon(CRole* role,const unsigned char* wire,UINT32 length);
+    BOOL DoPrivilegeSync(CRole* role);
+    BOOL DoWsBattleSync(CRole* role,bool enabled);
+    BOOL SendCoutureSlot(CRole* viewer, CRole* actor, UINT8 slot, INT32 display);
+    BOOL DoWsAppearance(CRole* role, UINT16 target, const char* body, UINT32 size, BOOL broadcast);
+    BOOL DoWsRuneNodes(CRole* role);
+    void OnWsPrivilege(CRole* role,const char* data);
 	BOOL DoRoleLevelUp(CRole* poRole);
-	BOOL DoExpChange(CRole* poRole, INT32 nExpChange, INT32 nMaxExp, 
+	BOOL DoExpChange(CRole* poRole, INT32 nExpChange, UINT32 nMaxExp, 
         INT32 nTodayExp, INT32 nTodayMaxExp, INT32 nExtraExp);
 	BOOL DoExtraExpChange(CRole* poRole);
 	//BOOL DoAblityPtsChange(CRole* poRole);

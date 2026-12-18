@@ -1,0 +1,263 @@
+{
+  "rewards": [
+    {
+      "day": 0,
+      "item": 1410104,
+      "count": 1
+    },
+    {
+      "day": 1,
+      "item": 1500898,
+      "count": 1
+    },
+    {
+      "day": 2,
+      "item": 1500894,
+      "count": 1
+    },
+    {
+      "day": 3,
+      "item": 1500893,
+      "count": 1
+    },
+    {
+      "day": 4,
+      "item": 1500895,
+      "count": 1
+    },
+    {
+      "day": 5,
+      "item": 91184,
+      "count": 4
+    },
+    {
+      "day": 6,
+      "item": 1500898,
+      "count": 1
+    },
+    {
+      "day": 7,
+      "item": 1500897,
+      "count": 1
+    },
+    {
+      "day": 8,
+      "item": 80003,
+      "count": 5
+    },
+    {
+      "day": 9,
+      "item": 1500895,
+      "count": 1
+    },
+    {
+      "day": 10,
+      "item": 1500898,
+      "count": 1
+    },
+    {
+      "day": 11,
+      "item": 41002,
+      "count": 8
+    },
+    {
+      "day": 12,
+      "item": 1500893,
+      "count": 1
+    },
+    {
+      "day": 13,
+      "item": 1500898,
+      "count": 1
+    },
+    {
+      "day": 14,
+      "item": 91211,
+      "count": 2
+    },
+    {
+      "day": 15,
+      "item": 90226,
+      "count": 10
+    },
+    {
+      "day": 16,
+      "item": 1500896,
+      "count": 1
+    },
+    {
+      "day": 17,
+      "item": 91184,
+      "count": 4
+    },
+    {
+      "day": 18,
+      "item": 80003,
+      "count": 5
+    },
+    {
+      "day": 19,
+      "item": 1500898,
+      "count": 1
+    },
+    {
+      "day": 20,
+      "item": 91184,
+      "count": 4
+    },
+    {
+      "day": 21,
+      "item": 90226,
+      "count": 10
+    },
+    {
+      "day": 22,
+      "item": 1500898,
+      "count": 1
+    },
+    {
+      "day": 23,
+      "item": 91115,
+      "count": 1
+    },
+    {
+      "day": 24,
+      "item": 1500895,
+      "count": 1
+    },
+    {
+      "day": 25,
+      "item": 91115,
+      "count": 1
+    },
+    {
+      "day": 26,
+      "item": 1600016,
+      "count": 2
+    },
+    {
+      "day": 27,
+      "item": 111109,
+      "count": 2
+    }
+  ],
+  "zuma_pool": [
+    99920017,
+    99920018,
+    99920019,
+    99920045,
+    99930019,
+    99930020,
+    99930021,
+    99930049,
+    99940010,
+    99940012,
+    99940016,
+    99940021,
+    99940038,
+    99920074,
+    99920084,
+    99920204,
+    99930075,
+    99930085,
+    99930095,
+    99940073,
+    99940083,
+    99940093
+  ],
+  "main_attribute_level1_stones": [
+    10820,
+    10320,
+    10110,
+    10620,
+    10720
+  ],
+  "stone_level_user_confirmed": 1,
+  "rune_count_prior_user_requirement": 100,
+  "files_before": {
+    "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime\\bin\\commonconfig\\setting\\item.txt": "b052f7ea7f090c1021d20f161fd8285189dcac6469a44dfdf3cf109fdb955790",
+    "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime\\bin\\commonconfig\\setting\\aura.txt": "f886a4754898fbf3ca521886bbbadcfd3c21a8828babca333e15556fdcc22b87",
+    "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime\\bin\\commonconfig\\setting\\ws_privilege_rewards.txt": "9c1682d518172792ef7011d92c0d13b7f879fd00f9355180d4af421fa817c1f2"
+  },
+  "reward_item_checks": [
+    {
+      "id": 41002,
+      "path": "existing material/equipment enhancement usage; not a gift-box opener",
+      "gui_verified": false
+    },
+    {
+      "id": 80003,
+      "path": "existing material/equipment enhancement usage; not a gift-box opener",
+      "gui_verified": false
+    },
+    {
+      "id": 90226,
+      "path": "existing material/equipment enhancement usage; not a gift-box opener",
+      "gui_verified": false
+    },
+    {
+      "id": 91115,
+      "path": "existing material/equipment enhancement usage; not a gift-box opener",
+      "gui_verified": false
+    },
+    {
+      "id": 91184,
+      "path": "real saved aura2527,500EXP/9s,7200000ms",
+      "gui_verified": false
+    },
+    {
+      "id": 91211,
+      "path": "real saved aura2529,1250EXP/9s,7200000ms",
+      "gui_verified": false
+    },
+    {
+      "id": 111109,
+      "path": "existing material/equipment enhancement usage; not a gift-box opener",
+      "gui_verified": false
+    },
+    {
+      "id": 1410104,
+      "path": "title147 until actual privilege expiry; otherwise seven days",
+      "gui_verified": false
+    },
+    {
+      "id": 1500893,
+      "path": "8 x healing packs383 + 2 x meditation91184",
+      "gui_verified": false
+    },
+    {
+      "id": 1500894,
+      "path": "100 current-class stones + 2 x meditation91184; prior explicit user requirement",
+      "gui_verified": false
+    },
+    {
+      "id": 1500895,
+      "path": "80201 + 80202 + 80206 + 2 x meditation91184",
+      "gui_verified": false
+    },
+    {
+      "id": 1500896,
+      "path": "1..2 level1 primary-stat stones, random five stats + 2 x meditation91184",
+      "gui_verified": false
+    },
+    {
+      "id": 1500897,
+      "path": "1 random level37 Zuma jewelry; native IDs only, no night-training variants",
+      "gui_verified": false
+    },
+    {
+      "id": 1500898,
+      "path": "100000 silver via native AddMoney; money-cap failure retains package",
+      "gui_verified": false
+    },
+    {
+      "id": 1600016,
+      "path": "native AddExp5000000",
+      "gui_verified": false
+    }
+  ],
+  "nested_healing_pack383": "existing lsybao -> six 353, reserves six bag slots",
+  "legacy_silver_pack1500892": "existing YinBiJYB15W -> 150000 silver; preserved",
+  "claim_protocol": "new218 -> old216, period1/2 slot0..27",
+  "entitlement": "outbound current/previous7->10 only, no saved data mutation"
+}

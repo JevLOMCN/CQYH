@@ -1,0 +1,42 @@
+[
+  {
+    "path": "Wushuang.Launcher.Core/Wushuang.Launcher.Core.csproj",
+    "sha256": "6444B4536DC1A08F2F8228337F5EE8369E6807A15AA452D27C8AC157BAB267BC"
+  },
+  {
+    "path": "Wushuang.Launcher.Core/src/ClientUpdateFile.cs",
+    "sha256": "8F2381329358068F30F79BABA97EAA4292063272A272F53D42B0F1505FF2D04C"
+  },
+  {
+    "path": "Wushuang.Launcher.Core/src/ClientUpdateService.cs",
+    "sha256": "81B8AF18670192CBE18391DD49197871EF0DA857B0984756558D8CE92376BF79"
+  },
+  {
+    "path": "Wushuang.Launcher.Core/src/SwvenPakArchive.cs",
+    "sha256": "FD4FF9A07E83DB29DE041FEA4A651362D3F0D959D891377BE81B5CEA11569B02"
+  },
+  {
+    "path": "Wushuang.Launcher.Core/src/SwvenPakApproval.cs",
+    "sha256": "0F727E960392262A61FF999D13DBE2A62D272491B6F69FFD9E3A68875DE6111E"
+  },
+  {
+    "path": "Wushuang.Launcher/src/SwvenBootstrap.cs",
+    "sha256": "0767F77C0982F8D10A0F4838C4F7EAFC9AEFC32C99ABB674D467F432D1F02644"
+  },
+  {
+    "path": "Wushuang.Launcher/src/MainForm.cs",
+    "sha256": "DE34285A81B714B0B3B9B35D3E13A1537B7C880757ADBE3A2384AA9EE8825FA0"
+  },
+  {
+    "path": "SwvenAdapter/Runtime/Launcher.csproj",
+    "sha256": "862F47B0C3E5309FA4EFCE2A157D29FA4C84669888DA3E5F2B9E15836F5D5081"
+  },
+  {
+    "path": "SwvenAdapter/Runtime/Program.cs",
+    "sha256": "BD9D97871835E20B2B4A2D407812DA93BCCDDABC7F5F28894A179C5487FA215B"
+  },
+  {
+    "path": "SwvenAdapter/Native/SceneBoundaryProvider.h",
+    "sha256": "1F81F9DE898774B9E205A0ED9C30E027C3CCB013FBF5B95DE633391938C97365"
+  }
+]

@@ -1,0 +1,48 @@
+{
+  "success": false,
+  "rune": 0,
+  "gui_verified": false,
+  "owned_roles_only": true,
+  "lifetime_reconstructed": true,
+  "owner": 1248,
+  "observer": 1249,
+  "rank": {
+    "rune": 0,
+    "level": 0
+  },
+  "expected_reconstructed_seconds": 38,
+  "pet": 268511145,
+  "resources": {
+    "runes_before": 600,
+    "runes_after": 595,
+    "mp_before": 1003,
+    "mp_after": 953
+  },
+  "metadata": [
+    "4200a9270110b10900000328840300000200e0040000666361353531383836000000000000000000000000000000000000000000000000000000"
+  ],
+  "follow": {
+    "owner_start": [
+      32592,
+      3536
+    ],
+    "owner_end": [
+      32496,
+      3536
+    ],
+    "pet_start": [
+      32624,
+      3568
+    ],
+    "pet_end": [
+      32528,
+      3536
+    ]
+  },
+  "assist_hits": [],
+  "error": "Moon never dealt actual own-spell damage",
+  "traceback": "Traceback (most recent call last):\n  File \"D:\\1.05\\1.05CQYH\\CQYH\\Server\\Tools\\ClassSkillAudit\\Taoist\\probe_moon.py\", line 41, in main\n    assert any(h['delta']<0 and h['spell'] in (6068,6069,6070) for h in r['assist_hits']),'Moon never dealt actual own-spell damage'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Moon never dealt actual own-spell damage\n",
+  "errors": [
+    "Game returned error 9473"
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "success": false,
+  "owned_roles_only": true,
+  "gui_verified": false,
+  "invincible": false,
+  "direct_hp_or_death_used": false,
+  "owner": 1330,
+  "attacker": 1331,
+  "rune": 3,
+  "book": {
+    "book": 33003,
+    "skill": 3003,
+    "before": 1,
+    "after": 0,
+    "acknowledged_level": 0
+  },
+  "pet": 268511176,
+  "initial_states": [
+    {
+      "aura": 60570,
+      "instance": 0,
+      "caster": 268511176,
+      "duration": 3600000
+    }
+  ],
+  "all_incoming": [
+    {
+      "caster": 1331,
+      "spell": 30280,
+      "target": 268511176,
+      "delta": -25
+    },
+    {
+      "caster": 1331,
+      "spell": 30280,
+      "target": 268511176,
+      "delta": -27
+    },
+    {
+      "caster": 1331,
+      "spell": 30280,
+      "target": 268511176,
+      "delta": -10
+    }
+  ],
+  "normal_incoming": [
+    {
+      "caster": 1331,
+      "spell": 30280,
+      "target": 268511176,
+      "delta": -25
+    },
+    {
+      "caster": 1331,
+      "spell": 30280,
+      "target": 268511176,
+      "delta": -27
+    },
+    {
+      "caster": 1331,
+      "spell": 30280,
+      "target": 268511176,
+      "delta": -10
+    }
+  ],
+  "explosion": [],
+  "pet_dead": true,
+  "errors": [
+    "Game returned error 9473",
+    "Game returned error 9473"
+  ],
+  "transform": {
+    "aura": 60571,
+    "instance": 234881026,
+    "caster": 268511176,
+    "duration": 60000
+  },
+  "error": "Natural nonlethal incoming damage did not trigger60571",
+  "traceback": "Traceback (most recent call last):\n  File \"D:\\1.05\\1.05CQYH\\CQYH\\Server\\Tools\\ClassSkillAudit\\Taoist\\probe_skeleton_death.py\", line 41, in main\n    assert transform and pet not in c.dead,'Natural nonlethal incoming damage did not trigger60571'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Natural nonlethal incoming damage did not trigger60571\n"
+}

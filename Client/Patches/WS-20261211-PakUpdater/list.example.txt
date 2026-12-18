@@ -1,0 +1,25 @@
+; 账号服 Servers 配置生成，修改后重启账号服
+[登录设置]
+AccountSrvHost=10.0.144.46:8011 ;局域网IP 通账号服务器，服务端通过gateServer解析
+
+[服务器列表]
+
+金鳞7职业|一区光芒|一区光芒|10.0.144.46:18701|65280|0||1|1|true ;局域网IP，通账号服务器，服务端通过gateServer解析，后返回登录器状态 关闭、忙碌、正常
+
+[更新列表]
+; PAK包内单文件更新样例（已注释，当前不执行更新）
+; 格式：URL|pak:客户端内PAK相对路径|包内文件路径|下载文件MD5|plain 或 cipher
+; plain=解密后的原编码文件，自动加密入包；cipher=已加密包内文件，不重复加密。修改文件后重新计算MD5。
+; http://127.0.0.1:8080/http/patch-examples/item.txt|pak:MMOGame/Config/00000.pak|item.txt|A93FA89C5706386660147D7A5E20FCD3|plain
+
+[链接信息]
+公告=http://127.0.0.1:8080/http/main.html
+客户端更新FAQ=http://127.0.0.1:8080/http/main.html
+客服中心=http://127.0.0.1:8080/http/main.html
+更多=http://127.0.0.1:8080/http/main.html
+活动=http://127.0.0.1:8080/http/main.html
+游戏充值=http://127.0.0.1:8080/http/main.html
+游戏官网=http://127.0.0.1:8080/http/main.html
+焦点=http://127.0.0.1:8080/http/jiaodian.html
+资料站=http://127.0.0.1:8080/http/main.html
+通告=http://127.0.0.1:8080/http/main.html

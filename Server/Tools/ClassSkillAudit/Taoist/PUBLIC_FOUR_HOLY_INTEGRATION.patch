@@ -1,0 +1,6 @@
+--- a/Server/NewServer/src/gameworld/spell/spell_bullet.cpp
++++ b/Server/NewServer/src/gameworld/spell/spell_bullet.cpp
+@@ -594,2 +594,3 @@
+ 		if(const int holy=cqyh::spear::HolyMax(poCaster))
+ 			m_llEffectValue += g_Random(holy+1)/(GetSpellAttr(satMaxTargetCount)>1?4:1);
++		cqyh::taoist::AddHolyDamage(this);

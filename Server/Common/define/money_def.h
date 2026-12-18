@@ -24,6 +24,13 @@ enum MONEY_TYPE
     MONEYTYPE_ARENA,        	///< Arena points
 	MONEYTYPE_ACHIEVEMENTPTS,	///< Achievement points
 
+	MONEYTYPE_14 = 14, // Preserve configured IDs; names come from money.txt.
+	MONEYTYPE_15,
+	MONEYTYPE_MARFA,
+	MONEYTYPE_HERO,
+	MONEYTYPE_MIBAO,
+	MONEYTYPE_XIULUO,
+
 	MONEYTYPE_COUNT
 };
 

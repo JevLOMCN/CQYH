@@ -1,0 +1,20 @@
+[
+  {
+    "source": "D:\\1.05\\1.05CQYH\\CQYH\\Server\\NewServer\\bin\\commonconfig\\setting\\item.txt",
+    "before_sha256": "4B11DED0B612950C8FBF2C7FF1B8024BE131C2EF232B9EB828E011AA6914F0D6",
+    "after_sha256": "EDDDCAE6CA641346ADAB139C98DBD241B531354EC130E104C699AD470E4AB771",
+    "method": "five restored IDs and five new IDs only; unrelated source rows preserved"
+  },
+  {
+    "source": "D:\\1.05\\1.05CQYH\\CQYH\\Server\\NewServer\\bin\\commonconfig\\setting\\real_money_shop.txt",
+    "before_sha256": "B91ECEF5A83135A323C5C70724311DC0908087FB55FBB97658B4DFFAA5AE97C9",
+    "after_sha256": "EDF59F00DF8F9A30703B6388632AAC2D1D6D49089DC693E2C014E1ECA33DCDDA",
+    "method": "five catalogue ItemID cells only; other source fields preserved"
+  },
+  {
+    "source": "D:\\1.05\\1.05CQYH\\CQYH\\Server\\NewServer\\bin\\commonconfig\\script\\item\\package.lua",
+    "before_sha256": "55A3CE0F55EA0252905A7642E3316FE3C6F2ECE894BE5097D2BFBE15734FFAF9",
+    "after_sha256": "01F1AE631B117945A907A7D32608FDD14999C3FB371DC6197BF0DEFA8A8813A0",
+    "method": "append only oil functions"
+  }
+]

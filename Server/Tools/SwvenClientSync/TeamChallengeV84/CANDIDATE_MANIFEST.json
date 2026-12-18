@@ -1,0 +1,32 @@
+[
+  {
+    "file": "D:\\1.05\\compat-audit-20261213\\v84-team-challenge\\source\\ws_team_pve.cpp",
+    "sha256": "E041EE441783797D926A31EBA13AE71DA711D29335CF56825EA77BC0BAA439F6",
+    "size": 10148
+  },
+  {
+    "file": "D:\\1.05\\compat-audit-20261213\\v84-team-challenge\\source\\ws_team_pve.h",
+    "sha256": "A9327FF967B8D8772EF5BA4ABFB6E18489AC6819B0E9940CC8E30075469CC239",
+    "size": 334
+  },
+  {
+    "file": "D:\\1.05\\compat-audit-20261213\\v84-team-challenge\\source\\ws_team_pve_policy.h",
+    "sha256": "79435E03674F129D316E132EFB74229B8DE8F35C5305F8CCACFA8D8DD05594AE",
+    "size": 814
+  },
+  {
+    "file": "D:\\1.05\\compat-audit-20261213\\v84-team-challenge\\objects\\host_test.obj",
+    "sha256": "F36974DACC0C9AD434CC3DF664B4221F47366385E852D04FD083F3D5DF1B0EBE",
+    "size": 950428
+  },
+  {
+    "file": "D:\\1.05\\compat-audit-20261213\\v84-team-challenge\\objects\\ws_team_pve.obj",
+    "sha256": "B69AF94F52685E0842BCADDA1C7BAD95FDC45AA1044D7FD36A78ED71F2F2079E",
+    "size": 136565
+  },
+  {
+    "file": "D:\\1.05\\compat-audit-20261213\\v84-team-challenge\\payload\\bin\\commonconfig\\setting\\dungeon.txt",
+    "sha256": "453C44A2145E8B84458F35ED1D61AC36A39D45974B32204549CB20D9DAA863FD",
+    "size": 3834
+  }
+]

@@ -1,0 +1,47 @@
+{
+  "input_hashes": {
+    "spell.txt": "653a923c1ea62fef57d5da7e6f5a1abcf1ec43a830365e8e14f2ec0071dec36d",
+    "spell_var.txt": "887f126b974be0dc9ceddb2e358b27e5572b49bd09e667295a9f805d014e5d20",
+    "modifier_tree.mdf": "20d08077aad8e49a6fd16301860d10ebb2325e2b53792b4cb6e41543ec06fdef",
+    "aura.txt": "aab76ccd629dbe9904bd545d7b2ceeaaa97042ccabf77bc233e55c7a7af456cc",
+    "npc.txt": "f899cb9eb658305f064422bdd33cf3f0b1300101f9b135507eeb6b6a7560217d",
+    "pet.txt": "39473624fb1b6eacb4c59a67c79c0d950ae093bc63946ff67e05c9c20602eebd",
+    "new_ai.txt": "069c891dfed6e4ddbda30831fb9484ab8ee84ea6a3b9d17140a39a1332208077",
+    "missile.txt": "b26897782a5ff79445ff6397a734cd9cb0190872100573114829c8b1f01cf2e0",
+    "taoist_moon.txt": "237e73e7891d97f3c2df2168c9da04c7b2de844cdf4bcd9dd24b3090be6e87ef"
+  },
+  "profile": "domain",
+  "final_setting": "D:\\1.05\\1.05CQYH\\CQYH\\Server\\Tools\\ClassSkillAudit\\Taoist\\serial-domain-live\\1-domain",
+  "stages": [
+    {
+      "script": "stage_domain.py",
+      "input_hashes": {
+        "aura.txt": "aab76ccd629dbe9904bd545d7b2ceeaaa97042ccabf77bc233e55c7a7af456cc",
+        "modifier_tree.mdf": "20d08077aad8e49a6fd16301860d10ebb2325e2b53792b4cb6e41543ec06fdef"
+      },
+      "manifest": "D:\\1.05\\1.05CQYH\\CQYH\\Server\\Tools\\ClassSkillAudit\\Taoist\\serial-domain-live\\1-domain\\manifest.json"
+    }
+  ],
+  "preserved_rows": {
+    "aura.txt": 1971
+  },
+  "preserved_mdf_nodes": 18607,
+  "output_hashes": {
+    "spell.txt": "653a923c1ea62fef57d5da7e6f5a1abcf1ec43a830365e8e14f2ec0071dec36d",
+    "spell_var.txt": "887f126b974be0dc9ceddb2e358b27e5572b49bd09e667295a9f805d014e5d20",
+    "modifier_tree.mdf": "a0f9921c65629c1d49a6daa30c5106627d8b26791da099f5370190e30ce06bd7",
+    "aura.txt": "d3c59272b4544b69c1d3150b23c0b2bef6d869acfbed140b5c26f868158e9d71",
+    "npc.txt": "f899cb9eb658305f064422bdd33cf3f0b1300101f9b135507eeb6b6a7560217d",
+    "pet.txt": "39473624fb1b6eacb4c59a67c79c0d950ae093bc63946ff67e05c9c20602eebd",
+    "new_ai.txt": "069c891dfed6e4ddbda30831fb9484ab8ee84ea6a3b9d17140a39a1332208077",
+    "missile.txt": "b26897782a5ff79445ff6397a734cd9cb0190872100573114829c8b1f01cf2e0",
+    "taoist_moon.txt": "237e73e7891d97f3c2df2168c9da04c7b2de844cdf4bcd9dd24b3090be6e87ef",
+    "taoist_domain.txt": "3f3141371000f997001879fa48b3f382158c3e20f27ba64cdb9866476579d404"
+  },
+  "requires_all_supplemental_hooks": false,
+  "requires_domain_hooks": true,
+  "experimental_remaining_boundaries": "See TAOIST.md; all-profile is not fully implemented/accepted",
+  "deployed": false,
+  "ws_verified": false,
+  "gui_verified": false
+}

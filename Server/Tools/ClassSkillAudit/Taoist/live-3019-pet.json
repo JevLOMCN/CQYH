@@ -1,0 +1,35 @@
+{
+  "success": false,
+  "owned_roles_only": true,
+  "gui_verified": false,
+  "skill": 3019,
+  "owner": 1233,
+  "observer": 1234,
+  "owner_invincible_for_outgoing_ai_only": true,
+  "normal_book_learning": {
+    "book": 30003,
+    "skill": 3019,
+    "before": 1,
+    "after": 0,
+    "acknowledged_level": 0
+  },
+  "acknowledged_skills": {
+    "3019": {
+      "rune": 0,
+      "level": 0
+    },
+    "3008": {
+      "rune": 1,
+      "level": 0
+    }
+  },
+  "first_pet": 268511155,
+  "first_metadata": [
+    "4200b32701104b2400000320640000000200d1040000666361343830363636000000000000000000000000000000000000000000000000000000"
+  ],
+  "error": "Owner normal movement did not occur",
+  "traceback": "Traceback (most recent call last):\n  File \"D:\\1.05\\1.05CQYH\\CQYH\\Server\\Tools\\ClassSkillAudit\\Taoist\\probe_pet.py\", line 40, in main\n    assert c.position!=owner_start,'Owner normal movement did not occur'\n           ^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Owner normal movement did not occur\n",
+  "errors": [
+    "Game returned error 9473"
+  ]
+}

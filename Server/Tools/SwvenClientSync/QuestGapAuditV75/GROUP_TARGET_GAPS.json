@@ -1,0 +1,3427 @@
+[
+  {
+    "group": 10011,
+    "map": 145,
+    "quests": [
+      1901
+    ],
+    "client_members": [
+      3135,
+      935
+    ],
+    "native_members": [
+      {
+        "template": 3135,
+        "name": "树妖",
+        "native_group": 10011,
+        "auto_on_required_map": true,
+        "auto_maps": [
+          145
+        ]
+      },
+      {
+        "template": 935,
+        "name": "小树妖01",
+        "native_group": 10011,
+        "auto_on_required_map": true,
+        "auto_maps": [
+          145
+        ]
+      }
+    ],
+    "native_live_on_required_map": [
+      3135,
+      935
+    ],
+    "missing_templates": []
+  },
+  {
+    "group": 10009,
+    "map": 145,
+    "quests": [
+      1902
+    ],
+    "client_members": [
+      3129,
+      3130,
+      922,
+      923,
+      924,
+      958,
+      959,
+      960,
+      928,
+      929,
+      925
+    ],
+    "native_members": [
+      {
+        "template": 3129,
+        "name": "愤怒的半兽人01",
+        "native_group": 10009,
+        "auto_on_required_map": true,
+        "auto_maps": [
+          145
+        ]
+      },
+      {
+        "template": 3130,
+        "name": "疯狂的半兽人01",
+        "native_group": 10009,
+        "auto_on_required_map": true,
+        "auto_maps": [
+          145
+        ]
+      },
+      {
+        "template": 922,
+        "name": "半兽人09",
+        "native_group": 10009,
+        "auto_on_required_map": true,
+        "auto_maps": [
+          145
+        ]
+      },
+      {
+        "template": 923,
+        "name": "半兽人战士05",
+        "native_group": 10009,
+        "auto_on_required_map": true,
+        "auto_maps": [
+          145
+        ]
+      },
+      {
+        "template": 924,
+        "name": "半兽勇士04",
+        "native_group": 10009,
+        "auto_on_required_map": false,
+        "auto_maps": []
+      },
+      {
+        "template": 928,
+        "name": "半兽人巡逻兵01",
+        "native_group": 10009,
+        "auto_on_required_map": true,
+        "auto_maps": [
+          145
+        ]
+      },
+      {
+        "template": 929,
+        "name": "半兽人前锋01",
+        "native_group": 10009,
+        "auto_on_required_map": true,
+        "auto_maps": [
+          145
+        ]
+      },
+      {
+        "template": 925,
+        "name": "双头半兽人01",
+        "native_group": 10009,
+        "auto_on_required_map": false,
+        "auto_maps": []
+      }
+    ],
+    "native_live_on_required_map": [
+      3129,
+      3130,
+      922,
+      923,
+      928,
+      929
+    ],
+    "missing_templates": [
+      958,
+      959,
+      960
+    ]
+  },
+  {
+    "group": 10016,
+    "map": 147,
+    "quests": [
+      1903
+    ],
+    "client_members": [
+      962,
+      966,
+      972
+    ],
+    "native_members": [
+      {
+        "template": 962,
+        "name": "狼01",
+        "native_group": 10016,
+        "auto_on_required_map": true,
+        "auto_maps": [
+          78,
+          85,
+          147,
+          152
+        ]
+      },
+      {
+        "template": 966,
+        "name": "迅捷的恶狼",
+        "native_group": 10016,
+        "auto_on_required_map": true,
+        "auto_maps": [
+          147
+        ]
+      },
+      {
+        "template": 972,
+        "name": "多肉的狼",
+        "native_group": 10016,
+        "auto_on_required_map": true,
+        "auto_maps": [
+          147
+        ]
+      }
+    ],
+    "native_live_on_required_map": [
+      962,
+      966,
+      972
+    ],
+    "missing_templates": []
+  },
+  {
+    "group": 10006,
+    "map": 144,
+    "quests": [
+      1904
+    ],
+    "client_members": [
+      901,
+      902,
+      903,
+      3090,
+      3091,
+      3092,
+      3093,
+      904,
+      905,
+      906,
+      907,
+      908,
+      909,
+      910,
+      911,
+      912,
+      914,
+      915,
+      916,
+      917,
+      918,
+      919,
+      920,
+      3119,
+      913,
+      9307,
+      9308,
+      9309,
+      9310,
+      9311,
+      9312
+    ],
+    "native_members": [
+      {
+        "template": 901,
+        "name": "僵尸01",
+        "native_group": 10006,
+        "auto_on_required_map": true,
+        "auto_maps": [
+          144,
+          153
+        ]
+      },
+      {
+        "template": 902,
+        "name": "僵尸02",
+        "native_group": 10006,
+        "auto_on_required_map": true,
+        "auto_maps": [
+          144,
+          153,
+          154
+        ]
+      },
+      {
+        "template": 903,
+        "name": "僵尸03",
+        "native_group": 10006,
+        "auto_on_required_map": true,
+        "auto_maps": [
+          144,
+          153,
+          154
+        ]
+      },
+      {
+        "template": 3090,
+        "name": "矿工僵尸头目",
+        "native_group": 10006,
+        "auto_on_required_map": true,
+        "auto_maps": [
+          144,
+          153,
+          154
+        ]
+      },
+      {
+        "template": 3091,
+        "name": "苦力僵尸头目",
+        "native_group": 10006,
+        "auto_on_required_map": true,
+        "auto_maps": [
+          144,
+          153,
+          154
+        ]
+      },
+      {
+        "template": 3092,
+        "name": "尸变和尚头目",
+        "native_group": 10006,
+        "auto_on_required_map": false,
+        "auto_maps": [
+          153,
+          154
+        ]
+      },
+      {
+        "template": 3093,
+        "name": "尸变道士头目",
+        "native_group": 10006,
+        "auto_on_required_map": false,
+        "auto_maps": [
+          153,
+          154
+        ]
+      },
+      {
+        "template": 904,
+        "name": "僵尸04",
+        "native_group": 10006,
+        "auto_on_required_map": true,
+        "auto_maps": [
+          144,
+          153,
+          154
+        ]
+      },
+      {
+        "template": 905,
+        "name": "僵尸05",
+        "native_group": 10006,
+        "auto_on_required_map": false,
+        "auto_maps": [
+          153,
+          154
+        ]
+      },
+      {
+        "template": 906,
+        "name": "腐血僵尸1",
+        "native_group": 10006,
+        "auto_on_required_map": true,
+        "auto_maps": [
+          144
+        ]
+      },
+      {
+        "template": 907,
+        "name": "利爪僵尸1",
+        "native_group": 10006,
+        "auto_on_required_map": true,
+        "auto_maps": [
+          144
+        ]
+      },
+      {
+        "template": 908,
+        "name": "和尚僵尸42",
+        "native_group": 10006,
+        "auto_on_required_map": false,
+        "auto_maps": [
+          154
+        ]
+      },
+      {
+        "template": 909,
+        "name": "丧尸长老1",
+        "native_group": 10006,
+        "auto_on_required_map": false,
+        "auto_maps": [
+          154
+        ]
+      },
+      {
+        "template": 910,
+        "name": "丧尸道长1",
+        "native_group": 10006,
+        "auto_on_required_map": false,
+        "auto_maps": []
+      },
+      {
+        "template": 911,
+        "name": "腐面长老1",
+        "native_group": 10006,
+        "auto_on_required_map": false,
+        "auto_maps": [
+          154,
+          207
+        ]
+      },
+      {
+        "template": 912,
+        "name": "白眼道长1",
+        "native_group": 10006,
+        "auto_on_required_map": false,
+        "auto_maps": [
+          154,
+          207
+        ]
+      },
+      {
+        "template": 914,
+        "name": "嗜血僵尸",
+        "native_group": 10006,
+        "auto_on_required_map": false,
+        "auto_maps": [
+          153,
+          154
+        ]
+      },
+      {
+        "template": 915,
+        "name": "噩梦僵尸",
+        "native_group": 10006,
+        "auto_on_required_map": false,
+        "auto_maps": [
+          153,
+          154
+        ]
+      },
+      {
+        "template": 916,
+        "name": "矿工僵尸2",
+        "native_group": 10006,
+        "auto_on_required_map": false,
+        "auto_maps": []
+      },
+      {
+        "template": 917,
+        "name": "苦力僵尸2",
+        "native_group": 10006,
+        "auto_on_required_map": false,
+        "auto_maps": []
+      },
+      {
+        "template": 918,
+        "name": "断肢僵尸01",
+        "native_group": 10006,
+        "auto_on_required_map": false,
+        "auto_maps": []
+      },
+      {
+        "template": 919,
+        "name": "尸变僵尸1",
+        "native_group": 10006,
+        "auto_on_required_map": false,
+        "auto_maps": []
+      },
+      {
+        "template": 920,
+        "name": "复生僵尸1",
+        "native_group": 10006,
+        "auto_on_required_map": false,
+        "auto_maps": []
+      },
+      {
+        "template": 3119,
+        "name": "尸王殿",
+        "native_group": 10006,
+        "auto_on_required_map": false,
+        "auto_maps": []
+      },
+      {
+        "template": 913,
+        "name": "尸爆怪1",
+        "native_group": 10006,
+        "auto_on_required_map": false,
+        "auto_maps": []
+      },
+      {
+        "template": 9307,
+        "name": "僵尸10",
+        "native_group": 10006,
+        "auto_on_required_map": false,
+        "auto_maps": []
+      },
+      {
+        "template": 9308,
+        "name": "僵尸11",
+        "native_group": 10006,
+        "auto_on_required_map": false,
+        "auto_maps": []
+      },
+      {
+        "template": 9309,
+        "name": "僵尸12",
+        "native_group": 10006,
+        "auto_on_required_map": false,
+        "auto_maps": []
+      },
+      {
+        "template": 9310,
+        "name": "僵尸13",
+        "native_group": 10006,
+        "auto_on_required_map": false,
+        "auto_maps": []
+      },
+      {
+        "template": 9311,
+        "name": "僵尸14",
+        "native_group": 10006,
+        "auto_on_required_map": false,
+        "auto_maps": []
+      },
+      {
+        "template": 9312,
+        "name": "僵尸15",
+        "native_group": 10006,
+        "auto_on_required_map": false,
+        "auto_maps": []
+      }
+    ],
+    "native_live_on_required_map": [
+      901,
+      902,
+      903,
+      3090,
+      3091,
+      904,
+      906,
+      907
+    ],
+    "missing_templates": []
+  },
+  {
+    "group": 10103,
+    "map": 123,
+    "quests": [
+      1938
+    ],
+    "client_members": [
+      2700,
+      2701,
+      2702,
+      2703,
+      2704,
+      2705,
+      2707,
+      2716
+    ],
+    "native_members": [
+      {
+        "template": 2700,
+        "name": "石原兽人01",
+        "native_group": 0,
+        "auto_on_required_map": true,
+        "auto_maps": [
+          123,
+          124
+        ]
+      },
+      {
+        "template": 2701,
+        "name": "石原兽人02",
+        "native_group": 0,
+        "auto_on_required_map": true,
+        "auto_maps": [
+          123
+        ]
+      },
+      {
+        "template": 2702,
+        "name": "兽人厨师",
+        "native_group": 0,
+        "auto_on_required_map": true,
+        "auto_maps": [
+          123,
+          124
+        ]
+      },
+      {
+        "template": 2703,
+        "name": "兽人矿工",
+        "native_group": 0,
+        "auto_on_required_map": true,
+        "auto_maps": [
+          123
+        ]
+      },
+      {
+        "template": 2704,
+        "name": "荒漠座狼",
+        "native_group": 0,
+        "auto_on_required_map": true,
+        "auto_maps": [
+          123
+        ]
+      },
+      {
+        "template": 2705,
+        "name": "兽人狂战",
+        "native_group": 0,
+        "auto_on_required_map": true,
+        "auto_maps": [
+          123,
+          124
+        ]
+      },
+      {
+        "template": 2707,
+        "name": "兽人祭祀",
+        "native_group": 0,
+        "auto_on_required_map": true,
+        "auto_maps": [
+          123
+        ]
+      },
+      {
+        "template": 2716,
+        "name": "兽人狼骑兵",
+        "native_group": 0,
+        "auto_on_required_map": true,
+        "auto_maps": [
+          123
+        ]
+      }
+    ],
+    "native_live_on_required_map": [
+      2700,
+      2701,
+      2702,
+      2703,
+      2704,
+      2705,
+      2707,
+      2716
+    ],
+    "missing_templates": []
+  },
+  {
+    "group": 10072,
+    "map": 195,
+    "quests": [
+      1949
+    ],
+    "client_members": [
+      1098,
+      1113,
+      1119
+    ],
+    "native_members": [
+      {
+        "template": 1098,
+        "name": "血巨人01",
+        "native_group": 10072,
+        "auto_on_required_map": true,
+        "auto_maps": [
+          195,
+          196,
+          197,
+          198,
+          199
+        ]
+      },
+      {
+        "template": 1113,
+        "name": "血僵尸01",
+        "native_group": 10072,
+        "auto_on_required_map": true,
+        "auto_maps": [
+          195,
+          196,
+          197,
+          198,
+          199
+        ]
+      },
+      {
+        "template": 1119,
+        "name": "血巨人99",
+        "native_group": 10072,
+        "auto_on_required_map": true,
+        "auto_maps": [
+          195,
+          196,
+          197
+        ]
+      }
+    ],
+    "native_live_on_required_map": [
+      1098,
+      1113,
+      1119
+    ],
+    "missing_templates": []
+  },
+  {
+    "group": 10084,
+    "map": 231,
+    "quests": [
+      1950
+    ],
+    "client_members": [
+      1131,
+      1132,
+      1133,
+      1134,
+      1135,
+      1155,
+      1156,
+      1158
+    ],
+    "native_members": [
+      {
+        "template": 1131,
+        "name": "魔龙邪眼01",
+        "native_group": 0,
+        "auto_on_required_map": false,
+        "auto_maps": [
+          232,
+          233,
+          234,
+          235,
+          236,
+          237,
+          238,
+          239
+        ]
+      },
+      {
+        "template": 1132,
+        "name": "魔龙邪眼02",
+        "native_group": 0,
+        "auto_on_required_map": false,
+        "auto_maps": [
+          232,
+          233,
+          234,
+          235,
+          236,
+          237,
+          238,
+          239
+        ]
+      },
+      {
+        "template": 1133,
+        "name": "魔龙刺蛙01",
+        "native_group": 0,
+        "auto_on_required_map": false,
+        "auto_maps": [
+          232,
+          233,
+          234,
+          237,
+          238,
+          239
+        ]
+      },
+      {
+        "template": 1134,
+        "name": "魔龙刺蛙02",
+        "native_group": 0,
+        "auto_on_required_map": false,
+        "auto_maps": [
+          232,
+          233,
+          234,
+          237,
+          238,
+          239
+        ]
+      },
+      {
+        "template": 1135,
+        "name": "魔龙血蛙01",
+        "native_group": 0,
+        "auto_on_required_map": true,
+        "auto_maps": [
+          231,
+          235,
+          236
+        ]
+      },
+      {
+        "template": 1155,
+        "name": "蚀骨刺蛙",
+        "native_group": 10084,
+        "auto_on_required_map": false,
+        "auto_maps": [
+          232
+        ]
+      },
+      {
+        "template": 1156,
+        "name": "诅咒刺蛙",
+        "native_group": 10084,
+        "auto_on_required_map": false,
+        "auto_maps": [
+          233
+        ]
+      },
+      {
+        "template": 1158,
+        "name": "魔龙邪眼03",
+        "native_group": 10084,
+        "auto_on_required_map": false,
+        "auto_maps": [
+          238
+        ]
+      }
+    ],
+    "native_live_on_required_map": [
+      1135
+    ],
+    "missing_templates": []
+  },
+  {
+    "group": 10079,
+    "map": 231,
+    "quests": [
+      1951,
+      10000313
+    ],
+    "client_members": [
+      1137,
+      1138,
+      1139,
+      1142,
+      1149,
+      1150,
+      1151,
+      1157
+    ],
+    "native_members": [
+      {
+        "template": 1137,
+        "name": "魔龙刀兵01",
+        "native_group": 0,
+        "auto_on_required_map": false,
+        "auto_maps": [
+          232,
+          233,
+          234,
+          235,
+          236,
+          237,
+          238,
+          239,
+          240,
+          241,
+          242,
+          243,
+          244,
+          245
+        ]
+      },
+      {
+        "template": 1138,
+        "name": "魔龙射手01",
+        "native_group": 0,
+        "auto_on_required_map": true,
+        "auto_maps": [
+          231,
+          232,
+          233,
+          234,
+          235,
+          237,
+          238,
+          239,
+          240,
+          241,
+          242,
+          243,
+          244,
+          245
+        ]
+      },
+      {
+        "template": 1139,
+        "name": "魔龙破甲兵01",
+        "native_group": 0,
+        "auto_on_required_map": true,
+        "auto_maps": [
+          231,
+          232,
+          233,
+          234,
+          235,
+          236,
+          237,
+          238,
+          239,
+          240,
+          241,
+          242,
+          243,
+          244
+        ]
+      },
+      {
+        "template": 1142,
+        "name": "魔龙鬼射01",
+        "native_group": 0,
+        "auto_on_required_map": false,
+        "auto_maps": [
+          244
+        ]
+      },
+      {
+        "template": 1149,
+        "name": "魔龙刀兵02",
+        "native_group": 0,
+        "auto_on_required_map": true,
+        "auto_maps": [
+          231,
+          232,
+          233,
+          234,
+          235,
+          236,
+          237,
+          238,
+          239,
+          240,
+          241,
+          242,
+          243,
+          244
+        ]
+      },
+      {
+        "template": 1150,
+        "name": "魔龙射手02",
+        "native_group": 0,
+        "auto_on_required_map": true,
+        "auto_maps": [
+          231,
+          232,
+          233,
+          234,
+          235,
+          236,
+          237,
+          238,
+          239,
+          240,
+          241,
+          242,
+          243,
+          244
+        ]
+      },
+      {
+        "template": 1151,
+        "name": "魔龙破甲兵02",
+        "native_group": 0,
+        "auto_on_required_map": true,
+        "auto_maps": [
+          231,
+          232,
+          233,
+          234,
+          235,
+          236,
+          237,
+          238,
+          239,
+          240,
+          241,
+          242,
+          243,
+          244
+        ]
+      },
+      {
+        "template": 1157,
+        "name": "魔龙先锋",
+        "native_group": 10079,
+        "auto_on_required_map": false,
+        "auto_maps": [
+          241
+        ]
+      }
+    ],
+    "native_live_on_required_map": [
+      1138,
+      1139,
+      1149,
+      1150,
+      1151
+    ],
+    "missing_templates": []
+  },
+  {
+    "group": 10085,
+    "map": 51,
+    "quests": [
+      1952,
+      2028
+    ],
+    "client_members": [
+      301,
+      302,
+      303,
+      305
+    ],
+    "native_members": [
+      {
+        "template": 301,
+        "name": "骷髅刀斧手",
+        "native_group": 0,
+        "auto_on_required_map": false,
+        "auto_maps": [
+          52,
+          53,
+          54,
+          55
+        ]
+      },
+      {
+        "template": 302,
+        "name": "骷髅长枪兵",
+        "native_group": 0,
+        "auto_on_required_map": true,
+        "auto_maps": [
+          50,
+          51,
+          52,
+          53,
+          54,
+          55
+        ]
+      },
+      {
+        "template": 303,
+        "name": "骷髅弓箭手",
+        "native_group": 0,
+        "auto_on_required_map": false,
+        "auto_maps": [
+          53,
+          54,
+          55
+        ]
+      },
+      {
+        "template": 305,
+        "name": "骷髅锤兵",
+        "native_group": 0,
+        "auto_on_required_map": false,
+        "auto_maps": [
+          52,
+          53,
+          54,
+          55
+        ]
+      }
+    ],
+    "native_live_on_required_map": [
+      302
+    ],
+    "missing_templates": []
+  },
+  {
+    "group": 10087,
+    "map": 51,
+    "quests": [
+      1953
+    ],
+    "client_members": [
+      308,
+      309
+    ],
+    "native_members": [
+      {
+        "template": 308,
+        "name": "恶灵僵尸",
+        "native_group": 0,
+        "auto_on_required_map": true,
+        "auto_maps": [
+          50,
+          51,
+          56,
+          57,
+          58
+        ]
+      },
+      {
+        "template": 309,
+        "name": "恶灵尸王",
+        "native_group": 0,
+        "auto_on_required_map": true,
+        "auto_maps": [
+          50,
+          51,
+          56,
+          57,
+          58
+        ]
+      }
+    ],
+    "native_live_on_required_map": [
+      308,
+      309
+    ],
+    "missing_templates": []
+  },
+  {
+    "group": 10089,
+    "map": 60,
+    "quests": [
+      1954,
+      2028
+    ],
+    "client_members": [
+      321,
+      322,
+      323,
+      324,
+      325,
+      326,
+      327,
+      328
+    ],
+    "native_members": [
+      {
+        "template": 321,
+        "name": "牛魔战士",
+        "native_group": 0,
+        "auto_on_required_map": true,
+        "auto_maps": [
+          60,
+          61,
+          62,
+          63,
+          64
+        ]
+      },
+      {
+        "template": 322,
+        "name": "牛头魔",
+        "native_group": 0,
+        "auto_on_required_map": true,
+        "auto_maps": [
+          60,
+          61,
+          62
+        ]
+      },
+      {
+        "template": 323,
+        "name": "牛魔侍卫",
+        "native_group": 0,
+        "auto_on_required_map": false,
+        "auto_maps": [
+          61,
+          62,
+          63,
+          64,
+          65,
+          66
+        ]
+      },
+      {
+        "template": 324,
+        "name": "牛魔祭司",
+        "native_group": 0,
+        "auto_on_required_map": false,
+        "auto_maps": [
+          65
+        ]
+      },
+      {
+        "template": 325,
+        "name": "牛魔法师",
+        "native_group": 0,
+        "auto_on_required_map": false,
+        "auto_maps": [
+          62,
+          63,
+          64,
+          65,
+          66
+        ]
+      },
+      {
+        "template": 326,
+        "name": "牛魔将军",
+        "native_group": 0,
+        "auto_on_required_map": false,
+        "auto_maps": [
+          63,
+          64,
+          65,
+          66
+        ]
+      },
+      {
+        "template": 327,
+        "name": "牛魔斗士",
+        "native_group": 0,
+        "auto_on_required_map": true,
+        "auto_maps": [
+          60,
+          61,
+          62,
+          63,
+          64,
+          65
+        ]
+      },
+      {
+        "template": 328,
+        "name": "牛魔法师王",
+        "native_group": 0,
+        "auto_on_required_map": false,
+        "auto_maps": []
+      }
+    ],
+    "native_live_on_required_map": [
+      321,
+      322,
+      327
+    ],
+    "missing_templates": []
+  },
+  {
+    "group": 10021,
+    "map": 149,
+    "quests": [
+      1965,
+      1971,
+      10000045,
+      10000065,
+      10000301
+    ],
+    "client_members": [
+      2176,
+      2177,
+      1034,
+      1038,
+      1039,
+      1044,
+      3247,
+      3252,
+      1032,
+      1033,
+      1036,
+      1037,
+      1041,
+      1042,
+      1043,
+      3244,
+      3245,
+      3246
+    ],
+    "native_members": [
+      {
+        "template": 2176,
+        "name": "红野猪99",
+        "native_group": 10021,
+        "auto_on_required_map": true,
+        "auto_maps": [
+          149,
+          159,
+          160,
+          161,
+          162,
+          163,
+          164
+        ]
+      },
+      {
+        "template": 2177,
+        "name": "黑野猪99",
+        "native_group": 10021,
+        "auto_on_required_map": true,
+        "auto_maps": [
+          149,
+          159,
+          160,
+          161,
+          162,
+          163,
+          164
+        ]
+      },
+      {
+        "template": 1034,
+        "name": "白野猪01",
+        "native_group": 10021,
+        "auto_on_required_map": false,
+        "auto_maps": []
+      },
+      {
+        "template": 1038,
+        "name": "白野猪头目01",
+        "native_group": 10021,
+        "auto_on_required_map": false,
+        "auto_maps": []
+      },
+      {
+        "template": 1039,
+        "name": "小型黑野猪04",
+        "native_group": 10021,
+        "auto_on_required_map": false,
+        "auto_maps": [
+          162
+        ]
+      },
+      {
+        "template": 1044,
+        "name": "凶戾白野猪",
+        "native_group": 10021,
+        "auto_on_required_map": false,
+        "auto_maps": [
+          162
+        ]
+      },
+      {
+        "template": 3247,
+        "name": "招财金猪",
+        "native_group": 10021,
+        "auto_on_required_map": false,
+        "auto_maps": []
+      },
+      {
+        "template": 1032,
+        "name": "红野猪02",
+        "native_group": 10021,
+        "auto_on_required_map": true,
+        "auto_maps": [
+          149,
+          159,
+          160,
+          161,
+          162,
+          163,
+          164
+        ]
+      },
+      {
+        "template": 1033,
+        "name": "黑野猪03",
+        "native_group": 10021,
+        "auto_on_required_map": true,
+        "auto_maps": [
+          149,
+          159,
+          160,
+          161,
+          162,
+          163,
+          164
+        ]
+      },
+      {
+        "template": 1036,
+        "name": "红野猪头目01",
+        "native_group": 10021,
+        "auto_on_required_map": true,
+        "auto_maps": [
+          149,
+          159,
+          160,
+          161,
+          162,
+          163
+        ]
+      },
+      {
+        "template": 1037,
+        "name": "黑野猪头目01",
+        "native_group": 10021,
+        "auto_on_required_map": true,
+        "auto_maps": [
+          149,
+          159,
+          160,
+          161,
+          162,
+          163
+        ]
+      },
+      {
+        "template": 1041,
+        "name": "硬甲黑野猪",
+        "native_group": 10021,
+        "auto_on_required_map": true,
+        "auto_maps": [
+          149
+        ]
+      },
+      {
+        "template": 1042,
+        "name": "巨力红野猪",
+        "native_group": 10021,
+        "auto_on_required_map": false,
+        "auto_maps": [
+          159
+        ]
+      },
+      {
+        "template": 1043,
+        "name": "血棘红野猪",
+        "native_group": 10021,
+        "auto_on_required_map": false,
+        "auto_maps": [
+          159
+        ]
+      },
+      {
+        "template": 3244,
+        "name": "虹魔猪探03",
+        "native_group": 10021,
+        "auto_on_required_map": false,
+        "auto_maps": [
+          159
+        ]
+      },
+      {
+        "template": 3245,
+        "name": "猪妖教众03",
+        "native_group": 10021,
+        "auto_on_required_map": false,
+        "auto_maps": [
+          160
+        ]
+      },
+      {
+        "template": 3246,
+        "name": "虹魔勇士03",
+        "native_group": 10021,
+        "auto_on_required_map": false,
+        "auto_maps": [
+          161
+        ]
+      }
+    ],
+    "native_live_on_required_map": [
+      2176,
+      2177,
+      1032,
+      1033,
+      1036,
+      1037,
+      1041
+    ],
+    "missing_templates": [
+      3252
+    ]
+  },
+  {
+    "group": 10067,
+    "map": 223,
+    "quests": [
+      1976,
+      10000048,
+      10000113,
+      10000146,
+      10000188,
+      10000214,
+      10000305,
+      10000401
+    ],
+    "client_members": [
+      2058,
+      2059,
+      2062,
+      2110,
+      2111,
+      2112,
+      2174
+    ],
+    "native_members": [
+      {
+        "template": 2110,
+        "name": "僵尸海盗",
+        "native_group": 10067,
+        "auto_on_required_map": true,
+        "auto_maps": [
+          223
+        ]
+      },
+      {
+        "template": 2111,
+        "name": "僵尸剑客",
+        "native_group": 10067,
+        "auto_on_required_map": true,
+        "auto_maps": [
+          223
+        ]
+      },
+      {
+        "template": 2112,
+        "name": "僵尸掷矛手",
+        "native_group": 10067,
+        "auto_on_required_map": true,
+        "auto_maps": [
+          223
+        ]
+      },
+      {
+        "template": 2174,
+        "name": "僵尸锤兵",
+        "native_group": 10067,
+        "auto_on_required_map": true,
+        "auto_maps": [
+          223
+        ]
+      }
+    ],
+    "native_live_on_required_map": [
+      2110,
+      2111,
+      2112,
+      2174
+    ],
+    "missing_templates": [
+      2058,
+      2059,
+      2062
+    ]
+  },
+  {
+    "group": 10066,
+    "map": 224,
+    "quests": [
+      1977,
+      10000084,
+      10000114,
+      10000201,
+      10000216,
+      10000307,
+      10000402
+    ],
+    "client_members": [
+      2060,
+      2061,
+      2063,
+      2068,
+      2105,
+      2116,
+      2191
+    ],
+    "native_members": [
+      {
+        "template": 2105,
+        "name": "尖刺鱼人",
+        "native_group": 10066,
+        "auto_on_required_map": true,
+        "auto_maps": [
+          224
+        ]
+      },
+      {
+        "template": 2116,
+        "name": "鱼人死士",
+        "native_group": 10066,
+        "auto_on_required_map": true,
+        "auto_maps": [
+          224
+        ]
+      },
+      {
+        "template": 2191,
+        "name": "双刀鱼人02",
+        "native_group": 10066,
+        "auto_on_required_map": true,
+        "auto_maps": [
+          224
+        ]
+      }
+    ],
+    "native_live_on_required_map": [
+      2105,
+      2116,
+      2191
+    ],
+    "missing_templates": [
+      2060,
+      2061,
+      2063,
+      2068
+    ]
+  },
+  {
+    "group": 10084,
+    "map": 232,
+    "quests": [
+      1980,
+      10000312
+    ],
+    "client_members": [
+      1131,
+      1132,
+      1133,
+      1134,
+      1135,
+      1155,
+      1156,
+      1158
+    ],
+    "native_members": [
+      {
+        "template": 1131,
+        "name": "魔龙邪眼01",
+        "native_group": 0,
+        "auto_on_required_map": true,
+        "auto_maps": [
+          232,
+          233,
+          234,
+          235,
+          236,
+          237,
+          238,
+          239
+        ]
+      },
+      {
+        "template": 1132,
+        "name": "魔龙邪眼02",
+        "native_group": 0,
+        "auto_on_required_map": true,
+        "auto_maps": [
+          232,
+          233,
+          234,
+          235,
+          236,
+          237,
+          238,
+          239
+        ]
+      },
+      {
+        "template": 1133,
+        "name": "魔龙刺蛙01",
+        "native_group": 0,
+        "auto_on_required_map": true,
+        "auto_maps": [
+          232,
+          233,
+          234,
+          237,
+          238,
+          239
+        ]
+      },
+      {
+        "template": 1134,
+        "name": "魔龙刺蛙02",
+        "native_group": 0,
+        "auto_on_required_map": true,
+        "auto_maps": [
+          232,
+          233,
+          234,
+          237,
+          238,
+          239
+        ]
+      },
+      {
+        "template": 1135,
+        "name": "魔龙血蛙01",
+        "native_group": 0,
+        "auto_on_required_map": false,
+        "auto_maps": [
+          231,
+          235,
+          236
+        ]
+      },
+      {
+        "template": 1155,
+        "name": "蚀骨刺蛙",
+        "native_group": 10084,
+        "auto_on_required_map": true,
+        "auto_maps": [
+          232
+        ]
+      },
+      {
+        "template": 1156,
+        "name": "诅咒刺蛙",
+        "native_group": 10084,
+        "auto_on_required_map": false,
+        "auto_maps": [
+          233
+        ]
+      },
+      {
+        "template": 1158,
+        "name": "魔龙邪眼03",
+        "native_group": 10084,
+        "auto_on_required_map": false,
+        "auto_maps": [
+          238
+        ]
+      }
+    ],
+    "native_live_on_required_map": [
+      1131,
+      1132,
+      1133,
+      1134,
+      1155
+    ],
+    "missing_templates": []
+  },
+  {
+    "group": 10087,
+    "map": 56,
+    "quests": [
+      2028
+    ],
+    "client_members": [
+      308,
+      309
+    ],
+    "native_members": [
+      {
+        "template": 308,
+        "name": "恶灵僵尸",
+        "native_group": 0,
+        "auto_on_required_map": true,
+        "auto_maps": [
+          50,
+          51,
+          56,
+          57,
+          58
+        ]
+      },
+      {
+        "template": 309,
+        "name": "恶灵尸王",
+        "native_group": 0,
+        "auto_on_required_map": true,
+        "auto_maps": [
+          50,
+          51,
+          56,
+          57,
+          58
+        ]
+      }
+    ],
+    "native_live_on_required_map": [
+      308,
+      309
+    ],
+    "missing_templates": []
+  },
+  {
+    "group": 1301,
+    "map": 0,
+    "quests": [
+      10000054,
+      10000058,
+      10000062,
+      10000088,
+      10000174,
+      10000192
+    ],
+    "client_members": [
+      1302,
+      1303,
+      1304,
+      1305,
+      1306,
+      1307,
+      1310,
+      1311,
+      1300,
+      1301
+    ],
+    "native_members": [],
+    "native_live_on_required_map": [],
+    "missing_templates": [
+      1302,
+      1303,
+      1304,
+      1305,
+      1306,
+      1307,
+      1310,
+      1311,
+      1300,
+      1301
+    ]
+  },
+  {
+    "group": 10097,
+    "map": 87,
+    "quests": [
+      10000076
+    ],
+    "client_members": [
+      5639,
+      5640,
+      2303,
+      2306,
+      2307
+    ],
+    "native_members": [
+      {
+        "template": 5639,
+        "name": "稻草人22",
+        "native_group": 0,
+        "auto_on_required_map": true,
+        "auto_maps": [
+          87
+        ]
+      },
+      {
+        "template": 5640,
+        "name": "鹿22",
+        "native_group": 0,
+        "auto_on_required_map": true,
+        "auto_maps": [
+          87
+        ]
+      },
+      {
+        "template": 2303,
+        "name": "未知祭祀",
+        "native_group": 0,
+        "auto_on_required_map": true,
+        "auto_maps": [
+          87
+        ]
+      },
+      {
+        "template": 2306,
+        "name": "未知将领",
+        "native_group": 0,
+        "auto_on_required_map": true,
+        "auto_maps": [
+          87
+        ]
+      },
+      {
+        "template": 2307,
+        "name": "沙尘魔",
+        "native_group": 0,
+        "auto_on_required_map": true,
+        "auto_maps": [
+          87
+        ]
+      }
+    ],
+    "native_live_on_required_map": [
+      5639,
+      5640,
+      2303,
+      2306,
+      2307
+    ],
+    "missing_templates": []
+  },
+  {
+    "group": 10060,
+    "map": 168,
+    "quests": [
+      10000112,
+      10000212
+    ],
+    "client_members": [
+      2178,
+      2179,
+      2180,
+      1072,
+      1073,
+      1074,
+      1080,
+      1081,
+      1082,
+      1083,
+      1084,
+      1085,
+      3309,
+      3310,
+      3311
+    ],
+    "native_members": [
+      {
+        "template": 2178,
+        "name": "祖玛卫士99",
+        "native_group": 10060,
+        "auto_on_required_map": false,
+        "auto_maps": [
+          169
+        ]
+      },
+      {
+        "template": 2179,
+        "name": "祖玛雕像99",
+        "native_group": 10060,
+        "auto_on_required_map": false,
+        "auto_maps": [
+          170,
+          172
+        ]
+      },
+      {
+        "template": 2180,
+        "name": "祖玛弓箭手99",
+        "native_group": 10060,
+        "auto_on_required_map": true,
+        "auto_maps": [
+          168
+        ]
+      },
+      {
+        "template": 1072,
+        "name": "祖玛卫士01",
+        "native_group": 10060,
+        "auto_on_required_map": true,
+        "auto_maps": [
+          168,
+          169,
+          170,
+          171,
+          172,
+          173
+        ]
+      },
+      {
+        "template": 1073,
+        "name": "祖玛雕像01",
+        "native_group": 10060,
+        "auto_on_required_map": true,
+        "auto_maps": [
+          168,
+          169,
+          170,
+          171,
+          172,
+          173
+        ]
+      },
+      {
+        "template": 1074,
+        "name": "祖玛弓箭手01",
+        "native_group": 10060,
+        "auto_on_required_map": true,
+        "auto_maps": [
+          168,
+          169,
+          170,
+          171,
+          172,
+          173
+        ]
+      },
+      {
+        "template": 1080,
+        "name": "重弩兵卫",
+        "native_group": 10060,
+        "auto_on_required_map": true,
+        "auto_maps": [
+          168
+        ]
+      },
+      {
+        "template": 1081,
+        "name": "石锤战士",
+        "native_group": 10060,
+        "auto_on_required_map": true,
+        "auto_maps": [
+          168
+        ]
+      },
+      {
+        "template": 1082,
+        "name": "祖玛魔教徒",
+        "native_group": 10060,
+        "auto_on_required_map": false,
+        "auto_maps": [
+          170
+        ]
+      },
+      {
+        "template": 1083,
+        "name": "祖玛卫士头目02",
+        "native_group": 10060,
+        "auto_on_required_map": false,
+        "auto_maps": [
+          172,
+          173
+        ]
+      },
+      {
+        "template": 1084,
+        "name": "祖玛弓箭手头目02",
+        "native_group": 10060,
+        "auto_on_required_map": false,
+        "auto_maps": [
+          172,
+          173
+        ]
+      },
+      {
+        "template": 1085,
+        "name": "祖玛雕像头目02",
+        "native_group": 10060,
+        "auto_on_required_map": false,
+        "auto_maps": [
+          172,
+          173
+        ]
+      },
+      {
+        "template": 3309,
+        "name": "凶暴弓卫",
+        "native_group": 10060,
+        "auto_on_required_map": true,
+        "auto_maps": [
+          168
+        ]
+      },
+      {
+        "template": 3310,
+        "name": "魔锤守卫",
+        "native_group": 10060,
+        "auto_on_required_map": false,
+        "auto_maps": [
+          169
+        ]
+      },
+      {
+        "template": 3311,
+        "name": "石身守卫",
+        "native_group": 10060,
+        "auto_on_required_map": false,
+        "auto_maps": [
+          170
+        ]
+      }
+    ],
+    "native_live_on_required_map": [
+      2180,
+      1072,
+      1073,
+      1074,
+      1080,
+      1081,
+      3309
+    ],
+    "missing_templates": []
+  },
+  {
+    "group": 10058,
+    "map": 225,
+    "quests": [
+      10000115,
+      10000116,
+      10000218,
+      10000316,
+      10000317
+    ],
+    "client_members": [
+      2051,
+      2052,
+      2053,
+      2054,
+      2107,
+      2108,
+      2109
+    ],
+    "native_members": [
+      {
+        "template": 2107,
+        "name": "海妖战士",
+        "native_group": 10058,
+        "auto_on_required_map": true,
+        "auto_maps": [
+          225
+        ]
+      },
+      {
+        "template": 2108,
+        "name": "海妖弓手",
+        "native_group": 10058,
+        "auto_on_required_map": true,
+        "auto_maps": [
+          225
+        ]
+      },
+      {
+        "template": 2109,
+        "name": "海妖法师",
+        "native_group": 10058,
+        "auto_on_required_map": true,
+        "auto_maps": [
+          225
+        ]
+      }
+    ],
+    "native_live_on_required_map": [
+      2107,
+      2108,
+      2109
+    ],
+    "missing_templates": [
+      2051,
+      2052,
+      2053,
+      2054
+    ]
+  },
+  {
+    "group": 10116,
+    "map": 103,
+    "quests": [
+      10000147,
+      10000184,
+      10000193
+    ],
+    "client_members": [
+      2400,
+      2401,
+      2402,
+      2404
+    ],
+    "native_members": [
+      {
+        "template": 2400,
+        "name": "骷髅锤兵10",
+        "native_group": 0,
+        "auto_on_required_map": true,
+        "auto_maps": [
+          103,
+          256
+        ]
+      },
+      {
+        "template": 2401,
+        "name": "骷髅长枪兵10",
+        "native_group": 0,
+        "auto_on_required_map": true,
+        "auto_maps": [
+          103,
+          256
+        ]
+      },
+      {
+        "template": 2402,
+        "name": "骷髅刀斧手10",
+        "native_group": 0,
+        "auto_on_required_map": true,
+        "auto_maps": [
+          103,
+          256
+        ]
+      },
+      {
+        "template": 2404,
+        "name": "恶灵僵尸10",
+        "native_group": 0,
+        "auto_on_required_map": true,
+        "auto_maps": [
+          103,
+          256
+        ]
+      }
+    ],
+    "native_live_on_required_map": [
+      2400,
+      2401,
+      2402,
+      2404
+    ],
+    "missing_templates": []
+  },
+  {
+    "group": 10117,
+    "map": 72,
+    "quests": [
+      10000148,
+      10000149
+    ],
+    "client_members": [
+      2196,
+      2198,
+      2195,
+      2200
+    ],
+    "native_members": [
+      {
+        "template": 2196,
+        "name": "黄蜂巢穴01",
+        "native_group": 0,
+        "auto_on_required_map": true,
+        "auto_maps": [
+          72
+        ]
+      },
+      {
+        "template": 2198,
+        "name": "钻地虫01",
+        "native_group": 0,
+        "auto_on_required_map": true,
+        "auto_maps": [
+          72
+        ]
+      },
+      {
+        "template": 2195,
+        "name": "圣甲虫01",
+        "native_group": 0,
+        "auto_on_required_map": true,
+        "auto_maps": [
+          72
+        ]
+      },
+      {
+        "template": 2200,
+        "name": "黄蜂02",
+        "native_group": 0,
+        "auto_on_required_map": true,
+        "auto_maps": [
+          72
+        ]
+      }
+    ],
+    "native_live_on_required_map": [
+      2196,
+      2198,
+      2195,
+      2200
+    ],
+    "missing_templates": []
+  },
+  {
+    "group": 10113,
+    "map": 11,
+    "quests": [
+      10000151
+    ],
+    "client_members": [
+      3428,
+      3429,
+      3430,
+      3431,
+      3401,
+      3402,
+      3400,
+      3403,
+      3404,
+      3407,
+      3408,
+      3409,
+      3410,
+      3413,
+      3414,
+      3415,
+      3416,
+      3417
+    ],
+    "native_members": [
+      {
+        "template": 3428,
+        "name": "Half-Orc 3428",
+        "native_group": 10113,
+        "auto_on_required_map": false,
+        "auto_maps": [
+          14
+        ]
+      },
+      {
+        "template": 3429,
+        "name": "Half-Orc 3429",
+        "native_group": 10113,
+        "auto_on_required_map": false,
+        "auto_maps": [
+          14
+        ]
+      },
+      {
+        "template": 3430,
+        "name": "Half-Orc Brave 3430",
+        "native_group": 10113,
+        "auto_on_required_map": false,
+        "auto_maps": [
+          14
+        ]
+      },
+      {
+        "template": 3431,
+        "name": "Half-Orc Berserker 3431",
+        "native_group": 10113,
+        "auto_on_required_map": false,
+        "auto_maps": [
+          14
+        ]
+      },
+      {
+        "template": 3401,
+        "name": "蜈蚣10",
+        "native_group": 0,
+        "auto_on_required_map": true,
+        "auto_maps": [
+          11
+        ]
+      },
+      {
+        "template": 3402,
+        "name": "巨型蠕虫10",
+        "native_group": 0,
+        "auto_on_required_map": true,
+        "auto_maps": [
+          11
+        ]
+      },
+      {
+        "template": 3403,
+        "name": "钳虫10",
+        "native_group": 0,
+        "auto_on_required_map": true,
+        "auto_maps": [
+          11
+        ]
+      },
+      {
+        "template": 3404,
+        "name": "跳跳蜂10",
+        "native_group": 0,
+        "auto_on_required_map": true,
+        "auto_maps": [
+          11
+        ]
+      },
+      {
+        "template": 3407,
+        "name": "恶蛆10",
+        "native_group": 0,
+        "auto_on_required_map": false,
+        "auto_maps": [
+          12
+        ]
+      },
+      {
+        "template": 3408,
+        "name": "红野猪10",
+        "native_group": 0,
+        "auto_on_required_map": false,
+        "auto_maps": [
+          12
+        ]
+      },
+      {
+        "template": 3409,
+        "name": "黑野猪10",
+        "native_group": 0,
+        "auto_on_required_map": false,
+        "auto_maps": [
+          12
+        ]
+      },
+      {
+        "template": 3410,
+        "name": "楔蛾06",
+        "native_group": 0,
+        "auto_on_required_map": false,
+        "auto_maps": [
+          12
+        ]
+      },
+      {
+        "template": 3414,
+        "name": "祖玛卫士34",
+        "native_group": 0,
+        "auto_on_required_map": false,
+        "auto_maps": [
+          13
+        ]
+      },
+      {
+        "template": 3415,
+        "name": "祖玛雕像34",
+        "native_group": 0,
+        "auto_on_required_map": false,
+        "auto_maps": [
+          13
+        ]
+      },
+      {
+        "template": 3416,
+        "name": "祖玛弓箭手34",
+        "native_group": 0,
+        "auto_on_required_map": false,
+        "auto_maps": [
+          13
+        ]
+      },
+      {
+        "template": 3417,
+        "name": "楔蛾34",
+        "native_group": 0,
+        "auto_on_required_map": false,
+        "auto_maps": [
+          13
+        ]
+      }
+    ],
+    "native_live_on_required_map": [
+      3401,
+      3402,
+      3403,
+      3404
+    ],
+    "missing_templates": [
+      3400,
+      3413
+    ]
+  },
+  {
+    "group": 10114,
+    "map": 11,
+    "quests": [
+      10000152
+    ],
+    "client_members": [
+      3411,
+      3421,
+      3432,
+      3433,
+      3405,
+      3418,
+      3420,
+      3422
+    ],
+    "native_members": [],
+    "native_live_on_required_map": [],
+    "missing_templates": [
+      3411,
+      3421,
+      3432,
+      3433,
+      3405,
+      3418,
+      3420,
+      3422
+    ]
+  },
+  {
+    "group": 10115,
+    "map": 11,
+    "quests": [
+      10000153
+    ],
+    "client_members": [
+      3412,
+      3419,
+      3406
+    ],
+    "native_members": [],
+    "native_live_on_required_map": [],
+    "missing_templates": [
+      3412,
+      3419,
+      3406
+    ]
+  },
+  {
+    "group": 10121,
+    "map": 113,
+    "quests": [
+      10000162
+    ],
+    "client_members": [
+      2531,
+      2533,
+      2573,
+      2574,
+      2575
+    ],
+    "native_members": [
+      {
+        "template": 2531,
+        "name": "白霜战士",
+        "native_group": 10121,
+        "auto_on_required_map": true,
+        "auto_maps": [
+          113
+        ]
+      },
+      {
+        "template": 2533,
+        "name": "白霜蛮战",
+        "native_group": 10121,
+        "auto_on_required_map": true,
+        "auto_maps": [
+          113,
+          115
+        ]
+      },
+      {
+        "template": 2573,
+        "name": "Surviving Warrior 2573",
+        "native_group": 10121,
+        "auto_on_required_map": false,
+        "auto_maps": [
+          116
+        ]
+      },
+      {
+        "template": 2574,
+        "name": "Surviving Vanguard 2574",
+        "native_group": 10121,
+        "auto_on_required_map": false,
+        "auto_maps": [
+          116
+        ]
+      },
+      {
+        "template": 2575,
+        "name": "Dragonfire Warrior 2575",
+        "native_group": 10121,
+        "auto_on_required_map": false,
+        "auto_maps": [
+          117,
+          118
+        ]
+      }
+    ],
+    "native_live_on_required_map": [
+      2531,
+      2533
+    ],
+    "missing_templates": []
+  },
+  {
+    "group": 10151,
+    "map": 80,
+    "quests": [
+      10000186
+    ],
+    "client_members": [
+      2382,
+      2383,
+      2388,
+      2390,
+      2393,
+      2394,
+      2395,
+      2371,
+      2372,
+      2373,
+      2374,
+      2375,
+      2376,
+      2377,
+      2378,
+      2379,
+      2380,
+      2381,
+      2384,
+      2385,
+      2386,
+      2387,
+      2389,
+      2391,
+      2392,
+      2396,
+      2397,
+      2398,
+      2399,
+      2495,
+      2496,
+      2497
+    ],
+    "native_members": [],
+    "native_live_on_required_map": [],
+    "missing_templates": [
+      2382,
+      2383,
+      2388,
+      2390,
+      2393,
+      2394,
+      2395,
+      2371,
+      2372,
+      2373,
+      2374,
+      2375,
+      2376,
+      2377,
+      2378,
+      2379,
+      2380,
+      2381,
+      2384,
+      2385,
+      2386,
+      2387,
+      2389,
+      2391,
+      2392,
+      2396,
+      2397,
+      2398,
+      2399,
+      2495,
+      2496,
+      2497
+    ]
+  },
+  {
+    "group": 10071,
+    "map": 191,
+    "quests": [
+      10000200,
+      10000308
+    ],
+    "client_members": [
+      2336,
+      1097,
+      1130,
+      1092,
+      1093,
+      1094,
+      1095,
+      1096,
+      1102,
+      1112,
+      1114,
+      1115,
+      1116,
+      1117,
+      1118,
+      1123,
+      1124,
+      1125,
+      1126,
+      1127,
+      1128,
+      2066,
+      2067
+    ],
+    "native_members": [
+      {
+        "template": 1097,
+        "name": "幻影蜘蛛01",
+        "native_group": 10071,
+        "auto_on_required_map": true,
+        "auto_maps": [
+          191,
+          193,
+          194,
+          195,
+          196
+        ]
+      },
+      {
+        "template": 1092,
+        "name": "月魔蜘蛛01",
+        "native_group": 10071,
+        "auto_on_required_map": true,
+        "auto_maps": [
+          188,
+          189,
+          190,
+          191,
+          193,
+          194,
+          195,
+          196,
+          197,
+          198,
+          199
+        ]
+      },
+      {
+        "template": 1093,
+        "name": "天狼蜘蛛01",
+        "native_group": 10071,
+        "auto_on_required_map": true,
+        "auto_maps": [
+          187,
+          188,
+          189,
+          190,
+          191,
+          193,
+          194,
+          195,
+          196,
+          197,
+          198,
+          199
+        ]
+      },
+      {
+        "template": 1094,
+        "name": "钢牙蜘蛛01",
+        "native_group": 10071,
+        "auto_on_required_map": true,
+        "auto_maps": [
+          188,
+          189,
+          190,
+          191,
+          193,
+          194,
+          195,
+          196,
+          197,
+          198,
+          199
+        ]
+      },
+      {
+        "template": 1095,
+        "name": "花吻蜘蛛01",
+        "native_group": 10071,
+        "auto_on_required_map": true,
+        "auto_maps": [
+          187,
+          188,
+          189,
+          190,
+          191,
+          193,
+          194,
+          195,
+          196,
+          197,
+          198,
+          199
+        ]
+      },
+      {
+        "template": 1096,
+        "name": "黑锷蜘蛛01",
+        "native_group": 10071,
+        "auto_on_required_map": true,
+        "auto_maps": [
+          191,
+          193,
+          194,
+          195,
+          196,
+          197,
+          198,
+          199
+        ]
+      },
+      {
+        "template": 1102,
+        "name": "猎魔蜘蛛01",
+        "native_group": 10071,
+        "auto_on_required_map": false,
+        "auto_maps": [
+          197
+        ]
+      },
+      {
+        "template": 1112,
+        "name": "暴牙蜘蛛01",
+        "native_group": 10071,
+        "auto_on_required_map": true,
+        "auto_maps": [
+          187,
+          188,
+          189,
+          190,
+          191,
+          193,
+          194,
+          195,
+          196,
+          197,
+          198,
+          199
+        ]
+      },
+      {
+        "template": 1114,
+        "name": "天狼蜘蛛99",
+        "native_group": 10071,
+        "auto_on_required_map": true,
+        "auto_maps": [
+          191,
+          193,
+          194
+        ]
+      },
+      {
+        "template": 1115,
+        "name": "钢牙蜘蛛99",
+        "native_group": 10071,
+        "auto_on_required_map": false,
+        "auto_maps": [
+          188,
+          189,
+          190
+        ]
+      },
+      {
+        "template": 1116,
+        "name": "花吻蜘蛛99",
+        "native_group": 10071,
+        "auto_on_required_map": true,
+        "auto_maps": [
+          191,
+          193,
+          194
+        ]
+      },
+      {
+        "template": 1117,
+        "name": "暴牙蜘蛛99",
+        "native_group": 10071,
+        "auto_on_required_map": false,
+        "auto_maps": [
+          188,
+          189,
+          190
+        ]
+      },
+      {
+        "template": 1118,
+        "name": "黑锷蜘蛛99",
+        "native_group": 10071,
+        "auto_on_required_map": false,
+        "auto_maps": [
+          195,
+          196,
+          197
+        ]
+      },
+      {
+        "template": 1123,
+        "name": "嗜血暴牙蜘蛛",
+        "native_group": 10071,
+        "auto_on_required_map": false,
+        "auto_maps": [
+          188
+        ]
+      },
+      {
+        "template": 1124,
+        "name": "尖刺钢牙蜘蛛",
+        "native_group": 10071,
+        "auto_on_required_map": false,
+        "auto_maps": [
+          189
+        ]
+      },
+      {
+        "template": 1125,
+        "name": "巨足天狼蜘蛛",
+        "native_group": 10071,
+        "auto_on_required_map": false,
+        "auto_maps": [
+          190
+        ]
+      },
+      {
+        "template": 1126,
+        "name": "幻影花吻蜘蛛",
+        "native_group": 10071,
+        "auto_on_required_map": false,
+        "auto_maps": [
+          193
+        ]
+      },
+      {
+        "template": 1127,
+        "name": "疯狂黑锷蜘蛛",
+        "native_group": 10071,
+        "auto_on_required_map": false,
+        "auto_maps": [
+          194
+        ]
+      },
+      {
+        "template": 1128,
+        "name": "凶暴钢牙蜘蛛",
+        "native_group": 10071,
+        "auto_on_required_map": false,
+        "auto_maps": [
+          187
+        ]
+      }
+    ],
+    "native_live_on_required_map": [
+      1097,
+      1092,
+      1093,
+      1094,
+      1095,
+      1096,
+      1112,
+      1114,
+      1116
+    ],
+    "missing_templates": [
+      2336,
+      1130,
+      2066,
+      2067
+    ]
+  },
+  {
+    "group": 10071,
+    "map": 187,
+    "quests": [
+      10000204,
+      10000205
+    ],
+    "client_members": [
+      2336,
+      1097,
+      1130,
+      1092,
+      1093,
+      1094,
+      1095,
+      1096,
+      1102,
+      1112,
+      1114,
+      1115,
+      1116,
+      1117,
+      1118,
+      1123,
+      1124,
+      1125,
+      1126,
+      1127,
+      1128,
+      2066,
+      2067
+    ],
+    "native_members": [
+      {
+        "template": 1097,
+        "name": "幻影蜘蛛01",
+        "native_group": 10071,
+        "auto_on_required_map": false,
+        "auto_maps": [
+          191,
+          193,
+          194,
+          195,
+          196
+        ]
+      },
+      {
+        "template": 1092,
+        "name": "月魔蜘蛛01",
+        "native_group": 10071,
+        "auto_on_required_map": false,
+        "auto_maps": [
+          188,
+          189,
+          190,
+          191,
+          193,
+          194,
+          195,
+          196,
+          197,
+          198,
+          199
+        ]
+      },
+      {
+        "template": 1093,
+        "name": "天狼蜘蛛01",
+        "native_group": 10071,
+        "auto_on_required_map": true,
+        "auto_maps": [
+          187,
+          188,
+          189,
+          190,
+          191,
+          193,
+          194,
+          195,
+          196,
+          197,
+          198,
+          199
+        ]
+      },
+      {
+        "template": 1094,
+        "name": "钢牙蜘蛛01",
+        "native_group": 10071,
+        "auto_on_required_map": false,
+        "auto_maps": [
+          188,
+          189,
+          190,
+          191,
+          193,
+          194,
+          195,
+          196,
+          197,
+          198,
+          199
+        ]
+      },
+      {
+        "template": 1095,
+        "name": "花吻蜘蛛01",
+        "native_group": 10071,
+        "auto_on_required_map": true,
+        "auto_maps": [
+          187,
+          188,
+          189,
+          190,
+          191,
+          193,
+          194,
+          195,
+          196,
+          197,
+          198,
+          199
+        ]
+      },
+      {
+        "template": 1096,
+        "name": "黑锷蜘蛛01",
+        "native_group": 10071,
+        "auto_on_required_map": false,
+        "auto_maps": [
+          191,
+          193,
+          194,
+          195,
+          196,
+          197,
+          198,
+          199
+        ]
+      },
+      {
+        "template": 1102,
+        "name": "猎魔蜘蛛01",
+        "native_group": 10071,
+        "auto_on_required_map": false,
+        "auto_maps": [
+          197
+        ]
+      },
+      {
+        "template": 1112,
+        "name": "暴牙蜘蛛01",
+        "native_group": 10071,
+        "auto_on_required_map": true,
+        "auto_maps": [
+          187,
+          188,
+          189,
+          190,
+          191,
+          193,
+          194,
+          195,
+          196,
+          197,
+          198,
+          199
+        ]
+      },
+      {
+        "template": 1114,
+        "name": "天狼蜘蛛99",
+        "native_group": 10071,
+        "auto_on_required_map": false,
+        "auto_maps": [
+          191,
+          193,
+          194
+        ]
+      },
+      {
+        "template": 1115,
+        "name": "钢牙蜘蛛99",
+        "native_group": 10071,
+        "auto_on_required_map": false,
+        "auto_maps": [
+          188,
+          189,
+          190
+        ]
+      },
+      {
+        "template": 1116,
+        "name": "花吻蜘蛛99",
+        "native_group": 10071,
+        "auto_on_required_map": false,
+        "auto_maps": [
+          191,
+          193,
+          194
+        ]
+      },
+      {
+        "template": 1117,
+        "name": "暴牙蜘蛛99",
+        "native_group": 10071,
+        "auto_on_required_map": false,
+        "auto_maps": [
+          188,
+          189,
+          190
+        ]
+      },
+      {
+        "template": 1118,
+        "name": "黑锷蜘蛛99",
+        "native_group": 10071,
+        "auto_on_required_map": false,
+        "auto_maps": [
+          195,
+          196,
+          197
+        ]
+      },
+      {
+        "template": 1123,
+        "name": "嗜血暴牙蜘蛛",
+        "native_group": 10071,
+        "auto_on_required_map": false,
+        "auto_maps": [
+          188
+        ]
+      },
+      {
+        "template": 1124,
+        "name": "尖刺钢牙蜘蛛",
+        "native_group": 10071,
+        "auto_on_required_map": false,
+        "auto_maps": [
+          189
+        ]
+      },
+      {
+        "template": 1125,
+        "name": "巨足天狼蜘蛛",
+        "native_group": 10071,
+        "auto_on_required_map": false,
+        "auto_maps": [
+          190
+        ]
+      },
+      {
+        "template": 1126,
+        "name": "幻影花吻蜘蛛",
+        "native_group": 10071,
+        "auto_on_required_map": false,
+        "auto_maps": [
+          193
+        ]
+      },
+      {
+        "template": 1127,
+        "name": "疯狂黑锷蜘蛛",
+        "native_group": 10071,
+        "auto_on_required_map": false,
+        "auto_maps": [
+          194
+        ]
+      },
+      {
+        "template": 1128,
+        "name": "凶暴钢牙蜘蛛",
+        "native_group": 10071,
+        "auto_on_required_map": true,
+        "auto_maps": [
+          187
+        ]
+      }
+    ],
+    "native_live_on_required_map": [
+      1093,
+      1095,
+      1112,
+      1128
+    ],
+    "missing_templates": [
+      2336,
+      1130,
+      2066,
+      2067
+    ]
+  },
+  {
+    "group": 10152,
+    "map": 106,
+    "quests": [
+      10000226
+    ],
+    "client_members": [
+      2766,
+      2767,
+      2788,
+      2789
+    ],
+    "native_members": [],
+    "native_live_on_required_map": [],
+    "missing_templates": [
+      2766,
+      2767,
+      2788,
+      2789
+    ]
+  },
+  {
+    "group": 10068,
+    "map": 226,
+    "quests": [
+      10000235
+    ],
+    "client_members": [
+      2055,
+      2056,
+      2057,
+      2114,
+      2164,
+      2165
+    ],
+    "native_members": [
+      {
+        "template": 2114,
+        "name": "独眼魔",
+        "native_group": 10068,
+        "auto_on_required_map": true,
+        "auto_maps": [
+          226
+        ]
+      },
+      {
+        "template": 2164,
+        "name": "幻魔",
+        "native_group": 10068,
+        "auto_on_required_map": true,
+        "auto_maps": [
+          226
+        ]
+      },
+      {
+        "template": 2165,
+        "name": "火岩魔",
+        "native_group": 10068,
+        "auto_on_required_map": true,
+        "auto_maps": [
+          226
+        ]
+      }
+    ],
+    "native_live_on_required_map": [
+      2114,
+      2164,
+      2165
+    ],
+    "missing_templates": [
+      2055,
+      2056,
+      2057
+    ]
+  },
+  {
+    "group": 10119,
+    "map": 72,
+    "quests": [
+      10000304,
+      10000314,
+      10000315
+    ],
+    "client_members": [
+      2199,
+      2201,
+      2202
+    ],
+    "native_members": [
+      {
+        "template": 2199,
+        "name": "蛇蝎 魔闪",
+        "native_group": 0,
+        "auto_on_required_map": true,
+        "auto_maps": [
+          72
+        ]
+      },
+      {
+        "template": 2201,
+        "name": "蛇蝎 毒钩",
+        "native_group": 0,
+        "auto_on_required_map": true,
+        "auto_maps": [
+          72
+        ]
+      },
+      {
+        "template": 2202,
+        "name": "蛇蝎 赤牙",
+        "native_group": 0,
+        "auto_on_required_map": true,
+        "auto_maps": [
+          72
+        ]
+      }
+    ],
+    "native_live_on_required_map": [
+      2199,
+      2201,
+      2202
+    ],
+    "missing_templates": []
+  },
+  {
+    "group": 10072,
+    "map": 199,
+    "quests": [
+      10000310,
+      10000311
+    ],
+    "client_members": [
+      1098,
+      1113,
+      1119
+    ],
+    "native_members": [
+      {
+        "template": 1098,
+        "name": "血巨人01",
+        "native_group": 10072,
+        "auto_on_required_map": true,
+        "auto_maps": [
+          195,
+          196,
+          197,
+          198,
+          199
+        ]
+      },
+      {
+        "template": 1113,
+        "name": "血僵尸01",
+        "native_group": 10072,
+        "auto_on_required_map": true,
+        "auto_maps": [
+          195,
+          196,
+          197,
+          198,
+          199
+        ]
+      },
+      {
+        "template": 1119,
+        "name": "血巨人99",
+        "native_group": 10072,
+        "auto_on_required_map": false,
+        "auto_maps": [
+          195,
+          196,
+          197
+        ]
+      }
+    ],
+    "native_live_on_required_map": [
+      1098,
+      1113
+    ],
+    "missing_templates": []
+  },
+  {
+    "group": 10078,
+    "map": 0,
+    "quests": [
+      10000387
+    ],
+    "client_members": [
+      5331,
+      5332,
+      5333,
+      5334,
+      5335,
+      5336,
+      5337,
+      5338,
+      5339,
+      5340
+    ],
+    "native_members": [
+      {
+        "template": 5331,
+        "name": "一级公会妖兽01",
+        "native_group": 10078,
+        "auto_on_required_map": false,
+        "auto_maps": []
+      },
+      {
+        "template": 5332,
+        "name": "二级公会妖兽01",
+        "native_group": 10078,
+        "auto_on_required_map": false,
+        "auto_maps": []
+      },
+      {
+        "template": 5333,
+        "name": "三级公会妖兽01",
+        "native_group": 10078,
+        "auto_on_required_map": false,
+        "auto_maps": []
+      },
+      {
+        "template": 5334,
+        "name": "四级公会妖兽01",
+        "native_group": 10078,
+        "auto_on_required_map": false,
+        "auto_maps": []
+      },
+      {
+        "template": 5335,
+        "name": "五级公会妖兽01",
+        "native_group": 10078,
+        "auto_on_required_map": false,
+        "auto_maps": []
+      }
+    ],
+    "native_live_on_required_map": [],
+    "missing_templates": [
+      5336,
+      5337,
+      5338,
+      5339,
+      5340
+    ]
+  }
+]

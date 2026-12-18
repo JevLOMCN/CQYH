@@ -1,0 +1,33 @@
+{
+  "success": false,
+  "skill": 3020,
+  "gui_verified": false,
+  "owned_roles_only": true,
+  "role": 1228,
+  "acknowledged_skill": {
+    "rune": 0,
+    "level": 0
+  },
+  "hits": [
+    {
+      "caster": 1228,
+      "spell": 3020,
+      "target": 268511148,
+      "delta": -7
+    },
+    {
+      "caster": 1228,
+      "spell": 3020,
+      "target": 268511147,
+      "delta": -6
+    }
+  ],
+  "cooldown_errors": [
+    "Game returned error 1281"
+  ],
+  "error": "['Game returned error 1281']",
+  "traceback": "Traceback (most recent call last):\n  File \"D:\\1.05\\1.05CQYH\\CQYH\\Server\\Tools\\ClassSkillAudit\\Taoist\\probe_core.py\", line 59, in main\n    assert report['cooldown_errors']==['Game returned error 1306'],report['cooldown_errors']\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ['Game returned error 1281']\n",
+  "errors": [
+    "Game returned error 1281"
+  ]
+}

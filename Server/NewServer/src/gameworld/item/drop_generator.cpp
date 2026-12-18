@@ -1,4 +1,6 @@
 #include "stdafx.h"
+#include "ws_daygate.h"
+#include "ws_wushuang_materials.h"
 #include "drop_generator.h"
 #include "item_mgr.h"
 #include "game_world.h"
@@ -6,6 +8,8 @@
 #include "drop.h"
 #include "server_config.h"
 #include "variable_def.h"
+#include "ws_green_doodad_drop.h"
+#include "ws_luck_runtime.h"
 
 CDropGenerator::CDropGenerator()
 {
@@ -116,6 +120,7 @@ BOOL CDropGenerator::GenerateDrops(INT32 nServerGroup, const DROP_CHANCE_DATA ch
     INT32 fcm_rate = RATE_MAX;           // Anti-addiction reduction rate
 
     INT32 final_rate = RATE_MAX;         // Final probability
+    bool luckyDrop = false;
     const static INT64 llMaxLootDistance = (g_GWConfig.nLootDistance * POINT_PER_CM) * (g_GWConfig.nLootDistance * POINT_PER_CM);
 
     LOG_PROCESS_ERROR(chances);
@@ -224,16 +229,29 @@ BOOL CDropGenerator::GenerateDrops(INT32 nServerGroup, const DROP_CHANCE_DATA ch
         final_rate = level_diff_rate;
     final_rate = final_rate * gold_pool_rate / RATE_MAX;
     final_rate = final_rate * fcm_rate / RATE_MAX;
-    //final_rate = final_rate * g_GWConfig.nGlobalDropRate / RATE_MAX;  // Default code: gameworldconfig.lua specifies 100000
-    final_rate = final_rate * 10000 / RATE_MAX;  // Currently fixed at 10000
+    if (GetTypeFromID(srcid) == otNpc)
+        final_rate = static_cast<INT32>(static_cast<INT64>(final_rate) * g_GWConfig.nGlobalDropRate / RATE_MAX);
+    if (pOwnerRole) {
+        const INT32 privilegeBonus = pOwnerRole->GetWsPrivilege().DropBonus(CGameWorld::GetInstance().GetGameTime());
+        if (privilegeBonus > 0)
+            final_rate = final_rate * (RATE_MAX + privilegeBonus) / RATE_MAX;
+    }
 
+    if(GetTypeFromID(srcid)==otNpc&&cqyh::daygate::Active(pOwnerRole,scene))
+        final_rate=static_cast<INT32>((std::min)(INT64(INT32_MAX),INT64(final_rate)*3/2));
+    luckyDrop=chance_count > 0 && cqyh::luck::ConsumeForDrop(pOwnerRole, scene, srcid);
     for (INT32 i = 0; i < loop_times; i++)
     {
         for (INT32 nIndex = 0; nIndex < chance_count; nIndex++)
         {
+            if(i>0 && cqyh::wushuang_materials::SingleRollGroup(chances[nIndex].nDropGroupID))continue;
             if (chances[nIndex].nDropGroupID > 0 && chances[nIndex].nDropChance > 0)
             {
-                CDrop* pDrop = _GenerateOneDrop(nServerGroup, chances + nIndex, final_rate);
+                const bool greenHarvest = GetTypeFromID(srcid) == otDoodad &&
+                    GreenDoodadDrop::IsHarvestGroup(chances[nIndex].nDropGroupID);
+                const bool guaranteed=chances[nIndex].nDropChance >= 1000000;
+                const auto rate=luckyDrop && !guaranteed ? (std::min)(INT64(final_rate) * 2, INT64(INT32_MAX)) : final_rate;
+                CDrop* pDrop = _GenerateOneDrop(nServerGroup, chances + nIndex, greenHarvest ? RATE_MAX : static_cast<INT32>(rate));
                 if (pDrop == NULL)
                     continue;
 

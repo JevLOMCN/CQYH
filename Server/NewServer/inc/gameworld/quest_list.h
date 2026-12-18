@@ -49,8 +49,10 @@ public:
     INT32 CanAccept(INT32 nQuestID, INT32 nAcceptType, INT32 nSrcID);
     INT32 CanAccept(const QUEST_DATA* pQuestData, INT32 nAcceptType, INT32 nSrcID);
 	INT32 Accept(INT32 nQuestID);
+    void ResumeMainStory(bool notify);
 
 	INT32 CanComplete(INT32 nQuestID);
+	INT32 CanNavigateToFinish(INT32 nQuestID);
 	INT32 Complete(INT32 nQuestID, INT32 nSelectedAwardIndex=0);
 
     INT32 CanAbandon(INT32 nQuestID);
@@ -115,6 +117,7 @@ public:
     const ACCEPTED_QUEST* Next();
 
 private:
+	INT32 CheckCompletion(INT32 nQuestID, bool navigationOnly);
     CRole*					m_pOwner;
 
 	typedef std::list<ACCEPTED_QUEST>   ACCEPTED_QUEST_LIST;

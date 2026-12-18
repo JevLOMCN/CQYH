@@ -2,6 +2,32 @@
 # The source list is explicit on purpose; add new files here.
 
 add_library(gameworld STATIC
+    object/ws_strengthen_runtime.cpp
+    object/ws_strengthen_effects.cpp
+    object/ws_wushuang_runtime.cpp
+    object/ws_wushuang_effects.cpp
+    object/ws_wushuang_npc.cpp
+    object/ws_wushuang_materials.cpp
+    object/ws_wushuang_sword.cpp
+    object/ws_dragon_runtime.cpp
+    object/ws_tianshi_npc.cpp
+    object/ws_dragon_effects.cpp
+    object/excellent_effects.cpp
+    object/ws_dragon_smoke.cpp
+    message/ws_dragon_handler.cpp
+    object/ws_talent_runtime.cpp
+    object/equipment_extra.cpp
+    object/ws_privilege_runtime.cpp
+    object/ws_appearance_runtime.cpp
+    object/ws_luck_runtime.cpp
+    object/ws_elite_runtime.cpp
+    object/ws_team_pve.cpp
+    object/ws_rift_service.cpp
+    object/ws_chapter_npc.cpp
+    object/ws_chapter_mechanics.cpp
+    object/ws_island_faction.cpp
+    message/ws_talent_handler.cpp
+    message/ws_privilege_handler.cpp
     achievement/achievement_list.cpp
     adventure/adventure.cpp
     ai/ai_manager.cpp
@@ -76,6 +102,27 @@ add_library(gameworld STATIC
     object/load_role_v_1.cpp
     object/load_role_v_2.cpp
     object/load_role_v_3.cpp
+    object/mount_effects.cpp
+    object/sorcerer_summon.cpp
+    object/rogue_guard.cpp
+    object/rogue_hunt.cpp
+    object/rogue_dart.cpp
+    object/class_skill_monsters.cpp
+    object/class_skill_extra.cpp
+    object/rogue_kill.cpp
+    object/rogue_cold.cpp
+    object/rogue_poison.cpp
+    object/rogue_blink.cpp
+    object/rogue_smoke.cpp
+    object/rogue_strengthen.cpp
+    object/spear_skills.cpp
+    object/warrior_skills.cpp
+    object/mage_skills.cpp
+    object/mage_guard_capture.cpp
+    object/taoist_skills.cpp
+    object/sorcerer_clone.cpp
+    object/sorcerer_auto_skill.cpp
+    object/level_skills.cpp
     object/load_role.cpp
     object/missile.cpp
     object/npc.cpp

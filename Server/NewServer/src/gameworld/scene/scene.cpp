@@ -1,4 +1,14 @@
 #include "stdafx.h"
+#include "ws_daygate.h"
+#include "ws_siege_once.h"
+#include "item_data.h"
+#include <map>
+#include "ws_achievement_conditions.h"
+#include "ws_elite_runtime.h"
+#include "ws_elite_catalog.generated.h"
+#include "ws_chapter_npc.h"
+#include "ws_team_pve.h"
+#include "ws_rift_service.h"
 #include "scene.h"
 
 #include "guild_config.h"
@@ -257,6 +267,8 @@ BOOL CScene::_LoadNpc(void)
 
     LOG_PROCESS_ERROR(m_poStaticData);
 
+    LOG_PROCESS_ERROR(m_poStaticData->GetSingleNpcCount() >= 0
+        && m_poStaticData->GetSingleNpcCount() <= MAX_SINGLE_NPC_COUNT);
     for (INT32 nSingleNpcID = 0; nSingleNpcID < m_poStaticData->GetSingleNpcCount(); nSingleNpcID++)
     {
         const NPC_SPAWN_POINT* pSpawnPoint = m_poStaticData->GetSingleNpc(nSingleNpcID);
@@ -706,6 +718,11 @@ Exit0:
 
 BOOL CScene::UnInit(void)
 {
+#ifndef _ROBOT
+    cqyh::chapter_npc::ForestSceneRemoved(this);
+    cqyh::team_pve::SceneRemoved(this);
+    cqyh::rift::SceneRemoved(this);
+#endif
     INT32 nRetCode = 0;
     BASE_LIST_NODE* pNode = NULL;
     BASE_LIST_NODE* pNextNode = NULL;
@@ -1001,6 +1018,9 @@ BOOL CScene::MainLoop(void)
         m_nWeatherEndFrame = INT_MAX;
     }
 
+    cqyh::chapter_npc::ForestSceneTick(this);
+    cqyh::team_pve::SceneTick(this);
+    cqyh::rift::SceneTick(this);
     _CheckDLRecordRoleEnd();
 
     // Sabac
@@ -1060,6 +1080,7 @@ Exit0:
 
 BOOL CScene::AddRole(CRole* poRole, INT32 nAppearType)
 {
+    bool sheatheAtEntry = false;
     INT32 nRetCode = 0;
     INT32 nFaction = 0;
 
@@ -1093,6 +1114,12 @@ BOOL CScene::AddRole(CRole* poRole, INT32 nAppearType)
 
     poRole->SetZ(pcGrid->uHighLayer * GRID_LAYER_HEIGHT);
     poRole->SetGrid(pcGrid);
+    // Scene entry also covers same-map jumps. Set the appearance before AOI sync.
+    sheatheAtEntry = pcGrid->uPkType == gptSafe;
+    if (sheatheAtEntry)
+        poRole->GetFlag().SetFlag(cfCombatPoseOn);
+    else
+        poRole->GetFlag().ClearFlag(cfCombatPoseOn);
     poRole->SetGridInstance(pGridInstance);
     poRole->SetZone(pcZone);
 
@@ -1151,6 +1178,8 @@ BOOL CScene::AddRole(CRole* poRole, INT32 nAppearType)
     {
         nRetCode = CCliMessageHandler::GetInstance().DoCharAppear(poRole, NULL, nAppearType);
         LOG_CHECK_ERROR(nRetCode);
+        if (!poRole->IsDead())
+            poRole->CombatPoseSwitch(sheatheAtEntry, 0);
     }
 
     nRetCode = CCliMessageHandler::GetInstance().DoSyncNewCharList(poRole, poRegion);
@@ -1189,6 +1218,12 @@ BOOL CScene::AddRole(CRole* poRole, INT32 nAppearType)
     //update role_var
     if (poRole->GetAchievementList().GetVariable(avdSceneTempID) != m_nSceneTempID || poRole->GetAchievementList().GetVariable(avdSceneID) != m_nSceneID)
     {
+        const auto counter = cqyh::achievement::GreenActivityCounterIndex(m_nSceneTempID);
+        // Only accept an actual scene transition after login. A saved role
+        // loaded inside the activity and a failed transfer rollback get no credit.
+        if (counter >= 0 && nAppearType == soatLogin && !poRole->IsInLogin())
+            poRole->GetAchievementList().AddVariable(counter, 1);
+
         for (INT32 i = avdForSceneBegin; i <= avdForSceneEnd; ++i)
             poRole->SetVariable(i, 0);
 
@@ -1253,6 +1288,10 @@ BOOL CScene::AddRole(CRole* poRole, INT32 nAppearType)
     //			poRole->EndAntiCheat();
     //	}
 
+    cqyh::chapter_npc::ForestRoleEntered(poRole, this);
+    cqyh::team_pve::RoleEntered(poRole, this);
+    cqyh::rift::RoleEntered(poRole, this);
+    cqyh::daygate::Enter(poRole,this);
 #endif
     return TRUE;
 Exit0:
@@ -1321,6 +1360,7 @@ BOOL CScene::RemoveRole(CRole* poRole)
         LOG_CHECK_ERROR(nRetCode);
     }
 
+    cqyh::rift::RoleLeaving(poRole,this);
     nRetCode = CCliMessageHandler::GetInstance().DoLeaveScene(poRole);
     LOG_CHECK_ERROR(nRetCode);
 #endif
@@ -1450,6 +1490,37 @@ BOOL CScene::AddNpc(CNpc* poNpc, INT32 nAppearType)
     LOG_PROCESS_ERROR(m_poStaticData);
 
     nRetCode = FindValidPos(poNpc, FALSE, pcZone, pcGrid, pGridInstance, poRegion);
+    // Retry an authored spawn at its own anchor before committing the NPC.
+    // Avoid double initialization and retain the original collision checks.
+    if (!nRetCode && nAppearType == soatSpawn && !poNpc->IsPet() && poNpc->GetSpawnPoint())
+    {
+        const auto* anchor = poNpc->GetSpawnPoint();
+        poNpc->SetX(anchor->nX);
+        poNpc->SetY(anchor->nY);
+        poNpc->SetZ(anchor->nZ);
+        nRetCode = FindValidPos(poNpc, FALSE, pcZone, pcGrid, pGridInstance, poRegion);
+    }
+    // The native offset search samples only every second cell. For a failed
+    // authored elite spawn, test the three other grid parities from its anchor.
+    // Keep the same spawn record and all native terrain and occupancy checks.
+    if (!nRetCode && nAppearType == soatSpawn && !poNpc->IsPet() && poNpc->GetSpawnPoint() && poNpc->GetNpcData()) {
+        const auto id = poNpc->GetNpcData()->nTemplateID;
+        const auto key = (unsigned(GetSceneTempID()) << 16) | unsigned(id);
+        bool listed = false;
+        for (auto k : cqyh::elite_panel::catalog::keys) if (k == key) { listed=true; break; }
+        if (listed) {
+            const auto* anchor=poNpc->GetSpawnPoint();
+            const auto x=poNpc->GetX(), y=poNpc->GetY();
+            const auto z=poNpc->GetZ();
+            for (int offset=1;offset<=3 && !nRetCode;++offset) {
+                poNpc->SetX(anchor->nX + (offset & 1) * GRID_WIDTH);
+                poNpc->SetY(anchor->nY + (offset >> 1) * GRID_WIDTH);
+                poNpc->SetZ(anchor->nZ);
+                nRetCode=FindValidPos(poNpc,FALSE,pcZone,pcGrid,pGridInstance,poRegion);
+            }
+            if (!nRetCode) {poNpc->SetX(x);poNpc->SetY(y);poNpc->SetZ(z);}
+        }
+    }
     if (!nRetCode && poNpc->IsPet())
     {
         nRetCode = FindValidPos(poNpc, TRUE, pcZone, pcGrid, pGridInstance, poRegion);
@@ -1478,6 +1549,8 @@ BOOL CScene::AddNpc(CNpc* poNpc, INT32 nAppearType)
     m_nNpcCount++;
 
 #ifndef _ROBOT
+    cqyh::elite_panel::OnAppeared(poNpc);
+    cqyh::chapter_npc::NodeAppeared(poNpc);
     nRetCode = CCliMessageHandler::GetInstance().DoCharAppear(poNpc, NULL, nAppearType);
     LOG_CHECK_ERROR(nRetCode);
 #endif // _ROBOT
@@ -1544,6 +1617,10 @@ BOOL CScene::RemoveNpc(CNpc* poNpc)
     nRetCode = poRegion->RemoveNpc(poNpc);
     LOG_PROCESS_ERROR(nRetCode);
 
+#ifndef _ROBOT
+    cqyh::elite_panel::OnRemoved(poNpc);
+    cqyh::chapter_npc::NodeRemoved(poNpc);
+#endif
     poNpc->SetScene(NULL);
 
     return TRUE;
@@ -1667,6 +1744,30 @@ BOOL CScene::AddDoodad(CDoodad* poDoodad)
 
     LOG_PROCESS_ERROR(poDoodad);
 
+    // An NPC may already occupy a static object's authored footprint.
+    // Search the nearest free footprint on this floor, never move a runtime drop.
+    if (poDoodad->GetSpawnPoint() &&
+        !poDoodad->CheckGridCharRef(this, poDoodad->GetX(), poDoodad->GetY(), poDoodad->GetZ()))
+    {
+        const auto x = poDoodad->GetX(), y = poDoodad->GetY(), z = poDoodad->GetZ();
+        bool found = false;
+        for (int radius = 1; radius <= 12 && !found; ++radius)
+        for (int dy = -radius; dy <= radius && !found; ++dy)
+        for (int dx = -radius; dx <= radius && !found; ++dx)
+        {
+            if (abs(dx) != radius && abs(dy) != radius) continue;
+            const auto tx = x + dx * GRID_WIDTH, ty = y + dy * GRID_WIDTH;
+            if (tx < 0 || ty < 0 || !GetLowerGrid(tx,ty,z+GRID_WIDTH,pcZone,pcGrid) ||
+                !pcGrid || pcGrid->bOutOfPoly || pcGrid->bBlockMove) continue;
+            const INT64 tz = pcGrid->uHighLayer * GRID_LAYER_HEIGHT;
+            if (tz < z-2*GRID_WIDTH || tz > z+GRID_WIDTH ||
+                !poDoodad->CheckGridCharRef(this,tx,ty,tz)) continue;
+            poDoodad->SetX(tx);
+            poDoodad->SetY(ty);
+            poDoodad->SetZ(tz);
+            found = true;
+        }
+    }
     nRegionX = (INT32)poDoodad->GetX() / REGION_WIDTH;
     nRegionY = (INT32)poDoodad->GetY() / REGION_WIDTH;
 
@@ -3336,13 +3437,27 @@ Exit0:
 }
 
 #ifndef _ROBOT
+static std::map<const CScene*,ws_siege::Session> wsSiegeSessions;
+bool WsTemporarySabac(const CScene* scene)
+{
+    const auto it=wsSiegeSessions.find(scene);
+    return it!=wsSiegeSessions.end() && it->second.Active();
+}
+static bool WsSabacRewardValid(int item,int qty)
+{
+    if(!item)return qty==0;
+    const auto* info=item>0 ? GetItemData(item) : nullptr;
+    return info && qty>0 && qty<=(info->m_byDurType==DURTYPE_STACK ? info->m_nDur : 1);
+}
 BOOL CScene::CTraverseRoleForSabac::operator()(CRole* poRole)
 {
     if (poRole->IsDead())
         return TRUE;
 
-    if (poRole->GetGMLevel() > 0)
+    const bool temporary=WsTemporarySabac(poRole->GetScene());
+    if (poRole->GetGMLevel() > 0 && !temporary)
         return TRUE;
+    if (temporary && !poRole->GetGuildID()) return TRUE;
 
     BOOL bInZone = g_PointInCube(
         poRole->GetX() / POINT_PER_CM, poRole->GetY() / POINT_PER_CM, poRole->GetZ() / POINT_PER_CM,
@@ -3359,7 +3474,7 @@ BOOL CScene::CTraverseRoleForSabac::operator()(CRole* poRole)
         return FALSE;
 
     CGSGuild* poGSGuild = CGuildMgr::GetInstance().FindGuild(poRole->GetGuildID());
-    if (poGSGuild == NULL || (!poGSGuild->IsJoinSabacToday() && !poGSGuild->IsOccupiedSabac()))
+    if (poGSGuild == NULL || (!temporary && !poGSGuild->IsJoinSabacToday() && !poGSGuild->IsOccupiedSabac()))
         return FALSE;
 
     if (dwGuildID == 0)
@@ -3376,12 +3491,14 @@ BOOL CScene::CTraverseRoleForSabac::operator()(CRole* poRole)
 
 void CScene::_DeliverSabacAward(UINT32 dwGuildID)
 {
+    const auto& plan=wsSiegeSessions[this].live;
     UINT32 dwRoleID = INVALID_OBJECT_ID;
     INT32 nRetCode = 0;
 
     CGSGuild* poGSGuild = CGuildMgr::GetInstance().FindGuild(dwGuildID);
     LOG_PROCESS_ERROR(poGSGuild);
 
+    if(plan.id && plan.mode==2)return;
     dwRoleID = poGSGuild->GetFirstMember();
     while (dwRoleID != INVALID_OBJECT_ID)
     {
@@ -3390,11 +3507,23 @@ void CScene::_DeliverSabacAward(UINT32 dwGuildID)
 
         if (dwRoleID == poGSGuild->GetLeaderID())
             nItemID = g_GWConfig.Sabac.nLeaderAwardItemID;
+        int count=1;
+        if(plan.id && plan.mode==1){
+            bool leader=dwRoleID==poGSGuild->GetLeaderID();
+            nItemID=leader?plan.leader:plan.member;
+            count=leader?plan.leaderCount:plan.memberCount;
+        }
+        // No reward configured for this rank. Never generate/mail item zero.
+        if (nItemID <= 0)
+        {
+            dwRoleID = poGSGuild->GetNextMember();
+            continue;
+        }
 
         CRole* poRole = CGameWorld::GetInstance().FindValidRole(dwRoleID);
         if (poRole)
         {
-            nRetCode = poRole->GetItemBag()->AddItem(nItemID, 1, ITEMLOG_SABAC_AWARD, 0, FALSE);
+            nRetCode = poRole->GetItemBag()->AddItem(nItemID, count, ITEMLOG_SABAC_AWARD, 0, FALSE);
             if (nRetCode == errSuccess)
                 bAddedItem = TRUE;
         }
@@ -3407,7 +3536,7 @@ void CScene::_DeliverSabacAward(UINT32 dwGuildID)
             snprintf(szMailContent, COMMON_NAME_LEN, "<#T:%d>", g_GWConfig.Sabac.nAwardMailContentStringID);
 
             nRetCode = CCliMessageHandler::GetInstance().DoMSSendSystemMailWithSimpleAttach(
-                dwRoleID, szMailTitle, szMailContent, nItemID, 1);
+                dwRoleID, szMailTitle, szMailContent, nItemID, count);
             if (!nRetCode)
                 CRI("failed to deliver sabac award to role %d", dwRoleID);
         }
@@ -3429,11 +3558,30 @@ void CScene::_OnSabacMainLoop(void)
     const tm_ex t = CGameWorld::GetInstance().GetLocalTime();
     INT32 nCurrentTime = t.tm_hour * 100 + t.tm_min;
 
+    auto& schedule=wsSiegeSessions[this];
+    const int nowSec=static_cast<int>(time(NULL));
+    const bool enrolled=g_GWConfig.Sabac.bEnabled && CSabacMgr::GetInstance().HasEnrolledGuildToday(m_nServerGroupID);
+    const int defaultLeader=g_GWConfig.Sabac.nLeaderAwardItemID;
+    const int defaultMember=g_GWConfig.Sabac.nMemberAwardItemID;
+    if(!schedule.Active()){
+        ws_siege::Plan requested;
+        if(ws_siege::Read(requested)){
+            int h=g_GWConfig.Sabac.nStartTime;
+            int normalStart=nowSec-(t.tm_hour*3600+t.tm_min*60+t.tm_sec)+(h/100*3600+h%100*60);
+            bool overlap=enrolled && nCurrentTime<g_GWConfig.Sabac.nEndTime && requested.end>normalStart;
+            int status=schedule.Poll(requested,nowSec,m_bSabacStarted!=FALSE,overlap,WsSabacRewardValid);
+            if(schedule.Active()) INF("Temporary Sabac start=%d end=%d mode=%d",requested.start,requested.end,requested.mode);
+            schedule.Report(requested.id,status,nowSec,defaultLeader,defaultMember);
+        }else if(schedule.lastStatus!=6 || schedule.lastId!=schedule.live.id)
+            schedule.Report(0,0,nowSec,defaultLeader,defaultMember);
+    }
+    const bool temporary=schedule.Active();
+    if(temporary)schedule.Report(schedule.live.id,2,nowSec,defaultLeader,defaultMember);
     if (m_bSabacStarted)
     {
-        if (nCurrentTime < g_GWConfig.Sabac.nEndTime)
+        if (temporary ? nowSec<schedule.live.end : nCurrentTime < g_GWConfig.Sabac.nEndTime)
         {
-            if (nCurrentTime >= g_GWConfig.Sabac.nStartOccupyTime)
+            if (temporary || nCurrentTime >= g_GWConfig.Sabac.nStartOccupyTime)
             {
                 BOOL bFound = FALSE;
                 INT32 nStartRegionX = g_GWConfig.Sabac.OccupiedZoneLeftTop.x / (REGION_WIDTH / POINT_PER_CM);
@@ -3483,14 +3631,17 @@ void CScene::_OnSabacMainLoop(void)
                         CSabacMgr::GetInstance().GetOccupyGuildID(m_nServerGroupID), dwSabacOccupyGuildID);
                     LOG_CHECK_ERROR(nRetCode);
 
+                    CCliMessageHandler::GetInstance().DoOccupySabac(m_nServerGroupID,
+                        CSabacMgr::GetInstance().GetOccupyGuildID(m_nServerGroupID),dwSabacOccupyGuildID);
                     CSabacMgr::GetInstance().SetOccupyGuildID(m_nServerGroupID, dwSabacOccupyGuildID);
+                    SetVariable(15,dwSabacOccupyGuildID);
 
                     //nRetCode = CCliMessageHandler::GetInstance().DoOccupySabac(
                     //	m_nServerGroupID, m_dwSabacOwnerGuildID, dwSabacOccupyGuildID);
                     //LOG_CHECK_ERROR(nRetCode);
                 }
 
-                if (!m_bSabacEventTriggered && m_poStaticData->GetBT(evtSabacBeforeEnd))
+                if (!temporary && !m_bSabacEventTriggered && m_poStaticData->GetBT(evtSabacBeforeEnd))
                 {
                     UINT32 dwTime = CGameWorld::GetInstance().GetGameTime() + CGameWorld::GetInstance().GetTimeZone();
                     UINT32 dwEndTime = g_GWConfig.Sabac.nEndTime / 100 * 3600 + (g_GWConfig.Sabac.nEndTime % 100) * 60;
@@ -3521,9 +3672,17 @@ void CScene::_OnSabacMainLoop(void)
             nRetCode = CCliMessageHandler::GetInstance().DoSabacStateChange(m_nServerGroupID, FALSE);
             LOG_CHECK_ERROR(nRetCode);
 
+            SetVariable(16,0);
+            SetVariable(15,0);
+            SetVariable(14,0);
             SetVariable(8, FALSE);
             m_bSabacStarted = FALSE;
             m_bSabacEventTriggered = FALSE;
+            if(temporary){
+                INF("Temporary Sabac settled end=%d owner=%u",schedule.live.end,CSabacMgr::GetInstance().GetOccupyGuildID(m_nServerGroupID));
+                schedule.Report(schedule.live.id,6,nowSec,defaultLeader,defaultMember);
+                schedule.live=ws_siege::Plan{};
+            }
 
             if (m_poStaticData->GetBT(evtSabacEnd))
             {
@@ -3532,9 +3691,9 @@ void CScene::_OnSabacMainLoop(void)
             }
         }
     }
-    else if (g_GWConfig.Sabac.bEnabled && CSabacMgr::GetInstance().HasEnrolledGuildToday(m_nServerGroupID))
+    else if (temporary || enrolled)
     {
-        if (!m_bSabacEventTriggered && m_poStaticData->GetBT(evtSabacBeforeStart))
+        if (!temporary && !m_bSabacEventTriggered && m_poStaticData->GetBT(evtSabacBeforeStart))
         {
             UINT32 dwTime = CGameWorld::GetInstance().GetGameTime() + CGameWorld::GetInstance().GetTimeZone();
             UINT32 dwStartTime = g_GWConfig.Sabac.nStartTime / 100 * 3600 + (g_GWConfig.Sabac.nStartTime % 100) * 60;
@@ -3552,17 +3711,32 @@ void CScene::_OnSabacMainLoop(void)
             }
         }
 
-        if (nCurrentTime >= g_GWConfig.Sabac.nStartTime && nCurrentTime < g_GWConfig.Sabac.nEndTime)
+        if (temporary || (nCurrentTime >= g_GWConfig.Sabac.nStartTime && nCurrentTime < g_GWConfig.Sabac.nEndTime))
         {
             nRetCode = CCliMessageHandler::GetInstance().DoSabacStateChange(m_nServerGroupID, TRUE);
             LOG_CHECK_ERROR(nRetCode);
 
-            SetVariable(8, g_GWConfig.Sabac.nEndTime);
+            // Shipping war hint uses scene 15 for guild and 16 for absolute expiry.
+            {
+                const time_t now=time(NULL);
+                struct tm finish={};
+                localtime_s(&finish,&now);
+                finish.tm_hour=g_GWConfig.Sabac.nEndTime/100;
+                finish.tm_min=g_GWConfig.Sabac.nEndTime%100;
+                finish.tm_sec=0;
+                const time_t expiry=temporary ? schedule.live.end : mktime(&finish);
+                localtime_s(&finish,&expiry);
+                const UINT32 owner=CSabacMgr::GetInstance().GetOccupyGuildID(m_nServerGroupID);
+                SetVariable(8,finish.tm_hour*100+finish.tm_min);
+                SetVariable(14,owner);
+                SetVariable(15,owner);
+                SetVariable(16,(INT32)expiry);
+            }
             m_bSabacStarted = TRUE;
             m_bSabacEventTriggered = FALSE;
 
             CGSGuild* poGuild = CGuildMgr::GetInstance().FindGuild(CSabacMgr::GetInstance().GetOccupyGuildID(m_nServerGroupID));
-            if (poGuild && !poGuild->IsJoinSabacToday())
+            if (!temporary && poGuild && !poGuild->IsJoinSabacToday())
             {
                 UINT32 dwTime = CGameWorld::GetInstance().GetGameTime() - 86400 * 3;
 

@@ -1,0 +1,31 @@
+{
+  "sourceSha": "AF7A2BA69A17DE180A792918D37132A09C815991F13EAFA87E9BF86E4089BF3D",
+  "candidateSha": "DF4EBD1566795217BF6F3411AC7BFC5905AAF388A2C77BA34E1C421020C109BE",
+  "changed": [
+    "item.txt",
+    "monthly_card.txt"
+  ],
+  "edits": [
+    {
+      "member": "item.txt",
+      "id": "1500894",
+      "field": "Description",
+      "old": "\u5185\u542B16\u4E2A\u672C\u804C\u4E1A\u94ED\u6587\u77F3\uFF0C2\u4E2A\u51A5\u60F3\u4E39\uFF0C\u53F3\u952E\u70B9\u51FB\u6253\u5F00\u3002",
+      "value": "\u5185\u542B100\u4E2A\u672C\u804C\u4E1A\u94ED\u6587\u77F3\uFF0C2\u4E2A\u51A5\u60F3\u4E39\uFF0C\u53F3\u952E\u70B9\u51FB\u6253\u5F00\u3002"
+    },
+    {
+      "member": "item.txt",
+      "id": "1410104",
+      "field": "Description",
+      "old": "\u4F7F\u7528\u540E\u83B7\u5F97\u201C\u739B\u6CD5\u81F3\u5C0A\u201D\u9650\u65F6\u79F0\u53F7\uFF0C\u6709\u6548\u671F30\u5929\u3002",
+      "value": "\u4F7F\u7528\u540E\u83B7\u5F97\u201C\u739B\u6CD5\u81F3\u5C0A\u201D\u9650\u65F6\u79F0\u53F7\uFF0C\u6709\u6548\u671F7\u5929\u3002"
+    },
+    {
+      "member": "monthly_card.txt",
+      "id": "10",
+      "field": "Time",
+      "old": "30",
+      "value": "7"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "success": false,
+  "owned_roles_only": true,
+  "gui_verified": false,
+  "invincible": false,
+  "direct_hp_or_death_used": false,
+  "owner": 1328,
+  "attacker": 1329,
+  "rune": 3,
+  "book": {
+    "book": 33003,
+    "skill": 3003,
+    "before": 1,
+    "after": 0,
+    "acknowledged_level": 0
+  },
+  "pet": 268511175,
+  "normal_incoming": [
+    {
+      "caster": 1329,
+      "spell": 30280,
+      "target": 268511175,
+      "delta": -1
+    },
+    {
+      "caster": 1329,
+      "spell": 30280,
+      "target": 268511175,
+      "delta": -1
+    }
+  ],
+  "explosion": [],
+  "pet_dead": false,
+  "errors": [
+    "Game returned error 9473"
+  ],
+  "transform": null,
+  "error": "Natural nonlethal incoming damage did not trigger60571",
+  "traceback": "Traceback (most recent call last):\n  File \"D:\\1.05\\1.05CQYH\\CQYH\\Server\\Tools\\ClassSkillAudit\\Taoist\\probe_skeleton_death.py\", line 42, in main\n    assert transform and pet not in c.dead,'Natural nonlethal incoming damage did not trigger60571'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Natural nonlethal incoming damage did not trigger60571\n"
+}

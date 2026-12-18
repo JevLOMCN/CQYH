@@ -1,0 +1,324 @@
+[
+  {
+    "id": "0",
+    "name": "银币",
+    "script": "",
+    "cd": "0",
+    "grp": null
+  },
+  {
+    "id": "2011",
+    "name": "龙卫灵匣",
+    "script": "",
+    "cd": "0",
+    "grp": null
+  },
+  {
+    "id": "90166",
+    "name": "五龙卫之书",
+    "script": "Deleteitem",
+    "cd": "0",
+    "grp": null
+  },
+  {
+    "id": "90500",
+    "name": "龙卫残卷",
+    "script": "",
+    "cd": "0",
+    "grp": null
+  },
+  {
+    "id": "90501",
+    "name": "龙卫残卷1",
+    "script": "",
+    "cd": "0",
+    "grp": null
+  },
+  {
+    "id": "90502",
+    "name": "龙卫秘典",
+    "script": "",
+    "cd": "0",
+    "grp": null
+  },
+  {
+    "id": "90503",
+    "name": "龙卫秘典1",
+    "script": "",
+    "cd": "0",
+    "grp": null
+  },
+  {
+    "id": "91145",
+    "name": "龙卫殿通行证",
+    "script": "",
+    "cd": "0",
+    "grp": null
+  },
+  {
+    "id": "1370001",
+    "name": "龙卫之乡经验包",
+    "script": "MFCSJingYan1",
+    "cd": "0",
+    "grp": null
+  },
+  {
+    "id": "1370101",
+    "name": "龙卫之乡灵药包",
+    "script": "MFCSLingYao1",
+    "cd": "0",
+    "grp": null
+  },
+  {
+    "id": "1502015",
+    "name": "龙卫红包",
+    "script": "ChunJie_12",
+    "cd": "0",
+    "grp": null
+  },
+  {
+    "id": "1502021",
+    "name": "初级龙卫觉醒包",
+    "script": "LW_libao1",
+    "cd": "0",
+    "grp": null
+  },
+  {
+    "id": "1502022",
+    "name": "中级龙卫觉醒包",
+    "script": "LW_libao2",
+    "cd": "0",
+    "grp": null
+  },
+  {
+    "id": "1502023",
+    "name": "高级龙卫觉醒包",
+    "script": "LW_libao3",
+    "cd": "0",
+    "grp": null
+  },
+  {
+    "id": "1500305",
+    "name": "龙卫礼盒1",
+    "script": "HuoYue5",
+    "cd": "0",
+    "grp": null
+  },
+  {
+    "id": "1370206",
+    "name": "毒虫迷宫银币包",
+    "script": "MFCSYinBi6",
+    "cd": "0",
+    "grp": null
+  },
+  {
+    "id": "1501500",
+    "name": "皇室宝库积分卷",
+    "script": "YinBiJYB20W",
+    "cd": "0",
+    "grp": null
+  },
+  {
+    "id": "1370202",
+    "name": "巨木之森银币包",
+    "script": "MFCSYinBi2",
+    "cd": "0",
+    "grp": null
+  },
+  {
+    "id": "2344",
+    "name": "聚宝银币",
+    "script": "SummonSnowWarrior_2",
+    "cd": "10000",
+    "grp": null
+  },
+  {
+    "id": "1501204",
+    "name": "龙卫残卷宝匣",
+    "script": "2021SSY_4",
+    "cd": "0",
+    "grp": null
+  },
+  {
+    "id": "1501203",
+    "name": "龙卫残卷红包",
+    "script": "2021SSY_3",
+    "cd": "0",
+    "grp": null
+  },
+  {
+    "id": "1501061",
+    "name": "龙卫传人",
+    "script": "Title_LWCR",
+    "cd": "0",
+    "grp": null
+  },
+  {
+    "id": "1505010",
+    "name": "龙卫礼包",
+    "script": "CJ2023",
+    "cd": "0",
+    "grp": null
+  },
+  {
+    "id": "140105",
+    "name": "龙卫礼盒11",
+    "script": "HuoYue51",
+    "cd": "0",
+    "grp": null
+  },
+  {
+    "id": "1710103",
+    "name": "龙卫任务物品礼包",
+    "script": "",
+    "cd": "0",
+    "grp": null
+  },
+  {
+    "id": "2321",
+    "name": "龙卫找回礼盒1",
+    "script": "Recover_DragonDaily",
+    "cd": "0",
+    "grp": null
+  },
+  {
+    "id": "1370201",
+    "name": "龙卫之乡银币包",
+    "script": "MFCSYinBi1",
+    "cd": "0",
+    "grp": null
+  },
+  {
+    "id": "1710151",
+    "name": "龙卫主题礼包1",
+    "script": "",
+    "cd": "0",
+    "grp": null
+  },
+  {
+    "id": "1370205",
+    "name": "沃玛珍宝银币包",
+    "script": "MFCSYinBi5",
+    "cd": "0",
+    "grp": null
+  },
+  {
+    "id": "1370204",
+    "name": "昔日龙脉银币包",
+    "script": "MFCSYinBi4",
+    "cd": "0",
+    "grp": null
+  },
+  {
+    "id": "1501407",
+    "name": "小银票",
+    "script": "YinBiJYB20W",
+    "cd": "0",
+    "grp": null
+  },
+  {
+    "id": "1601048",
+    "name": "序列38：龙卫传人称号礼包",
+    "script": "Mrpm10",
+    "cd": "0",
+    "grp": null
+  },
+  {
+    "id": "1700025",
+    "name": "银币1",
+    "script": "",
+    "cd": "0",
+    "grp": null
+  },
+  {
+    "id": "1502033",
+    "name": "银币加油包",
+    "script": "YinBiJYB",
+    "cd": "0",
+    "grp": null
+  },
+  {
+    "id": "1370209",
+    "name": "银币礼包10000",
+    "script": "YinBiJYB1W",
+    "cd": "0",
+    "grp": null
+  },
+  {
+    "id": "1370212",
+    "name": "银币礼包100000",
+    "script": "YinBiJYB10W",
+    "cd": "0",
+    "grp": null
+  },
+  {
+    "id": "1370214",
+    "name": "银币礼包1000000",
+    "script": "YinBiJYB100W",
+    "cd": "0",
+    "grp": null
+  },
+  {
+    "id": "1370215",
+    "name": "银币礼包150000",
+    "script": "YinBiJYB15W",
+    "cd": "0",
+    "grp": null
+  },
+  {
+    "id": "1370210",
+    "name": "银币礼包20000",
+    "script": "YinBiJYB2W",
+    "cd": "0",
+    "grp": null
+  },
+  {
+    "id": "1370211",
+    "name": "银币礼包50000",
+    "script": "YinBiJYB5W",
+    "cd": "0",
+    "grp": null
+  },
+  {
+    "id": "1370213",
+    "name": "银币礼包500000",
+    "script": "YinBiJYB",
+    "cd": "0",
+    "grp": null
+  },
+  {
+    "id": "2329",
+    "name": "英杰银币",
+    "script": "SummonSnowWarrior_2",
+    "cd": "10000",
+    "grp": null
+  },
+  {
+    "id": "1370203",
+    "name": "英雄土城银币包",
+    "script": "MFCSYinBi3",
+    "cd": "0",
+    "grp": null
+  },
+  {
+    "id": "1500892",
+    "name": "至尊银币礼包",
+    "script": "YinBiJYB15W",
+    "cd": "0",
+    "grp": null
+  },
+  {
+    "id": "1370207",
+    "name": "猪妖秘宝银币包",
+    "script": "MFCSYinBi7",
+    "cd": "0",
+    "grp": null
+  },
+  {
+    "id": "1370208",
+    "name": "祖玛旧梦银币包",
+    "script": "MFCSYinBi8",
+    "cd": "0",
+    "grp": null
+  }
+]

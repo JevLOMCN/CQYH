@@ -1,0 +1,87 @@
+{
+  "success": true,
+  "reference_files_sha256": {
+    "D:\\TLCY\\天龙传永\\游戏数据\\Database\\System\\技能数据\\技能数据\\2558-0-法师-元素星辰-0-全铭文-火系-触发判定.txt": "31bc817d5be1d4e91f082c0d7e8b85258efe4c49a13af1f596c390957f491e7f",
+    "D:\\TLCY\\天龙传永\\游戏数据\\Database\\System\\技能数据\\技能数据\\2558-0-法师-元素星辰-0-全铭文-冰系-触发判定.txt": "d0e3412ac346d3cacd47d223654e779f5465653a5abb7dcfcc7556cd7a58b584",
+    "D:\\TLCY\\天龙传永\\游戏数据\\Database\\System\\技能数据\\技能数据\\2558-0-法师-元素星辰-0-全铭文-雷系-触发判定.txt": "d453db42139ca1aae911b10265f8fb29135b145969951da280121a5b46851aaa"
+  },
+  "routing_matrix": [
+    {
+      "element": 0,
+      "rune": 0,
+      "ordinary": true,
+      "reference_child": "法师-元素星辰-0-无铭文-火系-触发判定"
+    },
+    {
+      "element": 0,
+      "rune": 1,
+      "ordinary": false,
+      "reference_child": "法师-元素星辰-1-焚薪印-火系-触发判定"
+    },
+    {
+      "element": 0,
+      "rune": 2,
+      "ordinary": true,
+      "reference_child": "法师-元素星辰-0-无铭文-火系-触发判定"
+    },
+    {
+      "element": 0,
+      "rune": 3,
+      "ordinary": true,
+      "reference_child": "法师-元素星辰-0-无铭文-火系-触发判定"
+    },
+    {
+      "element": 1,
+      "rune": 0,
+      "ordinary": true,
+      "reference_child": "法师-元素星辰-0-无铭文-冰系-触发判定"
+    },
+    {
+      "element": 1,
+      "rune": 1,
+      "ordinary": true,
+      "reference_child": "法师-元素星辰-0-无铭文-冰系-触发判定"
+    },
+    {
+      "element": 1,
+      "rune": 2,
+      "ordinary": true,
+      "reference_child": "法师-元素星辰-0-无铭文-冰系-触发判定"
+    },
+    {
+      "element": 1,
+      "rune": 3,
+      "ordinary": false,
+      "reference_child": "法师-元素星辰-3-霜恸印-冰系-触发判定"
+    },
+    {
+      "element": 2,
+      "rune": 0,
+      "ordinary": true,
+      "reference_child": "法师-元素星辰-0-无铭文-雷系-触发判定"
+    },
+    {
+      "element": 2,
+      "rune": 1,
+      "ordinary": true,
+      "reference_child": "法师-元素星辰-0-无铭文-雷系-触发判定"
+    },
+    {
+      "element": 2,
+      "rune": 2,
+      "ordinary": false,
+      "reference_child": "法师-元素星辰-2-雷劫印-雷系-触发判定"
+    },
+    {
+      "element": 2,
+      "rune": 3,
+      "ordinary": true,
+      "reference_child": "法师-元素星辰-0-无铭文-雷系-触发判定"
+    }
+  ],
+  "native_parameter_sha256": "887f126b974be0dc9ceddb2e358b27e5572b49bd09e667295a9f805d014e5d20",
+  "native_coefficients_equal_across_runes": true,
+  "parameter_checks": 16,
+  "matching_rune_special_effects_restored": false,
+  "ws_verified": false
+}

@@ -1,0 +1,258 @@
+{
+  "input_hashes": {
+    "spell.txt": "1cfd4d53d33401d9aff091b28aa628f21335aaae70fa152ebc26de48ae9ce8c0",
+    "spell_var.txt": "732aea7efebda5097cfd21dad3df6472d9e613d36b1f6179f3e65e7ad5b378c0",
+    "modifier_tree.mdf": "5bbb69f0b733f72caeafb9abc0018cc72618e6475ef7ff58dbf60657b38e90cc"
+  },
+  "changes": [
+    {
+      "id": "3019",
+      "rune": "0",
+      "fields": {
+        "CasterCheckNode": 18553,
+        "OnCast": 18554
+      }
+    },
+    {
+      "id": "3020",
+      "rune": "0",
+      "fields": {
+        "OnExCast5": 103,
+        "HardTime": 1750,
+        "HardTimeAffectedByCharLevel": 0,
+        "BeforeEffect": 18555
+      }
+    },
+    {
+      "id": "3021",
+      "rune": "0",
+      "fields": {
+        "OnExCast1": 103,
+        "HardTime": 1750,
+        "HardTimeAffectedByCharLevel": 0,
+        "BeforeEffect": 18556,
+        "ExCastTime1": 900
+      }
+    },
+    {
+      "id": "3028",
+      "rune": "0",
+      "fields": {
+        "OnPrepare": 17,
+        "OnExCast1": 1,
+        "OnExCast2": 18557,
+        "NextSpell": 30280
+      }
+    },
+    {
+      "id": "30280",
+      "rune": "0",
+      "fields": {
+        "OnCast": 18558,
+        "BeforeEffect": 18559
+      }
+    }
+  ],
+  "nodes": [
+    {
+      "id": 18553,
+      "kind": 0,
+      "key": 268,
+      "params": [
+        3019,
+        2,
+        0
+      ],
+      "name": "Taoist_Core"
+    },
+    {
+      "id": 18554,
+      "kind": 0,
+      "key": 268,
+      "params": [
+        3019,
+        0,
+        0
+      ],
+      "name": "Taoist_Core"
+    },
+    {
+      "id": 18555,
+      "kind": 1,
+      "key": 1,
+      "params": [
+        0,
+        [
+          1,
+          "X1"
+        ],
+        0
+      ],
+      "name": "Taoist_Core"
+    },
+    {
+      "id": 18556,
+      "kind": 1,
+      "key": 1,
+      "params": [
+        0,
+        [
+          1,
+          "X1"
+        ],
+        0
+      ],
+      "name": "Taoist_Core"
+    },
+    {
+      "id": 18557,
+      "kind": 0,
+      "key": 205,
+      "params": [
+        30280,
+        0,
+        0
+      ],
+      "name": "Taoist_Core"
+    },
+    {
+      "id": 18558,
+      "kind": 0,
+      "key": 5,
+      "params": [
+        0,
+        0,
+        0
+      ],
+      "name": "Taoist_Core"
+    },
+    {
+      "id": 18559,
+      "kind": 1,
+      "key": 1,
+      "params": [
+        [
+          1,
+          "X1"
+        ],
+        [
+          2,
+          "X2"
+        ],
+        0
+      ],
+      "name": "Taoist_Core"
+    }
+  ],
+  "basis": "3019 uses native saved pet9291/type1, normal3008 lifetime/AI and global two-pet cap, no advanced rune inheritance.3028 actual30280child, object target, own projectile and reference10/16+1.0/1.1tao.3020 impact1500ms from currentWS fifth phase and3021 reference900ms, single currentWSgeometry scan each; life1750covers impact. NativeX1=.8/.9and300000msCD retained, not reference2.5/3.0or120/60sec. No client edits, no deployment. Missing swords trap visuals and other skills are separately pending.",
+  "gui_verified": false,
+  "ws_verified": false,
+  "replaced_orphan_child_variables": [
+    {
+      "ID": "30280",
+      "RuneSlotID": "0",
+      "Level": "0",
+      "Variable1": "X1",
+      "Value1": "1",
+      "Variable2": "X2",
+      "Value2": "4",
+      "Variable3": "X3",
+      "Value3": "-5000",
+      "Variable4": "",
+      "Value4": "",
+      "Variable5": "",
+      "Value5": "",
+      "Variable6": "",
+      "Value6": "",
+      "Variable7": "",
+      "Value7": "",
+      "Variable8": "",
+      "Value8": "",
+      "Variable9": "",
+      "Value9": "",
+      "Variable10": "",
+      "Value10": "",
+      "Variable11": "",
+      "Value11": "",
+      "Variable12": "",
+      "Value12": "",
+      "GameVersion": "",
+      "SpellName": "",
+      "MainSpeciality": "",
+      "SecondSpeciality": "",
+      "ThirdSpeciality": "",
+      "DetailDescription": "",
+      "RuneDescription": "",
+      "DescriptiveWords": "",
+      "UseMethod": "",
+      "AttackRange": "",
+      "EffectRange": "",
+      "EffectRangeEnum": "",
+      "SpEfctLinkID1": "",
+      "SpEfctDesc1": "",
+      "SpEfctLinkID2": "",
+      "SpEfctDesc2": "",
+      "SpEfctLinkID3": "",
+      "SpEfctDesc3": "",
+      "SpEfctLinkID4": "",
+      "SpEfctDesc4": "",
+      "SpEfctLinkID5": "",
+      "SpEfctDesc5": "",
+      "SpEfctLinkID6": "",
+      "SpEfctDesc6": ""
+    },
+    {
+      "ID": "30280",
+      "RuneSlotID": "0",
+      "Level": "1",
+      "Variable1": "X1",
+      "Value1": "2",
+      "Variable2": "X2",
+      "Value2": "6",
+      "Variable3": "X3",
+      "Value3": "-5000",
+      "Variable4": "",
+      "Value4": "",
+      "Variable5": "",
+      "Value5": "",
+      "Variable6": "",
+      "Value6": "",
+      "Variable7": "",
+      "Value7": "",
+      "Variable8": "",
+      "Value8": "",
+      "Variable9": "",
+      "Value9": "",
+      "Variable10": "",
+      "Value10": "",
+      "Variable11": "",
+      "Value11": "",
+      "Variable12": "",
+      "Value12": "",
+      "GameVersion": "",
+      "SpellName": "",
+      "MainSpeciality": "",
+      "SecondSpeciality": "",
+      "ThirdSpeciality": "",
+      "DetailDescription": "",
+      "RuneDescription": "",
+      "DescriptiveWords": "",
+      "UseMethod": "",
+      "AttackRange": "",
+      "EffectRange": "",
+      "EffectRangeEnum": "",
+      "SpEfctLinkID1": "",
+      "SpEfctDesc1": "",
+      "SpEfctLinkID2": "",
+      "SpEfctDesc2": "",
+      "SpEfctLinkID3": "",
+      "SpEfctDesc3": "",
+      "SpEfctLinkID4": "",
+      "SpEfctDesc4": "",
+      "SpEfctLinkID5": "",
+      "SpEfctDesc5": "",
+      "SpEfctLinkID6": "",
+      "SpEfctDesc6": ""
+    }
+  ]
+}

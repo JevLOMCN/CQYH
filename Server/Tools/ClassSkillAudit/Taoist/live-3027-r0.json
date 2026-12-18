@@ -1,0 +1,103 @@
+{
+  "success": false,
+  "rune": 0,
+  "owned_roles_only": true,
+  "gui_verified": false,
+  "invincible": false,
+  "owner": 1271,
+  "ally": 1272,
+  "normal_book_learning": {
+    "book": 33020,
+    "skill": 3027,
+    "before": 1,
+    "after": 0,
+    "acknowledged_level": 0
+  },
+  "rank": {
+    "rune": 0,
+    "level": 0
+  },
+  "geometry": {
+    "owner": [
+      32560,
+      3504
+    ],
+    "ally": [
+      32560,
+      3536
+    ],
+    "center": [
+      32560,
+      3504
+    ],
+    "enemies": {
+      "268511136": [
+        32560,
+        3568
+      ],
+      "268511137": [
+        32624,
+        3568
+      ]
+    }
+  },
+  "baseline_incoming": [
+    {
+      "caster": 268511136,
+      "spell": 3664,
+      "target": 1272,
+      "delta": -8
+    },
+    {
+      "caster": 268511137,
+      "spell": 3664,
+      "target": 1272,
+      "delta": -13
+    },
+    {
+      "caster": 268511136,
+      "spell": 3664,
+      "target": 1272,
+      "delta": -5
+    },
+    {
+      "caster": 268511137,
+      "spell": 3664,
+      "target": 1272,
+      "delta": -5
+    }
+  ],
+  "damage_hits": [
+    {
+      "caster": 1271,
+      "spell": 3027,
+      "target": 268511137,
+      "delta": -39
+    },
+    {
+      "caster": 1271,
+      "spell": 3027,
+      "target": 268511136,
+      "delta": -43
+    }
+  ],
+  "self_states": [
+    {
+      "aura": 30270,
+      "instance": 2,
+      "caster": 1271,
+      "duration": 3062
+    }
+  ],
+  "ally_states": [
+    {
+      "aura": 30270,
+      "instance": 2,
+      "caster": 1271,
+      "duration": 3062
+    }
+  ],
+  "error": "Wrong authored shield lifetime",
+  "traceback": "Traceback (most recent call last):\n  File \"D:\\1.05\\1.05CQYH\\CQYH\\Server\\Tools\\ClassSkillAudit\\Taoist\\probe_four.py\", line 44, in main\n    assert own[0]['duration']==(5100 if a.rune==1 else 3100) and ally[0]['duration']==3100,'Wrong authored shield lifetime'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Wrong authored shield lifetime\n",
+  "errors": []
+}

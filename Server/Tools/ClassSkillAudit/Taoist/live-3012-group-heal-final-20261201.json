@@ -1,0 +1,69 @@
+{
+  "success": true,
+  "skill": 3012,
+  "owned_roles_only": true,
+  "gui_verified": false,
+  "caster": 1630,
+  "ally": 1631,
+  "normal_book_learning": {
+    "book": 33012,
+    "skill": 3012,
+    "before": 1,
+    "after": 0,
+    "acknowledged_level": 0
+  },
+  "passive_control": {
+    "caster": {
+      "before": [
+        718,
+        764
+      ],
+      "after": [
+        718,
+        764
+      ],
+      "gain": 0
+    },
+    "ally": {
+      "before": [
+        678,
+        764
+      ],
+      "after": [
+        689,
+        764
+      ],
+      "gain": 11
+    }
+  },
+  "hp": {
+    "caster": {
+      "before": [
+        718,
+        764
+      ],
+      "after": [
+        764,
+        764
+      ],
+      "gain": 46
+    },
+    "ally": {
+      "before": [
+        689,
+        764
+      ],
+      "after": [
+        740,
+        764
+      ],
+      "gain": 51
+    }
+  },
+  "payment": {
+    "mp_before": 1003,
+    "mp_after": 970,
+    "runes_before": 1794,
+    "runes_after": 1794
+  }
+}

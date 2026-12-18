@@ -1,12 +1,23 @@
-#include "stdafx.h"
+﻿#include "stdafx.h"
+#include "ws_wushuang_runtime.h"
+#include "ws_dragon_effects.h"
+#include "excellent_effects.h"
+#include "equipment_extra.h"
+#include "ws_appearance_runtime.h"
+#include "attribute/ws_class_attack_policy.h"
+#include "mount_effects.h"
+#include "sorcerer_aura_policy.h"
+#include "spear_skills.h"
 #include "aura_instance.h"
 #include "game_world.h"
 #include "modifier_tree.h"
 #include "character.h"
+#include "role.h"
 #include "level_data.h"
 #include "message_handler.h"
 #include "attr_conversion_data.h"
 #include "guild_mgr.h"
+#include "sorcerer_cond_switch_policy.h"
 
 CAuraInstance::OnTimeupEffectFunc CAuraInstance::m_TimeupFunc[] = 
 {
@@ -48,6 +59,7 @@ CAuraInstance::~CAuraInstance(void)
 
 void CAuraInstance::UnInit(void)
 {
+    cqyh::wushuang::AuraRemoved(this,nullptr);cqyh::dragon::ResetAura(this);
 	CGameWorld::GetInstance().DelAuraInstance(this);
 }
 
@@ -101,8 +113,8 @@ BOOL CAuraInstance::Init(CAura* pInfo, ExtraParam* pExParam, CCharacter* poCaste
 		INT32 eSpellAtkType = GetAttr(aatAttackType);
 		LOG_PROCESS_ERROR(eSpellAtkType > spatInvalid && eSpellAtkType < spatTotal);
 
-		INT64 llAtkHi = AttrList.GetAttr(s_MaxAtkTable[eSpellAtkType]);
-		INT64 llAtkLo = AttrList.GetAttr(s_AtkTable[eSpellAtkType]);
+		INT64 llAtkHi = AttrList.GetAttr(s_MaxAtkTable[WsClassAttackPolicy::SourceType(poCaster->GetClass(), eSpellAtkType, (poCaster->GetObjType() == otRole || poCaster->GetObjType() == otHero))]);
+		INT64 llAtkLo = AttrList.GetAttr(s_AtkTable[WsClassAttackPolicy::SourceType(poCaster->GetClass(), eSpellAtkType, (poCaster->GetObjType() == otRole || poCaster->GetObjType() == otHero))]);
 
 		LOG_PROCESS_ERROR(llAtkLo <= llAtkHi);
 
@@ -125,15 +137,30 @@ Exit0:
 BOOL CAuraInstance::OnAppend(CCharacter* poCaster, CCharacter* pChar)
 {
 	INT32 nRetCode = 0;
+	const BOOL sorcererCurse = GetID() == 32050 || GetID() == 32051;
+	const INT32 oldMagDef = sorcererCurse ? pChar->GetAttr(catMaxMagDef) : 0;
+	const INT32 oldPhyDef = sorcererCurse ? pChar->GetAttr(catMaxPhyDef) : 0;
 
 //	m_Data.m_nAttrTable[aatEffectPct] += m_Data.m_nAttrTable[aatEffectPct] * m_Data.m_nAttrTable[aatStackEfficient] / RATE_MAX;
 //	m_Data.m_nAttrTable[aatEffectValue] += m_Data.m_nAttrTable[aatEffectValue] * m_Data.m_nAttrTable[aatStackEfficient] / RATE_MAX;
 
 	nRetCode = CModifierTree::GetInstance().ApplyGlobalNode(GetAttr(aatOnAppend), pChar, &m_ExtraParam);
 	LOG_PROCESS_ERROR(nRetCode >= 0);
+	if (sorcererCurse)
+	{
+		static INT32 remaining = 24;
+		if (remaining-- > 0)
+			INF("WS sorcerer aura append id=%d target=%u magDef=%d->%d phyDef=%d->%d value=%d", GetID(), pChar->GetObjID(), oldMagDef, pChar->GetAttr(catMaxMagDef), oldPhyDef, pChar->GetAttr(catMaxPhyDef), GetEffectValue());
+	}
 
+    cqyh::dragon::AuraApplied(this,poCaster,pChar);
+    if(GetID()==38910)pChar->IncControlCount(cclStun);
+    if(GetID()==43570)pChar->IncControlCount(cclFreeze);
+    if(GetID()==65181)pChar->IncControlCount(cclSlowed);
 	poCaster->TrigEvent(meoOnAppendAuraAsCaster, NULL);
 	pChar->TrigEvent(meoOnAppendAura, NULL);
+	if (GetID() == 32134)
+		cqyh::sorcerer::RecoverInfusionCrystals(pChar, 3);
 
 	return TRUE;
 Exit0:
@@ -180,6 +207,18 @@ Exit0:
 BOOL CAuraInstance::OnTimeup(CCharacter* pChar)
 {
 	INT32 nRetCode = 0;
+    cqyh::appearance::AuraTimeup(this,pChar);
+    cqyh::excellent::AuraTimeup(this,pChar);
+    cqyh::equipment_extra::AuraTimeup(this,pChar);
+    // Reference PlayerBuff.2527: 500 experience every nine seconds. The
+    // existing finite aura timer handles expiry and database restoration;
+    // this is a periodic reward, not kill XP or an experience multiplier.
+    if ((GetID() == 2527 || GetID() == 2529) && pChar && pChar->GetObjType() == otRole)
+        static_cast<CRole*>(pChar)->AddExp(GetID()==2529?1250:500, FALSE, FALSE);
+	if (cqyh::sorcerer::IsInfusionRegeneration(GetID()))
+		cqyh::sorcerer::RecoverInfusionCrystals(pChar, 1);
+	if (GetID() >= 32150 && GetID() <= 32153)
+		cqyh::sorcerer::DevourTick(this, pChar);
 
 	nRetCode = CModifierTree::GetInstance().ApplyGlobalNode(GetAttr(aatOnTimeup), pChar, &m_ExtraParam);
 	LOG_PROCESS_ERROR(nRetCode >= 0);
@@ -213,6 +252,13 @@ BOOL CAuraInstance::OnRemove(CCharacter* pChar, BOOL bTrigOnRemove)
 	nRetCode = CModifierTree::GetInstance().RollBackGlobalNode(GetAttr(aatOnAppend), pChar, &m_ExtraParam);
 	LOG_CHECK_ERROR(nRetCode >= 0);
 
+    cqyh::wushuang::AuraRemoved(this,pChar);
+    cqyh::dragon::AuraRemoved(this,pChar);
+    if(GetID()==38910)pChar->DecControlCount(cclStun);
+    if(GetID()==43570)pChar->DecControlCount(cclFreeze);
+    if(GetID()==65181)pChar->DecControlCount(cclSlowed);
+    if(GetID()==30103 && pChar && pChar->GetHp()>pChar->GetAttr(catMaxHp))
+        pChar->ChangeHp(pChar->GetAttr(catMaxHp)-pChar->GetHp(),cdrAura);
 	pChar->TrigEvent(meoOnRemoveAura, NULL);
 
 	return TRUE;
@@ -281,16 +327,33 @@ void CAuraInstance::ResetFrm(INT32 nDurationFrm, INT32 nIntervalFrm, BOOL bNeedS
 
 	nDelayFrm = GetDelayFrm();
 
-	INT32 nTrigTimes = nIntervalFrm == 0 ? 1 : 1 + (nDurationFrm - nDelayFrm) / nIntervalFrm;
-
-	m_IntervalTimer.Enable(nIntervalFrm, nTrigTimes, CGameWorld::GetInstance().GetGameFrame(), nDelayFrm);
+	const bool crystal = (GetID() == 32041 || GetID() == 32042) && GetAttr(aatEternal);
+	// A one-second crystal regeneration refresh must not postpone a three-
+	// second healing tick forever. Eternal crystals also need a continuing
+	// timer rather than the finite count derived from their display duration.
+	if (!crystal || !bNeedSync)
+	{
+		const UINT32 nTrigTimes = crystal ? ~UINT32(0)
+			: (nIntervalFrm == 0 ? 1 : 1 + (nDurationFrm - nDelayFrm) / nIntervalFrm);
+		m_IntervalTimer.Enable(nIntervalFrm, nTrigTimes, CGameWorld::GetInstance().GetGameFrame(), nDelayFrm);
+	}
 
 	m_nDestroyFrm = CGameWorld::GetInstance().GetGameFrame() + nDurationFrm;
 
-	m_Data.m_nAttrTable[aatDuration] = nDurationFrm * 1000 / GAME_FPS;
-	m_Data.m_nAttrTable[aatInterval] = nIntervalFrm * 1000 / GAME_FPS;
+	m_Data.m_nAttrTable[aatDuration] = static_cast<INT32>(static_cast<INT64>(nDurationFrm) * 1000 / GAME_FPS);
+	m_Data.m_nAttrTable[aatInterval] = static_cast<INT32>(static_cast<INT64>(nIntervalFrm) * 1000 / GAME_FPS);
 
 	m_bNeedSync = bNeedSync;
+}
+
+void CAuraInstance::ResetIntervalFrm(INT32 interval,BOOL sync)
+{
+    if(interval<=0)return;
+    const INT32 now=CGameWorld::GetInstance().GetGameFrame();
+    const INT32 remain=g_Max(0,m_nDestroyFrm-now);
+    m_IntervalTimer.Enable(interval,1+remain/interval,now,interval);
+    m_Data.m_nAttrTable[aatInterval]=INT32(INT64(interval)*1000/GAME_FPS);
+    if(sync)m_bNeedSync=TRUE;
 }
 
 UINT32 CAuraInstance::GetRemainFrm(void)
@@ -311,6 +374,8 @@ void CAuraInstance::DoTimeupEffect(CCharacter* poTarget, BOOL bRunFormular)
 		(this->*m_TimeupFunc[nCategory])(poTarget);
 	}
 
+    if(m_nTotalEffectValue<0)
+        m_nTotalEffectValue=-cqyh::appearance::AbsorbDamage(poTarget,-m_nTotalEffectValue);
 	nRemainHp = poTarget->GetHp() + m_nTotalEffectValue;
 
 	poTarget->TrigEvent(meoOnAuraEffect, NULL);
@@ -324,14 +389,26 @@ void CAuraInstance::DoTimeupEffect(CCharacter* poTarget, BOOL bRunFormular)
 	}
 #endif  // _ROBOT
 
-	poTarget->ChangeHp(m_nTotalEffectValue, cdrAura);
+	{
+		const INT32 before=poTarget->GetHp();
+		poTarget->ChangeHp(m_nTotalEffectValue, cdrAura);
+        cqyh::excellent::DotApplied(this,CGameWorld::GetInstance().FindValidCharacter(m_dwCasterID),poTarget,before-poTarget->GetHp());
+		cqyh::spear::DamageApplied(CGameWorld::GetInstance().FindValidCharacter(m_dwCasterID),poTarget,before-poTarget->GetHp(),false);
+	}
 Exit0:
 	return;
 }
 
 void CAuraInstance::_DotEffect(CCharacter* poTarget)
 {
-	INT32 eAttackType = 0;
+	const bool sorcererDot = cqyh::sorcerer::IsSoulPunctureDot(GetID());
+	const bool bladeBleed = GetID() == 15474;
+	INT32 eAttackType = (sorcererDot || bladeBleed) ? GetAttr(aatAttackType) : 0;
+	// Blade bleed has a real rank-dependent attack coefficient. The legacy
+	// generic DoT path only consumed the flat component, silently losing it.
+	INT32 tickSnapshot = m_nEffectValue;
+	if (bladeBleed) tickSnapshot += static_cast<INT32>(m_llAtk * m_nEffectPct / RATE_MAX);
+	INT32& tickValue = (sorcererDot || bladeBleed) ? tickSnapshot : m_nEffectValue;
 	INT64 llAtkX = 0;
 	INT32 nDamageTypeValue = 0;
 	INT64 llA = 0;
@@ -343,6 +420,8 @@ void CAuraInstance::_DotEffect(CCharacter* poTarget)
 
 	CCharacter* poCaster = CGameWorld::GetInstance().FindValidCharacter(m_dwCasterID);
 	LOG_PROCESS_ERROR(poCaster);
+	LOG_PROCESS_ERROR(eAttackType >= 0 && eAttackType < spatTotal);
+	if(cqyh::spear::SteedImmune(poTarget,poCaster,GetSpellID()))return;
 
 	if (!m_Data.m_nAttrTable[aatIgnoreDefense])
 	{
@@ -350,10 +429,10 @@ void CAuraInstance::_DotEffect(CCharacter* poTarget)
 		INT64 llDef = g_Max<INT64>(llG1 - poTarget->GetAttr(s_DefTable[eAttackType]), 0);
 		llDef = g_Random(0, llDef + 1) + poTarget->GetAttr(s_DefTable[eAttackType]);
 
-		m_nEffectValue = g_Max<INT32>(m_nEffectValue - llDef, 0);
+		tickValue = g_Max<INT32>(tickValue - llDef, 0);
 
 		if (poTarget->GetSpecies() == spcUndead)
-			m_nEffectValue += poCaster->GetAttr(catHolyDmg);
+			tickValue += g_Max(0,poCaster->GetAttr(catHolyDmg)-cqyh::spear::HolyMax(poCaster));
 
 //		if (m_oEffectFlag.CheckFlag(sfbCrit))
 //		{
@@ -361,7 +440,9 @@ void CAuraInstance::_DotEffect(CCharacter* poTarget)
 //		}
 	}
 
-	m_nTotalEffectValue = m_nEffectValue * (RATE_MAX - poTarget->GetAttr(catDmgResist)) / RATE_MAX;
+	m_nTotalEffectValue = cqyh::mount::DotDamage(poCaster,GetID(),GetAttr(aatResistType),tickValue) * (RATE_MAX - poTarget->GetAttr(catDmgResist)) / RATE_MAX;
+    m_nTotalEffectValue=cqyh::dragon::DotDamage(this,poCaster,poTarget,m_nTotalEffectValue);
+    m_nTotalEffectValue=cqyh::excellent::DotDamage(this,poCaster,poTarget,m_nTotalEffectValue);
 
 	nAbsorbValue = poTarget->GetRemainAbsorb();
 
@@ -376,6 +457,8 @@ void CAuraInstance::_DotEffect(CCharacter* poTarget)
 		nAbsorbValue = 0;
 	}
 
+	if (sorcererDot || GetID()==30102) // Current-client blood bleed is nonlethal.
+		m_nTotalEffectValue = cqyh::sorcerer::NonLethalTickDamage(poTarget->GetHp(), m_nTotalEffectValue);
 	nThreat = m_nTotalEffectValue * m_Data.m_nAttrTable[aatThreatPct] / RATE_MAX + m_Data.m_nAttrTable[aatThreatValue];
 	nThreat = nThreat <= m_Data.m_nAttrTable[aatThreatMax] ? nThreat : m_Data.m_nAttrTable[aatThreatMax];
 
@@ -455,7 +538,8 @@ void CAuraInstance::_HotEffect(CCharacter* poTarget)
 
 //	m_nTotalEffectValue = m_nEffectValue + m_nEffectPct * m_llAtk / RATE_MAX / RATE_MAX;
 
-	m_nTotalEffectValue = m_nEffectValue;
+	m_nTotalEffectValue = cqyh::dragon::HotHealing(this,poCaster,m_nEffectValue);
+    m_nTotalEffectValue = cqyh::excellent::HotHealing(this,poCaster,poTarget,m_nTotalEffectValue);
 
 	poCaster->IncCombatStat(escsTotalHeal, m_nTotalEffectValue);
 

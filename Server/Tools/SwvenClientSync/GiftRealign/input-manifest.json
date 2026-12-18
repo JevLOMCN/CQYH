@@ -1,0 +1,38 @@
+[
+  {
+    "target": "D:\\1.05\\1.05CQYH\\CQYH\\Server\\NewServer\\src\\gameserver\\gs_message_handler.cpp",
+    "before_sha256": "1AFEFA11188BBABCCCE541DB6984CC0A1B704533C663780F9295C7455EC2B260",
+    "candidate": "D:\\1.05\\compat-audit-20261212\\gift-realign\\source\\gs_message_handler.cpp",
+    "sha256": "AE1CC352D8625522F5580E3A8D4FC972FF668764A30E8AD7905F1CBAEB8B6084"
+  },
+  {
+    "target": "D:\\1.05\\1.05CQYH\\CQYH\\Server\\NewServer\\src\\manageserver\\real_money_shop\\real_money_shop.cpp",
+    "before_sha256": "67D5267F42E61F0FDE154DADCB03BABA810B07B53DAB85CE61ADA3A172DF72CA",
+    "candidate": "D:\\1.05\\compat-audit-20261212\\gift-realign\\source\\real_money_shop.cpp",
+    "sha256": "A2FDF64F7C883CF470C06690ABD82C6095E2519429ABAD3179D26FEB2BE75D42"
+  },
+  {
+    "target": "D:\\1.05\\1.05CQYH\\CQYH\\Server\\Common\\define\\ws_mount_gift_ids.h",
+    "before_sha256": null,
+    "candidate": "D:\\1.05\\compat-audit-20261212\\gift-realign\\source\\ws_mount_gift_ids.h",
+    "sha256": "B7DC39B3A7CC2EBBCA9F9E50473DE9E74D888807D633B17C7996340C1B575347"
+  },
+  {
+    "target": "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime\\bin\\commonconfig\\setting\\item.txt",
+    "before_sha256": "72666DACB7FBB511225E78935C17EE5055474C873EA1EF43699C567D7F0242B8",
+    "candidate": "D:\\1.05\\compat-audit-20261212\\gift-realign\\candidate\\item.txt",
+    "sha256": "F28C6D5A3BDF9F60A278277457C426AA9AF5F65D4AA3BAFFFEBBD62FA567516D"
+  },
+  {
+    "target": "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime\\bin\\commonconfig\\setting\\real_money_shop.txt",
+    "before_sha256": "76C9BC81F16F512D0256C68514ABDD3E0FF2BD28A877641C662FADC8A1055697",
+    "candidate": "D:\\1.05\\compat-audit-20261212\\gift-realign\\candidate\\real_money_shop.txt",
+    "sha256": "884FAF968CFBADF89DC477C9D1EF967BE3042A6AC742A117E8AC3284F98570B3"
+  },
+  {
+    "target": "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime\\bin\\commonconfig\\script\\item\\package.lua",
+    "before_sha256": "02AF001A590AD939934B1F76B91E66431C87D6044C864B537D5304C918A0CD16",
+    "candidate": "D:\\1.05\\compat-audit-20261212\\gift-realign\\candidate\\package.lua",
+    "sha256": "79CE76260578DD82B907FE1D34549DD43BA620901FFE255EE607C99651B35BE1"
+  }
+]

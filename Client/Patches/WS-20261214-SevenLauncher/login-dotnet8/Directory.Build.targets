@@ -1,0 +1,10 @@
+﻿<Project>
+  <Target Name="UseProtectedLauncher" AfterTargets="PrepareForBundle" BeforeTargets="GenerateSingleFileBundle" Condition="'$(UseProtectedBundle)' == 'true' and '$(AssemblyName)' == 'JinlinLauncher'">
+    <ItemGroup>
+      <FilesToBundle Remove="@(FilesToBundle)" Condition="'%(FilesToBundle.RelativePath)' == 'JinlinLauncher.dll' or '%(FilesToBundle.RelativePath)' == 'Wushuang.Launcher.Core.dll'" />
+      <FilesToBundle Include="$(MSBuildThisFileDirectory)publish-obf/JinlinLauncher.dll" RelativePath="JinlinLauncher.dll" />
+      <FilesToBundle Include="$(MSBuildThisFileDirectory)publish-obf/Wushuang.Launcher.Core.dll" RelativePath="Wushuang.Launcher.Core.dll" />
+    </ItemGroup>
+    <Message Importance="high" Text="Bundling both Obfuscar outputs" />
+  </Target>
+</Project>

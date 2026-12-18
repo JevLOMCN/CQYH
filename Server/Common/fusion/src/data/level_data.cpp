@@ -1,5 +1,7 @@
 #include "stdafx.h"
 #include "level_data.h"
+#include <charconv>
+#include <cstring>
 #include "script_mgr.h"
 #include "id_def.h"
 
@@ -9,7 +11,14 @@ BOOL ROLE_LEVEL_DATA::ReadLine(INT32& rnID, const char*& rpcszName, ROLE_LEVEL_D
     READ_START();
 
     READ_INT("Level", m_nLevel);
-    READ_INT("MaxExp", m_nMaxExp);
+    // Windows strtol saturates at INT_MAX. Parse the unsigned decimal directly.
+    {
+        char raw[32]{};
+        LOG_PROCESS_ERROR(pTabConfig->ReadData("MaxExp", nRow, raw, sizeof(raw)));
+        const char* end=raw+std::strlen(raw);
+        auto parsed=std::from_chars(raw,end,pData->m_nMaxExp);
+        LOG_PROCESS_ERROR(parsed.ec==std::errc{} && parsed.ptr==end && pData->m_nMaxExp>0);
+    }
     READ_INT("Pow", m_nPow);
     READ_INT("MoneyType01DailyUseLimit", m_nMoneyType01DailyUseLimit);
     READ_INT("MoneyType02DailyEarnLimit", m_nMoneyType02DailyEarnLimit);
@@ -38,7 +47,7 @@ BOOL HERO_LEVEL_DATA::ReadLine(INT32& rnID, const char*& rpcszName, HERO_LEVEL_D
 }
 
 
-INT32 GetMaxExp(INT32 nObjType, INT32 nLevel)
+INT64 GetMaxExp(INT32 nObjType, INT32 nLevel)
 {
 	if(nObjType == otHero)
 	{

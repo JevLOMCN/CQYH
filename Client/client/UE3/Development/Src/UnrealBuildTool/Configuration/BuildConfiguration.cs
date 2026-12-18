@@ -80,7 +80,7 @@ namespace UnrealBuildTool
 		public static double ProcessorCountMultiplier = Utils.GetEnvironmentVariable("ue3.ProcessorCountMultiplier", 1.5);
 
 		/** The path to the intermediate folder, relative to Development/Src. */
-		public static string BaseIntermediatePath = "../Intermediate";
+		public static string BaseIntermediatePath = Utils.GetEnvironmentVariable("UE3_INTERMEDIATE_ROOT", "../Intermediate");
 
 		/** The path to the targets folder, relative to Development/Src. */
 		public static string BaseTargetsPath = "Targets";

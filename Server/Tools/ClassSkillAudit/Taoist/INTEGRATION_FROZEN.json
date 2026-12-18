@@ -1,0 +1,9 @@
+{
+  "D:\\1.05\\1.05CQYH\\CQYH\\Server\\NewServer\\inc\\gameworld\\taoist_skills.h": "91cf0feff78ec040f9cf26fdaff665c0f80984ef88eb8d6cfa4f205000508c78",
+  "D:\\1.05\\1.05CQYH\\CQYH\\Server\\NewServer\\src\\gameworld\\object\\taoist_skills.cpp": "7ca0fd405fdf196ac6fcd19918edd9766dc158b19710f5b4e3291da8bf6e2d24",
+  "D:\\1.05\\1.05CQYH\\CQYH\\Server\\Tools\\ClassSkillAudit\\Taoist\\PUBLIC_INTEGRATION.patch": "c38e2e06ab963d14f0dc216769e8c81f0ac1ca2569f9cc43b9aadeeeb07e1108",
+  "D:\\1.05\\1.05CQYH\\CQYH\\Server\\Tools\\ClassSkillAudit\\Taoist\\PUBLIC_MOON_INTEGRATION.patch": "fe2f5f4bebb832f9cf282917aa7d5778771a4611b1aebaa12d03af9c277a0786",
+  "D:\\1.05\\1.05CQYH\\CQYH\\Server\\Tools\\ClassSkillAudit\\Taoist\\PUBLIC_SHIELD_INTEGRATION.patch": "71028104b13af72a7ed89e8d49ed0767e24894e698a90ee6c7d4f0d4cc545091",
+  "D:\\1.05\\1.05CQYH\\CQYH\\Server\\Tools\\ClassSkillAudit\\Taoist\\PUBLIC_STRENGTHEN_INTEGRATION.patch": "6345c391d68606115ffdb3db2426c2926bdc3e2e911c902f99e1288082b23a74",
+  "D:\\1.05\\1.05CQYH\\CQYH\\Server\\Tools\\ClassSkillAudit\\Taoist\\PUBLIC_SWITCH_INTEGRATION.patch": "6a1dbdc5571615c5677d0ae25f1a705edfa37d3fc3fd7f20c04c9a8d6d4a33c5"
+}

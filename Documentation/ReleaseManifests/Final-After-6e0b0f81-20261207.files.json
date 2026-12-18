@@ -1,0 +1,61 @@
+{
+  "release": "Final-After-6e0b0f81-20261207",
+  "base_commit": "6e0b0f81251ab2a6ba98c60ada17503f7f211c25",
+  "branch": "codex/ws-sync-105",
+  "server_files": 3,
+  "client_files": 2,
+  "remote_touched": false,
+  "packaging_compiled": false,
+  "packaging_restarted_services": false,
+  "local_runtime_ready_evidence": "compat-audit-20261207/mount-pvp/status-after.json",
+  "acceptance": {
+    "decompose_confirmation": "user reported fixed on v3",
+    "riding_new_pvp_rule": "local READY; GUI pending",
+    "mount_power": "configuration checks passed; GUI pending",
+    "mochong": "focused Lua checks passed; live entry GUI pending"
+  },
+  "files": [
+    {
+      "path": "服务端/runtime/bin/gameserver/gameserver64.exe",
+      "kind": "server",
+      "size": 24695296,
+      "sha256": "2f69d574fc0a63408452f090e4c8e7df21a696ed76a466613b97c5c5d1ff7c69"
+    },
+    {
+      "path": "服务端/runtime/bin/commonconfig/script/newai/6167_MoChongKu/main.lua",
+      "kind": "server",
+      "size": 5036,
+      "sha256": "ad023b50a791c4246bf46b66b897c67dd186146a7bd2543bed65d99fb09cc1e6"
+    },
+    {
+      "path": "服务端/runtime/bin/commonconfig/script/newai/6167_MoChongKu/main.uh",
+      "kind": "server",
+      "size": 2726,
+      "sha256": "290353ebfb015db212445d286f84d3d325dde514d02e7739b81dae2c5d265223"
+    },
+    {
+      "path": "客户端/Binaries/Win64/ws_105_visual_patch.dll",
+      "kind": "client",
+      "size": 374784,
+      "sha256": "a8e97dd291c74fc570d54e3c4c8f99ccd48618d7b2154c779632eeac6d299fea"
+    },
+    {
+      "path": "客户端/MMOGame/Config/mount_power.txt",
+      "kind": "client",
+      "size": 46558,
+      "sha256": "be0f85b4bac3ed6636be39f66fccf618a23fda2104dfb89b80e909c82e9cb4b5"
+    },
+    {
+      "path": "发布说明.md",
+      "kind": "notes",
+      "size": 5956,
+      "sha256": "06df5e1a5879ec526772ec0809183e102587eaabd4ca1bae4358111b036d796d"
+    },
+    {
+      "path": "修改记录.txt",
+      "kind": "notes",
+      "size": 809,
+      "sha256": "acc65e9ef820ffee4b282a0323ffe4aeab837ed2f3858a970a9da2890c1d0d06"
+    }
+  ]
+}

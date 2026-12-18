@@ -1,15 +1,92 @@
 #include "stdafx.h"
+#include "ws_strengthen_effects.h"
+#include "ws_wushuang_runtime.h"
+#include "ws_dragon_effects.h"
+#include "excellent_effects.h"
+#include "mage_skills.h"
+#include "ws_appearance_runtime.h"
+#include "ws_luck_runtime.h"
+#include "mount_effects.h"
+#include "role.h"
 #include "character.h"
+#include "hero.h"
+#include "rogue_dart.h"
+#include "rogue_cold.h"
+#include "rogue_poison.h"
+#include "spear_skills.h"
+#include "taoist_skills.h"
+#include "warrior_skills.h"
 
 #include "game_world.h"
 #include "spell_data.h"
 #include "spell_instance.h"
 #include "spell_bullet.h"
 #include "spell_config.h"
+#include "spell_set.h"
+#include "physical_attack_cadence.h"
 #include "message_handler.h"
 #include "modifier_tree.h"
 #include "aura_def.h"
 #include "scene_data.h"
+#include <set>
+#include <vector>
+
+namespace {
+
+// Retire only the previous attack's hidden speed adjustments. The ten-second
+// Swift Moon window (10344), the passive (10312) and equipment remain intact.
+// The new attack still has to qualify through its own success/prepare nodes.
+static void RetireWarriorSwingSpeed(CCharacter* owner, CSpellInstance* next)
+{
+    if (owner->GetObjType() != otRole || !IsPhysicalSpellAttack(next->GetAttr(satAttackType)))
+        return;
+    auto* role = static_cast<CRole*>(owner);
+    if (role->GetClass() != clsWarrior || !cqyh::physical_cadence::Swing(role, next->GetID()))
+        return;
+
+    for (const int id : {10313, 10315, 10342})
+    {
+        CAuraInstance* previous = role->GetFirstAura(id);
+        if (previous && !previous->NeedRemove() && previous->GetCasterID() == role->GetObjID())
+            role->RemoveAura(previous, FALSE);
+    }
+}
+
+bool IsTacticalMark(INT32 auraID) { return auraID >= 20440 && auraID <= 20443; }
+bool IsGuaranteedStealth(CCharacter* owner,CAura* aura)
+{
+    if(!owner || !aura || aura->GetID()!=17320 || owner->GetObjType()!=otRole)return false;
+    CSpellSet* passive=owner->GetSpellBook().GetSpellSet(1732);
+    return passive && passive->GetLevel()>=0;
+}
+bool GrantsInvisibility(CAura* aura)
+{
+    std::vector<INT32> pending{aura->GetAttr(aatOnAppend)};
+    std::set<INT32> visited;
+    while (!pending.empty() && visited.size() < 512)
+    {
+        const INT32 index = pending.back(); pending.pop_back();
+        if (!index || !visited.insert(index).second) continue;
+        ModifierNode* node = CModifierTree::GetInstance().GetGlobalNode(index);
+        if (!node) continue;
+        if (node->nType == mttCharacter && node->nKey == cmi_224) return true;
+        pending.push_back(node->nTrueRetNode);
+        pending.push_back(node->nFalseRetNode);
+        pending.push_back(node->nNextNode);
+    }
+    return false;
+}
+bool PreserveRequestedSingleTarget(CCharacter* caster, CSpellInstance* spell, CCharacter* target)
+{
+    // Imported player SmartPos shots still have object-dependent modifier
+    // nodes. Preserve an explicit enemy for single/grid-single shapes only;
+    // ground areas, directional attacks and self buffs retain their semantics.
+    const int range = spell->GetAttr(satRangeType);
+    return target && caster->GetObjType() == otRole
+        && (range == sprtSingle || range == sprtGridSingle)
+        && (spell->GetAttr(satTargetRelationship) & (1 << sptrEnemy));
+}
+}
 
 #ifdef _ROBOT
 #include "robot_message_handler.h"
@@ -161,19 +238,27 @@ Exit0:
 void CCharacter::OnHurt(CCharacter* poDealer, INT32 nEffectValue)
 {
 	INT32 nNowFrm = CGameWorld::GetInstance().GetGameFrame();
+	BOOL ownerUpdated = FALSE;
 
 	LOG_PROCESS_ERROR(poDealer);
 	PROCESS_ERROR(m_eMoveState != CMS_DIE);
 
 	if (m_dwDropOwnerID == poDealer->GetObjID())
 	{
+		ownerUpdated = nNowFrm / GAME_FPS != m_nLastHurtFrm / GAME_FPS;
 		m_nLastHurtFrm = nNowFrm;
 	}
 	else if (nNowFrm - m_nLastHurtFrm >= CONVERT_TIME(g_GWConfig.nLastHurtResetTime))
 	{
 		m_nLastHurtFrm = nNowFrm;
 		m_dwDropOwnerID = poDealer->GetObjID();
+		ownerUpdated = TRUE;
 	}
+
+#ifndef _ROBOT
+	if (ownerUpdated && GetObjType() == otNpc)
+		cqyh::luck::UpdateSelectedOwner(this);
+#endif
 
 	if(nEffectValue >= m_nCurrentHp)
 	{
@@ -185,6 +270,45 @@ Exit0:
 }
 
 #ifndef _ROBOT
+
+namespace {
+// Client IsCostBuffStackSpell. The introductory and full versions of
+// Soul Destruction share one overload marker. Triggered children are free.
+int CrystalOverload(int spell)
+{
+    switch (spell) {
+    case 3207: case 3218: return 32072;
+    case 3210: return 32109;
+    case 3211: return 32119;
+    default: return 0;
+    }
+}
+bool SpendSpellCrystals(CCharacter* actor,CSpellInstance* cast)
+{
+    const int marker=CrystalOverload(cast->GetID());
+    if(!marker || actor->GetObjType()!=otRole || static_cast<CRole*>(actor)->GetClass()!=clsSorcerer)
+        return true;
+    auto* overload=actor->GetFirstAura(marker);
+    const int cost=(overload && !overload->NeedRemove()) ? 2 : 1;
+    CAuraInstance* crystal=nullptr;
+    for(int id=32041;id<=32044;++id){
+        if(!CSpellConfig::GetInstance().FindAuraTemplate(id))continue;
+        auto* a=actor->GetFirstAura(id);
+        if(a && !a->NeedRemove() && a->GetCasterID()==actor->GetObjID() && a->GetStackCount()>=cost){
+            crystal=a;break;
+        }
+    }
+    auto* data=CSpellConfig::GetInstance().FindAuraTemplate(marker);
+    if(!crystal || !data)return false;
+    // Use the existing stack removal so preservation, mana recovery and
+    // the shield all see the same actual cost. No separate shield grant.
+    actor->PushSpell(cast);
+    actor->ReduceAuraStack(crystal,cost);
+    actor->PopSpell();
+    actor->AppendAura(data,actor,actor->GetObjID(),nullptr,CONVERT_TIME(10000),1,cast->GetID(),cast->GetLevel());
+    return true;
+}
+}
 
 INT32 CCharacter::CastSpell(CSpell* poSpell, CCharacter* poTarget, INT64 llTargetX, INT64 llTargetY, INT64 llTargetZ)
 {
@@ -215,6 +339,17 @@ INT32 CCharacter::CastSpell(CSpell* poSpell, CCharacter* poTarget, INT64 llTarge
 //		DBG("cast 5117 !!");
 
 	LOG_PROCESS_ERROR_RET_CODE(poSpell != NULL, errSpellNotExists);
+	if(GetObjType()==otRole)
+		PROCESS_ERROR_RET_CODE(cqyh::appearance::CanCast(static_cast<CRole*>(this),poSpell->GetID()),errSpellConditionError);
+        PROCESS_ERROR_RET_CODE(GetObjType()!=otRole||cqyh::wushuang::CanCast(static_cast<CRole*>(this),poSpell->GetID()),errSpellConditionError);
+	PROCESS_ERROR_RET_CODE(!cqyh::rogue_poison::Restricted(this,poSpell),errSpellCastNoStiff);
+	if(poSpell->GetID()==1934 && poSpell->GetRuneSlot()==1)
+	{
+		if(CCharacter* recalled=cqyh::rogue_dart::GetRecallTarget(this))
+		{
+			poTarget=recalled;x=recalled->GetX();y=recalled->GetY();z=recalled->GetZ();
+		}
+	}
 
 	if(!poSpell->GetAttr(satCancelStiff))
 	{
@@ -226,6 +361,19 @@ INT32 CCharacter::CastSpell(CSpell* poSpell, CCharacter* poTarget, INT64 llTarge
 
 	nRetCode = poCastingSpell->Init(poSpell, this, GetObjID(), dwCurrentFrm, m_llX, m_llY, m_llZ);
 	LOG_PROCESS_ERROR_RET_CODE(nRetCode, errSpellUnknown);
+	cqyh::rogue_dart::PrepareRecall(this,poCastingSpell,poTarget);
+	cqyh::rogue_cold::Prepare(this,poCastingSpell,poTarget);
+    // Reject a stale/invalid Critical target before consuming readiness or
+    // entering preparation/hard time. Cold may extend only this real instance.
+    if(GetObjType()==otRole&&static_cast<CRole*>(this)->GetClass()==clsRogue&&poSpell->GetID()==1930){
+        PROCESS_ERROR_RET_CODE(poTarget&&poTarget->GetScene()==GetScene(),errSpellNoTarget);
+        nResult=CheckTarget(poCastingSpell,poTarget);
+        PROCESS_ERROR_RET_CODE(nResult==errSuccess,nResult);
+        nResult=CheckTargetPos(this,poCastingSpell,poTarget->GetX(),poTarget->GetY(),poTarget->GetZ(),
+            poCastingSpell->GetAttr(satIgnoreTargetRadius)?0:poTarget->GetRadius(),0);
+        PROCESS_ERROR_RET_CODE(nResult==errSuccess,nResult);
+    }
+
 
 	TrigEvent(meoOnCharCast, poCastingSpell);
 
@@ -258,6 +406,7 @@ INT32 CCharacter::CastSpell(CSpell* poSpell, CCharacter* poTarget, INT64 llTarge
 	}
 
 	nInitResCost = poCastingSpell->GetConsumeAttr(satInitialCostValue) + (INT64)poCastingSpell->GetConsumeAttr(satInitialCostValuePct) * GetAttr(catMaxMp) / RATE_MAX;
+    cqyh::wushuang::AdjustCost(this,poCastingSpell,nInitResCost);
 //	nExtraResCost = poCastingSpell->GetConsumeAttr(satModifierCostValue) + (INT64)poCastingSpell->GetConsumeAttr(satModifierCostValuePct) * GetAttr(catMaxMp) / RATE_MAX;
 
 //	nInitResCost = nInitResCost * GetAttr(catEnergyCostModificationRate) / RATE_MAX;
@@ -297,6 +446,23 @@ INT32 CCharacter::CastSpell(CSpell* poSpell, CCharacter* poTarget, INT64 llTarge
 	case spltSelf:
 		poTarget = this;
 	case spltObject:
+        // Shift+click is a directional swing, not a failed object cast. Only
+        // the two melee professions' basic/proc attacks may take this path.
+        if (!poTarget && GetObjType()==otRole &&
+            ((static_cast<CRole*>(this)->GetClass()==clsWarrior &&
+                (poSpell->GetID()==1030 || (poSpell->GetID()>=1430 && poSpell->GetID()<=1437)
+                    || poSpell->GetID()==1450 || poSpell->GetID()==1451)) ||
+             (static_cast<CRole*>(this)->GetClass()==clsSpear &&
+                (poSpell->GetID()==1200 || (poSpell->GetID()>=1600 && poSpell->GetID()<=1604)
+                    || poSpell->GetID()==1607))))
+        {
+            const int direction=ConvertToDir8(nNewDirection);
+            x=GetX()+g_nAdjacentX[direction]*GRID_WIDTH;
+            y=GetY()+g_nAdjacentY[direction]*GRID_WIDTH;z=GetZ();
+            nResult=CheckTargetPos(this,poCastingSpell,x,y,z,0,0);
+            if(nResult==errSuccess)nResult=_PrepareSpell(poCastingSpell,x,y,z);
+            break;
+        }
 		nResult = _PrepareSpell(poCastingSpell, poTarget);
 		break;
 	case spltSelfPos:
@@ -306,6 +472,13 @@ INT32 CCharacter::CastSpell(CSpell* poSpell, CCharacter* poTarget, INT64 llTarge
 		nResult = _PrepareSpell(poCastingSpell, x, y, z);
 		break;
 	case spltSmartPos:
+		if (PreserveRequestedSingleTarget(this, poCastingSpell, poTarget))
+		{
+			nResult = CheckTarget(poCastingSpell, poTarget);
+			PROCESS_ERROR_RET_CODE(nResult == errSuccess, nResult);
+			nResult = _PrepareSpell(poCastingSpell, poTarget);
+			break;
+		}
 		_AdjustTargetPos(poCastingSpell, x, y, z);
 	case spltPos:
 		nResult = CheckTargetPos(this, poCastingSpell, x, y, z, poTarget == NULL ? 0 : poTarget->GetRadius(), 0);
@@ -323,18 +496,20 @@ INT32 CCharacter::CastSpell(CSpell* poSpell, CCharacter* poTarget, INT64 llTarge
 	}
 	PROCESS_ERROR_RET_CODE(nResult == errSuccess, nResult);
 
-	SetLastTargetID(0);
+    // All target, resource and preparation checks have succeeded.
+    PROCESS_ERROR_RET_CODE(SpendSpellCrystals(this,poCastingSpell),errSpellLackOfItem);
+    SetLastTargetID(0);
 
-
-	if(poCastingSpell->GetAttr(satBreakMove) && m_eMoveState != CMS_STAND)
+    if(poCastingSpell->GetAttr(satBreakMove) && m_eMoveState != CMS_STAND)
 		Stand(FALSE);
 
+    RetireWarriorSwingSpeed(this, poCastingSpell);
 	_CastSpell(poCastingSpell, nCastTime);
 
 
 	m_poCastingSpell = poCastingSpell;
 
-	if(m_poCastingSpell->GetAttr(satCoolDownTriggerType) == spcdtOnPrepare)
+	if(m_poCastingSpell->GetAttr(satCoolDownTriggerType) == spcdtOnPrepare && cqyh::spear::ThrustReady(this,poCastingSpell)<0)
 	{
 		INT32 nCoolDownFrm = poCastingSpell->GetSelfCoolDownFrm();
 		// self cooldown
@@ -352,9 +527,18 @@ INT32 CCharacter::CastSpell(CSpell* poSpell, CCharacter* poTarget, INT64 llTarge
 		}
 	}
 
+    if(poCastingSpell->GetAttr(satCoolDownTriggerType)==spcdtOnPrepare)cqyh::dragon::CooldownWritten(this,poCastingSpell);
 	TrigEvent(meoOnCharCastSuccess, poCastingSpell);
+	cqyh::spear::CastAccepted(this,poCastingSpell->GetID());
+	cqyh::rogue_poison::OnCastSuccess(this,poCastingSpell);
 
 	ApplyModifierTree(poCastingSpell->GetAttr(satOnPrepare), poCastingSpell);
+
+    // The cast-success modifiers can grant attack speed on this very swing
+    // (10313/10315). Sample after those synchronous effects, before notifying
+    // the client. The same game frame starts the one clock for this swing.
+    // Sampling before them leaves a stale 15-frame gate against an 11-frame hit.
+    cqyh::physical_cadence::Accepted(this,poCastingSpell);
 
 	if(poCastingSpell->GetAttr(satCancelStiff) && m_oStiffFlag.GetFlag() != 0)
 		Stiff(FALSE, 0, 0);
@@ -363,8 +547,13 @@ INT32 CCharacter::CastSpell(CSpell* poSpell, CCharacter* poTarget, INT64 llTarge
 		poLockedTarget = CGameWorld::GetInstance().FindValidCharacter(poCastingSpell->GetScanner().GetLockedTarget());
 
 	poCastingSpell->GetScanner().GetTargetPt(x, y, z);
-	CCliMessageHandler::GetInstance().DoCharPrepareSpell(this, poCastingSpell, poLockedTarget == NULL ? 0 : poLockedTarget->GetObjID(), x, y, z, GetWeaponType());
+	// WS creates the Riding progress UI from the preparation notification.
+	// Mount exit has no preparation; normal cast/cast-over notifications still
+	// acknowledge the original serial and release the native client wait gate.
+	if (!poCastingSpell->IsInstantDismount())
+		CCliMessageHandler::GetInstance().DoCharPrepareSpell(this, poCastingSpell, poLockedTarget == NULL ? 0 : poLockedTarget->GetObjID(), x, y, z, GetWeaponType());
 
+    if(nInitResCost>0&&GetObjType()==otRole&&static_cast<CRole*>(this)->GetWsTalent().FreeMana(static_cast<CRole*>(this)))nInitResCost=0;
 	ChangeMp(-nInitResCost);
 
 	if(poCastingSpell->GetPrepareTimeMinFrm() == 0)
@@ -413,10 +602,15 @@ INT32 CCharacter::CastInstantSpell(CSceneObject* poFromObj, CSpell* poSpell, CCh
 {
 	INT32 nResult = 0;
 	CSpellInstance inst;
+	cqyh::mage::FieldSpellScope mageFieldScope;
 	INT64 x = llTargetX, y = llTargetY, z = llTargetZ;
 	INT32 nNewDirection = 0;
 	INT32 nInitResCost = 0;
 	BOOL bTrigSpellEvent = poFromObj->GetObjType() != otMissile;
+	if (poSpell && (poSpell->GetID() == 32010 || poSpell->GetID() == 32011)) {
+		static int remaining = 24;
+		if (remaining-- > 0) INF("WS sorcerer subspell id=%d level=%d target=%u lock=%d x=%lld y=%lld", poSpell->GetID(), poSpell->GetLevel(), poTarget ? poTarget->GetObjID() : 0, poSpell->GetAttr(satLockType), llTargetX, llTargetY);
+	}
 
 	m_nSubSpellDepth++;
 
@@ -426,6 +620,7 @@ INT32 CCharacter::CastInstantSpell(CSceneObject* poFromObj, CSpell* poSpell, CCh
 
 	nResult = inst.Init(poSpell, this, poFromObj->GetObjID(), CGameWorld::GetInstance().GetGameFrame(), m_llX, m_llY, m_llZ);
 	LOG_PROCESS_ERROR_RET_CODE(nResult == errSuccess, errSpellUnknown);
+	mageFieldScope.Bind(&inst,poFromObj);
 
 	SPL("---- CastInstantSpell: %d-%d : %s", poSpell->GetID(), poSpell->GetLevel(), GetName());
 
@@ -445,6 +640,7 @@ INT32 CCharacter::CastInstantSpell(CSceneObject* poFromObj, CSpell* poSpell, CCh
 	if (inst.GetAttr(satCastType) == spctSwitch)
 	{
 		nInitResCost = inst.GetConsumeAttr(satInitialCostValue) + (INT64)inst.GetConsumeAttr(satInitialCostValuePct) * GetAttr(catMaxMp) / RATE_MAX;
+        cqyh::wushuang::AdjustCost(this,&inst,nInitResCost);
 
 		if (nInitResCost > 0)
 			PROCESS_ERROR_RET_CODE(nInitResCost <= GetMp(), errSpellOutOfMana);
@@ -461,6 +657,17 @@ INT32 CCharacter::CastInstantSpell(CSceneObject* poFromObj, CSpell* poSpell, CCh
 		x = GetX();
 		y = GetY();
 		z = GetZ();
+		nResult = _PrepareSpell(&inst, x, y, z);
+		break;
+	case spltSmartPos:
+		if (PreserveRequestedSingleTarget(this, &inst, poTarget))
+		{
+			nResult = CheckTarget(&inst, poTarget);
+			PROCESS_ERROR_RET_CODE(nResult == errSuccess, nResult);
+			nResult = _PrepareSpell(&inst, poTarget);
+			break;
+		}
+		_AdjustTargetPos(&inst, x, y, z);
 	case spltPos:
 		nResult = CheckTargetPos(poFromObj, &inst, x, y, z, poTarget == NULL ? 0 : poTarget->GetRadius(), 0);
 		PROCESS_ERROR_RET_CODE(nResult == errSuccess, errSpellOutOfRange);
@@ -477,13 +684,16 @@ INT32 CCharacter::CastInstantSpell(CSceneObject* poFromObj, CSpell* poSpell, CCh
 		PROCESS_ERROR_RET_CODE(poTarget != NULL, errSpellNoTarget);
 		nNewDirection = g_GetDirection(m_llX, m_llY, poTarget->GetX(), poTarget->GetY());
 	}
-	else if(poSpell->GetAttr(satLockType) == spltPos)
+	else if(poSpell->GetAttr(satLockType) == spltPos || poSpell->GetAttr(satLockType) == spltSmartPos)
 		nNewDirection = g_GetDirection(m_llX, m_llY, llTargetX, llTargetY);
 
 	if(poFromObj->GetObjType() != otMissile)
 		TrigEvent(meoOnCharCastSuccess, &inst);
+	if(poFromObj->GetObjType() != otMissile)
+		cqyh::spear::CastAccepted(this,inst.GetID());
 
 	// Cooldown
+	if(cqyh::spear::ThrustReady(this,poSpell)<0)
 	{
 		INT32 nCoolDownFrm = inst.GetSelfCoolDownFrm();
 		// self cooldown
@@ -501,6 +711,7 @@ INT32 CCharacter::CastInstantSpell(CSceneObject* poFromObj, CSpell* poSpell, CCh
 		}
 	}
 
+    cqyh::dragon::CooldownWritten(this,&inst);
 #ifndef _ROBOT
 	nResult = CCliMessageHandler::GetInstance().DoCharPrepareSpell(poFromObj, &inst, poTarget == NULL ? 0 : poTarget->GetObjID(), x, y, z, GetWeaponType());
 	LOG_CHECK_ERROR(nResult);
@@ -508,6 +719,7 @@ INT32 CCharacter::CastInstantSpell(CSceneObject* poFromObj, CSpell* poSpell, CCh
 
 	if (inst.GetAttr(satCastType) == spctSwitch)
 	{
+        if(nInitResCost>0&&GetObjType()==otRole&&static_cast<CRole*>(this)->GetWsTalent().FreeMana(static_cast<CRole*>(this)))nInitResCost=0;
 		ChangeMp(-nInitResCost);
 	}
 
@@ -531,7 +743,8 @@ INT32 CCharacter::_PrepareSpell(CSpellInstance* poSpell, CCharacter* poTarget)
 
 	LOG_PROCESS_ERROR_RET_CODE(poTarget != NULL, errSpellNoTarget);
 
-	nResult = CheckTargetPos(this, poSpell, poTarget->GetX(), poTarget->GetY(), poTarget->GetZ(), poTarget->GetRadius(), 0);
+	nResult = CheckTargetPos(this, poSpell, poTarget->GetX(), poTarget->GetY(), poTarget->GetZ(),
+        (GetObjType()==otRole&&static_cast<CRole*>(this)->GetClass()==clsRogue&&poSpell->GetID()==1930&&poSpell->GetAttr(satIgnoreTargetRadius))?0:poTarget->GetRadius(),0);
 	PROCESS_ERROR_RET_CODE(nResult == errSuccess, nResult);
 
 	//nResult = CheckTarget(poSpell, poTarget);
@@ -740,7 +953,10 @@ void CCharacter::_ClearAfterDie(void)
 BOOL CCharacter::_CheckSpellCoolDown(CSpell* poSpell)
 {
 	INT32 nRetCode = 0;
+	INT32 charged = -1;
 	LOG_PROCESS_ERROR(poSpell);
+	charged=cqyh::spear::ThrustReady(this,poSpell);
+	if(charged>=0)return charged;
 
 	nRetCode = m_CoolDown.CheckReady(MakeCoolDownID(COOLDOWN_SPELL, poSpell->GetID()));
 	PROCESS_ERROR(nRetCode);
@@ -768,8 +984,12 @@ INT32 CCharacter::_CheckCastCondition(CSpellInstance* poSpell)
 	LOG_PROCESS_ERROR(poSpell);
 
 	nResult = errSuccess;
+	if(GetObjType()==otRole)
+		PROCESS_ERROR_RET_CODE(cqyh::appearance::CanCast(static_cast<CRole*>(this),poSpell->GetID()),errSpellConditionError);
+        PROCESS_ERROR_RET_CODE(GetObjType()!=otRole||cqyh::wushuang::CanCast(static_cast<CRole*>(this),poSpell->GetID()),errSpellConditionError);
 
-	nRetCode = _CheckSpellCoolDown(poSpell);
+	cqyh::taoist::PreparePhantomSwap(this, poSpell);
+	nRetCode = cqyh::rogue_dart::IsRecall(poSpell) || cqyh::taoist::IsPhantomSwap(poSpell) || _CheckSpellCoolDown(poSpell);
 	PROCESS_ERROR_RET_CODE(nRetCode, errSpellNotReady);
 
 	if(!ApplyModifierTree(poSpell->GetAttr(satCasterCheckNode), poSpell))
@@ -827,6 +1047,10 @@ INT32 CCharacter::CheckTarget(CCharacter* poTarget, INT32 nTargetObjTypeLimit, I
 		}
 	}
 
+	// A combat illusion uses the engine's human proxy entity/ID, while
+	// ordinary monster/player skill masks must still be able to hit it.
+	if (eTargetObjType == otHero && static_cast<CHero*>(poTarget)->IsPhantom())
+		eTargetObjType = otNpc;
 	PROCESS_ERROR_RET_CODE(nTargetObjTypeLimit & (1 << eTargetObjType), errSpellInValidTargetObjType);
 
 	if(((nRelationShipLimit & (1 << sptrEnemy)) > 0 && bCanAttack) || ((nRelationShipLimit & (1 << sptrFriendly)) > 0 && !bCanAttack && poTarget->GetObjID() != GetObjID()) || ((nRelationShipLimit & (1 << sptrSelf)) && poTarget->GetObjID() == GetObjID()))
@@ -1431,6 +1655,8 @@ CAuraInstance* CCharacter::AppendAura(CAura* poAuraInfo, CCharacter* poCaster, U
 
 	LOG_PROCESS_ERROR_RET_CODE(poAuraInfo, errUnknownError);
 	LOG_PROCESS_ERROR_RET_CODE(poCaster, errUnknownError);
+	if(cqyh::warrior::BlocksSlow(this,poCaster,poAuraInfo,pExParam))return nullptr;
+	if(cqyh::mount::BlocksSlow(this,poCaster,poAuraInfo,pExParam))return nullptr;
 
 	if(poAuraInfo->GetAttr(aatCategory) != acNone)
 		PROCESS_ERROR_RET_CODE(!m_oFlag.CheckFlag(cfAuraInvalid), errAuraAppendFailed);
@@ -1557,6 +1783,14 @@ CAuraInstance* CCharacter::AppendAura(CAura* poAuraInfo, CCharacter* poCaster, U
 
 	PROCESS_ERROR_RET_CODE(poRetAura, errAuraAppendFailed);
 
+    if (IsTacticalMark(poAuraInfo->GetID()))
+        for (INT32 type = auetNone; type < auetTotal; ++type)
+        {
+            CAuraInstance* current = m_AuraList.BeginAura(type);
+            while ((current = m_AuraList.NextAura(type, current)) != NULL)
+                if (GrantsInvisibility(current) && !IsGuaranteedStealth(this,current)) RemoveAura(current, TRUE);
+        }
+
 	if(poCaster->GetObjID() != m_dwObjID && poAuraInfo->GetAttr(aatCategory) == acNegative)
 		SetLastCasterID(poCaster->GetObjID());
 
@@ -1587,6 +1821,9 @@ BOOL CCharacter::_CheckAuraAppend(CAura* poAura)
 	INT32 nRetCode = 0;
 	INT32 eResistType = poAura->GetAttr(aatResistType);
 	INT32 eEffectType = poAura->GetAttr(aatType);
+
+    for (INT32 id = 20440; id <= 20443; ++id)
+        if (GetFirstAura(id) && GrantsInvisibility(poAura) && !IsGuaranteedStealth(this,poAura)) return FALSE;
 
 	LOG_PROCESS_ERROR(eResistType >= aurtNone && eResistType < aurtTotal);
 
@@ -1691,6 +1928,7 @@ CAuraInstance* CCharacter::_NewAuraInstance(CAura* pAuraInfo, CCharacter* poCast
 
 	poAuraInst->SetEffectPct(nNewEffectPct);
 	poAuraInst->SetEffectValue(nNewEffectValue);
+    cqyh::dragon::AuraPrepared(poAuraInst,poCaster,this);
 
 	return poAuraInst;
 Exit0:
@@ -1913,6 +2151,10 @@ void CCharacter::RemoveAura(CAuraInstance* poAura, BOOL bTrigOnRemove)
 	LOG_CHECK_ERROR(nRetCode);
 
 	PopAura();
+    // Authored2555 removes on death and external aura removal. The instance is
+    // already unlinked, so OffMount cannot recursively remove the same aura.
+    if (poAura->GetID() == 2555 && GetObjType() == otRole && GetCurrentMountID() != 0)
+        static_cast<CRole*>(this)->OffMount();
 
 	if(poAura->GetAttr(aatControlDecay))
 	{
@@ -2013,6 +2255,8 @@ void CCharacter::ReduceAuraStack(CAuraInstance* poAura, INT32 nReduceCount)
 	nReduceCount = nReduceCount > nStackCount ? nStackCount : nReduceCount;
 
 	LOG_PROCESS_ERROR(nReduceCount > 0);
+    if(cqyh::excellent::PreserveCrystal(this,poAura,nReduceCount))return;
+    cqyh::excellent::ArmyConsumed(this,poAura,nReduceCount);
 
 	nNewEffectPct = nOldEffectPct * nReduceCount / nStackCount;
 	nNewEffectValue = nOldEffectValue * nReduceCount / nStackCount;
@@ -2028,6 +2272,7 @@ void CCharacter::ReduceAuraStack(CAuraInstance* poAura, INT32 nReduceCount)
 	poAura->SetEffectPct(nOldEffectPct - nNewEffectPct);
 	poAura->SetEffectValue(nOldEffectValue - nNewEffectValue);
 
+    if(poAura->GetID()>=32041&&poAura->GetID()<=32044&&GetPendingSpell()){cqyh::dragon::CrystalConsumed(this,nReduceCount);cqyh::strengthen::Crystal(this);}
 	poAura->SetStackCount(nStackCount - nReduceCount);
 
 	if(poAura->GetStackCount() <= 0)
@@ -2381,7 +2626,8 @@ BOOL CCharacter::Hard(void)
 		nHardFrm = CONVERT_TIME(nHardTime);
 	}
 
-	nHardFrm += CONVERT_TIME(m_AttrList.GetAttr(catExtraHardTime));
+	if(m_poCastingSpell->GetAttr(satAttackType)==spatArchery)nHardFrm=cqyh::strengthen::ShotDelay(this,nHardFrm);
+    nHardFrm += CONVERT_TIME(m_AttrList.GetAttr(catExtraHardTime));
 
 	if(m_poCastingSpell->IsFastStop())
 		nHardFrm = 0;
@@ -2713,6 +2959,11 @@ BOOL CCharacter::ApplyModifierTree(INT32 nNodeID, CSpellInstance* poPendingSpell
 	INT32 nRetCode = 0;
 
 	LOG_PROCESS_ERROR(poPendingSpell);
+	if (nNodeID && CModifierTree::GetInstance().GetGlobalNodeType(nNodeID) != mttCharacter)
+	{
+		WRN("Rejected non-character spell node %d for spell %d", nNodeID, poPendingSpell->GetID());
+		return mrcError;
+	}
 
 	PushSpell(poPendingSpell);
 	nRetCode = CModifierTree::GetInstance().ApplyGlobalNode(nNodeID, this, poPendingSpell->GetExParam());
@@ -2730,6 +2981,8 @@ BOOL CCharacter::RollbackModifierTree(INT32 nNodeID, CSpellInstance* poPendingSp
 	INT32 nRetCode = 0;
 
 	LOG_PROCESS_ERROR(poPendingSpell);
+	if (nNodeID && CModifierTree::GetInstance().GetGlobalNodeType(nNodeID) != mttCharacter)
+		return mrcError;
 
 	PushSpell(poPendingSpell);
 	nRetCode = CModifierTree::GetInstance().RollBackGlobalNode(nNodeID, this, poPendingSpell->GetExParam());

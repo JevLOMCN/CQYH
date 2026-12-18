@@ -1,0 +1,58 @@
+{
+  "source_setting": "D:\\1.05\\server-runtime-ws\\bin\\commonconfig\\setting",
+  "input_sha256": {
+    "spell.txt": "2dea6565900872a1150dd95223de3d9e36e535aec58550914d06658a4d9342e2",
+    "spell_var.txt": "7a84dd23d1eb70cf385d2b9f0afe7886da1c5817b6402be754daf326457e6114",
+    "spell_progress.txt": "c8ca7dd175bac593ff8f1ed78c57e4ddb78304f849782439301ce3ca09e289a8",
+    "rune.txt": "6947df948aa1815f7c0e4c33bd5cdeb3b436befa82bc621c524bb5714bf23d1a",
+    "modifier_tree.mdf": "db06c903aa0987e5d8a5a737c95fc4fbc99bb8ccda7c48d47f6127bbfc447042",
+    "aura.txt": "1c59fdca42a355fec56f632e33a8e9b75e6be98e47ff217876533e2c09376878",
+    "npc.txt": "f899cb9eb658305f064422bdd33cf3f0b1300101f9b135507eeb6b6a7560217d",
+    "pet.txt": "39473624fb1b6eacb4c59a67c79c0d950ae093bc63946ff67e05c9c20602eebd",
+    "new_ai.txt": "069c891dfed6e4ddbda30831fb9484ab8ee84ea6a3b9d17140a39a1332208077",
+    "taoist_moon.txt": "237e73e7891d97f3c2df2168c9da04c7b2de844cdf4bcd9dd24b3090be6e87ef",
+    "taoist_domain.txt": "3f3141371000f997001879fa48b3f382158c3e20f27ba64cdb9866476579d404"
+  },
+  "output_sha256": {
+    "aura.txt": "1c59fdca42a355fec56f632e33a8e9b75e6be98e47ff217876533e2c09376878",
+    "manifest.json": "c22a2d8fdec5e84609c534a5319ff6cf4c3fc3cd44728219cd2dd25a419b66f4",
+    "modifier_tree.mdf": "123fe7791d0e0a8c39dd30cafc99cebfa02ad3d6635b529dfe1fb66c6db8c24f",
+    "new_ai.txt": "069c891dfed6e4ddbda30831fb9484ab8ee84ea6a3b9d17140a39a1332208077",
+    "npc.txt": "f899cb9eb658305f064422bdd33cf3f0b1300101f9b135507eeb6b6a7560217d",
+    "pet.txt": "39473624fb1b6eacb4c59a67c79c0d950ae093bc63946ff67e05c9c20602eebd",
+    "rune.txt": "bd06ac58ca44ad45eb2c4838eec2e2dc8a536041fa805534a055fdad577085e1",
+    "spell.txt": "1e4ecd1aa049874d450f04ee7fff203e2ad31ba026df03cbc2cb9fdf8a7a02a7",
+    "spell_progress.txt": "45bd0b24d40f52a30641d1c2da05e64f3d41fb13c984dcabb219cecf4eb5d746",
+    "spell_var.txt": "63c34524505dec5631a1ae9021e8d2aad5099e1bb1829f10de16c2336244bfec",
+    "taoist_domain.txt": "3f3141371000f997001879fa48b3f382158c3e20f27ba64cdb9866476579d404",
+    "taoist_domain_runes.txt": "85bb675b2ad070a7f9862ba5730f9fbff2678ccad985a211bf7b9f2692880d93",
+    "taoist_moon.txt": "237e73e7891d97f3c2df2168c9da04c7b2de844cdf4bcd9dd24b3090be6e87ef",
+    "validation.json": "bf3e9c03d61fe3102dea4e798b17ce5a18194c23d8fc40981b1429a4ed1f2c84"
+  },
+  "preservation": {
+    "spell.txt": {
+      "preserved_rows": 3888,
+      "added_rows": 1
+    },
+    "spell_var.txt": {
+      "preserved_rows": 7469,
+      "added_rows": 4
+    },
+    "spell_progress.txt": {
+      "preserved_rows": 2362,
+      "added_rows": 4
+    },
+    "rune.txt": {
+      "preserved_rows": 275,
+      "added_rows": 2
+    }
+  },
+  "mdf_before": 18678,
+  "mdf_after": 18679,
+  "shared_build": false,
+  "deployed": false,
+  "ws_verified": false,
+  "gui_verified": false,
+  "ready_for_window_review": true,
+  "regenerate_after_public_window_return": true
+}

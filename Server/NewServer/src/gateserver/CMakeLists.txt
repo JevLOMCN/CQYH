@@ -2,6 +2,28 @@
 # The source list is explicit on purpose; add new files here.
 
 add_executable(gateserver
+    ws_protocol.cpp
+    ws_ui_protocol.cpp
+    ws_chat_protocol.cpp
+    ws_route_protocol.cpp
+    ws_combat_protocol.cpp
+    ws_commerce_protocol.cpp
+    ws_talent_protocol.cpp
+    ws_privilege_protocol.cpp
+    ws_appearance_protocol.cpp
+    ws_shop_protocol.cpp
+    ws_inventory_protocol.cpp
+    ws_money_protocol.cpp
+    ws_role_detail_protocol.cpp
+    ws_quest_protocol.cpp
+    ws_cinematic_protocol.cpp
+    ws_doodad_protocol.cpp
+    ws_drop_protocol.cpp
+    ws_role_lifecycle_protocol.cpp
+    ws_mount_protocol.cpp
+    ws_reputation_protocol.cpp
+    ws_teleport_protocol.cpp
+    ws_connection.cpp
     external_message_handler.cpp
     gateserver.cpp
     gt_session_mgr.cpp
@@ -34,6 +56,7 @@ target_link_libraries(gateserver PRIVATE
     cqyh::sol2
     cqyh::zlib
     fusion
+    $<$<PLATFORM_ID:Windows>:winhttp>
     cqyh::syslibs
 )
 cqyh_server_output(gateserver gateserver64)

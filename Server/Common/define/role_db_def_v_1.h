@@ -119,7 +119,7 @@ namespace ROLE_DB_DEF_V_1
 
 	struct ROLE_DB_MISC_DATA
 	{
-		INT32	nExp;
+		UINT32	nExp;
 		INT32   nExtraExp;
 		INT32   nExpToday;
 

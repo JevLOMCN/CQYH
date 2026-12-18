@@ -6,7 +6,7 @@
 struct ROLE_LEVEL_DATA
 {
 	INT32   m_nLevel;
-	INT32   m_nMaxExp;
+	UINT32  m_nMaxExp;
 	INT32   m_nPow;
     INT32   m_nMoneyType01DailyUseLimit;
     INT32   m_nMoneyType02DailyEarnLimit;
@@ -33,6 +33,6 @@ struct HERO_LEVEL_DATA
 };
 
 
-INT32 GetMaxExp(INT32 nObjType, INT32 nLevel);
+INT64 GetMaxExp(INT32 nObjType, INT32 nLevel);
 
 #endif	// _LEVEL_DATA_H_

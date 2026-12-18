@@ -144,7 +144,13 @@ BOOL CLog::Init(const char* pcszModuleName, INT32 eLogLevelMask, INT32 eLogOutpu
 		FontInfo.FontWeight = 500;
 		FontInfo.nFont = 1;
 		SetCurrentConsoleFontEx(m_hConsole, FALSE, &FontInfo);
-        SetConsoleMode(m_hConsole, ENABLE_INSERT_MODE);
+        // Quick Edit pauses console writes while text is selected. Logging is
+        // synchronous, so that pause also stops server message processing.
+        // Input flags must be set on STD_INPUT_HANDLE, preserving other modes.
+        HANDLE input = GetStdHandle(STD_INPUT_HANDLE);
+        DWORD inputMode = 0;
+        if (GetConsoleMode(input, &inputMode))
+            SetConsoleMode(input, (inputMode | ENABLE_EXTENDED_FLAGS) & ~ENABLE_QUICK_EDIT_MODE);
         SetConsoleCtrlHandler(HanlderRouting, TRUE);
         HMENU hMenu = GetSystemMenu(GetConsoleWindow(), FALSE);
         EnableMenuItem(hMenu, SC_CLOSE, MF_GRAYED);

@@ -385,7 +385,7 @@ UItem* UItemManager::GetItemBySlot(BYTE bagType,INT Slot)
 		break;
 	}
 
-	if( bag != NULL && bag->Num() > Slot )
+	if( bag != NULL && bag->IsValidIndex(Slot) )
 	{
 		return (*bag)(Slot);
 	}
@@ -582,7 +582,7 @@ void UItemManager::DeleteItemBySlot(BYTE bagType,INT slot)
 		return;
 	}
 	
-	if( (*bag)(slot) )
+	if( bag->IsValidIndex(slot) && (*bag)(slot) )
 	{
 		//delete (*bag)(slot);
 		(*bag)(slot) = NULL;
@@ -690,9 +690,9 @@ UEquip* UItemManager::GetEquipBySlot( INT slot, UBOOL normalEquip )
 		return NULL;
 	}
 	if( normalEquip )
-		return EquippedItemList_Normal(slot);
+		return EquippedItemList_Normal.IsValidIndex(slot) ? EquippedItemList_Normal(slot) : NULL;
 	else
-		return EquippedItemList_Avatar(slot);
+		return EquippedItemList_Avatar.IsValidIndex(slot) ? EquippedItemList_Avatar(slot) : NULL;
 }
 //------------------------------------------------------------------------
 UItem* UItemManager::RequestTakeOn(INT SlotId, INT TargetSlotId, UBOOL normalEquip, const class UItem* itemTemplate, UBOOL autoChagneBag)
@@ -707,6 +707,8 @@ UItem* UItemManager::RequestTakeOn(INT SlotId, INT TargetSlotId, UBOOL normalEqu
 	UEquip* TempEquip = 0;
 	INT slotInBag = 0;
 
+	if( SlotId != -1 && !BagItemList.IsValidIndex(SlotId) )
+		return NULL;
 	UBOOL useAdvancedAppearence = IsAdvancedEquipAppearence(CONSLOT_DEFAULT, SlotId);
 
 	if( SlotId == -1 )
@@ -1379,7 +1381,7 @@ int UItemManager::RequestExchangeItem(INT BagId,INT Item1Pos,INT Bag2Id,INT Item
 		break;
 	}
 
-	if( !BagList1 || !BagList2)
+	if( !BagList1 || !BagList2 || !BagList1->IsValidIndex(Item1Pos) || !BagList2->IsValidIndex(Item2Pos) )
 		return 0;
 	Item1 = (*BagList1)(Item1Pos);
 	Item2 = (*BagList2)(Item2Pos);

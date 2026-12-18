@@ -1,0 +1,102 @@
+{
+  "success": false,
+  "rune": 0,
+  "gui_verified": false,
+  "owned_roles_only": true,
+  "lifetime_reconstructed": true,
+  "owner": 1252,
+  "observer": 1253,
+  "rank": {
+    "rune": 0,
+    "level": 0
+  },
+  "expected_reconstructed_seconds": 38,
+  "pet": 268511157,
+  "resources": {
+    "runes_before": 600,
+    "runes_after": 595,
+    "mp_before": 1003,
+    "mp_after": 953
+  },
+  "metadata": [
+    "4200b5270110b10900000328840300000200e4040000666361303135383833000000000000000000000000000000000000000000000000000000"
+  ],
+  "movement_attempts": [
+    {
+      "from": [
+        32592,
+        3536
+      ],
+      "requested": [
+        32528,
+        3536
+      ],
+      "actual": [
+        32592,
+        3536
+      ]
+    },
+    {
+      "from": [
+        32592,
+        3536
+      ],
+      "requested": [
+        32592,
+        3600
+      ],
+      "actual": [
+        32592,
+        3600
+      ]
+    }
+  ],
+  "follow": {
+    "owner_start": [
+      32592,
+      3536
+    ],
+    "owner_end": [
+      32592,
+      3600
+    ],
+    "pet_start": [
+      32560,
+      3536
+    ],
+    "pet_end": [
+      32592,
+      3568
+    ]
+  },
+  "assist_hits": [
+    {
+      "caster": 268511157,
+      "spell": 6068,
+      "target": 268511158,
+      "delta": -39
+    }
+  ],
+  "owner_hits": [
+    {
+      "caster": 1252,
+      "spell": 30280,
+      "target": 268511158,
+      "delta": -26
+    }
+  ],
+  "cooldown_errors": [
+    "Game returned error 1306"
+  ],
+  "map_change": {
+    "from": 174,
+    "to": 147,
+    "pet_present": false
+  },
+  "error": "Moon did not survive normal map change",
+  "traceback": "Traceback (most recent call last):\n  File \"D:\\1.05\\1.05CQYH\\CQYH\\Server\\Tools\\ClassSkillAudit\\Taoist\\probe_moon.py\", line 56, in main\n    r['map_change']={'from':scene,'to':c.scene,'pet_present':pet in c.actors};assert c.scene!=scene and pet in c.actors,'Moon did not survive normal map change'\n                                                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Moon did not survive normal map change\n",
+  "errors": [
+    "Game returned error 9473",
+    "Game returned error 1306"
+  ]
+}

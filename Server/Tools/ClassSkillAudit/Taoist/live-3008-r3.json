@@ -1,0 +1,26 @@
+{
+  "success": false,
+  "skill": 3008,
+  "rune": 3,
+  "owned_roles_only": true,
+  "gui_verified": false,
+  "god_for_outgoing_only": true,
+  "owner": 1324,
+  "observer": 1325,
+  "expected_template": 9299,
+  "normal_book_learning": {
+    "book": 33008,
+    "skill": 3008,
+    "before": 1,
+    "after": 0,
+    "acknowledged_level": 0
+  },
+  "actual_templates": {
+    "268511172": 9291
+  },
+  "error": "Normal paid cast did not create exact native pet template",
+  "traceback": "Traceback (most recent call last):\n  File \"D:\\1.05\\1.05CQYH\\CQYH\\Server\\Tools\\ClassSkillAudit\\Taoist\\probe_saved_summon.py\", line 28, in main\n    assert len(pets())==1,'Normal paid cast did not create exact native pet template'\n           ^^^^^^^^^^^^^^\nAssertionError: Normal paid cast did not create exact native pet template\n",
+  "errors": [
+    "Game returned error 9473"
+  ]
+}

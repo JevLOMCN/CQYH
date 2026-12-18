@@ -18,6 +18,7 @@ public:
 	virtual INT32 GetObjType(void);
 	virtual const TCHAR* GetName(void);
 	virtual INT32 GetSpecies(void);
+	virtual INT32 GetWeaponType(void);
 	virtual ISpellBook& GetSpellBook(void);
 	virtual BOOL MainLoop(void);
 	virtual BOOL SetLevel(INT32 nNewLevel);
@@ -31,6 +32,8 @@ public:
 
 public:
 	BOOL Init(CRole* poOwner, UINT32 dwHeroID, UINT32 dwExp, INT32 nSex, const HERO_ATTR_DATA* pHeroData);
+	BOOL InitPhantom(CRole* owner, UINT32 id);
+	BOOL IsPhantom() const { return m_bPhantom; }
 	BOOL UnInit(void);
 
 	inline void SetSummoned(BOOL bVal);
@@ -72,6 +75,7 @@ protected:
 
 	BOOL			m_bIsNameChanged;
 	BOOL			m_bIsSummoned;
+	BOOL m_bPhantom;
 	TCHAR	        m_szName[ROLE_NAME_LEN];
 
 	INT32					m_nFindState;

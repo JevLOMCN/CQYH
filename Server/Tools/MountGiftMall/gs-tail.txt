@@ -1,0 +1,120 @@
+2026-12-01 19:35:22.896	[I] script commonconfig/script/newai/guild_PowTow/main.lua allocated 1.78MB used 1.62
+2026-12-01 19:35:22.896	[I] script commonconfig/script/newai/guild_Tow/main.lua allocated 2.71MB used 2.56
+2026-12-01 19:35:22.896	[I] script commonconfig/script/newai/guild_building/main.lua allocated 1.71MB used 1.62
+2026-12-01 19:35:22.896	[I] script commonconfig/script/newai/guild_crystal/main.lua allocated 1.93MB used 1.62
+2026-12-01 19:35:22.897	[I] script commonconfig/script/newai/guild_herb/main.lua allocated 1.93MB used 1.62
+2026-12-01 19:35:22.897	[I] script commonconfig/script/newai/guild_resource/main.lua allocated 2.22MB used 1.46
+2026-12-01 19:35:22.897	[I] script commonconfig/script/newai/guild_resource01/main.lua allocated 2.22MB used 1.47
+2026-12-01 19:35:22.897	[I] script commonconfig/script/newai/guild_silver/main.lua allocated 1.93MB used 1.62
+2026-12-01 19:35:22.897	[I] script commonconfig/script/newai/guild_wood/main.lua allocated 1.93MB used 1.62
+2026-12-01 19:35:22.897	[I] script commonconfig/script/newai/hero_active_attack/main.lua allocated 1.20MB used 0.62
+2026-12-01 19:35:22.897	[I] script commonconfig/script/newai/hero_follow/main.lua allocated 1.42MB used 0.64
+2026-12-01 19:35:22.897	[I] script commonconfig/script/newai/hero_passive_attack/main.lua allocated 1.20MB used 0.62
+2026-12-01 19:35:22.898	[I] script commonconfig/script/newai/hero_stand_still/main.lua allocated 0.62MB used 0.35
+2026-12-01 19:35:22.898	[I] script commonconfig/script/newai/holypet/main.lua allocated 2.20MB used 1.44
+2026-12-01 19:35:22.898	[I] script commonconfig/script/newai/holypet2/main.lua allocated 2.20MB used 1.44
+2026-12-01 19:35:22.898	[I] script commonconfig/script/newai/holypet3/main.lua allocated 2.20MB used 1.44
+2026-12-01 19:35:22.898	[I] script commonconfig/script/newai/holypet4/main.lua allocated 2.20MB used 1.44
+2026-12-01 19:35:22.898	[I] script commonconfig/script/newai/magepet/main.lua allocated 2.10MB used 1.53
+2026-12-01 19:35:22.898	[I] script commonconfig/script/newai/pet/main.lua allocated 0.98MB used 0.65
+2026-12-01 19:35:22.898	[I] script commonconfig/script/newai/skeletonpet/main.lua allocated 3.84MB used 1.76
+2026-12-01 19:35:22.898	[I] script commonconfig/script/quest/main.lua allocated 1.10MB used 1.02
+2026-12-01 19:35:22.899	[I] script commonconfig/script/scene/MirAct01/main.lua allocated 0.84MB used 0.64
+2026-12-01 19:35:22.899	[I] script commonconfig/script/scene/MirAct02/main.lua allocated 0.79MB used 0.32
+2026-12-01 19:35:22.899	[I] script commonconfig/script/scene/MirAct06/main.lua allocated 0.84MB used 0.62
+2026-12-01 19:35:22.899	[I] script commonconfig/script/scene/MirAct11/main.lua allocated 0.76MB used 0.33
+2026-12-01 19:35:22.899	[I] script commonconfig/script/scene/MirAct18/main.lua allocated 0.76MB used 0.32
+2026-12-01 19:35:22.899	[I] script commonconfig/script/scene/MirCt01/main.lua allocated 0.73MB used 0.71
+2026-12-01 19:35:22.899	[I] script commonconfig/script/scene/MirDg12_5/main.lua allocated 0.64MB used 0.35
+2026-12-01 19:35:22.899	[I] script commonconfig/script/scene/MirDg17/main.lua allocated 0.64MB used 0.35
+2026-12-01 19:35:22.899	[I] script commonconfig/script/scene/MirDg17_1/main.lua allocated 3.19MB used 2.02
+2026-12-01 19:35:22.900	[I] script commonconfig/script/scene/MirDg22_3/main.lua allocated 3.13MB used 2.02
+2026-12-01 19:35:22.900	[I] script commonconfig/script/scene/MirDg25/main.lua allocated 0.64MB used 0.32
+2026-12-01 19:35:22.900	[I] script commonconfig/script/scene/MirGd01/main.lua allocated 1.69MB used 0.94
+2026-12-01 19:35:22.900	[I] script commonconfig/script/scene/MirPb01/main.lua allocated 0.05MB used 0.02
+2026-12-01 19:35:22.900	[I] script commonconfig/script/scene/Mir_Dg03/main.lua allocated 0.64MB used 0.35
+2026-12-01 19:35:22.900	[I] script commonconfig/script/scene/Mir_Dg03_1/main.lua allocated 0.64MB used 0.35
+2026-12-01 19:35:22.900	[I] script commonconfig/script/scene/Mir_Dg03_2/main.lua allocated 0.64MB used 0.35
+2026-12-01 19:35:22.900	[I] script commonconfig/script/scene/Mir_Pb02/main.lua allocated 0.65MB used 0.34
+2026-12-01 19:35:22.900	[I] script commonconfig/script/scene/Mir_Pb03/main.lua allocated 0.66MB used 0.35
+2026-12-01 19:35:22.901	[I] script commonconfig/script/scene/ProgIsland/main.lua allocated 0.73MB used 0.34
+2026-12-01 19:35:22.901	[I] script commonconfig/script/stringtable/main.lua allocated 0.12MB used 0.08
+2026-12-01 19:35:22.901	[I] all scripts allocated 313.63MB
+2026-12-01 19:35:22.901	[I] achievement data manager allocated 169 data 0.06MB
+2026-12-01 19:35:22.901	[I] activity_reward data manager allocated 5 data 0.00MB
+2026-12-01 19:35:22.901	[I] adventure data manager allocated 6 data 0.00MB
+2026-12-01 19:35:22.901	[I] air data manager allocated 701 data 0.06MB
+2026-12-01 19:35:22.901	[I] air_level data manager allocated 21 data 0.01MB
+2026-12-01 19:35:22.901	[I] attribute data manager allocated 13000 data 3.52MB
+2026-12-01 19:35:22.902	[I] attributes1 data manager allocated 541 data 0.14MB
+2026-12-01 19:35:22.902	[I] aura data manager allocated 2161 data 0.49MB
+2026-12-01 19:35:22.902	[I] black_market data manager allocated 1 data 0.00MB
+2026-12-01 19:35:22.904	[I] blood data manager allocated 401 data 0.02MB
+2026-12-01 19:35:22.904	[I] checkin data manager allocated 29 data 0.00MB
+2026-12-01 19:35:22.904	[I] circle_quest data manager allocated 47 data 0.00MB
+2026-12-01 19:35:22.904	[I] compose data manager allocated 312 data 0.02MB
+2026-12-01 19:35:22.904	[I] decompose data manager allocated 520 data 0.01MB
+2026-12-01 19:35:22.905	[I] doodad data manager allocated 315 data 0.12MB
+2026-12-01 19:35:22.905	[I] doodad_drop_data data manager allocated 16 data 0.00MB
+2026-12-01 19:35:22.905	[I] drop_group data manager allocated 8738 data 0.33MB
+2026-12-01 19:35:22.905	[I] drop_npc_id data manager allocated 796 data 0.78MB
+2026-12-01 19:35:22.905	[I] dungeon data manager allocated 4 data 0.00MB
+2026-12-01 19:35:22.905	[I] gamble data manager allocated 21 data 0.00MB
+2026-12-01 19:35:22.905	[I] guild_achievement data manager allocated 10 data 0.00MB
+2026-12-01 19:35:22.905	[I] guild_activity data manager allocated 25 data 0.00MB
+2026-12-01 19:35:22.906	[I] guild_building data manager allocated 145 data 0.02MB
+2026-12-01 19:35:22.906	[I] guild_dungeon data manager allocated 1 data 0.00MB
+2026-12-01 19:35:22.906	[I] guild_welfare data manager allocated 103 data 0.01MB
+2026-12-01 19:35:22.906	[I] handbook data manager allocated 1894 data 2.10MB
+2026-12-01 19:35:22.906	[I] hero_attribute1 data manager allocated 1 data 0.00MB
+2026-12-01 19:35:22.906	[I] hero_level data manager allocated 41 data 0.00MB
+2026-12-01 19:35:22.906	[I] item data manager allocated 4228 data 1.27MB
+2026-12-01 19:35:22.906	[I] item_armor data manager allocated 2469 data 1.49MB
+2026-12-01 19:35:22.907	[I] kill_npc_quest data manager allocated 63 data 0.13MB
+2026-12-01 19:35:22.907	[I] level data manager allocated 61 data 0.00MB
+2026-12-01 19:35:22.907	[I] level_damage_mod data manager allocated 99 data 0.02MB
+2026-12-01 19:35:22.907	[I] mail_template data manager allocated 211 data 0.10MB
+2026-12-01 19:35:22.907	[I] missile data manager allocated 779 data 0.09MB
+2026-12-01 19:35:22.907	[I] money data manager allocated 21 data 0.00MB
+2026-12-01 19:35:22.907	[I] mount data manager allocated 55 data 0.00MB
+2026-12-01 19:35:22.907	[I] mount_power data manager allocated 281 data 0.02MB
+2026-12-01 19:35:22.908	[I] new_ai data manager allocated 1266 data 0.86MB
+2026-12-01 19:35:22.908	[I] npc data manager allocated 2588 data 1.56MB
+2026-12-01 19:35:22.908	[I] npc_pattern data manager allocated 677 data 0.18MB
+2026-12-01 19:35:22.908	[I] npc_relation data manager allocated 64 data 0.02MB
+2026-12-01 19:35:22.908	[I] pet data manager allocated 105 data 0.00MB
+2026-12-01 19:35:22.908	[I] pk_drop_count data manager allocated 100 data 0.00MB
+2026-12-01 19:35:22.908	[I] pk_drop_rate data manager allocated 20 data 0.00MB
+2026-12-01 19:35:22.909	[I] quest data manager allocated 931 data 2.13MB
+2026-12-01 19:35:22.909	[I] quest_recycle data manager allocated 2 data 0.00MB
+2026-12-01 19:35:22.909	[I] quest_reward data manager allocated 441 data 0.09MB
+2026-12-01 19:35:22.909	[I] refine data manager allocated 121 data 0.00MB
+2026-12-01 19:35:22.909	[I] refine_attr data manager allocated 10963 data 0.75MB
+2026-12-01 19:35:22.909	[I] reputation data manager allocated 64 data 0.03MB
+2026-12-01 19:35:22.909	[I] reward_quest_money_cost data manager allocated 31 data 0.00MB
+2026-12-01 19:35:22.909	[I] role_relation data manager allocated 16 data 0.00MB
+2026-12-01 19:35:22.909	[I] rune data manager allocated 291 data 0.11MB
+2026-12-01 19:35:22.910	[I] scene data manager allocated 237 data 0.47MB
+2026-12-01 19:35:22.910	[I] set data manager allocated 19 data 0.00MB
+2026-12-01 19:35:22.910	[I] shop data manager allocated 487 data 0.06MB
+2026-12-01 19:35:22.910	[I] soul data manager allocated 144 data 0.01MB
+2026-12-01 19:35:22.910	[I] spell data manager allocated 3888 data 2.57MB
+2026-12-01 19:35:22.910	[I] spell_progress data manager allocated 2365 data 0.06MB
+2026-12-01 19:35:22.910	[I] spell_var data manager allocated 7317 data 0.45MB
+2026-12-01 19:35:22.910	[I] spirit data manager allocated 71 data 0.01MB
+2026-12-01 19:35:22.911	[I] spirit_change data manager allocated 10 data 0.00MB
+2026-12-01 19:35:22.911	[I] spirit_slot data manager allocated 10 data 0.00MB
+2026-12-01 19:35:22.911	[I] title data manager allocated 89 data 0.01MB
+2026-12-01 19:35:22.911	[I] transform data manager allocated 205 data 0.02MB
+2026-12-01 19:35:22.911	[I] wings data manager allocated 28 data 0.00MB
+2026-12-01 19:35:22.911	[I] wings_level data manager allocated 61 data 0.00MB
+2026-12-01 19:35:22.911	[I] all data manager allocated 20.24MB
+2026-12-01 19:35:22.911	[I] total memory allocated 1351.74MB
+2026-12-01 19:35:22.911	[I] all servers are ready
+2026-12-01 19:35:22.912	[I] processing simple net message over time 4234
+2026-12-01 19:35:22.912	[C] too slow main loop 4234
+2026-12-01 19:35:32.669	[Y] session <CDCDCD00>, roleid[1660], rolename[], state[0] after CGSMessageHandler::OnMSPreEnterGS success. 
+2026-12-01 19:35:32.717	[E] LOG_PROCESS_ERROR(poRole->GetState() == rsPreEntered) at line 4722 in function CGSMessageHandler::OnGTRoleEnter() file "D:\1.05\1.05CQYH\CQYH\Server\NewServer\src\gameserver\gs_message_handler.cpp"
+2026-12-01 19:35:32.717	[Y] session <CDCDCD00>, roleid[1660], rolename[], state[0] after CGSMessageHandler::OnGTRoleEnter failed. 
+2026-12-01 19:35:32.793	[E] LOG_PROCESS_ERROR(FALSE) at line 1760 in function CGSMessageHandler::OnMSLeaveGS() file "D:\1.05\1.05CQYH\CQYH\Server\NewServer\src\gameserver\gs_message_handler.cpp"
+2026-12-01 19:35:32.793	[Y] session <CDCDCD00>, roleid[1660], rolename[], state[0] after CGSMessageHandler::OnMSLeaveGS failed. 

@@ -1,22 +1,66 @@
+﻿class CRole; namespace HaoyuExchange {bool Select(CRole*,int);}
+#include "ws_appearance_runtime.h"
+#include "ws_rune_transfer_quote.h"
 #include "stdafx.h"
+#include "ws_island_faction.h"
 #include "message_handler.h"
+#include "ws_starter_weapon.h"
+#include "sabac_mgr.h"
+#include "guild_mgr.h"
+#include "m2c_message.h"
+#include "ws_luck_runtime.h"
+#include "ws_rift_service.h"
+#include "mount_effects.h"
 
 #include "imessage_notifier.h"
 #include "game_world.h"
 #include "npc_data.h"
 #include "ai_processor.h"
 #include "quest_list.h"
+#include "ws_story_policy.h"
 #include "item_bag.h"
 #include "daily_quest_mgr.h"
 #include "game_world_config.h"
 #include "server_config.h"
 #include "statistic.h"
+#include "ws_first_wing_quest.h"
+#include <bitset>
 
 #include "g2m_message.h"
 
 #ifndef _ROBOT
 
 using namespace ExternalMessage;
+#include "ws_quest_teleport_impl.h"
+
+namespace {
+void SyncQuestRoleProgress(CCliMessageHandler& handler, CRole* role)
+{
+    std::bitset<MAX_ROLE_VARIABLE_COUNT> variables;
+    bool snowReputation=false;
+    auto record=[&](int encoded) {
+        if (GetVarTypeFromID(encoded)!=vtRole) return;
+        const int index=GetVarIndexFromID(encoded);
+        if (index<MAX_ROLE_VARIABLE_COUNT) variables.set(index);
+    };
+    auto scan=[&](const QUEST_DATA* quest)->BOOL {
+        record(quest->nLimitVarID1);
+        record(quest->nLimitVarID2);
+        for (const int condition:quest->nCheckVarID) record(condition);
+        switch(quest->nQuestID) {
+        case 459: case 473: case 485:
+            snowReputation |= quest->nCheckReputationForceID==23;
+            break;
+        }
+        return TRUE;
+    };
+    CDataManager<QUEST_DATA>::GetInstance().Traverse(scan);
+    if(snowReputation) variables.set(865);
+    for (std::size_t index=0;index<variables.size();++index)
+        if (variables.test(index)) handler.DoUpdateRoleVariable(role,static_cast<int>(index));
+}
+}
+
 
 void CCliMessageHandler::OnAcceptQuest(CRole* poRole, const char* pData)
 {
@@ -30,12 +74,24 @@ void CCliMessageHandler::OnAcceptQuest(CRole* poRole, const char* pData)
 		LOG_PROCESS_ERROR(pMsg->nAcceptType > qatInvalid && pMsg->nAcceptType < qatPublish);
 
 		pQuestData = CDataManager<QUEST_DATA>::GetInstance().GetData(pMsg->nQuestID);
-		LOG_PROCESS_ERROR(pQuestData);
+		PROCESS_ERROR_RET_CODE(pQuestData, errQuestUnknownError);
 
-		nRetCode = poRole->GetQuestList().CanAccept(pQuestData, pMsg->nAcceptType, pMsg->nAcceptSrcID);
+		// A client may send its own follow-up after the server has already issued it.
+        if(cqyh::story::Contains(pMsg->nQuestID) && poRole->GetQuestList().GetAcceptedQuest(pMsg->nQuestID)) {
+            // The follow-up can race the client's own acceptance dialog.
+            // Never repeat Accept, its script, costs or rewards.
+            const BOOL sent=DoSyncQuestList(poRole);
+            INF("WS story replay role=%u quest=%d sync=%d",poRole->GetObjID(),pMsg->nQuestID,sent);
+            return;
+        }
+        nRetCode = poRole->GetQuestList().CanAccept(pQuestData, pMsg->nAcceptType, pMsg->nAcceptSrcID);
 		PROCESS_ERROR_RET_CODE(nRetCode == errSuccess, nRetCode);
 
 		nRetCode = poRole->GetQuestList().Accept(pMsg->nQuestID);
+        if(nRetCode==errSuccess && cqyh::story::Contains(pMsg->nQuestID)) {
+            const BOOL saved=DoSaveRole(poRole,FALSE);
+            INF("WS story manual role=%u quest=%d saved=%d",poRole->GetObjID(),pMsg->nQuestID,saved);
+        }
 		PROCESS_ERROR_RET_CODE(nRetCode == errSuccess, nRetCode);
 	}
 	else
@@ -103,6 +159,9 @@ void CCliMessageHandler::OnCompleteQuest(CRole* poRole, const char* pData)
     INT32 nResult = errUnknownError;
     INT32 nRetCode = 0;
 	C2G_COMPLETE_QUEST* pMsg = (C2G_COMPLETE_QUEST*) pData;
+    // A delayed automatic WS114 may follow the authoritative kill settlement.
+    if(pMsg->nQuestID>=1901 && pMsg->nQuestID<=1907 &&
+       poRole->GetQuestList().IsQuestCompleted(pMsg->nQuestID))return;
 
 	nRetCode = poRole->GetQuestList().CanComplete(pMsg->nQuestID);
 	LOG_PROCESS_ERROR_RET_CODE(nRetCode == errSuccess, nRetCode);
@@ -112,10 +171,36 @@ void CCliMessageHandler::OnCompleteQuest(CRole* poRole, const char* pData)
 
 	nRetCode = CCliMessageHandler::GetInstance().DoDLCompleteQuest(poRole, pMsg->nQuestID);
 	LOG_CHECK_ERROR(nRetCode);
+	if (pMsg->nQuestID==1569 || pMsg->nQuestID==1571 || cqyh::quests::FindExtendedMilestone(pMsg->nQuestID))
+	{
+		// Save the real completion, consumed material and bound reward together
+		// through the existing role-save path, without enlarging quest storage.
+		nRetCode = DoSaveRole(poRole, FALSE);
+		LOG_CHECK_ERROR(nRetCode);
+	}
 
 	return;
 Exit0:
 	CRI("complete quest %d error, select %d", pMsg->nQuestID, pMsg->nSelectedAwardIdx);
+    const char8_t* message=nullptr;
+    if (nResult==errQuestLimitVar) switch (pMsg->nQuestID) {
+    case 1569: message=u8"请先在盟重老兵处领取一次双倍经验。"; break;
+    case 1571: message=u8"请先在盟重老兵处领取一次鸿运值。"; break;
+    case 1573: message=u8"还需累计消灭10只魔气入侵怪。"; break;
+    case 1574: message=u8"请先成功回收一件沃玛档或以上的装备。"; break;
+    case 1575: message=u8"请先在琳琅坊主处成功兑换一件道具。"; break;
+    case 1577: message=u8"请先完成组队挑战，并领取挑战奖励。"; break;
+    case 10000100: message=u8"请先完成2个紧急除魔任务。"; break;
+    case 10000282: message=u8"请先在熄焰恶魔处成功鉴定无相钥石。"; break;
+    case 10000283: message=u8"请先通关一次35级无相秘境。"; break;
+    case 10000284: message=u8"请先通关一次40级无相秘境。"; break;
+    case 10000285: message=u8"请先通关一次50级无相秘境。"; break;
+    }
+    if (message) {
+        const auto* text=reinterpret_cast<const char*>(message);
+        DoChatMessage(poRole->GetSessionID(),"",0,poRole->GetObjID(),cltNormal,text,static_cast<int>(strlen(text)+1));
+        return;
+    }
 	if (nResult == errUnknownError)
         KICK_ROLE(poRole, ktLogged);
     else
@@ -199,6 +284,37 @@ void CCliMessageHandler::OnSelectDialogOption(CRole* poRole, const char* pData)
     INT32 nRetCode = 0;
     C2G_SELECT_DIALOG_OPTION * pMsg = (C2G_SELECT_DIALOG_OPTION *) pData;
     CNpc* poNpc = NULL;
+
+    // The scholar owns this range exclusively. Validate its NPC and distance in Select.
+    if (pMsg->nParam >= 870000 && pMsg->nParam < 874000) {
+        poNpc=CGameWorld::GetInstance().FindNpc(poRole->GetInteractNpc());
+        nRetCode=errNpcNotFound;
+        if (!cqyh::rift::SelectOption(poRole,poNpc,pMsg->nParam,nRetCode))
+            nRetCode=errNpcNotFound;
+        if(nRetCode!=errSuccess)poRole->ErrorCodeNotify(nRetCode,0,0);
+        return;
+    }
+    if(HaoyuExchange::Select(poRole,pMsg->nParam))return;
+    if(cqyh::appearance::CoutureOption(poRole,pMsg->nParam))return;
+    if(WsRuneTransferQuote::IsOption(pMsg->nParam)) {
+        // Allocate the genuine completion notification before a transfer can commit.
+        auto* response=reinterpret_cast<unsigned char*>(m_poPacketAllocator->Alloc(6));
+        if(!response){poRole->ErrorCodeNotify(errItemCannotUse,0,0);return;}
+        const int result=WsRuneTransferQuote::Select(poRole,pMsg->nParam);
+        if(result!=errSuccess){m_poPacketAllocator->Free(reinterpret_cast<PACKET_BUFFER*>(response));if(result!=WsRuneTransferQuote::QuoteOnly)poRole->ErrorCodeNotify(result,0,0);return;}
+        response[0]=255;response[1]=1;response[2]=6;response[3]=0;response[4]=10;response[5]=1;
+        m_poNotifier->SendToUser(poRole->GetSessionID(),reinterpret_cast<PACKET_BUFFER*>(response),6);
+        DoSaveRole(poRole,FALSE);return;
+    }
+
+    if(cqyh::mount::SelectPegasusDestination(poRole,pMsg->nParam))return;
+
+    // The minimap has its own explicit on/off command and no NPC interaction.
+    if (pMsg->nParam == cqyh::luck::HudCloseOption || pMsg->nParam == cqyh::luck::HudOpenOption)
+    {
+        cqyh::luck::SetMode(poRole, pMsg->nParam == cqyh::luck::HudOpenOption);
+        return;
+    }
 
     poNpc = CGameWorld::GetInstance().FindNpc(poRole->GetInteractNpc());
     PROCESS_ERROR_RET_CODE(poNpc, errNpcNotFound);
@@ -333,7 +449,7 @@ void CCliMessageHandler::OnTalkToNpc(CRole* poRole, const char* pData)
 	LOG_PROCESS_ERROR(pQuestData);
 
 	LOG_PROCESS_ERROR(pQuestData->nTalkNpcID == poNpc->GetNpcData()->nTemplateID);
-	LOG_PROCESS_ERROR(pQuestData->nTalkVarID <= MAX_VARIABLE_PER_QUEST);
+	LOG_PROCESS_ERROR(pQuestData->nTalkVarID >= 0 && pQuestData->nTalkVarID < MAX_VARIABLE_PER_QUEST);
 
 	nRetCode = poRole->GetQuestList().CheckNpc(poNpc->GetNpcData()->nTemplateID, qatNpc);
 	LOG_PROCESS_ERROR(nRetCode);
@@ -367,16 +483,16 @@ void CCliMessageHandler::OnExploreZone(CRole* poRole, const char* pData)
 
 	LOG_PROCESS_ERROR(pcZone);
 	LOG_PROCESS_ERROR(pcGrid);
-	LOG_PROCESS_ERROR(pcGrid->bQuest);
+	// Passive movement reports can race a portal. A non-quest grid is normal.
+    if (!pcGrid->bQuest) return;
 
 	for (INT32 nIndex = 0; (nIndex < MAX_QUEST_PER_ZONE) && (pcZone->nQuestID[nIndex] != INVALID_QUEST_ID); nIndex++)
 	{
 		pQuestData = CDataManager<QUEST_DATA>::GetInstance().GetData(pcZone->nQuestID[nIndex]);
-		LOG_PROCESS_ERROR(pQuestData);
+		if (!pQuestData) continue;
+        pAcceptedQuest = poRole->GetQuestList().GetAcceptedQuest(pQuestData->nQuestID);
 
-		pAcceptedQuest = poRole->GetQuestList().GetAcceptedQuest(pQuestData->nQuestID);
-
-		if (pAcceptedQuest)
+		if (pAcceptedQuest && pQuestData->nExploreVarID >= 0 && pQuestData->nExploreVarID < MAX_VARIABLE_PER_QUEST)
 		{
 			poRole->GetQuestList().SetVariable(pAcceptedQuest, pQuestData->nExploreVarID, 1);
 			break;
@@ -399,6 +515,7 @@ void CCliMessageHandler::OnFlyToQuestZone(CRole* poRole, const char* pData)
 	C2G_FLY_TO_QUEST_ZONE* pMsg = (C2G_FLY_TO_QUEST_ZONE*)pData;
 
     LOG_PROCESS_ERROR(pMsg);
+    if (pMsg->nZoneIndex == -1) { WsTeleportToQuest(poRole,pMsg->nQuestID); return; }
 	LOG_PROCESS_ERROR((pMsg->nZoneIndex >= 0)&&(pMsg->nZoneIndex < MAX_FLY_SPOT_PER_QUEST));
 
     PROCESS_ERROR_RET_CODE(poRole->GetState() == rsPlaying, errJumpWrongState);
@@ -807,12 +924,11 @@ BOOL CCliMessageHandler::DoSyncDailyQuest(CRole* poRole, BOOL bClearCDTime)
 
 	memset(pMsg->nQuestID, 0, sizeof(pMsg->nQuestID));
 
-	for (INT32 nIndex = 0; nIndex < MAX_REWARD_QUEST_COUNT_PER_GROUP; nIndex++)
+	for (INT32 nIndex = 0; nIndex < MAX_REWARD_QUEST_COUNT_PER_GROUP && nQuestIndex < MAX_REWARD_QUEST_COUNT_PER_ROLE; nIndex++)
 	{
 		if ((poRole->GetQuestList().GetRewardQuest() & ((UINT64)1<<nIndex)) && !(poRole->GetQuestList().GetRewardCompleted() & ((UINT64)1<<nIndex)))
 		{
 			pMsg->nQuestID[nQuestIndex] = CDailyQuestMgr::GetInstance().GetQuestIDByIndex(poRole->GetQuestList().GetRewardIndex(), nIndex);
-			LOG_PROCESS_ERROR(nQuestIndex < MAX_REWARD_QUEST_COUNT_PER_ROLE);
 
 			nQuestIndex++;
 		}		
@@ -882,11 +998,14 @@ BOOL CCliMessageHandler::DoOpenDialog(CRole * poRole, UINT32 dwNpcID, const char
 {
 	INT32 nRetCode = 0;
     G2C_INTERACT_RESULT* pMsg = NULL;
+    std::string expanded;
+    cqyh::luck::AddVeteranOptions(poRole, dwNpcID, pcszContent, expanded);
     INT32 nStringLen = (INT32)strnlen(pcszContent, MAX_DIALOG_CONTENT_LEN);
     INT32 nSize = sizeof(G2C_INTERACT_RESULT) + nStringLen + 1;
 
     LOG_PROCESS_ERROR(poRole);
-	LOG_PROCESS_ERROR(nStringLen <= MAX_CHAT_MESSAGE_LEN);
+	// NPC menus have their own bound; the chat limit truncates multi-destination menus.
+	LOG_PROCESS_ERROR(nStringLen < MAX_DIALOG_CONTENT_LEN);
 
 	pMsg = (G2C_INTERACT_RESULT*)m_poPacketAllocator->Alloc(nSize);
 	LOG_PROCESS_ERROR(pMsg);
@@ -924,10 +1043,20 @@ BOOL CCliMessageHandler::DoSyncQuestList(CRole* poRole)
     nRetCode = rQuestList.Save(pMsg->szData, dwSize);
     LOG_PROCESS_ERROR(nRetCode);
 
-    pMsg->wSize = (UINT16)dwSize + sizeof(G2C_SYNC_QUEST_LIST);
+    // Versioned internal wire footer only. Save() and the DB quest block keep
+    // their original layout; Gate places this real counter in Shipping's
+    // already-existing 512-counter quest snapshot.
+    for (const auto& milestone:cqyh::quests::ExtendedMilestones) {
+        if (!CDataManager<QUEST_DATA>::GetInstance().GetData(milestone.id)) continue;
+        cqyh::quests::WriteMilestoneFooter(pMsg->szData+dwSize,milestone.id,
+            rQuestList.IsQuestCompleted(milestone.id)!=FALSE);
+        dwSize+=cqyh::quests::FirstWingFooterSize;
+    }
+    pMsg->wSize=static_cast<UINT16>(dwSize+sizeof(G2C_SYNC_QUEST_LIST));
 
 	nRetCode = m_poNotifier->SendToUser(poRole->GetSessionID(), (PACKET_BUFFER*)pMsg, pMsg->wSize);
 	LOG_PROCESS_ERROR(nRetCode);
+    SyncQuestRoleProgress(*this,poRole);
 
 	return TRUE;
 Exit0:
@@ -950,6 +1079,48 @@ BOOL CCliMessageHandler::DoSyncSceneVariables(CRole* poRole, CScene* poScene)
         sizeof(G2C_SYNC_SCENE_VARIABLES) + sizeof(G2C_SYNC_SCENE_VARIABLES::VARIABLE_DATA) * MAX_SCENE_VARIABLE_COUNT);
     LOG_PROCESS_ERROR(pMsg);
 
+    // The HUD is rebuilt on every scene-ready, including same-map jumps.
+    {
+        const UINT32 owner=CSabacMgr::GetInstance().GetOccupyGuildID(poRole->GetServerGroup());
+        if(auto guild=owner ? CGuildMgr::GetInstance().FindGuild(owner) : nullptr) {
+            auto name=(M2C_QUERY_GUILD_NAME_ACK*)m_poPacketAllocator->Alloc(sizeof(M2C_QUERY_GUILD_NAME_ACK));
+            if(name) {
+                memset(name,0,sizeof(*name));
+                name->wMsg=m2c_query_guild_name_ack;
+                name->dwGuildID=owner;
+                strxcpy(name->szGuildName,guild->GetName(),sizeof(name->szGuildName));
+                name->bySabacState=2;
+                m_poNotifier->SendToUser(poRole->GetSessionID(),(PACKET_BUFFER*)name,sizeof(*name));
+            }
+        }
+        if(poScene->GetSceneTempID()==152) {
+        auto state=(G2C_SABAC_STATE_CHANGE*)m_poPacketAllocator->Alloc(sizeof(G2C_SABAC_STATE_CHANGE));
+        if(state) {
+            state->wMsg=g2c_sabac_state_change;
+            state->byStarted=poScene->IsSabacStarted()?1:0;
+            m_poNotifier->SendToUser(poRole->GetSessionID(),(PACKET_BUFFER*)state,sizeof(*state));
+        }
+        auto holder=(G2C_OCCUPY_SABAC*)m_poPacketAllocator->Alloc(sizeof(G2C_OCCUPY_SABAC));
+        if(holder) {
+            holder->wMsg=g2c_occupy_sabac;
+            holder->dwOldGuildID=0;
+            holder->dwNewGuildID=owner;
+            m_poNotifier->SendToUser(poRole->GetSessionID(),(PACKET_BUFFER*)holder,sizeof(*holder));
+        }
+        INF("SabacHUD role=%u guild=%u active=%d end=%d",poRole->GetObjID(),owner,poScene->IsSabacStarted(),poScene->GetVariable(8));
+        }
+    }
+    // Explicit variable event is needed by the war hint after a jump.
+    if(poScene->GetSceneTempID()==152) {
+        for(const int idx : {8,14,15,16}) {
+        auto var=(G2C_UPDATE_VARIABLE*)m_poPacketAllocator->Alloc(sizeof(G2C_UPDATE_VARIABLE));
+        if(var) {
+            var->wMsg=g2c_update_variable;var->byType=vtScene;var->wIndex=idx;
+            var->nReferID=152;var->nValue=poScene->GetVariable(idx);
+            m_poNotifier->SendToUser(poRole->GetSessionID(),(PACKET_BUFFER*)var,sizeof(*var));
+        }
+        }
+    }
     pMsg->wMsg = g2c_sync_scene_variables;
 
     for(INT32 nIndex = 0; nIndex < MAX_SCENE_VARIABLE_COUNT; ++nIndex)
@@ -1017,6 +1188,7 @@ BOOL CCliMessageHandler::DoSyncClientVariables(CRole* poRole)
 
     LOG_PROCESS_ERROR(poRole);
 
+    cqyh::starter_weapon::Refresh(poRole, false);
     pMsg = (G2C_SYNC_CLIENT_VARIABLES*)m_poPacketAllocator->Alloc(sizeof(G2C_SYNC_CLIENT_VARIABLES));
     LOG_PROCESS_ERROR(pMsg);
 
@@ -1028,7 +1200,23 @@ BOOL CCliMessageHandler::DoSyncClientVariables(CRole* poRole)
 
     nRetCode = m_poNotifier->SendToUser(poRole->GetSessionID(), (PACKET_BUFFER*)pMsg, sizeof(G2C_SYNC_CLIENT_VARIABLES));
     LOG_PROCESS_ERROR(nRetCode);
-
+    // Native511 variable-length envelope: target900 + 256 settings words.
+    // Original native182 above stays 514 bytes for native/robot compatibility.
+    pMsg = NULL;
+    {
+        constexpr unsigned bytes = 6 + cqyh::client_settings::Count * sizeof(INT32);
+        auto* extended = reinterpret_cast<unsigned char*>(m_poPacketAllocator->Alloc(bytes));
+        LOG_PROCESS_ERROR(extended);
+        std::memset(extended,0,bytes);
+        const UINT16 header[3] = {511, static_cast<UINT16>(bytes), 900};
+        std::memcpy(extended,header,sizeof(header));
+        for(unsigned i=0;i<cqyh::client_settings::Count;++i) {
+            const INT32 value=poRole->GetClientVariable(i);
+            std::memcpy(extended+6+i*sizeof(value),&value,sizeof(value));
+        }
+        nRetCode=m_poNotifier->SendToUser(poRole->GetSessionID(),reinterpret_cast<PACKET_BUFFER*>(extended),bytes);
+        LOG_PROCESS_ERROR(nRetCode);
+    }
     return TRUE;
 Exit0:
     if (pMsg)
@@ -1073,7 +1261,8 @@ BOOL CCliMessageHandler::DoUpdateRoleVariable(CRole* poRole, INT32 nVarIndex)
     pMsg->wMsg = g2c_update_variable;
     pMsg->byType = vtRole;
     pMsg->wIndex = nVarIndex;
-    pMsg->nValue = poRole->GetVariable(nVarIndex);
+    pMsg->nValue = nVarIndex==710 ? cqyh::island_faction::DailyContribution(poRole) :
+        nVarIndex==865 ? poRole->GetReputation().GetValue(23) : poRole->GetVariable(nVarIndex);
     pMsg->nReferID = poRole->GetObjID();
 
     nRetCode = m_poNotifier->SendToUser(poRole->GetSessionID(), (char*)pMsg, sizeof(G2C_UPDATE_VARIABLE));

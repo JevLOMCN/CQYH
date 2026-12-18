@@ -1,0 +1,14 @@
+# User-approved reconstructed values; rates use 10000=100%.
+# Edit and restart local/production normally to apply. Invalid files keep defaults.
+MonsterCycleMs=10000
+MonsterDurationMs=5000
+MonsterRate=500
+RedMoonRate=1500
+# Manually reconstructed, editable whitelist from the actual Nt_Mst_Mir_Dg11
+# blood-zombie / blood-giant / twin-blood-demon / twin-gorilla templates.
+# These are approved defaults, not an original-server authoritative group.
+RedMoonFleshNpcIds=1098,1099,1101,1109,1110,1111,1113,1119,1120,1121,1122
+ShieldRate=3000
+ShieldDurationMs=10000
+FeatherRate=1000
+DelayedMainRate=1000

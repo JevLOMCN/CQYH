@@ -211,6 +211,7 @@ BOOL _UnInitServer() noexcept
 
 BOOL _PreRunServer(int argc, char** argv)
 {
+    const bool foreground = argc > 1 && _stricmp(argv[1], "/foreground") == 0;
     if (!CGuardServer::GetInstance().ReloadConfig())
     {
         ERR("guard configuration initialization failed");
@@ -224,12 +225,16 @@ BOOL _PreRunServer(int argc, char** argv)
         return FALSE;
     }
     const auto title = std::format("guard msg {} ver {}", MAINTAIN_TOOLS_MSG_VERSION, MAINTAIN_TOOLS_BUILD_VERSION);
-    SetConsoleTitleA(title.c_str());
-    if (!g_bStartFromCmd) g_GuardConfig.Log.nLogOutputMask = lotFile;
+    if (g_bStartFromCmd || foreground) SetConsoleTitleA(title.c_str());
+    if (foreground) g_GuardConfig.Log.nLogOutputMask |= lotConsole;
+    else if (!g_bStartFromCmd) g_GuardConfig.Log.nLogOutputMask = lotFile;
     if (!g_InitStatisInfo(GetCurrentProcessId()) || !_InitServer()) return FALSE;
     if (argc > 1 && !stopRequested)
     {
-        const int first = ProcessOption(argc, argv);
+        // A background instance still accepts authenticated management packets,
+        // but must not render the legacy console dashboard in its main loop.
+        const bool headless = _stricmp(argv[1], "/headless") == 0;
+        const int first = (headless || foreground) ? 2 : ProcessOption(argc, argv);
         if (first < 1)
         {
             ERR("guard command-line options are invalid");
@@ -323,7 +328,7 @@ int main(int argc,char** argv)
         if (argc>1) {
             if (_stricmp(argv[1],"/install")==0) return InstallService() ? 0 : 1;
             if (_stricmp(argv[1],"/uninstall")==0) return UninstallService() ? 0 : 1;
-            g_bStartFromCmd=TRUE;
+            g_bStartFromCmd=_stricmp(argv[1],"/headless")!=0 && _stricmp(argv[1],"/foreground")!=0;
             if (!SetConsoleCtrlHandler(consoleControl,TRUE)) return 1;
             const bool success=runServer(argc,argv,false);
             SetConsoleCtrlHandler(consoleControl,FALSE);

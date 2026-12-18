@@ -1,0 +1,3 @@
+Enabled	Map	NpcID	X	Y	Z	Dir
+Both	Both	Both	Both	Both	Both	Both
+1	147	6600	117708	67599	6512	0

@@ -1,0 +1,16 @@
+{
+  "input_hashes": {
+    "aura.txt": "03842f38c4a0e02d1e7befb698acfe37423ae12ca2c8ea7600162444858e086f",
+    "modifier_tree.mdf": "b0be952dcc0dae7c66397aaaa54fe1ff91bb404a53269788fb4b40507283c263"
+  },
+  "changes": [
+    {
+      "aura": 30274,
+      "OnAppendID_before": 18604,
+      "OnAppendID_after": 0
+    }
+  ],
+  "basis": "NativecatHolyDmg32 is undead-only, whereas currentWS Holy maximum is random0..maximum against any target (existing spear contract). Remove only this new Four aura legacy32 modifier. Dedicated AddHolyDamage uses nativeX6 maximum via perAura snapshot at the same post-defense/pre-global-scaling hook as spear, including AoEquarter scaling. Existing native32, other classes and ABI stay unchanged. Bounded64 debug lines onlyforwsflow_ownedtestaccounts record actual random rolls and before/after values; no RNG override. OldMDF record retained byte-exact, now orphaned. Requires actual damage and natural expiry verification.",
+  "ws_verified": false,
+  "gui_verified": false
+}

@@ -1,0 +1,272 @@
+{
+  "success": true,
+  "skill": 3008,
+  "rune": 3,
+  "owned_roles_only": true,
+  "gui_verified": false,
+  "god_for_outgoing_only": true,
+  "owner": 1344,
+  "observer": 1345,
+  "expected_template": 9299,
+  "weapon": 99900038,
+  "before_summon_fixture": {
+    "owner": [
+      32592,
+      3536
+    ],
+    "observer": [
+      32624,
+      3568
+    ],
+    "gm_position_before_effect_only": true
+  },
+  "normal_book_learning": {
+    "book": 33008,
+    "skill": 3008,
+    "before": 1,
+    "after": 0,
+    "acknowledged_level": 0
+  },
+  "physical_rune_fixture": {
+    "rune_id": 30083,
+    "weapon": 99900038,
+    "normal_unequip_equip": true,
+    "gm_item_preparation_only": true
+  },
+  "natural_attempts": [
+    {
+      "attempt": 1,
+      "actual_templates": [
+        9291
+      ],
+      "paid_runes": 5,
+      "actual_book": {
+        "rune": 3,
+        "level": 1
+      }
+    },
+    {
+      "attempt": 2,
+      "actual_templates": [
+        9291
+      ],
+      "paid_runes": 5,
+      "actual_book": {
+        "rune": 3,
+        "level": 3
+      }
+    },
+    {
+      "attempt": 3,
+      "actual_templates": [
+        9291
+      ],
+      "paid_runes": 5,
+      "actual_book": {
+        "rune": 3,
+        "level": 3
+      }
+    },
+    {
+      "attempt": 4,
+      "actual_templates": [
+        9291
+      ],
+      "paid_runes": 5,
+      "actual_book": {
+        "rune": 3,
+        "level": 3
+      }
+    },
+    {
+      "attempt": 5,
+      "actual_templates": [
+        9291
+      ],
+      "paid_runes": 5,
+      "actual_book": {
+        "rune": 3,
+        "level": 3
+      }
+    },
+    {
+      "attempt": 6,
+      "actual_templates": [
+        9291
+      ],
+      "paid_runes": 5,
+      "actual_book": {
+        "rune": 3,
+        "level": 3
+      }
+    },
+    {
+      "attempt": 7,
+      "actual_templates": [
+        9291
+      ],
+      "paid_runes": 5,
+      "actual_book": {
+        "rune": 3,
+        "level": 3
+      }
+    },
+    {
+      "attempt": 8,
+      "actual_templates": [
+        9299
+      ],
+      "paid_runes": 5,
+      "actual_book": {
+        "rune": 3,
+        "level": 3
+      }
+    }
+  ],
+  "actual_templates": {
+    "268511172": 9299
+  },
+  "strong_branch_observed": true,
+  "first_pet": 268511172,
+  "rune_cost": 5,
+  "movement_attempts": [
+    {
+      "from": [
+        32592,
+        3536
+      ],
+      "requested": [
+        32528,
+        3536
+      ],
+      "actual": [
+        32592,
+        3536
+      ]
+    },
+    {
+      "from": [
+        32592,
+        3536
+      ],
+      "requested": [
+        32528,
+        3536
+      ],
+      "actual": [
+        32592,
+        3536
+      ]
+    },
+    {
+      "from": [
+        32592,
+        3536
+      ],
+      "requested": [
+        32528,
+        3536
+      ],
+      "actual": [
+        32592,
+        3536
+      ]
+    },
+    {
+      "from": [
+        32592,
+        3536
+      ],
+      "requested": [
+        32528,
+        3536
+      ],
+      "actual": [
+        32592,
+        3536
+      ]
+    },
+    {
+      "from": [
+        32592,
+        3536
+      ],
+      "requested": [
+        32592,
+        3600
+      ],
+      "actual": [
+        32592,
+        3600
+      ]
+    },
+    {
+      "from": [
+        32592,
+        3600
+      ],
+      "requested": [
+        32592,
+        3664
+      ],
+      "actual": [
+        32592,
+        3664
+      ]
+    }
+  ],
+  "follow": {
+    "owner_start": [
+      32592,
+      3536
+    ],
+    "owner_end": [
+      32592,
+      3664
+    ],
+    "pet_start": [
+      32560,
+      3536
+    ],
+    "pet_end": [
+      32592,
+      3600
+    ]
+  },
+  "pet_hits": [
+    {
+      "caster": 268511172,
+      "spell": 60550,
+      "target": 268511173,
+      "delta": -37
+    },
+    {
+      "caster": 268511172,
+      "spell": 6055,
+      "target": 268511173,
+      "delta": -57
+    }
+  ],
+  "map_change": {
+    "from": 174,
+    "to": 147,
+    "pets": [
+      268511172
+    ]
+  },
+  "rune_after_normal_relog": {
+    "rune": 3,
+    "level": 3
+  },
+  "post_relog_paid_cast": {
+    "expected_templates": [
+      9291,
+      9299
+    ],
+    "actual_pets": {
+      "268511174": 9291
+    },
+    "rune_cost": 5
+  },
+  "errors": []
+}

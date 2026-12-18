@@ -1,0 +1,211 @@
+{
+  "success": true,
+  "skill": 3008,
+  "rune": 0,
+  "owned_roles_only": true,
+  "gui_verified": false,
+  "god_for_outgoing_only": true,
+  "owner": 1310,
+  "observer": 1311,
+  "expected_template": 9291,
+  "normal_book_learning": {
+    "book": 33008,
+    "skill": 3008,
+    "before": 1,
+    "after": 0,
+    "acknowledged_level": 0
+  },
+  "actual_templates": {
+    "268511159": 9291
+  },
+  "first_pet": 268511159,
+  "rune_cost": 5,
+  "movement_attempts": [
+    {
+      "from": [
+        32592,
+        3536
+      ],
+      "requested": [
+        32528,
+        3536
+      ],
+      "actual": [
+        32528,
+        3536
+      ]
+    },
+    {
+      "from": [
+        32528,
+        3536
+      ],
+      "requested": [
+        32464,
+        3536
+      ],
+      "actual": [
+        32496,
+        3536
+      ]
+    },
+    {
+      "from": [
+        32496,
+        3536
+      ],
+      "requested": [
+        32432,
+        3536
+      ],
+      "actual": [
+        32496,
+        3536
+      ]
+    },
+    {
+      "from": [
+        32496,
+        3536
+      ],
+      "requested": [
+        32432,
+        3536
+      ],
+      "actual": [
+        32496,
+        3536
+      ]
+    },
+    {
+      "from": [
+        32496,
+        3536
+      ],
+      "requested": [
+        32496,
+        3600
+      ],
+      "actual": [
+        32496,
+        3600
+      ]
+    },
+    {
+      "from": [
+        32496,
+        3600
+      ],
+      "requested": [
+        32496,
+        3664
+      ],
+      "actual": [
+        32496,
+        3664
+      ]
+    }
+  ],
+  "follow": {
+    "owner_start": [
+      32592,
+      3536
+    ],
+    "owner_end": [
+      32496,
+      3664
+    ],
+    "pet_start": [
+      32592,
+      3568
+    ],
+    "pet_end": [
+      32560,
+      3632
+    ]
+  },
+  "pet_hits": [
+    {
+      "caster": 268511159,
+      "spell": 6048,
+      "target": 268511160,
+      "delta": -35
+    }
+  ],
+  "second_cast": {
+    "before": {
+      "runes": 594,
+      "mp": 974
+    },
+    "events": [
+      [
+        79,
+        "4f00ae030000"
+      ],
+      [
+        96,
+        "60000f001e050000c00b0100020100"
+      ],
+      [
+        99,
+        "6300c00b02"
+      ]
+    ],
+    "pets": [
+      268511159,
+      268511161
+    ],
+    "actors": {
+      "268511159": [
+        32528,
+        3696
+      ],
+      "268511160": [
+        32496,
+        3728
+      ],
+      "268511161": [
+        32496,
+        3600
+      ]
+    },
+    "dead": [
+      268511160
+    ],
+    "errors": [
+      "Game returned error 9473"
+    ],
+    "position": [
+      32496,
+      3664
+    ],
+    "runes": 589,
+    "mp": 942
+  },
+  "capacity": {
+    "before": [
+      268511159,
+      268511161
+    ],
+    "after": [
+      268511159,
+      268511161
+    ],
+    "errors": [
+      "Game returned error 1294"
+    ],
+    "mp_before": 1003,
+    "mp_after": 1003,
+    "runes_before": 589,
+    "runes_after": 589
+  },
+  "map_change": {
+    "from": 174,
+    "to": 147,
+    "pets": [
+      268511159,
+      268511161
+    ]
+  },
+  "errors": []
+}

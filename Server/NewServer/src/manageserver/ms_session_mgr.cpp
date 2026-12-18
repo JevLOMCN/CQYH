@@ -223,8 +223,15 @@ BOOL CMSSessionMgr::MainLoop(void)
 
 		m_NSSession.pSocketSession = m_pNet->Connect(dwAddr, g_ServerConfig.NS.dwPort);
 		if (m_NSSession.pSocketSession)
+		{
 			m_NSSession.pSocketSession->SetUserData(&m_NSSession);
-		m_NSSession.bConnected = TRUE;
+			m_NSSession.bConnected = TRUE;
+		}
+		else
+		{
+			m_NSSession.bConnected = FALSE;
+			m_NSSession.qwTimer = qwCurrentTick + g_ServerConfig.Common.nReconnectTime;
+		}
 	}
 
 	for (INT32 nIndex = 1; nIndex < MAX_GT_SESSION_COUNT; nIndex++)

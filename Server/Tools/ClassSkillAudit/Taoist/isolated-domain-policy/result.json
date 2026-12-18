@@ -1,0 +1,8 @@
+{
+  "success": true,
+  "exit_code": 0,
+  "production_policy_sha256": "b014001f42f5fc3c4777a3ed98fbedc0f9dec4e16b6784386423593a1a813ac6",
+  "shared_build": false,
+  "ws_verified": false,
+  "scope": "Real production pure policy: both-family gate, exact owner attack IDs, Beast-only minimal3108, parent/removal negative, rank bounds and natural area probability boundaries."
+}

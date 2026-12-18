@@ -1,0 +1,12 @@
+{
+  "release_directory": "D:\\1.05\\releases\\Final-After-d3943033-20261207",
+  "zip": "D:\\1.05\\releases\\Final-After-d3943033-20261207.zip",
+  "zip_size": 12097345,
+  "zip_sha256": "05a194cda459771bb9ccdfbe3f0b4d6e37e3fbf2f5681048c0beeb246b28a5ce",
+  "file_count": 20,
+  "server_files": 6,
+  "client_files": 9,
+  "gs_sha256": "adec4302b9a4869c04d1b89cdf1ad9898c62bc913f0ab55bbae5b8915333afe0",
+  "tests_run": false,
+  "local_or_remote_lifecycle_run": false
+}

@@ -1,0 +1,30 @@
+{
+  "success": true,
+  "skill": 3008,
+  "rune": 1,
+  "owned_roles_only": true,
+  "gui_verified": false,
+  "sacrifice_buff_pending": true,
+  "role": 1650,
+  "normal_book_learning": {
+    "book": 33008,
+    "skill": 3008,
+    "before": 1,
+    "after": 0,
+    "acknowledged_level": 0
+  },
+  "pet_before": 268511142,
+  "pets_after": [],
+  "detonate_hits": [
+    {
+      "caster": 1650,
+      "spell": 30083,
+      "target": 268511144,
+      "delta": -74
+    }
+  ],
+  "pet_success_notifications": [
+    "Game returned error 9473",
+    "Game returned error 9473"
+  ]
+}

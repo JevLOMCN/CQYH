@@ -1,0 +1,31 @@
+{
+  "success": true,
+  "skill": 3020,
+  "gui_verified": false,
+  "owned_roles_only": true,
+  "role": 1229,
+  "acknowledged_skill": {
+    "rune": 0,
+    "level": 0
+  },
+  "hits": [
+    {
+      "caster": 1229,
+      "spell": 3020,
+      "target": 268511149,
+      "delta": -6
+    },
+    {
+      "caster": 1229,
+      "spell": 3020,
+      "target": 268511150,
+      "delta": -5
+    }
+  ],
+  "cooldown_errors": [
+    "Game returned error 1306"
+  ],
+  "errors": [
+    "Game returned error 1306"
+  ]
+}

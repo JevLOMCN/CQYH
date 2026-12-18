@@ -1,0 +1,160 @@
+{
+  "success": false,
+  "owned_roles_only": true,
+  "gui_verified": false,
+  "rng_override": false,
+  "owner": 1348,
+  "book": {
+    "book": 33008,
+    "skill": 3008,
+    "before": 1,
+    "after": 0,
+    "acknowledged_level": 0
+  },
+  "rune_fixture": {
+    "rune_id": 30083,
+    "weapon": 99900027,
+    "normal_unequip_equip": true,
+    "gm_item_preparation_only": true
+  },
+  "pet_metadata": {
+    "x": 32592,
+    "y": 3568,
+    "hp_percent": 100,
+    "queried": true,
+    "template": 9299,
+    "host": 1348,
+    "max_hp": 120,
+    "pet_level": 0
+  },
+  "pet": 268511181,
+  "targets": [
+    268511182,
+    268511183
+  ],
+  "area_group": null,
+  "all_pet_effects": [
+    {
+      "time": 1.8909999999741558,
+      "caster": 268511181,
+      "spell": 6055,
+      "serial": "090100",
+      "target": 268511182,
+      "delta": -46,
+      "hex": "6100cd270110a7170000090100ce270110d2ffffff00000000200005"
+    },
+    {
+      "time": 3.390999999974156,
+      "caster": 268511181,
+      "spell": 6055,
+      "serial": "0a0100",
+      "target": 268511182,
+      "delta": -46,
+      "hex": "6100cd270110a71700000a0100ce270110d2ffffff00000000200005"
+    },
+    {
+      "time": 4.890999999974156,
+      "caster": 268511181,
+      "spell": 6055,
+      "serial": "0b0100",
+      "target": 268511182,
+      "delta": -38,
+      "hex": "6100cd270110a71700000b0100ce270110daffffff00000000200005"
+    },
+    {
+      "time": 6.390999999974156,
+      "caster": 268511181,
+      "spell": 6055,
+      "serial": "0c0100",
+      "target": 268511182,
+      "delta": -46,
+      "hex": "6100cd270110a71700000c0100ce270110d2ffffff00000000200005"
+    },
+    {
+      "time": 7.890999999974156,
+      "caster": 268511181,
+      "spell": 6055,
+      "serial": "0d0100",
+      "target": 268511182,
+      "delta": -41,
+      "hex": "6100cd270110a71700000d0100ce270110d7ffffff00000000200005"
+    },
+    {
+      "time": 9.390999999974156,
+      "caster": 268511181,
+      "spell": 6055,
+      "serial": "0e0100",
+      "target": 268511182,
+      "delta": -48,
+      "hex": "6100cd270110a71700000e0100ce270110d0ffffff00000000a00005"
+    },
+    {
+      "time": 10.952999999979511,
+      "caster": 268511181,
+      "spell": 6055,
+      "serial": "0f0100",
+      "target": 268511183,
+      "delta": -30,
+      "hex": "6100cd270110a71700000f0100cf270110e2ffffff00000000200005"
+    },
+    {
+      "time": 12.452999999979511,
+      "caster": 268511181,
+      "spell": 6055,
+      "serial": "100100",
+      "target": 268511183,
+      "delta": -34,
+      "hex": "6100cd270110a7170000100100cf270110deffffff00000000200005"
+    },
+    {
+      "time": 13.952999999979511,
+      "caster": 268511181,
+      "spell": 6055,
+      "serial": "110100",
+      "target": 268511183,
+      "delta": -39,
+      "hex": "6100cd270110a7170000110100cf270110d9ffffff00000000200005"
+    },
+    {
+      "time": 15.452999999979511,
+      "caster": 268511181,
+      "spell": 6055,
+      "serial": "120100",
+      "target": 268511183,
+      "delta": -32,
+      "hex": "6100cd270110a7170000120100cf270110e0ffffff00000000200005"
+    },
+    {
+      "time": 16.95299999997951,
+      "caster": 268511181,
+      "spell": 6055,
+      "serial": "130100",
+      "target": 268511183,
+      "delta": -40,
+      "hex": "6100cd270110a7170000130100cf270110d8ffffff00000000200005"
+    },
+    {
+      "time": 18.45299999997951,
+      "caster": 268511181,
+      "spell": 6055,
+      "serial": "140100",
+      "target": 268511183,
+      "delta": -48,
+      "hex": "6100cd270110a7170000140100cf270110d0ffffff00000000200005"
+    },
+    {
+      "time": 19.95299999997951,
+      "caster": 268511181,
+      "spell": 6055,
+      "serial": "150100",
+      "target": 268511183,
+      "delta": -35,
+      "hex": "6100cd270110a7170000150100cf270110ddffffff00000000200005"
+    }
+  ],
+  "error": "No single natural60550 event damaged both targets within bounded window",
+  "traceback": "Traceback (most recent call last):\n  File \"D:\\1.05\\1.05CQYH\\CQYH\\Server\\Tools\\ClassSkillAudit\\Taoist\\probe_spirit_area.py\", line 42, in main\n    assert group,'No single natural60550 event damaged both targets within bounded window'\n           ^^^^^\nAssertionError: No single natural60550 event damaged both targets within bounded window\n",
+  "errors": [
+    "Game returned error 9473"
+  ]
+}

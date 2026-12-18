@@ -1,5 +1,6 @@
 #ifndef _ROLE_H_
 #define _ROLE_H_
+#include "ws_extra_exp_policy.h"
 
 #include "role_def.h"
 #include "scene_def.h"
@@ -31,6 +32,9 @@
 #include "asimov_role.h"
 #include "role_kick_mgr.h"
 #include "gamble.h"
+#include "ws_talent_runtime.h"
+#include "ws_privilege_runtime.h"
+#include "ws_client_settings_policy.h"
 
 class CAchievementsList;
 class CAuraInstance;
@@ -57,6 +61,8 @@ public:
 	BOOL Init(UINT32 dwObjID, UINT32 dwSessionID);
 	BOOL UnInit(void);
 	BOOL MainLoop(void);
+    CWsTalent& GetWsTalent() { return m_WsTalent; }
+    CWsPrivilege& GetWsPrivilege() { return m_WsPrivilege; }
 
 	BOOL Load(const char* pcData, UINT32 dwSize);
 	BOOL Save(char* pData, UINT32& rdwSize);
@@ -129,6 +135,7 @@ public:
 	inline BOOL SetVIPTime(INT32 nVIPLevel, UINT32 dwVipTime);
 
 	INT32 GetTotalOnlineTime(void);
+    INT32 DailyOnlineSeconds() const;
 	INT32 GetLevelOnlineTime(void);
 
 	void Kick();
@@ -189,7 +196,7 @@ public:
 
 	CSpellSet* CreateSpellSet(INT32 nSpellID);
 
-	INT32 LearnSpell(INT32 nSpellID, INT32 nSpellLevel, BOOL bNeedSave);
+	INT32 LearnSpell(INT32 nSpellID, INT32 nSpellLevel, BOOL bNeedSave, BOOL bGmIgnoreLevel = FALSE);
 	INT32 EquipSpell(INT32 nSlotID, INT32 nSpellID);
 	BOOL RemoveSpell(INT32 nSpellID);
 	virtual INT32 EquipRune(const RUNE_DATA* pRuneData, Item* poItem);
@@ -199,6 +206,7 @@ public:
 
 	BOOL UnlockSpellSlot(INT32 nSlotID);
 	BOOL AddSpellPts(INT32 nSpellID, INT32 nPts);
+    BOOL AdvanceSpellRank(INT32 nSpellID, INT32 nPts);
 
 	BOOL AddItemSpell(Item* poItem, INT32 nSpellID, INT32 nLevel);
 	BOOL DelItemSpell(Item* poItem, INT32 nSpellID);
@@ -221,6 +229,11 @@ public:
 	virtual BOOL Transform(BOOL bTransform);
 
 	inline void ClearSpellCache(void);
+    bool HasCachedSpell() const { return m_SpellCache.m_nSpellID!=0; }
+    BOOL QueueMeleeSupport(INT32 id,INT32 serial);
+    BOOL RunMeleeSupport();
+    BOOL QueueWarriorHeldAttack(INT32 spell,INT32 serial,UINT32 target,INT64 x,INT64 y,INT64 z);
+    BOOL QueueWarriorChargeFollowup(INT32 spell,INT32 serial,UINT32 target,INT64 x,INT64 y,INT64 z);
 	inline BOOL CacheSpell(INT32 nSpellID, INT32 nSpellSerial, UINT32 dwTargetID, INT64 llX, INT64 llY, INT64 llZ);
 	BOOL CastCachedSpell(void);
 
@@ -235,10 +248,14 @@ public:
 
 	INT64 AddExp(INT64 nExp, BOOL bByKillNpc, BOOL bDailyLimitExp);
     void SubExp(INT32 nExp);
-    inline INT32 GetExp(void);
+    inline UINT32 GetExp(void);
     inline INT32 GetTodayExp(void);
     inline INT32 GetExtraExp(void);
 	void AddExtraExp(INT32 nExp);
+    // Passive pool credit. Only an explicit claim should produce the client claim toast.
+    void CreditPassiveExtraExp(INT32 amount) {
+        if (amount > 0) m_nExtraExp = cqyh::extra_exp::Add(m_nExtraExp, amount);
+    }
 	inline void SubExtraExp(INT32 nExp);
 
     void AddActivity(INT32 nActivity);
@@ -288,6 +305,7 @@ public:
     inline CShieldList* GetShieldList(void);
 
     inline CArena& GetArena(void);
+    CGamble& GetGamble() { return m_Gamble; }
 
     inline CAsimovRole* GetAsimovRole();
 
@@ -484,7 +502,7 @@ public:
 
 #ifdef _ROBOT
 public:
-    inline void SetExp(INT32 nExp);
+    inline void SetExp(UINT32 nExp);
     inline void SetServerGroup(UINT8 byGroupID);
 	inline void IncServerFrame(void) {m_nServerFrame++;}
     inline void SetServerFrame(INT32 nServerFrame){m_nServerFrame = nServerFrame;}
@@ -608,6 +626,8 @@ protected:
 	BOOL _CaculateKillNpc(void);
 
 private:
+    CWsTalent m_WsTalent;
+    CWsPrivilege m_WsPrivilege;
 	BOOL				m_bIsLoading;
     UINT8				m_byHairType;
     UINT8				m_byHairColor;
@@ -653,7 +673,7 @@ private:
 	ENTER_POS			m_EnterBattlePos;
 	//ENTER_POS			m_EnterArenaPos;
 
-	INT32		        m_nExp;
+	UINT32		        m_nExp;
 	INT32               m_nExpToday;
     INT32               m_nExtraExp;
 
@@ -716,10 +736,12 @@ private:
     UINT32              m_dwLastAdjacentTeamFrame;
 
     INT32				m_nLoginFrame;
+    INT32 m_dailySeconds = 0;
+    INT32 m_dailyStart = 0;
 	INT32				m_nLevelUpFrame;
 	INT32				m_nLoadingSceneEndFrame;
     INT32               m_nVarList[MAX_ROLE_VARIABLE_COUNT];
-    INT32               m_nClientVarList[MAX_CLIENT_VARIABLE_COUNT];
+    INT32               m_nClientVarList[cqyh::client_settings::Count];
 	
 	UINT8				m_nTeleportPlatform[MAX_TELEPORT_PLATFORM_COUNT/8];
 

@@ -1,0 +1,20 @@
+{
+  "map": 72,
+  "config_name": "MirAct09",
+  "packet_encoded_xyz": [
+    35920,
+    13296,
+    1348
+  ],
+  "internal_xyz": [
+    147128320,
+    54460416,
+    5521408
+  ],
+  "terrain": {
+    "present": true,
+    "blocked": false,
+    "groundHeight": 5392,
+    "z": 5392.0
+  }
+}

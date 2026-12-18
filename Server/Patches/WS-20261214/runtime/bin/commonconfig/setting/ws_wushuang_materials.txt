@@ -1,0 +1,12 @@
+# WS_WUSHUANG_MATERIALS_V1
+# User-authorised reconstructed defaults, not official client probabilities.
+# FragmentChancePPM is a BASE chance out of1000000. The same normal native
+# drop call applies privilege, lucky, FCM and ordinary reward modifiers once.
+# Five equal fragment weights live in standard drop_group90697400; tune those
+# five Weight cells to change distribution without changing any other groups.
+# Bosses are the four actual ItemSource IDs, fixed scope in this order.
+Enabled 1
+StarStoneGold 100000
+FragmentChancePPM 100000
+FragmentDropGroup 90697400
+Bosses 2766 2788 2730 2967

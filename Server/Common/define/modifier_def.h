@@ -343,9 +343,18 @@ enum CHAR_MODIFIER_INDEX
 	cmi_261,		///< @line		,
 	cmi_262,		///< @line		,
 	cmi_263,		///< @line		,
+	cmi_264,       // Reserved: private Sorcerer summon dispatcher in attr_modifier.
+	cmi_265,       // Configure the pending aura's native duration/tick timer.
+	cmi_266,       // Blink to the pending spell point without removing the caster.
+	cmi_267,       // Detect nearby non-allied players for a stealth aura timer.
+	cmi_268,       // Coldblood readies only combo skills actually learned.
+	cmi_269,       // Stationary Rogue shadow guard with owned lifetime.
 
 	cmiCount
 };
+
+// Private dispatch preserves every old array bound and modifier value.
+inline constexpr int cmi_385 = 385;
 
 #endif // _modifier_def_h__
 

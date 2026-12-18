@@ -1,0 +1,15 @@
+# Reconstructed balance values, approved 2026-12-06; NOT recovered official numbers.
+# Change these values then restart local/game service to load. 10000 rate = 100%.
+# XuanChi: post-dismount flat holy damage, duration and trigger cooldown.
+xuan_holy 10
+xuan_duration_ms 15000
+xuan_cooldown_ms 120000
+# Ancient White Tiger: armor/native resistance bypass fraction, duration, cooldown.
+# 2000 means ignore 20% of the rolled armor and 20% of positive native resistance.
+tiger_penetration 2000
+tiger_duration_ms 15000
+tiger_cooldown_ms 120000
+tiger_cleanse_cooldown_ms 60000
+# Wave Rider: while mounted, magic dodge +5 percentage points and agility +5.
+wave_magic_dodge 500
+wave_agility 5

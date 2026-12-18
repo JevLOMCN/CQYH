@@ -48,6 +48,14 @@ enum AURA_EFFECT_TYPE
 	auetType23,
 	auetType24,
 
+	// Original 1.05 Sorcerer Buff assets use these wire/data type IDs.
+	// Keep legacy IDs and reserved gaps unchanged; aura storage is indexed by type.
+	auetType39 = 39,
+	auetType50 = 50,
+	auetType51,
+	auetType52,
+	auetType53,
+
 	auetTotal				///< @line
 };
 

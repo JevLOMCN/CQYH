@@ -1,0 +1,113 @@
+{
+  "branch": "codex/ws-sync-105",
+  "head": "e9ccce0ae7c7a405e71bcd8cbb01ff65ef61cce5",
+  "version": "v18",
+  "local_ready": true,
+  "fully_accepted": false,
+  "gui_verified": false,
+  "ws_verified": false,
+  "remote_modified": false,
+  "direct_player_data_edits": false,
+  "checks": {
+    "ui": "passed",
+    "policy": 295,
+    "gate": 1355,
+    "managed": 153
+  },
+  "implemented": [
+    "settings256 upload/save/restore",
+    "old512 save migration",
+    "authoritative full snapshot",
+    "new26 battle request",
+    "1536 filter",
+    "pause/resume",
+    "monthly card and battle state",
+    "two actual damage protection rules with32-byte save",
+    "enter-scene current frame sync"
+  ],
+  "pending": [
+    "353/66 four basic-item rows resource/threshold semantics await UI text",
+    "automatic restock business",
+    "automatic decomposition extra policy",
+    "automatic repair dedicated trigger",
+    "user GUI acceptance"
+  ],
+  "files": [
+    {
+      "file": "Server/NewServer/inc/gameworld/role.h",
+      "sha256": "16092C84A3BB57207E7E098B9FA1C04341AA09E42A8482F731B759292DE19E79"
+    },
+    {
+      "file": "Server/NewServer/inc/gameworld/role_inl.h",
+      "sha256": "A2991AA063CE9A37C3B0E7C13AAB85E7A47B2FA84DC7A0791C595337C0F4AC5B"
+    },
+    {
+      "file": "Server/NewServer/inc/gameworld/ws_client_settings_policy.h",
+      "sha256": "603792FB86B28019972A837527E22E956B822501C05DD532A5FEAA3953B6FB48"
+    },
+    {
+      "file": "Server/NewServer/inc/gameworld/ws_f12_protect.h",
+      "sha256": "9D4B230F338E8F80B4D3E87C86D9D82ACDB76249819F44CC32AE27EF1C164270"
+    },
+    {
+      "file": "Server/NewServer/inc/gameworld/ws_f12_protect_items.generated.h",
+      "sha256": "9456A244ACE7A909B8DE25361D7E28E0E38A44CEB48046FCBFD6DAD5CEC73CDF"
+    },
+    {
+      "file": "Server/NewServer/inc/gameworld/ws_battle_policy.h",
+      "sha256": "A63D17ED2EEE6C78457F9638C397A737065180A8ECCBA699A613F51403DE6A0F"
+    },
+    {
+      "file": "Server/NewServer/src/gameworld/object/role.cpp",
+      "sha256": "013D719755F8B68B78C57CC20596C1FD20ADE6A72A40A78683689EC935BE0D2D"
+    },
+    {
+      "file": "Server/NewServer/src/gameworld/object/load_role_v_1.cpp",
+      "sha256": "8B62042B9408FB2650CF1641374CA15574150211E5898CA26787EFD5766DAF3A"
+    },
+    {
+      "file": "Server/NewServer/src/gameworld/object/save_role.cpp",
+      "sha256": "2F05543144E0701FEF1FAC523315FCD63B564A2AFD387F214CBE030533E38904"
+    },
+    {
+      "file": "Server/NewServer/src/gameworld/object/ws_privilege_runtime.cpp",
+      "sha256": "91D18EFB803A493EE88D84DEF5D89129A44E6B53049BA7DC35336018D68D3935"
+    },
+    {
+      "file": "Server/NewServer/src/gameworld/message/quest_handler.cpp",
+      "sha256": "1BA989E88612051EB4F4AACC4D01E7D9C1B080A32D096CC5BA21365C8D9CA03A"
+    },
+    {
+      "file": "Server/NewServer/src/gameworld/message/move_handler.cpp",
+      "sha256": "2AE4F8AF5B13513D10EAE9D9EA66D4EA5155A98D34064005101A0371525612CF"
+    },
+    {
+      "file": "Server/NewServer/src/gameworld/message/ws_privilege_handler.cpp",
+      "sha256": "A3E518269DB5E221154D4CB49F7AAE9A9423469D9FCD101EC750ADB00CB02422"
+    },
+    {
+      "file": "Server/NewServer/src/gameworld/spell/spell_bullet.cpp",
+      "sha256": "AE6B9B9A2FB94E9C87BF0F317B4EE7C2CE835671B615446BECF4398CF95511AB"
+    },
+    {
+      "file": "Server/NewServer/src/gateserver/external_message_handler.cpp",
+      "sha256": "7F274777946AF041C0E0B2F9E75DE4AEC66F21A604D47833960E17E04506C102"
+    },
+    {
+      "file": "Server/NewServer/src/gateserver/ws_ui_protocol.cpp",
+      "sha256": "A0C8965E172FB6EC51AD121D0E011CF4A614D978EBACF6C0A5EBA6538E8A2E34"
+    },
+    {
+      "file": "Server/NewServer/src/gateserver/ws_privilege_protocol.cpp",
+      "sha256": "ED8C2E6CFBE6FD6B235C4425D445EC578798C0253F4FFA9D653FC778B63B6DEA"
+    },
+    {
+      "file": "Server/NewServer/src/gateserver/ws_protocol.cpp",
+      "sha256": "86DCA320C09CB397B2A6B289B6F51196F3FD896983BA9E9C6835B6B4C24E62B9"
+    },
+    {
+      "file": "Server/NewServer/bin/commonconfig/setting/ws_auto_loot.txt",
+      "sha256": "7C322F2255F97FA869E4F4AE1D561C4BA7F81A4ABB4E1D712C59BC24CCB66285"
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <RootNamespace>Wushuang.Launcher</RootNamespace>
+    <!-- ASCII assembly name for Obfuscar/publish; display title stays Chinese via metadata -->
+    <AssemblyName>JinlinLauncher</AssemblyName>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <PlatformTarget>x64</PlatformTarget>
+    <AssemblyTitle>$(LauncherName)</AssemblyTitle>
+    <Product>$(LauncherName)</Product>
+    <AssemblyProduct>$(LauncherName)</AssemblyProduct>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Wushuang.Launcher.Core\Wushuang.Launcher.Core.csproj" />
+    <PackageReference Include="System.Security.Cryptography.ProtectedData" Version="8.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Assets\*" Exclude="Assets\SupportMenu.bin" LogicalName="Wushuang.Launcher.Assets.%(Filename)%(Extension)" />
+    <!-- 嵌入 ico，单文件发布后仍可设置窗体/任务栏图标 -->
+    <EmbeddedResource Include="app.ico" LogicalName="Wushuang.Launcher.app.ico" />
+    <None Include="app.ico" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <AssemblyMetadata Include="Launcher.ClientAdapter" Value="$(LauncherClientAdapter)" />
+    <AssemblyMetadata Include="Launcher.Name" Value="$(LauncherName)" />
+    <AssemblyMetadata Include="Launcher.ListUrl" Value="$(LauncherListUrl)" />
+    <AssemblyMetadata Include="Launcher.AccountServer" Value="$(LauncherAccountServer)" />
+    <AssemblyMetadata Include="Launcher.ListKey" Value="$(ListKey)" />
+    <AssemblyMetadata Include="Launcher.ClientKey" Value="$(ClientKey)" />
+    <AssemblyMetadata Include="Launcher.DocumentsGameFolder" Value="$(DocumentsGameFolder)" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <PublishDir Condition="'$(PublishDir)' == ''">$(MSBuildThisFileDirectory)..\dist\</PublishDir>
+    <ObfuscarEnabled Condition="'$(ObfuscarEnabled)' == ''">false</ObfuscarEnabled>
+  </PropertyGroup>
+  <Import Project="Obfuscar.targets" Condition="Exists('Obfuscar.targets')" />
+  <ItemGroup>
+    <EmbeddedResource Include="Redist\VC_redist.x64.exe" LogicalName="Launcher.VC.x64" />
+    <EmbeddedResource Include="..\SwvenAdapter\bootstrap.manifest.json" LogicalName="Swven.Bootstrap.Manifest" />
+  </ItemGroup>
+<ItemGroup><PackageReference Include="Microsoft.Extensions.Http" Version="8.0.1" /></ItemGroup>
+</Project>

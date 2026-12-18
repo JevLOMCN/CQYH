@@ -1,3 +1,7 @@
 # Auto detect text files and perform LF normalization
 * text=auto
 *.tscn diff
+# Release snapshots retain exact deployed bytes and SHA256 values.
+Client/Patches/WS-20261205/** -text whitespace=-blank-at-eol,-blank-at-eof,-space-before-tab,cr-at-eol
+Server/Patches/WS-20261205/** -text whitespace=-blank-at-eol,-blank-at-eof,-space-before-tab,cr-at-eol
+Server/Patches/WS-20261207-Evening/** -text whitespace=-blank-at-eol,-blank-at-eof,-space-before-tab,cr-at-eol

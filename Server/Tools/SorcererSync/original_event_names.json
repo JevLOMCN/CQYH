@@ -1,0 +1,1187 @@
+[
+  {
+    "id": 3200,
+    "rune": 0,
+    "object": "3200_noRune",
+    "events": {
+      "OnExCast1": "COM_MutiBulletEffect"
+    },
+    "source_log": "3200_CQ_NormalAttack.log"
+  },
+  {
+    "id": 32010,
+    "rune": 0,
+    "object": "32010",
+    "events": {
+      "OnCast": "SingleBulletEffect",
+      "BeforeEffect": "3201_A_II_1_1",
+      "AfterEffect": "3201_A_II_1_2"
+    },
+    "source_log": "3201_CQ_DemonMissile.log"
+  },
+  {
+    "id": 32011,
+    "rune": 0,
+    "object": "32011",
+    "events": {
+      "OnCast": "SingleBulletEffect",
+      "BeforeEffect": "3201_A_II_1_1",
+      "AfterEffect": "3201_A_II_1_2"
+    },
+    "source_log": "3201_CQ_DemonMissile.log"
+  },
+  {
+    "id": 3201,
+    "rune": 0,
+    "object": "3201_noRune",
+    "events": {
+      "OnExCast1": "COM_CQ_Shooting_random",
+      "OnLearn": "3201_A_I_1_2",
+      "OnPrepare": "COM_CQ_RangeAtk_S1",
+      "OnCast": "3201_A_I_1_1"
+    },
+    "source_log": "3201_CQ_DemonMissile.log"
+  },
+  {
+    "id": 32012,
+    "rune": 0,
+    "object": "32012",
+    "events": {
+      "OnCast": "COM_MutiBulletEffect",
+      "BeforeEffect": "3201_B_II_1_2",
+      "AfterEffect": "3201_B_II_1_3"
+    },
+    "source_log": "3201_CQ_DemonMissile.log"
+  },
+  {
+    "id": 32013,
+    "rune": 0,
+    "object": "32013",
+    "events": {
+      "OnCast": "COM_MutiBulletEffect",
+      "BeforeEffect": "3201_B_II_1_2",
+      "AfterEffect": "3201_B_II_1_3"
+    },
+    "source_log": "3201_CQ_DemonMissile.log"
+  },
+  {
+    "id": 3201,
+    "rune": 1,
+    "object": "3201_Rune1",
+    "events": {
+      "OnExCast1": "COM_CQ_Shooting_random",
+      "OnPrepare": "COM_CQ_RangeAtk_S1",
+      "OnCast": "3201_B_I_1_1",
+      "BeforeEffect": "3201_B_II_1_1"
+    },
+    "source_log": "3201_CQ_DemonMissile.log"
+  },
+  {
+    "id": 32014,
+    "rune": 0,
+    "object": "32014",
+    "events": {
+      "OnCast": "SingleBulletEffect",
+      "BeforeEffect": "3201_B_II_2_2",
+      "AfterEffect": "3201_B_II_2_1"
+    },
+    "source_log": "3201_CQ_DemonMissile.log"
+  },
+  {
+    "id": 32015,
+    "rune": 0,
+    "object": "32015",
+    "events": {
+      "OnCast": "SingleBulletEffect",
+      "BeforeEffect": "3201_B_II_2_2",
+      "AfterEffect": "3201_B_II_2_1"
+    },
+    "source_log": "3201_CQ_DemonMissile.log"
+  },
+  {
+    "id": 3201,
+    "rune": 2,
+    "object": "3201_Rune2",
+    "events": {
+      "OnExCast1": "COM_CQ_Shooting_random",
+      "OnPrepare": "COM_CQ_RangeAtk_S1",
+      "OnCast": "3201_B_I_2_1"
+    },
+    "source_log": "3201_CQ_DemonMissile.log"
+  },
+  {
+    "id": 32016,
+    "rune": 0,
+    "object": "32016",
+    "events": {
+      "OnCast": "SingleBulletEffect",
+      "BeforeEffect": "3201_B_II_3_1",
+      "AfterEffect": "3201_B_II_3_2"
+    },
+    "source_log": "3201_CQ_DemonMissile.log"
+  },
+  {
+    "id": 32017,
+    "rune": 0,
+    "object": "32017",
+    "events": {
+      "OnCast": "SingleBulletEffect",
+      "BeforeEffect": "3201_B_II_3_1",
+      "AfterEffect": "3201_B_II_3_2"
+    },
+    "source_log": "3201_CQ_DemonMissile.log"
+  },
+  {
+    "id": 3201,
+    "rune": 3,
+    "object": "3201_Rune3",
+    "events": {
+      "OnExCast1": "COM_CQ_Shooting_random",
+      "OnPrepare": "COM_CQ_RangeAtk_S1",
+      "OnCast": "3201_B_I_3_1"
+    },
+    "source_log": "3201_CQ_DemonMissile.log"
+  },
+  {
+    "id": 3202,
+    "rune": 0,
+    "object": "3202_noRune",
+    "events": {
+      "OnExCast1": "3202_A_I_1_2",
+      "OnUnEquip": "3209_A_I_1_3",
+      "OnPrepare": "3202_A_I_1_DuraCost",
+      "OnCast": "3202_A_I_1_1",
+      "BeforeEffect": "3202_A_II_1_1",
+      "AfterEffect": "3202_A_II_1_2"
+    },
+    "source_log": "3202_CQ_SoulTrap.log"
+  },
+  {
+    "id": 3202,
+    "rune": 1,
+    "object": "3202_Rune1",
+    "events": {
+      "OnExCast1": "3202_A_I_1_2",
+      "OnUnEquip": "3209_A_I_1_3",
+      "OnPrepare": "3202_A_I_1_DuraCost",
+      "OnCast": "3202_B_I_1_1",
+      "BeforeEffect": "3202_B_II_1_1",
+      "AfterEffect": "3202_B_II_1_2"
+    },
+    "source_log": "3202_CQ_SoulTrap.log"
+  },
+  {
+    "id": 3202,
+    "rune": 2,
+    "object": "3202_Rune2",
+    "events": {
+      "OnExCast1": "3202_A_I_1_2",
+      "OnUnEquip": "3209_A_I_1_3",
+      "OnPrepare": "3202_A_I_1_DuraCost",
+      "OnCast": "3202_B_I_2_1",
+      "BeforeEffect": "3202_B_II_2_1",
+      "AfterEffect": "3202_B_II_2_2"
+    },
+    "source_log": "3202_CQ_SoulTrap.log"
+  },
+  {
+    "id": 3202,
+    "rune": 3,
+    "object": "3202_Rune3",
+    "events": {
+      "OnExCast1": "3202_A_I_1_2",
+      "OnUnEquip": "3209_A_I_1_3",
+      "OnPrepare": "3202_A_I_1_DuraCost",
+      "OnCast": "3202_B_I_3_1",
+      "BeforeEffect": "3202_B_II_3_1",
+      "AfterEffect": "3202_B_II_3_2"
+    },
+    "source_log": "3202_CQ_SoulTrap.log"
+  },
+  {
+    "id": 32020,
+    "rune": 0,
+    "object": "32020_Rune4",
+    "events": {
+      "OnCast": "3209_A_I_1_2",
+      "BeforeEffect": "3202_B_II_4_1"
+    },
+    "source_log": "3202_CQ_SoulTrap.log"
+  },
+  {
+    "id": 3202,
+    "rune": 4,
+    "object": "3202_Rune4",
+    "events": {
+      "OnExCast1": "3202_B_I_4_2",
+      "OnUnEquip": "3209_A_I_1_3",
+      "OnPrepare": "3202_A_I_1_DuraCost",
+      "OnCast": "3202_B_I_4_1",
+      "BeforeEffect": "3202_A_II_1_1",
+      "AfterEffect": "3202_A_II_1_2"
+    },
+    "source_log": "3202_CQ_SoulTrap.log"
+  },
+  {
+    "id": 32030,
+    "rune": 0,
+    "object": "32030",
+    "events": {
+      "OnCast": "3203_A_I_1_2"
+    },
+    "source_log": "3203_CQ_WarSoul.log"
+  },
+  {
+    "id": 32033,
+    "rune": 0,
+    "object": "32033_zb",
+    "events": {
+      "OnCast": "3203_LW_I_1_2",
+      "BeforeEffect": "3203_A_II_1_2_P",
+      "AfterEffect": "3203_A_II_1_3_Pet"
+    },
+    "source_log": "3203_CQ_WarSoul.log"
+  },
+  {
+    "id": 32037,
+    "rune": 0,
+    "object": "32037_pet",
+    "events": {
+      "OnCast": "3203_LW_I_1_1",
+      "BeforeEffect": "3203_lw_II_1_1",
+      "AfterEffect": "3203_lw_II_1_2"
+    },
+    "source_log": "3203_CQ_WarSoul.log"
+  },
+  {
+    "id": 3203,
+    "rune": 0,
+    "object": "3203_noRune",
+    "events": {
+      "OnEquip": "3203_A_I_1_1",
+      "OnCast": "3203_A_I_1_2"
+    },
+    "source_log": "3203_CQ_WarSoul.log"
+  },
+  {
+    "id": 32034,
+    "rune": 0,
+    "object": "32034_pet",
+    "events": {
+      "OnCast": "3203_LW_I_1_2",
+      "BeforeEffect": "3203_A_II_1_2_P",
+      "AfterEffect": "3203_A_II_1_3_Pet"
+    },
+    "source_log": "3203_CQ_WarSoul.log"
+  },
+  {
+    "id": 32036,
+    "rune": 0,
+    "object": "32036_rune1",
+    "events": {
+      "OnCast": "3203_B_I_1_3"
+    },
+    "source_log": "3203_CQ_WarSoul.log"
+  },
+  {
+    "id": 3203,
+    "rune": 1,
+    "object": "3203_Rune1",
+    "events": {
+      "OnEquip": "3203_B_I_1_1",
+      "OnUnEquip": "3203_A_I_1_DelPet",
+      "OnCast": "3203_B_I_1_3"
+    },
+    "source_log": "3203_CQ_WarSoul.log"
+  },
+  {
+    "id": 32031,
+    "rune": 0,
+    "object": "32031_rune2",
+    "events": {
+      "OnCast": "3203_B_I_2_1"
+    },
+    "source_log": "3203_CQ_WarSoul.log"
+  },
+  {
+    "id": 3203,
+    "rune": 2,
+    "object": "3203_Rune2",
+    "events": {
+      "OnEquip": "3203_B_I_2_2",
+      "OnUnEquip": "3203_A_I_1_DelPet",
+      "OnCast": "3203_B_I_2_1"
+    },
+    "source_log": "3203_CQ_WarSoul.log"
+  },
+  {
+    "id": 32032,
+    "rune": 0,
+    "object": "32032_rune3",
+    "events": {
+      "OnCast": "3203_B_I_3_1"
+    },
+    "source_log": "3203_CQ_WarSoul.log"
+  },
+  {
+    "id": 32035,
+    "rune": 0,
+    "object": "32035_pet",
+    "events": {
+      "OnCast": "3203_A_I_1_6_P",
+      "BeforeEffect": "3203_A_II_1_2_P",
+      "AfterEffect": "3203_A_II_1_3_Pet"
+    },
+    "source_log": "3203_CQ_WarSoul.log"
+  },
+  {
+    "id": 3203,
+    "rune": 3,
+    "object": "3203_Rune3",
+    "events": {
+      "OnEquip": "3203_B_I_3_2",
+      "OnUnEquip": "3203_A_I_1_DelPet",
+      "OnCast": "3203_B_I_3_1"
+    },
+    "source_log": "3203_CQ_WarSoul.log"
+  },
+  {
+    "id": 32040,
+    "rune": 0,
+    "object": "32040",
+    "events": {
+      "OnCast": "3203_A_I_1_2"
+    },
+    "source_log": "3204_CQ_DemonCrystal.log"
+  },
+  {
+    "id": 3204,
+    "rune": 0,
+    "object": "3204_noRune",
+    "events": {
+      "OnLearn": "3204_A_I_1_1",
+      "OnEquip": "3204_A_I_1_2",
+      "OnUnEquip": "3204_A_I_1_TY"
+    },
+    "source_log": "3204_CQ_DemonCrystal.log"
+  },
+  {
+    "id": 3204,
+    "rune": 1,
+    "object": "3204_Rune1",
+    "events": {
+      "OnEquip": "3204_B_I_1_1",
+      "OnUnEquip": "3204_A_I_1_TY"
+    },
+    "source_log": "3204_CQ_DemonCrystal.log"
+  },
+  {
+    "id": 3204,
+    "rune": 2,
+    "object": "3204_Rune2",
+    "events": {
+      "OnEquip": "3204_B_I_2_1",
+      "OnUnEquip": "3204_A_I_1_TY"
+    },
+    "source_log": "3204_CQ_DemonCrystal.log"
+  },
+  {
+    "id": 3204,
+    "rune": 3,
+    "object": "3204_Rune3",
+    "events": {
+      "OnEquip": "3204_B_I_3_1",
+      "OnUnEquip": "3204_A_I_1_TY"
+    },
+    "source_log": "3204_CQ_DemonCrystal.log"
+  },
+  {
+    "id": 3205,
+    "rune": 0,
+    "object": "3205_noRune",
+    "events": {
+      "OnPrepare": "COM_CQ_RangeAtk_S1",
+      "OnCast": "3205_A_I_1_1",
+      "AfterEffect": "3205_A_II_1_1"
+    },
+    "source_log": "3205_CQ_CurseSoul.log"
+  },
+  {
+    "id": 3205,
+    "rune": 1,
+    "object": "3205_Rune1",
+    "events": {
+      "OnPrepare": "COM_CQ_RangeAtk_S1",
+      "OnCast": "3205_B_I_1_1",
+      "AfterEffect": "3205_A_II_1_1"
+    },
+    "source_log": "3205_CQ_CurseSoul.log"
+  },
+  {
+    "id": 3205,
+    "rune": 2,
+    "object": "3205_Rune2",
+    "events": {
+      "OnPrepare": "COM_CQ_RangeAtk_S1",
+      "OnCast": "3205_b_I_2_1",
+      "AfterEffect": "3205_A_II_1_1"
+    },
+    "source_log": "3205_CQ_CurseSoul.log"
+  },
+  {
+    "id": 32050,
+    "rune": 0,
+    "object": "32050",
+    "events": {
+      "OnCast": "COM_MutiBulletEffect",
+      "BeforeEffect": "3205_B_II_3_1",
+      "AfterEffect": "3205_B_II_3_2"
+    },
+    "source_log": "3205_CQ_CurseSoul.log"
+  },
+  {
+    "id": 3205,
+    "rune": 3,
+    "object": "3205_Rune3",
+    "events": {
+      "OnPrepare": "COM_CQ_RangeAtk_S1",
+      "OnCast": "3205_B_I_3_1",
+      "AfterEffect": "3205_A_II_1_1"
+    },
+    "source_log": "3205_CQ_CurseSoul.log"
+  },
+  {
+    "id": 3206,
+    "rune": 0,
+    "object": "3206_noRune",
+    "events": {
+      "OnPrepare": "COM_Scan",
+      "OnCast": "SingleBulletEffect",
+      "BeforeEffect": "3206_A_II_1_1"
+    },
+    "source_log": "3206_CQ_DemonSoulChange.log"
+  },
+  {
+    "id": 3206,
+    "rune": 1,
+    "object": "3206_Rune1",
+    "events": {
+      "OnPrepare": "COM_Scan",
+      "OnCast": "SingleBulletEffect",
+      "BeforeEffect": "3206_B_II_1_1"
+    },
+    "source_log": "3206_CQ_DemonSoulChange.log"
+  },
+  {
+    "id": 32060,
+    "rune": 0,
+    "object": "32060_Rune2",
+    "events": {
+      "OnCast": "COM_MutiBulletEffect",
+      "BeforeEffect": "3206_B_II_2_1"
+    },
+    "source_log": "3206_CQ_DemonSoulChange.log"
+  },
+  {
+    "id": 3206,
+    "rune": 2,
+    "object": "3206_Rune2",
+    "events": {
+      "OnPrepare": "COM_Scan",
+      "OnCast": "3206_B_I_2_1",
+      "BeforeEffect": "3206_B_II_2_2"
+    },
+    "source_log": "3206_CQ_DemonSoulChange.log"
+  },
+  {
+    "id": 3206,
+    "rune": 3,
+    "object": "3206_Rune3",
+    "events": {
+      "OnPrepare": "COM_Scan",
+      "OnCast": "SingleBulletEffect",
+      "BeforeEffect": "3206_B_II_3_1"
+    },
+    "source_log": "3206_CQ_DemonSoulChange.log"
+  },
+  {
+    "id": 32070,
+    "rune": 0,
+    "object": "32070_LW",
+    "events": {
+      "OnCast": "3207_LW_I_1_1",
+      "BeforeEffect": "3207_LW_II_1_1"
+    },
+    "source_log": "3207_CQ_SoulDestruction.log"
+  },
+  {
+    "id": 3207,
+    "rune": 0,
+    "object": "3207_noRune",
+    "events": {
+      "OnLearn": "3207_A_I_1_DelPrimarySpell",
+      "OnPrepare": "COM_CQ_RangeAtk_S1",
+      "OnCast": "3207_A_I_1_1",
+      "BeforeEffect": "3207_A_II_1_1",
+      "AfterEffect": "3207_LW_II_1_2"
+    },
+    "source_log": "3207_CQ_SoulDestruction.log"
+  },
+  {
+    "id": 3207,
+    "rune": 1,
+    "object": "3207_Rune1",
+    "events": {
+      "OnPrepare": "COM_CQ_RangeAtk_S1",
+      "OnCast": "3207_B_I_1_2",
+      "BeforeEffect": "3207_B_II_1_1",
+      "AfterEffect": "3207_LW_II_1_2"
+    },
+    "source_log": "3207_CQ_SoulDestruction.log"
+  },
+  {
+    "id": 3207,
+    "rune": 2,
+    "object": "3207_Rune2",
+    "events": {
+      "OnPrepare": "COM_CQ_RangeAtk_S1",
+      "OnCast": "3207_B_I_2_2",
+      "BeforeEffect": "3207_B_II_2_1",
+      "AfterEffect": "3207_LW_II_1_2"
+    },
+    "source_log": "3207_CQ_SoulDestruction.log"
+  },
+  {
+    "id": 3207,
+    "rune": 3,
+    "object": "3207_Rune3",
+    "events": {
+      "OnPrepare": "COM_CQ_RangeAtk_S1",
+      "OnCast": "3207_B_I_3_3",
+      "BeforeEffect": "3207_B_II_3_1",
+      "AfterEffect": "3207_LW_II_1_2"
+    },
+    "source_log": "3207_CQ_SoulDestruction.log"
+  },
+  {
+    "id": 32081,
+    "rune": 0,
+    "object": "32081",
+    "events": {
+      "OnCast": "3208_JP_I_1_1",
+      "BeforeEffect": "3208_JP_II_1_1"
+    },
+    "source_log": "3208_CQ_GhostDisturbance.log"
+  },
+  {
+    "id": 3208,
+    "rune": 0,
+    "object": "3208_noRune",
+    "events": {
+      "OnExCast1": "COM_CQ_Shooting_random",
+      "OnPrepare": "COM_CQ_RangeAtk_S1",
+      "OnCast": "3208_A_I_1_2",
+      "BeforeEffect": "3208_A_II_1_1",
+      "AfterEffect": "3208_A_II_1_2"
+    },
+    "source_log": "3208_CQ_GhostDisturbance.log"
+  },
+  {
+    "id": 3208,
+    "rune": 1,
+    "object": "3208_Rune1",
+    "events": {
+      "OnExCast1": "COM_CQ_Shooting_random",
+      "OnPrepare": "COM_CQ_RangeAtk_S1",
+      "OnCast": "3208_A_I_1_2",
+      "BeforeEffect": "3208_B_II_1_1",
+      "AfterEffect": "3208_B_II_1_2"
+    },
+    "source_log": "3208_CQ_GhostDisturbance.log"
+  },
+  {
+    "id": 3208,
+    "rune": 2,
+    "object": "3208_Rune2",
+    "events": {
+      "OnExCast1": "COM_CQ_Shooting_random",
+      "OnPrepare": "COM_CQ_RangeAtk_S1",
+      "OnCast": "3208_A_I_1_2",
+      "BeforeEffect": "3208_B_II_2_1",
+      "AfterEffect": "3208_B_II_2_2"
+    },
+    "source_log": "3208_CQ_GhostDisturbance.log"
+  },
+  {
+    "id": 3208,
+    "rune": 3,
+    "object": "3208_Rune3",
+    "events": {
+      "OnExCast1": "COM_CQ_Shooting_random",
+      "OnPrepare": "COM_CQ_RangeAtk_S1",
+      "OnCast": "3208_A_I_1_2",
+      "BeforeEffect": "3208_B_II_3_1",
+      "AfterEffect": "3208_B_II_3_2"
+    },
+    "source_log": "3208_CQ_GhostDisturbance.log"
+  },
+  {
+    "id": 32090,
+    "rune": 0,
+    "object": "32090_noRune",
+    "events": {
+      "OnCast": "3209_A_I_1_6",
+      "BeforeEffect": "3209_A_II_1_1"
+    },
+    "source_log": "3209_CQ_SoulLeech.log"
+  },
+  {
+    "id": 32094,
+    "rune": 0,
+    "object": "32094_noRune",
+    "events": {},
+    "source_log": "3209_CQ_SoulLeech.log"
+  },
+  {
+    "id": 32099,
+    "rune": 0,
+    "object": "32099",
+    "events": {
+      "OnCast": "COM_MutiBulletEffect",
+      "AfterEffect": "3209_A_lw_1_1"
+    },
+    "source_log": "3209_CQ_SoulLeech.log"
+  },
+  {
+    "id": 3209,
+    "rune": 0,
+    "object": "3209_noRune",
+    "events": {
+      "OnExCast1": "3209_A_I_1_5",
+      "OnUnEquip": "3209_A_I_1_3",
+      "OnPrepare": "3202_A_I_1_DuraCost",
+      "OnCast": "3209_A_I_1_1",
+      "BeforeEffect": "3209_A_II_1_1",
+      "AfterEffect": "3209_A_II_1_2"
+    },
+    "source_log": "3209_CQ_SoulLeech.log"
+  },
+  {
+    "id": 32091,
+    "rune": 0,
+    "object": "32091",
+    "events": {
+      "OnCast": "3209_B_I_1_4",
+      "BeforeEffect": "3209_B_II_1_1"
+    },
+    "source_log": "3209_CQ_SoulLeech.log"
+  },
+  {
+    "id": 32095,
+    "rune": 0,
+    "object": "32095_Rune1",
+    "events": {},
+    "source_log": "3209_CQ_SoulLeech.log"
+  },
+  {
+    "id": 3209,
+    "rune": 1,
+    "object": "3209_Rune1",
+    "events": {
+      "OnExCast1": "3209_B_I_1_5",
+      "OnUnEquip": "3209_A_I_1_3",
+      "OnPrepare": "3202_A_I_1_DuraCost",
+      "OnCast": "3209_B_I_1_1",
+      "BeforeEffect": "3209_B_II_1_1",
+      "AfterEffect": "3209_B_II_1_3"
+    },
+    "source_log": "3209_CQ_SoulLeech.log"
+  },
+  {
+    "id": 32092,
+    "rune": 0,
+    "object": "32092",
+    "events": {
+      "OnCast": "3209_A_I_1_6",
+      "BeforeEffect": "3209_B_II_2_1",
+      "AfterEffect": "3209_B_II_2_3"
+    },
+    "source_log": "3209_CQ_SoulLeech.log"
+  },
+  {
+    "id": 32096,
+    "rune": 0,
+    "object": "32096_Rune2",
+    "events": {},
+    "source_log": "3209_CQ_SoulLeech.log"
+  },
+  {
+    "id": 3209,
+    "rune": 2,
+    "object": "3209_Rune2",
+    "events": {
+      "OnExCast1": "3209_B_I_2_5",
+      "OnUnEquip": "3209_A_I_1_3",
+      "OnPrepare": "3202_A_I_1_DuraCost",
+      "OnCast": "3209_B_I_2_1",
+      "BeforeEffect": "3209_B_II_2_1",
+      "AfterEffect": "3209_B_II_2_2"
+    },
+    "source_log": "3209_CQ_SoulLeech.log"
+  },
+  {
+    "id": 32093,
+    "rune": 0,
+    "object": "32093",
+    "events": {
+      "OnCast": "3209_A_I_1_6",
+      "BeforeEffect": "3209_B_II_3_1"
+    },
+    "source_log": "3209_CQ_SoulLeech.log"
+  },
+  {
+    "id": 32097,
+    "rune": 0,
+    "object": "32097_Rune3",
+    "events": {},
+    "source_log": "3209_CQ_SoulLeech.log"
+  },
+  {
+    "id": 3209,
+    "rune": 3,
+    "object": "3209_Rune3",
+    "events": {
+      "OnExCast1": "3209_B_I_3_5",
+      "OnUnEquip": "3209_A_I_1_3",
+      "OnPrepare": "3202_A_I_1_DuraCost",
+      "OnCast": "3209_B_I_3_1",
+      "BeforeEffect": "3209_B_II_3_1",
+      "AfterEffect": "3209_B_II_3_2"
+    },
+    "source_log": "3209_CQ_SoulLeech.log"
+  },
+  {
+    "id": 3210,
+    "rune": 0,
+    "object": "3210_noRune",
+    "events": {
+      "OnExCast1": "COM_CQ_Shooting_random",
+      "OnEquip": "3210_JP_I_1_1",
+      "OnPrepare": "3210_A_I_1_DuraCost",
+      "OnCast": "3210_A_I_1_1",
+      "BeforeEffect": "3210_A_II_1_1",
+      "AfterEffect": "3210_A_II_1_2"
+    },
+    "source_log": "3210_CQ_SoulPuncture.log"
+  },
+  {
+    "id": 3210,
+    "rune": 1,
+    "object": "3210_Rune1",
+    "events": {
+      "OnExCast1": "COM_CQ_Shooting_random",
+      "OnEquip": "3210_JP_I_1_1",
+      "OnPrepare": "3210_A_I_1_DuraCost",
+      "OnCast": "3210_B_I_1_1",
+      "BeforeEffect": "3210_B_II_1_1",
+      "AfterEffect": "3210_A_II_1_2"
+    },
+    "source_log": "3210_CQ_SoulPuncture.log"
+  },
+  {
+    "id": 3210,
+    "rune": 2,
+    "object": "3210_Rune2",
+    "events": {
+      "OnExCast1": "COM_CQ_Shooting_random",
+      "OnEquip": "3210_JP_I_1_1",
+      "OnPrepare": "3210_A_I_1_DuraCost",
+      "OnCast": "3210_B_I_2_1",
+      "BeforeEffect": "3210_B_II_2_1",
+      "AfterEffect": "3210_A_II_1_2"
+    },
+    "source_log": "3210_CQ_SoulPuncture.log"
+  },
+  {
+    "id": 3210,
+    "rune": 3,
+    "object": "3210_Rune3",
+    "events": {
+      "OnExCast1": "COM_CQ_Shooting_random",
+      "OnEquip": "3210_JP_I_1_1",
+      "OnPrepare": "3210_A_I_1_DuraCost",
+      "OnCast": "3210_B_I_3_1",
+      "BeforeEffect": "3210_B_II_3_1",
+      "AfterEffect": "3210_B_II_3_2"
+    },
+    "source_log": "3210_CQ_SoulPuncture.log"
+  },
+  {
+    "id": 32110,
+    "rune": 0,
+    "object": "32110",
+    "events": {
+      "OnCast": "COM_MutiBulletEffect",
+      "BeforeEffect": "3211_A_II_1_2"
+    },
+    "source_log": "3211_CQ_ResentmentSwamp.log"
+  },
+  {
+    "id": 3211,
+    "rune": 0,
+    "object": "3211_norune",
+    "events": {
+      "OnExCast1": "3211_A_I_1_1",
+      "OnCast": "3211_lw_A_1_1",
+      "BeforeEffect": "3211_A_II_1_1"
+    },
+    "source_log": "3211_CQ_ResentmentSwamp.log"
+  },
+  {
+    "id": 32111,
+    "rune": 0,
+    "object": "32111",
+    "events": {},
+    "source_log": "3211_CQ_ResentmentSwamp.log"
+  },
+  {
+    "id": 32114,
+    "rune": 0,
+    "object": "32114_zb",
+    "events": {
+      "OnCast": "3211_A_I_1_3_PET",
+      "BeforeEffect": "3211_A_II_1_9_P",
+      "AfterEffect": "3211_B_II_1_8_Pet"
+    },
+    "source_log": "3211_CQ_ResentmentSwamp.log"
+  },
+  {
+    "id": 3211,
+    "rune": 1,
+    "object": "3211_rune1",
+    "events": {
+      "OnExCast1": "3211_B_I_1_1",
+      "OnCast": "3211_lw_A_1_1",
+      "BeforeEffect": "3211_B_II_1_1"
+    },
+    "source_log": "3211_CQ_ResentmentSwamp.log"
+  },
+  {
+    "id": 32112,
+    "rune": 0,
+    "object": "32112",
+    "events": {
+      "OnCast": "COM_MutiBulletEffect",
+      "BeforeEffect": "3211_B_II_2_2"
+    },
+    "source_log": "3211_CQ_ResentmentSwamp.log"
+  },
+  {
+    "id": 3211,
+    "rune": 2,
+    "object": "3211_rune2",
+    "events": {
+      "OnExCast1": "3211_B_I_2_1",
+      "OnCast": "3211_lw_A_1_1",
+      "BeforeEffect": "3211_B_II_2_1"
+    },
+    "source_log": "3211_CQ_ResentmentSwamp.log"
+  },
+  {
+    "id": 32113,
+    "rune": 0,
+    "object": "32113",
+    "events": {
+      "OnCast": "COM_MutiBulletEffect",
+      "BeforeEffect": "3211_B_II_3_2"
+    },
+    "source_log": "3211_CQ_ResentmentSwamp.log"
+  },
+  {
+    "id": 3211,
+    "rune": 3,
+    "object": "3211_rune3",
+    "events": {
+      "OnExCast1": "3211_B_I_3_1",
+      "OnCast": "3211_lw_A_1_1",
+      "BeforeEffect": "3211_B_II_3_1"
+    },
+    "source_log": "3211_CQ_ResentmentSwamp.log"
+  },
+  {
+    "id": 3212,
+    "rune": 0,
+    "object": "3212_norune",
+    "events": {
+      "OnCast": "3212_A_I_1_1"
+    },
+    "source_log": "3212_CQ_DemonPhantom.log"
+  },
+  {
+    "id": 3212,
+    "rune": 1,
+    "object": "3212_rune1",
+    "events": {
+      "OnCast": "3212_B_I_1_1"
+    },
+    "source_log": "3212_CQ_DemonPhantom.log"
+  },
+  {
+    "id": 3212,
+    "rune": 2,
+    "object": "3212_rune2",
+    "events": {
+      "OnCast": "3212_B_I_2_1"
+    },
+    "source_log": "3212_CQ_DemonPhantom.log"
+  },
+  {
+    "id": 3213,
+    "rune": 0,
+    "object": "3213_norune",
+    "events": {
+      "OnLearn": "3213_lw_I_1_2",
+      "OnCast": "3213_A_I_1_1"
+    },
+    "source_log": "3213_CQ_DemonInfusion.log"
+  },
+  {
+    "id": 3213,
+    "rune": 1,
+    "object": "3213_rune1",
+    "events": {
+      "OnCast": "3213_B_I_1_1"
+    },
+    "source_log": "3213_CQ_DemonInfusion.log"
+  },
+  {
+    "id": 3213,
+    "rune": 2,
+    "object": "3213_rune2",
+    "events": {
+      "OnCast": "3213_B_I_2_1"
+    },
+    "source_log": "3213_CQ_DemonInfusion.log"
+  },
+  {
+    "id": 3213,
+    "rune": 3,
+    "object": "3213_rune3",
+    "events": {
+      "OnCast": "3213_B_I_3_1"
+    },
+    "source_log": "3213_CQ_DemonInfusion.log"
+  },
+  {
+    "id": 32140,
+    "rune": 0,
+    "object": "32140_norune",
+    "events": {
+      "OnCast": "3214_A_I_1_4"
+    },
+    "source_log": "3214_CQ_SoulGuardian.log"
+  },
+  {
+    "id": 3214,
+    "rune": 0,
+    "object": "3214_norune",
+    "events": {
+      "OnCast": "3214_A_I_1_2",
+      "BeforeEffect": "3214_A_II_1_1"
+    },
+    "source_log": "3214_CQ_SoulGuardian.log"
+  },
+  {
+    "id": 3214,
+    "rune": 1,
+    "object": "3214_rune1",
+    "events": {
+      "OnCast": "3214_B_I_1_1",
+      "BeforeEffect": "3214_B_II_1_1"
+    },
+    "source_log": "3214_CQ_SoulGuardian.log"
+  },
+  {
+    "id": 3214,
+    "rune": 2,
+    "object": "3214_rune2",
+    "events": {
+      "OnCast": "3214_B_I_2_1",
+      "BeforeEffect": "3214_B_II_2_1"
+    },
+    "source_log": "3214_CQ_SoulGuardian.log"
+  },
+  {
+    "id": 3214,
+    "rune": 3,
+    "object": "3214_rune3",
+    "events": {
+      "OnCast": "3214_A_I_1_2",
+      "BeforeEffect": "3214_B_II_3_1"
+    },
+    "source_log": "3214_CQ_SoulGuardian.log"
+  },
+  {
+    "id": 3215,
+    "rune": 0,
+    "object": "3215_norune",
+    "events": {
+      "OnCast": "3215_A_I_1_1"
+    },
+    "source_log": "3215_CQ_DemonsCanDevour.log"
+  },
+  {
+    "id": 3215,
+    "rune": 1,
+    "object": "3215_rune1",
+    "events": {
+      "OnCast": "3215_B_I_1_1"
+    },
+    "source_log": "3215_CQ_DemonsCanDevour.log"
+  },
+  {
+    "id": 3215,
+    "rune": 2,
+    "object": "3215_rune2",
+    "events": {
+      "OnCast": "3215_B_I_2_1"
+    },
+    "source_log": "3215_CQ_DemonsCanDevour.log"
+  },
+  {
+    "id": 3215,
+    "rune": 3,
+    "object": "3215_rune3",
+    "events": {
+      "OnCast": "3215_B_I_3_1"
+    },
+    "source_log": "3215_CQ_DemonsCanDevour.log"
+  },
+  {
+    "id": 3216,
+    "rune": 0,
+    "object": "3216_noRune",
+    "events": {
+      "OnExCast1": "COM_CQ_Shooting_random",
+      "OnPrepare": "COM_CQ_RangeAtk_S1",
+      "OnCast": "SingleBulletEffect",
+      "BeforeEffect": "3216_A_II_1_1"
+    },
+    "source_log": "3216_CQ_DemonGrip.log"
+  },
+  {
+    "id": 3216,
+    "rune": 1,
+    "object": "3216_Rune1",
+    "events": {
+      "OnExCast1": "COM_CQ_Shooting_random",
+      "OnPrepare": "COM_CQ_RangeAtk_S1",
+      "OnCast": "SingleBulletEffect",
+      "BeforeEffect": "3216_B_II_1_1",
+      "AfterEffect": "3216_B_II_1_2"
+    },
+    "source_log": "3216_CQ_DemonGrip.log"
+  },
+  {
+    "id": 3216,
+    "rune": 2,
+    "object": "3216_Rune2",
+    "events": {
+      "OnExCast1": "COM_CQ_Shooting_random",
+      "OnPrepare": "COM_CQ_RangeAtk_S1",
+      "OnCast": "SingleBulletEffect",
+      "BeforeEffect": "3216_B_II_2_1"
+    },
+    "source_log": "3216_CQ_DemonGrip.log"
+  },
+  {
+    "id": 3216,
+    "rune": 3,
+    "object": "3216_Rune3",
+    "events": {
+      "OnExCast1": "COM_CQ_Shooting_random",
+      "OnPrepare": "COM_CQ_RangeAtk_S1",
+      "OnCast": "SingleBulletEffect",
+      "BeforeEffect": "3216_B_II_3_1"
+    },
+    "source_log": "3216_CQ_DemonGrip.log"
+  },
+  {
+    "id": 32170,
+    "rune": 0,
+    "object": "32170",
+    "events": {
+      "OnCast": "SingleBulletEffect",
+      "BeforeEffect": "3201_A_II_1_1"
+    },
+    "source_log": "3217_CQ_PrimaryDemonMissile.log"
+  },
+  {
+    "id": 32171,
+    "rune": 0,
+    "object": "32171",
+    "events": {
+      "OnCast": "SingleBulletEffect",
+      "BeforeEffect": "3201_A_II_1_1"
+    },
+    "source_log": "3217_CQ_PrimaryDemonMissile.log"
+  },
+  {
+    "id": 3217,
+    "rune": 0,
+    "object": "3217_noRune",
+    "events": {
+      "OnExCast1": "COM_CQ_Shooting_random",
+      "OnPrepare": "COM_CQ_RangeAtk_S1",
+      "OnCast": "3217_A_I_1_1"
+    },
+    "source_log": "3217_CQ_PrimaryDemonMissile.log"
+  },
+  {
+    "id": 3218,
+    "rune": 0,
+    "object": "3218_noRune",
+    "events": {
+      "OnPrepare": "COM_CQ_RangeAtk_S1",
+      "OnCast": "3207_A_I_1_1",
+      "BeforeEffect": "3207_A_II_1_1"
+    },
+    "source_log": "3218_CQ_PrimarySoulDestruction.log"
+  },
+  {
+    "id": 3219,
+    "rune": 0,
+    "object": "3219",
+    "events": {
+      "OnExCast1": "COM_MutiBulletEffect",
+      "BeforeEffect": "3219_A_II_1_1"
+    },
+    "source_log": "3219_UlimateAttack.log"
+  },
+  {
+    "id": 3220,
+    "rune": 0,
+    "object": "3220",
+    "events": {
+      "OnCast": "COM_MutiBulletEffect",
+      "BeforeEffect": "3219_A_II_1_1"
+    },
+    "source_log": "3220_KaitianAttack.log"
+  },
+  {
+    "id": 3303,
+    "rune": 0,
+    "object": "3303",
+    "events": {},
+    "source_log": "3303_QH_WarSoul.log"
+  },
+  {
+    "id": 3304,
+    "rune": 0,
+    "object": "3304",
+    "events": {
+      "OnEquip": "3304_A_I_1_1"
+    },
+    "source_log": "3304_QH_DemonCrysta.log"
+  }
+]

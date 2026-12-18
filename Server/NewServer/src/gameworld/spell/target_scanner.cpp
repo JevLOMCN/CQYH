@@ -854,7 +854,8 @@ BOOL CTargetScanner::_GridMultiLineSelector(CCharacter* obj, INT64& llRangeSq)
         {
             nTargetDirection8 = ConvertToDir8(g_GetDirection(llTargetX, llTargetY, obj->GetX(), obj->GetY()));
 
-            PROCESS_ERROR(OffsetDirection8(nDirection8, nTargetDirection8) <= nBodyOffset);
+            // A target outside this lane can still belong to a later side lane.
+            if (OffsetDirection8(nDirection8, nTargetDirection8) > nBodyOffset) continue;
 
             llDetGridX = g_Abs(llTgGridX - llObjGridX);
             llDetGridY = g_Abs(llTgGridY - llObjGridY);
@@ -893,7 +894,8 @@ BOOL CTargetScanner::_GridMultiLineSelector(CCharacter* obj, INT64& llRangeSq)
 
             nTargetDirection8 = ConvertToDir8(g_GetDirection(llTargetX, llTargetY, obj->GetX(), obj->GetY()));
 
-            PROCESS_ERROR(OffsetDirection8(nDirection8, nTargetDirection8) <= nBodyOffset);
+            // A target outside this lane can still belong to a later side lane.
+            if (OffsetDirection8(nDirection8, nTargetDirection8) > nBodyOffset) continue;
 
             llDetGridX = g_Abs(llTgGridX - llObjGridX);
             llDetGridY = g_Abs(llTgGridY - llObjGridY);
@@ -1590,6 +1592,10 @@ INT32 CTargetScanner::DoBullet(CSpellInstance* poSpell, CCharacter* poCaster, IN
     }
 
 Exit1:
+	if (poSpell && (poSpell->GetID() == 32010 || poSpell->GetID() == 32011)) {
+		static int remaining = 24;
+		if (remaining-- > 0) INF("WS sorcerer scan spell=%d hits=%d", poSpell->GetID(), nCount);
+	}
     return nCount;
 Exit0:
     return -1;

@@ -35,7 +35,7 @@ BOOL TITLE_TEMPLATE::ReadLine(INT32& rnID, const char*& rpcszName, TITLE_TEMPLAT
 
 
 
-const TITLE_TEMPLATE* GetTitleTemplate(INT8 nTemplateID)
+const TITLE_TEMPLATE* GetTitleTemplate(INT32 nTemplateID)
 {
 	return CDataManager<TITLE_TEMPLATE>::GetInstance().GetData(nTemplateID);
 }

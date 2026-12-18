@@ -161,10 +161,29 @@ void registrations(Runtime& runtime)
     {
         auto& socket = bank.add();
         process(socket, type, 1, pid++);
-        const auto* record = static_cast<ServerSession*>(socket.GetUserData());
+        auto* record = static_cast<ServerSession*>(socket.GetUserData());
         check(record && record->pSocketSession == &socket && record->dwType == type && record->dwSessionID == 1 &&
             record->eState == epsNormal && record->dwProcessID == pid - 1, "each server type registers its correct stable slot");
+        if (record)
+        {
+            record->qwTimer = 0;
+            process(socket, type, 1, pid - 1);
+            check(socket.closes == 0 && socket.GetUserData() == record && record->pSocketSession == &socket &&
+                record->dwProcessID == pid - 1 && record->qwTimer != 0,
+                "same-connection readiness registration refreshes the existing identity without disconnecting");
+        }
     }
+    runtime.allocator.fail_next = true;
+    check(handler.DoMTUpdateProcess(epsNormal, pid, stGS, 1, FALSE) &&
+        runtime.allocator.fail_next && runtime.allocator.packets.empty(),
+        "process notification without a management subscriber succeeds without allocating");
+    runtime.allocator.fail_next = false;
+    auto& changed = bank.add();
+    const auto firstPid = pid++;
+    process(changed, stGS, 2, firstPid);
+    process(changed, stGS, 2, pid++);
+    check(changed.closes == 1 && !sessions.GetGSSession(2)->pSocketSession,
+        "a bound socket cannot replace its registered PID");
     for (const auto [type, id] : std::array<std::pair<UINT8, UINT8>, 7>{{
         {stMG, MAX_MG_SESSION_COUNT}, {stGS, MAX_GS_SESSION_COUNT}, {stGT, MAX_GT_SESSION_COUNT},
         {stLS, 0}, {stMS, 2}, {stClient, 1}, {255, 1}}})

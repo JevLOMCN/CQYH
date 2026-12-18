@@ -1,0 +1,418 @@
+--- a/Wushuang.Launcher.Core/Wushuang.Launcher.Core.csproj
++++ b/Wushuang.Launcher.Core/Wushuang.Launcher.Core.csproj
+@@ -15,4 +15,8 @@
+   <ItemGroup>
+     <InternalsVisibleTo Include="Launcher" />
+   </ItemGroup>
++  <ItemGroup>
++    <EmbeddedResource Include="Resources\StormLib.dll" LogicalName="Swven.StormLib" />
++    <EmbeddedResource Include="..\SwvenAdapter\payload\keys\swven_multi_tables.bin" LogicalName="Swven.ResourceTables" />
++  </ItemGroup>
+ </Project>
+--- a/Wushuang.Launcher.Core/src/ClientUpdateFile.cs
++++ b/Wushuang.Launcher.Core/src/ClientUpdateFile.cs
+@@ -17,6 +17,9 @@
+     public string ExtractDirectory { get; } = extractDirectory;
+     public string OwnerServer { get; } = ownerServer;
+ 
++    public bool IsPakEntry => Directory.StartsWith("pak:", StringComparison.OrdinalIgnoreCase);
++    public string PakRelativePath => IsPakEntry ? Directory[4..] : throw new InvalidOperationException();
++    public bool PakPlain => IsPakEntry && ExtractDirectory.Equals("plain", StringComparison.OrdinalIgnoreCase);
+     public static ClientUpdateFile Parse(string line)
+     {
+         var parts = line.Split('|').Select(static p => p.Trim()).ToArray();
+@@ -64,6 +67,18 @@
+         if (!Regex.IsMatch(md5, "^[a-fA-F0-9]{32}$"))
+             throw new FormatException("MD5 必须为 32 位十六进制字符。");
+ 
++        if (directory.StartsWith("pak:", StringComparison.OrdinalIgnoreCase))
++        {
++            var pakPath = directory[4..].Replace('\\', '/');
++            if (parts.Length != 5 || !(extract.Equals("plain", StringComparison.OrdinalIgnoreCase) || extract.Equals("cipher", StringComparison.OrdinalIgnoreCase)))
++                throw new FormatException("PAK 更新格式：URL|pak:包相对路径|包内文件路径|MD5|plain 或 cipher。");
++            if (!pakPath.EndsWith(".pak", StringComparison.OrdinalIgnoreCase) || pakPath.StartsWith('/') || pakPath.Contains(':')
++                || pakPath.Split('/').Any(p => p.Length == 0 || p is "." or ".."))
++                throw new FormatException("PAK 必须是客户端内的 .pak 相对路径。");
++            fileName = SwvenPakArchive.EntryName(fileName);
++            return new ClientUpdateFile(uri.AbsoluteUri, "pak:" + pakPath, fileName, md5.ToUpperInvariant(), extract.ToLowerInvariant(), ownerServer);
++        }
++
+         if (fileName.Length == 0
+             || fileName.IndexOfAny(['/', '\\', ':']) >= 0
+             || fileName is "." or "..")
+--- a/Wushuang.Launcher.Core/src/ClientUpdateService.cs
++++ b/Wushuang.Launcher.Core/src/ClientUpdateService.cs
+@@ -8,6 +8,9 @@
+ public sealed class ClientUpdateService(HttpClient http)
+ {
+     private sealed record InstallFile(string Target, string Staged, string? OriginalMd5);
++
++    private static string Target(string root, ClientUpdateFile file) => file.IsPakEntry
++        ? ResolveTarget(root, ".", file.PakRelativePath) : ResolveTarget(root, file.Directory, file.FileName);
+ 
+     public static string ResolveTarget(string clientRoot, string directory, string fileName)
+     {
+@@ -80,24 +83,40 @@
+             .Where(u => u.OwnerServer.Length == 0 || u.OwnerServer.Equals(serverName, StringComparison.OrdinalIgnoreCase))
+             .ToArray();
+ 
++        var packageHashes = new Dictionary<string, string?>(StringComparer.OrdinalIgnoreCase);
+         var planned = new List<PlannedClientUpdate>();
+         var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
++        var modes = new Dictionary<string, bool>(StringComparer.OrdinalIgnoreCase);
+         for (var i = 0; i < files.Length; i++)
+         {
+             ct.ThrowIfCancellationRequested();
+             var file = files[i];
+-            var target = ResolveTarget(root, file.Directory, file.FileName);
+-            if (!seen.Add(target))
++            var target = Target(root, file);
++            if (modes.TryGetValue(target, out var pakMode) && (!pakMode || !file.IsPakEntry))
++                throw new InvalidDataException("同一 PAK 不能同时整包更新和包内更新。");
++            modes[target] = file.IsPakEntry;
++            if (!seen.Add(target + (file.IsPakEntry ? "|" + file.FileName : "")))
+                 throw new InvalidDataException("更新列表含重复目标：" + file.FileName);
+-            if (file.ExtractDirectory.Length != 0)
++            if (!file.IsPakEntry && file.ExtractDirectory.Length != 0)
+                 ResolveTarget(root, file.ExtractDirectory, ".zip-path-check");
+ 
+             progress?.Report(new ClientUpdateProgress(
+                 ClientUpdatePhase.Checking, file.FileName, i + 1, files.Length, 0, null, 0,
+                 i * 100.0 / files.Length));
+ 
+-            var md5 = await Md5Async(target, ct).ConfigureAwait(false);
+-            if (!string.Equals(md5, file.Md5, StringComparison.OrdinalIgnoreCase))
++            if (!packageHashes.TryGetValue(target, out var md5))
++            {
++                md5 = await Md5Async(target, ct).ConfigureAwait(false);
++                packageHashes[target] = md5;
++            }
++            var contentMd5 = md5;
++            if (file.IsPakEntry)
++            {
++                if (md5 is null) throw new FileNotFoundException("找不到目标 PAK，请使用完整客户端：" + file.PakRelativePath);
++                using var archive = new SwvenPakArchive(target);
++                contentMd5 = archive.MemberMd5(file.FileName, file.PakPlain);
++            }
++            if (!string.Equals(contentMd5, file.Md5, StringComparison.OrdinalIgnoreCase))
+                 planned.Add(new PlannedClientUpdate(file, target, md5));
+         }
+ 
+@@ -125,12 +144,15 @@
+ 
+         var installs = new List<InstallFile>();
+         var committed = new List<(InstallFile File, string? Backup)>();
++        var pakStages = new Dictionary<string, InstallFile>(StringComparer.OrdinalIgnoreCase);
++        // Serialize updater instances, including separate launcher windows.
++        using var updateLock = new FileStream(ResolveTarget(plan.ClientRoot, ".", ".launcher-update.lock"), FileMode.OpenOrCreate, FileAccess.ReadWrite, FileShare.None);
+         try
+         {
+             for (var i = 0; i < plan.Files.Count; i++)
+             {
+                 var item = plan.Files[i];
+-                var target = ResolveTarget(plan.ClientRoot, item.File.Directory, item.File.FileName);
++                var target = Target(plan.ClientRoot, item.File);
+                 var staged = Path.Combine(cacheDir, "download-" + i);
+                 await DownloadAsync(item.File, staged, i, plan.Files.Count, progress, ct).ConfigureAwait(false);
+                 progress?.Report(new ClientUpdateProgress(ClientUpdatePhase.Verifying, item.File.FileName, i + 1, plan.Files.Count, 0));
+@@ -139,10 +161,40 @@
+                 if (!string.Equals(md5, item.File.Md5, StringComparison.OrdinalIgnoreCase))
+                     throw new InvalidDataException($"{item.File.FileName} MD5 校验失败。列表：{item.File.Md5}，下载文件：{md5}。原文件未替换，请检查服务器补丁。");
+ 
+-                installs.Add(new InstallFile(target, staged, item.OriginalMd5));
+-                if (item.File.ExtractDirectory.Length != 0)
++                if (item.File.IsPakEntry)
++                {
++                    if (new FileInfo(staged).Length > SwvenPakArchive.MaxEntryBytes) throw new InvalidDataException("单个 PAK 更新文件超过 512 MB。");
++                    if (!pakStages.TryGetValue(target, out var pakStage))
++                    {
++                        if (!string.Equals(await Md5Async(target, ct).ConfigureAwait(false), item.OriginalMd5, StringComparison.OrdinalIgnoreCase))
++                            throw new IOException("目标 PAK 已变化，请重新检查更新。");
++                        var copy = Path.Combine(cacheDir, "pak-" + i + ".pak");
++                        File.Copy(target, copy, false);
++                        if (!string.Equals(await Md5Async(copy, ct).ConfigureAwait(false), item.OriginalMd5, StringComparison.OrdinalIgnoreCase))
++                            throw new IOException("复制 PAK 期间发生并发变化。");
++                        pakStage = new InstallFile(target, copy, item.OriginalMd5); pakStages.Add(target, pakStage); installs.Add(pakStage);
++                    }
++                    if (!string.Equals(pakStage.OriginalMd5, item.OriginalMd5, StringComparison.OrdinalIgnoreCase)) throw new IOException("更新计划中的 PAK 基线不一致，请重新检查。");
++                    var payload = await File.ReadAllBytesAsync(staged, ct).ConfigureAwait(false);
++                    using (var archive = new SwvenPakArchive(pakStage.Staged, true))
++                        archive.Put(item.File.FileName, item.File.PakPlain ? SwvenPakArchive.Transform(payload, item.File.FileName, true) : payload);
++                    using (var verify = new SwvenPakArchive(pakStage.Staged))
++                        if (!string.Equals(verify.MemberMd5(item.File.FileName, item.File.PakPlain), item.File.Md5, StringComparison.OrdinalIgnoreCase))
++                            throw new InvalidDataException("PAK 写入后回读校验失败：" + item.File.FileName);
++                }
++                else installs.Add(new InstallFile(target, staged, item.OriginalMd5));
++                if (!item.File.IsPakEntry && item.File.ExtractDirectory.Length != 0)
+                     await ExtractZipAsync(plan.ClientRoot, item.File, staged, cacheDir, installs, progress, i, plan.Files.Count, ct)
+                         .ConfigureAwait(false);
++            }
++
++            foreach (var pak in pakStages.Values.Where(p => SwvenPakApproval.IsConfig(plan.ClientRoot, p.Target)))
++            {
++                var receipt = SwvenPakApproval.Describe(pak.Staged);
++                var receiptTarget = ResolveTarget(plan.ClientRoot, ".", SwvenPakApproval.ReceiptPath);
++                var receiptStage = Path.Combine(cacheDir, "config-receipt.json");
++                await File.WriteAllTextAsync(receiptStage, JsonSerializer.Serialize(receipt), ct).ConfigureAwait(false);
++                installs.Add(new InstallFile(receiptTarget, receiptStage, await Md5Async(receiptTarget, ct).ConfigureAwait(false)));
+             }
+ 
+             if (installs.Select(static x => x.Target).Distinct(StringComparer.OrdinalIgnoreCase).Count() != installs.Count)
+@@ -162,6 +214,8 @@
+                 progress?.Report(new ClientUpdateProgress(ClientUpdatePhase.Installing, relative, committed.Count + 1, installs.Count, 0));
+                 Directory.CreateDirectory(Path.GetDirectoryName(item.Target)!);
+ 
++                if (!string.Equals(await Md5Async(item.Target, ct).ConfigureAwait(false), item.OriginalMd5, StringComparison.OrdinalIgnoreCase))
++                    throw new IOException("提交前目标发生变化：" + relative);
+                 string? backup = null;
+                 if (File.Exists(item.Target))
+                 {
+--- /dev/null
++++ b/Wushuang.Launcher.Core/src/SwvenPakArchive.cs
+@@ -0,0 +1,113 @@
++using System.ComponentModel;
++using System.Reflection;
++using System.Runtime.InteropServices;
++using System.Security.Cryptography;
++
++namespace Wushuang.Launcher.Core;
++
++/// <summary>swven MPQ PAK only. Native library and substitution tables stay inside the launcher.</summary>
++public sealed class SwvenPakArchive : IDisposable
++{
++    private const string Library = "CQYHStormLib";
++    public const int MaxEntryBytes = 512 * 1024 * 1024;
++    private IntPtr handle;
++    private readonly bool writable;
++    private static readonly Lazy<byte[]> Tables = new(() =>
++    {
++        using var s = typeof(SwvenPakArchive).Assembly.GetManifestResourceStream("Swven.ResourceTables")
++            ?? throw new InvalidDataException("缺少内置资源密钥。");
++        using var m = new MemoryStream(); s.CopyTo(m); var bytes = m.ToArray();
++        if (bytes.Length != 1536 || Enumerable.Range(0, 6).Any(t => bytes.Skip(t * 256).Take(256).Distinct().Count() != 256))
++            throw new InvalidDataException("内置资源密钥无效。");
++        return bytes;
++    });
++    static SwvenPakArchive()
++    {
++        NativeLibrary.SetDllImportResolver(typeof(SwvenPakArchive).Assembly, (name, assembly, path) =>
++        {
++            if (name != Library) return IntPtr.Zero;
++            using var s = assembly.GetManifestResourceStream("Swven.StormLib") ?? throw new InvalidDataException("缺少内置 PAK 组件。");
++            using var m = new MemoryStream(); s.CopyTo(m); var bytes = m.ToArray();
++            var sha = Convert.ToHexString(SHA256.HashData(bytes));
++            var folder = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "CQYHLauncher", "PakNative", sha);
++            Directory.CreateDirectory(folder); var target = Path.Combine(folder, "StormLib.dll");
++            if (!File.Exists(target) || !SHA256.HashData(File.ReadAllBytes(target)).AsSpan().SequenceEqual(SHA256.HashData(bytes)))
++            {
++                var tmp = target + "." + Guid.NewGuid().ToString("N"); File.WriteAllBytes(tmp, bytes);
++                try { File.Move(tmp, target, true); } finally { if (File.Exists(tmp)) File.Delete(tmp); }
++            }
++            return NativeLibrary.Load(target);
++        });
++    }
++    public SwvenPakArchive(string path, bool write = false)
++    {
++        writable = write;
++        if (!SFileOpenArchive(path, 2, write ? 0u : 0x100u, out handle)) throw Error("打开 PAK 失败");
++    }
++    public static string EntryName(string name)
++    {
++        name = name.Replace('/', '\\');
++        if (name.Length is 0 or > 240 || name.Any(c => char.IsControl(c) || c is ':' or '*' or '?' or '"' or '<' or '>' or '|')
++            || name.Split('\\').Any(p => p.Length == 0 || p is "." or ".." || p.TrimEnd(' ', '.') != p || p.StartsWith('(')))
++            throw new InvalidDataException("PAK 包内路径无效，不能写入内部索引或越级路径。");
++        return name;
++    }
++    public byte[]? Read(string name)
++    {
++        ObjectDisposedException.ThrowIf(handle == IntPtr.Zero, this);
++        if (!SFileOpenFileEx(handle, name, 0, out var file))
++        {
++            if (Marshal.GetLastWin32Error() == 2) return null;
++            throw Error("读取 PAK 条目失败：" + name);
++        }
++        try
++        {
++            uint high = 0; uint size = SFileGetFileSize(file, ref high);
++            if (high != 0 || size > MaxEntryBytes) throw new InvalidDataException("单个 PAK 条目超过 512 MB。");
++            var bytes = new byte[(int)size];
++            if (size != 0 && (!SFileReadFile(file, bytes, size, out var read, IntPtr.Zero) || read != size)) throw Error("PAK 条目读取不完整");
++            return bytes;
++        }
++        finally { SFileCloseFile(file); }
++    }
++    public void Put(string name, byte[] bytes)
++    {
++        ObjectDisposedException.ThrowIf(handle == IntPtr.Zero, this);
++        if (!writable) throw new InvalidOperationException("PAK 为只读。");
++        name = EntryName(name);
++        if (bytes.Length > MaxEntryBytes) throw new InvalidDataException("单个 PAK 条目超过 512 MB。");
++        var tmp = Path.Combine(Path.GetTempPath(), "cqyh-pak-" + Guid.NewGuid().ToString("N") + ".tmp");
++        try
++        {
++            File.WriteAllBytes(tmp, bytes);
++            // MPQ_FILE_REPLACEEXISTING | MPQ_FILE_COMPRESS. Do not remove the old entry before add succeeds.
++            if (!SFileAddFile(handle, tmp, name, 0x80000200u)) throw Error("写入 PAK 条目失败：" + name);
++            if (!SFileFlushArchive(handle)) throw Error("保存 PAK 失败");
++        }
++        finally { File.Delete(tmp); }
++    }
++    public static byte[] Transform(byte[] bytes, string name, bool encode)
++    {
++        var ext = Path.GetExtension(name).ToLowerInvariant();
++        int bucket = ext is ".txt" or ".ini" ? EntryName(name).Split('\\')[^1].ToLowerInvariant().Sum(c => (int)c) % 5 : 5;
++        var table = Tables.Value; var map = new byte[256];
++        for (int i = 0; i < 256; i++) { if (encode) map[table[bucket * 256 + i]] = (byte)i; else map[i] = table[bucket * 256 + i]; }
++        var output = new byte[bytes.Length]; for (int i = 0; i < bytes.Length; i++) output[i] = map[bytes[i]];
++        return output;
++    }
++    public string? MemberMd5(string name, bool plain)
++    {
++        var bytes = Read(EntryName(name)); if (bytes is null) return null;
++        return Convert.ToHexString(MD5.HashData(plain ? Transform(bytes, name, false) : bytes));
++    }
++    private static Exception Error(string message) => new IOException(message, new Win32Exception(Marshal.GetLastWin32Error()));
++    public void Dispose() { if (handle != IntPtr.Zero) { SFileCloseArchive(handle); handle = IntPtr.Zero; } }
++    [DllImport(Library, CharSet = CharSet.Ansi, ExactSpelling = true, SetLastError = true)] [return: MarshalAs(UnmanagedType.I1)] private static extern bool SFileOpenArchive([MarshalAs(UnmanagedType.LPTStr)] string path, uint priority, uint flags, out IntPtr archive);
++    [DllImport(Library, CharSet = CharSet.Ansi, ExactSpelling = true, SetLastError = true)] [return: MarshalAs(UnmanagedType.I1)] private static extern bool SFileOpenFileEx(IntPtr archive, string name, uint scope, out IntPtr file);
++    [DllImport(Library, ExactSpelling = true, SetLastError = true)] private static extern uint SFileGetFileSize(IntPtr file, ref uint high);
++    [DllImport(Library, ExactSpelling = true, SetLastError = true)] [return: MarshalAs(UnmanagedType.I1)] private static extern bool SFileReadFile(IntPtr file, [Out] byte[] bytes, uint size, out uint read, IntPtr overlapped);
++    [DllImport(Library, CharSet = CharSet.Ansi, ExactSpelling = true, SetLastError = true)] [return: MarshalAs(UnmanagedType.I1)] private static extern bool SFileAddFile(IntPtr archive, [MarshalAs(UnmanagedType.LPTStr)] string source, string name, uint flags);
++    [DllImport(Library, ExactSpelling = true, SetLastError = true)] [return: MarshalAs(UnmanagedType.I1)] private static extern bool SFileFlushArchive(IntPtr archive);
++    [DllImport(Library, ExactSpelling = true)] [return: MarshalAs(UnmanagedType.I1)] private static extern bool SFileCloseFile(IntPtr file);
++    [DllImport(Library, ExactSpelling = true)] [return: MarshalAs(UnmanagedType.I1)] private static extern bool SFileCloseArchive(IntPtr archive);
++}
+--- /dev/null
++++ b/Wushuang.Launcher.Core/src/SwvenPakApproval.cs
+@@ -0,0 +1,52 @@
++using System.Security.Cryptography;
++using System.Text.Json;
++
++namespace Wushuang.Launcher.Core;
++
++/// <summary>Exact local update receipt plus the scene data required by the compiled map catalogue.</summary>
++public static class SwvenPakApproval
++{
++    public const string ConfigPath = "MMOGame/Config/00000.pak";
++    public const string ReceiptPath = ".launcher-update-state/config-pak.json";
++    public const string SceneSha256 = "C001AB627350C120530401AF509756CB42D3387A7B4CC5470B331C2423870D1A";
++    public sealed record Receipt(int Version, long Length, string Sha256, string SceneSha256);
++    public static bool IsConfig(string root, string path) =>
++        Path.GetFullPath(path).Equals(Path.GetFullPath(Path.Combine(root, ConfigPath)), StringComparison.OrdinalIgnoreCase);
++    public static string Hash(string path) { using var s = File.OpenRead(path); return Convert.ToHexString(SHA256.HashData(s)); }
++    public static void VerifyScene(string pak)
++    {
++        using var archive = new SwvenPakArchive(pak);
++        var bytes = archive.Read("scene.txt") ?? throw new InvalidDataException("配置 PAK 缺少 scene.txt。");
++        if (Convert.ToHexString(SHA256.HashData(bytes)) != SceneSha256)
++            throw new InvalidDataException("scene.txt 与当前进场适配不匹配，地图配置更新须配套更新登录器组件。");
++    }
++    public static Receipt Describe(string pak)
++    {
++        using var guard = new FileStream(pak, FileMode.Open, FileAccess.Read, FileShare.Read);
++        VerifyScene(pak);
++        return new Receipt(1, guard.Length, Convert.ToHexString(SHA256.HashData(guard)), SceneSha256);
++    }
++    public static bool IsApproved(string root)
++    {
++        var pak = ClientPath(root, ConfigPath); var receipt = ClientPath(root, ReceiptPath);
++        if (!File.Exists(receipt)) return false;
++        try
++        {
++            if (new FileInfo(receipt).Length > 4096) return false;
++            var expected = JsonSerializer.Deserialize<Receipt>(File.ReadAllText(receipt));
++            return expected is not null && expected.Version == 1 && expected == Describe(pak);
++        }
++        catch (Exception e) when (e is IOException or JsonException or InvalidDataException or UnauthorizedAccessException) { return false; }
++    }
++    // Shared by the standalone helper; reject links as well as escaping paths.
++    private static string ClientPath(string root, string relative)
++    {
++        root = Path.GetFullPath(root).TrimEnd(Path.DirectorySeparatorChar) + Path.DirectorySeparatorChar;
++        var path = Path.GetFullPath(Path.Combine(root, relative));
++        if (!path.StartsWith(root, StringComparison.OrdinalIgnoreCase)) throw new InvalidDataException("PAK 路径越界。");
++        for (var p = path; p is not null && p.Length >= root.Length; p = Path.GetDirectoryName(p))
++            if ((File.Exists(p) || Directory.Exists(p)) && (File.GetAttributes(p) & FileAttributes.ReparsePoint) != 0)
++                throw new InvalidDataException("PAK 路径经过链接。");
++        return path;
++    }
++}
+--- a/Wushuang.Launcher/src/SwvenBootstrap.cs
++++ b/Wushuang.Launcher/src/SwvenBootstrap.cs
+@@ -83,14 +83,15 @@
+         var pak = Under(root, "MMOGame/Config/00000.pak");
+         var spec = entries.Single(e => e.Path == "patches/MMOGame/Config/00000.pak");
+         var current = Digest(pak);
+-        if (!current.Equals(spec.Sha256, StringComparison.OrdinalIgnoreCase) && current != OldPak && current != "BE42137B1186FCCDD9F4EA2E908CCCBC38989BC227584A5F105233F245D1DA82" && current != "7CE5F6BD7BBF3C41A7A3A6FF2EAFF9EE86CEA8838C3319B4E8C4478482A4D9DB")
++        var approved = Wushuang.Launcher.Core.SwvenPakApproval.IsApproved(root);
++        if (!approved && !current.Equals(spec.Sha256, StringComparison.OrdinalIgnoreCase) && current != OldPak && current != "BE42137B1186FCCDD9F4EA2E908CCCBC38989BC227584A5F105233F245D1DA82" && current != "7CE5F6BD7BBF3C41A7A3A6FF2EAFF9EE86CEA8838C3319B4E8C4478482A4D9DB")
+             throw new InvalidDataException("客户端配置版本不匹配，无法自动覆盖未知修改。请使用对应版本的 swvenClassis 客户端。");
+         var id = Convert.ToHexString(SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(root.ToUpperInvariant())));
+         var backups = Under(System.IO.Path.GetDirectoryName(cache)!, "client-backups/" + id);
+         Directory.CreateDirectory(backups);
+         using (await LockAsync(Under(backups, "bootstrap.lock"), ct))
+         {
+-            if (!current.Equals(spec.Sha256, StringComparison.OrdinalIgnoreCase))
++            if (!approved && !current.Equals(spec.Sha256, StringComparison.OrdinalIgnoreCase))
+             {
+                 var backup = Under(backups, "00000." + current + ".pak");
+                 if (!File.Exists(backup)) File.Copy(pak, backup);
+--- a/Wushuang.Launcher/src/MainForm.cs
++++ b/Wushuang.Launcher/src/MainForm.cs
+@@ -667,6 +667,10 @@
+ 
+ 
+ 
++        if (ReleaseConfiguration.RequiresSwvenCpp
++            && _list.Updates.Any(u => u.IsPakEntry) && GameInstanceLimit.Default.CountRunning() == 0)
++            await SwvenBootstrap.PrepareAsync(_settings.ClientRoot, AppendLog, ct);
++
+         _plan = await new ClientUpdateService(_updateHttp).CheckAsync(
+ 
+             _settings.ClientRoot, _list.Updates, server.Name, new Progress<ClientUpdateProgress>(OnUpdateProgress), ct);
+--- a/SwvenAdapter/Runtime/Launcher.csproj
++++ b/SwvenAdapter/Runtime/Launcher.csproj
+@@ -1,4 +1,8 @@
+ <Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net8.0-windows</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><AssemblyName>Launcher</AssemblyName><ApplicationManifest>app.manifest</ApplicationManifest></PropertyGroup>
+ 
+-<ItemGroup><EmbeddedResource Include="..\payload\keys\swven_multi_tables.bin" LogicalName="Swven.ResourceTables" /></ItemGroup></Project>
++<ItemGroup><EmbeddedResource Include="..\payload\keys\swven_multi_tables.bin" LogicalName="Swven.ResourceTables" /></ItemGroup><ItemGroup>
++ <Compile Include="..\..\Wushuang.Launcher.Core\src\SwvenPakArchive.cs" Link="SwvenPakArchive.cs" />
++ <Compile Include="..\..\Wushuang.Launcher.Core\src\SwvenPakApproval.cs" Link="SwvenPakApproval.cs" />
++ <EmbeddedResource Include="..\..\Wushuang.Launcher.Core\Resources\StormLib.dll" LogicalName="Swven.StormLib" />
++</ItemGroup></Project>
+--- a/SwvenAdapter/Runtime/Program.cs
++++ b/SwvenAdapter/Runtime/Program.cs
+@@ -111,7 +111,10 @@
+ },Log,codec,args[0]=="--fixture-bit15",args[0]=="--fixture-ui-zero-prefix",output,userSession||args[0] is "--fixture-canonical" or "--fixture-scene",sceneMode,backendEndpoint);
+ var bridgeTask=bridge.Run();
+ var server=new GameServer("local","cpp",launchProfile.RegionName,new ServerEndpoint("127.0.0.1",18701));
++var pakIdentity=SwvenPakApproval.Describe(Path.Combine(root,SwvenPakApproval.ConfigPath));
+ var environment=profile.BuildInjectEnvironment(server,ticket.Text);
++environment["CQYH_SWVEN_CONFIG_PAK_SHA256"]=pakIdentity.Sha256.ToLowerInvariant();
++environment["CQYH_SWVEN_CONFIG_PAK_BYTES"]=pakIdentity.Length.ToString(System.Globalization.CultureInfo.InvariantCulture);
+ environment["CQYH_SWVEN_TRACE_DIR"]=output;
+ environment["CQYH_SWVEN_CLIENT_ROOT"]=root;
+ environment["CQYH_SWVEN_WINDOW_TITLE"]=launchProfile.WindowTitle;
+--- a/SwvenAdapter/Native/SceneBoundaryProvider.h
++++ b/SwvenAdapter/Native/SceneBoundaryProvider.h
+@@ -363,7 +363,16 @@
+     }
+     bool MapCatalog() {
+         if(mapVerified_)return true;
+-        mapVerified_=FileHash(owned_canonical_roles::ClientFile(L"MMOGame\\Config\\00000.pak").c_str(),26805662)==kConfigPakSha256;
++        // The owned helper verified scene.txt against this compiled catalogue before launch.
++        // Keep exact on-disk package hashing, allowing sanctioned member-only updates.
++        char sha[65]{}, bytes[32]{};
++        const auto shaLen=GetEnvironmentVariableA("CQYH_SWVEN_CONFIG_PAK_SHA256",sha,65);
++        const auto bytesLen=GetEnvironmentVariableA("CQYH_SWVEN_CONFIG_PAK_BYTES",bytes,32);
++        if(shaLen==64 && bytesLen>0 && bytesLen<32) {
++            bool valid=true;for(unsigned i=0;i<64;++i)if(!((sha[i]>='0'&&sha[i]<='9')||(sha[i]>='a'&&sha[i]<='f')))valid=false;
++            unsigned long long size=0;for(unsigned i=0;i<bytesLen;++i){if(bytes[i]<'0'||bytes[i]>'9'||size>10000000000ULL){valid=false;break;}size=size*10+(bytes[i]-'0');}
++            mapVerified_=valid && size>0 && FileHash(owned_canonical_roles::ClientFile(L"MMOGame\\Config\\00000.pak").c_str(),size)==sha;
++        } else mapVerified_=FileHash(owned_canonical_roles::ClientFile(L"MMOGame\\Config\\00000.pak").c_str(),26805662)==kConfigPakSha256;
+         return mapVerified_;
+     }
+     bool CurrentObjects(void* controller,void* pawn,void* attributes) {

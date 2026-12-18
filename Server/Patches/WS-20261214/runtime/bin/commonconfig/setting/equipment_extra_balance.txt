@@ -1,0 +1,18 @@
+# Read once on GS startup. This file changes only equipment excellent effects.
+# User-authorised reconstruction, 2026-12-13: net points*0.1%, cap25%; equal-point resistance.
+# ProcMode0 is that approved default. Optional reference mode1 is D/(D+denominator).
+ProcMode 0
+ProcBasisPointsPerPoint 10
+ProcCapBasisPoints 2500
+SlowReferenceDenominator 3000
+FreezeReferenceDenominator 4000
+DotReferenceDenominator 2000
+# Main-attribute maximum10% per second,3 ticks, using native damage/defence/target rules.
+DotMainMaximumBasisPoints 1000
+DotTicks 3
+DotIntervalMs 1000
+FreezeDurationMs 2000
+SlowDurationMs 2000
+SlowPercent 50
+# TLCY Player2058..2084: penetration points*0.0008.
+ArmorPenetrationBasisPointsPerPoint 8

@@ -1,0 +1,162 @@
+{
+  "success": true,
+  "ally_mode": true,
+  "owned_roles_only": true,
+  "gui_verified": false,
+  "hp_written_for_evidence": false,
+  "caster": 1290,
+  "target": 1291,
+  "normal_book_learning": {
+    "book": 33002,
+    "skill": 3002,
+    "before": 1,
+    "after": 0,
+    "acknowledged_level": 0
+  },
+  "injury_hits": [
+    {
+      "caster": 268511174,
+      "spell": 3664,
+      "target": 1291,
+      "delta": -11
+    },
+    {
+      "caster": 268511175,
+      "spell": 3664,
+      "target": 1291,
+      "delta": -7
+    },
+    {
+      "caster": 268511173,
+      "spell": 3664,
+      "target": 1291,
+      "delta": -16
+    },
+    {
+      "caster": 268511174,
+      "spell": 3664,
+      "target": 1291,
+      "delta": -13
+    },
+    {
+      "caster": 268511175,
+      "spell": 3664,
+      "target": 1291,
+      "delta": -10
+    },
+    {
+      "caster": 268511173,
+      "spell": 3664,
+      "target": 1291,
+      "delta": -13
+    },
+    {
+      "caster": 268511174,
+      "spell": 3664,
+      "target": 1291,
+      "delta": -6
+    },
+    {
+      "caster": 268511175,
+      "spell": 3664,
+      "target": 1291,
+      "delta": -11
+    },
+    {
+      "caster": 268511174,
+      "spell": 3664,
+      "target": 1291,
+      "delta": -10
+    },
+    {
+      "caster": 268511175,
+      "spell": 3695,
+      "target": 1291,
+      "delta": -13
+    },
+    {
+      "caster": 268511173,
+      "spell": 3664,
+      "target": 1291,
+      "delta": -18
+    },
+    {
+      "caster": 268511174,
+      "spell": 3664,
+      "target": 1291,
+      "delta": -8
+    },
+    {
+      "caster": 268511173,
+      "spell": 3664,
+      "target": 1291,
+      "delta": -7
+    },
+    {
+      "caster": 268511174,
+      "spell": 3664,
+      "target": 1291,
+      "delta": -3
+    },
+    {
+      "caster": 268511175,
+      "spell": 3664,
+      "target": 1291,
+      "delta": -13
+    },
+    {
+      "caster": 268511173,
+      "spell": 3664,
+      "target": 1291,
+      "delta": -11
+    },
+    {
+      "caster": 268511175,
+      "spell": 3664,
+      "target": 1291,
+      "delta": -15
+    }
+  ],
+  "actual_casting_rank": {
+    "rune": 0,
+    "level": 3
+  },
+  "passive_control": {
+    "before": [
+      579,
+      764
+    ],
+    "after": [
+      590,
+      764
+    ],
+    "seconds": 3,
+    "gain": 11
+  },
+  "actual_heals": [
+    {
+      "caster": 1290,
+      "spell": 30022,
+      "target": 1291,
+      "delta": 0
+    }
+  ],
+  "hp_before": [
+    590,
+    764
+  ],
+  "hp_after": [
+    630,
+    764
+  ],
+  "states": [],
+  "mp": {
+    "before": 1003,
+    "updates": [
+      996
+    ]
+  },
+  "heal_window_gain": 40,
+  "passive_one_tick_bound": 11,
+  "errors": []
+}

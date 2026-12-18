@@ -1,0 +1,11 @@
+<Project>
+  <PropertyGroup>
+    <LauncherName>高清7职业传永登录器</LauncherName>
+    <LauncherListUrl>http://159.75.110.204:8080/http/list.txt</LauncherListUrl>
+    <LauncherAccountServer>159.75.110.204:8011</LauncherAccountServer>
+    <ListKey></ListKey>
+    <ClientKey></ClientKey>
+    <!-- 文档\My Games\{DocumentsGameFolder}\MMOGame\Config -->
+    <DocumentsGameFolder>GGCQYH3D</DocumentsGameFolder>
+  </PropertyGroup>
+</Project>

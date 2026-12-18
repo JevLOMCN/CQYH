@@ -21,7 +21,7 @@ SQL_STMT_DATA g_MSSqlStmtList[msqlTotal] =
     { 3, msqlInsertAuction,    "INSERT INTO auction (GroupID, AuctionID, Seller, Buyer, Price, BuyoutPrice, DepositPrice, StartTime, FinishTime, Open, AuctionStatus, ItemBuffer, ItemDetail) VALUES ([uc], [ud], [ud], [ud], [l], [l], [l], FROM_UNIXTIME([ud]), FROM_UNIXTIME([ud]), [uc], [uc], [b64], [s1024])"},
     { 3, msqlDeleteAuction,    "DELETE FROM auction WHERE AuctionID = [ud]"},
 
-    { 4, msqlSelectExchangeOrder,       "SELECT GroupID{uc}, OrderID{ul}, UNIX_TIMESTAMP(OrderTime){ud}, OrderType{uc}, OrderStatus{uc}, RoleID{ud}, Price{d}, Count{d}, CurCount{d}, CurMoney{d}, BillingOrderID{s32} FROM exchange_order WHERE OrderStatus = [uc] OR OrderTime >= SUBDATE(now(), 7) ORDER BY OrderID ASC"},
+    { 4, msqlSelectExchangeOrder,       "SELECT GroupID{uc}, OrderID{ul}, UNIX_TIMESTAMP(OrderTime){ud}, OrderType{uc}, OrderStatus{uc}, RoleID{ud}, Price{d}, Count{d}, CurCount{d}, CurMoney{d}, BillingOrderID{s32} FROM exchange_order WHERE OrderStatus = [uc] OR OrderTime >= SUBDATE(now(), 7) ORDER BY OrderTime ASC, OrderID ASC"},
     { 4, msqlInsertExchangeOrder,       "INSERT INTO exchange_order (GroupID, OrderID, OrderTime, OrderType, OrderStatus, RoleID, Price, Count, CurCount, CurMoney, BillingOrderID) VALUES ([uc], [ul], FROM_UNIXTIME([ud]), [uc], [uc], [ud], [d], [d], [d], [d], [s32])"},
     { 4, msqlUpdateExchangeOrderCount,  "UPDATE exchange_order SET CurCount = [d], CurMoney = [d] WHERE OrderID = [ul]" },
     { 4, msqlUpdateExchangeOrderStatus, "UPDATE exchange_order SET OrderStatus = [uc] WHERE OrderID = [ul]" },
@@ -98,12 +98,19 @@ SQL_STMT_DATA g_MSSqlStmtList[msqlTotal] =
 	{ 0, mysqlDeleteGroup, "DELETE FROM group_ms WHERE RegisterIp = [s31]" },
 
     // "SELECT GroupID{uc}, ID{ul}, cz{uc} FROM master_cz WHERE DeleteTime IS NULL"
-	//{ 0, mysqlSelectLoginQuery, "SELECT RealMoney{ul} FROM user WHERE UserName = [s33] AND Password = [s32]" },
-	{ 0, mysqlSelectLoginQuery, "SELECT * FROM user WHERE UserName = [s33] AND Password = [s32]" },
+	// Credential checks need one explicitly typed result, not unbound SELECT *.
+	{ 0, mysqlSelectLoginQuery, "SELECT 1{ul} FROM user WHERE UserName = [s33] AND Password = [s32] LIMIT 1" },
 
     // Needs completion
     { 3, msqlSelectAuctionDeposit, "SELECT GroupID{uc}, AuctionID{ud}, RoleID{ud}, DepositPrice{l} FROM auction_deposit" },
     { 3, msqlInserAuctionDeposit,  "INSERT INTO auction_deposit (GroupID, AuctionID, RoleID, DepositPrice) VALUES ([uc], [ud], [ud], [l])" },
     { 3, msqlDeleteAuctionDeposit, "DELETE FROM auction_deposit WHERE AuctionID = [ud] AND RoleID = [ud]" },
+
+    { 2, msqlSelectMountGiftBuy, "SELECT ItemTemplateID{d} FROM shop_log WHERE RoleID = [d] AND ItemTemplateID = [d] LIMIT 1" },
+    // The child row is durably reserved before this one statement changes both
+    // the unsold escrow and the deliverable sale record. No schema migration.
+    { 3, msqlCommitGmmSplit, "UPDATE auction a INNER JOIN auction b ON b.AuctionID = [ud] SET a.ItemBuffer = [b64], a.Price = [l], a.BuyoutPrice = [l], b.AuctionStatus = [uc] WHERE a.AuctionID = [ud] AND a.AuctionStatus = 1 AND b.AuctionStatus = 17" },
+    { 3, msqlReserveGmmSplit, "INSERT IGNORE INTO auction (GroupID, AuctionID, Seller, Buyer, Price, BuyoutPrice, DepositPrice, StartTime, FinishTime, Open, AuctionStatus, ItemBuffer, ItemDetail) VALUES ([uc], [ud], [ud], [ud], [l], [l], [l], FROM_UNIXTIME([ud]), FROM_UNIXTIME([ud]), [uc], [uc], [b64], [s1024])" },
+    { 3, msqlSelectGmmSplitState, "SELECT b.AuctionStatus{uc}, a.BuyoutPrice{l} FROM auction a INNER JOIN auction b ON b.AuctionID = [ud] WHERE a.AuctionID = [ud]" },
 
 };

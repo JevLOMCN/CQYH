@@ -1,0 +1,379 @@
+{
+  "Files": [
+    {
+      "Path": "runtime/Launcher.exe",
+      "Length": 35536319,
+      "Sha256": "8C628E1784AA9496C2F576CD1048599482F19A18A673BBF4AC472BAFE7884BC5"
+    },
+    {
+      "Path": "runtime/SwvenLoginTrace.dll",
+      "Length": 102400,
+      "Sha256": "F7BDE80862F8482678902D85F7EB205465F748A4483A21C5B095E10CB2936CEB"
+    },
+    {
+      "Path": "runtime/SwvenRoleDispatchTrace.dll",
+      "Length": 601600,
+      "Sha256": "87A8F18D015F4918D1C35920A45A517F79FA6F1220472205F8B98240D1959ED3"
+    },
+    {
+      "Path": "runtime/original-network-public.json",
+      "Length": 332,
+      "Sha256": "EEF770298AC7E0C6611C9F035254841EEA252A6963DF7C30FD45803A03CD8D0F"
+    },
+    {
+      "Path": "runtime/swven-server-table.zlib",
+      "Length": 777,
+      "Sha256": "F9147E5C991F03B8EC4528ED84B8613A450E27702F7A20C2F0A9D82C0289110F"
+    },
+    {
+      "Path": "runtime/profile.ini",
+      "Length": 996,
+      "Sha256": "E78640CA5DD7C811B2B600AFA90AA8D262B655A6E9E8021C980235E7CB0F59FE"
+    },
+    {
+      "Path": "runtime/components/CQYHHook.dll",
+      "Length": 159744,
+      "Sha256": "18C82967EC2BBEE672327E09A7B7D2B368FFF5B417F4947C162D97363A5406C1"
+    },
+    {
+      "Path": "patches/MMOGame/Config/00000.pak",
+      "Length": 62919850,
+      "Sha256": "FF1C869FD4552D5715D0CC17A95566609C2C023D255CC469B9C0A7AB7F8E83B2"
+    },
+    {
+      "Path": "patches/mall-default.entry",
+      "Length": 391173,
+      "Sha256": "4935F9D27F3851C15109F2F53D86ED393B17F7B5B825236C7FFEC3AE52D4D6F6"
+    },
+    {
+      "Path": "patches/first-wing-npc.entry",
+      "Length": 34569,
+      "Sha256": "2B2C39BE6EA1A6EA4F716775B9A6921F6032A0CB1B4105030862AF576C2DDC01"
+    },
+    {
+      "Path": "patches/guild-chat.entry",
+      "Length": 1511995,
+      "Sha256": "1C23951EDF5DE0F639B9A749170AB31C8FD2F4797EDAA9E7319B2CEA210188F6"
+    },
+    {
+      "Path": "patches/sorcerer-hit/3200_CQ_NormalAttack.upk.entry",
+      "Length": 9911,
+      "Sha256": "2A10C7CDEAE1A9C64DE62F7619EBD104904904AA0FCD4EA27731D76698A61689"
+    },
+    {
+      "Path": "patches/sorcerer-hit/3201_CQ_DemonMissile.upk.entry",
+      "Length": 62387,
+      "Sha256": "EE78A96BFE0B06C83CA287A050FA5257063624F79F75E51A9EA923290CF098C4"
+    },
+    {
+      "Path": "patches/sorcerer-hit/3202_CQ_SoulTrap.upk.entry",
+      "Length": 42826,
+      "Sha256": "C96A39B842F38E220B6EE446992AA2B1110117213D3257DB30295B41D5DE6080"
+    },
+    {
+      "Path": "patches/sorcerer-hit/3203_CQ_WarSoul.upk.entry",
+      "Length": 38767,
+      "Sha256": "D3DFBED82E5529F3408FE471F6CE6B154C22A382A0DC2E71E1859B75511062AD"
+    },
+    {
+      "Path": "patches/sorcerer-hit/3205_CQ_CurseSoul.upk.entry",
+      "Length": 29369,
+      "Sha256": "5181DB38909F087DB83CB6A126738A5B838BE2AFA9F139F00B4109F4956B02E0"
+    },
+    {
+      "Path": "patches/sorcerer-hit/3206_CQ_DemonSoulChange.upk.entry",
+      "Length": 37905,
+      "Sha256": "602DEADB9BD06725DC0F00E949A821FA92DA963E8E20AD0DCB824080925F7E4F"
+    },
+    {
+      "Path": "patches/sorcerer-hit/3210_CQ_SoulPuncture.upk.entry",
+      "Length": 30689,
+      "Sha256": "1B8D739A041E8A9A2573ACD2C2A64B313D6C9EEEA8778D101A21E6F2EF106B8B"
+    },
+    {
+      "Path": "patches/sorcerer-hit/3211_CQ_ResentmentSwamp.upk.entry",
+      "Length": 43620,
+      "Sha256": "A95B55C92CEA54586FB2C03293A07D27FD0F1020373AA40C6CBA7AB8CE13B2B7"
+    },
+    {
+      "Path": "patches/sorcerer-hit/3214_CQ_SoulGuardian.upk.entry",
+      "Length": 35071,
+      "Sha256": "ECD60B949809FC13210577BD72DDD7B6E580E67FE893D07EE65ABE3D0AF7ACEF"
+    },
+    {
+      "Path": "patches/sorcerer-hit/3216_CQ_DemonGrip.upk.entry",
+      "Length": 30999,
+      "Sha256": "17E5D74224D18B9ADC6E7669F97C9B83EA272E28A2C353C2A113B3830CE6FFE9"
+    },
+    {
+      "Path": "patches/sorcerer-hit/3217_CQ_PrimaryDemonMissile.upk.entry",
+      "Length": 20037,
+      "Sha256": "4F82B2B89E4D1C4BAC6AC472C9A1269B2F8723E20AE231893D18C507D39C7BC3"
+    },
+    {
+      "Path": "patches/sorcerer-hit/3219_UlimateAttack.upk.entry",
+      "Length": 11462,
+      "Sha256": "66910F77504951B21DB40D522E7986C868C32C3441E31AF25084E516B7F9FBF7"
+    },
+    {
+      "Path": "patches/sorcerer-hit/3220_KaitianAttack.upk.entry",
+      "Length": 11538,
+      "Sha256": "0DEB9CE78211158DA9ADB38C56AB2B8B97BF28994439361999C12C545FD86B6A"
+    },
+    {
+      "Path": "patches/sorcerer-animation/YS_F_Animation_Encode.upk.entry",
+      "Length": 60524470,
+      "Sha256": "FD9BA9E3ED18CB387440088668126F974C949E0198F057F43BC113AFA1054AC4"
+    },
+    {
+      "Path": "patches/sorcerer-animation/YS_M_Animation_Encode.upk.entry",
+      "Length": 45829140,
+      "Sha256": "15D108635D92A5964BDB7FEEA16E0DA9033F15ADC1BC1D7230644C4894B10041"
+    },
+    {
+      "Path": "patches/mount-models/GamePlayData.upk.entry",
+      "Length": 222607,
+      "Sha256": "CC1931E96D81A2ED7AC69FAB348231F24639A7754DD78EE725992FC464086E70"
+    },
+    {
+      "Path": "patches/mount-models/JoyfulSummer.upk.entry",
+      "Length": 3672189,
+      "Sha256": "8A0E521CAD24BF27F5D3545925842EC75FC82FF5F0BE67860A55A15A65A60FA6"
+    },
+    {
+      "Path": "patches/mount-models/Mou_Elephant_01.upk.entry",
+      "Length": 9443887,
+      "Sha256": "94793A1958445F636F988A9E39D0D88609A3453C63A789AD446D69EBB7C9C50F"
+    },
+    {
+      "Path": "patches/mount-models/Mou_Surfboard_01.upk.entry",
+      "Length": 843346,
+      "Sha256": "852353AD65C32883D329B590CAEE3CB4FD305E7EF3C94152BD598ED90E55AA10"
+    },
+    {
+      "Path": "patches/mount-models/WSLegacyMountData.upk.entry",
+      "Length": 16838,
+      "Sha256": "CE9F6FA3F1A3AF000F5699E02A608A232A94BA1DD743D95CD83673FF5392CE66"
+    },
+    {
+      "Path": "patches/mount-avatars/MountAD_C_01.upk.entry",
+      "Length": 75135,
+      "Sha256": "03A358CEC211C127D144A5E267EB3C6CBAE4E98AA545C8D8467B8FB823C3BB01"
+    },
+    {
+      "Path": "patches/mount-icons/WSLegacyMountIcons.upk.entry",
+      "Length": 13236921,
+      "Sha256": "761C28C9CF2035A9C46037A29C38AB8FDDDA2EC3BC4B68F9FD9B812B424497B8"
+    },
+    {
+      "Path": "patches/privilege-text/MMOGame.int.entry",
+      "Length": 109426,
+      "Sha256": "356CAF70F0CEE9F301CD8CB27EC2623447B5DB756F3C625FF4B9E885276B249F"
+    },
+    {
+      "Path": "patches/privilege-card/UI_MonthlyCard.upk.entry",
+      "Length": 960606,
+      "Sha256": "015B4F16AC8DC11729275C0B96EDB6EA31B47E2159533962AA64C4A519BDBE37"
+    },
+    {
+      "Path": "patches/minimap-layout/UI_Journey.upk.entry",
+      "Length": 321856,
+      "Sha256": "2E2A1E8E19362163722B6B0AAD1E3FEB96630F87CC9221D0361286FAD714DD50"
+    },
+    {
+      "Path": "patches/minimap-layout/UI_Minimap.upk.entry",
+      "Length": 546666,
+      "Sha256": "D1A70CD94EBE5B6DF683A2A8ADB66F6B8CCFBA248A0E588F59DAEB09048EB432"
+    },
+    {
+      "Path": "patches/minimap-layout/UI_QuestTrace.upk.entry",
+      "Length": 1278430,
+      "Sha256": "D4FDEC2742CA4A0FE5C094E0DC17E2B58824ACEB4D44903C061C18B00497C7B3"
+    },
+    {
+      "Path": "patches/attribute-display/UI_CharactorWidget.upk.entry",
+      "Length": 3573429,
+      "Sha256": "28DFCA95FF06D1D9221577B1C2B7B2483BB98C6058A6F0BB61CC3BCBAF66890C"
+    },
+    {
+      "Path": "defaults/IP.ini",
+      "Length": 220,
+      "Sha256": "A4C7BE3E429203BC40507F0350FC655B75459125E3A00305A1A5B522DBCAE967"
+    },
+    {
+      "Path": "patches/cloth-native/Couture_Set.upk.entry",
+      "Length": 171628,
+      "Sha256": "0CA92FBBD01DB91A7A7A4A185F12F7526F1E7176B8CFD71828C33F1B7A75277C"
+    },
+    {
+      "Path": "patches/sunwear/ag_f_sunwear.upk.entry",
+      "Length": 1767506,
+      "Sha256": "B0CD683DDC86864B912975E7995E8644E15EAD15C8223ED805A75F340C76A0A8"
+    },
+    {
+      "Path": "patches/sunwear/ag_m_sunwear.upk.entry",
+      "Length": 1732440,
+      "Sha256": "94BC8EE19700C3E0BA941D2DC87CE817EF7C8870A69D97E17DD9755825194277"
+    },
+    {
+      "Path": "patches/sunwear/ar_f_sunwear.upk.entry",
+      "Length": 1293605,
+      "Sha256": "92A6E1BCE3FC8C15CCEB4FB4EB8C4D1FFF3D03908817ADE30A43FF290F3656F8"
+    },
+    {
+      "Path": "patches/sunwear/ar_m_sunwear.upk.entry",
+      "Length": 1356723,
+      "Sha256": "DF1A2ED75B9C35B85878B48D831C560D5AE6923E6255811606315D9ED221F0D2"
+    },
+    {
+      "Path": "patches/sunwear/ma_f_sunwear.upk.entry",
+      "Length": 1300807,
+      "Sha256": "B5B0E903F68E64B1EBA9CB4FE923FA8D97B67DE3352967CBD3C4C9C8118E083B"
+    },
+    {
+      "Path": "patches/sunwear/ma_m_sunwear.upk.entry",
+      "Length": 1371101,
+      "Sha256": "4C00E8EBC0D23F987AA1C5ECD7378E97E57772CEA4362F73F0E327DD4DCEA8F3"
+    },
+    {
+      "Path": "patches/sunwear/sp_f_sunwear.upk.entry",
+      "Length": 1291191,
+      "Sha256": "7F90A8C697EE9E42B1E7D5DAC39A9F1F254723A61C0A612F79E805998C3DADEC"
+    },
+    {
+      "Path": "patches/sunwear/sp_m_sunwear.upk.entry",
+      "Length": 1357146,
+      "Sha256": "1191F615C4A1435E51D07DD2167C43A6CEFC7C297107691975EAEB376A5D91B4"
+    },
+    {
+      "Path": "patches/sunwear/ta_f_sunwear.upk.entry",
+      "Length": 1297696,
+      "Sha256": "0E86E95A69CD6703EBF47BE8508470EE2848B05468C87AA847AFA5F80C840AA0"
+    },
+    {
+      "Path": "patches/sunwear/ta_m_sunwear.upk.entry",
+      "Length": 1367059,
+      "Sha256": "87707283A6183BE708933EF9303ACB24C7F1A9D56C5A54324E207134A655D291"
+    },
+    {
+      "Path": "patches/sunwear/wa_f_sunwear.upk.entry",
+      "Length": 1253439,
+      "Sha256": "E92F93E3A0AEF6F9B01704E5151346CFBDA824320E6E6CBA5042F6B5CAD186B5"
+    },
+    {
+      "Path": "patches/sunwear/wa_m_sunwear.upk.entry",
+      "Length": 1357416,
+      "Sha256": "A2AF2EF1135367B016107412BFEAECB31D8189B2044AC37BA731304D1770D8B5"
+    },
+    {
+      "Path": "patches/sunwear/ys_f_sunwear.upk.entry",
+      "Length": 1313385,
+      "Sha256": "86F35AFA31A5147EBE6C501B9F931428AA7A6C78E41A63199B539343D664A373"
+    },
+    {
+      "Path": "patches/sunwear/ys_m_sunwear.upk.entry",
+      "Length": 1366466,
+      "Sha256": "FDE334FF88C7F3AF11D3ED4E3E188B373640BA310ACE5CA2A546A599C57AB7FB"
+    },
+    {
+      "Path": "patches/sunwear/Sunwear_Set.upk.entry",
+      "Length": 171628,
+      "Sha256": "4B12E1501BC4D01222AD1ADEFD1E98A16F6ACE0D0114C0EC7AADCA1F0E945EFB"
+    },
+    {
+      "Path": "patches/seaside/ag_f_seaside.upk.entry",
+      "Length": 1767506,
+      "Sha256": "961A475155040F96180BB7576B0C1006E7FC85DCB6FC241DDA6B6DCFA5E9BC2D"
+    },
+    {
+      "Path": "patches/seaside/ag_m_seaside.upk.entry",
+      "Length": 1732440,
+      "Sha256": "EB29B14C19974A2FF64B3107948331B2379D061D2C8F9B9A2848334AF6E9FBDC"
+    },
+    {
+      "Path": "patches/seaside/ar_f_seaside.upk.entry",
+      "Length": 1293605,
+      "Sha256": "E156B05C4D758E1C40BA2E0D837A99499B9C4FB7C62858E2EB12D634EED83065"
+    },
+    {
+      "Path": "patches/seaside/ar_m_seaside.upk.entry",
+      "Length": 1356723,
+      "Sha256": "27BAE29976CADC1E8DA20850387700EF2E3001464916CA89B8DCAC296F28108A"
+    },
+    {
+      "Path": "patches/seaside/ma_f_seaside.upk.entry",
+      "Length": 1300807,
+      "Sha256": "AAE7246A14D5B7A085853700004A7048548D7B749CD406B1FF82914349377EC7"
+    },
+    {
+      "Path": "patches/seaside/ma_m_seaside.upk.entry",
+      "Length": 1371101,
+      "Sha256": "A8290CB28F406765164FA6FC1035F3DF7DAD900030E419FA35F843F6C6A8779A"
+    },
+    {
+      "Path": "patches/seaside/sp_f_seaside.upk.entry",
+      "Length": 1291191,
+      "Sha256": "D92965DCC7A46DBE5FDE2CB70445B827690C5F5B5F0503D74052240031AE4708"
+    },
+    {
+      "Path": "patches/seaside/sp_m_seaside.upk.entry",
+      "Length": 1357146,
+      "Sha256": "53A742969941A105964F9D137C7BFF30B5E4D7AC7DBEF55BF6064508105288A1"
+    },
+    {
+      "Path": "patches/seaside/seaside_set.upk.entry",
+      "Length": 171628,
+      "Sha256": "09ED057F54D0AED30203D0D635CB99D1A47002EB12F06CE40BD35399B3CC2CAA"
+    },
+    {
+      "Path": "patches/seaside/ta_f_seaside.upk.entry",
+      "Length": 1297696,
+      "Sha256": "5D2B5F9414D35FC54405720F6CA0F5F8B011322CD69B59A7AE076736F7D11B19"
+    },
+    {
+      "Path": "patches/seaside/ta_m_seaside.upk.entry",
+      "Length": 1367059,
+      "Sha256": "1E0ECCA3C5C27526C2102EF8BB9A37C604D3DE9A4088AD3F9762275CE4E7CCA5"
+    },
+    {
+      "Path": "patches/seaside/wa_f_seaside.upk.entry",
+      "Length": 1253439,
+      "Sha256": "D3D039EEE5348C2F40243B573AEF7EB14485D7D278B8CB8D6465ED88E31B1B9A"
+    },
+    {
+      "Path": "patches/seaside/wa_m_seaside.upk.entry",
+      "Length": 1357416,
+      "Sha256": "750C5CC8122DE6CFBDEB7356DC34EF1F4FDE36788FC8F995E49346D9F4F46A9C"
+    },
+    {
+      "Path": "patches/seaside/ys_f_seaside.upk.entry",
+      "Length": 1313385,
+      "Sha256": "8671D03CE205783D0405EB2599794751BD958D377CC283B476DA5670DD9CB890"
+    },
+    {
+      "Path": "patches/seaside/ys_m_seaside.upk.entry",
+      "Length": 1366466,
+      "Sha256": "775DAE015E7FBD37FF20C5F9A8FA9478F3525F0E9C0D42B35F3851D0A51B5880"
+    },
+    {
+      "Path": "patches/seaside/SummerEffect.upk.entry",
+      "Length": 3672189,
+      "Sha256": "00EAAB4D1E595FFF0C13C70A4A7326997B7848F5F83B62CADFA5A81C97F712D3"
+    },
+    {
+      "Path": "patches/seaside/mou_beachraft_01.upk.entry",
+      "Length": 843346,
+      "Sha256": "B212AC71646DD746397A684E0C101FBEE0B04DA38F195F74C8C7B5DB68FE0E5A"
+    },
+    {
+      "Path": "patches/warrior/ExplosionSword.upk.entry",
+      "Length": 62359,
+      "Sha256": "C0E03AEAF05980B671471CACCB884480C735D74043178733184CC4A317C88639"
+    },
+    {
+      "Path": "patches/native-skill/UI_SkillTree.upk.entry",
+      "Length": 3353848,
+      "Sha256": "1F6B545AE97DED46C09E800741463D9C806D06F3487A0D8A401A75DAFAAC46A4"
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+[
+  {
+    "path": "SwvenAdapter/Native/OwnedContainerSizes.h",
+    "sha256": "7a1d2d0d35b4c52a7b41c6882084d193d5f83756050b0eb9d024817c36c6af56"
+  },
+  {
+    "path": "SwvenAdapter/Native/OwnedSceneArrival.h",
+    "sha256": "626df5c71e73cf6aa021555b8e08b3f4b870a60bff260e38ccf40a9a33f075e2"
+  },
+  {
+    "path": "SwvenAdapter/Native/OwnedSceneBridge.h",
+    "sha256": "7b8eee24e9f6c933494f2089b3e5b1a9df8874c3b9bae43e70b05ffede5f2e36"
+  },
+  {
+    "path": "SwvenAdapter/Native/OwnedSceneEnvelope.h",
+    "sha256": "dd504f6e4bd26dcace5768d781ce8439b838f7e11e01e229a2536c71fdb7eb55"
+  },
+  {
+    "path": "SwvenAdapter/Native/SceneBoundaryProvider.h",
+    "sha256": "7c1b7e79597278462f6c88bd9fb78d45da5f450f19be33398b9cab07d0605a5a"
+  },
+  {
+    "path": "SwvenAdapter/Runtime/CanonicalSceneEnvelope.cs",
+    "sha256": "b6c4df73ee8b79d645e0d7ee46cf790d66c57ec506310f8ae4b04d8243347985"
+  },
+  {
+    "path": "SwvenAdapter/Runtime/OwnedLoginBridge.cs",
+    "sha256": "4c88be863564af9e3b445b99b6a0453aa32718a4b0d2f3396f9d488503252d34"
+  },
+  {
+    "path": "SwvenAdapter/Runtime/SwvenGameplayCodec.cs",
+    "sha256": "fabfe244c39dca3f79fb3bf3668c1b5076ac3ef3bacfabc97f67749808aa5ec5"
+  },
+  {
+    "path": "SwvenAdapter/Runtime/SwvenGameplayProfile.cs",
+    "sha256": "1718ff5c63fce62d9fc67fc57ea4cd4a2b987c48b1087003e6e9338dd3f7e691"
+  },
+  {
+    "path": "SwvenAdapter/Runtime/SwvenGameplayUpstreamProfile.cs",
+    "sha256": "6f50363274436e91ee7400274755f7dfa8bc1983be7bc145260897732b218396"
+  }
+]

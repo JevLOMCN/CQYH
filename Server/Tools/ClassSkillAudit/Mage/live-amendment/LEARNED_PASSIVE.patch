@@ -1,0 +1,12 @@
+--- runes-version/mage_skills.cpp
++++ live-amendment/mage_skills.cpp
+@@ -165,7 +165,8 @@
+     if(!Mage(owner) || !spell)return;
+     const int element=ElementRoot(spell->GetID());if(element<0)return;
+     CSpellSet* set=owner->GetSpellBook().GetSpellSet(2558);
+-    if(!set || set->GetLevel()<0 || set->GetEquipSlot()<qssPassiveBegin || set->GetEquipSlot()>=qssPassiveEnd)return;
++    // Actual WS2558 is learned-passive: no normal WS passive-slot binding exists.
++    if(!set || set->GetLevel()<0)return;
+     CSpell* passive=set->GetSpell();
+     if(!passive || passive->GetRuneSlot()<0 || passive->GetRuneSlot()>3)return;
+     const bool ordinary=OrdinaryElementRoute(passive->GetRuneSlot(),element);

@@ -1,0 +1,47 @@
+{
+  "success": false,
+  "rune": 0,
+  "gui_verified": false,
+  "owned_roles_only": true,
+  "lifetime_reconstructed": true,
+  "owner": 1250,
+  "observer": 1251,
+  "rank": {
+    "rune": 0,
+    "level": 0
+  },
+  "expected_reconstructed_seconds": 38,
+  "pet": 268511156,
+  "resources": {
+    "runes_before": 600,
+    "runes_after": 595,
+    "mp_before": 1003,
+    "mp_after": 953
+  },
+  "metadata": [
+    "4200b4270110b10900000328840300000200e2040000666361343832343336000000000000000000000000000000000000000000000000000000"
+  ],
+  "follow": {
+    "owner_start": [
+      32592,
+      3536
+    ],
+    "owner_end": [
+      32592,
+      3536
+    ],
+    "pet_start": [
+      32560,
+      3536
+    ],
+    "pet_end": [
+      32528,
+      3568
+    ]
+  },
+  "error": "Actual owner and Moon did not move",
+  "traceback": "Traceback (most recent call last):\n  File \"D:\\1.05\\1.05CQYH\\CQYH\\Server\\Tools\\ClassSkillAudit\\Taoist\\probe_moon.py\", line 34, in main\n    assert c.position!=owner_start and c.actors.get(pet)!=pet_start,'Actual owner and Moon did not move'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Actual owner and Moon did not move\n",
+  "errors": [
+    "Game returned error 9473"
+  ]
+}

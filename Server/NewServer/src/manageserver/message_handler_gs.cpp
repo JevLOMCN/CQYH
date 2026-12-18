@@ -1,5 +1,8 @@
+﻿#include "exchange/ws_exchange_local.h"
 #include "stdafx.h"
 #include "message_handler.h"
+#include "commerce/ws_gmm.h"
+#include "ws_commerce_message.h"
 
 #include <time.h>
 
@@ -1267,6 +1270,7 @@ void CMessageHandler::OnGSGuildViewStorage(PACKET_BUFFER* pPacketBuffer, UINT32 
     //LOG_PROCESS_ERROR_RET_CODE((poMsGuild->GetStorageRightByPosition(poMsGuildMember->GetPosition()) & (1 << pMsg->byStorageTag)) 
     //	|| (poMsGuild->GetStorageRightByPosition(poMsGuildMember->GetPosition()) & (1 << (pMsg->byStorageTag + 6))), errGuildNoRight);
 
+    LOG_PROCESS_ERROR_RET_CODE(pMsg->byStorageTag < GUILD_STORAGE_MAX_TAG_NUM && pMsg->byStorageTag < poMsGuild->GetLevel(), errGuildStorageTargetSlotError);
     nRetCode = CMessageHandler::GetInstance().DoClientGuildViewStorage(pOnlineRole->dwCliSessionID, poMsGuild, pMsg->byStorageTag);
     LOG_PROCESS_ERROR_RET_CODE(nRetCode, errGuildMsgError);
 
@@ -1823,6 +1827,45 @@ void CMessageHandler::OnGSGuildChangeRes(PACKET_BUFFER* pPacketBuffer, UINT32 dw
     CMsGuild* poGuild = NULL;
 
     G2M_GUILD_CHANGE_RES* pMsg = (G2M_GUILD_CHANGE_RES*)pPacketBuffer;
+    // Internal GS dialogue request. MS remains authoritative for all guild costs and limits.
+    if (pMsg->nReason == 876209)
+    {
+        auto* actor = COnlineRoleDataMgr::GetInstance().FindOnlineRoleByRoleID(pMsg->dwNpcID);
+        auto* guild = CMsGuildMgr::GetInstance().FindGuildByID(pMsg->dwGuildID);
+        if (!actor || !actor->pRoleData || !guild || actor->pRoleData->dwGuildID != pMsg->dwGuildID ||
+            guild->GetLeaderID() != pMsg->dwNpcID || pMsg->nResourceType != GUILD_ATTR_MONEY || pMsg->nCount!=250000) return;
+        if(!guild->SubMoney(250000,GUILD_CHEST_ACTIVITY)){
+            DoErrorNotify(actor->dwCliSessionID,errGuildFailed,0,0);return;
+        }
+        if(!CMailMgr::GetInstance().SendSystemMailWithSimpleAttach(actor->pRoleData,
+            reinterpret_cast<const char*>(u8"公会材料包"),reinterpret_cast<const char*>(u8"公会资金兑换，请查收。"),1500813,1)){
+            if(!guild->AddMoney(250000,GUILD_CHEST_ACTIVITY))CRI("Guild material refund failed guild=%u",pMsg->dwGuildID);
+            DoErrorNotify(actor->dwCliSessionID,errGuildFailed,0,0);
+        }
+        return;
+    }
+    if (pMsg->nReason == 876399 && pMsg->nResourceType == 2)
+    {
+        auto* guild=CMsGuildMgr::GetInstance().FindGuildByID(pMsg->dwGuildID);
+        if(guild && pMsg->nCount>0 && guild->GetVariable(108)==pMsg->nCount)
+            guild->SetVariable(234,pMsg->nCount);
+        return;
+    }
+    if (pMsg->nReason == 876300 && pMsg->nResourceType == 2)
+    {
+        auto* actor=COnlineRoleDataMgr::GetInstance().FindOnlineRoleByRoleID(pMsg->dwNpcID);
+        if(actor && actor->pRoleData && actor->pRoleData->dwGuildID==pMsg->dwGuildID && pMsg->nCount>0)
+            OpenGuildActivity(2,actor,pMsg->nChangeType==2,pMsg->nCount);
+        return;
+    }
+    if (pMsg->nReason == 870803 && (pMsg->nResourceType == 3 || pMsg->nResourceType == 4))
+    {
+        auto* actor = COnlineRoleDataMgr::GetInstance().FindOnlineRoleByRoleID(pMsg->dwNpcID);
+        if (actor && actor->pRoleData && actor->pRoleData->dwGuildID == pMsg->dwGuildID && pMsg->nCount > 0)
+            OpenGuildActivity(pMsg->nResourceType, actor, pMsg->nChangeType == 2, pMsg->nCount);
+        return;
+    }
+
 
     poScript = CScriptMgr::GetInstance().FindScript(GUILD_SCRIPT_NAME);
     LOG_PROCESS_ERROR(poScript);
@@ -2303,7 +2346,7 @@ void CMessageHandler::OnGSErectStatue(PACKET_BUFFER* pPacketBuffer, UINT32 dwSiz
     LOG_PROCESS_ERROR(pRoleData);
 
     CServerVar::GetInstance().SetVariable(pRoleData->byGroup, svtSabacWinner0, pMsg->dwRoleID);
-    nVarValue = (pMsg->byFaceType << 24) | (pMsg->byHairType << 16) | (pMsg->byHairColor) | pMsg->bySkinColor;
+    nVarValue = static_cast<INT32>((UINT32(pMsg->byFaceType) << 24) | (UINT32(pMsg->byHairType) << 16) | (UINT32(pMsg->byHairColor) << 8) | pMsg->bySkinColor);
     CServerVar::GetInstance().SetVariable(pRoleData->byGroup, svtSabacWinner1, nVarValue);
     nVarValue = (pMsg->byTitleID << 24) | (pMsg->byRefineFx << 16);
     CServerVar::GetInstance().SetVariable(pRoleData->byGroup, svtSabacWinner2, nVarValue);
@@ -3055,6 +3098,7 @@ void CMessageHandler::OnGSAuctionSell(PACKET_BUFFER* pPacketBuffer, UINT32 dwSiz
         if (nRetCode != errSuccess)
         {
             CMailMgr::GetInstance().SendSystemMailWithBufferAttach(role, "Auction System Error", "", pMsg->acItem, itemlen);
+            if (WsGmmContract::IsChannel(pMsg->byOpen)) CMailMgr::GetInstance().SendSystemMailWithSimpleAttach(role,"GMM listing fee refund","Listing failed; the original item and listing fee have been returned.",MONEYTYPE_02,WsGmmContract::ListingGoldFee*(pMsg->byTimeType+1));
 
             if (pOnlineRole)
                 DoErrorNotify(pOnlineRole->dwCliSessionID, nRetCode, 0, 0);
@@ -3074,6 +3118,8 @@ void CMessageHandler::OnGSAuctionBuy(PACKET_BUFFER* pPacketBuffer, UINT32 dwSize
 {
     // Reaching this point means the debit succeeded
     G2M_AUCTION_BUY* pMsg = (G2M_AUCTION_BUY*)pPacketBuffer;
+
+    if (WsGmm::CompletePurchase(pMsg->dwRoleID,pMsg->dwAuctionID,pMsg->nResult,pMsg->llPrice)) return;
 
     MS_ROLE_DATA* role = CRoleDataMgr::GetInstance().FindRole(pMsg->dwRoleID);
     MS_ONLINE_ROLE_DATA* pOnlineRole = COnlineRoleDataMgr::GetInstance().FindOnlineRoleByRoleID(pMsg->dwRoleID);
@@ -3164,12 +3210,17 @@ void CMessageHandler::OnGSExchangeAddOrder(PACKET_BUFFER* pPacketBuffer, UINT32 
 
     if (pMsg->nResult == errSuccess)
     {
-        INT32 nRetCode = CExchangeMgr::GetInstance().AddOrder(role, pMsg->byOrderType, pMsg->nCountOrder, pMsg->nPriceOrder, NULL);
+        INT32 nRetCode = CExchangeMgr::GetInstance().AddOrder(role, pMsg->byOrderType, pMsg->nCountOrder, pMsg->nPriceOrder, g_ServerConfig.MS.bOABillingEnable ? nullptr : WsExchange::LocalBilling);
         LOG_CHECK_ERROR(nRetCode == errSuccess);
 
         if (nRetCode != errSuccess)
         {
-            CMailMgr::GetInstance().SendSystemMailWithSimpleAttach(role, "Exchange System Error", "", pMsg->nItemIDRequire, pMsg->nItemCountRequire);
+            // Do not refund a COMMIT whose outcome is unknown; reload the
+            // durable order state before any further economic operation.
+            if (CExchangeMgr::GetInstance().LocalReady()) {
+                CMailMgr::GetInstance().SendSystemMailWithSimpleAttach(role, "金币交易行上架退还", "订单创建失败，退还托管本金。", pMsg->nItemIDRequire, pMsg->nItemCountRequire);
+                CMailMgr::GetInstance().SendSystemMailWithSimpleAttach(role, "金币交易行手续费退还", "订单创建失败，退还100金币手续费。", MONEYTYPE_02, EXCHANGE_FEE);
+            }
 
             if (pOnlineRole)
                 DoErrorNotify(pOnlineRole->dwCliSessionID, nRetCode, 0, 0);

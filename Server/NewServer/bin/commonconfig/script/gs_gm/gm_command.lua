@@ -1,4 +1,4 @@
-﻿Include("script/include/command_table.lua");
+Include("script/include/command_table.lua");
 
 MAX_ECHO_COUNT = 20
 
@@ -333,41 +333,65 @@ command_cache = {};
 --	return false;
 --end
 
-function OnNewGMCommand(command)
-	local fstr = command;
-	
-	echo(fstr);
-	if command_cache[fstr] then
-		local f = command_cache[fstr];
-		echo(command);
-		f();
-		return true;
-	else
-		local f, msg = loadstring(fstr);
-		if f then
-			echo(command);
-			command_cache[fstr] = f;
-			f();
-			return true;
-		elseif msg then
-			echo('错误的GM指令 '..msg);
+function GiveAllSkill()
+		local class = TargetRole:GetClass();
+		-- Explicit player skills only; numeric ranges also contain hidden child spells.
+		local skills = {
+			[clsWarrior]={1031,1032,1033,1034,1035,1036,1037,1038,1049,1050},
+			[clsMage]={2531,2532,2533,2534,2535,2536,2537,2538,2539,2540,2541,2544,2545,2546,2547,2549,2550,2557,2558,2559},
+			[clsTaoist]={3001,3002,3003,3004,3005,3006,3007,3008,3009,3010,3011,3012,3014,3015,3018,3024,3025,3027},
+			[clsRogue]={1531,1532,1533,1534,1535,1536,1537,1538,1539,1541,1542,1545,1546,1547,1548},
+			[clsArcher]={2041,2042,2043,2044,2045,2046,2048,2049,2050,2051,2052,2056,2057,2058},
+			[clsSpear]={1201,1202,1203,1204,1205,1206,1207,1208,1209,1210,1211,1212,1213,1214,1218},
+			[clsSorcerer]={3200,3201,3202,3203,3204,3205,3206,3207,3208,3209,3210,3211,3212,3213,3214,3215,3216}
+		};
+		local list = skills[class];
+		if not list then return false end
+		local count = 0;
+		for _, id in ipairs(list) do
+			local result = TargetRole:GmLearnSpell(id, 0);
+			if result == errSuccess then count = count + 1 end
 		end
-	end
+		echo('已学习技能: '..count);
+		return true;
+end
 
-	return false;
+function OnNewGMCommand(command)
+    if type(command) ~= "string" then
+        echo("错误的GM指令：指令必须是文本");
+        return false;
+    end
+    local f = command_cache[command];
+    if not f then
+        local message;
+        f, message = loadstring(command);
+        if not f then
+            echo("错误的GM指令："..tostring(message));
+            return false;
+        end
+        command_cache[command] = f;
+    end
+    local ok, result = pcall(f);
+    if not ok then
+        echo("GM指令执行失败，请检查参数："..tostring(result));
+        return false;
+    end
+    return result ~= false;
 end
 
 function OnRunScript(command)
-	local f, msg = loadstring(command);
-	if f then
-		print(command);--echo(command);
-		command_cache[command] = f;
-		f();
-		return true;
-	elseif msg then
-		print('error script '..msg);
-	end
-	return false;
+    if type(command) ~= "string" then return false end
+    local f, message = loadstring(command);
+    if not f then
+        print("脚本语法错误："..tostring(message));
+        return false;
+    end
+    local ok, result = pcall(f);
+    if not ok then
+        print("脚本执行失败："..tostring(result));
+        return false;
+    end
+    return result ~= false;
 end
 
 --- register help strings

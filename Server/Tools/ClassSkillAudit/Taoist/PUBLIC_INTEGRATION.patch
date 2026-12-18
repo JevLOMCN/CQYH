@@ -1,0 +1,28 @@
+--- a/Server/NewServer/src/gameworld/CMakeLists.txt
++++ b/Server/NewServer/src/gameworld/CMakeLists.txt
+@@ -91,6 +91,7 @@
+     object/rogue_strengthen.cpp
+     object/spear_skills.cpp
+     object/warrior_skills.cpp
++    object/taoist_skills.cpp
+     object/sorcerer_clone.cpp
+     object/sorcerer_auto_skill.cpp
+     object/level_skills.cpp
+--- a/Server/NewServer/src/gameworld/attribute/char_modifier.cpp
++++ b/Server/NewServer/src/gameworld/attribute/char_modifier.cpp
+@@ -30,6 +30,7 @@
+ #include "rogue_strengthen.h"
+ #include "spear_skills.h"
+ #include "warrior_skills.h"
++#include "taoist_skills.h"
+ 
+ #if defined(WIN32) | defined(WIN64)
+ #pragma warning(disable:4102)
+@@ -9890,6 +9891,7 @@
+     CCharacter* caster = static_cast<CCharacter*>(object);
+     if (rollback || !caster || caster->IsDead()) return mrcFalse;
+     if (family==1042 || family==1043 || family==1046 || family==1047 || family==1049 || family==1050 || family==1051)return cqyh::warrior::OnCast(caster,family,phase);
++    if (family == 3019)return cqyh::taoist::OnCast(caster,family,phase);
+     if (family == 1541) return cqyh::rogue_dart::OnCast(caster,phase != 0);
+     if (family == 1538) return cqyh::rogue_cold::OnCast(caster,phase != 0);
+     if (family == 1537) return cqyh::rogue_blink::Pulse(caster);

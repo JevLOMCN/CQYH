@@ -1,0 +1,16 @@
+{
+  "installed": false,
+  "requires_freeze_release": true,
+  "source_hashes": {
+    "Server/NewServer/src/gameworld/CMakeLists.txt": "abc85b7c6a8c3548fe3b2e6a1625fb5f6385017b926cd57453f97aecbc18f811",
+    "Server/NewServer/src/gameworld/attribute/char_modifier.cpp": "9ef021470c95f06e710b7fdf58b3f7c5a5d3953ff49db212da4235e739f7238a",
+    "Server/NewServer/src/gameworld/ai/bt_action.cpp": "cb2a4d06581eb3779c1869682c61de78ef3c53d1aa2d538c2422a8ab926e86cc",
+    "Server/NewServer/src/gameworld/spell/spell_instance.cpp": "38154964cc6aa6855e9ff85c2a7e3c0ddd455f31ab254297fe249c844966c3a6",
+    "Server/NewServer/src/gameworld/spell/spell_bullet.cpp": "bb538bcad21d8017c89ddcce07c286e006c387abd6905698ba6aadb34093beb8",
+    "Server/NewServer/src/gameworld/object/char_spell.cpp": "f83d6c3707431629ef5ddb2e43287650e9ceeb4177791ddb920783a1ace1be92",
+    "Server/NewServer/src/gameworld/object/missile.cpp": "9b58b5b1bedd1dd29466257f770effb9d3ab004954cf9fe43393185f3258568d"
+  },
+  "review_only": true,
+  "requires_module_replacement": "lifecycle-version/mage_skills.h/.cpp",
+  "note": "Full replacement review patch against current shared source; includes frozen base hooks and new field lifetimes. Not to be blindly combined with older PUBLIC_INTEGRATION.patch."
+}

@@ -2,6 +2,7 @@ Include("script/stringtable/stringtable.lh");
 LoadPackage("chat_def.pkg");
 LoadPackage("role.pkg");
 LoadPackage("item_bag.pkg");
+LoadPackage("error_def.pkg");
 LoadPackage('gameworld.pkg');
 Include("script/newai/sub_tree/sub_tree.lh");
 
@@ -24,61 +25,32 @@ function GetCount_MoChongKu(owner)
 end
 
 -- Check whether the player meets the entry requirements
+local ENTRY_GOLD = 500000
 function CheckEnterCondition(owner)
-	local role = g_oGameWorld:FindValidRole(get_ctx_role_id());
-	
-	-- Get the entry count
-	local enter_count = role:GetVariable(1022);
-	
-	-- Get the gold amount
-	local moneyret = role:GetItemBag():GetMoney(1);
-	
-	-- Require fewer than one entry (once per day) and more than 100,000 gold
-	if (enter_count < 1) and (moneyret >= 100000) then
-		return brvSuccess;
-	end
-	
-	-- Custom date check; can only check once
-	--[[
-	-- Get the last entry time
-	local dwVarValue = role:GetVariable(232);
-	local dwOldDay = (dwVarValue + g_oGameWorld:GetTimeZone()) / 86400;
-	local dwToday = (g_oGameWorld:GetGameTime() + g_oGameWorld:GetTimeZone()) / 86400;
-	
-	-- Convert float to int
-	local dwOldDayInt = math.floor(dwOldDay)
-	local dwTodayInt = math.floor(dwToday)
-	
-	-- Get the gold amount
-	local moneyret = role:GetItemBag():GetMoney(1);
-	
-	-- Check the last entry date
-	if (dwOldDayInt < dwTodayInt) and (moneyret >= 100000) then
-		return brvSuccess;
-	else
-		return brvFail;
-	end
-	]]--
-	
-	return brvFail;
+ local role = g_oGameWorld:FindValidRole(get_ctx_role_id());
+ if role == nil then return brvFail; end
+ if GetCount_MoChongKu(owner) >= 1 then return brvFail; end
+ if role:GetItemBag():GetMoney(1) < ENTRY_GOLD then return brvFail; end
+ return brvSuccess;
 end
 
--- Deduct the required materials
 function SubItem(owner)
-	local role = g_oGameWorld:FindValidRole(get_ctx_role_id());
-	
-	local moneyret = role:GetItemBag():GetMoney(1);
-	if moneyret >= 100000 then
-		role:GetItemBag():SubMoney(1, 100000, MONEYLOG_TELEPORT_PLATFORM, 0);
-		return brvSuccess;
-	else
-		return brvFail; 
-	end
-	
-	return brvFail;
+ local role = g_oGameWorld:FindValidRole(get_ctx_role_id());
+ if role == nil then return brvFail; end
+ if role:GetItemBag():GetMoney(1) < ENTRY_GOLD then return brvFail; end
+ if role:GetItemBag():SubMoney(1, ENTRY_GOLD, MONEYLOG_TELEPORT_PLATFORM, 0) ~= errSuccess then return brvFail; end
+ return brvSuccess;
+end
+function EntryFailure(owner)
+ local role = g_oGameWorld:FindValidRole(get_ctx_role_id());
+ if role == nil then return brvFail; end
+ local message = "进入条件不足，无法进入魔虫窟。";
+ if role:GetItemBag():GetMoney(1) < ENTRY_GOLD then message = "金币不足，进入魔虫窟需要50万金币。";
+ elseif GetCount_MoChongKu(owner) >= 1 then message = "今日进入次数已用完，魔虫窟每天可进入一次。"; end
+ role:Say(role:GetObjID(), cltNormal, message);
+ return brvSuccess;
 end
 
--- Increment the Demon Insect Cave entry count
 function IncCount_MoChongKu(owner)
 	local role = g_oGameWorld:FindValidRole(get_ctx_role_id());
 	

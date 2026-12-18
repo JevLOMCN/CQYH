@@ -1,0 +1,131 @@
+{
+  "spell_id": 3005,
+  "rune_slot": 5,
+  "conclusion": {
+    "is_real_acquirable_branch": false,
+    "should_open_or_implement": false,
+    "reasons": [
+      "reference C# skill files only cover runes 0-4; no 3005-5 file",
+      "native/client template RuneSlotID=5 exists but Index is mislabeled as rune1.3005_1",
+      "MDF graph for rune 5 is empty",
+      "variable descriptions for rune 5 are empty (review_only)",
+      "rune.txt has no SpellID=3005 RuneSlot=5 row; no weight/world drop path",
+      "existing live evidence only covers base 3005, not rune5"
+    ],
+    "flags": {
+      "no_rune_table_slot5": true,
+      "empty_mdf_graph": true,
+      "empty_descriptions": true,
+      "no_reference_rune5": true
+    }
+  },
+  "evidence": {
+    "client_variants_rune5": [
+      {
+        "Index": "3005_SoulFlameRune.rune1.3005_1",
+        "RuneSlotID": "5",
+        "AbilityName": "[符阵印]<森罗万象>",
+        "AbilityDescribe": "[符阵印]<森罗万象>",
+        "Description": "[符阵印]<森罗万象>",
+        "RequireLevel": "0"
+      }
+    ],
+    "native_templates_rune5": [
+      {
+        "Index": "3005_SoulFlameRune.rune1.3005_1",
+        "RuneSlotID": "5",
+        "OnPrepare": "0",
+        "OnCast": "0",
+        "OnExCast1": "0",
+        "OnExCast2": "0",
+        "Description": "[Talisman Array Seal] <All Things in Creation>",
+        "EffectDesc": ""
+      }
+    ],
+    "mdf_graph_rune5": {},
+    "reference_files": [
+      "D:\\TLCY\\天龙传永\\游戏数据\\Database\\System\\技能数据\\技能数据\\3005-0-道士-灵魂火符-0-无铭文-主体技能.txt",
+      "D:\\TLCY\\天龙传永\\游戏数据\\Database\\System\\技能数据\\技能数据\\3005-1-道士-灵魂火符-1-符阵印-主体技能.txt",
+      "D:\\TLCY\\天龙传永\\游戏数据\\Database\\System\\技能数据\\技能数据\\3005-2-道士-灵魂火符-2-灵控印-主体技能-1.txt",
+      "D:\\TLCY\\天龙传永\\游戏数据\\Database\\System\\技能数据\\技能数据\\3005-2-道士-灵魂火符-2-灵控印-主体技能-2.txt",
+      "D:\\TLCY\\天龙传永\\游戏数据\\Database\\System\\技能数据\\技能数据\\3005-3-道士-灵魂火符-3-火蛇印-主体技能.txt",
+      "D:\\TLCY\\天龙传永\\游戏数据\\Database\\System\\技能数据\\技能数据\\3005-4-道士-灵魂火符-4-弹射印-主体技能.txt"
+    ],
+    "reference_has_rune5_file": false,
+    "empty_variants_entry": {
+      "id": 3005,
+      "rune": 5,
+      "native_type": "1",
+      "ws_type": "1",
+      "variable_rows": 4,
+      "descriptions": [
+        {
+          "Level": "0",
+          "DetailDescription": "",
+          "RuneDescription": ""
+        }
+      ],
+      "review_only": true
+    },
+    "rune_table_3005": [
+      {
+        "RuneID": "30051",
+        "RuneSlot": "1",
+        "Weight": "1000",
+        "WorldWeight": "5",
+        "RuneName": "Talisman Array Seal",
+        "Class": "clsTaoist",
+        "IsRare": "1"
+      },
+      {
+        "RuneID": "30052",
+        "RuneSlot": "2",
+        "Weight": "32900",
+        "WorldWeight": "2100",
+        "RuneName": "Spirit Control Seal",
+        "Class": "clsTaoist",
+        "IsRare": "0"
+      },
+      {
+        "RuneID": "30053",
+        "RuneSlot": "3",
+        "Weight": "32900",
+        "WorldWeight": "0",
+        "RuneName": "Fire Snake Seal",
+        "Class": "clsTaoist",
+        "IsRare": "0"
+      },
+      {
+        "RuneID": "30054",
+        "RuneSlot": "4",
+        "Weight": "32900",
+        "WorldWeight": "0",
+        "RuneName": "Ricochet Seal",
+        "Class": "clsTaoist",
+        "IsRare": "0"
+      }
+    ],
+    "rune_table_has_slot5": false,
+    "spell_var_header": [
+      "��I\u0000D\u0000",
+      "\u0000R\u0000u\u0000n\u0000e\u0000S\u0000l\u0000o\u0000t\u0000I\u0000D\u0000",
+      "\u0000L\u0000e\u0000v\u0000e\u0000l\u0000",
+      "\u0000V\u0000a\u0000r\u0000i\u0000a\u0000b\u0000l\u0000e\u00001\u0000",
+      "\u0000V\u0000a\u0000l\u0000u\u0000e\u00001\u0000",
+      "\u0000V\u0000a\u0000r\u0000i\u0000a\u0000b\u0000l\u0000e\u00002\u0000",
+      "\u0000V\u0000a\u0000l\u0000u\u0000e\u00002\u0000",
+      "\u0000V\u0000a\u0000r\u0000i\u0000a\u0000b\u0000l\u0000e\u00003\u0000",
+      "\u0000V\u0000a\u0000l\u0000u\u0000e\u00003\u0000",
+      "\u0000V\u0000a\u0000r\u0000i\u0000a\u0000b\u0000l\u0000e\u00004\u0000",
+      "\u0000V\u0000a\u0000l\u0000u\u0000e\u00004\u0000",
+      "\u0000V\u0000a\u0000r\u0000i\u0000a\u0000b\u0000l\u0000e\u00005\u0000"
+    ],
+    "spell_var_3005_by_rune": {},
+    "spell_var_rune5_rows": [],
+    "spell_var_has_rune5": false,
+    "live_files": [
+      "live-3005-base-2.json",
+      "live-3005-base.json"
+    ]
+  }
+}

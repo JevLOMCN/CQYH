@@ -1,0 +1,3 @@
+Enabled	ShenfuTaoRate	YaoyueHealRate	YaoyueAttackRate	YaoyueDurationMs
+Server	Server	Server	Server	Server
+1	1000	500	500	5000

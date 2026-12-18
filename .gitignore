@@ -63,3 +63,48 @@ Client/client/UE3/MMOGame/Config/MMOSystemSettingsHD.ini
 Client/client/UE3/MMOGame/Config/MMOUIHD.ini
 Client/client/UE3/MMOGame/Config/MMOEditorUserSettings.ini
 /Client/client/UE3/Development/Tools/UnrealSwarm/AgentInterface/bin/Debug
+Server/NewServer/bin
+# Test sources and fixtures belong in version control; only generated output is ignored.
+Server/NewServer/test/build/
+Server/NewServer/test/**/CMakeFiles/
+Server/NewServer/test/**/Debug/
+Server/NewServer/test/**/Release/
+Server/NewServer/test/**/RelWithDebInfo/
+Server/NewServer/test/**/MinSizeRel/
+Server/NewServer/test/**/CMakeCache.txt
+Server/NewServer/test/**/*.exe
+Server/NewServer/test/**/*.obj
+Server/NewServer/test/**/*.pdb
+Server/NewServer/test/**/*.ilk
+Server/NewServer/test/**/*.idb
+Server/NewServer/test/**/*.pch
+Server/NewServer/test/**/*.lib
+Server/NewServer/test/**/*.exp
+Server/NewServer/test/**/*.tlog/
+Client Assets
+Client Assets.7z
+Client
+# Keep only the player launcher source additions visible inside the ignored client tree.
+!/Client/
+/Client/*
+!/Client/Patches/
+/Client/Patches/*
+!/Client/Patches/WS-20261214-SevenLauncher/
+/Client/Patches/WS-20261214-SevenLauncher/*
+!/Client/Patches/WS-20261214-SevenLauncher/component-source/
+/Client/Patches/WS-20261214-SevenLauncher/component-source/*
+!/Client/Patches/WS-20261214-SevenLauncher/component-source/Runtime/
+/Client/Patches/WS-20261214-SevenLauncher/component-source/Runtime/*
+!/Client/Patches/WS-20261214-SevenLauncher/login-dotnet8/
+/Client/Patches/WS-20261214-SevenLauncher/login-dotnet8/*
+!/Client/Patches/WS-20261214-SevenLauncher/login-dotnet8/Wushuang.Launcher.Core/
+/Client/Patches/WS-20261214-SevenLauncher/login-dotnet8/Wushuang.Launcher.Core/*
+!/Client/Patches/WS-20261214-SevenLauncher/login-dotnet8/Wushuang.Launcher.Core/src/
+/Client/Patches/WS-20261214-SevenLauncher/login-dotnet8/Wushuang.Launcher.Core/src/*
+!/Client/Patches/WS-20261214-SevenLauncher/New-ShippingUpdate.ps1
+!/Client/Patches/WS-20261214-SevenLauncher/component-source/Runtime/*.cs
+!/Client/Patches/WS-20261214-SevenLauncher/login-dotnet8/Wushuang.Launcher.Core/src/ShippingApproval.cs
+
+# Python generated cache, not source or release artifacts
+__pycache__/
+*.py[cod]

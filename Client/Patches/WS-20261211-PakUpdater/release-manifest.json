@@ -1,0 +1,87 @@
+{
+  "version": "v9-pak-update",
+  "listUrl": "http://127.0.0.1:8080/http/list.txt",
+  "files": [
+    {
+      "path": "list.txt",
+      "length": 1359,
+      "sha256": "2F67DA0DC5098902EA6E323FCA03062B36948B2489357E3744DE4AE8C022BAF4"
+    },
+    {
+      "path": "PAK单文件更新说明.md",
+      "length": 6782,
+      "sha256": "5A9B759D052F4735EABF44DB8F35B8209C0EF78C9FFFC0D60307B39BE5C2E1B6"
+    },
+    {
+      "path": "客户文件/JinlinLauncher.exe",
+      "length": 225727873,
+      "sha256": "5C5C7A6331B578F3C9CEBEAF2089D49FA718A0E2D17D2B03065810B8A9818110"
+    },
+    {
+      "path": "开发资料/README.md",
+      "length": 718,
+      "sha256": "8A5C0B5C2C9C5B5469E6599F17C26150B9F842E5B40D4935BB3E3EE3D95A4E1E"
+    },
+    {
+      "path": "开发资料/source-sha256.json",
+      "length": 1523,
+      "sha256": "13761848EAB3CD8A1FA858600914420A5F628077EC90B55743E6958D31C58D02"
+    },
+    {
+      "path": "开发资料/source.patch",
+      "length": 27746,
+      "sha256": "608F24534E76AB29996EE0204BC46D43A20EE0F28C667AA486CFE80DD4670248"
+    },
+    {
+      "path": "开发资料/StormLib.dll",
+      "length": 482816,
+      "sha256": "3A8931532EF859CAB446A83D782F4003FC1A9691D295A70A648FFD235E3D4DB8"
+    },
+    {
+      "path": "样例补丁/item.txt",
+      "length": 3639982,
+      "sha256": "B10B18C74B593D2BF475A5385186803FD0AEE4AB6C70DC255CE7BCBD0BEA8756"
+    },
+    {
+      "path": "验收记录/build-launcher.log",
+      "length": 519,
+      "sha256": "DEA9A652A4760C42ABE10F3E1C53B9D1FBB31A011D0F651F06771B9FBF74DFD9"
+    },
+    {
+      "path": "验收记录/build-runtime.log",
+      "length": 241,
+      "sha256": "E5854E561B32A1D2C68FAC4FA0940C0D718AF16C373D06D733B3FA8575832388"
+    },
+    {
+      "path": "验收记录/deployment.json",
+      "length": 254,
+      "sha256": "9444FC324F6A5E52DC787B348DDD9180FFE1752DF58798379B591EB22A9DD3CE"
+    },
+    {
+      "path": "验收记录/final-checks.json",
+      "length": 415,
+      "sha256": "224C2FBDCF23FFC98D9C02839725546B911DD339846A1D9BDEBE86D6DA9E8488"
+    },
+    {
+      "path": "验收记录/list-sample.json",
+      "length": 364,
+      "sha256": "F6AC036255377302BFD667E0AF44B979192528E21E5558438D5ACD54967FBA33"
+    },
+    {
+      "path": "验收记录/test-results.json",
+      "length": 18612,
+      "sha256": "07227CFA0884B1EB3577CA296399E7ED0A5FEE210117B4DE681CD39129E84573"
+    },
+    {
+      "path": "开发资料/发布入口/Publish-CppLocal.ps1",
+      "length": 2773,
+      "sha256": "C5D1399E4F43E69E6F97127EFA28F956379E8F495E56AE451C63BF4E13548A09"
+    },
+    {
+      "path": "开发资料/发布入口/publish.cmd",
+      "length": 192,
+      "sha256": "561F89A1C3A5DB372F28D16EC9C175EC9F5863CB9298595A0E6C3AB69E128279"
+    }
+  ],
+  "remoteTouched": false
+}

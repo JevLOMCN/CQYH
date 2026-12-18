@@ -13,6 +13,9 @@ CGamble::CGamble()
 
 void CGamble::Clear()
 {
+    memset(dwValue, 0, sizeof(dwValue));
+    memset(dwTotalValue, 0, sizeof(dwTotalValue));
+    memset(nNextID, 0, sizeof(nNextID));
 }
 
 void CGamble::SetOwner(CRole* role)

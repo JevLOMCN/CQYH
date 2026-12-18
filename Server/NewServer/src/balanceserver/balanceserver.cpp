@@ -304,19 +304,26 @@ BOOL _UnInitServer(void)
 INT32 main(INT32 argc, TCHAR** argv) 
 { 
 	INT32 nRetCode = 0;
+    BOOL background = FALSE;
+    BOOL foreground = FALSE;
+    for (INT32 index = 1; index < argc; ++index)
+    {
+        if (strcmp(argv[index], "--background") == 0) background = TRUE;
+        if (strcmp(argv[index], "--foreground") == 0) foreground = TRUE;
+    }
 
 #if defined(WIN32)
     nRetCode = StartDumpThread(NULL, FALSE, "log");
     PROCESS_ERROR(nRetCode);
 
-	SetWindowPos(GetConsoleWindow(), HWND_TOP, 100, 0, 0, 0, SWP_NOSIZE);
+	if (!background) SetWindowPos(GetConsoleWindow(), HWND_TOP, 100, 0, 0, 0, SWP_NOSIZE);
 #endif // WIN32
 
 	nRetCode = g_OpenPakFolder(DEFAULT_PAK_PATH);
 	if (nRetCode)
 		INF("open pak folder %s successfully", DEFAULT_PAK_PATH);
 	else
-		INF("cannot open pak folder %s", DEFAULT_PAK_PATH);
+		INF("optional pak folder %s unavailable; using loose runtime files", DEFAULT_PAK_PATH);
 
     nRetCode = ProcessOption(argc, argv);
     LOG_PROCESS_ERROR(nRetCode);
@@ -333,7 +340,7 @@ INT32 main(INT32 argc, TCHAR** argv)
 	LOG_PROCESS_ERROR(nRetCode);
 
 #if (defined(WIN32) || defined(WIN64))
-    ShowWindow(GetConsoleWindow(), SW_MINIMIZE);
+    if (!background) ShowWindow(GetConsoleWindow(), foreground ? SW_SHOWNORMAL : SW_MINIMIZE);
     {
         char szTitle[MAX_PATH];
         snprintf(szTitle, MAX_PATH, "Balance Server, ver %d.%d.%d", MAJOR_VERSION, MINOR_VERSION, BUILD_NUMBER);

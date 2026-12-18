@@ -1,0 +1,68 @@
+{
+  "input_sha256": {
+    "spell.txt": "3b2478751e97494ccbb306791927dee54cca480705a4a7525fcce63e03708abd",
+    "spell_var.txt": "7a84dd23d1eb70cf385d2b9f0afe7886da1c5817b6402be754daf326457e6114",
+    "spell_progress.txt": "c8ca7dd175bac593ff8f1ed78c57e4ddb78304f849782439301ce3ca09e289a8"
+  },
+  "client_sha256": {
+    "spell.txt": "372e7b6e70eb8ad3ac94a9f9ec7d39bdaa52d690f4cd9b50d326643cab5a565c",
+    "spell_var.txt": "9d3a3a2be53baf3d7807dc021a7efc6faea955688c6dfb3255fe3148017fb065",
+    "spell_progress.txt": "de78eb31e0fdb206b3ed914b0cde41df501d4e82a123953e8c9340152cf7d227"
+  },
+  "restored_root": 3108,
+  "parent": 3008,
+  "class_mask": 16,
+  "progression": [
+    {
+      "SpellID": "3108",
+      "RuneSlot": "0",
+      "Level": "0",
+      "ConsumePts": "1",
+      "RequireLevel": "45",
+      "RequireItem": "1",
+      "RequireItemCount": "1",
+      "Pow": "40",
+      "ConsumeType": "0"
+    },
+    {
+      "SpellID": "3108",
+      "RuneSlot": "0",
+      "Level": "1",
+      "ConsumePts": "1",
+      "RequireLevel": "45",
+      "RequireItem": "1",
+      "RequireItemCount": "1",
+      "Pow": "40",
+      "ConsumeType": "0"
+    },
+    {
+      "SpellID": "3108",
+      "RuneSlot": "0",
+      "Level": "2",
+      "ConsumePts": "1",
+      "RequireLevel": "45",
+      "RequireItem": "1",
+      "RequireItemCount": "1",
+      "Pow": "60",
+      "ConsumeType": "0"
+    },
+    {
+      "SpellID": "3108",
+      "RuneSlot": "0",
+      "Level": "3",
+      "ConsumePts": "1",
+      "RequireLevel": "45",
+      "RequireItem": "1",
+      "RequireItemCount": "1",
+      "Pow": "80",
+      "ConsumeType": "0"
+    }
+  ],
+  "removed_foreign_graph": {
+    "SpellCommonAttribute.OnEquip": "27252"
+  },
+  "deployment_ready": false,
+  "basis": "User explicitly requested a minimal value after missing original config was confirmed. Temporary flat1/2/3/4, not official restoration. Learned3108 plus learned3008, registered same-scene living Beast primary attacks only. No Skeleton/Moon/area/death effects. Normal45-level career learning/saving path; successful advanced newborn via existing175/176 helper gains1 native skill point.3019 helper passes newborn=false and grants no3108 points. Existing pet ABI does not distinguish3019 and3008 origin for identical9291/type1; if both roots and3108 are learned, shared Beast primary can receive the minimal flat. No invented provenance persistence. Pow is ranking power, not damage. OnEquip27252 is not copied as native node ID. Candidate TU required; runtime/build/WS window not owned.",
+  "ws_verified": false,
+  "gui_verified": false
+}

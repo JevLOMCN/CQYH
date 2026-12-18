@@ -1,0 +1,11 @@
+{
+  "kept_ids": [
+    147
+  ],
+  "source": "D:\\WSCY\\title.txt",
+  "source_kind": "plaintext",
+  "plain_sha256": "8f142b9b98e08b657c95eacf4fa16d6ed4b92d160fdab4002206a0bb6622ea95",
+  "encrypted_sha256": "149b1e2f6e4a7130c717ed6ce0113ee5e6b1fa08f151da7624786e1d4eb9af2c",
+  "row_count": 1,
+  "roundtrip_kind": "ws-positional"
+}

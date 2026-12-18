@@ -329,13 +329,13 @@ end
 
 function Qst1605Cinematic(cRole)     --Trigger cinematic 3-2-2
 	cRole:SetVariable(167, 1);
-	cRole:SetInCutScene(true, 28 * GAME_FPS);
+	-- WS Dg05 only has a cinematic listener for 166. Do not lock controls without playback.
 
 end
 
 function Qst1607Cinematic(cRole)     --Trigger cinematic 3-2-3
 	cRole:SetVariable(168, 1);
-	cRole:SetInCutScene(true, 33 * GAME_FPS);
+	-- WS Dg05 only has a cinematic listener for 166. Do not lock controls without playback.
 
 end
 -----------------------------Death Canyon----------------------------------

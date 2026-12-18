@@ -1,0 +1,62 @@
+{
+  "backup": "D:\\1.05\\compat-audit-20261212\\interactions-v31\\source-before-20261212-002821",
+  "files": [
+    {
+      "candidate": "D:\\1.05\\compat-audit-20261212\\interactions-v31\\Runtime\\CanonicalConsignEnvelope.cs",
+      "target": "D:\\login-dotnet8\\SwvenAdapter\\Runtime\\CanonicalConsignEnvelope.cs",
+      "old_sha256": null,
+      "sha256": "E240BD54F0534AA7532539478328782349AED7D142673C7FB3CF75545674821B"
+    },
+    {
+      "candidate": "D:\\1.05\\compat-audit-20261212\\interactions-v31\\Runtime\\OwnedLoginBridge.cs",
+      "target": "D:\\login-dotnet8\\SwvenAdapter\\Runtime\\OwnedLoginBridge.cs",
+      "old_sha256": "0E54E7A779AB4DD7D48E91866A79DFBA679E672DE14F9B461B7BA3C759E3020B",
+      "sha256": "793EE25255376005148BE39DD047F7A8BA07E41508A0C362B25383C2748EDCFD"
+    },
+    {
+      "candidate": "D:\\1.05\\compat-audit-20261212\\interactions-v31\\Runtime\\SwvenChatCodec.cs",
+      "target": "D:\\login-dotnet8\\SwvenAdapter\\Runtime\\SwvenChatCodec.cs",
+      "old_sha256": null,
+      "sha256": "4F97083C4BD12E725C16D9EA199AB6013D3B5530E55CAC45B8BB3460ED8633EA"
+    },
+    {
+      "candidate": "D:\\1.05\\compat-audit-20261212\\interactions-v31\\Runtime\\SwvenGameplayCodec.cs",
+      "target": "D:\\login-dotnet8\\SwvenAdapter\\Runtime\\SwvenGameplayCodec.cs",
+      "old_sha256": "2E5BF65970AFE2C3C7DC105C5A7FA8B1D52F81018623DA5F323C1BD14DF661FF",
+      "sha256": "C63CE6F12108D6BD654E4AE5DB4857E757F354208B0CDAF06EA222F51E740345"
+    },
+    {
+      "candidate": "D:\\1.05\\compat-audit-20261212\\interactions-v31\\Runtime\\SwvenGameplayUpstreamProfile.cs",
+      "target": "D:\\login-dotnet8\\SwvenAdapter\\Runtime\\SwvenGameplayUpstreamProfile.cs",
+      "old_sha256": "D0DE11D1A45B5C9859E1FEEAA4A114AD885F72AC8165D92586F961969317A0D8",
+      "sha256": "F3A3DE76280685BFFEE09563CA09BF175A9877FFDD49BCC9272382339BA48247"
+    },
+    {
+      "candidate": "D:\\1.05\\compat-audit-20261212\\interactions-v31\\Runtime\\SwvenMailCodec.cs",
+      "target": "D:\\login-dotnet8\\SwvenAdapter\\Runtime\\SwvenMailCodec.cs",
+      "old_sha256": null,
+      "sha256": "FB0F9CC2792D8FD2493867A44DC6712C37D92FEFB0557E30B3FF534A2F9F093B"
+    },
+    {
+      "candidate": "D:\\1.05\\compat-audit-20261212\\interactions-v31\\Native\\RoleDispatchTrace.cpp",
+      "target": "D:\\login-dotnet8\\SwvenAdapter\\Native\\RoleDispatchTrace.cpp",
+      "old_sha256": "EFA49265CD9897E75DCDDC60D404DE976EA6DADBB4968708B4CCA4E18C15999F",
+      "sha256": "6E010EC0C29EB80933AE23947456832DC8DC01376FCCD5FC27A08F6F4D63BF32"
+    },
+    {
+      "candidate": "D:\\1.05\\compat-audit-20261212\\interactions-v31\\Native\\OwnedConsignSellingBridge.h",
+      "target": "D:\\login-dotnet8\\SwvenAdapter\\Native\\OwnedConsignSellingBridge.h",
+      "old_sha256": null,
+      "sha256": "92FFFC6B889574D2CD705490AACA16F47EBC3E398111FEA9D20971F4E623533A"
+    },
+    {
+      "candidate": "D:\\1.05\\compat-audit-20261212\\interactions-v31\\Native\\SwvenRoleDispatchTrace.dll",
+      "target": "D:\\login-dotnet8\\SwvenAdapter\\payload\\SwvenRoleDispatchTrace.dll",
+      "old_sha256": "741BCFA83F27D979D701E2324BE24077A7C65ADCA4DE15D7D68609BD0951622D",
+      "sha256": "1B738BD5152FFE153F3E5664912C6A1273CFC90879BF5C3AB3E5C3FF3282C5DC"
+    }
+  ],
+  "launcher": "D:\\1.05\\releases\\Swven-SingleLauncher-20261212-v31-interactions\\JinlinLauncher.exe",
+  "gui_verified": false,
+  "remote_touched": false
+}

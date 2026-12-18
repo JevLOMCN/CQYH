@@ -1,0 +1,109 @@
+{
+  "success": true,
+  "runtime_unchanged": true,
+  "verified": "Only allowed mage cells and five appended MDF nodes differ",
+  "deltas": [
+    {
+      "id": 2551,
+      "field": "OnExCast1",
+      "old": "0",
+      "new": "103"
+    },
+    {
+      "id": 2552,
+      "field": "HardTime",
+      "old": "750",
+      "new": "2000"
+    },
+    {
+      "id": 2552,
+      "field": "OnExCast1",
+      "old": "0",
+      "new": "103"
+    },
+    {
+      "id": 2552,
+      "field": "BeforeEffect",
+      "old": "0",
+      "new": "18553"
+    },
+    {
+      "id": 2553,
+      "field": "HardTime",
+      "old": "750",
+      "new": "2000"
+    },
+    {
+      "id": 2553,
+      "field": "OnExCast1",
+      "old": "0",
+      "new": "103"
+    },
+    {
+      "id": 2553,
+      "field": "OnExCast2",
+      "old": "0",
+      "new": "103"
+    },
+    {
+      "id": 2553,
+      "field": "OnExCast3",
+      "old": "0",
+      "new": "103"
+    },
+    {
+      "id": 2553,
+      "field": "BeforeEffect",
+      "old": "0",
+      "new": "18554"
+    },
+    {
+      "id": 2555,
+      "field": "OnPrepare",
+      "old": "12800",
+      "new": "0"
+    },
+    {
+      "id": 2555,
+      "field": "BeforeEffect",
+      "old": "7430",
+      "new": "0"
+    },
+    {
+      "id": 2560,
+      "field": "OnExCast1",
+      "old": "0",
+      "new": "71"
+    },
+    {
+      "id": 2560,
+      "field": "OnPrepare",
+      "old": "0",
+      "new": "17"
+    },
+    {
+      "id": 2560,
+      "field": "OnCast",
+      "old": "0",
+      "new": "18555"
+    },
+    {
+      "id": 25600,
+      "field": "OnCast",
+      "old": "0",
+      "new": "105"
+    },
+    {
+      "id": 25601,
+      "field": "OnCast",
+      "old": "0",
+      "new": "103"
+    }
+  ],
+  "input_sha256": {
+    "spell.txt": "600f23dc510759e93f2521402bdfde2dcde0c4c408f8abf9234aac3d7381260e",
+    "modifier_tree.mdf": "5bbb69f0b733f72caeafb9abc0018cc72618e6475ef7ff58dbf60657b38e90cc"
+  },
+  "gui_verified": false,
+  "ws_verified": false
+}

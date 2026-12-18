@@ -1,0 +1,48 @@
+{
+  "success": true,
+  "skill": 3024,
+  "rune": 1,
+  "owned_roles_only": true,
+  "gui_verified": false,
+  "spirit_form_gui_pending": true,
+  "role": 1643,
+  "normal_book_learning": {
+    "book": 33017,
+    "skill": 3024,
+    "before": 1,
+    "after": 0,
+    "acknowledged_level": 0
+  },
+  "pet_success_notifications": [],
+  "swap": {
+    "owner_before": [
+      32560,
+      3504
+    ],
+    "pet_before": [
+      32528,
+      3504
+    ],
+    "pre_swap_owner": [
+      32624,
+      3568
+    ],
+    "pre_swap_pet": [
+      32496,
+      3536
+    ],
+    "owner_after": [
+      32496,
+      3536
+    ],
+    "pet_after": [
+      32624,
+      3568
+    ],
+    "mp_before": 953,
+    "mp_after": 903,
+    "pets_after": [
+      268511154
+    ]
+  }
+}

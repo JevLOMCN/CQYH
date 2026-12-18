@@ -1,0 +1,74 @@
+{
+  "files": [
+    {
+      "source": "D:\\1.05\\compat-audit-20261207\\warrior-swing-trace\\gameserver64.exe",
+      "target": "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime\\bin\\gameserver\\gameserver64.exe",
+      "backup": "D:\\1.05\\compat-audit-20261207\\warrior-swing-trace\\backup-20261207-023105\\0-gameserver64.exe",
+      "before": "74b03fa12020abd671bea7549c8e2333214619a9a7a05051d6c705c12abe1a44",
+      "after": "0c4a3d5ac02dc829d9675cd7df7ef0f32306afc5852027850ad1af76d22156ea"
+    },
+    {
+      "source": "D:\\1.05\\compat-audit-20261207\\warrior-swing-trace\\ws_105_visual_patch.dll",
+      "target": "D:\\WSCY\\CQYH_无双\\CQYH_无双\\Binaries\\Win64\\ws_105_visual_patch.dll",
+      "backup": "D:\\1.05\\compat-audit-20261207\\warrior-swing-trace\\backup-20261207-023105\\1-ws_105_visual_patch.dll",
+      "before": "bae39cd64d77118c1a539bf8c72c87df52d53b4877c937de9944f41e31707451",
+      "after": "f8106d03039f50c529decb921d8f9ff7058052eda91c02aef80a2e6aa8a0dbff"
+    },
+    {
+      "source": "D:\\1.05\\compat-audit-20261207\\warrior-swing-trace\\client-candidate\\1030_cq_normal.upk",
+      "target": "D:\\WSCY\\CQYH_无双\\CQYH_无双\\MMOGame\\CookedPC\\MMOContent\\06_Ability\\01_Players\\01_Warrior\\1030_cq_normal.upk",
+      "backup": "D:\\1.05\\compat-audit-20261207\\warrior-swing-trace\\backup-20261207-023105\\2-1030_cq_normal.upk",
+      "before": "645539d0fa9875f33d44e7cf98df66f97f5e57fe860d96bfc55dceab0f7f8ff2",
+      "after": "42a0f556d8765dd9fe6132074c7c15919f5878093cf810e9f39b1867ed04e23a"
+    },
+    {
+      "source": "D:\\1.05\\compat-audit-20261207\\warrior-swing-trace\\client-candidate\\1033_cq_PunctureSword.upk",
+      "target": "D:\\WSCY\\CQYH_无双\\CQYH_无双\\MMOGame\\CookedPC\\MMOContent\\06_Ability\\01_Players\\01_Warrior\\1033_cq_PunctureSword.upk",
+      "backup": "D:\\1.05\\compat-audit-20261207\\warrior-swing-trace\\backup-20261207-023105\\3-1033_cq_PunctureSword.upk",
+      "before": "96f6f10723dffb9ed7a212ee4be573043a9560d74a0f76f087311f7fc6bb19ab",
+      "after": "d428dcf6c84b6cf748a9f6be494ebb5b4e934fcf940b59bd1129c25defb2b853"
+    },
+    {
+      "source": "D:\\1.05\\compat-audit-20261207\\warrior-swing-trace\\client-candidate\\1036_cq_FireSword.upk",
+      "target": "D:\\WSCY\\CQYH_无双\\CQYH_无双\\MMOGame\\CookedPC\\MMOContent\\06_Ability\\01_Players\\01_Warrior\\1036_cq_FireSword.upk",
+      "backup": "D:\\1.05\\compat-audit-20261207\\warrior-swing-trace\\backup-20261207-023105\\4-1036_cq_FireSword.upk",
+      "before": "6a0c610df3ea73dcf686a6f5848f1ca80267853084049af2301e5f068e403685",
+      "after": "802ca4cf65a24c5860b699e2a9182e6f6a2dfea996f83dd9d887cc4c7cacce0f"
+    },
+    {
+      "source": "D:\\1.05\\compat-audit-20261207\\warrior-swing-trace\\client-candidate\\1038_cq_FlameSword.upk",
+      "target": "D:\\WSCY\\CQYH_无双\\CQYH_无双\\MMOGame\\CookedPC\\MMOContent\\06_Ability\\01_Players\\01_Warrior\\1038_cq_FlameSword.upk",
+      "backup": "D:\\1.05\\compat-audit-20261207\\warrior-swing-trace\\backup-20261207-023105\\5-1038_cq_FlameSword.upk",
+      "before": "c6fac19ef6f5a14351e09c560c7767e55bf967d9490de23715a9d660acc522a9",
+      "after": "184f85cb5b090bd3bdacd83a206fb8ea61729c6c8b69e8a6df8464d6026b3ef1"
+    },
+    {
+      "source": "D:\\1.05\\compat-audit-20261207\\warrior-swing-trace\\client-candidate\\1043_cq_JuniorFireSword.upk",
+      "target": "D:\\WSCY\\CQYH_无双\\CQYH_无双\\MMOGame\\CookedPC\\MMOContent\\06_Ability\\01_Players\\01_Warrior\\1043_cq_JuniorFireSword.upk",
+      "backup": "D:\\1.05\\compat-audit-20261207\\warrior-swing-trace\\backup-20261207-023105\\6-1043_cq_JuniorFireSword.upk",
+      "before": "fa9fdfb9f15a20aea451a52d2f213370a6c2ffdbc67674a3b0b7700e66cd4213",
+      "after": "e047fa018bb398b35fd3df8e7600f5a49231e7824f3ba593921b9fcccd511914"
+    },
+    {
+      "source": "D:\\1.05\\compat-audit-20261207\\warrior-swing-trace\\client-candidate\\1051_cq_PrimaryMoonSword.upk",
+      "target": "D:\\WSCY\\CQYH_无双\\CQYH_无双\\MMOGame\\CookedPC\\MMOContent\\06_Ability\\01_Players\\01_Warrior\\1051_cq_PrimaryMoonSword.upk",
+      "backup": "D:\\1.05\\compat-audit-20261207\\warrior-swing-trace\\backup-20261207-023105\\7-1051_cq_PrimaryMoonSword.upk",
+      "before": "74002f687c13472cd4de13d3451bd13aea2d47a3fd1fd096b102d726d82b2e91",
+      "after": "a965b780137ac1689fe08cfe40fbc0b8784457e2847ae58ff8756b05204587dd"
+    },
+    {
+      "source": "D:\\1.05\\compat-audit-20261207\\warrior-swing-trace\\client-trace.ini",
+      "target": "D:\\WSCY\\CQYH_无双\\CQYH_无双\\Binaries\\Win64\\ws_105_visual_patch.ini",
+      "backup": "D:\\1.05\\compat-audit-20261207\\warrior-swing-trace\\backup-20261207-023105\\8-ws_105_visual_patch.ini",
+      "before": "0eb1dbaf7d0f9b431212ca9b1c3711d55b6a46398e350cd34c27cd462d4ec3a4",
+      "after": "37cbdcba68b7b57548c4db6562773b91c302434272e331be0de378494ee6ac95"
+    }
+  ],
+  "trace_marker": "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime\\bin\\commonconfig\\setting\\ws_warrior_attack_trace.enable",
+  "client_asset_variants": 37,
+  "client_assets_changed": 6,
+  "prediction_properties_changed": 15,
+  "gui_verified": false,
+  "remote_touched": false,
+  "local_restart": false
+}

@@ -1,0 +1,293 @@
+{
+  "success": false,
+  "skill": 3008,
+  "rune": 3,
+  "owned_roles_only": true,
+  "gui_verified": false,
+  "god_for_outgoing_only": true,
+  "owner": 1338,
+  "observer": 1339,
+  "expected_template": 9299,
+  "weapon": 99900027,
+  "normal_book_learning": {
+    "book": 33008,
+    "skill": 3008,
+    "before": 1,
+    "after": 0,
+    "acknowledged_level": 0
+  },
+  "physical_rune_fixture": {
+    "rune_id": 30083,
+    "weapon": 99900027,
+    "normal_unequip_equip": true,
+    "gm_item_preparation_only": true
+  },
+  "natural_attempts": [
+    {
+      "attempt": 1,
+      "actual_templates": [
+        9299
+      ],
+      "paid_runes": 5,
+      "actual_book": {
+        "rune": 3,
+        "level": 1
+      }
+    }
+  ],
+  "actual_templates": {
+    "268511153": 9299
+  },
+  "strong_branch_observed": true,
+  "first_pet": 268511153,
+  "rune_cost": 5,
+  "movement_attempts": [
+    {
+      "from": [
+        32560,
+        3504
+      ],
+      "requested": [
+        32496,
+        3504
+      ],
+      "actual": [
+        32528,
+        3504
+      ]
+    },
+    {
+      "from": [
+        32528,
+        3504
+      ],
+      "requested": [
+        32464,
+        3504
+      ],
+      "actual": [
+        32528,
+        3504
+      ]
+    },
+    {
+      "from": [
+        32528,
+        3504
+      ],
+      "requested": [
+        32464,
+        3504
+      ],
+      "actual": [
+        32528,
+        3504
+      ]
+    },
+    {
+      "from": [
+        32528,
+        3504
+      ],
+      "requested": [
+        32464,
+        3504
+      ],
+      "actual": [
+        32528,
+        3504
+      ]
+    },
+    {
+      "from": [
+        32528,
+        3504
+      ],
+      "requested": [
+        32528,
+        3568
+      ],
+      "actual": [
+        32528,
+        3504
+      ]
+    },
+    {
+      "from": [
+        32528,
+        3504
+      ],
+      "requested": [
+        32528,
+        3568
+      ],
+      "actual": [
+        32528,
+        3504
+      ]
+    },
+    {
+      "from": [
+        32528,
+        3504
+      ],
+      "requested": [
+        32528,
+        3568
+      ],
+      "actual": [
+        32528,
+        3504
+      ]
+    },
+    {
+      "from": [
+        32528,
+        3504
+      ],
+      "requested": [
+        32528,
+        3568
+      ],
+      "actual": [
+        32528,
+        3504
+      ]
+    },
+    {
+      "from": [
+        32528,
+        3504
+      ],
+      "requested": [
+        32592,
+        3504
+      ],
+      "actual": [
+        32560,
+        3504
+      ]
+    },
+    {
+      "from": [
+        32560,
+        3504
+      ],
+      "requested": [
+        32624,
+        3504
+      ],
+      "actual": [
+        32560,
+        3504
+      ]
+    },
+    {
+      "from": [
+        32560,
+        3504
+      ],
+      "requested": [
+        32624,
+        3504
+      ],
+      "actual": [
+        32560,
+        3504
+      ]
+    },
+    {
+      "from": [
+        32560,
+        3504
+      ],
+      "requested": [
+        32624,
+        3504
+      ],
+      "actual": [
+        32560,
+        3504
+      ]
+    },
+    {
+      "from": [
+        32560,
+        3504
+      ],
+      "requested": [
+        32560,
+        3440
+      ],
+      "actual": [
+        32560,
+        3504
+      ]
+    },
+    {
+      "from": [
+        32560,
+        3504
+      ],
+      "requested": [
+        32560,
+        3440
+      ],
+      "actual": [
+        32560,
+        3504
+      ]
+    },
+    {
+      "from": [
+        32560,
+        3504
+      ],
+      "requested": [
+        32560,
+        3440
+      ],
+      "actual": [
+        32560,
+        3504
+      ]
+    },
+    {
+      "from": [
+        32560,
+        3504
+      ],
+      "requested": [
+        32560,
+        3440
+      ],
+      "actual": [
+        32560,
+        3504
+      ]
+    }
+  ],
+  "follow": {
+    "owner_start": [
+      32560,
+      3504
+    ],
+    "owner_end": [
+      32560,
+      3504
+    ],
+    "pet_start": [
+      32560,
+      3536
+    ],
+    "pet_end": [
+      32528,
+      3568
+    ]
+  },
+  "error": "Owner did not move beyond native two-grid follow allowance",
+  "traceback": "Traceback (most recent call last):\n  File \"D:\\1.05\\1.05CQYH\\CQYH\\Server\\Tools\\ClassSkillAudit\\Taoist\\probe_saved_summon.py\", line 65, in main\n    assert max(abs(c.position[i]-origin[i]) for i in (0,1))>=96,'Owner did not move beyond native two-grid follow allowance'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Owner did not move beyond native two-grid follow allowance\n",
+  "errors": [
+    "Game returned error 9473"
+  ]
+}

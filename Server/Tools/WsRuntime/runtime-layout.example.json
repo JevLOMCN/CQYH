@@ -1,0 +1,11 @@
+{
+  "account_exe": "D:\\1.05\\server-runtime\\ws-account-server\\WsAccountServer.exe",
+  "account_config": "D:\\AccountServer\\appsettings.json",
+  "realm_id": "local1",
+  "ws_endpoint": "10.0.144.46:18701",
+  "account_alias": "127.0.0.1:8001",
+  "account_main_port": 8011,
+  "backend_port": 8012,
+  "shared_mysql_port": 33360,
+  "native_endpoint_preserved": "127.0.0.1:8701"
+}

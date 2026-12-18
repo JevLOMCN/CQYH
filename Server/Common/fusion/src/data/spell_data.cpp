@@ -45,12 +45,14 @@ Exit0:
 	return FALSE;
 }
 
+#include "spell_variable_columns.h"
+
 BOOL SPELL_VAR::ReadLine(INT32& rnID, const char*& rpcszName, SPELL_VAR* pData, CTabFile* pTabConfig, INT32 nRow)
 {
 	READ_START();
 
 	char szVariable[128] = { 0 };
-	BOOL bIsX = FALSE;
+	INT32 variableCount = 0;
 
 	memset(pData->m_nVariableTable, 0, sizeof(pData->m_nVariableTable));
 	memset(pData->m_nX, 0, sizeof(pData->m_nX));
@@ -59,44 +61,40 @@ BOOL SPELL_VAR::ReadLine(INT32& rnID, const char*& rpcszName, SPELL_VAR* pData, 
 	READ_INT("Level", m_nLevel);
 	READ_INT("RuneSlotID", m_nRuneSlotID);
 
-	static const char* szVariableColumn[] = { "Variable1", "Variable2", "Variable3", "Variable4" };
-	static const char* szValueColumn[] = { "Value1", "Value2", "Value3", "Value4" };
-	static const char* szXName[] = { "X1", "X2", "X3", "X4" };
+	static const char* szVariableColumn[] = { "Variable1", "Variable2", "Variable3", "Variable4", "Variable5", "Variable6", "Variable7", "Variable8", "Variable9", "Variable10", "Variable11", "Variable12" };
+	static const char* szValueColumn[] = { "Value1", "Value2", "Value3", "Value4", "Value5", "Value6", "Value7", "Value8", "Value9", "Value10", "Value11", "Value12" };
 
-	for (INT32 i = 0; i < MAX_EX_PARAM_COUNT;)
+	for (INT32 i = 0; i < cqyh::spell_variables::ColumnCount; ++i)
 	{
-		bIsX = FALSE;
 		memset(szVariable, 0, sizeof(szVariable));
 
 		nRetCode = pTabConfig->ReadData(szVariableColumn[i], nRow, szVariable, sizeof(szVariable) / sizeof(char));
+		if (!nRetCode && i >= MAX_EX_PARAM_COUNT) continue; // Legacy four-column tables.
 		LOG_PROCESS_ERROR(nRetCode);
+		if (szVariable[0] == 0) continue;
 
-		for (INT32 j = 0; j < MAX_EX_PARAM_COUNT; j++)
+		const INT32 xSlot = cqyh::spell_variables::XSlot(szVariable);
+		if (xSlot >= 0)
 		{
-			if (strcmp(szVariable, szXName[j]) != 0)
-				continue;
-
 			nRetCode = READ_INT_EXPR(szValueColumn[i], m_nTempValue);
 			LOG_PROCESS_ERROR(nRetCode);
-
-			pData->m_nX[j] = pData->m_nTempValue;
-			bIsX = TRUE;
-			break;
+			pData->m_nX[xSlot] = pData->m_nTempValue;
+			continue;
 		}
-
-		if (!bIsX)
+		// Do not enlarge ExtraParam or its persisted aura record implicitly.
+		// X5-X12 need a versioned extension; they must not be read as attribute IDs.
+		if (cqyh::spell_variables::ExtendedX(szVariable))
 		{
-			if (pData->m_nVariableTable[i][0] == 0)
-			{
-				nRetCode = READ_INT_EXPR(szVariableColumn[i], m_nVariableTable[i][0]);
-				LOG_PROCESS_ERROR(nRetCode);
-
-				nRetCode = READ_INT_EXPR(szValueColumn[i], m_nVariableTable[i][1]);
-				LOG_PROCESS_ERROR(nRetCode);
-			}
+			static INT32 remaining = 16;
+			if (remaining-- > 0) WRN("spell variable requires extended parameter support: spell=%d rune=%d variable=%s", pData->m_nID, pData->m_nRuneSlotID, szVariable);
+			continue;
 		}
-
-		i++;
+		if (variableCount >= MAX_EX_PARAM_COUNT) continue;
+		nRetCode = READ_INT_EXPR(szVariableColumn[i], m_nVariableTable[variableCount][0]);
+		LOG_PROCESS_ERROR(nRetCode);
+		nRetCode = READ_INT_EXPR(szValueColumn[i], m_nVariableTable[variableCount][1]);
+		LOG_PROCESS_ERROR(nRetCode);
+		++variableCount;
 	}
 
 	rnID = MakeSpellKey(pData->m_nID, pData->m_nLevel, pData->m_nRuneSlotID);

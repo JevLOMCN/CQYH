@@ -1,0 +1,14 @@
+<Project>
+  <!--
+    Optional MSBuild integration:
+      dotnet publish -c Release -r win-x64 -p:PublishSingleFile=true -p:SelfContained=true -p:ObfuscarEnabled=true
+    Note: for strongest results prefer publish.ps1 (framework publish -> Obfuscar -> single-file).
+  -->
+  <PropertyGroup>
+    <ObfuscarEnabled Condition="'$(ObfuscarEnabled)' == ''">false</ObfuscarEnabled>
+  </PropertyGroup>
+
+  <Target Name="RunObfuscar" AfterTargets="Build" Condition="'$(ObfuscarEnabled)' == 'true' and '$(DesignTimeBuild)' != 'true'">
+    <Message Importance="high" Text="ObfuscarEnabled=true: use publish.ps1 for full obfuscated single-file packaging." />
+  </Target>
+</Project>

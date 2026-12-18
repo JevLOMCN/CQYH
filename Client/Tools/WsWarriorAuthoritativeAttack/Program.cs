@@ -1,0 +1,25 @@
+using UELib;using UELib.Core;using UELib.Core.Types;using System.Reflection;using System.Security.Cryptography;using System.Text.Json;using System.Text.RegularExpressions;
+var source=args[0];var output=args[1];Directory.CreateDirectory(output);var table=File.ReadAllBytes(@"D:\WSCY\CQYH_无双\login-dotnet8\Wushuang.Launcher.Core\Resources\Wushuang.Launcher.ClientProfile.decoder.bin");var records=new List<object>();
+bool Swing(int id)=>id==1030||(id>=1430&&id<=1437)||id==1450||id==1451;
+foreach(var file in Directory.GetFiles(source,"*.upk")){
+ if(!Regex.IsMatch(Path.GetFileName(file),"^(1030|1032|1033|1034|1036|1038|1042|1043|1049|1050|1051)_",RegexOptions.IgnoreCase))continue;
+ var raw=File.ReadAllBytes(file);var plain=(byte[])raw.Clone();bool encrypted=BitConverter.ToUInt32(raw,0)!=0x9e2a83c1;if(encrypted)for(int i=0;i<plain.Length;i++)plain[i]=table[plain[i]*256+(i&255)];
+ var pkg=UnrealLoader.LoadPackage("MMOGame",plain);pkg.InitializePackage(UnrealPackage.InitFlags.RegisterClasses|UnrealPackage.InitFlags.Construct);var original=pkg.Stream.ToArray();var patched=(byte[])original.Clone();var allowed=new HashSet<int>();var entries=new List<object>();
+ foreach(var e in pkg.Exports.Where(x=>x.ClassName.ToString()=="MMOAbility")){
+  e.Object!.BeginDeserializing();string text=e.Object.Decompile();var m=Regex.Match(text,@"SpellCommonAttribute=\(ID=(\d+),");if(!m.Success||!Swing(int.Parse(m.Groups[1].Value)))continue;
+  bool predicted=text.Contains("bClientPlayFirst=true");entries.Add(new{export=e.ObjectName.ToString(),skill=int.Parse(m.Groups[1].Value),before=predicted,after=false});if(!predicted)continue;
+  int name=pkg.Names.FindIndex(x=>x.Name=="bClientPlayFirst"),type=pkg.Names.FindIndex(x=>x.Name=="BoolProperty");if(name<0||type<0)throw new Exception("missing bool names");var needle=BitConverter.GetBytes(name).Concat(new byte[4]).Concat(BitConverter.GetBytes(type)).Concat(new byte[12]).Concat(new byte[]{1}).ToArray();int at=-1;
+  for(int i=e.SerialOffset;i+needle.Length<=e.SerialOffset+e.SerialSize;i++)if(original.AsSpan(i,needle.Length).SequenceEqual(needle)){if(at>=0)throw new Exception("ambiguous bool");at=i;}
+  if(at<0)throw new Exception("no explicit prediction property: "+e.ObjectName);patched[at+24]=0;allowed.Add(at+24);
+ }
+ if(entries.Count==0)continue;
+ if(allowed.Count>0){
+ using var stream=new UPackageStream("header");stream.PostInit(pkg,onlyWrite:true);stream.Write(UnrealPackage.Signature);stream.Write((int)(pkg.Version&0xffff)|(pkg.LicenseeVersion<<16));stream.Write(pkg.HeaderSize);stream.Write(pkg.Group??string.Empty);stream.Write((uint)pkg.PackageFlags&~0x06000000u);pkg.Summary.Serialize(stream);stream.Write(pkg.GUID);pkg.Generations.Serialize<UGenerationTableItem>(stream);stream.Write(pkg.EngineVersion);stream.Write(pkg.CookerVersion);stream.Write(0u);stream.Write(0);stream.Write(pkg.PackageSource);stream.WriteArray(pkg.AdditionalPackagesToCook);var textures=(UArray<UTextureInfo>)typeof(UnrealPackage).GetField("_Textures",BindingFlags.NonPublic|BindingFlags.Instance)!.GetValue(pkg)!;stream.WriteArray(textures);var header=stream.ToArray();if(header.Length>pkg.Summary.NamesOffset)throw new Exception("summary overlap");header.CopyTo(patched,0);
+ var verify=UnrealLoader.LoadPackage("Verify",patched);verify.InitializePackage(UnrealPackage.InitFlags.RegisterClasses|UnrealPackage.InitFlags.Construct);if(verify.Exports.Count!=pkg.Exports.Count||verify.Names.Count!=pkg.Names.Count||verify.Imports.Count!=pkg.Imports.Count)throw new Exception("table changed");
+ for(int i=0;i<pkg.Exports.Count;i++){var a=pkg.Exports[i];var b=verify.Exports[i];if(a.SerialOffset!=b.SerialOffset||a.SerialSize!=b.SerialSize)throw new Exception("export moved");for(int j=0;j<a.SerialSize;j++){int at=a.SerialOffset+j;if(original[at]!=patched[at]&&!allowed.Contains(at))throw new Exception("unrelated payload");}}
+ foreach(var e in verify.Exports.Where(x=>x.ClassName.ToString()=="MMOAbility")){e.Object!.BeginDeserializing();string text=e.Object.Decompile();var m=Regex.Match(text,@"SpellCommonAttribute=\(ID=(\d+),");if(m.Success&&Swing(int.Parse(m.Groups[1].Value))&&text.Contains("bClientPlayFirst=true"))throw new Exception("prediction remains");}
+ var encoded=patched;if(encrypted){var enc=new byte[65536];for(int col=0;col<256;col++)for(int b=0;b<256;b++)enc[table[b*256+col]*256+col]=(byte)b;encoded=new byte[patched.Length];for(int i=0;i<patched.Length;i++)encoded[i]=enc[patched[i]*256+(i&255)];for(int i=0;i<encoded.Length;i++)if(table[encoded[i]*256+(i&255)]!=patched[i])throw new Exception("codec roundtrip");}File.WriteAllBytes(Path.Combine(output,Path.GetFileName(file)),encoded);
+ }
+ records.Add(new{file=Path.GetFileName(file),inputSha=Convert.ToHexString(SHA256.HashData(raw)),entries,changedProperties=allowed.Count,allOtherPayloadUnchanged=true,changed=allowed.Count>0});
+}
+File.WriteAllText(Path.Combine(output,"manifest.json"),JsonSerializer.Serialize(new{scope="warrior basic and replacement swing prediction only",records,gui_verified=false},new JsonSerializerOptions{WriteIndented=true}));Console.WriteLine(JsonSerializer.Serialize(records));

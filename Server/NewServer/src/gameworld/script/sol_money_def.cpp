@@ -22,6 +22,12 @@ int sol_money_def_open(lua_State* L)
     globals["MONEYTYPE_MORAL"] = static_cast<lua_Number>(MONEYTYPE_MORAL);
     globals["MONEYTYPE_ARENA"] = static_cast<lua_Number>(MONEYTYPE_ARENA);
     globals["MONEYTYPE_ACHIEVEMENTPTS"] = static_cast<lua_Number>(MONEYTYPE_ACHIEVEMENTPTS);
+    globals["MONEYTYPE_14"] = static_cast<lua_Number>(MONEYTYPE_14);
+    globals["MONEYTYPE_15"] = static_cast<lua_Number>(MONEYTYPE_15);
+    globals["MONEYTYPE_MARFA"] = static_cast<lua_Number>(MONEYTYPE_MARFA);
+    globals["MONEYTYPE_HERO"] = static_cast<lua_Number>(MONEYTYPE_HERO);
+    globals["MONEYTYPE_MIBAO"] = static_cast<lua_Number>(MONEYTYPE_MIBAO);
+    globals["MONEYTYPE_XIULUO"] = static_cast<lua_Number>(MONEYTYPE_XIULUO);
     globals["MONEYTYPE_COUNT"] = static_cast<lua_Number>(MONEYTYPE_COUNT);
     return 1;
 }

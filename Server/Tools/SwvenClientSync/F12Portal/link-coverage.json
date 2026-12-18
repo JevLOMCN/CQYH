@@ -1,0 +1,21 @@
+{
+  "existing_link_count": 543,
+  "existing_maps": 114,
+  "same_new_client_identity": 543,
+  "mismatches": [],
+  "observed_requests": [
+    [
+      147,
+      29,
+      3
+    ],
+    [
+      147,
+      23,
+      8
+    ]
+  ],
+  "candidate_extra_links_not_deployed": 40,
+  "runtime_config_changed": false,
+  "gui_verified": false
+}

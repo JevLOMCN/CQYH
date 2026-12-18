@@ -1,0 +1,236 @@
+{
+  "success": false,
+  "rune": 3,
+  "owned_roles_only": true,
+  "gui_verified": false,
+  "invincible": false,
+  "owner": 1281,
+  "ally": 1282,
+  "normal_book_learning": {
+    "book": 33020,
+    "skill": 3027,
+    "before": 1,
+    "after": 0,
+    "acknowledged_level": 0
+  },
+  "rank": {
+    "rune": 3,
+    "level": 0
+  },
+  "geometry": {
+    "owner": [
+      32592,
+      3536
+    ],
+    "ally": [
+      32592,
+      3568
+    ],
+    "center": [
+      32592,
+      3536
+    ],
+    "enemies": {
+      "268511154": [
+        32592,
+        3600
+      ],
+      "268511155": [
+        32528,
+        3536
+      ]
+    }
+  },
+  "baseline_incoming": [
+    {
+      "caster": 268511155,
+      "spell": 3664,
+      "target": 1281,
+      "delta": -11
+    },
+    {
+      "caster": 268511154,
+      "spell": 3664,
+      "target": 1282,
+      "delta": -3
+    },
+    {
+      "caster": 268511155,
+      "spell": 3664,
+      "target": 1281,
+      "delta": -4
+    }
+  ],
+  "damage_hits": [
+    {
+      "caster": 1281,
+      "spell": 3027,
+      "target": 268511155,
+      "delta": -69
+    },
+    {
+      "caster": 1281,
+      "spell": 3027,
+      "target": 268511154,
+      "delta": -64
+    }
+  ],
+  "self_states": [
+    {
+      "aura": 30270,
+      "instance": 2,
+      "caster": 1281,
+      "duration": 3062
+    }
+  ],
+  "ally_states": [
+    {
+      "aura": 30270,
+      "instance": 2,
+      "caster": 1281,
+      "duration": 3062
+    }
+  ],
+  "resources": {
+    "mp_before": 1003,
+    "mp_updates": [
+      953
+    ],
+    "runes_before": 600,
+    "runes_after": 599
+  },
+  "holy_state": [
+    {
+      "aura": 30274,
+      "instance": 3,
+      "caster": 1281,
+      "duration": 10062
+    }
+  ],
+  "holy_before": 0,
+  "holy_after": 0,
+  "holy_fire_hits": [
+    {
+      "caster": 1281,
+      "spell": 30280,
+      "target": 268511154,
+      "delta": -45
+    },
+    {
+      "caster": 1281,
+      "spell": 30280,
+      "target": 268511154,
+      "delta": -36
+    },
+    {
+      "caster": 1281,
+      "spell": 30280,
+      "target": 268511154,
+      "delta": -43
+    }
+  ],
+  "cooldown_errors": [
+    "Game returned error 1306"
+  ],
+  "protected_incoming": [
+    {
+      "caster": 268511154,
+      "spell": 3664,
+      "target": 1282,
+      "delta": 0
+    },
+    {
+      "caster": 268511155,
+      "spell": 3664,
+      "target": 1281,
+      "delta": 0
+    },
+    {
+      "caster": 268511155,
+      "spell": 3664,
+      "target": 1281,
+      "delta": 0
+    },
+    {
+      "caster": 268511154,
+      "spell": 3695,
+      "target": 1282,
+      "delta": 0
+    },
+    {
+      "caster": 268511155,
+      "spell": 3664,
+      "target": 1281,
+      "delta": 0
+    },
+    {
+      "caster": 268511155,
+      "spell": 3664,
+      "target": 1281,
+      "delta": 0
+    },
+    {
+      "caster": 268511155,
+      "spell": 3664,
+      "target": 1281,
+      "delta": 0
+    }
+  ],
+  "holy_trace": [
+    {
+      "role": 1281,
+      "target": 268511155,
+      "spell": 3027,
+      "maximum": 7,
+      "roll": 5,
+      "added": 1,
+      "before": 68,
+      "after": 1889785610309
+    },
+    {
+      "role": 1281,
+      "target": 268511154,
+      "spell": 3027,
+      "maximum": 7,
+      "roll": 1,
+      "added": 0,
+      "before": 64,
+      "after": 1889785610304
+    },
+    {
+      "role": 1281,
+      "target": 268511154,
+      "spell": 30280,
+      "maximum": 7,
+      "roll": 5,
+      "added": 5,
+      "before": 40,
+      "after": 1889785610285
+    },
+    {
+      "role": 1281,
+      "target": 268511154,
+      "spell": 30280,
+      "maximum": 7,
+      "roll": 2,
+      "added": 2,
+      "before": 34,
+      "after": 1889785610276
+    },
+    {
+      "role": 1281,
+      "target": 268511154,
+      "spell": 30280,
+      "maximum": 7,
+      "roll": 5,
+      "added": 5,
+      "before": 38,
+      "after": 1889785610283
+    }
+  ],
+  "error": "Invalid or missing actual Holy damage trace",
+  "traceback": "Traceback (most recent call last):\n  File \"D:\\1.05\\1.05CQYH\\CQYH\\Server\\Tools\\ClassSkillAudit\\Taoist\\probe_four.py\", line 82, in main\n    assert trace and all(x['maximum']==7 and 0<=x['roll']<=7 and x['after']-x['before']==x['added'] for x in trace),'Invalid or missing actual Holy damage trace'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Invalid or missing actual Holy damage trace\n",
+  "errors": [
+    "Game returned error 1306"
+  ]
+}

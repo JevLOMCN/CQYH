@@ -1,0 +1,14 @@
+{
+  "success": false,
+  "skill": 3012,
+  "owned_roles_only": true,
+  "gui_verified": false,
+  "caster": 1605,
+  "ally": 1606,
+  "attacker": 1607,
+  "error": "('Owned NPC spawn/metadata missing', 951, [268511233, 268511234, 268511235, 268511236, 268511237, 268511238, 268511239, 268511240, 268511241, 268511242, 268511243, 268511244, 268511245, 268511246, 268511247])",
+  "traceback": "Traceback (most recent call last):\n  File \"D:\\1.05\\1.05CQYH\\CQYH\\Server\\Tools\\ClassSkillAudit\\Taoist\\probe_group_heal.py\", line 77, in main\n    injure_with_warrior(v, w, 150)\n  File \"D:\\1.05\\1.05CQYH\\CQYH\\Server\\Tools\\ClassSkillAudit\\Taoist\\probe_group_heal.py\", line 39, in injure_with_warrior\n    spawn_owned_npc(target, 951)\n  File \"D:\\1.05\\1.05CQYH\\CQYH\\Server\\Tools\\ClassSkillAudit\\probe_skills.py\", line 19, in spawn_owned_npc\n    found=fresh();assert len(found)==1,('Owned NPC spawn/metadata missing',template,found)\n                         ^^^^^^^^^^^^^\nAssertionError: ('Owned NPC spawn/metadata missing', 951, [268511233, 268511234, 268511235, 268511236, 268511237, 268511238, 268511239, 268511240, 268511241, 268511242, 268511243, 268511244, 268511245, 268511246, 268511247])\n",
+  "errors": [
+    "Game returned error 9473"
+  ]
+}

@@ -1,0 +1,29 @@
+--- a/Server/NewServer/src/gameworld/attribute/char_modifier.cpp
++++ b/Server/NewServer/src/gameworld/attribute/char_modifier.cpp
+@@ -6307,7 +6307,7 @@
+     LOG_PROCESS_ERROR(nRetCode);
+     nStep = 2;
+ 
+-    // refresh
++    cqyh::taoist::EnhanceCorePet(poMaster,poPet,true);
+     poPet->SetHp(poPet->GetAttr(catMaxHp));
+ 
+     return mrcTrue;
+@@ -6384,7 +6384,7 @@
+     LOG_PROCESS_ERROR(nRetCode);
+     nStep = 2;
+ 
+-    // refresh
++    cqyh::taoist::EnhanceCorePet(poMaster,poPet,true);
+     poPet->SetHp(poPet->GetAttr(catMaxHp));
+ 
+     return mrcTrue;
+@@ -7129,7 +7129,7 @@
+     poRole = static_cast<CRole*>(poChar);
+ 
+     if(poRole->GetClass()==clsTaoist && poRole->GetPendingSpell() && (poRole->GetPendingSpell()->GetID()==3003 || poRole->GetPendingSpell()->GetID()==3008))
+-        return cqyh::taoist::CorePetCount(poRole)<nParam1?mrcTrue:mrcFalse;
++        return cqyh::taoist::CanSummonCore(poRole,poRole->GetPendingSpell()->GetID(),nParam1)?mrcTrue:mrcFalse;
+     PROCESS_SUCCESS(poRole->GetPetCount() >= nParam1);
+ 
+     return mrcTrue;

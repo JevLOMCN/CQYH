@@ -1,0 +1,95 @@
+{
+  "success": true,
+  "owned_roles_only": true,
+  "gui_verified": false,
+  "forced_kill_used_for_evidence": false,
+  "role": 1269,
+  "target": 268511169,
+  "witness": 268511170,
+  "normal_poison_states": [
+    {
+      "aura": 30041,
+      "instance": 134217728,
+      "caster": 1269,
+      "duration": 44000
+    }
+  ],
+  "powder": {
+    "before": 600,
+    "after": 599
+  },
+  "hits": [
+    {
+      "caster": 268511170,
+      "spell": 3664,
+      "target": 1269,
+      "delta": 0
+    },
+    {
+      "caster": 1269,
+      "spell": 34000,
+      "target": 268511169,
+      "delta": 0
+    },
+    {
+      "caster": 268511170,
+      "spell": 3664,
+      "target": 1269,
+      "delta": -11
+    },
+    {
+      "caster": 1269,
+      "spell": 30280,
+      "target": 268511169,
+      "delta": -39
+    },
+    {
+      "caster": 268511170,
+      "spell": 3664,
+      "target": 1269,
+      "delta": -6
+    },
+    {
+      "caster": 1269,
+      "spell": 30280,
+      "target": 268511169,
+      "delta": -40
+    },
+    {
+      "caster": 1269,
+      "spell": 31040,
+      "target": 268511170,
+      "delta": -24
+    },
+    {
+      "caster": 268511170,
+      "spell": 3664,
+      "target": 1269,
+      "delta": 0
+    },
+    {
+      "caster": 268511170,
+      "spell": 3664,
+      "target": 1269,
+      "delta": -12
+    }
+  ],
+  "natural_death": true,
+  "explosion_hits": [
+    {
+      "caster": 1269,
+      "spell": 31040,
+      "target": 268511170,
+      "delta": -24
+    }
+  ],
+  "event_cooldown": [
+    {
+      "aura": 31040,
+      "instance": 2,
+      "caster": 1269,
+      "duration": 20000
+    }
+  ],
+  "errors": []
+}

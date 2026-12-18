@@ -1,0 +1,196 @@
+{
+  "input_hashes": {
+    "spell.txt": "1cfd4d53d33401d9aff091b28aa628f21335aaae70fa152ebc26de48ae9ce8c0",
+    "aura.txt": "227644246dfcd741ef3df70038169cc4b0090b06ef86d9df80cbb65192cf6155",
+    "modifier_tree.mdf": "5bbb69f0b733f72caeafb9abc0018cc72618e6475ef7ff58dbf60657b38e90cc"
+  },
+  "changes": [
+    {
+      "id": 31040,
+      "fields": {
+        "OnCast": 103,
+        "BeforeEffect": 18553,
+        "LockType": 3,
+        "MaxDistance": 2560,
+        "MaxGrids": 20,
+        "HardTime": 0
+      }
+    }
+  ],
+  "nodes": [
+    {
+      "id": 18553,
+      "kind": 1,
+      "key": 1,
+      "params": [
+        [
+          1,
+          "X1"
+        ],
+        [
+          2,
+          "X2"
+        ],
+        0
+      ],
+      "name": "Taoist_Strengthen"
+    },
+    {
+      "id": 18554,
+      "kind": 0,
+      "key": 2,
+      "params": [
+        10,
+        [
+          1,
+          "X1"
+        ],
+        0
+      ],
+      "name": "Taoist_Strengthen"
+    },
+    {
+      "id": 18555,
+      "kind": 0,
+      "key": 2,
+      "params": [
+        11,
+        [
+          1,
+          "X1"
+        ],
+        0
+      ],
+      "name": "Taoist_Strengthen"
+    },
+    {
+      "id": 18556,
+      "kind": 0,
+      "key": 1,
+      "params": [
+        2,
+        [
+          2,
+          "X2"
+        ],
+        0
+      ],
+      "name": "Taoist_Strengthen"
+    },
+    {
+      "id": 18557,
+      "kind": 0,
+      "key": 1,
+      "params": [
+        3,
+        [
+          2,
+          "X2"
+        ],
+        0
+      ],
+      "name": "Taoist_Strengthen"
+    },
+    {
+      "id": 18558,
+      "kind": 0,
+      "key": 1,
+      "params": [
+        4,
+        [
+          2,
+          "X2"
+        ],
+        0
+      ],
+      "name": "Taoist_Strengthen"
+    },
+    {
+      "id": 18559,
+      "kind": 0,
+      "key": 1,
+      "params": [
+        5,
+        [
+          2,
+          "X2"
+        ],
+        0
+      ],
+      "name": "Taoist_Strengthen"
+    },
+    {
+      "id": 18560,
+      "kind": 0,
+      "key": 1,
+      "params": [
+        6,
+        [
+          3,
+          "X3"
+        ],
+        0
+      ],
+      "name": "Taoist_Strengthen"
+    },
+    {
+      "id": 18561,
+      "kind": 0,
+      "key": 1,
+      "params": [
+        7,
+        [
+          3,
+          "X3"
+        ],
+        0
+      ],
+      "name": "Taoist_Strengthen"
+    },
+    {
+      "id": 18562,
+      "kind": 0,
+      "key": 1,
+      "params": [
+        10,
+        [
+          3,
+          "X3"
+        ],
+        0
+      ],
+      "name": "Taoist_Strengthen"
+    },
+    {
+      "id": 18563,
+      "kind": 0,
+      "key": 1,
+      "params": [
+        11,
+        [
+          3,
+          "X3"
+        ],
+        0
+      ],
+      "name": "Taoist_Strengthen"
+    },
+    {
+      "id": 18564,
+      "kind": 0,
+      "key": 1,
+      "params": [
+        16,
+        [
+          4,
+          "X4"
+        ],
+        0
+      ],
+      "name": "Taoist_Strengthen"
+    }
+  ],
+  "basis": "ActualWS31010soulresonance20s/31011cooldown60s.3101normalacceptedrootcastsonly(no3000slashorchildren), one naturalX1chance roll, preserved nativeevent60sCD. Reconstruction interpretationX2selfTao-percent,X3selfphysical/magicdef-flat,X4petphysical/Taoatk-flat,sidecarX5petHP-flat. SeparateperAura4-slot snapshots, direct rollback nodes.3104captures same-owner livegreen/redpoison before actualHPdebit/deathcleanup, only actualnaturaldeath consumes eventX1=20sCD. Normal31040childusesownnativeX1flat15..+X2coef.5andcurrent5-gridrectangle/six-targetgeometry; noGMkillcounts, nochildrecursion. Remainingpoison-dependent scaling is not recovered or implemented; this base explosion is not full balance acceptance. No common/ABI/client changes here; sourcehooksrequirePUBLIC_STRENGTHEN_INTEGRATION.patch.",
+  "gui_verified": false,
+  "ws_verified": false
+}

@@ -1,0 +1,377 @@
+{
+  "created_at": "2026-11-30T21:31:23.044755+08:00",
+  "branch": "codex/ws-sync-105",
+  "head": "3e2466547512f7e51dc7f89963606a58be16851b",
+  "current_gs_sha256": "05198b0693578872564efa26b6c237dbec9692a66b75d1e8259d3af03296fa8b",
+  "current_gate_sha256": "0c5e0ebe563c3b9d36aa74a09a28c7815e45eb56b01e13c9f24ddb58fb04291e",
+  "current_config_sha256": {
+    "spell.txt": "52c936e3cf00cda37d32e3d796f11a8e7e5a8dbb1a3aee36d8560f1892ce1e27",
+    "spell_var.txt": "7a84dd23d1eb70cf385d2b9f0afe7886da1c5817b6402be754daf326457e6114",
+    "aura.txt": "1c59fdca42a355fec56f632e33a8e9b75e6be98e47ff217876533e2c09376878",
+    "missile.txt": "645b823466fb66b8e76ceef5778663ac51900442e7f8266ad5de84584842c5b2",
+    "modifier_tree.mdf": "c2a564442c4d635a6a44afba985166a9a538b05addbd4adfc8953f23cf2395e1",
+    "npc.txt": "d5afe7a13c8dd46414caed24550ab44baf2c70bec6364268ea040db3b72eca4c",
+    "new_ai.txt": "596a36da58b5fc9f5373428bf61114a30153669089ac4620e2d14e1ee613ce07",
+    "rune.txt": "330ca601654e710bc7d37d833243571ebe769d64cb4be9334e7aed767b0230da"
+  },
+  "mdf_nodes": 18680,
+  "roots": {
+    "2531": {
+      "success": true,
+      "evidence": [
+        "D:\\1.05\\compat-audit-20261127\\class-skill-audit-20261129\\mage-attacks-live-2-20261130.json"
+      ]
+    },
+    "2533": {
+      "success": true,
+      "evidence": [
+        "D:\\1.05\\compat-audit-20261127\\class-skill-audit-20261129\\mage-attacks-live-2-20261130.json"
+      ]
+    },
+    "2534": {
+      "success": true,
+      "evidence": [
+        "D:\\1.05\\compat-audit-20261127\\class-skill-audit-20261129\\mage-attacks-live-2-20261130.json"
+      ]
+    },
+    "2536": {
+      "success": true,
+      "evidence": [
+        "D:\\1.05\\compat-audit-20261127\\class-skill-audit-20261129\\mage-attacks-live-2-20261130.json"
+      ]
+    },
+    "2537": {
+      "success": true,
+      "evidence": [
+        "D:\\1.05\\compat-audit-20261127\\class-skill-audit-20261129\\mage-attacks-live-2-20261130.json"
+      ]
+    },
+    "2539": {
+      "success": true,
+      "evidence": [
+        "D:\\1.05\\compat-audit-20261127\\class-skill-audit-20261129\\mage-attacks-live-2-20261130.json"
+      ]
+    },
+    "2540": {
+      "success": true,
+      "evidence": [
+        "D:\\1.05\\compat-audit-20261127\\class-skill-audit-20261129\\mage-attacks-live-2-20261130.json"
+      ]
+    },
+    "2544": {
+      "success": true,
+      "evidence": [
+        "D:\\1.05\\compat-audit-20261127\\class-skill-audit-20261129\\mage-attacks-live-2-20261130.json"
+      ]
+    },
+    "2545": {
+      "success": true,
+      "evidence": [
+        "D:\\1.05\\compat-audit-20261127\\class-skill-audit-20261129\\mage-attacks-live-2-20261130.json"
+      ]
+    },
+    "2546": {
+      "success": true,
+      "evidence": [
+        "D:\\1.05\\compat-audit-20261127\\class-skill-audit-20261129\\mage-attacks-live-2-20261130.json"
+      ]
+    },
+    "2549": {
+      "success": true,
+      "evidence": [
+        "D:\\1.05\\compat-audit-20261127\\class-skill-audit-20261129\\mage-attacks-live-2-20261130.json"
+      ]
+    },
+    "2550": {
+      "success": true,
+      "evidence": [
+        "D:\\1.05\\compat-audit-20261127\\class-skill-audit-20261129\\mage-attacks-live-2-20261130.json"
+      ]
+    },
+    "2551": {
+      "success": true,
+      "evidence": [
+        "D:\\1.05\\compat-audit-20261127\\class-skill-audit-20261129\\mage-attacks-live-2-20261130.json"
+      ]
+    },
+    "2552": {
+      "success": true,
+      "evidence": [
+        "D:\\1.05\\compat-audit-20261127\\class-skill-audit-20261129\\mage-awakened-2552-live-2-20261130.json"
+      ]
+    },
+    "2553": {
+      "success": true,
+      "evidence": [
+        "D:\\1.05\\compat-audit-20261127\\class-skill-audit-20261129\\mage-awakened-2553-live-20261130.json"
+      ]
+    },
+    "2560": {
+      "success": true,
+      "evidence": [
+        "D:\\1.05\\compat-audit-20261127\\class-skill-audit-20261129\\mage-attacks-live-2-20261130.json"
+      ]
+    },
+    "2530": {
+      "success": true,
+      "evidence": [
+        "D:\\1.05\\compat-audit-20261127\\class-skill-audit-20261129\\mage-basic-2530-live-20261130.json"
+      ]
+    },
+    "2532": {
+      "success": true,
+      "evidence": [
+        "D:\\1.05\\compat-audit-20261127\\class-skill-audit-20261129\\mage-control-2532-live-20261130.json"
+      ]
+    },
+    "2535": {
+      "success": true,
+      "evidence": [
+        "D:\\1.05\\compat-audit-20261127\\class-skill-audit-20261129\\mage-control-2535-live-20261130.json",
+        "D:\\1.05\\compat-audit-20261127\\class-skill-audit-20261129\\mage-shield-damage-live-2-20261130.json"
+      ]
+    },
+    "2538": {
+      "success": true,
+      "evidence": [
+        "D:\\1.05\\compat-audit-20261127\\class-skill-audit-20261129\\mage-control-2538-live-20261130.json"
+      ]
+    },
+    "2541": {
+      "success": true,
+      "evidence": [
+        "D:\\1.05\\compat-audit-20261127\\class-skill-audit-20261129\\mage-charm-live-2-20261130.json"
+      ]
+    },
+    "2547": {
+      "success": true,
+      "evidence": [
+        "D:\\1.05\\compat-audit-20261127\\class-skill-audit-20261129\\mage-holyword-live-20261130.json"
+      ]
+    },
+    "2554": {
+      "success": true,
+      "evidence": [
+        "D:\\1.05\\compat-audit-20261127\\class-skill-audit-20261129\\mage-blink-r0-live-2-20261130.json",
+        "D:\\1.05\\compat-audit-20261127\\class-skill-audit-20261129\\mage-blink-r1-live-20261130.json",
+        "D:\\1.05\\compat-audit-20261127\\class-skill-audit-20261129\\mage-blink-r2-live-2-20261130.json"
+      ]
+    },
+    "2555": {
+      "success": true,
+      "evidence": [
+        "D:\\1.05\\compat-audit-20261127\\class-skill-audit-20261129\\mage-guard-2555-live-6-20261130.json"
+      ]
+    },
+    "2556": {
+      "success": true,
+      "evidence": [
+        "D:\\1.05\\compat-audit-20261127\\class-skill-audit-20261129\\mage-guard-2556-live-5-20261130.json"
+      ]
+    },
+    "2557": {
+      "success": true,
+      "evidence": [
+        "D:\\1.05\\compat-audit-20261127\\class-skill-audit-20261129\\mage-arcana-r0-live-20261130.json",
+        "D:\\1.05\\compat-audit-20261127\\class-skill-audit-20261129\\mage-arcana-r1-live-20261130.json",
+        "D:\\1.05\\compat-audit-20261127\\class-skill-audit-20261129\\mage-arcana-r2-live-20261130.json",
+        "D:\\1.05\\compat-audit-20261127\\class-skill-audit-20261129\\mage-arcana-r3-live-20261130.json"
+      ]
+    },
+    "2558": {
+      "success": true,
+      "evidence": [
+        "D:\\1.05\\1.05CQYH\\CQYH\\Server\\Tools\\ClassSkillAudit\\Mage\\live-rune1-4.json",
+        "D:\\1.05\\1.05CQYH\\CQYH\\Server\\Tools\\ClassSkillAudit\\Mage\\live-rune2-3.json",
+        "D:\\1.05\\1.05CQYH\\CQYH\\Server\\Tools\\ClassSkillAudit\\Mage\\live-rune3-2.json"
+      ]
+    },
+    "2559": {
+      "success": true,
+      "evidence": [
+        "D:\\1.05\\compat-audit-20261127\\class-skill-audit-20261129\\mage-starfall-r0-live-20261130.json",
+        "D:\\1.05\\compat-audit-20261127\\class-skill-audit-20261129\\mage-starfall-r1-live-20261130.json",
+        "D:\\1.05\\compat-audit-20261127\\class-skill-audit-20261129\\mage-starfall-r2-live-20261130.json",
+        "D:\\1.05\\compat-audit-20261127\\class-skill-audit-20261129\\mage-starfall-r3-live-20261130.json"
+      ]
+    },
+    "2738": {
+      "success": true,
+      "evidence": [
+        "D:\\1.05\\compat-audit-20261127\\class-skill-audit-20261129\\mage-control-2738-live-2-20261130.json"
+      ]
+    },
+    "2741": {
+      "success": true,
+      "evidence": [
+        "D:\\1.05\\compat-audit-20261127\\class-skill-audit-20261129\\mage-pet-strength-live-20261130.json"
+      ]
+    }
+  },
+  "root_count": 30,
+  "all_roots_exercised": true,
+  "physical_rune_save_matrix_verified": true,
+  "element_runes_same_gs": true,
+  "player_starfall_verified": true,
+  "reports": {
+    "D:\\1.05\\compat-audit-20261127\\class-skill-audit-20261129\\mage-attacks-live-2-20261130.json": {
+      "sha256": "9e4bb2ff1173d20b68a4b74d132c500b691f735960d509231e2c920b87730c0b",
+      "success": true,
+      "gs_sha256": null
+    },
+    "D:\\1.05\\compat-audit-20261127\\class-skill-audit-20261129\\mage-basic-2530-live-20261130.json": {
+      "sha256": "ac3dcdeb9d0976b647572ccd59d5da390cb289d8adc36325dba8d3ccca2ec182",
+      "success": true,
+      "gs_sha256": "05198b0693578872564efa26b6c237dbec9692a66b75d1e8259d3af03296fa8b"
+    },
+    "D:\\1.05\\compat-audit-20261127\\class-skill-audit-20261129\\mage-control-2532-live-20261130.json": {
+      "sha256": "89a262a29c38d40b2efcfb6c6891d8cdfd93ca6e753acd56d8006925305f38f8",
+      "success": true,
+      "gs_sha256": "05198b0693578872564efa26b6c237dbec9692a66b75d1e8259d3af03296fa8b"
+    },
+    "D:\\1.05\\compat-audit-20261127\\class-skill-audit-20261129\\mage-control-2535-live-20261130.json": {
+      "sha256": "f851c74ce7954c6b26e7797fd49e726de17f0daa808232d4b425e0f6aeafffe8",
+      "success": true,
+      "gs_sha256": "05198b0693578872564efa26b6c237dbec9692a66b75d1e8259d3af03296fa8b"
+    },
+    "D:\\1.05\\compat-audit-20261127\\class-skill-audit-20261129\\mage-shield-damage-live-2-20261130.json": {
+      "sha256": "231aa2d4f05e0afe60724abd16df41287037811e9d17da16e9ae72a07f3c0f1a",
+      "success": true,
+      "gs_sha256": "05198b0693578872564efa26b6c237dbec9692a66b75d1e8259d3af03296fa8b"
+    },
+    "D:\\1.05\\compat-audit-20261127\\class-skill-audit-20261129\\mage-control-2538-live-20261130.json": {
+      "sha256": "914557bc42063e789c3d884330b100c497ab99add01ee8575f3da411a965a86a",
+      "success": true,
+      "gs_sha256": "05198b0693578872564efa26b6c237dbec9692a66b75d1e8259d3af03296fa8b"
+    },
+    "D:\\1.05\\compat-audit-20261127\\class-skill-audit-20261129\\mage-charm-live-2-20261130.json": {
+      "sha256": "a86612afbe34a02ce9444d23935979630ae51d8ae5a11f496358ec52b5d9e162",
+      "success": true,
+      "gs_sha256": "05198b0693578872564efa26b6c237dbec9692a66b75d1e8259d3af03296fa8b"
+    },
+    "D:\\1.05\\compat-audit-20261127\\class-skill-audit-20261129\\mage-holyword-live-20261130.json": {
+      "sha256": "3c686314277899ac418d18b93296ed150737e6af7f2012ef4cc8e9a717a54b62",
+      "success": true,
+      "gs_sha256": "05198b0693578872564efa26b6c237dbec9692a66b75d1e8259d3af03296fa8b"
+    },
+    "D:\\1.05\\compat-audit-20261127\\class-skill-audit-20261129\\mage-awakened-2552-live-2-20261130.json": {
+      "sha256": "c7940e321c1ae1d131f191ccacf059289208c9f9d1014adc61e1b564e05b7e78",
+      "success": true,
+      "gs_sha256": "05198b0693578872564efa26b6c237dbec9692a66b75d1e8259d3af03296fa8b"
+    },
+    "D:\\1.05\\compat-audit-20261127\\class-skill-audit-20261129\\mage-awakened-2553-live-20261130.json": {
+      "sha256": "754d23b86f2ebbc6064ca16aecfdee9014a0b893d0cae24e59458f74bd9b74a0",
+      "success": true,
+      "gs_sha256": "05198b0693578872564efa26b6c237dbec9692a66b75d1e8259d3af03296fa8b"
+    },
+    "D:\\1.05\\compat-audit-20261127\\class-skill-audit-20261129\\mage-blink-r0-live-2-20261130.json": {
+      "sha256": "c869a1390c496466aa1cfbc939a1b173d6f50efb9577dc229f003173c5b831fe",
+      "success": true,
+      "gs_sha256": null
+    },
+    "D:\\1.05\\compat-audit-20261127\\class-skill-audit-20261129\\mage-blink-r1-live-20261130.json": {
+      "sha256": "2f94f0538170580a5271cb83e9c3a554fbc69b7b3af8079029eac864a144caed",
+      "success": true,
+      "gs_sha256": null
+    },
+    "D:\\1.05\\compat-audit-20261127\\class-skill-audit-20261129\\mage-blink-r2-live-2-20261130.json": {
+      "sha256": "f80d3bcfd2753482d05be4087880af3aa57c02ff95024d4effb7b0d9f3626e76",
+      "success": true,
+      "gs_sha256": null
+    },
+    "D:\\1.05\\compat-audit-20261127\\class-skill-audit-20261129\\mage-guard-2555-live-6-20261130.json": {
+      "sha256": "0d24485359369e1c8d6b81b223af24a66b61d7ab99c58de285ee0920ffa6a543",
+      "success": true,
+      "gs_sha256": "05198b0693578872564efa26b6c237dbec9692a66b75d1e8259d3af03296fa8b"
+    },
+    "D:\\1.05\\compat-audit-20261127\\class-skill-audit-20261129\\mage-guard-2556-live-5-20261130.json": {
+      "sha256": "5d1b58fb18c7835588bf2b1cc298042c57f524fe4317e16875f9c1e1835ff2e1",
+      "success": true,
+      "gs_sha256": "05198b0693578872564efa26b6c237dbec9692a66b75d1e8259d3af03296fa8b"
+    },
+    "D:\\1.05\\compat-audit-20261127\\class-skill-audit-20261129\\mage-arcana-r0-live-20261130.json": {
+      "sha256": "04177ec5ec08f91a583cb579d6200ac30aca378d23e6e1a5905aee65f9b26892",
+      "success": true,
+      "gs_sha256": null
+    },
+    "D:\\1.05\\compat-audit-20261127\\class-skill-audit-20261129\\mage-arcana-r1-live-20261130.json": {
+      "sha256": "72413327afaef8cec20fa8952aab65f618ee3aa38c918e2b99960eacaa7ac000",
+      "success": true,
+      "gs_sha256": "df7cdc10a492e388f70d07fecaac5fd602d213206fc8e81a5a0a3c4695eace6b"
+    },
+    "D:\\1.05\\compat-audit-20261127\\class-skill-audit-20261129\\mage-arcana-r2-live-20261130.json": {
+      "sha256": "a1c09c1e77c124ea5724a5f5294346042a91c033efdbbcac7a10804be07488bb",
+      "success": true,
+      "gs_sha256": "df7cdc10a492e388f70d07fecaac5fd602d213206fc8e81a5a0a3c4695eace6b"
+    },
+    "D:\\1.05\\compat-audit-20261127\\class-skill-audit-20261129\\mage-arcana-r3-live-20261130.json": {
+      "sha256": "aa565e2cd48cf75c1d783d246b38a5ed952869b6f93519509fc3f6e1d3403f71",
+      "success": true,
+      "gs_sha256": "df7cdc10a492e388f70d07fecaac5fd602d213206fc8e81a5a0a3c4695eace6b"
+    },
+    "D:\\1.05\\1.05CQYH\\CQYH\\Server\\Tools\\ClassSkillAudit\\Mage\\live-rune1-4.json": {
+      "sha256": "3908714cebb2b8b33fdfbeb6c0a9eeb96a5056aca3a8b5af7cd3d83c2978ac1f",
+      "success": true,
+      "gs_sha256": "de14af6e7909a00024180f554590ab39d6d5aaf022a935d0ef3343cf8d0bdbea"
+    },
+    "D:\\1.05\\1.05CQYH\\CQYH\\Server\\Tools\\ClassSkillAudit\\Mage\\live-rune2-3.json": {
+      "sha256": "52fa52216258c1a26519519b63a4d3e21109b75721951016fb3f81b7f5e20288",
+      "success": true,
+      "gs_sha256": "de14af6e7909a00024180f554590ab39d6d5aaf022a935d0ef3343cf8d0bdbea"
+    },
+    "D:\\1.05\\1.05CQYH\\CQYH\\Server\\Tools\\ClassSkillAudit\\Mage\\live-rune3-2.json": {
+      "sha256": "d5f803287916ba1e8b4f5e241ec8e41282967a1e3064399c607a6c6214381ca8",
+      "success": true,
+      "gs_sha256": "de14af6e7909a00024180f554590ab39d6d5aaf022a935d0ef3343cf8d0bdbea"
+    },
+    "D:\\1.05\\compat-audit-20261127\\class-skill-audit-20261129\\mage-starfall-r0-live-20261130.json": {
+      "sha256": "46bf070c2dee18333e51bada51e3d984e8bf971ca354fcc4b17c78f81d61f683",
+      "success": true,
+      "gs_sha256": "df7cdc10a492e388f70d07fecaac5fd602d213206fc8e81a5a0a3c4695eace6b"
+    },
+    "D:\\1.05\\compat-audit-20261127\\class-skill-audit-20261129\\mage-starfall-r1-live-20261130.json": {
+      "sha256": "4d56b1a34e9b9913781179834e83b64c3c923e464254b987b3256afdb7dbd3d4",
+      "success": true,
+      "gs_sha256": "df7cdc10a492e388f70d07fecaac5fd602d213206fc8e81a5a0a3c4695eace6b"
+    },
+    "D:\\1.05\\compat-audit-20261127\\class-skill-audit-20261129\\mage-starfall-r2-live-20261130.json": {
+      "sha256": "befd7fcb4b67b41d0f94143d8fdb1853b2d582a34464a4d8754fac0a2872bdac",
+      "success": true,
+      "gs_sha256": "df7cdc10a492e388f70d07fecaac5fd602d213206fc8e81a5a0a3c4695eace6b"
+    },
+    "D:\\1.05\\compat-audit-20261127\\class-skill-audit-20261129\\mage-starfall-r3-live-20261130.json": {
+      "sha256": "682a215b2f9dc7e828d6e831a74d5e353bf22cdbf84e53c99c9cdeb83536a765",
+      "success": true,
+      "gs_sha256": "df7cdc10a492e388f70d07fecaac5fd602d213206fc8e81a5a0a3c4695eace6b"
+    },
+    "D:\\1.05\\compat-audit-20261127\\class-skill-audit-20261129\\mage-control-2738-live-2-20261130.json": {
+      "sha256": "db53d00779f8c6c0d7045e6ab9cfc65b03c8893760fda90b3b388daad995747a",
+      "success": true,
+      "gs_sha256": "05198b0693578872564efa26b6c237dbec9692a66b75d1e8259d3af03296fa8b"
+    },
+    "D:\\1.05\\compat-audit-20261127\\class-skill-audit-20261129\\mage-pet-strength-live-20261130.json": {
+      "sha256": "ea8158bdda63e3cfb763c7bbef693c441b6850f740a65282843fe911e302b022",
+      "success": true,
+      "gs_sha256": "05198b0693578872564efa26b6c237dbec9692a66b75d1e8259d3af03296fa8b"
+    },
+    "D:\\1.05\\compat-audit-20261127\\class-skill-audit-20261129\\mage-rune-equipment-live-20261130.json": {
+      "sha256": "2022ce3a1b53076c00219300631280f892270c330f5fa0783b47fdd2f61c8163",
+      "success": true,
+      "gs_sha256": "05198b0693578872564efa26b6c237dbec9692a66b75d1e8259d3af03296fa8b"
+    },
+    "D:\\1.05\\compat-audit-20261127\\class-skill-audit-20261129\\mage-starfall-player-resistance-live-20261130.json": {
+      "sha256": "b0f59f002fcbce4988e70a840fd9bc81c2a70c13909fe450b4301737ec78b68c",
+      "success": true,
+      "gs_sha256": "05198b0693578872564efa26b6c237dbec9692a66b75d1e8259d3af03296fa8b"
+    }
+  },
+  "gui_verified": false,
+  "bounds": [
+    "Root coverage means the listed ordinary WS behavior and cases, not an exhaustive all-level/all-rune Cartesian test.",
+    "2557 magic-accuracy numerical effect has no verified authored value; physical accuracy was not substituted.",
+    "15 appended RuneID identities use explicit0 issuance weights; equipment/save success is not reroll acquisition.",
+    "Guard2h/maxgrowth7 and ice188ms/speed3frames are disclosed native reconstructions.",
+    "Pet logout follows the existing zero offline-grace/reference policy; ordinary map following and skillbook saving verified separately.",
+    "Current public sources additionally contain a separately staged Talent integration; the running binary is identified by SHA, not HEAD alone."
+  ]
+}

@@ -1,0 +1,129 @@
+{
+  "success": true,
+  "rune": 2,
+  "owned_roles_only": true,
+  "gui_verified": false,
+  "invincible": false,
+  "owner": 1277,
+  "ally": 1278,
+  "pet": 268511142,
+  "normal_book_learning": {
+    "book": 33020,
+    "skill": 3027,
+    "before": 1,
+    "after": 0,
+    "acknowledged_level": 0
+  },
+  "rank": {
+    "rune": 2,
+    "level": 0
+  },
+  "geometry": {
+    "owner": [
+      32592,
+      3536
+    ],
+    "ally": [
+      32592,
+      3568
+    ],
+    "center": [
+      32592,
+      3536
+    ],
+    "enemies": {
+      "268511144": [
+        32528,
+        3536
+      ],
+      "268511143": [
+        32592,
+        3600
+      ]
+    }
+  },
+  "baseline_incoming": [
+    {
+      "caster": 268511143,
+      "spell": 3664,
+      "target": 1278,
+      "delta": -9
+    },
+    {
+      "caster": 268511143,
+      "spell": 3664,
+      "target": 1278,
+      "delta": -9
+    }
+  ],
+  "damage_hits": [
+    {
+      "caster": 1277,
+      "spell": 3027,
+      "target": 268511144,
+      "delta": -46
+    },
+    {
+      "caster": 1277,
+      "spell": 3027,
+      "target": 268511143,
+      "delta": -42
+    }
+  ],
+  "self_states": [
+    {
+      "aura": 30270,
+      "instance": 2,
+      "caster": 1277,
+      "duration": 3062
+    }
+  ],
+  "ally_states": [
+    {
+      "aura": 30270,
+      "instance": 2,
+      "caster": 1277,
+      "duration": 3062
+    }
+  ],
+  "resources": {
+    "mp_before": 975,
+    "mp_updates": [
+      925
+    ],
+    "runes_before": 595,
+    "runes_after": 594
+  },
+  "pet_states": [
+    {
+      "aura": 30270,
+      "instance": 3,
+      "caster": 1277,
+      "duration": 3062
+    },
+    {
+      "aura": 30273,
+      "instance": 4,
+      "caster": 1277,
+      "duration": 20000
+    }
+  ],
+  "cooldown_errors": [
+    "Game returned error 1306"
+  ],
+  "protected_incoming": [
+    {
+      "caster": 268511143,
+      "spell": 3664,
+      "target": 1278,
+      "delta": 0
+    },
+    {
+      "caster": 268511143,
+      "spell": 3695,
+      "target": 1278,
+      "delta": 0
+    }
+  ],
+  "errors": []
+}

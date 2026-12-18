@@ -1,0 +1,9 @@
+# Current client Config/00000.pak DefaultGame.ini [PhysiqueConfig].
+# All four BuyRecordPageCost entries are 5000000. 0 disables purchase.
+ExpansionGold 5000000
+# Per-completed-part maximum HP: reference behavior rebuilt as adjustable server
+# defaults. Current client guarantees maximum-HP behavior but omits magnitudes.
+Inheritance1 8
+Inheritance2 12
+Inheritance3 18
+Inheritance4 25

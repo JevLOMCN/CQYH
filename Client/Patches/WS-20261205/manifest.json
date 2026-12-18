@@ -1,0 +1,83 @@
+{
+  "baseline_commit": "ced9fdad05ae370516f2fef39b159444b6cfa389",
+  "files": [
+    {
+      "path": "Binaries/Win64/ws_105_visual_patch.dll",
+      "sha256": "8fafed37303a94864cace27dd375f02377cf77c0707a2889bf2b1670d6af7920",
+      "bytes": 365056
+    },
+    {
+      "path": "Binaries/Win64/ws_105_visual_patch.ini",
+      "sha256": "0eb1dbaf7d0f9b431212ca9b1c3711d55b6a46398e350cd34c27cd462d4ec3a4",
+      "bytes": 365
+    },
+    {
+      "path": "MMOGame/Config/spell.txt",
+      "sha256": "b20b049cc2eb7ab2c96b70d45823505ad8a3e7a71dff626f18985d438f0ed961",
+      "bytes": 3999724
+    },
+    {
+      "path": "MMOGame/CookedPC/MMOContent/05.Archetype/06.ManagerData/GamePlayData.upk",
+      "sha256": "4748e778e16492c8440d0d23ff8b8da4bdcbf2bb87fca3d382998828058d0c3e",
+      "bytes": 223486
+    },
+    {
+      "path": "MMOGame/CookedPC/MMOContent/06_Ability/01_Players/01_Warrior/1032_cq_PowerSword.upk",
+      "sha256": "9ba11b15315f3a6e03365661d423ca181d04873b4734864b5e0d6b3ffc7abbec",
+      "bytes": 115676
+    },
+    {
+      "path": "MMOGame/CookedPC/MMOContent/06_Ability/01_Players/01_Warrior/1034_cq_MoonSword.upk",
+      "sha256": "23c5bda01c086b31c5d0f56d223bdd980dbd355072e1e54c933e33102bcef7bb",
+      "bytes": 71333
+    },
+    {
+      "path": "MMOGame/CookedPC/MMOContent/06_Ability/01_Players/01_Warrior/1042_cq_ExplosionSword.upk",
+      "sha256": "7252e0a258510c18d328ef85c812d081578707ebed99e383331fe37af0b647e4",
+      "bytes": 62359
+    },
+    {
+      "path": "MMOGame/CookedPC/MMOContent/06_Ability/01_Players/04_Assassin/1530_CQ_NormalAttack.upk",
+      "sha256": "87a47984452363c1e0d74c73d1192b12eafb67c96f0bcbdd0268e767cc66b067",
+      "bytes": 24606
+    },
+    {
+      "path": "MMOGame/CookedPC/MMOContent/06_Ability/01_Players/04_Assassin/1533_CQ_CripplePoison.upk",
+      "sha256": "bf7d756f4975ca03d469cfb9645bd8a767910c619361b62df80077168e64d53a",
+      "bytes": 52984
+    },
+    {
+      "path": "MMOGame/CookedPC/MMOContent/06_Ability/01_Players/04_Assassin/1538_CQ_Grim.upk",
+      "sha256": "f3bb43872a0d7c3d1fd28dc271aa2a31122d03c69a7e0272764c9650de9a229c",
+      "bytes": 18835
+    },
+    {
+      "path": "MMOGame/CookedPC/MMOContent/06_Ability/01_Players/04_Assassin/1545_CQ_Tusk.upk",
+      "sha256": "31cc0863cc6329a102e67e9177b7e260dec1d4e17c79d96bed5c3c27a045bb9b",
+      "bytes": 20479
+    },
+    {
+      "path": "MMOGame/CookedPC/MMOContent/06_Ability/01_Players/04_Assassin/1547_CQ_RotateBlade.upk",
+      "sha256": "79dff4e9489fa1f162bd5239125661a5d2c851fc27b4bbe14f49da54941844fd",
+      "bytes": 16352
+    },
+    {
+      "path": "MMOGame/CookedPC/MMOContent/06_Ability/01_Players/06_Spear/1203_Sweep.upk",
+      "sha256": "81e6abf5551841ab735866622183f1e7d7c6dbdc497c8296d59b3ffd950a6445",
+      "bytes": 39020
+    },
+    {
+      "path": "MMOGame/CookedPC/MMOContent/06_Ability/01_Players/06_Spear/1209_DragonArmor.upk",
+      "sha256": "7a37c124a72d26fd13cd72d76a6e226cc947b2262ccb0286ecf4f9539f6e2b5c",
+      "bytes": 18475
+    },
+    {
+      "path": "MMOGame/CookedPC/MMOContent/08_NPCTemplate/NPC/Npc_Mir/Nt_Npc_Mir_Pb01.upk",
+      "sha256": "fa332d4c2f6019b9d12eaffd28c3236993899e45edc90e6b33af1eeeb13e7069",
+      "bytes": 74795
+    }
+  ],
+  "remote_touched": false,
+  "gui_verified": false,
+  "user_will_verify": true
+}

@@ -1,0 +1,11 @@
+daily_rounds 3
+win_score 5000
+round_pause_seconds 18000
+start_hour 10
+weekly_hour 20
+weekly_minute 55
+reward_fragments 1
+essence_score 25
+mushroom_score 10
+bear_score 10
+invader_score 5

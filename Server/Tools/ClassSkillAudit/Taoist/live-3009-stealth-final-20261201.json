@@ -1,0 +1,42 @@
+{
+  "success": true,
+  "skill": 3009,
+  "owned_roles_only": true,
+  "gui_verified": false,
+  "god_for_outgoing_only": true,
+  "caster": 1602,
+  "normal_book_learning": {
+    "book": 33009,
+    "skill": 3009,
+    "before": 1,
+    "after": 0,
+    "acknowledged_level": 0
+  },
+  "self_states": [
+    {
+      "aura": 30090,
+      "instance": 150994946,
+      "caster": 1602,
+      "duration": 51000
+    }
+  ],
+  "ally_states": [],
+  "payment": {
+    "mp_before": 1003,
+    "mp_after": 1002,
+    "runes_before": 600,
+    "runes_after": 599
+  },
+  "break_stealth": {
+    "removed_packet": false,
+    "still_present": false,
+    "hits": [
+      {
+        "caster": 1602,
+        "spell": 30052,
+        "target": 268511232,
+        "delta": -28
+      }
+    ]
+  }
+}

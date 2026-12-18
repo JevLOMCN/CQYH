@@ -1,4 +1,4 @@
-﻿LoadPackage("gameworld.pkg");
+LoadPackage("gameworld.pkg");
 LoadPackage("scene.pkg");
 LoadPackage("character.pkg");
 LoadPackage("role.pkg");
@@ -519,7 +519,20 @@ function AddItemToRole(ItemId, Count, RoleID)
 end
 
 -- Add currency
+local function ValidGmMoney(moneytype, count, allowZero)
+    local minimum = allowZero and 0 or 1;
+    if type(moneytype) ~= "number" or moneytype ~= math.floor(moneytype)
+        or moneytype < 0 or moneytype >= MONEYTYPE_COUNT
+        or type(count) ~= "number" or count ~= math.floor(count)
+        or count < minimum or count > 2000000000 then
+        echo("货币参数错误：.addmoney 1 3000000 增加金币；.addmoney 3 10000 增加元宝。必须填写货币类型和整数数量。");
+        return false;
+    end
+    return true;
+end
+
 function AddMoneyToRole(MoneyType, Count, RoleID)
+    if not ValidGmMoney(MoneyType, Count, false) then return false end
     print("执行Lua函数 AddMoneyToRole(MoneyType, Count, RoleID)");
 	
 	local oRole = g_oGameWorld:FindRole(RoleID);
@@ -531,6 +544,7 @@ end
 
 -- Deduct currency
 function SubMoneyToRole(MoneyType, Count, RoleID)
+    if not ValidGmMoney(MoneyType, Count, false) then return false end
     print("执行Lua函数 SubMoneyToRole(MoneyType, Count, RoleID)");
 	
 	local oRole = g_oGameWorld:FindRole(RoleID);
@@ -844,18 +858,50 @@ function CastPos(id, level, x, y, z)
         TargetRole:CastSpell(id, level, nil, x, y, z)
 end
 
-function AddItem(id, count)
+local sorcererBookIds = {
+    ['妖术弹']=37001, ['demonic art bolt']=37001,
+    ['邪爪握']=37002, ['evil claw grip']=37002,
+    ['灵魂冲击']=37003, ['soul strike']=37003,
+    ['驭魂咒']=37004, ['soul control curse']=37004,
+    ['扰心咒']=37005, ['mind disturbing curse']=37005,
+    ['妖能化晶']=37006, ['demonic energy crystallization']=37006,
+    ['魂冲咒']=37007, ['soul rush curse']=37007,
+    ['灭魂']=37008, ['soul extinction']=37008,
+    ['离怨咒']=37009, ['resentment-parting curse']=37009,
+    ['汲魂咒']=37010, ['soul absorb curse']=37010,
+    ['锁灵咒']=37011, ['spirit lock curse']=37011,
+    ['御冥咒']=37012, ['netherworld guard curse']=37012,
+    ['妖影幻形']=37013, ['demon shadow transformation']=37013,
+    ['觉醒·妖力灌体']=37014, ['awakening: demon power infusion']=37014,
+    ['觉醒·御魔咒']=37015, ['awakening: demon ward curse']=37015,
+    ['觉醒·妖能吞噬']=37016, ['awakening: demon energy devour']=37016,
+}
+function AddItem(id, count, ...)
+    -- The GM console may split multi-word English names into Lua arguments.
     if type(id) == 'string' then
-		local newid = CDataManager_ITEM_DATA_:GetInstance():GetID(id);
-		if newid == 0 then
-		    newid = CDataManager_EQUIP_DATA_:GetInstance():GetID(id);
-		end
-		id = newid;
+        local name = id:match('^%s*(.-)%s*$')
+        if select('#', ...) > 0 or (type(count)=='string' and not tonumber(count)) then
+            local parts = {name, count, ...}
+            local last = #parts
+            count = tonumber(parts[last])
+            if count then last = last - 1 end
+            name = table.concat(parts, ' ', 1, last)
+            if not sorcererBookIds[name:lower()] then echo('未找到道具，请核对名称和数量'); return false end
+        end
+        id = tonumber(name) or sorcererBookIds[name:lower()] or CDataManager_ITEM_DATA_:GetInstance():GetID(name)
+        if not id or id == 0 then id = CDataManager_EQUIP_DATA_:GetInstance():GetID(name) end
     end
-    if not count then
-        count = 1;
+    if type(id) ~= 'number' or id < 99 or id > 2147483647 or id ~= math.floor(id) then
+        echo('未找到道具，请核对名称或编号'); return false
     end
-    TargetRole:GetItemBag():AddItem(id, count, ITEMLOG_GM_COMMAND, 0, false)
+    if count == nil then count = 1 else count = tonumber(count) end
+    if not count or count <= 0 or count > 2147483647 or count ~= math.floor(count) then
+        echo('道具数量必须为正整数'); return false
+    end
+    local result = TargetRole:GetItemBag():AddItem(id, count, ITEMLOG_GM_COMMAND, 0, false)
+    if result ~= errSuccess then echo('添加道具失败，返回码 '..tostring(result)); return false end
+    
+    return true
 end
 
 function SetRefineLevel(slot, level)
@@ -863,6 +909,7 @@ function SetRefineLevel(slot, level)
 end
 
 function AddMoney(moneytype, count)
+    if not ValidGmMoney(moneytype, count, false) then return false end
 	TargetRole:GetItemBag():AddMoney(moneytype, count, MONEYLOG_GM_COMMAND, 0);
 end
 
@@ -872,6 +919,7 @@ function AddMasterExp(count)
 end
 
 function SubMoney(moneytype, count)
+    if not ValidGmMoney(moneytype, count, false) then return false end
     TargetRole:GetItemBag():SubMoney(moneytype, count, MONEYLOG_GM_COMMAND, 0);
 end
 
@@ -893,6 +941,7 @@ function AddAllPotion()
 end
 
 function SetMoney(moneytype, count)
+    if not ValidGmMoney(moneytype, count, true) then return false end
 	TargetRole:GetItemBag():SetMoney(moneytype, count);
 end
 
@@ -1202,9 +1251,10 @@ function SceneInfo()
 
 end
 
-function CompleteQuest(questID)
+function CompleteQuest(questID, selectedAwardIndex)
 	local oQuestList = TargetRole:GetQuestList();
-	return oQuestList:Complete(questID);
+	-- Keep the legacy default; an explicit index can select the seventh reward.
+	return oQuestList:Complete(questID, selectedAwardIndex or 0);
 end
 
 function AcceptQuest(questID)
@@ -1230,17 +1280,24 @@ function UnEquipTitle()
 end
 
 function EquipRune(spell_id, slot_id, rune_slot)
-	local ret = TargetRole:ActivateRune(spell_id, rune_slot);
-	if ret ~= errSuccess then
-		print("Activate rune failed");
+	-- Native1.05 targets a spell set; the old activation API no longer exists.
+	-- Keep compatibility with the old spell,slot,rune GM syntax.
+	local rune = rune_slot or slot_id;
+	if type(spell_id) ~= 'number' or type(rune) ~= 'number'
+		or rune < 0 or rune > 255 or rune ~= math.floor(rune) then
+		echo('用法: equiprune 技能编号 铭文编号(0-255，以实际技能模板为准)');
+		return false;
 	end
-
-	print(spell_id..", "..slot_id..", "..rune_slot);
-
-	ret = TargetRole:EquipRune(slot_id, rune_slot);
-	if ret ~= errSuccess then
-		print("Equip rune failed");
+	if not CSpellConfig:GetInstance():FindSpellTemplate(spell_id, 0, rune) then
+		echo('该技能没有对应铭文');
+		return false;
 	end
+	if not TargetRole:EquipRune(spell_id, rune) then
+		echo('铭文装备失败');
+		return false;
+	end
+	echo('已装备铭文: '..spell_id..' / '..rune);
+	return true;
 
 end
 
@@ -4966,13 +5023,17 @@ function SetGambleCount(type, level, value)
 end
 
 function MingWen(runeid1, runeid2)
-	local bag = TargetRole:GetItemBag();
-	local weapon = bag:GetItem(CONSLOT_EQUIPPED, NES_MAIN_HAND);
-	if weapon == nil then
-		return;
-	end
-	weapon.m_iteminfo.m_wRune[0] = runeid1;
-	weapon.m_iteminfo.m_wRune[1] = runeid2;
+    if type(runeid1) ~= "number" or type(runeid2) ~= "number" or
+       runeid1 ~= math.floor(runeid1) or runeid2 ~= math.floor(runeid2) or
+       runeid1 < 0 or runeid2 < 0 or runeid1 > 65535 or runeid2 > 65535 then
+        echo("用法: mingwen 第一铭文ID 第二铭文ID，0 表示清空对应格")
+        return false
+    end
+    if not TargetRole:GetItemBag():GmWeaponRunes(runeid1,runeid2) then
+        echo("请检查主手武器、职业和铭文编号，不可重复同一技能")
+        return false
+    end
+    return true
 end
 
 function XingYun(v)

@@ -120,6 +120,15 @@ bool STDCALL mysql_stmt_bind_param(MYSQL_STMT* value, MYSQL_BIND* parameters)
 }
 bool STDCALL mysql_stmt_bind_result(MYSQL_STMT* value, MYSQL_BIND* results)
 { statement(value).results = results; return false; }
+unsigned int STDCALL mysql_stmt_field_count(MYSQL_STMT* value)
+{
+    const auto& stmt = statement(value);
+    if (stmt.scripted && !stmt.rows.empty())
+        return static_cast<unsigned int>(stmt.rows.front().size());
+    // The manager only needs to distinguish bound SELECT results from DML.
+    // Keep fake handles out of the real client DLL's metadata accessors.
+    return stmt.results ? 1U : 0U;
+}
 int STDCALL mysql_stmt_execute(MYSQL_STMT* value)
 {
     ++fake_mysql::executions;

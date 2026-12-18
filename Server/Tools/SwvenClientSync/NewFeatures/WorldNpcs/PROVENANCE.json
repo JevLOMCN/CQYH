@@ -1,0 +1,27 @@
+{
+  "candidate": "D:\\1.05\\compat-audit-20261211\\new-features\\world\\npc-candidate-v2",
+  "replay_files_identical": true,
+  "files_replayed": 15,
+  "read_only_input_sha256": {
+    "D:\\1.05\\1.05CQYH\\CQYH\\Server\\Tools\\SwvenClientSync\\NewFeatures\\WorldNpcs\\stage_world_npcs.py": "5A3FD0848E5348EB0D070BC82FE4FE3E62844ED9786246070B922E5A0083AEAC",
+    "D:\\1.05\\1.05CQYH\\CQYH\\Server\\Tools\\SwvenClientSync\\NewFeatures\\WorldNpcs\\verify_world_npcs.py": "BED2C5DCE8C007972CC5F2DF8EBCDCFEF034B7C68861FEB2EF1FB2430EE0029D",
+    "D:\\1.05\\compat-audit-20261211\\new-features\\world\\audit.py": "56E6718433DEF08EBAC117B8996C936239334D616F0A98682D5F5757B7F0E073",
+    "D:\\1.05\\compat-audit-20261211\\new-features\\world\\audit.json": "7E19F4A809E21D57C2C793DA5B75E77E90AB3D55E7643DA0853F8E5277C755A1",
+    "D:\\1.05\\compat-audit-20261211\\swven-settings-full\\gmi-all-data.log": "BDEC3D6E82BFF51C3D66E4457E37F3D7674F30D5DCD8610421067377A14CC681",
+    "D:\\1.05\\compat-audit-20261211\\swven-settings-full\\full-resource-export\\config\\npc.txt": "E9BE51C071C7F0F73D54FBBD9E53F103063531EB012459C3D12992A305C2D551"
+  },
+  "verification": {
+    "checks": 528,
+    "passed": true,
+    "candidate_points": 31,
+    "new_templates": 15,
+    "changed_files": 15,
+    "gui_verified": false,
+    "live_spawn_verified": false,
+    "runtime_modified": false,
+    "remote_touched": false
+  },
+  "remote_touched": false,
+  "runtime_modified": false,
+  "game_version_type": "not_verified; only HideInVersion=0 accepted"
+}

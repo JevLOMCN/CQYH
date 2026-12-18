@@ -1,0 +1,23 @@
+{
+  "version": "v32-mall-framing",
+  "local_time": "2026-12-12 00:35:43",
+  "backup": "D:\\1.05\\compat-audit-20261212\\mall-disconnect\\backup-20261212-003445",
+  "files": [
+    {
+      "name": "gateserver64.exe",
+      "target": "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime\\bin\\gateserver\\gateserver64.exe",
+      "candidate": "D:\\1.05\\compat-audit-20261212\\mall-disconnect\\gate\\gateserver64.exe",
+      "old": "414EB3F662F067374A682CBB66ED834D2FC874C459C4F4C07B3B58F01CDB9CB5",
+      "sha256": "F8EC875608E23732C7F91650837CC1E82A9F23A65C1C408554D7D6C5D93FDD82"
+    }
+  ],
+  "ready": true,
+  "gate_checks": 1400,
+  "gui_verified": false,
+  "remote_touched": false,
+  "client_changed": false,
+  "gs_changed": false,
+  "manage_changed": false,
+  "configuration_changed": false,
+  "player_data_directly_edited": false
+}

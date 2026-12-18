@@ -1,0 +1,47 @@
+{
+  "success": false,
+  "skill": 3010,
+  "owned_roles_only": true,
+  "gui_verified": false,
+  "god_for_outgoing_only": true,
+  "role": 1593,
+  "normal_book_learning": {
+    "book": 33010,
+    "skill": 3010,
+    "before": 1,
+    "after": 0,
+    "acknowledged_level": 0
+  },
+  "missing_before_cast": 100,
+  "damage_hits": [
+    {
+      "caster": 1593,
+      "spell": 3010,
+      "target": 268511208,
+      "delta": -32
+    }
+  ],
+  "heal_hits": [],
+  "projectiles": [
+    "60000f003906000094750000290100"
+  ],
+  "hp": {
+    "before": [
+      664,
+      764
+    ],
+    "after": [
+      658,
+      764
+    ]
+  },
+  "payment": {
+    "mp_before": 1003,
+    "mp_after": 999,
+    "runes_before": 600,
+    "runes_after": 599
+  },
+  "error": "No observed self heal/lifesteal",
+  "traceback": "Traceback (most recent call last):\n  File \"D:\\1.05\\1.05CQYH\\CQYH\\Server\\Tools\\ClassSkillAudit\\Taoist\\probe_blood.py\", line 95, in main\n    assert after[0] > before[0] or heals, \"No observed self heal/lifesteal\"\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: No observed self heal/lifesteal\n",
+  "errors": []
+}

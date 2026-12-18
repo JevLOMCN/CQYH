@@ -1,0 +1,18 @@
+{
+  "status": "core-ready-for-coordinator-freeze",
+  "branch": "codex/ws-sync-105",
+  "head": "3e2466547512f7e51dc7f89963606a58be16851b",
+  "sha256": {
+    "Server/NewServer/inc/gameworld/taoist_skills.h": "91cf0feff78ec040f9cf26fdaff665c0f80984ef88eb8d6cfa4f205000508c78",
+    "Server/NewServer/src/gameworld/object/taoist_skills.cpp": "7ca0fd405fdf196ac6fcd19918edd9766dc158b19710f5b4e3291da8bf6e2d24",
+    "Server\\Tools\\ClassSkillAudit\\Taoist\\PUBLIC_INTEGRATION.patch": "c38e2e06ab963d14f0dc216769e8c81f0ac1ca2569f9cc43b9aadeeeb07e1108",
+    "Server\\Tools\\ClassSkillAudit\\Taoist\\candidate-core\\manifest.json": "43e3e33d97411486da16d7f97dacb18b5c4b33227e76f6932e7870a55e2a4763",
+    "Server\\Tools\\ClassSkillAudit\\Taoist\\probe_core.py": "b863c8056f3ac248a52f60d63363199f0619c968f0027dceebd88a8edcc86989",
+    "Server\\Tools\\ClassSkillAudit\\Taoist\\probe_pet.py": "703407d033c9cdc69695b99c6e2dff0a6b5588f0530c3129414a5a53e47fef8f"
+  },
+  "public_applied": false,
+  "built_shared": false,
+  "deployed": false,
+  "ws_verified": false,
+  "gui_verified": false
+}

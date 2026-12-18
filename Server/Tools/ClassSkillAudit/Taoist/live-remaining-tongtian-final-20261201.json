@@ -1,0 +1,240 @@
+{
+  "success": true,
+  "gui_verified": false,
+  "owned_roles_only": true,
+  "rng_override": false,
+  "mode": "tongtian",
+  "owner": 1582,
+  "rune": {
+    "rune_id": 30222,
+    "weapon": 99900021,
+    "normal_unequip_equip": true,
+    "gm_item_preparation_only": true
+  },
+  "stages": [
+    {
+      "families": 0,
+      "hits": [
+        {
+          "time": 12578.671,
+          "caster": 1582,
+          "spell": 30052,
+          "serial": "140100",
+          "target": 268511185,
+          "delta": -15,
+          "hex": "61002e06000064750000140100d1270110f1ffffff00000000200005",
+          "caster_xy": [
+            32592,
+            3536
+          ],
+          "target_xy": [
+            32592,
+            3600
+          ],
+          "target_positions": {
+            "268511185": [
+              32592,
+              3600
+            ]
+          }
+        }
+      ],
+      "traces": []
+    },
+    {
+      "families": 1,
+      "hits": [
+        {
+          "time": 12585.671,
+          "caster": 1582,
+          "spell": 30052,
+          "serial": "150100",
+          "target": 268511187,
+          "delta": -21,
+          "hex": "61002e06000064750100150100d3270110ebffffff00000000200005",
+          "caster_xy": [
+            32592,
+            3536
+          ],
+          "target_xy": [
+            32528,
+            3536
+          ],
+          "target_positions": {
+            "268511185": [
+              32592,
+              3600
+            ],
+            "268511187": [
+              32528,
+              3536
+            ]
+          }
+        }
+      ],
+      "traces": []
+    },
+    {
+      "families": 2,
+      "hits": [
+        {
+          "time": 12592.671,
+          "caster": 1582,
+          "spell": 30052,
+          "serial": "160100",
+          "target": 268511189,
+          "delta": -28,
+          "hex": "61002e06000064750200160100d5270110e4ffffff00000000200005",
+          "caster_xy": [
+            32592,
+            3536
+          ],
+          "target_xy": [
+            32592,
+            3600
+          ],
+          "target_positions": {
+            "268511189": [
+              32592,
+              3600
+            ]
+          }
+        }
+      ],
+      "traces": [
+        {
+          "phase": "tongtian",
+          "owner": 1582,
+          "actor": 1582,
+          "target": 268511189,
+          "spell": 30052,
+          "serial": 22,
+          "cast": 1,
+          "effect": 5,
+          "before": 24,
+          "after": 28,
+          "chance": -1,
+          "roll": -1
+        }
+      ]
+    }
+  ],
+  "blood_hits": [
+    {
+      "time": 12598.359,
+      "caster": 1582,
+      "spell": 3010,
+      "serial": "180100",
+      "target": 268511190,
+      "delta": -23,
+      "hex": "61002e060000c20b0000180100d6270110e9ffffff00000000200005",
+      "caster_xy": [
+        32592,
+        3536
+      ],
+      "target_xy": [
+        32592,
+        3600
+      ],
+      "target_positions": {
+        "268511190": [
+          32592,
+          3600
+        ]
+      }
+    }
+  ],
+  "blood_traces": [
+    {
+      "phase": "tongtian",
+      "owner": 1582,
+      "actor": 1582,
+      "target": 268511190,
+      "spell": 3010,
+      "serial": 24,
+      "cast": 1,
+      "effect": 5,
+      "before": 19,
+      "after": 23,
+      "chance": -1,
+      "roll": -1
+    }
+  ],
+  "saved_rune": {
+    "rune": 2,
+    "level": 3
+  },
+  "final_errors": [],
+  "native_traces": [
+    {
+      "phase": "strengthen3108",
+      "owner": 1582,
+      "actor": 268511188,
+      "target": 268511187,
+      "spell": 6048,
+      "serial": 1,
+      "cast": 1,
+      "effect": 5,
+      "before": 30,
+      "after": 34,
+      "chance": -1,
+      "roll": -1
+    },
+    {
+      "phase": "tongtian",
+      "owner": 1582,
+      "actor": 1582,
+      "target": 268511189,
+      "spell": 30052,
+      "serial": 22,
+      "cast": 1,
+      "effect": 5,
+      "before": 24,
+      "after": 28,
+      "chance": -1,
+      "roll": -1
+    },
+    {
+      "phase": "strengthen3108",
+      "owner": 1582,
+      "actor": 268511188,
+      "target": 268511189,
+      "spell": 6048,
+      "serial": 2,
+      "cast": 1,
+      "effect": 5,
+      "before": 43,
+      "after": 47,
+      "chance": -1,
+      "roll": -1
+    },
+    {
+      "phase": "tongtian",
+      "owner": 1582,
+      "actor": 1582,
+      "target": 268511190,
+      "spell": 3010,
+      "serial": 24,
+      "cast": 1,
+      "effect": 5,
+      "before": 19,
+      "after": 23,
+      "chance": -1,
+      "roll": -1
+    },
+    {
+      "phase": "strengthen3108",
+      "owner": 1582,
+      "actor": 268511188,
+      "target": 268511190,
+      "spell": 6048,
+      "serial": 3,
+      "cast": 1,
+      "effect": 5,
+      "before": 44,
+      "after": 48,
+      "chance": -1,
+      "roll": -1
+    }
+  ]
+}

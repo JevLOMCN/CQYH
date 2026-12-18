@@ -1,21 +1,22 @@
-evtAIInteract = 
-{ batSequencer,
-	{ batRoleOpenDialog, param = { 666810, 50000, 'get_power()', 0 } },
-	{ batSelector, 
-		{ batSequencer, 
-			{batRoleCheckInteractOption, param = { 1 } },
-			{batSelector,
-				{batSequencer,
-					{ Occupied_Top },
-					{ batRoleErectStatue },
-				},
-				{batSequencer,
-					{ batRoleOpenDialog, param = { 666757, 50000, 0, 0 } },
-				},
-			},
-		},
-		{batSequencer,
-			{ batRoleOpenDialog, param = { 666757, 50000, 0, 0 } },
-		},
-	},	
+evtAIInteract = 
+{ batSequencer,
+	{ batRoleOpenDialog, param = { strWorldStatue, 50000, 'get_power()', 0 } },
+	{ batSelector, 
+		{ batSequencer, 
+			{batRoleCheckInteractOption, param = { 1 } },
+			{batSelector,
+				{batSequencer,
+					{ Occupied_Top },
+					{ batRoleErectStatue },
+                    { Record_Top },
+				},
+				{batSequencer,
+					{ batRoleOpenDialog, param = { strWorldStatueFail, 50000, 0, 0 } },
+				},
+			},
+		},
+		{batSequencer,
+			{ batRoleOpenDialog, param = { strWorldStatueFail, 50000, 0, 0 } },
+		},
+	},	
 };

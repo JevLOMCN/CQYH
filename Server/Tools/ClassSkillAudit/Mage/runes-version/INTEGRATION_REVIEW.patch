@@ -1,0 +1,165 @@
+--- a/Server/NewServer/src/gameworld/CMakeLists.txt
++++ b/Server/NewServer/src/gameworld/CMakeLists.txt
+@@ -91,6 +91,7 @@
+     object/rogue_strengthen.cpp
+     object/spear_skills.cpp
+     object/warrior_skills.cpp
++    object/mage_skills.cpp
+     object/taoist_skills.cpp
+     object/sorcerer_clone.cpp
+     object/sorcerer_auto_skill.cpp
+--- a/Server/NewServer/src/gameworld/attribute/char_modifier.cpp
++++ b/Server/NewServer/src/gameworld/attribute/char_modifier.cpp
+@@ -1,4 +1,5 @@
+ ﻿#include "stdafx.h"
++#include "mage_skills.h"
+ #include "attribute/ws_class_attack_policy.h"
+ #include "char_modifier.h"
+ 
+@@ -9894,6 +9895,7 @@
+     if (rollback || !caster || caster->IsDead()) return mrcFalse;
+     if (family==1042 || family==1043 || family==1046 || family==1047 || family==1049 || family==1050 || family==1051)return cqyh::warrior::OnCast(caster,family,phase);
+     if (family == 3019 || family == 3025 || family == 3024 || family == 3027)return cqyh::taoist::OnCast(caster,family,phase);
++    if (family == 2554 || family == 2557 || family == 2559) return cqyh::mage::OnCast(caster,family,phase);
+     if (family == 1541) return cqyh::rogue_dart::OnCast(caster,phase != 0);
+     if (family == 1538) return cqyh::rogue_cold::OnCast(caster,phase != 0);
+     if (family == 1537) return cqyh::rogue_blink::Pulse(caster);
+--- a/Server/NewServer/src/gameworld/ai/bt_action.cpp
++++ b/Server/NewServer/src/gameworld/ai/bt_action.cpp
+@@ -1215,7 +1215,7 @@
+     if (pData->nBornType == petBornByMage)
+     {
+         nChaseThreshold = pCtx->poChar->GetAIProcessor()->GetVariable(PET_AI_MAGE_CHASE_THRESHOLD);
+-        nPreferDistance = nChaseThreshold = pCtx->poChar->GetAIProcessor()->GetVariable(PET_AI_MAGE_PREFER_DISTANCE);
++        nPreferDistance = pCtx->poChar->GetAIProcessor()->GetVariable(PET_AI_MAGE_PREFER_DISTANCE);
+     }
+ 
+     nRetCode = pCtx->poChar->GetAIProcessor()->Chase(nPreferDistance, nChaseThreshold, nChaseDelayFrame);
+--- a/Server/NewServer/src/gameworld/spell/spell_instance.cpp
++++ b/Server/NewServer/src/gameworld/spell/spell_instance.cpp
+@@ -1,4 +1,5 @@
+ #include "stdafx.h"
++#include "mage_skills.h"
+ #include "mount_selection_policy.h"
+ #include "spell_instance.h"
+ #include "spell_data.h"
+@@ -65,6 +66,7 @@
+ 	LOG_PROCESS_ERROR(poChar);
+ 
+ 	pInfo->CopyTo(this);
++	cqyh::mage::Prepare(poChar,this);
+ 	// Riding while already mounted is an exit operation. Keep the ordinary
+ 	// spell validation/serial/ack path, but never enter its mount-up preparation.
+ 	m_bInstantDismount = GetID() == cqyh::mount::RidingSpell
+@@ -197,6 +199,7 @@
+ 	poRegion = poCaster->GetRegion();
+ 	LOG_PROCESS_ERROR(poRegion);
+ 
++	cqyh::mage::Committed(poCaster,this);
+ 	poCaster->ApplyModifierTree(GetAttr(satOnCast), this);
+     if (GetID() == 3212 && poCaster->GetObjType() == otRole)
+         cqyh::sorcerer_clone::Summon(poCaster, this);
+--- a/Server/NewServer/src/gameworld/spell/spell_bullet.cpp
++++ b/Server/NewServer/src/gameworld/spell/spell_bullet.cpp
+@@ -1,4 +1,5 @@
+ ﻿#include "stdafx.h"
++#include "mage_skills.h"
+ #include "attribute/ws_class_attack_policy.h"
+ #include "role.h"
+ #include <cstdlib>
+@@ -121,6 +122,7 @@
+ 
+ BOOL CBullet::Init(INT32 eEffectType, INT32 nCastSerial, INT32 nEffectSerial, INT32 nIndex, INT32 nDelayFrm)
+ {
++	cqyh::mage::ResetBullet(this);
+ 	cqyh::warrior::ResetBullet(this);
+ 	cqyh::archer::ResetRapid(this);
+ 	LOG_PROCESS_ERROR(eEffectType > betInvalid && eEffectType < betTotal);
+@@ -276,6 +278,7 @@
+ 
+ 	m_bTargetLocked = bTargetLocked;
+ 
++	cqyh::mage::CaptureBullet(this,poSpell);
+ 	poSpell->AddBullet(this);
+ 
+ 	return TRUE;
+@@ -301,6 +304,7 @@
+ 
+ 	m_bTargetLocked = bTargetLocked;
+ 
++	cqyh::mage::CaptureBullet(this,poMissile);
+ 	poMissile->AddBullet(this);
+ 
+ 	return TRUE;
+@@ -444,6 +448,7 @@
+ 
+ void CBullet::UnInit(void)
+ {
++	cqyh::mage::ResetBullet(this);
+ 	cqyh::warrior::ResetBullet(this);
+ 	cqyh::archer::ResetRapid(this);
+ 	memset(&m_SpellData, 0, sizeof(m_SpellData));
+@@ -476,6 +481,7 @@
+ 		nRetCode = ApplyBulletNode(m_SpellData.m_nAttrTable[satBeforeEffect], this, &m_ExParam);
+ 		LOG_CHECK_ERROR(nRetCode >= 0);
+ 		cqyh::warrior::BeforeDamage(this);
++		cqyh::mage::BeforeDamage(this);
+ 
+ 		poCaster->TrigBulletEvent(meoOnBulletHitAsCaster, this);
+ 		poTarget->TrigBulletEvent(meoOnBulletHitAsTarget, this);
+@@ -536,6 +542,7 @@
+ 	// MoonDemon post-hit effects and actual-death poison snapshots.
+ 	cqyh::taoist::AfterDamage(this);
+ 	cqyh::warrior::Resolved(this);
++	cqyh::mage::Resolved(this);
+ 	if(poTarget->GetMoveState() != CMS_DIE)
+ 		m_oEffectFlag.ClearFlag(sfbDead);
+ 
+--- a/Server/NewServer/src/gameworld/object/char_spell.cpp
++++ b/Server/NewServer/src/gameworld/object/char_spell.cpp
+@@ -1,4 +1,5 @@
+ #include "stdafx.h"
++#include "mage_skills.h"
+ #include "character.h"
+ #include "hero.h"
+ #include "rogue_dart.h"
+@@ -482,6 +483,7 @@
+ {
+ 	INT32 nResult = 0;
+ 	CSpellInstance inst;
++	cqyh::mage::FieldSpellScope mageFieldScope;
+ 	INT64 x = llTargetX, y = llTargetY, z = llTargetZ;
+ 	INT32 nNewDirection = 0;
+ 	INT32 nInitResCost = 0;
+@@ -499,6 +501,7 @@
+ 
+ 	nResult = inst.Init(poSpell, this, poFromObj->GetObjID(), CGameWorld::GetInstance().GetGameFrame(), m_llX, m_llY, m_llZ);
+ 	LOG_PROCESS_ERROR_RET_CODE(nResult == errSuccess, errSpellUnknown);
++	mageFieldScope.Bind(&inst,poFromObj);
+ 
+ 	SPL("---- CastInstantSpell: %d-%d : %s", poSpell->GetID(), poSpell->GetLevel(), GetName());
+ 
+--- a/Server/NewServer/src/gameworld/object/missile.cpp
++++ b/Server/NewServer/src/gameworld/object/missile.cpp
+@@ -1,4 +1,5 @@
+ #include "stdafx.h"
++#include "mage_skills.h"
+ #include "missile.h"
+ #include "math_ex.h"
+ #include "id_def.h"
+@@ -99,6 +100,7 @@
+ 	memcpy(&m_MissileData, poMissileData, sizeof(MISSILE_DATA));
+ 	poSpell->CopyData(&m_SpellData);
+ 	m_ExtraSpellParam = *poSpell->GetExParam();
++	cqyh::mage::CaptureField(this,poSpell);
+ 
+ 	m_nFaceDirection = nDirection;
+ 	llInitX = llInitX / GRID_WIDTH * GRID_WIDTH + GRID_WIDTH / 2;
+@@ -197,6 +199,7 @@
+ 	nRetCode = CSceneObject::UnInit();
+ 	LOG_CHECK_ERROR(nRetCode);
+ 
++	cqyh::mage::ResetField(this);
+ 	return TRUE;
+ }
+ 

@@ -4,6 +4,21 @@
 #include "drop_generator.h"
 #include "../../../inc/gameworld/scene.h"
 
+#include "gamble.h"
+
+int sol_gamble_open(lua_State* L)
+{
+    sol::state_view lua(L);
+    sol::table globals = lua.globals();
+    auto type = cqyh::lua::usertype<CGamble>(L, globals, "CGamble", "CGamble");
+    type.set_function("GetValue", &CGamble::GetValue);
+    type.set_function("GetTotalValue", &CGamble::GetTotalValue);
+    type.set_function("SetValue", &CGamble::SetValue);
+    type.set_function("SetNextID", &CGamble::SetNextID);
+    type.set_function("GetNextID", &CGamble::GetNextID);
+    return 1;
+}
+
 int sol_drop_generator_open(lua_State* L)
 {
     sol::state_view lua(L);

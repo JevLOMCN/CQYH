@@ -1,5 +1,7 @@
 #include "stdafx.h"
 #include "auction_mgr.h"
+#include "commerce/ws_gmm.h"
+#include "ws_commerce_message.h"
 #include "auction_thread.h"
 #include "role_data_mgr.h"
 #include "onlinerole/online_role_data_mgr.h"
@@ -427,6 +429,8 @@ struct UPDATE_AUCTION
 
     BOOL operator()(UINT32 auctionid, Auction* auction)
     {
+        if (WsGmm::Is(auction) && WsGmm::Reserved(auctionid)) { WsGmm::RetryPaid(auctionid); return TRUE; }
+        if (WsGmm::Is(auction) && (auction->m_byAuctionStatus == easWaitForPayment || auction->m_byAuctionStatus == WsGmmContract::ItemDeliveredStatus || auction->m_byAuctionStatus == WsGmmContract::PartialItemDeliveredStatus)) { CAuctionMgr::GetInstance().PaidGmmMoney(auction); return TRUE; }
         if (auction->m_byAuctionStatus == easEffective && auction->m_dwFinishTime <= m_dwCurTime)
         {
             auction->Finish();
@@ -511,8 +515,15 @@ INT32 CAuctionMgr::AddItem(MS_ROLE_DATA* role, ItemInfo& iteminfo, UINT8 bytimet
     auction->m_llPrice = llprice;
     auction->m_llBuyoutPrice = llbuyoutprice;
     auction->m_llDepositPrice = lldepositprice;
+    if (byopen == WsGmmContract::CurrentChannelFlag)
+    {
+        const INT64 units = auction->m_pItemData->m_byDurType == DURTYPE_STACK ? iteminfo.m_nCurDur : 1;
+        LOG_PROCESS_ERROR(units > 0 && llprice > 0 && llprice <= ONE_TIME_MAX_MONEY / units);
+        auction->m_llPrice = auction->m_llBuyoutPrice = llprice * units;
+        // DepositPrice keeps the quoted unit price for stable current UI rows.
+    }
     auction->m_dwStartTime = CManageServer::GetInstance().GetGameTime();
-    auction->m_dwFinishTime = auction->m_dwStartTime + 60 * 60 * g_GWConfig.nAuctionTimeInterval[bytimetype];
+    auction->m_dwFinishTime = auction->m_dwStartTime + (WsGmm::Is(auction) ? WsGmmContract::Durations[bytimetype] : 60 * 60 * g_GWConfig.nAuctionTimeInterval[bytimetype]);
     auction->m_byAuctionStatus = easEffective;
     m_role_selling_auction_list[role->dwRoleID].push_back(auction);
 
@@ -541,15 +552,17 @@ INT32 CAuctionMgr::AddItem(MS_ROLE_DATA* role, ItemInfo& iteminfo, UINT8 bytimet
 
     for (UINT32 i = 0; i < m_dwThreadCount; i++)
     {
-        bRet = m_threads[i].AddAuction(auction);
+        bRet = WsGmm::Is(auction) ? TRUE : m_threads[i].AddAuction(auction);
         LOG_PROCESS_ERROR(bRet);
     }
 
     return errSuccess;
 
 Exit0:
-    if (auction)
+    if (auction) {
+        if (WsGmm::Is(auction)) m_role_selling_auction_list[role->dwRoleID].remove(auction);
         m_AuctionPool.Delete(auction);
+    }
     return errItemUnknown;
 }
 
@@ -562,6 +575,10 @@ INT32 CAuctionMgr::CancelItem(MS_ROLE_DATA* role, UINT32 auctionid)
     PROCESS_ERROR_RET_CODE(auction->m_dwBuyerRoleID == 0, errAuctionOnBid);
 
     auction->Finish();
+    // Finish can retain an effective order when returning its attachment fails.
+    // Do not acknowledge a GMM cancellation until escrow has actually moved.
+    if (WsGmm::Is(auction) && auction->m_byAuctionStatus == easEffective)
+        return errAuctionUnknown;
     return errSuccess;
 
 Exit0:
@@ -576,7 +593,7 @@ void CAuctionMgr::_UpDateAuction(Auction* auction, UINT8 status)
     {
         for (UINT32 i = 0; i < m_dwThreadCount; i++)
         {
-            BOOL bRet = m_threads[i].DelAuction(auction->m_dwAuctionID);
+            BOOL bRet = WsGmm::Is(auction) ? TRUE : m_threads[i].DelAuction(auction->m_dwAuctionID);
             LOG_PROCESS_ERROR(bRet);
         }
     }
@@ -615,6 +632,13 @@ INT32 CAuctionMgr::BidItem(MS_ROLE_DATA* role, UINT32 auctionid, INT64 price)
     LOG_PROCESS_ERROR(auction->m_dwSellerRoleID != role->dwRoleID);
     LOG_PROCESS_ERROR(auction->m_byGroupID == role->byGroup);
 
+    if (WsGmm::Is(auction)) {
+        LOG_PROCESS_ERROR_RET_CODE(auction->m_byAuctionStatus == easEffective && price == auction->m_llBuyoutPrice, errAuctionItemNotFound);
+        auction->m_dwBuyerRoleID = role->dwRoleID; auction->m_llPrice = price;
+        m_role_buying_auction_list[role->dwRoleID].push_back(auction);
+        _UpDateAuction(auction, easWaitForPayment);
+        return PaidGmmMoney(auction);
+    }
     if (auction->m_byAuctionStatus != easEffective)
     {
         ReturnDeposit(auction->m_iteminfo.m_nTemplateID, role->dwRoleID, auction->m_llDepositPrice);
@@ -705,6 +729,7 @@ Exit0:
 
 INT32 CAuctionMgr::PaidLeftMoney(Auction* auction)
 {
+    if (WsGmm::Is(auction)) return PaidGmmMoney(auction);
     UINT32 attachlen{};
     INT64 temp_price{};
     BOOL bRet = FALSE;
@@ -1045,12 +1070,12 @@ BOOL CAuctionMgr::_LoadAuction(UINT8 groupid, UINT32 auctionid, const char* item
     {
         for (UINT32 i = 0; i < m_dwThreadCount; i++)
         {
-            BOOL bRet = m_threads[i].AddAuction(auction);
+            BOOL bRet = WsGmm::Is(auction) ? TRUE : m_threads[i].AddAuction(auction);
             LOG_PROCESS_ERROR(bRet);
         }
     }
 
-    if (auctionstatus == easEffective || auctionstatus == easWaitForPayment)
+    if (auctionstatus == easEffective || auctionstatus == easWaitForPayment || (WsGmm::Is(auction) && (auctionstatus == WsGmmContract::ItemDeliveredStatus || auctionstatus == WsGmmContract::PartialItemDeliveredStatus)))
     {
         m_role_selling_auction_list[sellerid].push_back(auction);
 
@@ -1062,6 +1087,8 @@ BOOL CAuctionMgr::_LoadAuction(UINT8 groupid, UINT32 auctionid, const char* item
     else
     {
         _AddSoldAuction(sellerid, auction);
+        if (WsGmm::Is(auction) && auctionstatus == easFinished && buyerid)
+            _AddBoughtAuction(buyerid, auction);
     }
 
     group_id = auctionid >> 24;

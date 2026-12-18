@@ -1,0 +1,13 @@
+{
+  "scope": "local-client-only",
+  "backup": "D:\\1.05\\client-archives\\swven-f12-portal-20261211-195833",
+  "launcher_sha256": "0041763D06929509BA15810E6C76D808564796612213E9C3B20F51DD817EAB99",
+  "native_sha256": "3B8E60264BF63770EE0F840C94D008CA68B4CC517BA94665BB48008D41846452",
+  "portal_business_passthrough": true,
+  "f12_native_entry_bound_on_next_launch": true,
+  "settings_256_persistence_implemented": false,
+  "gui_verified": false,
+  "server_restart": false,
+  "remote_modified": false,
+  "player_data_modified": false
+}

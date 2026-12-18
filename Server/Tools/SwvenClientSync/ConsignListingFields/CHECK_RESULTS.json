@@ -1,0 +1,23 @@
+{
+  "checks": {
+    "managed_actual_ms_projection": 23,
+    "native_parser": 170,
+    "raw_shipping_mov_field_proof": 62
+  },
+  "materialized_handle_compiled": true,
+  "new_source_frozen": {
+    "OwnedConsignSellingBridge.h": "9A9F8963B215E0C13A9E71A2B2CF6101E1BB6AB9FAC67A0208383B928B35F934",
+    "CanonicalConsignEnvelope.cs": "75D94A76D181EDA4B590E1B1586595EDF0810CB231C5E604A06781F0EBDC9E20",
+    "SwvenCommerceCodec.cs": "786ADC8BEF2BBD608FD53A5CCEA927277F4FBAB1145F5AB6926844878DF24D3B"
+  },
+  "evidence_provenance": "Saved transcripts of already-completed checks; no new tests or source edits in this archival step",
+  "earlier_proof_interpreter_failure": "The combined native/raw command exited1 only after Native170 passed, because proof interpreter did not handle Capstone no-index name None. Script fixed; next raw-only invocation passed62.",
+  "gui_verified": false,
+  "actual_native_game_executed": false,
+  "child_lifecycle_or_remote_operation": false,
+  "logs": {
+    "managed-checks.log": "BAE9B758091DAA1E7A8EAB5B827725871BBEF16B365E2B9AC2AC263155184A34",
+    "native-checks.log": "603D2F4F163ED2B4F5EA48F46DED712AFD49E6D15D1D61F83449F3B8F678FF11",
+    "raw-field-checks.log": "EDBEF90EEDBC3F2C33E618782BD872095252054BE2AACE71AABD060E77733149"
+  }
+}

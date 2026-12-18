@@ -8,6 +8,7 @@
 #include "scene.h"
 #include "scene_data.h"
 #include "item.h"
+#include "ws_achievement_conditions.h"
 
 CStatistic CStatistic::m_Instance;
 
@@ -197,7 +198,19 @@ void CStatistic::OnCompleteQuest(CRole* poRole, const QUEST_DATA* pQuest)
 	case qtReward:
 		{
 			poRole->GetAchievementList().AddVariable(avdCompleteRewardQuestCount, 1);		// Count bounty quests
+			// Green permanent daily-bounty achievements must not read the daily
+			// activity counter, which also includes legacy weekly bounties.
+			// NoReset in the native 5120..6143 bounty directory is the
+			// ordinary daily board: its cycle is owned by CDailyQuestMgr.
+			if (pQuest->eResetType == qttDay ||
+				(pQuest->eResetType == qttNoReset &&
+				 pQuest->nQuestID >= REWARD_QUEST_START_ID &&
+				 pQuest->nQuestID < REWARD_QUEST_START_ID + MAX_REWARD_QUEST_COUNT))
+				cqyh::achievement::RecordCount(poRole, cqyh::achievement::DailyRewardQuests);
 			poRole->GetAchievementList().AddVariable(avdCompleteNormalQuestCount, 1);		// Count normal quests
+			if (pQuest->eResetType == qttWeek)
+				poRole->GetAchievementList().AddVariable(
+					cqyh::achievement::GreenCounterIndex(cqyh::achievement::RewardWeeklyQuestCompleteCount), 1);
 		}
 		break;
 	case qtCircle:  

@@ -12,6 +12,7 @@ struct REAL_MONEY_SHOP_DATA
     INT32   m_nCurrentPrice;
     INT32   m_nOriginalPrice;
     INT32   m_nRenQi;
+    UINT8   m_byFitClass;
 
     static BOOL ReadLine(INT32& rnID, const char*& rpcszName, REAL_MONEY_SHOP_DATA* pData, CTabFile* pTabConfig, INT32 nRow);
 };

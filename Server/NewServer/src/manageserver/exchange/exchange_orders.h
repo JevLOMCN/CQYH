@@ -1,4 +1,4 @@
-#ifndef _EXCHANGE_ORDERS_H_
+﻿#ifndef _EXCHANGE_ORDERS_H_
 #define _EXCHANGE_ORDERS_H_
 
 #include <functional>
@@ -49,6 +49,9 @@ public:
     void GetSellingPrices(UINT8 requirecount, UINT8& count, INT32 price[], INT32 handcount[]) const;
     void GetCounts(UINT8 ordertype, INT32 price, UINT8 requirecount, UINT8& count, UINT32 roleid[], INT32 handcount[], UINT64 orderid[]) const;
     BOOL MainLoop();
+    BOOL MainLoopLocal();
+    void Refresh();
+    BOOL m_bLocal = FALSE;
 
     UINT8 m_byGroupID;
 

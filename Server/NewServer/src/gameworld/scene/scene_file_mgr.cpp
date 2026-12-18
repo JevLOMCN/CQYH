@@ -1,5 +1,6 @@
-#include "stdafx.h"
+﻿#include "stdafx.h"
 #include "scene_file_mgr.h"
+#include "single_spawn_policy.h"
 
 #include "weight_rand.h"
 #include "ifile.h"
@@ -17,6 +18,8 @@
 #include "read_data_helper.h"
 #include "npc_data.h"
 #include "doodad_data.h"
+#include "ws_teleport_limits.h"
+#include "ws_excellent_npc_spawn.h"
 
 /************************************************************************/
 /* CSceneStaticData                                                     */
@@ -30,6 +33,11 @@ static UINT16	                    s_wSqrtTable[SQRT_TABLE_SIZE];
 static UINT16	                    s_wVertexList[MAX_SEARCH_EDGE_COUNT];
 static std::map<INT32, INT32>       s_mapNpcCount;
 
+namespace {
+// Retain the fixed slot array for existing maps and cache only extra points.
+using ExtendedTeleportPoints = std::map<std::pair<INT32, INT32>, SCENE_TELEPORTS>;
+ExtendedTeleportPoints s_extendedTeleportPoints;
+}
 
 //#define PERFORMANCE_FIND_PATH
 #ifdef PERFORMANCE_FIND_PATH 
@@ -373,6 +381,14 @@ Exit0:
 
 const SCENE_TELEPORTS* CSceneStaticData::FindTeleportPoint(INT32 nPointID)
 {
+    if (nPointID >= MAX_TELEPORT_POINT_PER_SCENE)
+    {
+        if (nPointID >= cqyh::teleport::kNativePointLimit || !m_pcSceneData)
+            return nullptr;
+        const auto point = s_extendedTeleportPoints.find({m_pcSceneData->nSceneID, nPointID});
+        return point == s_extendedTeleportPoints.end() ? nullptr : &point->second;
+    }
+
     LOG_PROCESS_ERROR(nPointID > 0 && nPointID < MAX_TELEPORT_POINT_PER_SCENE);
     PROCESS_ERROR(m_TeleportPointList[nPointID].ID > 0);
     LOG_PROCESS_ERROR(nPointID == m_TeleportPointList[nPointID].ID);
@@ -646,6 +662,33 @@ void CSceneStaticData::_ClearDoodadSpawnData(void)
 void CSceneStaticData::_CheckSpawnPos(void)
 {
     INT32 nRetCode = 0;
+    int corrected = 0;
+    auto project = [&](NPC_SPAWN_POINT* point) {
+        const ZONE_DATA* zone = nullptr;
+        const GRID_DATA* cell = nullptr;
+        if (GetLowerGrid(point->nX,point->nY,point->nZ,zone,cell) && cell && !cell->bOutOfPoly) return;
+        // Use the runtime terrain test, not a different scene or a default coordinate.
+        // Only relocate invalid anchors, in concentric rings around their own grid.
+        // Legacy anchors may use zero or an editor ceiling for Z. Prefer the
+        // same floor, then use the nearest native lower surface if none exists.
+        for (int pass=0;pass<2;++pass)
+        for (int radius=0;radius<=16;++radius)
+        for (int dy=-radius;dy<=radius;++dy)
+        for (int dx=-radius;dx<=radius;++dx) {
+            if (abs(dx)!=radius && abs(dy)!=radius) continue;
+            const INT64 x=INT64(point->nX)+dx*GRID_WIDTH,y=INT64(point->nY)+dy*GRID_WIDTH;
+            if (!GetLowerGrid(x,y,point->nZ+GRID_WIDTH,zone,cell) || !cell ||
+                cell->bOutOfPoly || cell->uDoor || cell->bBlockMove) continue;
+            const INT64 z=cell->uHighLayer*GRID_LAYER_HEIGHT;
+            if (!pass && (z < INT64(point->nZ)-GRID_WIDTH*2 || z > INT64(point->nZ)+GRID_WIDTH)) continue;
+            if (!GetLowerGrid(x,y,z,zone,cell) || !cell || cell->bOutOfPoly || cell->bBlockMove) continue;
+            point->nX=x;
+            point->nY=y;
+            point->nZ=z;
+            ++corrected;
+            return;
+        }
+    };
     const GRID_DATA* pGridData = NULL;
     const ZONE_DATA* pZoneData = NULL;
 
@@ -655,6 +698,7 @@ void CSceneStaticData::_CheckSpawnPos(void)
         if (pPoint->nID != nIndex)
             continue;
 
+        project(pPoint);
         nRetCode = GetLowerGrid(pPoint->nX, pPoint->nY, pPoint->nZ, pZoneData, pGridData);
         if (pGridData == NULL || pGridData->bOutOfPoly)
         {
@@ -683,6 +727,7 @@ void CSceneStaticData::_CheckSpawnPos(void)
                 {
                     NPC_SPAWN_POINT* pPoint = pSmallGroup->PointList + nPointIndex;
 
+                    project(pPoint);
                     nRetCode = GetLowerGrid(pPoint->nX, pPoint->nY, pPoint->nZ, pZoneData, pGridData);
                     if (pGridData == NULL || pGridData->bOutOfPoly)
                     {
@@ -701,6 +746,7 @@ void CSceneStaticData::_CheckSpawnPos(void)
     }
 
     return;
+    if (corrected) INF("WS terrain anchors corrected scene=%d count=%d",m_pcSceneData->nSceneID,corrected);
 }
 
 inline INT32 _QuickSqrt(INT64 nValue)
@@ -1172,8 +1218,30 @@ std::set<INT32> setNpcID =
 
 BOOL CSceneFileMgr::_LoadSingleNpc(const SCENE_DATA* pSceneData, CSceneStaticData* pSceneStaticData, char* pData, INT32 nSize)
 {
+    // Point IDs index CScene's fixed object-ID array, independently of the
+    // record count. A small SCN block with a huge sparse ID used to allocate
+    // millions of points and later overwrite adjacent live entities.
+    if (!pSceneData || !pSceneStaticData || !pData
+        || nSize < static_cast<INT32>(offsetof(NPC_SINGLE_SPAWN_HEADER,NpcTable))) return FALSE;
+    const auto* header = reinterpret_cast<const NPC_SINGLE_SPAWN_HEADER*>(pData);
+    if (header->nNpcCount<0 || header->nNpcCount>=MAX_SINGLE_NPC_COUNT
+        || static_cast<std::size_t>(nSize)<offsetof(NPC_SINGLE_SPAWN_HEADER,NpcTable)
+            +static_cast<std::size_t>(header->nNpcCount)*sizeof(NPC_SINGLE_SPAWN)) return FALSE;
+    std::array<bool,MAX_SINGLE_NPC_COUNT> used{};
+    for (INT32 i=0;i<header->nNpcCount;++i)
+        if (!cqyh::scene::RegisterSingleSpawnId(used,header->NpcTable[i].nID)) {
+            ERR("Invalid/duplicate single NPC point scene=%d id=%d capacity=%d",pSceneData->nSceneID,header->NpcTable[i].nID,MAX_SINGLE_NPC_COUNT);
+            return FALSE;
+        }
+    cqyh::excellent_npc::AddConfigured(pSceneData->nSceneID,header,used,m_vecAddSpawnNpcs);
     auto addNewNpc = m_vecAddSpawnNpcs.find(pSceneData->nSceneID);
     auto blockNpc = m_mapBlockNpc.find(pSceneData->nSceneID);
+    if (addNewNpc!=m_vecAddSpawnNpcs.end())
+        for (const auto& point:addNewNpc->second)
+            if (point.nID<0 || point.nID>=MAX_SINGLE_NPC_COUNT) {
+                ERR("Invalid additional NPC point scene=%d id=%d",pSceneData->nSceneID,point.nID);
+                return FALSE;
+            }
 
     // Additional monsters exist
     if (addNewNpc != m_vecAddSpawnNpcs.end())
@@ -1221,6 +1289,12 @@ BOOL CSceneFileMgr::_LoadSingleNpc(const SCENE_DATA* pSceneData, CSceneStaticDat
         {
             NPC_SINGLE_SPAWN& rSingleNpc = pHeader->NpcTable[nIndex];
             NPC_SPAWN_POINT& rPoint = pSceneStaticData->m_pSingleNpcTable[rSingleNpc.nID];
+            // Empty SCN placeholders and retired event envoys are not live spawn points.
+            if (rSingleNpc.nNpcTemplateID <= 0 ||
+                ((pSceneData->nSceneID == 143 || pSceneData->nSceneID == 147) &&
+                 (rSingleNpc.nNpcTemplateID == 6160 || rSingleNpc.nNpcTemplateID == 6168 ||
+                  rSingleNpc.nNpcTemplateID == 6171))) continue;
+
 
             // NPC filtering is unnecessary for custom configuration: unwanted NPCs should not be listed
             //...
@@ -1479,6 +1553,12 @@ BOOL CSceneFileMgr::_LoadSingleNpc(const SCENE_DATA* pSceneData, CSceneStaticDat
         {
             NPC_SINGLE_SPAWN& rSingleNpc = pHeader->NpcTable[nIndex];
             NPC_SPAWN_POINT& rPoint = pSceneStaticData->m_pSingleNpcTable[rSingleNpc.nID];
+            // Empty SCN placeholders and retired event envoys are not live spawn points.
+            if (rSingleNpc.nNpcTemplateID <= 0 ||
+                ((pSceneData->nSceneID == 143 || pSceneData->nSceneID == 147) &&
+                 (rSingleNpc.nNpcTemplateID == 6160 || rSingleNpc.nNpcTemplateID == 6168 ||
+                  rSingleNpc.nNpcTemplateID == 6171))) continue;
+
 
             // Some NPCs are blocked
             if (blockNpc != m_mapBlockNpc.end())
@@ -1946,7 +2026,17 @@ BOOL CSceneFileMgr::_LoadNpcSpawnData(const SCENE_DATA* pSceneData, CSceneStatic
                     NPC_SPAWN_POINT_DATA* pPointData = (NPC_SPAWN_POINT_DATA*)pData;
                     pData += sizeof(NPC_SPAWN_POINT_DATA);
 
-                    NPC_SPAWN_POINT* pSpawnPoint = pSmallGroup->PointList + nPointIndex;
+                    // Consume the source record even when all its candidates were retired.
+                    // Only valid alternatives enter the runtime point array.
+                    bool hasCandidate = false;
+                    for (int slot=0; slot<MAX_NPC_TEMPLATE_COUNT; ++slot) {
+                        const auto& candidate=pPointData->NpcList[slot];
+                        if (candidate.nTemplateID <= 0 || candidate.nWeight <= 0) continue;
+                        if (blockNpc!=m_mapBlockNpc.end() && blockNpc->second.count(candidate.nTemplateID)) continue;
+                        hasCandidate=true;break;
+                    }
+                    if (!hasCandidate) continue;
+                    NPC_SPAWN_POINT* pSpawnPoint = pSmallGroup->PointList + pSmallGroup->nPointCount;
                     pSpawnPoint->nX = pPointData->nX;
                     pSpawnPoint->nY = pPointData->nY;
                     pSpawnPoint->nZ = pPointData->nZ;
@@ -2328,6 +2418,7 @@ BOOL CSceneFileMgr::_LoadTeleport()
     INT32* pnCount = NULL;
     SCENE_TELEPORTS* pTeleportList = NULL;
     MAP_ID_2_DATA::iterator scenefileItr;
+    ExtendedTeleportPoints extendedPoints;
 
     snprintf(szFileName, PATH_LEN, "%s/%s/%s", CGameWorld::GetInstance().GetConfigPath(), SCENE_FILE_FOLDER, TELEPORT_FILE_NAME);
     pFile = g_OpenFile(szFileName, "rb");
@@ -2346,6 +2437,10 @@ BOOL CSceneFileMgr::_LoadTeleport()
     pFile = NULL;
 
     pnCount = (INT32*)pData;
+    LOG_PROCESS_ERROR(nFileSize >= sizeof(*pnCount));
+    LOG_PROCESS_ERROR(*pnCount >= 0 &&
+        static_cast<size_t>(*pnCount) == (nFileSize - sizeof(*pnCount)) / sizeof(SCENE_TELEPORTS) &&
+        (nFileSize - sizeof(*pnCount)) % sizeof(SCENE_TELEPORTS) == 0);
 
     pTeleportList = (SCENE_TELEPORTS*)(pData + sizeof(*pnCount));
     for (INT32 i = 0; i < *pnCount; ++i)
@@ -2368,9 +2463,15 @@ BOOL CSceneFileMgr::_LoadTeleport()
         pSceneStaticData = scenefileItr->second;
         LOG_PROCESS_ERROR(pSceneStaticData);
 
-        LOG_PROCESS_ERROR(poTeleport->ID > 0 && poTeleport->ID < MAX_TELEPORT_POINT_PER_SCENE);
-        memcpy(&pSceneStaticData->m_TeleportPointList[poTeleport->ID], poTeleport, sizeof(SCENE_TELEPORTS));
+        LOG_PROCESS_ERROR(poTeleport->ID > 0 && poTeleport->ID < cqyh::teleport::kNativePointLimit);
+        if (poTeleport->ID < MAX_TELEPORT_POINT_PER_SCENE)
+            pSceneStaticData->m_TeleportPointList[poTeleport->ID] = *poTeleport;
+        else
+        {
+            LOG_PROCESS_ERROR(extendedPoints.emplace(std::make_pair(poTeleport->SrcSceneID, poTeleport->ID), *poTeleport).second);
+        }
     }
+    s_extendedTeleportPoints.swap(extendedPoints);
     SAFE_DELETE_ARRAY(pData);
 
     return TRUE;
@@ -2927,6 +3028,7 @@ BOOL CSceneFileMgr::UnInit(void)
 {
     INT32 nRetCode = 0;
 
+    s_extendedTeleportPoints.clear();
     for (MAP_ID_2_DATA::iterator it = m_mapScene.begin();
         it != m_mapScene.end(); ++it)
     {
@@ -3108,7 +3210,7 @@ void CSceneFileMgr::Init_AdditionalProcessNpcs()
             Npc_002.nTemplateID = 3151;
             Npc_002.nX = 148963328;
             Npc_002.nY = 73465856;
-            Npc_002.nZ = 4703939;
+            Npc_002.nZ = 28048 * POINT_PER_CM; // Mir_Dg05_1 floor at the original XY
             Npc_002.nDirection = 4015;
             Npc_002.nRange = 3932160;
             Npc_002.nLevelOffset = 5;
@@ -4890,7 +4992,7 @@ void CSceneFileMgr::Init_AdditionalProcessNpcs()
             Npc_001.nTemplateID = 2175;
             Npc_001.nX = 135856128;
             Npc_001.nY = 49741824;
-            Npc_001.nZ = 4703939;
+            Npc_001.nZ = 18480 * POINT_PER_CM; // MirAct05_1 PHX walkable surface
             Npc_001.nDirection = 4015;
             Npc_001.nRange = 3932160;
             Npc_001.nLevelOffset = 5;
@@ -4909,7 +5011,7 @@ void CSceneFileMgr::Init_AdditionalProcessNpcs()
             Npc_002.nTemplateID = 2175;
             Npc_002.nX = 107937792;
             Npc_002.nY = 46465024;
-            Npc_002.nZ = 4703939;
+            Npc_002.nZ = 16672 * POINT_PER_CM; // MirAct05_1 PHX walkable surface
             Npc_002.nDirection = 4015;
             Npc_002.nRange = 3932160;
             Npc_002.nLevelOffset = 5;

@@ -1,4 +1,38 @@
-#include "stdafx.h"
+﻿#include "stdafx.h"
+class CScene;
+extern bool WsTemporarySabac(const CScene*);
+#include "ws_pose_event.h"
+#include "ws_daygate.h"
+#include "ws_awakening.h"
+#include <algorithm>
+#include "ws_wushuang_runtime.h"
+#include "ws_strengthen_runtime.h"
+#include "ws_strengthen_policy.h"
+#include "ws_wushuang_npc.h"
+#include "ws_mine_portal.h"
+#include "ws_island_faction.h"
+#include "ws_quest_locations.h"
+#include "ws_luck_runtime.h"
+#include "ws_appearance_runtime.h"
+#include "ws_dragon_runtime.h"
+#include "ws_tianshi_npc.h"
+#include "ws_chapter_npc.h"
+#include "ws_team_pve.h"
+#include "ws_rift_service.h"
+namespace { thread_local bool g_mountLearnQuiet=false; }
+#include "ws_extra_exp_policy.h"
+#include "ws_client_services_policy.h"
+#include "mount_selection_policy.h"
+#include "mount_effects.h"
+#include "sorcerer_summon.h"
+#include "rogue_guard.h"
+#include "rogue_blink.h"
+#include "rogue_kill.h"
+#include "spear_skills.h"
+#include "warrior_skills.h"
+#include "sorcerer_clone.h"
+#include "sorcerer_auto_skill.h"
+#include "level_skills.h"
 #include <memory>
 #include "role.h"
 
@@ -16,9 +50,12 @@
 #include "region.h"
 #include "zone_def.h"
 #include "message_handler.h"
+#include "ws_cut_pill.h"
 #include "robot_message_handler.h"
 #include "spell_config.h"
 #include "spell.h"
+#include "physical_attack_cadence.h"
+#include "warrior_attack_trace.h"
 #include "rune_data.h"
 #include "script_mgr.h"
 #include "level_data.h"
@@ -46,6 +83,7 @@
 #include "sabac_mgr.h"
 #include "checkin_data.h"
 #include "anti_cheat.h"
+#include "ws_achievement_conditions.h"
 
 #define MAX_MOVE_FRAME_OFFSET           GAME_FPS
 #define PK_VALUE_REFRESH_INTERVAL       (GAME_FPS * 60 * 5)
@@ -226,6 +264,12 @@ const TCHAR* CRole::GetName(void)
 
 BOOL CRole::Init(UINT32 dwObjID, UINT32 dwSessionID)
 {
+    cqyh::appearance::Forget(this);
+    cqyh::strengthen::Forget(this);cqyh::wushuang::Forget(this);
+    cqyh::dragon::Forget(this);
+    cqyh::tianshi::Forget(this);
+    m_WsTalent.Reset();
+    m_WsPrivilege.Reset();
     INT32 nRetCode = 0;
 
     nRetCode = CCharacter::Init(dwObjID);
@@ -342,6 +386,8 @@ BOOL CRole::Init(UINT32 dwObjID, UINT32 dwSessionID)
     nRetCode = m_Guild.Init(this);
     LOG_PROCESS_ERROR(nRetCode);
 
+    m_Gamble.Clear();
+    m_Gamble.SetOwner(this);
     nRetCode = m_Arena.Init(this);
     LOG_PROCESS_ERROR(nRetCode);
 
@@ -358,6 +404,8 @@ BOOL CRole::Init(UINT32 dwObjID, UINT32 dwSessionID)
     memset(m_lstDungeonRecord, 0, sizeof(m_lstDungeonRecord));
     memset(m_nTeleportPlatform, 0, sizeof(m_nTeleportPlatform));
 
+    m_dailySeconds = 0;
+    m_dailyStart = m_nLoginFrame;
     m_dwLastDailyRefreshTime = 0;
     m_dwLastWeeklyRefreshTime = 0;
 
@@ -436,9 +484,176 @@ Exit0:
     return FALSE;
 }
 
+#include <map>
+#include <deque>
+// World-thread only. Never keep CSpell/CSpellInstance pointers across ticks.
+namespace {
+    struct SupportKey {
+        int id,serial;
+        INT64 expires;
+        const CScene* scene;
+        UINT32 owner;
+    };
+    std::map<CRole*,std::deque<SupportKey>> supportKeys;
+    // A targeted swing is evidence of a melee transition, never permission
+    // to manufacture another attack. No spell instance survives in this map.
+    struct MeleeTurn { UINT32 owner,target; const CScene* scene; INT64 until; };
+    std::map<CRole*,MeleeTurn> meleeTurns;
+    bool IsMeleeJob(int job) {
+        return job==clsWarrior || job==clsSpear || job==clsRogue;
+    }
+    void AllowWushuangFollowup(CRole* role,CSpellInstance* current,UINT32 target) {
+        if(!target || !current || !IsMeleeJob(role->GetClass()) ||
+           !cqyh::wushuang::data::FindSpell(current->GetID()) ||
+           !current->GetAttr(satCancelHardTime) || current->IsFastStop())return;
+        auto* victim=CGameWorld::GetInstance().FindValidCharacter(target);
+        if(!victim || victim==role || victim->GetScene()!=role->GetScene() ||
+           victim->IsDead() || !role->CanAttack(victim))return;
+        // Same fast-stop as OnCastSpellEx's CancelHardTime path. Only Hard()
+        // and its timer observe this flag. Prepare, effects and CD still run.
+        current->SetFastStop(TRUE);
+        cqyh::warrior_trace::Record(role,"ult-follow",current->GetID(),
+            current->GetSpellSerial(),target,cqyh::physical_cadence::Remaining(role),current);
+    }
+    bool MeleeSelf(int job,int id){
+        // Wushuang: the same five authored self actions on every class.
+        if(cqyh::wushuang::data::FindSpell(id))return true;
+        switch(job){
+        case clsWarrior:return id==1046 || id==1047;
+        case clsRogue:return id==1532 || id==1540;
+        case clsSpear:return id==1206 || id==1209 || id==1212 || id==1213 || id==1214;
+        default:return false;
+        }
+    }
+}
+BOOL CRole::QueueMeleeSupport(INT32 id,INT32 serial){
+#ifndef _ROBOT
+    if(!MeleeSelf(GetClass(),id) || IsDead() || IsLoading() || IsFreeMode() ||
+       GetState()!=rsPlaying || !GetScene())return FALSE;
+    auto* set=m_SpellBook.GetSpellSet(id);
+    CSpell* spell=set?set->GetSpell():nullptr;
+    if(!spell || spell->GetAttr(satCastType)!=spctActive || spell->GetAttr(satLockType)!=spltSelf)return FALSE;
+    if(!m_poCastingSpell && !HasCachedSpell() && supportKeys.find(this)==supportKeys.end())return FALSE;
+    auto& queue=supportKeys[this];
+    const INT64 now=CGameWorld::GetInstance().GetGameFrame();
+    for(auto& key:queue)if(key.id==id && key.owner==GetObjID() && key.scene==GetScene() && key.expires>now){
+        if(key.serial!=serial && key.serial)CCliMessageHandler::GetInstance().DoCastOver(this,id,key.serial);
+        key.serial=serial;
+        return TRUE;
+    }
+    if(queue.size()>=6){ErrorCodeNotify(errSpellCasting,id,serial);return TRUE;}
+    queue.push_back({id,serial,now+CONVERT_TIME(5000),GetScene(),GetObjID()});
+    return TRUE;
+#else
+    return FALSE;
+#endif
+}
+BOOL CRole::RunMeleeSupport(){
+#ifndef _ROBOT
+    auto it=supportKeys.find(this);
+    if(it==supportKeys.end())return FALSE;
+    auto& queue=it->second;
+    const INT64 now=CGameWorld::GetInstance().GetGameFrame();
+    if(IsDead() || IsLoading() || IsFreeMode() || GetState()!=rsPlaying ||
+       !GetScene() || queue.front().scene!=GetScene() || queue.front().owner!=GetObjID()){
+        supportKeys.erase(it);
+        return FALSE;
+    }
+    while(!queue.empty() && now>=queue.front().expires){
+        const auto key=queue.front();queue.pop_front();
+        ErrorCodeNotify(errSpellCasting,key.id,key.serial);
+    }
+    if(queue.empty()){supportKeys.erase(it);return FALSE;}
+    if(m_poCastingSpell || GetPendingSpell() || (m_eMoveState!=CMS_STAND && m_eMoveState!=CMS_FREEZE))return FALSE;
+    // An explicit active key already in the native cache gets its turn first.
+    if(HasCachedSpell() && !cqyh::physical_cadence::Swing(this,m_SpellCache.m_nSpellID))return FALSE;
+    const auto key=queue.front();queue.pop_front();
+    if(queue.empty())supportKeys.erase(it);
+    auto* set=m_SpellBook.GetSpellSet(key.id);
+    auto* spell=set?set->GetSpell():nullptr;
+    if(!spell || spell->GetAttr(satCastType)!=spctActive || spell->GetAttr(satLockType)!=spltSelf){
+        ErrorCodeNotify(errSpellNotExists,key.id,key.serial);return FALSE;
+    }
+    // Normal timed cast performs all cost, control, equipment and CD checks.
+    // CastSpell clears its native cache. Preserve only the submitted follow-up.
+    const auto held=m_SpellCache;
+    const auto until=m_dwSpellCacheTimeoutFrm;
+    const int previous=m_nSpellSerial;
+    SetSpellSerial(key.serial);
+    int result=CastSpell(spell,this,GetX(),GetY(),GetZ());
+    if(held.m_nSpellID && !HasCachedSpell()){
+        m_SpellCache=held;
+        m_dwSpellCacheTimeoutFrm=g_Max<INT64>(until,now+CONVERT_TIME(2500));
+        if(result==errSuccess && cqyh::physical_cadence::Swing(this,held.m_nSpellID))
+            AllowWushuangFollowup(this,m_poCastingSpell,held.m_dwTargetID);
+    }
+    if(result!=errSuccess){
+        SetSpellSerial(previous);
+        ErrorCodeNotify(result,key.id,key.serial);
+        return FALSE;
+    }
+    if(!m_poCastingSpell)SetSpellSerial(previous);
+    return m_poCastingSpell!=nullptr;
+#else
+    return FALSE;
+#endif
+}
+
+namespace {
+    // Client FSMCtrl_AI: TRUE requests 4000 (weapon_pack), FALSE 4001 (weapon_take).
+    // Owned by the world loop. Keep the role layout unchanged for existing modules.
+    std::map<CRole*, INT64> safePoseDeadline;
+    struct PredictedSwing { int request, actual, serial; };
+    std::map<CRole*, PredictedSwing> predictedSwing;
+    // Replacing a queued input must release the previous client's prediction.
+    template<class T> void FinishDroppedSwing(CRole* r,const T& q,int serial){
+#ifndef _ROBOT
+        if(q.m_nSpellID &&
+            q.m_nSpellSerial!=serial && cqyh::physical_cadence::Swing(r,q.m_nSpellID))
+            CCliMessageHandler::GetInstance().DoCastOver(r,q.m_nSpellID,q.m_nSpellSerial);
+#endif
+    }
+    // A client may not issue its follow-up direct cast during a movement transition.
+    std::map<CRole*, cqyh::pose::Event> poseEvents;
+    void ArmSafePose(CRole* role) {
+        safePoseDeadline[role] = CGameWorld::GetInstance().GetGameFrame() + 5 * GAME_FPS;
+    }
+}
+
+void cqyh::pose::Effect(CRole* role){
+    auto it=poseEvents.find(role);
+    if(it!=poseEvents.end())it->second.Effect(CGameWorld::GetInstance().GetGameFrame(),GAME_FPS);
+}
+void cqyh::pose::ClientReady(CRole* role,int id){
+    auto it=poseEvents.find(role);
+    if(it!=poseEvents.end())it->second.ClientReady(id,CGameWorld::GetInstance().GetGameFrame());
+}
+
 BOOL CRole::UnInit(void)
 {
+    supportKeys.erase(this);
+    meleeTurns.erase(this);
+    safePoseDeadline.erase(this);
+    extern void ForgetArenaState(CRole*);
+    ForgetArenaState(this);
+    poseEvents.erase(this);
+    predictedSwing.erase(this);
+    cqyh::mine::arrivals.erase(this);
     INT32 nRetCode = 0;
+
+    cqyh::appearance::Forget(this);
+    cqyh::sorcerer_summon::ForgetOwner(this);
+    cqyh::rogue_guard::ForgetOwner(this);
+    cqyh::daygate::Forget(this);
+    cqyh::rogue_blink::Forget(this);
+    cqyh::mount::Forget(this);
+    cqyh::physical_cadence::Forget(this);
+    cqyh::sorcerer_clone::ForgetOwner(this);
+    cqyh::sorcerer_auto::Forget(this);
+    m_WsPrivilege.ForgetBattle(this);
+    cqyh::strengthen::Forget(this);cqyh::wushuang::Forget(this);
+    cqyh::dragon::Forget(this);
+    cqyh::tianshi::Forget(this);
 
     m_dwSessionID = 0;
 
@@ -773,6 +988,10 @@ void CRole::SetRuneItemHighResult(INT32 RuneID)
 // Get inscription node value
 INT32 CRole::GetRuneRootCount(INT32 nType, INT32 cls)
 {
+    // Reserved persisted role variables 1900..1907: the four backported classes.
+    const int extra=cls==clsRogue?0:cls==clsArcher?1:cls==clsSpear?2:cls==clsSorcerer?3:-1;
+    if(extra>=0 && (nType==rrrNormal||nType==rrrAdvanced))
+        return (std::max)(0,GetVariable(1900+extra*2+(nType==rrrAdvanced?1:0)));
     // Normal
     if (nType == rrrNormal)
     {
@@ -805,6 +1024,11 @@ INT32 CRole::GetRuneRootCount(INT32 nType, INT32 cls)
 // Increment inscription node value
 void CRole::IncRuneRootCount(INT32 nType, INT32 cls)
 {
+    const int extra=cls==clsRogue?0:cls==clsArcher?1:cls==clsSpear?2:cls==clsSorcerer?3:-1;
+    if(extra>=0 && (nType==rrrNormal||nType==rrrAdvanced)){
+        const int index=1900+extra*2+(nType==rrrAdvanced?1:0),limit=nType==rrrNormal?RUNE_ROOT_NORMAL:RUNE_ROOT_ADVANCED;
+        const int value=GetRuneRootCount(nType,cls);SetVariable(index,value+1>=limit?0:value+1);return;
+    }
     // Normal
     if (nType == rrrNormal)
     {
@@ -812,7 +1036,7 @@ void CRole::IncRuneRootCount(INT32 nType, INT32 cls)
         {
         case clsWarrior:
         {
-            if (m_nRuneNormal_Warrior >= RUNE_ROOT_NORMAL)
+            if (m_nRuneNormal_Warrior + 1 >= RUNE_ROOT_NORMAL)
                 m_nRuneNormal_Warrior = 0;
             else
                 m_nRuneNormal_Warrior += 1;
@@ -820,7 +1044,7 @@ void CRole::IncRuneRootCount(INT32 nType, INT32 cls)
         }
         case clsMage:
         {
-            if (m_nRuneNormal_Mage >= RUNE_ROOT_NORMAL)
+            if (m_nRuneNormal_Mage + 1 >= RUNE_ROOT_NORMAL)
                 m_nRuneNormal_Mage = 0;
             else
                 m_nRuneNormal_Mage += 1;
@@ -828,7 +1052,7 @@ void CRole::IncRuneRootCount(INT32 nType, INT32 cls)
         }
         case clsTaoist:
         {
-            if (m_nRuneNormal_Taoist >= RUNE_ROOT_NORMAL)
+            if (m_nRuneNormal_Taoist + 1 >= RUNE_ROOT_NORMAL)
                 m_nRuneNormal_Taoist = 0;
             else
                 m_nRuneNormal_Taoist += 1;
@@ -843,7 +1067,7 @@ void CRole::IncRuneRootCount(INT32 nType, INT32 cls)
         {
         case clsWarrior:
         {
-            if (m_nRuneAdvanced_Warrior >= RUNE_ROOT_ADVANCED)
+            if (m_nRuneAdvanced_Warrior + 1 >= RUNE_ROOT_ADVANCED)
                 m_nRuneAdvanced_Warrior = 0;
             else
                 m_nRuneAdvanced_Warrior += 1;
@@ -851,7 +1075,7 @@ void CRole::IncRuneRootCount(INT32 nType, INT32 cls)
         }
         case clsMage:
         {
-            if (m_nRuneAdvanced_Mage >= RUNE_ROOT_ADVANCED)
+            if (m_nRuneAdvanced_Mage + 1 >= RUNE_ROOT_ADVANCED)
                 m_nRuneAdvanced_Mage = 0;
             else
                 m_nRuneAdvanced_Mage += 1;
@@ -859,7 +1083,7 @@ void CRole::IncRuneRootCount(INT32 nType, INT32 cls)
         }
         case clsTaoist:
         {
-            if (m_nRuneAdvanced_Taoist >= RUNE_ROOT_ADVANCED)
+            if (m_nRuneAdvanced_Taoist + 1 >= RUNE_ROOT_ADVANCED)
                 m_nRuneAdvanced_Taoist = 0;
             else
                 m_nRuneAdvanced_Taoist += 1;
@@ -872,71 +1096,25 @@ void CRole::IncRuneRootCount(INT32 nType, INT32 cls)
 // Send a private message with the inscription node value
 void CRole::NotifyRole_RuneRootCount(INT32 nType, INT32 cls)
 {
-    char strMsg[128] = { 0 };
-    std::unique_ptr<char[]> str_utf8;
-
-    // Normal
-    if (nType == rrrNormal)
-    {
-        const char* str1 = "[Normal Inscription Refine]-";
-
-        switch (cls)
-        {
-        case clsWarrior:
-        {
-            const char* str2 = "[Warrior] ";
-            snprintf(strMsg, sizeof(strMsg), "%s%s%d times", str1, str2, m_nRuneNormal_Warrior);
-            str_utf8.reset(char_to_utf8(strMsg));
-            break;
-        }
-        case clsMage:
-        {
-            const char* str2 = "[Mage] ";
-            snprintf(strMsg, sizeof(strMsg), "%s%s%d times", str1, str2, m_nRuneNormal_Mage);
-            str_utf8.reset(char_to_utf8(strMsg));
-            break;
-        }
-        case clsTaoist:
-        {
-            const char* str2 = "[Taoist] ";
-            snprintf(strMsg, sizeof(strMsg), "%s%s%d times", str1, str2, m_nRuneNormal_Taoist);
-            str_utf8.reset(char_to_utf8(strMsg));
-            break;
-        }
-        }
+    if(nType!=rrrNormal&&nType!=rrrAdvanced)return;
+    const char* profession=nullptr;
+    switch(cls){
+    case clsWarrior:profession=reinterpret_cast<const char*>(u8"【战士】");break;
+    case clsMage:profession=reinterpret_cast<const char*>(u8"【法师】");break;
+    case clsTaoist:profession=reinterpret_cast<const char*>(u8"【道士】");break;
+    case clsRogue:profession=reinterpret_cast<const char*>(u8"【刺客】");break;
+    case clsArcher:profession=reinterpret_cast<const char*>(u8"【弓手】");break;
+    case clsSpear:profession=reinterpret_cast<const char*>(u8"【龙枪】");break;
+    case clsSorcerer:profession=reinterpret_cast<const char*>(u8"【妖师】");break;
+    default:return;
     }
-    // Advanced
-    else if (nType == rrrAdvanced)
-    {
-        const char* str1 = "[Advanced Inscription Refine]-";
-
-        switch (cls)
-        {
-        case clsWarrior:
-        {
-            const char* str2 = "[Warrior] ";
-            snprintf(strMsg, sizeof(strMsg), "%s%s%d times", str1, str2, m_nRuneAdvanced_Warrior);
-            str_utf8.reset(char_to_utf8(strMsg));
-            break;
-        }
-        case clsMage:
-        {
-            const char* str2 = "[Mage] ";
-            snprintf(strMsg, sizeof(strMsg), "%s%s%d times", str1, str2, m_nRuneAdvanced_Mage);
-            str_utf8.reset(char_to_utf8(strMsg));
-            break;
-        }
-        case clsTaoist:
-        {
-            const char* str2 = "[Taoist] ";
-            snprintf(strMsg, sizeof(strMsg), "%s%s%d times", str1, str2, m_nRuneAdvanced_Taoist);
-            str_utf8.reset(char_to_utf8(strMsg));
-            break;
-        }
-        }
-    }
-
-    Say(GetObjID(), cltDialog, str_utf8 ? str_utf8.get() : "");
+    const char* kind=nType==rrrNormal?reinterpret_cast<const char*>(u8"【普通铭文洗练】")
+        :reinterpret_cast<const char*>(u8"【高级铭文洗练】");
+    char text[128]{};
+    // Say consumes UTF-8. Avoid ACP conversion so remote Windows locale does
+    // not turn the Chinese notification into mojibake.
+    snprintf(text,sizeof(text),reinterpret_cast<const char*>(u8"%s%s累计洗练%d次"),kind,profession,GetRuneRootCount(nType,cls));
+    Say(GetObjID(),cltDialog,text);
 }
 
 void CRole::ResetLuckRootCount()
@@ -959,11 +1137,9 @@ void CRole::IncLuckRootCount()
 // Send a private message with the blessing oil node value
 void CRole::NotifyRole_LuckRootCount()
 {
-    char strMsg[128] = { 0 };
-    const char* str1 = "Blessing Oil node-";
-    snprintf(strMsg, sizeof(strMsg), "%s[%d]", str1, m_nLuckRootCount);
-    std::unique_ptr<char[]> str_utf8(char_to_utf8(strMsg));
-    Say(GetObjID(), cltDialog, str_utf8 ? str_utf8.get() : "");
+    char message[128]{};
+    ::snprintf(message,sizeof(message),reinterpret_cast<const char*>(u8"祝福油累计使用次数：%d次"),m_nLuckRootCount);
+    Say(GetObjID(),cltDialog,message);
 }
 
 // ==================== Custom code ends
@@ -976,7 +1152,20 @@ void CRole::_On1SecMainLoop(void)
 
     LOG_PROCESS_ERROR(m_poScene);
 
+    cqyh::quest_locations::Tick(this);
+    {
+        auto pending = safePoseDeadline.find(this);
+        if (pending != safePoseDeadline.end()) {
+            if (!m_pcGrid || m_pcGrid->uPkType != gptSafe)
+                safePoseDeadline.erase(pending);
+            else if (llCurFrame >= pending->second && !IsDead() && !IsHidden() && !GetCastingSpell())
+                CombatPoseSwitch(TRUE, 1);
+        }
+
+    }
+
 #ifndef _ROBOT
+    m_Trade.CheckInvitation();
     if (m_Trade.IsTrading())
     {
         if (GetMoveState() == CMS_DIE || GetFlag().CheckFlag(cfInCombat) || IsFreeMode())
@@ -1028,7 +1217,7 @@ void CRole::_On1SecMainLoop(void)
     if (!GetFlag().CheckFlag(cfDamageStatistics))
         ResetDamageStat();
 
-    if (g_GWConfig.DebugOption.anticheat)
+    if (cqyh::client_services::OnlineQuizEnabled && g_GWConfig.DebugOption.anticheat)
     {
         if (m_poScene->GetSceneData()->bEnableAntiCheat)
         {
@@ -1057,6 +1246,8 @@ void CRole::_On1SecMainLoop(void)
 #endif
         }
     }
+
+    if (!cqyh::client_services::OnlineQuizEnabled) EndAntiCheat();
 
     if (!IsDead())
     {
@@ -1256,7 +1447,17 @@ BOOL CRole::MainLoop(void)
     nRetCode = CCharacter::MainLoop();
     LOG_PROCESS_ERROR(nRetCode);
 
-    if (eOriginalMoveState == CMS_WALK || eOriginalMoveState == CMS_RUN)
+#ifndef _ROBOT
+    // Mutate the saved counter directly. SetVariable would send a packet every frame.
+    if(m_eState==rsPlaying && !IsLoading() && cqyh::cut_pill::Tick(m_nVarList[cqyh::cut_pill::Slot])){
+        CCliMessageHandler::GetInstance().DoUpdateRoleVariable(this,cqyh::cut_pill::Slot);
+        CCliMessageHandler::GetInstance().DoSaveRole(this,FALSE);
+        cqyh::cut_pill::Notify(this,0);
+    }
+#endif
+    if(supportKeys.find(this)!=supportKeys.end())RunMeleeSupport();
+    if (eOriginalMoveState == CMS_WALK || eOriginalMoveState == CMS_RUN
+        || (GetClass()==clsWarrior && eOriginalMoveState==CMS_DASH))
     {
         if (m_eMoveState == CMS_STAND && m_poCastingSpell == NULL)
         {
@@ -1265,7 +1466,52 @@ BOOL CRole::MainLoop(void)
         }
     }
 
+    if(!m_poCastingSpell&&(m_eMoveState==CMS_STAND||m_eMoveState==CMS_FREEZE)&&cqyh::physical_cadence::Swing(this,m_SpellCache.m_nSpellID)
+        &&cqyh::physical_cadence::Remaining(this)==0){
+        nRetCode=CastCachedSpell();LOG_CHECK_ERROR(nRetCode);
+    }
+
     m_AuraList.Update(this);
+    m_WsTalent.Tick(this);
+    cqyh::dragon::Tick(this);
+    cqyh::wushuang::Tick(this);
+    cqyh::tianshi::Tick(this);
+    m_WsPrivilege.Tick(this);
+    cqyh::mount::Tick(this);
+    cqyh::daygate::Tick(this);
+
+#ifndef _ROBOT
+    if (auto arrival=cqyh::mine::arrivals.find(this); arrival!=cqyh::mine::arrivals.end()){
+        if(m_eState==rsPlaying && !IsLoading() && GetScene() &&
+           !arrival->second.Keep(GetScene()->GetSceneTempID(),GetX(),GetY(),GAME_FPS))
+            cqyh::mine::arrivals.erase(arrival);
+    }
+    // Run after gameplay and aura updates. Do not replace an active spell,
+    // clear the player's queued attack or trigger the manual combat path.
+    if (auto it=poseEvents.find(this); it!=poseEvents.end()) {
+        auto& event=it->second;
+        const bool busy=m_eState!=rsPlaying || !m_pcGrid || IsLoading() || IsHidden() ||
+            IsDead() || GetCurrentMountID() || GetCastingSpell() ||
+            (m_dwSpellCacheTimeoutFrm>llCurFrame && m_SpellCache.m_nSpellID>0);
+        switch(event.Poll(llCurFrame,busy)){
+        case cqyh::pose::Event::Play: {
+            const int id=event.Spell();
+            CSpell* action=CSpellConfig::GetInstance().FindSpellTemplate(id,0,0);
+            const bool ok=action && action->GetAttr(satCastType)==spctDirectly &&
+                CCharacter::CastSpell(action,this,GetX(),GetY(),GetZ())==errSuccess;
+            auto current=poseEvents.find(this);
+            if(current!=poseEvents.end() && current->second.Spell()==id)
+                current->second.Result(ok,llCurFrame,GAME_FPS);
+            break;
+        }
+        case cqyh::pose::Event::Confirm:
+            poseEvents.erase(it);
+            CCliMessageHandler::GetInstance().DoCombatPoseSwitch(this,0);
+            break;
+        default:break;
+        }
+    }
+#endif
 
 #ifdef _ROBOT
     if (IsRobot())
@@ -1314,6 +1560,14 @@ BOOL CRole::MainLoop(void)
 
     if (m_dwSpellCacheTimeoutFrm > 0 && llCurFrame >= m_dwSpellCacheTimeoutFrm)
     {
+        #ifndef _ROBOT
+        if(m_SpellCache.m_nSpellID && (m_SpellCache.m_dwTargetID || GetClass()==clsWarrior)){
+            auto* set=m_SpellBook.GetSpellSet(m_SpellCache.m_nSpellID);
+            auto* pending=set?set->GetSpell():nullptr;
+            if(pending && IsPhysicalSpellAttack(pending->GetAttr(satAttackType)))
+                CCliMessageHandler::GetInstance().DoCastOver(this,m_SpellCache.m_nSpellID,m_SpellCache.m_nSpellSerial);
+        }
+#endif
         ClearSpellCache();
         m_dwSpellCacheTimeoutFrm = 0;
     }
@@ -1427,6 +1681,8 @@ BOOL CRole::_GridMove(INT64 llDestX, INT64 llDestY)
         m_llY = llDestY;
         m_llZ = pcDestGrid->uHighLayer * GRID_LAYER_HEIGHT;
 
+        const bool crossedSafety = m_pcGrid &&
+            ((m_pcGrid->uPkType == gptSafe) != (pcDestGrid->uPkType == gptSafe));
         m_pcGrid = pcDestGrid;
         m_pcZone = pcDestZone;
 
@@ -1440,6 +1696,14 @@ BOOL CRole::_GridMove(INT64 llDestX, INT64 llDestY)
         {
             nRetCode = _ChangeRegion(poDestRegion);
             LOG_PROCESS_ERROR(nRetCode);
+        }
+
+        // Use the normal regional stance broadcast only on a boundary crossing.
+        // Preserve manual stance changes while staying on the same side.
+        if (crossedSafety && !IsDead() && !IsHidden())
+        {
+            const bool sheathed = pcDestGrid->uPkType == gptSafe;
+            CombatPoseSwitch(sheathed, 1);
         }
 
         // Check volume
@@ -1537,7 +1801,7 @@ Exit0:
 
 BOOL CRole::SetClientVariable(INT32 nIndex, INT32 nValue)
 {
-    LOG_PROCESS_ERROR(nIndex >= 0 && nIndex < MAX_CLIENT_VARIABLE_COUNT);
+    LOG_PROCESS_ERROR(nIndex >= 0 && nIndex < cqyh::client_settings::Count);
 
     m_nClientVarList[nIndex] = nValue;
 
@@ -1946,8 +2210,18 @@ Exit0:
     return nResult;
 }
 
+#include "ws_bairi.inc"
+#include "ws_guild_services.inc"
 BOOL CRole::Interact(CNpc* poNpc)
 {
+#ifndef _ROBOT
+    if(poNpc&&poNpc->GetNpcData()&&ws_guild_service::Handles(poNpc->GetNpcData()->nTemplateID)){
+        if(CanInteract(poNpc)!=errSuccess)return FALSE;
+        memset(&m_InteractCtx,0,sizeof(m_InteractCtx));
+        m_dwInteractNpcID=poNpc->GetObjID();m_nInteractOption=0;poNpc->Stand(FALSE);
+        return ws_guild_service::Talk(this,poNpc,0,m_nInteractOption)==errSuccess;
+    }
+#endif
     INT32 nRetCode = 0;
     BTNod* pInteractBT = NULL;
     const AI_TEMPLATE* pAITemplate = NULL;
@@ -1955,8 +2229,124 @@ BOOL CRole::Interact(CNpc* poNpc)
 
     LOG_PROCESS_ERROR(poNpc);
 
+    if (poNpc->GetNpcData() && poNpc->GetNpcData()->nTemplateID == 8617 &&
+        GetScene() && GetScene()->GetSceneTempID() == g_GWConfig.Sabac.nSceneTempID)
+    {
+        if (CanInteract(poNpc) != errSuccess) return FALSE;
+        memset(&m_InteractCtx, 0, sizeof(m_InteractCtx));
+        m_dwInteractNpcID = poNpc->GetObjID();
+        m_nInteractOption = 0;
+        auto& handler = CCliMessageHandler::GetInstance();
+        const UINT32 id = CSabacMgr::GetInstance().GetOccupyGuildID(GetServerGroup());
+        auto* holder = id ? CGuildMgr::GetInstance().FindGuild(id) : nullptr;
+        std::string body = reinterpret_cast<const char*>(u8"沙巴克公告牌<br>");
+        auto appendName = [&](const char* name) {
+            for (; name && *name; ++name)
+                body += (*name == '<' || *name == '>' || (unsigned char)*name < 32) ? '?' : *name;
+        };
+        if (holder)
+        {
+            body += reinterpret_cast<const char*>(u8"占领公会  ");
+            appendName(holder->GetName());
+            auto* leader = CGameWorld::GetInstance().FindValidRole(holder->GetLeaderID());
+            if (leader)
+            {
+                body += reinterpret_cast<const char*>(u8"<br>城主  ");
+                appendName(leader->GetName());
+            }
+        }
+        else body += reinterpret_cast<const char*>(u8"当前暂无公会占领。");
+        body += GetScene()->IsSabacStarted() ? reinterpret_cast<const char*>(u8"<br>皇宫争夺进行中") :
+            reinterpret_cast<const char*>(u8"<br>当前未开战");
+        return handler.DoOpenDialog(this, m_dwInteractNpcID, body.c_str());
+    }
+    if(cqyh::bairi::Service(this,poNpc)){
+        if(CanInteract(poNpc)!=errSuccess)return FALSE;
+        memset(&m_InteractCtx,0,sizeof(m_InteractCtx));
+        m_dwInteractNpcID=poNpc->GetObjID();m_nInteractOption=0;poNpc->Stand(FALSE);
+        return cqyh::bairi::Talk(this,poNpc,0)==errSuccess;
+    }
+    if(poNpc->GetNpcData() && poNpc->GetNpcData()->nTemplateID==9677 && poNpc->GetNpcData()->nShopID==9677){
+        if(CanInteract(poNpc)!=errSuccess)return FALSE;
+        memset(&m_InteractCtx,0,sizeof(m_InteractCtx));
+        m_dwInteractNpcID=poNpc->GetObjID();
+        m_nInteractOption=0;
+        poNpc->Stand(FALSE);
+        return CCliMessageHandler::GetInstance().DoOpenDialog(this,m_dwInteractNpcID,
+            reinterpret_cast<const char*>(u8"七大职业的觉醒技能书都在这里，每本5000万金币。学会任意一门觉醒技能，即可开启觉醒面板。<#UI:Shop>购买觉醒技能书<#UI/>"));
+    }
+    if(cqyh::daygate::Handles(this,poNpc)){
+        memset(&m_InteractCtx,0,sizeof(m_InteractCtx));m_dwInteractNpcID=poNpc->GetObjID();
+        m_nInteractOption=0;poNpc->Stand(FALSE);
+        return cqyh::daygate::Talk(this,poNpc,0)==errSuccess;
+    }
+    if(poNpc->GetNpcData()&&poNpc->GetNpcData()->nTemplateID==6476&&GetScene()&&GetScene()->GetSceneTempID()==147){
+        memset(&m_InteractCtx,0,sizeof(m_InteractCtx));m_dwInteractNpcID=poNpc->GetObjID();
+        m_nInteractOption=0;poNpc->Stand(FALSE);
+        return GetItemBag()->WsPeng(860000)==errSuccess;
+    }
+    if(poNpc->GetNpcData()&&poNpc->GetNpcData()->nTemplateID==6441){
+        memset(&m_InteractCtx,0,sizeof(m_InteractCtx));
+        m_dwInteractNpcID=poNpc->GetObjID();m_nInteractOption=0;poNpc->Stand(FALSE);
+        return GetItemBag()->WsYouShu(0)==errSuccess;
+    }
+    if(poNpc->GetNpcData()&&poNpc->GetNpcData()->nTemplateID==6600){
+        memset(&m_InteractCtx,0,sizeof(m_InteractCtx));m_dwInteractNpcID=poNpc->GetObjID();m_nInteractOption=0;poNpc->Stand(FALSE);
+        return CCliMessageHandler::GetInstance().DoOpenDialog(this,poNpc->GetObjID(),reinterpret_cast<const char*>(u8"<#Dft>你好勇士，我这里提供祖玛及更高档装备的极品属性洗炼，通过洗炼可以重新获得极品属性，欢迎尝试。<#UI:EquipTopGradeAttrRefine>属性洗炼<#UI/><#UI:ArmorLvUpCnsm>提炼装备<#UI/><#INS:S105>关于洗炼<#INS/><#SO:874000>按背包格提炼装备<#SO/>"));
+    }
+    if(cqyh::wushuang_npc::Handles(this,poNpc)){
+        memset(&m_InteractCtx,0,sizeof(m_InteractCtx));
+        m_dwInteractNpcID=poNpc->GetObjID();m_nInteractOption=0;poNpc->Stand(FALSE);
+        return cqyh::wushuang_npc::Interact(this,poNpc);
+    }
+
+    if(cqyh::tianshi::Handles(poNpc)){
+        memset(&m_InteractCtx,0,sizeof(m_InteractCtx));
+        m_dwInteractNpcID=poNpc->GetObjID();m_nInteractOption=0;poNpc->Stand(FALSE);
+        return cqyh::tianshi::Interact(this,poNpc);
+    }
+
+    if(poNpc->GetNpcData()&&poNpc->GetNpcData()->nTemplateID==6500){
+        memset(&m_InteractCtx,0,sizeof(m_InteractCtx));
+        m_dwInteractNpcID=poNpc->GetObjID();m_nInteractOption=0;
+        poNpc->Stand(FALSE);
+        return cqyh::dragon::NpcInteraction(this,poNpc);
+    }
+
+    if(poNpc->GetNpcData()&&poNpc->GetNpcData()->nTemplateID==6791){
+        // Explicit menu order; this NPC's two legacy client menu flags are
+        // disabled in its local archetype so these entries are not duplicated.
+        const char* menu=reinterpret_cast<const char*>(u8"<#Dft><#UI:UpgradeCurEquippedWepn>升级武器<#UI/><#UI:GetBackCurLevelUpEquip>免费取回武器<#UI/><#UI:GetBackCurLevelUpEquipRtNow>花10W金币立即取回武器<#UI/><#SO:900083>300W金币取回(失败不碎)<#SO/>");
+        m_dwInteractNpcID=poNpc->GetObjID();m_nInteractOption=0;
+        return CCliMessageHandler::GetInstance().DoOpenDialog(this,poNpc->GetObjID(),menu);
+    }
+
     if (poNpc->GetNpcData()->nHandbookType >= htNpcBegin && poNpc->GetNpcData()->nHandbookType < htNpcEnd)
         GetAchievementList().ActivateHandbook(poNpc->GetNpcData()->nHandbookType, poNpc->GetNpcData()->nHandbookIndex);
+
+#ifndef _ROBOT
+    {
+        std::string extraStorage;
+        const char* extraDialog=cqyh::team_pve::InteractionText(this,poNpc,extraStorage);
+        if(!extraDialog)extraDialog=cqyh::rift::InteractionText(this,poNpc,extraStorage);
+        if(extraDialog){
+            memset(&m_InteractCtx,0,sizeof(m_InteractCtx));m_dwInteractNpcID=poNpc->GetObjID();m_nInteractOption=0;
+            poNpc->Stand(FALSE);
+            return CCliMessageHandler::GetInstance().DoOpenDialog(this,poNpc->GetObjID(),extraDialog);
+        }
+        std::string chapterStorage;
+        const auto* chapterDialog=cqyh::island_faction::Dialog(this,poNpc);
+        if (!chapterDialog)
+            chapterDialog=cqyh::chapter_npc::InteractionText(this, poNpc, chapterStorage);
+        if (chapterDialog) {
+            memset(&m_InteractCtx, 0, sizeof(m_InteractCtx));
+            m_dwInteractNpcID = poNpc->GetObjID();
+            m_nInteractOption = 0;
+            poNpc->Stand(FALSE);
+            return CCliMessageHandler::GetInstance().DoOpenDialog(this, poNpc->GetObjID(), chapterDialog);
+        }
+    }
+#endif
 
     if (poNpc->GetAIProcessor())
     {
@@ -2005,9 +2395,57 @@ Exit0:
 
 INT32 CRole::SelectOption(INT32 nOption)
 {
+#ifndef _ROBOT
+    if(nOption>=ws_guild_service::Ask&&nOption<=ws_guild_service::Warehouse)
+        return ws_guild_service::Talk(this,CGameWorld::GetInstance().FindNpc(GetInteractNpc()),nOption,m_nInteractOption);
+#endif
+    if(nOption>874000 && nOption<874100)
+        return cqyh::bairi::Talk(this,CGameWorld::GetInstance().FindNpc(GetInteractNpc()),nOption-874000);
+    if(nOption>=840101&&nOption<=840105)
+        return cqyh::daygate::Talk(this,CGameWorld::GetInstance().FindNpc(GetInteractNpc()),nOption);
+    if(nOption>=860000&&nOption<870000){
+        auto* target=CGameWorld::GetInstance().FindNpc(GetInteractNpc());
+        if(target && target->GetNpcData() && target->GetNpcData()->nTemplateID==6476)
+            return GetItemBag()->WsPeng(nOption);
+    }
+    if(nOption>=850000&&nOption<860000)
+        return GetItemBag()->WsYouShu(nOption);
     INT32 nResult = errUnknownError;
 
+    if(auto* npc=CGameWorld::GetInstance().FindNpc(GetInteractNpc());
+        cqyh::dragon::NpcOption(this,npc,nOption,nResult))return nResult;
+
+    if(auto* npc=CGameWorld::GetInstance().FindNpc(GetInteractNpc());
+        cqyh::wushuang_npc::Select(this,npc,nOption,nResult))return nResult;
+
+    if(auto* npc=CGameWorld::GetInstance().FindNpc(GetInteractNpc());
+        cqyh::tianshi::Select(this,npc,nOption,nResult))return nResult;
+
+    if(nOption==900083){
+        CNpc* npc=CGameWorld::GetInstance().FindNpc(GetInteractNpc());
+        if(!npc||!npc->GetNpcData()||npc->GetNpcData()->nTemplateID!=6791)return errNpcNotFound;
+        const int allowed=CanInteract(npc);if(allowed!=errSuccess)return allowed;
+        const int result=GetItemBag()->WeaponLevelUpTakeOutProtected();
+        if(result==errSuccess)CCliMessageHandler::GetInstance().DoSaveRole(this,FALSE);
+        return result;
+    }
+
+#ifndef _ROBOT
+    if (auto* npc=CGameWorld::GetInstance().FindNpc(GetInteractNpc());
+        cqyh::team_pve::SelectOption(this,npc,nOption,nResult)||cqyh::rift::SelectOption(this,npc,nOption,nResult))
+        return nResult;
+    if (auto* npc = CGameWorld::GetInstance().FindNpc(GetInteractNpc());
+        cqyh::island_faction::Select(this,npc,nOption,nResult) ||
+        cqyh::chapter_npc::SelectOption(this, npc, nOption, nResult))
+        return nResult;
+#endif
+
     PROCESS_ERROR_RET_CODE(m_InteractCtx.eRunningType == brtWaitSelect, errNpcDialogTimeout);
+
+#ifndef _ROBOT
+    if (cqyh::luck::ApplyOption(this, nOption))
+        return errSuccess;
+#endif
 
     m_nInteractOption = nOption;
 
@@ -2072,7 +2510,7 @@ Exit0:
 }
 
 
-INT32 CRole::LearnSpell(INT32 nSpellID, INT32 nSpellLevel, BOOL bNeedSave)
+INT32 CRole::LearnSpell(INT32 nSpellID, INT32 nSpellLevel, BOOL bNeedSave, BOOL bGmIgnoreLevel)
 {
     INT32 nRetCode = 0;
     INT32 nResult = errUnknownError;
@@ -2082,6 +2520,14 @@ INT32 CRole::LearnSpell(INT32 nSpellID, INT32 nSpellLevel, BOOL bNeedSave)
 
     if (nSpellID == 0)
         return errSuccess;
+
+    if (bNeedSave && !IsLoading())
+    {
+        const INT32 advanced = cqyh::level_skills::AdvancedSpell(nSpellID);
+        auto* learned = advanced ? m_SpellBook.GetSpellSet(advanced) : nullptr;
+        if (learned && learned->GetLevel() >= 0)
+            return errSpellLearnt;
+    }
 
     nHighestLevel = CSpellConfig::GetInstance().GetHighestLevel(nSpellID);
     LOG_PROCESS_ERROR_RET_CODE(nSpellLevel <= nHighestLevel, errUnknownError);
@@ -2093,10 +2539,13 @@ INT32 CRole::LearnSpell(INT32 nSpellID, INT32 nSpellLevel, BOOL bNeedSave)
     LOG_PROCESS_ERROR_RET_CODE((e->GetAttr(satClass) & GetClassSpellMask(m_nClass)), errSpellLearningClassError);
 #endif
 
-    LOG_PROCESS_ERROR_RET_CODE(m_nLevel >= e->GetAttr(satRequireLevel), errSpellLearningLevelError);
+    LOG_PROCESS_ERROR_RET_CODE(bGmIgnoreLevel || m_nLevel >= e->GetAttr(satRequireLevel) ||
+        nSpellID == cqyh::level_skills::StarterSpell(m_nClass), errSpellLearningLevelError);
 
     poSet = m_SpellBook.GetSpellSet(nSpellID);
-    PROCESS_ERROR_RET_CODE(poSet == NULL || poSet->GetLevel() < 0, errSpellLearnt);
+    // Legacy level scripts can revisit skills already supplied by level sync.
+    // Preserve the normal rejection code without reporting an expected no-op as critical.
+    if (poSet != NULL && poSet->GetLevel() >= 0) return errSpellLearnt;
 
     poSet = CreateSpellSet(nSpellID);
     LOG_PROCESS_ERROR_RET_CODE(poSet, errSpellNotExists);
@@ -2117,11 +2566,18 @@ Exit1:
     if (!IsLoading() && e->GetAttr(satCanEquip))
     {
 #ifndef _ROBOT
-        CCliMessageHandler::GetInstance().DoLearnSpell(this, nSpellID, nSpellLevel);
+        if(!g_mountLearnQuiet)CCliMessageHandler::GetInstance().DoLearnSpell(this, nSpellID, nSpellLevel);
         CCliMessageHandler::GetInstance().DoDLLearnSpell(this, nSpellID, nSpellLevel);
 #endif  // _ROBOT
     }
 
+
+    if (bNeedSave && !IsLoading())
+    {
+        if(cqyh::awakening::Find(nSpellID))cqyh::awakening::UnlockLearned(this);
+        cqyh::level_skills::ReplaceLowerTier(this, nSpellID);
+        cqyh::level_skills::UpgradeLearned(this, nSpellID);
+    }
 
     return errSuccess;
 Exit0:
@@ -2145,6 +2601,19 @@ BOOL CRole::RemoveSpell(INT32 nSpellID)
     e = CSpellConfig::GetInstance().FindSpellTemplate(poSet->GetID(), poSet->GetActualLevel(), poSet->GetActualRuneSlot());
     LOG_PROCESS_ERROR(e);
 
+    // Detach the live slot before releasing its spell set. This runs the
+    // native OnEquip rollback and OnUnEquip callbacks while their recorded
+    // event keys still exist, so passive timers and auras cannot outlive it.
+    {
+        const INT32 slot = poSet->GetEquipSlot();
+        if (slot >= qssSlotBegin && slot < qssSlotCount
+            && m_SpellSlot[slot].GetMainSpellID() == nSpellID)
+        {
+            nRetCode = EquipSpell(slot, 0);
+            LOG_PROCESS_ERROR(nRetCode == errSuccess);
+        }
+    }
+
     nRetCode = RemoveSpell(e->GetAttr(satNextSpell));
     LOG_CHECK_ERROR(nRetCode);
 
@@ -2157,10 +2626,91 @@ BOOL CRole::RemoveSpell(INT32 nSpellID)
 
     m_SpellBook.RemoveSpell(nSpellID);
 
+#ifndef _ROBOT
+    if (!IsLoading())
+        LOG_CHECK_ERROR(CCliMessageHandler::GetInstance().DoRemoveSpell(this, nSpellID));
+#endif
+
 Exit1:
     return TRUE;
 Exit0:
     return FALSE;
+}
+
+
+namespace cqyh::awakening {
+constexpr int Flags=2030,Pool=2032,Open=0x20,Collect=0x40;
+bool Unlocked(CRole* r){
+    return Cap(r->GetLevel())>0 && ((r->GetVariable(Flags)&Open)!=0 || r->GetQuestList().IsQuestCompleted(2022));
+}
+bool Enabled(CRole* r){
+    return (r->GetVariable(Flags)&Collect)!=0 && Unlocked(r) && r->GetVariable(Pool)<Cap(r->GetLevel());
+}
+void Toggle(CRole* r,bool enable){
+    const int flags=r->GetVariable(Flags);
+    const int next=enable ? (flags|Open|Collect) : (flags&~Collect);
+    if(next!=flags)r->SetVariable(Flags,next);
+    else CCliMessageHandler::GetInstance().DoUpdateRoleVariable(r,Flags);
+}
+void Report(CRole* r,int gain,int bonus,int delta){
+    const auto* level=CDataManager<ROLE_LEVEL_DATA>::GetInstance().GetData(r->GetLevel());
+    if(!level)return;
+    unsigned char wire[54]={76};
+    auto put=[&](int offset,unsigned value){for(int j=0;j<4;++j)wire[offset+j]=static_cast<unsigned char>(value>>(j*8));};
+    put(2,gain);put(6,r->GetTodayExp());put(10,level->m_nDailyExpLimit);put(14,bonus);
+    put(18,r->GetExp());put(26,level->m_nMaxExp);put(34,delta);put(38,Cap(r->GetLevel()));
+    CCliMessageHandler::GetInstance().DoWsDragon(r,wire,sizeof(wire));
+}
+void UnlockLearned(CRole* r){
+    if(!r || (r->GetVariable(Flags)&Open))return;
+    for(const auto& skill:skills){
+        if(skill.mask!=GetClassSpellMask(r->GetClass()))continue;
+        auto* learned=r->GetSpellBook().GetSpellSet(skill.id);
+        if(learned && learned->GetActualLevel()>=0){
+            r->SetVariable(Flags,r->GetVariable(Flags)|Open);
+            if(!r->IsLoading() && Cap(r->GetLevel()))Report(r,0,0,0);
+            return;
+        }
+    }
+}
+void Sync(CRole* r){
+    if(!r)return;
+    UnlockLearned(r);
+    if(!Cap(r->GetLevel()))return;
+    if((r->GetVariable(Flags)&Collect)&&!Enabled(r))Toggle(r,false);
+    if(Unlocked(r)){
+        CCliMessageHandler::GetInstance().DoUpdateRoleVariable(r,Flags);
+        Report(r,0,0,(std::clamp)(r->GetVariable(Pool),0,Cap(r->GetLevel())));
+    }
+}
+void Handle(CRole* r,const unsigned char* p,unsigned size){
+    if(!r||r->GetState()!=rsPlaying||r->IsLoading()||r->IsDead())return;
+    auto say=[&](const char8_t* msg){r->Say(r->GetObjID(),cltTvShow,reinterpret_cast<const char*>(msg));};
+    const int balance=r->GetVariable(Pool);
+    if(!Unlocked(r)){
+        Toggle(r,false);say(u8"请先达到40级并学习本职业的觉醒技能。");return;
+    }
+    if(p[0]==228&&size==3&&p[2]<=1){
+        const bool full=balance>=Cap(r->GetLevel());
+        Toggle(r,p[2]&&!full);
+        if(full&&p[2])say(u8"觉醒之力已达上限，无法继续积累。");
+        Report(r,0,0,0);return;
+    }
+    if(p[0]!=229||size!=4)return;
+    const int id=p[2]|(p[3]<<8);
+    const auto* rule=Find(id);
+    if(!rule||rule->mask!=GetClassSpellMask(r->GetClass())){say(u8"请选择本职业的觉醒技能。");return;}
+    auto* set=r->GetSpellBook().GetSpellSet(id);
+    if(!set||set->GetActualLevel()<0){say(u8"尚未学习该觉醒技能。");return;}
+    const int rank=set->GetActualLevel();
+    if(rank>=3){say(u8"该觉醒技能已满级。");return;}
+    if(set->GetLevel()!=rank||r->GetLevel()<rule->levels[rank]){say(u8"当前等级不满足觉醒技能升级条件。");return;}
+    const int cost=rule->costs[rank];
+    if(balance<cost){say(u8"觉醒之力不足。");return;}
+    if(!r->AdvanceSpellRank(id,0)||set->GetActualLevel()!=rank+1){say(u8"升级未完成，未扣除觉醒之力。");return;}
+    r->SetVariable(Pool,balance-cost);
+    Report(r,0,0,-cost);
+}
 }
 
 INT64 CRole::AddExp(INT64 llExp, BOOL bByKillNpc, BOOL bDailyLimitExp)
@@ -2170,7 +2720,9 @@ INT64 CRole::AddExp(INT64 llExp, BOOL bByKillNpc, BOOL bDailyLimitExp)
     const ROLE_LEVEL_DATA* poNextLevel = NULL;
     BOOL bLevelUp = FALSE;
     INT32 nLevel = GetLevel();
-    INT64 llExtraExp = 0;
+    INT64 llExtraExp = 0, baseBeforeExtra = 0;
+    INT64 balance = m_nExp;
+    int converted=0;
 
     PROCESS_ERROR(!IsDead());
     PROCESS_ERROR(!IsFreeMode());
@@ -2183,8 +2735,10 @@ INT64 CRole::AddExp(INT64 llExp, BOOL bByKillNpc, BOOL bDailyLimitExp)
     poLevel = CDataManager<ROLE_LEVEL_DATA>::GetInstance().GetData(nLevel);
     LOG_PROCESS_ERROR(poLevel);
 
-    poNextLevel = CDataManager<ROLE_LEVEL_DATA>::GetInstance().GetData(nLevel + 1);
-    PROCESS_ERROR(poNextLevel);
+    // A capped character may still accumulate experience for exchanges.
+    if(nLevel>=g_GWConfig.nLevelLimit && m_nExp>=poLevel->m_nMaxExp && !cqyh::awakening::Enabled(this))return 0;
+    llExp=(std::min)(llExp,INT64(UINT_MAX));
+    baseBeforeExtra=llExp;
 
     if (bByKillNpc)
     {
@@ -2194,7 +2748,7 @@ INT64 CRole::AddExp(INT64 llExp, BOOL bByKillNpc, BOOL bDailyLimitExp)
             if (llExtraExp > m_nExtraExp)
                 llExtraExp = m_nExtraExp;
             llExp += llExtraExp;
-            m_nExtraExp -= llExtraExp;
+            // Debit only the bonus actually awarded after the daily cap.
         }
     }
 
@@ -2206,6 +2760,10 @@ INT64 CRole::AddExp(INT64 llExp, BOOL bByKillNpc, BOOL bDailyLimitExp)
             llExp = poLevel->m_nDailyExpLimit - m_nExpToday;
     }
 
+    if(llExtraExp>0){
+        llExtraExp=(std::min)(llExtraExp,(std::max)(INT64(0),llExp-baseBeforeExtra));
+        m_nExtraExp-=static_cast<INT32>(llExtraExp);
+    }
     if (bByKillNpc && m_dwTeamID != INVALID_OBJECT_ID && (m_Master.IsStudent() || m_Master.IsTeacher()))
     {
         CTeamInGS* poTeam = CGameWorld::GetInstance().FindTeam(m_dwTeamID);
@@ -2239,18 +2797,26 @@ INT64 CRole::AddExp(INT64 llExp, BOOL bByKillNpc, BOOL bDailyLimitExp)
 
     }
 
-    m_nExp += (INT32)llExp;
-    if (m_nExp < 0)
-        m_nExp = INT_MAX;
+    if(cqyh::awakening::Enabled(this)){
+        using namespace cqyh::awakening;
+        const int current=GetVariable(Pool);
+        converted=Convert(llExp,current,Cap(nLevel));
+        if(converted){
+            SetVariable(Pool,current+converted);
+            if(current+converted==Cap(nLevel))Toggle(this,false);
+        }
+    }
+    llExp-=converted;
+    balance+=llExp;
     if (bDailyLimitExp)
-        m_nExpToday += llExp;
+        m_nExpToday += llExp+converted;
 
-    while (m_nExp >= poLevel->m_nMaxExp && nLevel < g_GWConfig.nLevelLimit)
+    while (poLevel->m_nMaxExp>0 && balance>=poLevel->m_nMaxExp && nLevel<g_GWConfig.nLevelLimit)
     {
         poNextLevel = CDataManager<ROLE_LEVEL_DATA>::GetInstance().GetData(nLevel + 1);
         if (poNextLevel)
         {
-            m_nExp -= poLevel->m_nMaxExp;
+            balance -= poLevel->m_nMaxExp;
             nLevel++;
             poLevel = poNextLevel;
             bLevelUp = TRUE;
@@ -2265,30 +2831,40 @@ INT64 CRole::AddExp(INT64 llExp, BOOL bByKillNpc, BOOL bDailyLimitExp)
         }
         else
         {
-            m_nExp = poLevel->m_nMaxExp;
+            balance = poLevel->m_nMaxExp;
             break;
         }
     }
 
+    if(balance>poLevel->m_nMaxExp){
+        llExp=(std::max)(INT64(0),llExp-(balance-poLevel->m_nMaxExp));
+        balance=poLevel->m_nMaxExp;
+    }
+    m_nExp=static_cast<UINT32>(balance);
     if (bLevelUp)
         SetLevel(poLevel->m_nLevel);
 
     if (m_eState == rsPlaying)
     {
 #ifndef _ROBOT
-        nRetCode = CCliMessageHandler::GetInstance().DoExpChange(this, llExp,
+        if(converted || (bLevelUp&&cqyh::awakening::Unlocked(this))){
+            // The client displays the total earned and subtracts the converted
+            // share. The character's persisted balance above remains net.
+            cqyh::awakening::Report(this,INT32((std::min)(llExp+converted,INT64(INT_MAX))),INT32(llExtraExp),converted);
+            nRetCode=TRUE;
+        }else nRetCode = CCliMessageHandler::GetInstance().DoExpChange(this, INT32((std::min)(llExp,INT64(INT_MAX))),
             poLevel->m_nMaxExp, m_nExpToday, poLevel->m_nDailyExpLimit, llExtraExp);
         LOG_CHECK_ERROR(nRetCode);
 #endif  // _ROBOT
     }
 
 Exit0:
-    return llExp;
+    return llExp+converted;
 }
 
 void CRole::SubExp(INT32 nExp)
 {
-    LOG_PROCESS_ERROR(m_nExp >= nExp);
+    LOG_PROCESS_ERROR(nExp>=0 && m_nExp>=UINT32(nExp));
 
     m_nExp -= nExp;
 
@@ -2311,7 +2887,7 @@ void CRole::AddExtraExp(INT32 nExp)
 {
     INT32 nRetCode = 0;
 
-    m_nExtraExp += nExp;
+    m_nExtraExp = cqyh::extra_exp::Add(m_nExtraExp, nExp);
 
 #ifndef _ROBOT
     if (!m_bIsLoading)
@@ -2423,6 +2999,20 @@ INT32 CRole::BuyItem(INT32 nShopID, INT32 nShopItemIndex, INT32 nItemCount)
         //vip shop
         LOG_PROCESS_ERROR_RET_CODE(GetVIPLevel() >= vlLevel1, errVipShopNotFound);
     }
+    else if (nShopID == 104 || nShopID == 107)
+    {
+        // Green monthly_card_green.txt: 104 = ordinary, 107 = advanced.
+        // Our saved Supreme type 7 is published to this client as CardType 10.
+        const auto& card = GetWsPrivilege().State();
+        const unsigned type = card.Current();
+        const bool entitled = nShopID == 104 ? (type == 4 || type == 5) : type == cqyh::privilege::kSupremeType;
+        if (!card.Active(CGameWorld::GetInstance().GetGameTime()) || !entitled)
+            return errVipShopNotFound;
+
+        auto* scene = GetScene();
+        if (!scene || !scene->GetSceneData() || scene->GetServerGroup() != GetServerGroup() || scene->GetSceneData()->bCannotSendMail)
+            return errMailSceneForbidden;
+    }
     else
     {
         //normal npc shop
@@ -2524,7 +3114,7 @@ INT32 CRole::SellItem(UINT8 byConSlot, UINT8 byItemSlot, INT16 shItemCount)
         }
     }
 
-    return GetItemBag()->SellItem(byConSlot, byItemSlot, nShopTypeSell);
+    return GetItemBag()->SellItem(byConSlot, byItemSlot, nShopTypeSell, shItemCount);
 
 Exit0:
     return nResult;
@@ -2675,6 +3265,8 @@ BOOL CRole::DoSyncAttrChange(INT32 eAttrType)
     INT32 nRetCode = 0;
 
     PROCESS_ERROR(!IsLoading());
+    if(eAttrType==catMaxHp&&!IsDead()&&GetAttr(catMaxHp)>0&&GetHp()>GetAttr(catMaxHp))
+        ChangeHp(GetAttr(catMaxHp)-GetHp(),cdrAura);
 
 #ifndef _ROBOT
     nRetCode = CCliMessageHandler::GetInstance().DoAttrChange(this, eAttrType);
@@ -2846,6 +3438,7 @@ BOOL CRole::SetLevel(INT32 nNewLevel)
 
     if (m_nLevel == nNewLevel)
         return TRUE;
+    if(nNewLevel<1 || nNewLevel>g_GWConfig.nLevelLimit)return FALSE;
 
     {
         const ROLE_LEVEL_DATA* pData = CDataManager<ROLE_LEVEL_DATA>::GetInstance().GetData(nNewLevel);
@@ -2854,6 +3447,7 @@ BOOL CRole::SetLevel(INT32 nNewLevel)
 
     nRetCode = CCharacter::SetLevel(nNewLevel);  // Update attributes
     LOG_PROCESS_ERROR(nRetCode);
+    m_WsTalent.RestoreCompletedQuests(this);
 
     poScript = CScriptMgr::GetInstance().FindScript(ROLE_LEVEL_SCRIPT_NAME);
     LOG_PROCESS_ERROR(poScript);
@@ -2866,6 +3460,8 @@ BOOL CRole::SetLevel(INT32 nNewLevel)
     LOG_PROCESS_ERROR(nRetCode);
 #endif
 
+    cqyh::level_skills::Sync(this);
+
     GetItemBag()->UpdateMoneyLimits();
     GetItemBag()->CheckWeight();
 
@@ -2874,6 +3470,15 @@ BOOL CRole::SetLevel(INT32 nNewLevel)
 #ifndef _ROBOT
         nRetCode = CCliMessageHandler::GetInstance().DoRoleLevelUp(this);
         LOG_CHECK_ERROR(nRetCode);
+
+        // WS story availability is rebuilt when its quest snapshot arrives.
+        // Publish the new level first, then the authoritative saved progress.
+        // Do not auto-complete or bypass the next quest's level/prerequisites.
+        if (nNewLevel > nOldLevel) {
+            GetQuestList().ResumeMainStory(true);
+            nRetCode = CCliMessageHandler::GetInstance().DoSyncQuestList(this);
+            LOG_CHECK_ERROR(nRetCode);
+        }
 
         nRetCode = CCliMessageHandler::GetInstance().DoSyncMoney(this);
         LOG_CHECK_ERROR(nRetCode);
@@ -2906,7 +3511,8 @@ BOOL CRole::ChangePkMode(INT32 nMode)
     PROCESS_SUCCESS(m_nPkMode == nMode);
 
 #ifndef _ROBOT
-    LOG_PROCESS_ERROR(m_nLevel > g_GWConfig.nPkProtectLevel);
+    // Selecting a mode does not grant permission to attack. Safe zones and
+    // protected-level checks remain in CanAttack, not in this UI preference.
 #endif  // _ROBOT
 
     m_nPkMode = nMode;
@@ -2965,6 +3571,17 @@ void CRole::OnHurt(CCharacter* poDealer, CBullet* poBullet, INT32 nEffectValue)
     if (nEffectValue > 0)
         m_ItemBag.LoseArmorDur(nEffectValue);
 
+    // PvE attacks retain riding. A valid player hit dismounts immediately,
+    // including a hit fully absorbed by a shield. Miss/dodge never enter this
+    // damage callback; lethal hits keep the existing death cleanup.
+    if (nEffectValue >= 0 && nEffectValue < GetHp() && poDealer && poDealer != this &&
+        poDealer->GetObjType() == otRole && m_nCurrentMountID != 0)
+    {
+        INF("[MountExit] cause=player-hit role=%u dealer=%u mount=%d damage=%d",
+            GetObjID(), poDealer->GetObjID(), m_nCurrentMountID, nEffectValue);
+        OffMount();
+    }
+
     CStatistic::GetInstance().OnHurt(this, poDealer, nEffectValue);
 }
 
@@ -3008,7 +3625,8 @@ BOOL CRole::Die(INT32 nParam)
 
     IncCombatStat(escsDeathCount, 1);
 
-    m_ItemBag.DestroyItemOnDeath();
+    if(GetSceneTempID()==94)bFreePK=TRUE;
+    else m_ItemBag.DestroyItemOnDeath();
     if (m_pcGrid && m_pcGrid->uPkType == gptFree)
         bFreePK = TRUE;
 
@@ -3110,7 +3728,7 @@ BOOL CRole::Die(INT32 nParam)
                 LOG_CHECK_ERROR(nRetCode);
             }
 
-            if (!m_pcGrid->bRoleCannotLoseItem)
+            if (GetSceneTempID()!=94 && !m_pcGrid->bRoleCannotLoseItem)
                 GetItemBag()->LoseItemOnDeath(TRUE);
 
             nRetCode = poKillerRole->OnKillPlayer(this);
@@ -3142,7 +3760,7 @@ BOOL CRole::Die(INT32 nParam)
                 poKillerNpc->GetLevel(), poKillerNpc->GetClass(), GetX() / POINT_PER_CM, GetY() / POINT_PER_CM, GetZ() / POINT_PER_CM);
             LOG_CHECK_ERROR(nRetCode);
 
-            if (!m_pcGrid->bRoleCannotLoseItem)
+            if (GetSceneTempID()!=94 && !m_pcGrid->bRoleCannotLoseItem)
                 GetItemBag()->LoseItemOnDeath(FALSE);
         }
         else
@@ -3200,7 +3818,9 @@ INT32 CRole::EquipSpell(INT32 nSlotID, INT32 nSpellID)
         LOG_PROCESS_ERROR_RET_CODE(poSpell != NULL, errUnknownError);
         LOG_PROCESS_ERROR_RET_CODE(poSpell->GetAttr(satCanEquip), errSpellCannotBeEquipped);
 
-        LOG_PROCESS_ERROR_RET_CODE((1 << nSlotID) & poSpell->GetAttr(satBindSlot), errSpellEquipBindSlot);
+        // The second active row follows the same binding rules as the first.
+        const INT32 nBindSlotID = nSlotID >= qssKey12 ? nSlotID - 12 : nSlotID;
+        LOG_PROCESS_ERROR_RET_CODE((1 << nBindSlotID) & poSpell->GetAttr(satBindSlot), errSpellEquipBindSlot);
 
         if (poSpell->GetAttr(satCastType) == spctPassive)
             PROCESS_ERROR_RET_CODE(nSlotID >= qssPassiveBegin && nSlotID < qssPassiveEnd, errSpellEquipPassiveSlotError);
@@ -3238,6 +3858,9 @@ INT32 CRole::EquipSpell(INT32 nSlotID, INT32 nSpellID)
     }
 
     m_SpellSlot[nSlotID].Equip(this, nSpellID);
+
+    if (nPrevSpellID == 3203 && nSpellID != 3203)
+        cqyh::sorcerer_summon::Unequip(this);
 
     if (poSpell != NULL)
     {
@@ -3397,6 +4020,15 @@ Exit0:
 
 BOOL CRole::AddSpellPts(INT32 nSpellID, INT32 nPts)
 {
+    if(cqyh::awakening::Find(nSpellID))return TRUE;
+    return AdvanceSpellRank(nSpellID,nPts);
+}
+BOOL CRole::AdvanceSpellRank(INT32 nSpellID, INT32 nPts)
+{
+    // Strengthening has its own material costs. Do not upgrade on ordinary
+    // casts, class level changes, or the learned-skill synchronization pass.
+    if(cqyh::strengthen::BySpell(nSpellID)&&!cqyh::strengthen::Paid(this,nSpellID))return TRUE;
+    if(cqyh::wushuang::data::FindSpell(nSpellID))return TRUE;
     INT32 nRetCode = 0;
     INT32 nLevel = 0;
     INT32 nRuneSlot = 0;
@@ -3419,9 +4051,10 @@ BOOL CRole::AddSpellPts(INT32 nSpellID, INT32 nPts)
 
         PROCESS_ERROR(m_nLevel >= pData->m_nRequireLevel);
 
-        poSet->AddPts(nPts);
+        // Skill rank follows the existing level gate, without practice.
+        poSet->SetPts(0);
 
-        if (poSet->GetPts() >= pData->m_nConsumePts)
+        if (m_nLevel >= pData->m_nRequireLevel)
         {
             CSpellTemplate* e1 = NULL;
             CSpellTemplate* e2 = NULL;
@@ -3436,6 +4069,7 @@ BOOL CRole::AddSpellPts(INT32 nSpellID, INT32 nPts)
 
             LOG_PROCESS_ERROR(e1->GetAttr(satCastType) == e2->GetAttr(satCastType));
 
+            if(cqyh::strengthen::BySpell(nSpellID)&&!cqyh::strengthen::Commit(this,nSpellID))return FALSE;
             PushEquippingSpell(e1);
             nRetCode = CModifierTree::GetInstance().RollBackGlobalNode(e1->GetAttr(satOnLearn), this, e1->GetExParam());
             LOG_CHECK_ERROR(nRetCode >= 0);
@@ -3464,7 +4098,7 @@ BOOL CRole::AddSpellPts(INT32 nSpellID, INT32 nPts)
             }
             PopEquippingSpell();
 
-            poSet->AddPts(-pData->m_nConsumePts);
+            poSet->SetPts(0);
 
 #ifndef _ROBOT
             CCliMessageHandler::GetInstance().DoSpellLevelUp(this, nSpellID, poSet->GetLevel());
@@ -3495,9 +4129,27 @@ INT32 CRole::CastSpell(CSpell* poSpell, CCharacter* poTarget, INT64 nTargetX, IN
     INT32 nItemCostType = 0;
     INT32 nItemCostSubType = 0;
     Item* poItem = NULL;
+    BOOL bWargearCost = FALSE;
+    const int incomingSwing=poSpell?poSpell->GetID():0;
+    const UINT32 requestedVictim=poTarget && poTarget!=this ? poTarget->GetObjID() : 0;
     INT32 nWeaponTypeR = m_ItemBag.GetWeaponType();
 
     LOG_PROCESS_ERROR_RET_CODE(poSpell != NULL, errSpellNotExists);
+    cqyh::warrior_trace::Record(this,"request",poSpell->GetID(),m_nSpellSerial,poTarget?poTarget->GetObjID():0,cqyh::physical_cadence::Remaining(this));
+    if(cqyh::physical_cadence::Swing(this,poSpell->GetID()) && cqyh::physical_cadence::Remaining(this)>0){
+        // Preserve one latest held intent; an explicit support key keeps priority.
+        if(m_SpellCache.m_nSpellID&&!cqyh::physical_cadence::Swing(this,m_SpellCache.m_nSpellID))return errSpellCasting;
+        FinishDroppedSwing(this,m_SpellCache,m_nSpellSerial);
+        m_SpellCache.m_nSpellID=poSpell->GetID();m_SpellCache.m_nSpellSerial=m_nSpellSerial;
+        m_SpellCache.m_dwTargetID=poTarget?poTarget->GetObjID():0;
+        m_SpellCache.m_llX=nTargetX;m_SpellCache.m_llY=nTargetY;m_SpellCache.m_llZ=nTargetZ;
+        m_dwSpellCacheTimeoutFrm=CGameWorld::GetInstance().GetGameFrame()+cqyh::physical_cadence::Remaining(this)+CONVERT_TIME(2000);
+        return errSuccess;
+    }
+    if(QueueWarriorChargeFollowup(poSpell->GetID(),m_nSpellSerial,
+        poTarget?poTarget->GetObjID():0,nTargetX,nTargetY,nTargetZ))return errSuccess;
+    poSpell = cqyh::spear::SelectAttack(this,poSpell);
+    poSpell = cqyh::warrior::SelectAttack(this,poSpell);
     if (poSpell->GetAttr(satSwitchSpell) != 0)
     {
         CSpellSet* poSwitchSet = GetSpellBook().GetSpellSet(poSpell->GetAttr(satSwitchSpell));
@@ -3514,6 +4166,7 @@ INT32 CRole::CastSpell(CSpell* poSpell, CCharacter* poTarget, INT64 nTargetX, IN
 
     nItemCostType = poSpell->GetAttr(satItemCostType);
     nItemCostSubType = poSpell->GetAttr(satItemCostSubType);
+    bWargearCost=m_ItemBag.CanReplaceSpellItem(nItemCostID,nItemCostType,nItemCostSubType,nItemCostCount);
 
     LOG_PROCESS_ERROR_RET_CODE((poSpell->GetAttr(satWeaponTypeR) & (1 << nWeaponTypeR)) != 0, errSpellWeaponTypeError);
 
@@ -3523,7 +4176,7 @@ INT32 CRole::CastSpell(CSpell* poSpell, CCharacter* poTarget, INT64 nTargetX, IN
 
     LOG_PROCESS_ERROR_RET_CODE(poSpell->GetAttr(satCastType) == spctActive || poSpell->GetAttr(satCastType) == spctDirectly, errSpellErrorType);
 
-    if (nItemCostID != 0)
+    if (!bWargearCost && nItemCostID != 0)
     {
         INT32 nItemCount = 0;
 
@@ -3534,7 +4187,7 @@ INT32 CRole::CastSpell(CSpell* poSpell, CCharacter* poTarget, INT64 nTargetX, IN
 
         PROCESS_ERROR_RET_CODE(nItemCostCount <= nItemCount, errSpellLackOfItem);
     }
-    else if (nItemCostType > ITEMTYPE_INVALID && nItemCostSubType > ITEMSUBTYPE_INVALID)
+    else if (!bWargearCost && nItemCostType > ITEMTYPE_INVALID && nItemCostSubType > ITEMSUBTYPE_INVALID)
     {
         INT32 nSlot = m_ItemBag.SearchDefaultContainer(nItemCostType, nItemCostSubType, nItemCostCount);
         PROCESS_ERROR_RET_CODE(nSlot != INVALID_ITEM_SLOT, errSpellLackOfItem);
@@ -3557,10 +4210,52 @@ INT32 CRole::CastSpell(CSpell* poSpell, CCharacter* poTarget, INT64 nTargetX, IN
 
     nResult = CCharacter::CastSpell(poSpell, poTarget, nTargetX, nTargetY, nTargetZ);
     PROCESS_ERROR(nResult == errSuccess);
+    if(m_poCastingSpell && IsMeleeJob(GetClass())) {
+        const INT64 now=CGameWorld::GetInstance().GetGameFrame();
+        if(requestedVictim && cqyh::physical_cadence::Swing(this,incomingSwing) &&
+           cqyh::physical_cadence::Swing(this,m_poCastingSpell->GetID())) {
+            // Cover the current physical attack and the next input boundary.
+            // The client may wait for CastOver before it sends the next swing.
+            meleeTurns[this]={GetObjID(),requestedVictim,GetScene(),
+                now+cqyh::physical_cadence::Remaining(this)+CONVERT_TIME(250)};
+        } else {
+            auto turn=meleeTurns.find(this);
+            if(turn!=meleeTurns.end()){
+                const auto last=turn->second;
+                meleeTurns.erase(turn);
+                if(last.owner==GetObjID() && last.scene==GetScene() && now<=last.until)
+                    AllowWushuangFollowup(this,m_poCastingSpell,last.target);
+            }
+        }
+    }
+    if(GetClass()==clsWarrior && m_poCastingSpell){
+        predictedSwing.erase(this);
+        // Targeted and ground swings share the same client response wait.
+        if(incomingSwing!=m_poCastingSpell->GetID() && cqyh::physical_cadence::Swing(this,incomingSwing))
+        {
+            const int actual=m_poCastingSpell->GetID();
+            const int serial=m_poCastingSpell->GetSpellSerial();
+            predictedSwing[this]={incomingSwing,actual,serial};
+#ifndef _ROBOT
+            if(cqyh::physical_cadence::Base(clsWarrior,actual)==1030)
+                LOG_CHECK_ERROR(CCliMessageHandler::GetInstance().DoReplacedSwingResponse(this,incomingSwing,serial));
+#endif
+        }
+    }
+    // Only attacks can reset the safe-zone inactivity deadline.
+    if (poSpell->GetID()!=4000 && poSpell->GetID()!=4001) {
+        cqyh::pose::Effect(this);
+        if (m_pcGrid && m_pcGrid->uPkType==gptSafe &&
+            poSpell->GetAttr(satCastType)!=spctSwitch &&
+            poSpell->GetAttr(satAttackType)>spatNone)
+            ArmSafePose(this);
+    }
 
     SPL(">>> role request cast spell: %d, serial: %d, rolename: %s", poSpell->GetID(), m_nSpellSerial, m_szName);
 
-    switch (m_poCastingSpell->GetAttr(satAttackType))
+    // A zero-prepare/zero-hard cast can finish and release its instance inside
+    // CCharacter::CastSpell. The learned spell remains owned by the book.
+    switch ((m_poCastingSpell ? m_poCastingSpell : poSpell)->GetAttr(satAttackType))
     {
         case spatPhy:
         case spatStab:
@@ -3580,7 +4275,8 @@ INT32 CRole::CastSpell(CSpell* poSpell, CCharacter* poTarget, INT64 nTargetX, IN
     if (m_poCastingSpell != NULL)
         m_dwSpellCacheTimeoutFrm = CGameWorld::GetInstance().GetGameFrame() + m_poCastingSpell->GetCacheTimeFrm();
 
-    if (nItemCostID != 0)
+    if(bWargearCost)m_ItemBag.ConsumeWargearDur(nItemCostCount);
+    if (!bWargearCost && nItemCostID != 0)
     {
         if (nItemCostID < MONEYTYPE_COUNT)
             nResult = m_ItemBag.SubMoney(nItemCostID, nItemCostCount, MONEYLOG_CAST_SPELL, 0);
@@ -3589,7 +4285,7 @@ INT32 CRole::CastSpell(CSpell* poSpell, CCharacter* poTarget, INT64 nTargetX, IN
 
         LOG_PROCESS_ERROR_RET_CODE(nResult == errSuccess, errUnknownError);
     }
-    else if (nItemCostType > ITEMTYPE_INVALID && nItemCostSubType > ITEMSUBTYPE_INVALID)
+    else if (!bWargearCost && nItemCostType > ITEMTYPE_INVALID && nItemCostSubType > ITEMSUBTYPE_INVALID)
     {
         LOG_PROCESS_ERROR_RET_CODE(poItem, errSpellUnknown);
 
@@ -3608,6 +4304,59 @@ Exit0:
     return nResult;
 }
 
+BOOL CRole::QueueWarriorChargeFollowup(INT32 spell,INT32 serial,UINT32 target,INT64 x,INT64 y,INT64 z)
+{
+    if(GetClass()!=clsWarrior || spell==1035 || IsDead() || GetState()!=rsPlaying
+        || !(m_eMoveState==CMS_DASH || (m_poCastingSpell&&m_poCastingSpell->GetID()==1035)))return FALSE;
+    const auto held=[](int id){return id==1030||(id>=1430&&id<=1437)||id==1450||id==1451;};
+    // Keep an explicit manual key ahead of repeated held attacks; one slot only.
+    if(m_SpellCache.m_nSpellID&&!held(m_SpellCache.m_nSpellID)&&held(spell))return TRUE;
+    m_SpellCache.m_nSpellID=spell;m_SpellCache.m_nSpellSerial=serial;
+    m_SpellCache.m_dwTargetID=target;m_SpellCache.m_llX=x;m_SpellCache.m_llY=y;m_SpellCache.m_llZ=z;
+    m_dwSpellCacheTimeoutFrm=g_Max<INT64>(CGameWorld::GetInstance().GetGameFrame()+CONVERT_TIME(5000),
+        m_nMoveTimer+CONVERT_TIME(2000));
+    return TRUE;
+}
+
+BOOL CRole::QueueWarriorHeldAttack(INT32 spell,INT32 serial,UINT32 target,INT64 x,INT64 y,INT64 z)
+{
+    // Blood Shadow must finish all five authored hits before replaying a normal attack.
+    if(GetClass()==clsRogue && m_poCastingSpell && m_poCastingSpell->GetID()==1933 &&
+       m_poCastingSpell->GetRuneSlot()==4 && (spell==1530 || (spell>=1930 && spell<=1932))){
+        if(CacheSpell(spell,serial,target,x,y,z))
+            m_dwSpellCacheTimeoutFrm=CGameWorld::GetInstance().GetGameFrame()+CONVERT_TIME(3000);
+#ifndef _ROBOT
+        else if(serial!=m_SpellCache.m_nSpellSerial)
+            CCliMessageHandler::GetInstance().DoCastOver(this,spell,serial);
+#endif
+        return TRUE;
+    }
+    // Spear replacements share the 1200 swing clock. Save only a real client
+    // attack request; a 1208/1215 switch by itself never creates an attack.
+    const auto held=[this](int id){return cqyh::physical_cadence::Swing(this,id);};
+    if(!m_poCastingSpell || !held(spell))return FALSE;
+    const int current=m_poCastingSpell->GetID();
+    if(GetClass()!=clsWarrior && GetClass()!=clsSpear && GetClass()!=clsRogue &&
+       !cqyh::wushuang::data::FindSpell(current))return FALSE;
+    if(!held(current) && !MeleeSelf(GetClass(),current))return FALSE;
+    if(GetClass()==clsSpear && (target || !cqyh::wushuang::data::FindSpell(current))) {
+        CCharacter* victim=CGameWorld::GetInstance().FindValidCharacter(target);
+        if(!victim || victim->IsDead() || victim->GetScene()!=GetScene() || !CanAttack(victim))return FALSE;
+        cqyh::warrior_trace::Record(this,"held",spell,serial,target,cqyh::physical_cadence::Remaining(this));
+    }
+    // One latest held intent only. Never replace a deliberate non-attack key.
+    if(m_SpellCache.m_nSpellID && !held(m_SpellCache.m_nSpellID))return FALSE;
+    // This queue handles attacks before the generic CancelHardTime branch.
+    // Honor the same transition for a real new swing during prepare or recovery.
+    AllowWushuangFollowup(this,m_poCastingSpell,target);
+    FinishDroppedSwing(this,m_SpellCache,serial);
+    m_SpellCache.m_nSpellID=spell;m_SpellCache.m_nSpellSerial=serial;
+    m_SpellCache.m_dwTargetID=target;m_SpellCache.m_llX=x;m_SpellCache.m_llY=y;m_SpellCache.m_llZ=z;
+    m_dwSpellCacheTimeoutFrm=CGameWorld::GetInstance().GetGameFrame()
+        +g_Max(CONVERT_TIME(2000),m_poCastingSpell->GetResetTimeFrm()+CONVERT_TIME(500));
+    return TRUE;
+}
+
 BOOL CRole::CastCachedSpell(void)
 {
     INT32 nResult = errSpellUnknown;
@@ -3615,8 +4364,13 @@ BOOL CRole::CastCachedSpell(void)
     CSpell* poSpell = NULL;
     INT32 nNextSpellID = 0;
     CCharacter* poTarget = NULL;
+    const INT32 cachedID=m_SpellCache.m_nSpellID,cachedSerial=m_SpellCache.m_nSpellSerial;
+    const bool heldWarrior=(GetClass()==clsWarrior && cachedID!=0)||cqyh::physical_cadence::Swing(this,cachedID);
 
     PROCESS_SUCCESS(m_SpellCache.m_nSpellID == 0);
+    // Ending/cancelling a different skill ID cannot discharge the swing clock.
+    if(cqyh::physical_cadence::Swing(this,cachedID)&&cqyh::physical_cadence::Remaining(this)>0)return TRUE;
+
 
     poSet = m_SpellBook.GetSpellSet(m_SpellCache.m_nSpellID);
     LOG_PROCESS_ERROR(poSet != NULL);
@@ -3625,7 +4379,14 @@ BOOL CRole::CastCachedSpell(void)
     LOG_PROCESS_ERROR(poSpell);
 
     poTarget = CGameWorld::GetInstance().FindValidCharacter(m_SpellCache.m_dwTargetID);
+    if(m_SpellCache.m_dwTargetID && cqyh::physical_cadence::Swing(this,cachedID) &&
+       (!poTarget || poTarget->IsDead() || poTarget->GetScene()!=GetScene())){
+        nResult=errSpellNoTarget;goto Exit0;
+    }
 
+    // The cached client request has its own serial. A self/automatic buff may
+    // have used the previous one; never replay the attack with that old serial.
+    SetSpellSerial(m_SpellCache.m_nSpellSerial);
     nResult = CastSpell(poSpell, poTarget, m_SpellCache.m_llX, m_SpellCache.m_llY, m_SpellCache.m_llZ);
     PROCESS_ERROR(nResult == errSuccess);
 
@@ -3635,6 +4396,15 @@ BOOL CRole::CastCachedSpell(void)
 Exit1:
     return TRUE;
 Exit0:
+#ifndef _ROBOT
+    if(heldWarrior || (poSpell && IsPhysicalSpellAttack(poSpell->GetAttr(satAttackType)))){
+        // An accepted held request must settle even if its final native
+        // weapon/resource validation fails after the preceding swing ends.
+        ClearSpellCache();
+        CCliMessageHandler::GetInstance().DoCastOver(this,cachedID,cachedSerial);
+        ErrorCodeNotify(nResult,cachedID,cachedSerial);
+    }
+#endif
     //#ifndef _ROBOT
     //	this->ErrorCodeNotify(nResult, m_SpellCache.m_nSpellID, m_SpellCache.m_nSpellSerial);
     //#endif // !_ROBOT
@@ -3648,7 +4418,14 @@ BOOL CRole::_OnCastOver(void)
     LOG_PROCESS_ERROR(m_poCastingSpell);
 
 #ifndef _ROBOT	
-    CCliMessageHandler::GetInstance().DoCastOver(this, m_poCastingSpell->GetID(), m_nSpellSerial);
+    { const int serial=GetClass()!=clsWarrior?m_nSpellSerial:m_poCastingSpell->GetSpellSerial();
+    CCliMessageHandler::GetInstance().DoCastOver(this, m_poCastingSpell->GetID(), serial);
+    auto prediction=predictedSwing.find(this);
+    if(prediction!=predictedSwing.end()){
+        if(prediction->second.serial==serial && prediction->second.actual==m_poCastingSpell->GetID())
+            CCliMessageHandler::GetInstance().DoCastOver(this,prediction->second.request,serial);
+        predictedSwing.erase(prediction);
+    }}
 #endif
 
     if (m_poCastingSpell->HasHitTarget())
@@ -3663,10 +4440,14 @@ BOOL CRole::_OnCastOver(void)
 
 
 #ifndef _ROBOT
+    // A dash owns its last movement step even if the spell's hard phase ended.
+    // MainLoop replays the request only after DASH -> STAND, never mid-charge.
+    if(GetClass()==clsWarrior && m_eMoveState==CMS_DASH)return TRUE;
+    if(RunMeleeSupport())return TRUE;
     nRetCode = CastCachedSpell();
     LOG_CHECK_ERROR(nRetCode);
 #endif
-    m_dwSpellCacheTimeoutFrm = 0;
+    if(!cqyh::physical_cadence::Swing(this,m_SpellCache.m_nSpellID))m_dwSpellCacheTimeoutFrm = 0;
 
     return TRUE;
 Exit0:
@@ -3694,14 +4475,27 @@ INT32 CRole::ActivateMount(INT32 nMountID)
     PROCESS_ERROR_RET_CODE(itr == m_ActivedMountList.end(), errMountAlreadyExists);
 
     m_ActivedMountList.insert(nMountID);
+    if (!GetSpellBook().GetSpellSet(cqyh::mount::RidingSpell)) {
+        const bool previous=g_mountLearnQuiet;g_mountLearnQuiet=true;
+        LearnSpell(cqyh::mount::RidingSpell, 0, TRUE);g_mountLearnQuiet=previous;
+    }
     ApplyMountPower();
 
 #ifndef _ROBOT
     CCliMessageHandler::GetInstance().DoActivateMount(this, nMountID);
 #endif
+    if (GetVariable(cqyh::mount::SelectedRoleVariable) == 0)
+        SetVariable(cqyh::mount::SelectedRoleVariable, nMountID);
+#ifndef _ROBOT
+    CCliMessageHandler::GetInstance().DoSyncMountList(this);
+    CCliMessageHandler::GetInstance().DoSyncSpellBook(this);
+    if(nMountID==7)Say(GetObjID(),cltNormal,reinterpret_cast<const char*>(u8"已激活坐骑：奔雷兽。请在坐骑界面查看。"));
+#endif
+    INF("WS mount activated role=%u mount=%d owned=%u",GetObjID(),nMountID,unsigned(m_ActivedMountList.size()));
     return errSuccess;
 Exit0:
 #ifndef _ROBOT
+    if(nResult==errMountAlreadyExists)CCliMessageHandler::GetInstance().DoSyncMountList(this);
     this->ErrorCodeNotify(nResult, 0, 0);
 #endif
     return nResult;
@@ -3723,16 +4517,38 @@ INT32 CRole::OnMount(INT32 nMountID)
     pInfo = CDataManager<MOUNT_ENTRY>::GetInstance().GetData(nMountID);
     LOG_PROCESS_ERROR_RET_CODE(pInfo, errMountNotExist);
 
+    // WS/official authority identifies 2555 as the permanent Riding aura.
+    // mount.AuraID=2501 is a separate Stage Kill aura and must never be applied here.
+    // SaveToDB2555 may already have been restored before owned mounts. Reuse
+    // the existing self instance; do not replace it or replay mount callbacks.
+    for (INT32 i = auetNone; i < auetTotal && poAura == NULL; ++i)
+    {
+        CAuraInstance* pExisting = m_AuraList.BeginAura(i);
+        while ((pExisting = m_AuraList.NextAura(i, pExisting)) != NULL)
+            if (pExisting->GetID() == 2555 && !pExisting->NeedRemove() && pExisting->GetCasterID() == GetObjID())
+            {
+                poAura = pExisting;
+                break;
+            }
+    }
+    if (!poAura)
+        if (CAura* pRidingAura = CSpellConfig::GetInstance().FindAuraTemplate(2555))
+        {
+            poAura = AppendAura(pRidingAura, this, GetObjID(), NULL, 0, 0, cqyh::mount::RidingSpell, 0);
+            PROCESS_ERROR_RET_CODE(poAura, errUnknownError);
+        }
+    LOG_PROCESS_ERROR_RET_CODE(poAura, errUnknownError);
     m_nCurrentMountID = nMountID;
     m_oFlag.SetFlag(cfOnMount);
 
     // 1.05 backport: SpeedModificationRate is a (negative) percentage of the per-step delay, RATE_MAX based
     {
-        INT32 nRate = pInfo->m_nSpeedModificationRate;
-        if (nRate > 0) nRate = -nRate;
+        INT32 nRate = cqyh::mount::RidingRate(this,pInfo->m_nSpeedModificationRate);
         m_AttrList.AddAttrB(this, catRunSpeed, nRate);
+        poAura->SetExtraData(1,nRate);
     }
 
+    cqyh::mount::RefreshEffects(this);
 #ifndef _ROBOT
     if (!IsLoading())
         CCliMessageHandler::GetInstance().DoCharOnMount(this, nMountID);
@@ -3750,25 +4566,41 @@ void CRole::OffMount(void)
 {
     const MOUNT_ENTRY* pInfo = NULL;
     CAuraInstance* poAura = NULL;
+    const INT32 nPreviousMount = m_nCurrentMountID;
+    INT32 nAppliedMountRate = 0;
 
-    PROCESS_ERROR(m_oFlag.CheckFlag(cfOnMount));
-    PROCESS_ERROR(m_nCurrentMountID != 0);
+    // Either piece of mounted state may survive an interrupted old callback.
+    // Clear both before unlinking auras; their removal can reenter OffMount.
+    PROCESS_ERROR(m_oFlag.CheckFlag(cfOnMount) || nPreviousMount != 0);
 
     m_oFlag.ClearFlag(cfOnMount);
-
-    pInfo = CDataManager<MOUNT_ENTRY>::GetInstance().GetData(m_nCurrentMountID);
-    LOG_PROCESS_ERROR(pInfo);
-
     m_nCurrentMountID = 0;
+
+    pInfo = CDataManager<MOUNT_ENTRY>::GetInstance().GetData(nPreviousMount);
+    // Never leave the client mounted just because a template was removed.
+    nAppliedMountRate=pInfo ? pInfo->m_nSpeedModificationRate : 0;
+    if(nAppliedMountRate>0)nAppliedMountRate=-nAppliedMountRate;
+
+    for (INT32 i = auetNone; i < auetTotal; ++i)
     {
-        INT32 nRate = pInfo->m_nSpeedModificationRate;
-        if (nRate > 0) nRate = -nRate;
-        m_AttrList.AddAttrB(this, catRunSpeed, -nRate);
+        poAura = m_AuraList.BeginAura(i);
+        while ((poAura = m_AuraList.NextAura(i, poAura)) != NULL)
+            if (poAura->GetID() == 2555)
+            {
+                poAura->GetExtraData(1,nAppliedMountRate);
+                RemoveAura(poAura, FALSE);
+            }
+    }
+    if (nPreviousMount != 0)
+    {
+        m_AttrList.AddAttrB(this, catRunSpeed, -nAppliedMountRate);
     }
 
 #ifndef _ROBOT
     CCliMessageHandler::GetInstance().DoCharOffMount(this);
 #endif
+    if (nPreviousMount != 0)
+        cqyh::mount::DismountEffects(this, nPreviousMount);
 
 Exit0:
     return;
@@ -3865,7 +4697,7 @@ void CRole::ApplyMountPower(void)
         for (INT32 i = 0; i < MOUNT_POWER_ATTR_COUNT; ++i)
         {
             if (pOld->m_nAttributeID[i] > 0 && pOld->m_nAttributeValue[i] != 0)
-                m_AttrList.AddAttrB(this, pOld->m_nAttributeID[i], -pOld->m_nAttributeValue[i]);
+                m_AttrList.AddAttrA(this, pOld->m_nAttributeID[i], -pOld->m_nAttributeValue[i]);
         }
     }
     if (pNew)
@@ -3873,7 +4705,7 @@ void CRole::ApplyMountPower(void)
         for (INT32 i = 0; i < MOUNT_POWER_ATTR_COUNT; ++i)
         {
             if (pNew->m_nAttributeID[i] > 0 && pNew->m_nAttributeValue[i] != 0)
-                m_AttrList.AddAttrB(this, pNew->m_nAttributeID[i], pNew->m_nAttributeValue[i]);
+                m_AttrList.AddAttrA(this, pNew->m_nAttributeID[i], pNew->m_nAttributeValue[i]);
         }
     }
     m_nMountPowerRow = pNew ? pNew->m_nID : -1;
@@ -3926,17 +4758,17 @@ BOOL CRole::EquipMountSoul(INT32 nSlot, INT32 nMountID)
 
     if (nSlot < 0 || nSlot >= GetMountSoulSlotCount())
     {
-        Say(GetObjID(), cltNormal, "This beast slot is not unlocked yet.");
+        Say(GetObjID(), cltNormal, "该御兽栏位尚未解锁。");
         goto Exit0;
     }
     if (m_ActivedMountList.find(nMountID) == m_ActivedMountList.end())
     {
-        Say(GetObjID(), cltNormal, "You do not own this mount yet.");
+        Say(GetObjID(), cltNormal, "你尚未激活该坐骑。");
         goto Exit0;
     }
     if (pInfo->m_nSoulSpellID <= 0 || nMountID > 63)
     {
-        Say(GetObjID(), cltNormal, "This mount has no mount skill.");
+        Say(GetObjID(), cltNormal, "该坐骑没有可装配的御兽技能。");
         goto Exit0;
     }
 
@@ -3945,7 +4777,7 @@ BOOL CRole::EquipMountSoul(INT32 nSlot, INT32 nMountID)
         if (GetMountSoul(i) == nMountID)
         {
             if (i != nSlot)
-                Say(GetObjID(), cltNormal, "The soul of this mount is already in another slot.");
+                Say(GetObjID(), cltNormal, "该坐骑的兽魂已装配在其他栏位。");
             goto Exit0;
         }
     }
@@ -3954,10 +4786,12 @@ BOOL CRole::EquipMountSoul(INT32 nSlot, INT32 nMountID)
     if (GetMountSoul(nSlot) != 0)
         UnequipMountSoul(nSlot);
 
-    nRetCode = LearnSpell(pInfo->m_nSoulSpellID, 1, TRUE);
+    // WS SoulAuraID can be a passive Buff rather than a learnable spell.
+    nRetCode = CSpellConfig::GetInstance().FindSpellTemplate(pInfo->m_nSoulSpellID,0,0)
+        ? LearnSpell(pInfo->m_nSoulSpellID, 0, TRUE) : errSuccess;
     if (nRetCode != errSuccess)
     {
-        Say(GetObjID(), cltNormal, "The mount skill cannot be learned.");
+        Say(GetObjID(), cltNormal, "该御兽技能暂时无法学习。");
         goto Exit0;
     }
 
@@ -3978,7 +4812,7 @@ void CRole::UnequipMountSoul(INT32 nSlot)
 
     SetMountSoul(nSlot, 0);
 
-    if (pInfo && pInfo->m_nSoulSpellID > 0)
+    if (pInfo && pInfo->m_nSoulSpellID > 0 && GetSpellBook().GetSpellSet(pInfo->m_nSoulSpellID))
         RemoveSpell(pInfo->m_nSoulSpellID);
 
 Exit0:
@@ -3990,6 +4824,22 @@ void CRole::MountSoulOperate(INT32 nOp, INT32 nParam1, INT32 nParam2)
 {
     switch (nOp)
     {
+    case 3: // WS selection is independent of riding.
+        if (nParam1 < 0 || nParam1 > 255 || (nParam1 != 0 && m_ActivedMountList.find(nParam1) == m_ActivedMountList.end()))
+            break;
+        if (m_nCurrentMountID != 0 && m_nCurrentMountID != nParam1)
+            OffMount();
+        SetVariable(cqyh::mount::SelectedRoleVariable, nParam1);
+#ifndef _ROBOT
+        CCliMessageHandler::GetInstance().DoUpdateRoleVariable(this, cqyh::mount::SelectedRoleVariable);
+#endif
+        break;
+    case 4: // Called only by the real Riding spell at its effect point.
+        if (m_nCurrentMountID != 0)
+            OffMount();
+        else if (GetVariable(cqyh::mount::SelectedRoleVariable) > 0)
+            OnMount(GetVariable(cqyh::mount::SelectedRoleVariable));
+        break;
     case 0:
         break;
     case 1:
@@ -4002,6 +4852,8 @@ void CRole::MountSoulOperate(INT32 nOp, INT32 nParam1, INT32 nParam2)
         break;
     }
 
+    if (m_nCurrentMountID != 0)
+        cqyh::mount::RefreshEffects(this);
     SyncMountSoulInfo();
 }
 
@@ -4067,8 +4919,12 @@ void CRole::ApplyWingLevelAttr(INT32 nFrom, INT32 nTo)
 
         for (INT32 i = 0; i < 2; ++i)
         {
-            if (pLevel->m_nAttributeID[i] > 0 && pLevel->m_nAttributeValue[i] != 0)
-                m_AttrList.AddAttrB(this, pLevel->m_nAttributeID[i], pLevel->m_nAttributeValue[i]);
+            // Per-level values are flat. Percent HP belongs only to wings.txt.
+            // The extension fields are aggregated separately by appearance::Refresh.
+            const int id=pLevel->m_nAttributeID[i];
+            if ((id==catMaxHp || id==catPhyDef || id==catMaxPhyDef ||
+                 id==catMagDef || id==catMaxMagDef) && pLevel->m_nAttributeValue[i]!=0)
+                m_AttrList.AddAttrA(this,id,pLevel->m_nAttributeValue[i]);
         }
     }
 }
@@ -4505,7 +5361,7 @@ BOOL CRole::RecoverPet(void)
     }
 
 #ifndef _ROBOT 
-    if (GetPetCount() > 0 && IsInLogin())
+    if (GetPetCount() > 0)
         this->ErrorCodeNotify(errPetChangeStateSuccess, GetPetState(), 0);
 #endif
 
@@ -4899,7 +5755,13 @@ INT32 CRole::GetPow(void)
 
     INT32 nTitlePow = GetTitle().GetPow();
 
-    return nBasePow + nItemPow + nSpiritPow + nTitlePow + nSpellPow;
+    return nBasePow + nItemPow + nSpiritPow + nTitlePow + nSpellPow + m_WsTalent.State().Power(GetClass(),GetLevel()) + cqyh::appearance::Power(this) + cqyh::dragon::Power(this);
+}
+
+INT32 CRole::DailyOnlineSeconds() const
+{
+    const INT32 elapsed = (INT32(CGameWorld::GetInstance().GetGameFrame()) - m_dailyStart) / GAME_FPS;
+    return m_dailySeconds + (elapsed > 0 ? elapsed : 0);
 }
 
 void CRole::TryDailyRefresh()
@@ -4935,6 +5797,8 @@ void CRole::TryDailyRefresh()
         nRetCode = m_KillNpcQuest.ResetDailyQuest();
         LOG_CHECK_ERROR(nRetCode);
 
+        m_dailySeconds = 0;
+        m_dailyStart = CGameWorld::GetInstance().GetGameFrame();
         m_dwLastDailyRefreshTime = dwCurTime;
     }
 }
@@ -4976,6 +5840,7 @@ CRole::_ReviveFunc CRole::m_ReviveFunc[] =
 
 INT32 CRole::TryRevive(INT32 nType)
 {
+    if(GetSceneTempID()==94)return errUnknownError;
     INT32 nResult = errUnknownError;
     INT32 nRetCode = 0;
     INT32 nRequireItemID = 0;
@@ -5099,7 +5964,7 @@ BOOL CRole::_OnToGraveyardRevive(void)
                 nSceneTempID = m_nSceneTempID;
                 RevivePos = g_GWConfig.Sabac.DefendRevivePos;
             }
-            else if (poGSGuild->IsJoinSabacToday())
+            else if (WsTemporarySabac(GetScene()) || poGSGuild->IsJoinSabacToday())
             {
                 nSceneTempID = g_GWConfig.Sabac.nAttackReviveSceneID;
                 RevivePos = g_GWConfig.Sabac.AttackRevivePos;
@@ -5289,7 +6154,9 @@ BOOL CRole::Revive(INT32 nParam, INT32 nHpPercent)
 
     nRetCode = CCharacter::Revive(nParam, nHpPercent);
     LOG_PROCESS_ERROR(nRetCode);
+    if(m_nExtraExp>0) CCliMessageHandler::GetInstance().DoExtraExpChange(this);
 
+    cqyh::level_skills::Sync(this);
     return TRUE;
 Exit0:
     return FALSE;
@@ -5297,6 +6164,14 @@ Exit0:
 
 void CRole::CombatPoseSwitch(BOOL bOn, INT32 nFlag)
 {
+    if (nFlag)
+        poseEvents[this].Start(bOn!=FALSE,CGameWorld::GetInstance().GetGameFrame(),GAME_FPS);
+    else
+        poseEvents.erase(this);
+    if (!bOn && m_pcGrid && m_pcGrid->uPkType == gptSafe)
+        ArmSafePose(this);
+    else
+        safePoseDeadline.erase(this);
     if (bOn)
         GetFlag().SetFlag(cfCombatPoseOn);
     else
@@ -5314,6 +6189,19 @@ INT32 CRole::OnKillNpc(CNpc* pNpc, INT32 nExp)
 
     LOG_PROCESS_ERROR(pNpc);
     LOG_PROCESS_ERROR(pNpc->GetNpcData());
+
+    cqyh::sorcerer_summon::OnKill(this, pNpc);
+    cqyh::rogue_kill::OnKill(this,pNpc);
+    cqyh::wushuang::Killed(this,pNpc);
+
+    {
+        // Local scene templates 76 and 120 are 九层魔塔 and 魔塔秘境.
+        auto* map = pNpc->GetScene();
+        if (pNpc->GetQuality() == nqBoss && pNpc->GetPetType() == 0 &&
+            pNpc->GetNpcData()->bProfit && map &&
+            map->GetSceneTempID() != 76 && map->GetSceneTempID() != 120)
+            cqyh::achievement::RecordCount(this, cqyh::achievement::BossKills);
+    }
 
     //Consecutive kills
     m_nConsecutiveKillNpcCount++;
@@ -5342,6 +6230,11 @@ INT32 CRole::OnKillPlayer(CRole* poVictim)
     INT32 nRetCode = 0;
 
     LOG_PROCESS_ERROR(poVictim);
+
+    if(GetSceneTempID()==94)cqyh::rift::TournamentKill(this,poVictim);
+    cqyh::sorcerer_summon::OnKill(this, poVictim);
+    cqyh::rogue_kill::OnKill(this,poVictim);
+    cqyh::wushuang::Killed(this,poVictim);
 
     CStatistic::GetInstance().OnKilledByPlayer(this, poVictim);
 
@@ -5548,14 +6441,16 @@ BOOL CRole::IsSabacGuildMember(void)
     return FALSE;
 }
 
+namespace { constexpr INT32 kDailyCheckInRewardDays = 28; }
+
 INT32 CRole::CheckIn(void)
 {
     INT32 nResult = errUnknownError;
 
     INT32 nIndex = m_LastCheckInInfo.nIndex;
-    UINT32 dwLastCheckInTime = m_LastCheckInInfo.dwLastCheckInTime;
 
     PROCESS_ERROR_RET_CODE(IsCheckInValid(), errCheckInClosed);
+    PROCESS_ERROR_RET_CODE(nIndex >= 0 && nIndex < kDailyCheckInRewardDays, errCheckInEnd);
     PROCESS_ERROR_RET_CODE(CanCheckInToday(), errCheckInAlreadyDid);
 
     {
@@ -5573,6 +6468,7 @@ INT32 CRole::CheckIn(void)
 
 #ifndef _ROBOT
     CCliMessageHandler::GetInstance().DoCheckIn(this, nIndex);
+    CCliMessageHandler::GetInstance().DoSyncCheckInInfo(this);
 #endif // !x_Robot
 
     return errSuccess;
@@ -5582,30 +6478,31 @@ Exit0:
 
 BOOL CRole::CanCheckInToday(void)
 {
-    UINT32 dwServerStartTime = 0;
-    LOG_PROCESS_ERROR(m_nServerGroupID < MAX_SERVER_GROUP_COUNT);
+    if (!IsCheckInValid() || m_LastCheckInInfo.nIndex < 0 || m_LastCheckInInfo.nIndex >= kDailyCheckInRewardDays)
+        return FALSE;
 
-    PROCESS_SUCCESS(m_LastCheckInInfo.dwLastCheckInTime == 0);
+    if (m_LastCheckInInfo.dwLastCheckInTime == 0)
+        return TRUE;
 
-    dwServerStartTime = g_ServerConfig.GroupConfig[m_nServerGroupID].dwStartDate;
-
-    return (CGameWorld::GetInstance().GetGameTime() - dwServerStartTime) / 86400 > (m_LastCheckInInfo.dwLastCheckInTime - dwServerStartTime) / 86400;
-Exit1:
-    return TRUE;
-Exit0:
-    return FALSE;
+    auto& world = CGameWorld::GetInstance();
+    const INT64 timezone = world.GetTimeZone();
+    const INT64 today = (static_cast<INT64>(world.GetGameTime()) + timezone) / 86400;
+    const INT64 lastDay = (static_cast<INT64>(m_LastCheckInInfo.dwLastCheckInTime) + timezone) / 86400;
+    return today > lastDay;
 }
 
 BOOL CRole::IsCheckInValid(void)
 {
-    UINT32 dwServerStartTime = 0;
-    LOG_PROCESS_ERROR(m_nServerGroupID < MAX_SERVER_GROUP_COUNT);
+    if (m_nServerGroupID < 0 || m_nServerGroupID >= MAX_SERVER_GROUP_COUNT)
+        return FALSE;
 
-    dwServerStartTime = g_ServerConfig.GroupConfig[m_nServerGroupID].dwStartDate;
+    const UINT32 now = CGameWorld::GetInstance().GetGameTime();
+    const UINT32 opening = g_ServerConfig.GroupConfig[m_nServerGroupID].dwStartDate;
+    if (now < opening)
+        return FALSE;
 
-    return (CGameWorld::GetInstance().GetGameTime() - dwServerStartTime) / 86400 < 28;
-Exit0:
-    return FALSE;
+    const INT32 validDays = g_GWConfig.nCheckInValidDays;
+    return validDays <= 0 || (now - opening) / 86400 < static_cast<UINT32>(validDays);
 }
 
 BOOL CRole::UpdateRankListNode(INT32 nRankListType, INT32 nValue1, INT32 nValue2)
@@ -5639,6 +6536,7 @@ Exit0:
 
 void CRole::StartAntiCheat(void)
 {
+    if (!cqyh::client_services::OnlineQuizEnabled) { EndAntiCheat(); return; }
     INT32 nAntiCheatIndex = 0;
 
     LOG_PROCESS_ERROR(m_nAntiCheatLevel < MAX_ROLE_ANTI_CHEAT_LEVEL);
@@ -5665,12 +6563,15 @@ Exit0:
 
 void CRole::EndAntiCheat(void)
 {
+    m_dwJigsawTimeoutTime = 0;
+    m_nJigsawAnswerIndex = -1;
     //	m_dwNextJigsawTime = 0;
     m_nJigsawRemainTime = 0x7FFFFFFF;
 }
 
 void CRole::SuccessAntiCheat(void)
 {
+    if (!cqyh::client_services::OnlineQuizEnabled) { EndAntiCheat(); return; }
     INT32 nRetCode = 0;
     INT32 nRewardExp = 0;
 
@@ -5707,6 +6608,7 @@ Exit0:
 
 INT32 CRole::FailAntiCheat(BOOL bExit, BOOL bIsTimeout)
 {
+    if (!cqyh::client_services::OnlineQuizEnabled) { EndAntiCheat(); return errSuccess; }
     INT32 nRetCode = 0;
     INT32 nErrCode = 0;
 
@@ -5780,6 +6682,7 @@ INT32 CRole::FailAntiCheat(BOOL bExit, BOOL bIsTimeout)
 
 void CRole::GenerateAntiCheatJigsaw(void)
 {
+    if (!cqyh::client_services::OnlineQuizEnabled) { EndAntiCheat(); return; }
     INT32 nRetCode = 0;
 
     JigsawImage ImgData;
@@ -5824,3 +6727,5 @@ void CRole::SetInCutScene(BOOL bInCutScene, INT32 nDurationFrm)
         }
     }
 }
+
+#include "ws_daygate.inc"

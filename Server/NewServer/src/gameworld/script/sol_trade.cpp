@@ -322,6 +322,7 @@ int sol_trade_open(lua_State* L)
     type9.set_function("GetAsimovRole", [](CRole* self) -> decltype(auto) { return self->GetAsimovRole(); });
     type9.set_function("GetFriend", [](CRole* self) -> decltype(auto) { return self->GetFriend(); });
     type9.set_function("GetShieldList", [](CRole* self) -> decltype(auto) { return self->GetShieldList(); });
+    type9.set_function("GetGamble", [](CRole* self) { return &self->GetGamble(); });
     type9.set_function("GetArena", [](CRole* self) -> decltype(auto) { return self->GetArena(); });
     type9.set_function("GetHero", [](CRole* self) -> decltype(auto) { return self->GetHero(); });
     type9.set_function("AddExp", [](CRole* self, signed int nExp, bool bByKillNpc, bool byDailyLimitExp) -> decltype(auto) { self->AddExp(nExp,bByKillNpc,byDailyLimitExp); });

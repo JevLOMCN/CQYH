@@ -415,6 +415,7 @@ namespace ExternalMessage
         g2c_wing_info,                  // wing panel data (level / owned wings / worn wing), reply of c2g_wing_op
         
         g2c_mount_soul_info,           // equipped beast souls (mount ids per slot), reply of c2g_mount_soul_op
+        g2c_sync_spell_charges,        // 295: explicit WS charge state adapter
 
         g2c_message_end = 512,
     };
@@ -634,9 +635,9 @@ namespace ExternalMessage
 
     struct G2C_EXP_CHANGE : MESSAGE_HEADER
     {
-        INT32           nExp;
+        UINT32          nExp;
         INT32		    nExpChange;
-        INT32           nMaxExp;
+        UINT32          nMaxExp;
         INT32           nTodayExp;
         INT32           nTodayMaxExp;
         INT32           nExtraExp;
@@ -1038,6 +1039,13 @@ namespace ExternalMessage
     {
         UINT32           dwCooldownID;
         UINT32           dwCooldownValue;
+    };
+
+    struct G2C_SYNC_SPELL_CHARGES : MESSAGE_HEADER
+    {
+        UINT16 wSpellID;
+        UINT8 byCharges;
+        UINT32 dwRechargeMS;
     };
 
     struct G2C_SYNC_PK_MODE : MESSAGE_HEADER

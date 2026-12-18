@@ -1,0 +1,709 @@
+{
+  "scope": "2541Charm actual native conversion, not invented summon template",
+  "conversion_nodes": [
+    {
+      "skill": "2541",
+      "rune": "0",
+      "hook": "BeforeEffect",
+      "node": {
+        "id": 3973,
+        "kind": 1,
+        "function": 97,
+        "parent": 3986,
+        "yes": 0,
+        "no": 0,
+        "next": 3974,
+        "params": [
+          [
+            2,
+            "X2"
+          ],
+          [
+            0,
+            "3"
+          ],
+          [
+            0,
+            "7200000"
+          ]
+        ]
+      }
+    },
+    {
+      "skill": "2541",
+      "rune": "0",
+      "hook": "BeforeEffect",
+      "node": {
+        "id": 3987,
+        "kind": 1,
+        "function": 122,
+        "parent": 3986,
+        "yes": 0,
+        "no": 0,
+        "next": 3988,
+        "params": [
+          [
+            2,
+            "X2"
+          ],
+          [
+            0,
+            "3"
+          ],
+          [
+            0,
+            "7200000"
+          ]
+        ]
+      }
+    },
+    {
+      "skill": "2541",
+      "rune": "0",
+      "hook": "BeforeEffect",
+      "node": {
+        "id": 3990,
+        "kind": 1,
+        "function": 122,
+        "parent": 3989,
+        "yes": 0,
+        "no": 0,
+        "next": 3991,
+        "params": [
+          [
+            2,
+            "X2"
+          ],
+          [
+            0,
+            "3"
+          ],
+          [
+            0,
+            "7200000"
+          ]
+        ]
+      }
+    },
+    {
+      "skill": "2541",
+      "rune": "1",
+      "hook": "BeforeEffect",
+      "node": {
+        "id": 4037,
+        "kind": 1,
+        "function": 97,
+        "parent": 4036,
+        "yes": 0,
+        "no": 0,
+        "next": 4038,
+        "params": [
+          [
+            2,
+            "X2"
+          ],
+          [
+            0,
+            "3"
+          ],
+          [
+            0,
+            "7200000"
+          ]
+        ]
+      }
+    },
+    {
+      "skill": "2541",
+      "rune": "1",
+      "hook": "BeforeEffect",
+      "node": {
+        "id": 4023,
+        "kind": 1,
+        "function": 122,
+        "parent": 4036,
+        "yes": 0,
+        "no": 0,
+        "next": 4024,
+        "params": [
+          [
+            2,
+            "X2"
+          ],
+          [
+            0,
+            "3"
+          ],
+          [
+            0,
+            "7200000"
+          ]
+        ]
+      }
+    },
+    {
+      "skill": "2541",
+      "rune": "1",
+      "hook": "BeforeEffect",
+      "node": {
+        "id": 4040,
+        "kind": 1,
+        "function": 122,
+        "parent": 4039,
+        "yes": 0,
+        "no": 0,
+        "next": 4041,
+        "params": [
+          [
+            2,
+            "X2"
+          ],
+          [
+            0,
+            "3"
+          ],
+          [
+            0,
+            "7200000"
+          ]
+        ]
+      }
+    },
+    {
+      "skill": "2541",
+      "rune": "2",
+      "hook": "BeforeEffect",
+      "node": {
+        "id": 4077,
+        "kind": 1,
+        "function": 97,
+        "parent": 4086,
+        "yes": 0,
+        "no": 0,
+        "next": 4078,
+        "params": [
+          [
+            2,
+            "X2"
+          ],
+          [
+            0,
+            "3"
+          ],
+          [
+            0,
+            "8400000"
+          ]
+        ]
+      }
+    },
+    {
+      "skill": "2541",
+      "rune": "2",
+      "hook": "BeforeEffect",
+      "node": {
+        "id": 4087,
+        "kind": 1,
+        "function": 122,
+        "parent": 4086,
+        "yes": 0,
+        "no": 0,
+        "next": 4088,
+        "params": [
+          [
+            2,
+            "X2"
+          ],
+          [
+            0,
+            "3"
+          ],
+          [
+            0,
+            "8400000"
+          ]
+        ]
+      }
+    },
+    {
+      "skill": "2541",
+      "rune": "2",
+      "hook": "BeforeEffect",
+      "node": {
+        "id": 4093,
+        "kind": 1,
+        "function": 122,
+        "parent": 4092,
+        "yes": 0,
+        "no": 0,
+        "next": 4094,
+        "params": [
+          [
+            2,
+            "X2"
+          ],
+          [
+            0,
+            "3"
+          ],
+          [
+            0,
+            "8400000"
+          ]
+        ]
+      }
+    },
+    {
+      "skill": "2541",
+      "rune": "2",
+      "hook": "BeforeEffect",
+      "node": {
+        "id": 4065,
+        "kind": 1,
+        "function": 97,
+        "parent": 4083,
+        "yes": 0,
+        "no": 0,
+        "next": 4066,
+        "params": [
+          [
+            2,
+            "X2"
+          ],
+          [
+            0,
+            "3"
+          ],
+          [
+            0,
+            "9600000"
+          ]
+        ]
+      }
+    },
+    {
+      "skill": "2541",
+      "rune": "2",
+      "hook": "BeforeEffect",
+      "node": {
+        "id": 4084,
+        "kind": 1,
+        "function": 122,
+        "parent": 4083,
+        "yes": 0,
+        "no": 0,
+        "next": 4085,
+        "params": [
+          [
+            2,
+            "X2"
+          ],
+          [
+            0,
+            "3"
+          ],
+          [
+            0,
+            "9600000"
+          ]
+        ]
+      }
+    },
+    {
+      "skill": "2541",
+      "rune": "2",
+      "hook": "BeforeEffect",
+      "node": {
+        "id": 4090,
+        "kind": 1,
+        "function": 122,
+        "parent": 4089,
+        "yes": 0,
+        "no": 0,
+        "next": 4091,
+        "params": [
+          [
+            2,
+            "X2"
+          ],
+          [
+            0,
+            "3"
+          ],
+          [
+            0,
+            "9600000"
+          ]
+        ]
+      }
+    },
+    {
+      "skill": "2541",
+      "rune": "3",
+      "hook": "BeforeEffect",
+      "node": {
+        "id": 4118,
+        "kind": 1,
+        "function": 97,
+        "parent": 4155,
+        "yes": 0,
+        "no": 0,
+        "next": 4119,
+        "params": [
+          [
+            2,
+            "X2"
+          ],
+          [
+            0,
+            "3"
+          ],
+          [
+            0,
+            "7200000"
+          ]
+        ]
+      }
+    },
+    {
+      "skill": "2541",
+      "rune": "3",
+      "hook": "BeforeEffect",
+      "node": {
+        "id": 4156,
+        "kind": 1,
+        "function": 122,
+        "parent": 4155,
+        "yes": 0,
+        "no": 0,
+        "next": 4157,
+        "params": [
+          [
+            2,
+            "X2"
+          ],
+          [
+            0,
+            "3"
+          ],
+          [
+            0,
+            "7200000"
+          ]
+        ]
+      }
+    },
+    {
+      "skill": "2541",
+      "rune": "3",
+      "hook": "BeforeEffect",
+      "node": {
+        "id": 4162,
+        "kind": 1,
+        "function": 122,
+        "parent": 4161,
+        "yes": 0,
+        "no": 0,
+        "next": 4163,
+        "params": [
+          [
+            2,
+            "X2"
+          ],
+          [
+            0,
+            "3"
+          ],
+          [
+            0,
+            "7200000"
+          ]
+        ]
+      }
+    },
+    {
+      "skill": "2541",
+      "rune": "3",
+      "hook": "BeforeEffect",
+      "node": {
+        "id": 4147,
+        "kind": 1,
+        "function": 97,
+        "parent": 4152,
+        "yes": 0,
+        "no": 0,
+        "next": 4148,
+        "params": [
+          [
+            2,
+            "X2"
+          ],
+          [
+            0,
+            "3"
+          ],
+          [
+            0,
+            "7200000"
+          ]
+        ]
+      }
+    },
+    {
+      "skill": "2541",
+      "rune": "3",
+      "hook": "BeforeEffect",
+      "node": {
+        "id": 4153,
+        "kind": 1,
+        "function": 122,
+        "parent": 4152,
+        "yes": 0,
+        "no": 0,
+        "next": 4154,
+        "params": [
+          [
+            2,
+            "X2"
+          ],
+          [
+            0,
+            "3"
+          ],
+          [
+            0,
+            "7200000"
+          ]
+        ]
+      }
+    },
+    {
+      "skill": "2541",
+      "rune": "3",
+      "hook": "BeforeEffect",
+      "node": {
+        "id": 4159,
+        "kind": 1,
+        "function": 122,
+        "parent": 4158,
+        "yes": 0,
+        "no": 0,
+        "next": 4160,
+        "params": [
+          [
+            2,
+            "X2"
+          ],
+          [
+            0,
+            "3"
+          ],
+          [
+            0,
+            "7200000"
+          ]
+        ]
+      }
+    },
+    {
+      "skill": "2541",
+      "rune": "4",
+      "hook": "BeforeEffect",
+      "node": {
+        "id": 4577,
+        "kind": 1,
+        "function": 115,
+        "parent": 4590,
+        "yes": 0,
+        "no": 0,
+        "next": 4578,
+        "params": [
+          [
+            2,
+            "X2"
+          ],
+          [
+            0,
+            "3"
+          ],
+          [
+            0,
+            "7200000"
+          ]
+        ]
+      }
+    },
+    {
+      "skill": "2541",
+      "rune": "4",
+      "hook": "BeforeEffect",
+      "node": {
+        "id": 4591,
+        "kind": 1,
+        "function": 122,
+        "parent": 4590,
+        "yes": 0,
+        "no": 0,
+        "next": 4592,
+        "params": [
+          [
+            2,
+            "X2"
+          ],
+          [
+            0,
+            "3"
+          ],
+          [
+            0,
+            "7200000"
+          ]
+        ]
+      }
+    },
+    {
+      "skill": "2541",
+      "rune": "4",
+      "hook": "BeforeEffect",
+      "node": {
+        "id": 4594,
+        "kind": 1,
+        "function": 122,
+        "parent": 4593,
+        "yes": 0,
+        "no": 0,
+        "next": 4595,
+        "params": [
+          [
+            2,
+            "X2"
+          ],
+          [
+            0,
+            "3"
+          ],
+          [
+            0,
+            "7200000"
+          ]
+        ]
+      }
+    }
+  ],
+  "pet_rows": [
+    {
+      "ID": "3",
+      "AIID": "9292",
+      "BornType": "petBornByMage",
+      "Level": "0",
+      "HitRate": "15",
+      "BonusphyAtkMax": "-100",
+      "BonusHPMaxA": "0",
+      "BonusHPMaxB": "0",
+      "MagDef": "0",
+      "MagDefMax": "0"
+    },
+    {
+      "ID": "3",
+      "AIID": "9292",
+      "BornType": "petBornByMage",
+      "Level": "1",
+      "HitRate": "15",
+      "BonusphyAtkMax": "-100",
+      "BonusHPMaxA": "0",
+      "BonusHPMaxB": "1500",
+      "MagDef": "0",
+      "MagDefMax": "0"
+    },
+    {
+      "ID": "3",
+      "AIID": "9292",
+      "BornType": "petBornByMage",
+      "Level": "2",
+      "HitRate": "15",
+      "BonusphyAtkMax": "-100",
+      "BonusHPMaxA": "0",
+      "BonusHPMaxB": "3000",
+      "MagDef": "0",
+      "MagDefMax": "0"
+    },
+    {
+      "ID": "3",
+      "AIID": "9292",
+      "BornType": "petBornByMage",
+      "Level": "3",
+      "HitRate": "15",
+      "BonusphyAtkMax": "-100",
+      "BonusHPMaxA": "0",
+      "BonusHPMaxB": "4500",
+      "MagDef": "0",
+      "MagDefMax": "0"
+    },
+    {
+      "ID": "3",
+      "AIID": "9292",
+      "BornType": "petBornByMage",
+      "Level": "4",
+      "HitRate": "15",
+      "BonusphyAtkMax": "-50",
+      "BonusHPMaxA": "0",
+      "BonusHPMaxB": "6000",
+      "MagDef": "0",
+      "MagDefMax": "0"
+    },
+    {
+      "ID": "3",
+      "AIID": "9292",
+      "BornType": "petBornByMage",
+      "Level": "5",
+      "HitRate": "15",
+      "BonusphyAtkMax": "-40",
+      "BonusHPMaxA": "0",
+      "BonusHPMaxB": "7000",
+      "MagDef": "0",
+      "MagDefMax": "0"
+    },
+    {
+      "ID": "3",
+      "AIID": "9292",
+      "BornType": "petBornByMage",
+      "Level": "6",
+      "HitRate": "15",
+      "BonusphyAtkMax": "-30",
+      "BonusHPMaxA": "0",
+      "BonusHPMaxB": "8000",
+      "MagDef": "0",
+      "MagDefMax": "0"
+    },
+    {
+      "ID": "3",
+      "AIID": "9292",
+      "BornType": "petBornByMage",
+      "Level": "7",
+      "HitRate": "15",
+      "BonusphyAtkMax": "-20",
+      "BonusHPMaxA": "0",
+      "BonusHPMaxB": "9000",
+      "MagDef": "0",
+      "MagDefMax": "0"
+    }
+  ],
+  "script_sha256": {
+    "D:\\1.05\\server-runtime-ws\\bin\\commonconfig\\script\\newai\\magepet\\main.lua": "4f9f7ff90257275f9cdb0d80d1564d1142ab30a8cc1d7c4e672e19b7c0bcc06a",
+    "D:\\1.05\\server-runtime-ws\\bin\\commonconfig\\script\\newai\\sub_tree\\pet_sub_tree.lua": "a34224ea572a99f04b76b2d360613dfc0d88e8233a000ce8e8a1e8587bdfa996"
+  },
+  "source_facts": [
+    "ModifierBullet97/122 retain target NPC template, Die silent/RemoveCorpse then SpawnPet, TransformToPet and AddPet.",
+    "Traced conversions pass pet type3 and authored7200000/8400000/9600000ms lifetimes depending on variant; no separate charm-specific NPC template.",
+    "TransformToPet defers9292AI switch through SetNewAiID; Character::MainLoop applies processor and CallInitBT next tick.",
+    "Runtime PetAiInit Lua sets original AI attack, chase threshold and prefer distance; old commented C++ initialization is not missing runtime behavior.",
+    "bfPetChase incorrectly assigns prefer distance to both local distances, overriding the chase threshold; PUBLIC_INTEGRATION.patch fixes only the redundant assignment.",
+    "Mage on_live_timer transforms pet back to wild NPC and restores low HP, rather than disappearing; validate natural expiry as conversion/back-to-NPC semantics.",
+    "Role PackUpPet/RecoverPet persist remaining frames/template/level/hp; do not assert every charm pet disappears permanently on relog or map change."
+  ],
+  "boundary_findings": [
+    "CRole::AddPet uses count<=capacity then writes array[count]; at capacity6 this is out of bounds. Normal charm graph has its own count guard, so ordinary reachability requires separate mixed-pet capacity evidence. Not included in this mage patch."
+  ],
+  "ws_verified": false,
+  "gui_verified": false
+}

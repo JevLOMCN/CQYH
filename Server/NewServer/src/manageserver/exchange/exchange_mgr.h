@@ -29,6 +29,9 @@ public:
     BOOL MainLoop();
     INT32 AddOrder(MS_ROLE_DATA* role, UINT8 ordertype, INT32 count, INT32 price, const char* billing_order_id);
     INT32 CancelOrder(MS_ONLINE_ROLE_DATA* online_role, UINT64 orderid);
+    BOOL MatchLocal(UINT8 group, Order* buy, Order* sell, INT32 price, INT32 count);
+    BOOL CloseLocal(Order* order, UINT8 status);
+    BOOL LocalReady() const { return m_bLocalReady; }
 
     void AddSystemOrder(UINT32 dwTLUserID, UINT8 groupid, INT32 price, INT32 count);
     void CancelSystemOrder(UINT32 dwTLUserID, UINT8 groupid, UINT64 orderid);
@@ -61,6 +64,9 @@ private:
 
     static CExchangeMgr ms_Instance;
     CExchangeOrders m_orders[MAX_SERVER_GROUP_COUNT];
+    CExchangeOrders m_local_orders[MAX_SERVER_GROUP_COUNT];
+    BOOL m_bLocalReady = TRUE;
+    void RememberLocalFinished(Order* order, UINT8 status);
     CIDObjectPool<Order, UINT64> m_order_pool;
     CObjectPool<ExchangeLog> m_log_pool;
     //UINT32 m_dwExchangeIDIndex;

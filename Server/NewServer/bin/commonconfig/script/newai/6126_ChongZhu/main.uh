@@ -1,15 +1,15 @@
---Reforge
-evtAIInteract = 
-{ batSelector,
-			{ batSequencer,
-				{ batRoleCheckLevel, param = { boGTE, ROLE_LEVEL_LIMIT } },
-				{ batRoleOpenDialog, param = { 50163, 30000 } },
-			},
-			
-			{ batSequencer,
-				{ batRoleOpenDialog, param = { 50090, 30000 } },
-			},
-			
-	
-			
+--Reforge
+evtAIInteract = 
+{ batSelector,
+			{ batSequencer,
+				{ batRoleCheckLevel, param = { boGTE, ROLE_LEVEL_LIMIT } },
+				{ batRoleOpenDialog, param = { strWorldForge, 30000 } },
+			},
+			
+			{ batSequencer,
+				{ batRoleOpenDialog, param = { strWorldForgeLevel, 30000 } },
+			},
+			
+	
+			
 };

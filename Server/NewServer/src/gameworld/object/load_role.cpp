@@ -1,4 +1,8 @@
 #include "stdafx.h"
+#include "mount_selection_policy.h"
+#include "mount_effects.h"
+#include "ws_appearance_runtime.h"
+#include "ws_dragon_runtime.h"
 #include "role.h"
 
 #include "zlib.h"
@@ -61,6 +65,21 @@ BOOL CRole::Load(const char* pcData, UINT32 dwSize)
 
 	// mount book: the beast power bonuses are not part of the saved attributes either
 	ApplyMountPower();
+    m_WsTalent.RestoreCompletedQuests(this);
+    m_WsPrivilege.OnLogin(this);
+    if (!m_ActivedMountList.empty() && !GetSpellBook().GetSpellSet(cqyh::mount::RidingSpell))
+        LearnSpell(cqyh::mount::RidingSpell, 0, TRUE);
+    {
+        const INT32 nSavedMount = m_nCurrentMountID;
+        m_nCurrentMountID = 0;
+        if (m_nCurrentHp > 0 && nSavedMount != 0 && m_ActivedMountList.find(nSavedMount) != m_ActivedMountList.end())
+            OnMount(nSavedMount);
+    }
+    cqyh::mount::RefreshEffects(this);
+    // All persisted variables and native wing bonuses are restored first.
+    // IsLoading remains true here, so this applies stats without early UI sends.
+    cqyh::appearance::Refresh(this);
+    cqyh::dragon::Refresh(this);
 
 	if (m_nCurrentHp > m_AttrList.GetAttr(catMaxHp))
 		m_nCurrentHp = m_AttrList.GetAttr(catMaxHp);
@@ -141,8 +160,8 @@ BOOL CRole::_LoadBaseData(const char* pcData, UINT32 dwSize)
 	m_RevivePos.nZ = BaseData.nRevivePtZ;
 	m_RevivePos.nFaceDirection = BaseData.wStaticReturnFaceDirection;
 
-    if (BaseData.wMountID != 0)
-        OnMount(BaseData.wMountID);
+    // Ownership blocks have not been loaded yet. Restore riding after all blocks.
+    m_nCurrentMountID = BaseData.wMountID;
 
     if (BaseData.wWingID != 0)
         EquipWing(BaseData.wWingID);

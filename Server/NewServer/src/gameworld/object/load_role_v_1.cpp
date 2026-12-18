@@ -1,5 +1,26 @@
-#include "stdafx.h"
+﻿#include "stdafx.h"
+#include "ws_strengthen_runtime.h"
 #include "role.h"
+#include "wallet_extension.h"
+#include "ws_f12_protect.h"
+#include <cstdlib>
+#include <cstring>
+namespace {
+// Opt-in selection is limited to one role or explicitly owned probe accounts.
+bool TraceWalletRole(CRole* owner) {
+    if (!owner) return false;
+    const char* selected = std::getenv("CQYH_WALLET_TRACE_ROLE");
+    if (!selected || !*selected) return false;
+    if (std::strcmp(selected, "owned-tests") == 0) {
+        const char* user = owner->GetUserName();
+        return user && (std::strncmp(user, "wsflow_", 7) == 0 || std::strncmp(user, "wschain_", 8) == 0);
+    }
+    char* end = NULL;
+    const unsigned long parsed = std::strtoul(selected, &end, 10);
+    return end && *end == 0 && parsed == owner->GetObjID();
+}
+}
+
 
 #include "server_config.h"
 #include "level_data.h"
@@ -181,14 +202,16 @@ BOOL CRole::_LoadVariable_v_1(const char* pData, UINT32 dwSize)
 	INT32* pnCount = NULL;
 	INT16* pwIndex = NULL;
 	INT32* pnValue = NULL;
+	UINT32 clientTailBytes = 0;
 
-	LOG_PROCESS_ERROR(pData);
+	LOG_PROCESS_ERROR(pData && dwSize >= sizeof(INT32));
 
 	memset(m_nVarList, 0, sizeof(m_nVarList));
+	memset(m_nClientVarList, 0, sizeof(m_nClientVarList));
 
 	pnCount = (INT32*)pData;
 	pData += sizeof(INT32);
-	LOG_PROCESS_ERROR(dwSize == sizeof(*pnCount) + *pnCount * (sizeof(*pwIndex) + sizeof(*pnValue)) + sizeof(m_nClientVarList));
+	LOG_PROCESS_ERROR(cqyh::client_settings::Layout(dwSize, *pnCount, clientTailBytes));
 
 	for (INT32 nIndex = 0; nIndex < *pnCount; nIndex++)
 	{
@@ -202,7 +225,10 @@ BOOL CRole::_LoadVariable_v_1(const char* pData, UINT32 dwSize)
 		m_nVarList[*pwIndex] = *pnValue;
 	}
 
-	memcpy(m_nClientVarList, pData, sizeof(m_nClientVarList));
+	memcpy(m_nClientVarList, pData, clientTailBytes);
+    LOG_PROCESS_ERROR(cqyh::f12::LoadProtection(this,
+        reinterpret_cast<const unsigned char*>(pData)+clientTailBytes,
+        dwSize-sizeof(INT32)-static_cast<UINT32>(*pnCount)*6-clientTailBytes));
 
 	return TRUE;
 Exit0:
@@ -220,7 +246,17 @@ BOOL CRole::_LoadSpell_v_1(const char* pcData, UINT32 dwSize)
     {
         ROLE_DB_SPELL_DATA* pData = (ROLE_DB_SPELL_DATA*)(pcData + i*sizeof(ROLE_DB_SPELL_DATA));
 
-        nRetCode = LearnSpell(pData->wSpellID, pData->bySpellLevel, TRUE);
+
+        if(const auto* s=cqyh::strengthen::BySpell(pData->wSpellID)){
+            if(s->job!=GetClass()||pData->bySpellLevel>3)continue;
+            const int level=pData->bySpellLevel?pData->bySpellLevel:1;
+            if(pData->wCurPts==cqyh::strengthen::Dormant){
+                if(!m_SpellBook.GetSpellSet(s->spell))cqyh::strengthen::Store(this,*s,level);
+                continue;
+            }
+            cqyh::strengthen::Store(this,*s,0);
+            nRetCode=LearnSpell(s->spell,level,TRUE);
+        }else nRetCode = LearnSpell(pData->wSpellID, pData->bySpellLevel, TRUE);
         if (nRetCode != errSuccess)
             continue;
 
@@ -298,11 +334,12 @@ BOOL CRole::_LoadSpellSlot_v_1(const char* pcData, UINT32 dwSize)
 	INT32 nRetCode = 0;
 	UINT32 dwCount = dwSize / sizeof(ROLE_DB_SPELL_SLOT_DATA);
 	LOG_PROCESS_ERROR(pcData);
+	LOG_PROCESS_ERROR(dwSize % sizeof(ROLE_DB_SPELL_SLOT_DATA) == 0);
 
 	for (UINT32 i = 0; i < dwCount; i++)
 	{
 		ROLE_DB_SPELL_SLOT_DATA* pData = (ROLE_DB_SPELL_SLOT_DATA*)(pcData + i*sizeof(ROLE_DB_SPELL_SLOT_DATA));
-		LOG_CHECK_ERROR(pData->bySlotID >= qssSlotBegin && pData->bySlotID < qssSlotCount);
+		LOG_PROCESS_ERROR(pData->bySlotID >= qssSlotBegin && pData->bySlotID < qssSlotCount);
 
 		m_SpellSlot[pData->bySlotID].Lock(pData->byLocked);
 
@@ -465,13 +502,18 @@ BOOL CItemBag::Load_v_1(const char* pcData, UINT32 dwSize)
 	Item* item = NULL;
 
 	LOG_PROCESS_ERROR(pcData);
-	LOG_PROCESS_ERROR(sizeof(ROLE_DB_ITEM_DATA) + pItemData->dwItemInfoBufLen == dwSize);
+	LOG_PROCESS_ERROR(dwSize >= sizeof(ROLE_DB_ITEM_DATA));
+	LOG_PROCESS_ERROR(pItemData->dwItemInfoBufLen == dwSize - sizeof(ROLE_DB_ITEM_DATA));
 
+    if (TraceWalletRole(m_pOwner))
+        INF("wallet_trace op=load-input role=%u raw13=%lld old13=%lld block=%u itemBytes=%u",
+            m_pOwner->GetObjID(), static_cast<long long>(pItemData->llMoneys[13]),
+            static_cast<long long>(m_moneys[13]), dwSize, pItemData->dwItemInfoBufLen);
 	Clear();
 
 	memcpy(m_refine_levels, pItemData->wRefineLevels, sizeof(m_refine_levels));
 
-	for (INT32 i = 0; i < MONEYTYPE_COUNT; i++)
+	for (INT32 i = 0; i < static_cast<INT32>(cqyh::wallet::LegacyCount); i++)
 	{
 		m_moneys[i] = pItemData->llMoneys[i];
 		m_moneys_daily_earned[i] = pItemData->nMoneyDailyEarned[i];
@@ -479,6 +521,8 @@ BOOL CItemBag::Load_v_1(const char* pcData, UINT32 dwSize)
 		m_moneys_weekly_earned[i] = pItemData->nMoneyWeekleEarned[i];
 		m_moneys_weekly_used[i] = pItemData->nMoneyWeekleUsed[i];
 	}
+    if (TraceWalletRole(m_pOwner))
+        INF("wallet_trace op=load-wallet role=%u value13=%lld", m_pOwner->GetObjID(), static_cast<long long>(m_moneys[13]));
 	UpdateMoneyLimits();
 
 	m_use_moneytype01_only = pItemData->byUseMoneytype01Only;
@@ -497,8 +541,14 @@ BOOL CItemBag::Load_v_1(const char* pcData, UINT32 dwSize)
 
 	for (UINT32 i = 0; i < pItemData->dwItemInfoCount; i++)
 	{
-		UINT32 this_buflen = iteminfo.Load(pItemData->acItemInfos + buflen);
-		LOG_PROCESS_ERROR(this_buflen > 0);
+		LOG_PROCESS_ERROR(buflen < pItemData->dwItemInfoBufLen);
+        // Pad the fixed-field legacy reader to keep it inside the item stream.
+        char itemBuffer[sizeof(ItemInfo) + 16] = {};
+        const UINT32 remaining = pItemData->dwItemInfoBufLen - buflen;
+        const UINT32 copied = remaining < sizeof(itemBuffer) ? remaining : static_cast<UINT32>(sizeof(itemBuffer));
+        memcpy(itemBuffer, pItemData->acItemInfos + buflen, copied);
+        UINT32 this_buflen = iteminfo.Load(itemBuffer);
+        LOG_PROCESS_ERROR(this_buflen > 0 && this_buflen <= copied);
 		buflen += this_buflen;
 		if (iteminfo.m_byConSlot == CONSLOT_WEAPON_LEVEL_UP)
 		{
@@ -525,11 +575,13 @@ BOOL CItemBag::Load_v_1(const char* pcData, UINT32 dwSize)
 		else
 		{
 			m_cons[iteminfo.m_byConSlot].insert(Container::value_type(iteminfo.m_byItemSlot, item));
-			if (iteminfo.m_byConSlot == CONSLOT_EQUIPPED && iteminfo.m_nCurDur > 0)
-				item->OnEquip(m_pOwner, m_refine_levels[iteminfo.m_byItemSlot], m_pOwner->GetClass(), iteminfo.m_byItemSlot);
+			if ((iteminfo.m_byConSlot == CONSLOT_EQUIPPED || (iteminfo.m_byConSlot==CONSLOT_RECOVER && item->m_pTemplate->m_byType==ITEMTYPE_EQUIP && GetWargear()==item)) && iteminfo.m_nCurDur > 0)
+				item->OnEquip(m_pOwner, iteminfo.m_byConSlot==CONSLOT_RECOVER?0:EquipmentRefineLevel(iteminfo.m_byItemSlot), m_pOwner->GetClass(), iteminfo.m_byConSlot==CONSLOT_RECOVER?NES_WARGEAR:iteminfo.m_byItemSlot);
 		}
 	}
 
+    if (TraceWalletRole(m_pOwner))
+        INF("wallet_trace op=load-items role=%u value13=%lld", m_pOwner->GetObjID(), static_cast<long long>(m_moneys[13]));
 	LOG_PROCESS_ERROR(buflen == pItemData->dwItemInfoBufLen);
 
 	//Calculate enhancement-activated attributes
@@ -552,6 +604,8 @@ BOOL CItemBag::Load_v_1(const char* pcData, UINT32 dwSize)
 
 	CheckWeight();
 
+    if (TraceWalletRole(m_pOwner))
+        INF("wallet_trace op=load-done role=%u value13=%lld", m_pOwner->GetObjID(), static_cast<long long>(m_moneys[13]));
 	return TRUE;
 
 Exit0:

@@ -1,4 +1,5 @@
 #include "stdafx.h"
+#include "mage_skills.h"
 #include "missile.h"
 #include "math_ex.h"
 #include "id_def.h"
@@ -99,6 +100,7 @@ BOOL CMissile::Init(const MISSILE_DATA* poMissileData, CCharacter* poOwner, CSpe
 	memcpy(&m_MissileData, poMissileData, sizeof(MISSILE_DATA));
 	poSpell->CopyData(&m_SpellData);
 	m_ExtraSpellParam = *poSpell->GetExParam();
+	cqyh::mage::CaptureField(this,poSpell);
 
 	m_nFaceDirection = nDirection;
 	llInitX = llInitX / GRID_WIDTH * GRID_WIDTH + GRID_WIDTH / 2;
@@ -197,6 +199,7 @@ BOOL CMissile::UnInit(void)
 	nRetCode = CSceneObject::UnInit();
 	LOG_CHECK_ERROR(nRetCode);
 
+	cqyh::mage::ResetField(this);
 	return TRUE;
 }
 
@@ -393,7 +396,7 @@ BOOL CMissile::TrigSubSpell(INT32 nSpellID, CCharacter* poTarget, INT64 nTargetX
 	CCharacter* poOwner = CGameWorld::GetInstance().FindValidCharacter(m_dwOwnerID);
 	PROCESS_ERROR(poOwner);
 
-	poSpell = CSpellConfig::GetInstance().FindSpellTemplate(nSpellID, m_SpellData.m_nLevel, 0);
+	poSpell = CSpellConfig::GetInstance().FindTriggeredSpellTemplate(nSpellID, m_SpellData.m_nLevel, 0);
 	LOG_PROCESS_ERROR(poSpell);
 
 	nResult = poOwner->CastInstantSpell(this, poSpell, poTarget, nTargetX, nTargetY, nTargetZ);

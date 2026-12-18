@@ -1,4 +1,4 @@
-Include("script/stringtable/stringtable.lh")
+﻿Include("script/stringtable/stringtable.lh")
 LoadPackage("chat_def.pkg")
 LoadPackage("gameworld.pkg")
 LoadPackage("role.pkg")
@@ -22,16 +22,16 @@ function Check_Yuanbao(owner)
 	role:GetItemBag():ChangeYuanbao(username,0,false,ITEMLOG_SCRIPT,1);
 	if title == true then
 		if level < 38 then
-			role:GetScene():Say(role:GetObjID(), cltTvShow, "Level below 38, entry failed.");	
+			role:GetScene():Say(role:GetObjID(), cltTvShow, "等级小于38级，进入失败。");	
 			return brvFail ;
 		else
 			return brvSuccess ; 
 		end	
 	elseif yuanbao < 400 then 
-		role:GetScene():Say(role:GetObjID(), cltTvShow, "Not enough Yuanbao, entry failed.");	
+		role:GetScene():Say(role:GetObjID(), cltTvShow, "元宝不足，进入失败。");	
 		return brvFail ; 
 	elseif level < 38 then
-		role:GetScene():Say(role:GetObjID(), cltTvShow, "Level below 38, entry failed.");	
+		role:GetScene():Say(role:GetObjID(), cltTvShow, "等级小于38级，进入失败。");	
 		return brvFail ; 
 	else
 		role:GetItemBag():ChangeYuanbao(username,400,false,ITEMLOG_SCRIPT,1);

@@ -1,0 +1,20 @@
+{
+  "version": "v36-wing-visibility-feedback",
+  "local_time": "2026-12-12 01:38:47",
+  "backup": "D:\\1.05\\compat-audit-20261212\\wing-feedback\\backup-20261212-013755",
+  "files": [
+    {
+      "target": "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime\\bin\\gameserver\\gameserver64.exe",
+      "sha256": "128B3258A77AE0B1CD64AC1772D58C53A84B4DCEAC0A1BA728A91A90CC57CDEB",
+      "old_sha256": "BB1FB9D7247376B828DCDF3715AC9919D583A02087CBB294DA9BB512AFE81E11",
+      "candidate": "D:\\1.05\\compat-audit-20261212\\wing-feedback\\gameserver64.exe"
+    }
+  ],
+  "ready": true,
+  "client_changed": false,
+  "server_changed": "GS only",
+  "checks": 2023,
+  "gui_verified": false,
+  "remote_touched": false,
+  "player_items_or_db_directly_edited": false
+}

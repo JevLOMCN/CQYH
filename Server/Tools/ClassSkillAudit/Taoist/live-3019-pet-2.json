@@ -1,0 +1,125 @@
+{
+  "success": false,
+  "owned_roles_only": true,
+  "gui_verified": false,
+  "skill": 3019,
+  "owner": 1235,
+  "observer": 1236,
+  "owner_invincible_for_outgoing_ai_only": true,
+  "normal_book_learning": {
+    "book": 30003,
+    "skill": 3019,
+    "before": 1,
+    "after": 0,
+    "acknowledged_level": 0
+  },
+  "acknowledged_skills": {
+    "3019": {
+      "rune": 0,
+      "level": 0
+    },
+    "3008": {
+      "rune": 1,
+      "level": 0
+    }
+  },
+  "first_pet": 268511156,
+  "first_metadata": [
+    "4200b42701104b2400000320640000000200d3040000666361303335383738000000000000000000000000000000000000000000000000000000"
+  ],
+  "movement": {
+    "owner_start": [
+      32592,
+      3536
+    ],
+    "owner_end": [
+      32496,
+      3536
+    ],
+    "pet_start": [
+      32592,
+      3568
+    ],
+    "pet_end": [
+      32560,
+      3536
+    ],
+    "frames": [
+      {
+        "id": 47,
+        "hex": "2f00d30400000c00107fd00d"
+      },
+      {
+        "id": 46,
+        "hex": "2e00b42701100800307ff00d"
+      },
+      {
+        "id": 47,
+        "hex": "2f00d30400000c00f07ed00d"
+      },
+      {
+        "id": 48,
+        "hex": "3000d304000001f07ed00d1401"
+      },
+      {
+        "id": 48,
+        "hex": "3000d304000001f07ed00d1401"
+      },
+      {
+        "id": 46,
+        "hex": "2e00b42701100800307fd00d"
+      }
+    ]
+  },
+  "follow": {
+    "owner_start": [
+      32592,
+      3536
+    ],
+    "owner_end": [
+      32496,
+      3536
+    ],
+    "pet_start": [
+      32592,
+      3568
+    ],
+    "pet_end": [
+      32560,
+      3536
+    ]
+  },
+  "pet_hits": [
+    {
+      "caster": 268511156,
+      "spell": 6048,
+      "target": 268511157,
+      "delta": -33
+    }
+  ],
+  "cap": {
+    "before": [
+      268511156,
+      268511158
+    ],
+    "after": [
+      268511156,
+      268511158
+    ],
+    "errors": [
+      "Game returned error 1294"
+    ],
+    "mp_before": 1003,
+    "mp_after": 1003,
+    "material_before": 590,
+    "material_after": 590
+  },
+  "pre_save_errors": [
+    "Game returned error 9473",
+    "Game returned error 1294"
+  ],
+  "saved_reentry_pets": [],
+  "error": "Saved pets missing after normal reentry",
+  "traceback": "Traceback (most recent call last):\n  File \"D:\\1.05\\1.05CQYH\\CQYH\\Server\\Tools\\ClassSkillAudit\\Taoist\\probe_pet.py\", line 67, in main\n    restored=pets(c);r['saved_reentry_pets']=sorted(restored);assert len(restored)==2,'Saved pets missing after normal reentry'\n                                                                     ^^^^^^^^^^^^^^^^\nAssertionError: Saved pets missing after normal reentry\n",
+  "errors": []
+}

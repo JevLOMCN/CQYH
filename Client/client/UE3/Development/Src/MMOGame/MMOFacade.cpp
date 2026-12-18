@@ -193,7 +193,7 @@ void MMOFacade::SetMouseCursor( EMMOCursorType cursorIndex)
 		bNeedForceUpdate = TRUE;
 	}
 	g_currentCursorIndex = cursorIndex;
-	if(g_currentCursorIndex >= g_CursorList.Num())
+	if(g_CursorList.Num() > 0 && g_currentCursorIndex >= g_CursorList.Num())
 	{
 		if(!GIsEditor)
 		{

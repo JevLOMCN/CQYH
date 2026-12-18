@@ -1,0 +1,19 @@
+{
+  "scope": "mount active casting and fields; mounted-ability dismount exemption",
+  "remote_deployed": false,
+  "gui_verified": false,
+  "files": [
+    {
+      "path": "MMOGame/Config/spell.txt",
+      "sha256": "f2dc49ce56881f9e9b19eca030a70f7990a9bedf6141e1ff2986ad3c7fac04cf"
+    },
+    {
+      "path": "MMOGame/Config/missile.txt",
+      "sha256": "a4f9e4ceb2e5d84fd9ac30d8d10dd304f59e1dab065ec060bd5dc0bd0c296333"
+    },
+    {
+      "path": "Binaries/Win64/ws_105_visual_patch.dll",
+      "sha256": "bae39cd64d77118c1a539bf8c72c87df52d53b4877c937de9944f41e31707451"
+    }
+  ]
+}

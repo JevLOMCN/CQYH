@@ -1,0 +1,19 @@
+{
+  "package": "ws-release-20261201-v2",
+  "kind": "incremental_patch",
+  "success": true,
+  "gui_verified": false,
+  "ws_verified_live_debug": true,
+  "release_gs_sha256": "4c56aaee3b566b9dd635472e528e97e17c048a2681524928da6b6318c8bdddb1",
+  "live_debug_gs_sha256": "486316f3770876590c855887e89d0896a518249e3f69b2b38d062c9bc1ac3cc4",
+  "files": {
+    "runtime/bin/gameserver/gameserver64.exe": "4c56aaee3b566b9dd635472e528e97e17c048a2681524928da6b6318c8bdddb1",
+    "runtime/bin/commonconfig/setting/spell_var.txt": "1000d84d79dea6de592c68f8af97dd1739cab6733833a0bf805fa29e48f445e4",
+    "runtime/bin/cache/commonconfig/setting/spell_var.txt": "1000d84d79dea6de592c68f8af97dd1739cab6733833a0bf805fa29e48f445e4",
+    "runtime/bin/commonconfig/setting/shop.txt": "2ce9792d64c43af3681362d984b263daddf7c80df133b052ac6909e7ca3c551e",
+    "runtime/bin/commonconfig/setting/npc.txt": "3855451b1847ba13ac55b0a422bc72115d15b8856522cb0644d937ec3291e2b9",
+    "runtime/bin/commonconfig/setting/quest.txt": "2f4b2917f34a3f18370b6cdcdd315083912ea6454f9ba54a8e0109f34cb51a9e",
+    "runtime/bin/commonconfig/scene/MirPb01/MirPb01.scn": "094e804431bff1a8016693bb78ffcd002439a5a84de207dc956dc0eb12cf519d",
+    "runtime/bin/commonconfig/setting/ws_quest_teleports.txt": "3d44dd0137160d85030ed6aef13b2eb5c5f6f3a7949640f4830daf2212b2f09d"
+  }
+}

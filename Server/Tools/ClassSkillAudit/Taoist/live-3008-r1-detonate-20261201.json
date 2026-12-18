@@ -1,0 +1,25 @@
+{
+  "success": false,
+  "skill": 3008,
+  "rune": 1,
+  "owned_roles_only": true,
+  "gui_verified": false,
+  "sacrifice_buff_pending": true,
+  "role": 1641,
+  "normal_book_learning": {
+    "book": 33008,
+    "skill": 3008,
+    "before": 1,
+    "after": 0,
+    "acknowledged_level": 0
+  },
+  "pet_before": 268511129,
+  "pets_after": [],
+  "detonate_hits": [],
+  "error": "('No 30083 damage after holy detonate', ['Game returned error 9473', 'Game returned error 9473'])",
+  "traceback": "Traceback (most recent call last):\n  File \"D:\\1.05\\1.05CQYH\\CQYH\\Server\\Tools\\ClassSkillAudit\\Taoist\\probe_holy_detonate.py\", line 81, in main\n    assert boom, (\"No 30083 damage after holy detonate\", c.errors)\n           ^^^^\nAssertionError: ('No 30083 damage after holy detonate', ['Game returned error 9473', 'Game returned error 9473'])\n",
+  "errors": [
+    "Game returned error 9473",
+    "Game returned error 9473"
+  ]
+}

@@ -1,0 +1,67 @@
+--- frozen/mage_skills.cpp
++++ next-version/mage_skills.cpp
+@@ -10,6 +10,8 @@
+ #include "missile.h"
+ #include "missile_data.h"
+ #include "class_skill_extra.h"
++#include "npc.h"
++#include "pet_data.h"
+ #include <algorithm>
+ #include <map>
+ 
+@@ -49,6 +51,37 @@
+ {
+     CAura* data=CSpellConfig::GetInstance().FindAuraTemplate(id);
+     return data && owner->AppendAura(data,owner,owner->GetObjID(),&params,CONVERT_TIME(ms),stacks,source,rank);
++}
++
++void PetStrengthen(CBullet* bullet)
++{
++    if(!bullet || bullet->GetBulletType()!=betDamage)return;
++    CCharacter* actor=CGameWorld::GetInstance().FindValidCharacter(bullet->GetCasterID());
++    CCharacter* target=bullet->GetTarget();
++    if(!actor || actor->GetObjType()!=otNpc || !target)return;
++    CNpc* pet=static_cast<CNpc*>(actor);
++    const PET_DATA* petData=GetPetData(pet->GetPetType(),pet->GetPetInitLevel());
++    if(!pet->IsPet() || !petData || petData->nBornType!=petBornByMage)return;
++    CRole* owner=CGameWorld::GetInstance().FindValidRole(pet->GetHostID());
++    if(!Mage(owner) || owner->IsDead())return;
++    CSpellSet* set=owner->GetSpellBook().GetSpellSet(2741);
++    if(!set || set->GetLevel()<0 || set->GetEquipSlot()<qssPassiveBegin || set->GetEquipSlot()>=qssPassiveEnd)return;
++    CSpell* passive=set->GetSpell();if(!passive)return;
++    int count=0;bool registered=false;
++    for(int i=0;i<std::clamp(owner->GetPetCount(),0,owner->GetMaxPetCount());++i)
++    {
++        CNpc* other=CGameWorld::GetInstance().FindNpc(owner->GetPetNpcID(i));
++        if(!other || other->IsDead() || !other->IsPet() || other->GetHostID()!=owner->GetObjID()
++           || other->GetScene()!=owner->GetScene())continue;
++        const PET_DATA* otherData=GetPetData(other->GetPetType(),other->GetPetInitLevel());
++        if(!otherData || otherData->nBornType!=petBornByMage)continue;
++        ++count;if(other==pet)registered=true;
++    }
++    if(count<3 || !registered)return;
++    // Native shipped X1/X2 have no unit label. Reconstruct them explicitly as
++    // pre-defense flat points: reduced player amountX1, ordinary targetX2.
++    const int value=passive->GetExParam()->m_nX[target->GetObjType()==otRole?0:1];
++    bullet->SetX(bullet->GetX()+std::max(0,value));
+ }
+ }
+ void Committed(CCharacter* owner,CSpellInstance* spell)
+@@ -177,6 +210,7 @@
+ {
+     if (!bullet)
+         return;
++    PetStrengthen(bullet);
+     CCharacter* caster = CGameWorld::GetInstance().FindValidCharacter(bullet->GetCasterID());
+     if (!caster || caster->GetObjType() != otRole || static_cast<CRole*>(caster)->GetClass() != clsMage)
+         return;
+@@ -192,7 +226,8 @@
+         {
+             const ExtraParam& p=*bullet->GetSpellExParam();
+             // Player and monster flat/coefficient are separate authored slots.
+-            bullet->SetX(p.m_nX[2]+bullet->GetAttackRandom()*p.m_nX[3]/RATE_MAX);
++            const INT64 attack=std::max<INT64>(0,bullet->GetX()-p.m_nX[0]);
++            bullet->SetX(p.m_nX[2]+(p.m_nX[1]>0?attack*p.m_nX[3]/p.m_nX[1]:0));
+             if(target->GetFirstAura(25590))
+                 bullet->SetX(bullet->GetX()*(8000-1000*std::clamp(bullet->GetSpellLevel(),0,3))/RATE_MAX);
+         }

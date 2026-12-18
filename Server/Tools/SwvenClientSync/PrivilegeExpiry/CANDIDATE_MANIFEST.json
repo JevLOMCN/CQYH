@@ -1,0 +1,50 @@
+{
+  "candidate": "v63-privilege-expiry",
+  "files": [
+    {
+      "name": "OwnedPrivilegeExpiry.h",
+      "bytes": 8743,
+      "sha256": "7655B6CA6B00CAB3E3D9B2260BD07F2764133797DF00A251FD4BF7B9427CE2E7"
+    },
+    {
+      "name": "PrivilegeExpirySnapshot.h",
+      "bytes": 1210,
+      "sha256": "8CD4A0B46D04F3914F0EF9ADA623297F2E0553D4B277E49F7C4F9A6667424131"
+    },
+    {
+      "name": "CanonicalPrivilegeExpiryEnvelope.cs",
+      "bytes": 1818,
+      "sha256": "99EB3867E6240073A9198B6EFBF7864296DFCB1884A995C33D865432D8A49D9D"
+    },
+    {
+      "name": "SHARED_INSERTIONS.md",
+      "bytes": 4151,
+      "sha256": "F19FE32BB9F672C7C11158F02FFDE6B72528CCCF245E87052981CE7360F24458"
+    },
+    {
+      "name": "formatter-native.txt",
+      "bytes": 3722,
+      "sha256": "B9009B3C66E1AB73B08D922E2B6C9823070427AFC5E93D54BA1CF47945F6C319"
+    },
+    {
+      "name": "native-check.obj",
+      "bytes": 170307,
+      "sha256": "76BBDA315FEC320040EEC203DB4F47393B405DBF31B8C6C20B3F68254374DB5D"
+    },
+    {
+      "name": "checks.exe",
+      "bytes": 165376,
+      "sha256": "731377305B0E3EAA8A5E1BA8C9C2865DB8AA960E885B59B1FE5DA5861363F899"
+    }
+  ],
+  "tests": {
+    "cpp_body_formatter": 322,
+    "managed_envelope": 273,
+    "native_header_compile": "MSVC14.43 C++20 PASS"
+  },
+  "shared_sources_changed": false,
+  "deployed": false,
+  "gui_verified": false,
+  "requires": "Root shared integration and real own-role UI metadata/lifecycle/date verification",
+  "previous_v62_inputs_changed": false
+}

@@ -1,0 +1,59 @@
+{
+  "success": true,
+  "owned_roles_only": true,
+  "gui_verified": false,
+  "invincible": false,
+  "direct_hp_or_death_used": false,
+  "owner": 1322,
+  "attacker": 1323,
+  "book": {
+    "book": 33003,
+    "skill": 3003,
+    "before": 1,
+    "after": 0,
+    "acknowledged_level": 0
+  },
+  "pet": 268511171,
+  "normal_incoming": [
+    {
+      "caster": 1323,
+      "spell": 30280,
+      "target": 268511171,
+      "delta": -13
+    },
+    {
+      "caster": 1323,
+      "spell": 30280,
+      "target": 268511171,
+      "delta": -19
+    },
+    {
+      "caster": 1323,
+      "spell": 30280,
+      "target": 268511171,
+      "delta": -16
+    },
+    {
+      "caster": 1323,
+      "spell": 30280,
+      "target": 268511171,
+      "delta": -18
+    },
+    {
+      "caster": 1323,
+      "spell": 30280,
+      "target": 268511171,
+      "delta": -15
+    }
+  ],
+  "explosion": [
+    {
+      "caster": 268511171,
+      "spell": 6051,
+      "target": 1323,
+      "delta": -72
+    }
+  ],
+  "pet_dead": true,
+  "errors": []
+}

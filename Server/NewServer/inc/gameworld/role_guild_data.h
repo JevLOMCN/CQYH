@@ -40,6 +40,7 @@ public:
     INT32   GetBuyAuraCount(INT32 nType);
 
     INT32   CalculateFundLimit(INT32 nPosition, INT32 nMoney);
+    INT32   GetFundDonationAllowance(INT32 nPosition) const;
     INT32   CalculateResLimit(INT32 nPosition, INT32 nRes);
 
 

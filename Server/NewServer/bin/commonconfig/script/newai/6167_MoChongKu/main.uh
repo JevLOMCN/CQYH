@@ -1,7 +1,7 @@
 
 evtAIInteract = 
 { batSequencer,
-	{ batRoleOpenDialog, param = { 50601, 50000, 'GetCount_MoChongKu(o)', 0 } },
+	{ batRoleOpenDialog, param = { "strMoChongEntry", 500000, 'GetCount_MoChongKu(o)', 0 } },
 	{ batSelector,
 		{ batSequencer, 
 			{ batRoleCheckInteractOption, param = { 1 } },
@@ -19,12 +19,12 @@ evtAIInteract =
 							-- { batRoleSetRoleVariable, param = { 232, 'CGameWorld:GetInstance():GetGameTime()', 0 } },
 						},
 						{ batSequencer,
-							{ batRoleOpenDialog, param = { 50604, 30000 } },
+							{ EntryFailure },
 						},
 					},
 				},
 				{ batSequencer,
-					{ batRoleOpenDialog, param = { 50604, 30000 } },--This should check for insufficient items or gold
+					{ EntryFailure },--This should check for insufficient items or gold
 				},
 			},
 		},
@@ -68,12 +68,12 @@ evtAIInteract =
 							{ batRoleSetRoleVariable, param = { 232, 'CGameWorld:GetInstance():GetGameTime()', 0 } },
 						},
 						{ batSequencer,
-							{ batRoleOpenDialog, param = { 50604, 30000 } },
+							{ EntryFailure },
 						},
 					},
 				},
 				{ batSequencer,
-					{ batRoleOpenDialog, param = { 50604, 30000 } },--This should check for insufficient items or gold
+					{ EntryFailure },--This should check for insufficient items or gold
 				},
 			},
 		},

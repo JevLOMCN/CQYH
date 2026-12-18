@@ -1,0 +1,11 @@
+<Project>
+  <PropertyGroup>
+    <LauncherName>单机登录器</LauncherName>
+    <LauncherListUrl>http://127.0.0.1:8080/http/list.txt</LauncherListUrl>
+    <LauncherAccountServer>127.0.0.1:8011</LauncherAccountServer>
+    <DocumentsGameFolder>JJMIR</DocumentsGameFolder>
+    <!-- Set privately in the original source tree. Do not commit production key values. -->
+    <ListKey></ListKey>
+    <ClientKey>REPLACE_WITH_PRIVATE_SHARED_LAUNCH_AUTH_KEY</ClientKey>
+  </PropertyGroup>
+</Project>

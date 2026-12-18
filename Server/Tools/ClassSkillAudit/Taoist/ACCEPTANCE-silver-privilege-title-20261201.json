@@ -1,0 +1,27 @@
+﻿{
+    "skills":  {
+                   "gs_sha":  "745af4b6f682683c0a30dc4a8700b82f6a4429ba696e1a6d872f614f0f2b09f3",
+                   "detonate":  "prior_ws_pass"
+               },
+    "silver":  {
+                   "verified":  true,
+                   "evidence":  "live-silver-pack-final-20261201.json",
+                   "delta":  50000
+               },
+    "privilege":  {
+                      "superseded_by":  "ACCEPTANCE-privilege-ready-20261201.json",
+                      "gate_sha":  "c6c21c90732ab4fc6acf1c51f52955c46c2918ee19b098acf9c547c8fb9ce18e",
+                      "gate_deployed":  true,
+                      "gs_sha":  "a7aface283387ade767c0ebc6e24ea544074708ab622ff735a0bdec9296259d6",
+                      "gs_deployed":  true,
+                      "ws_verified":  true
+                  },
+    "gui_verified":  false,
+    "success":  true,
+    "title":  {
+                  "gs_handler_native":  true,
+                  "wear_hide_gate_mapped":  true,
+                  "client_trimmed":  true,
+                  "id":  147
+              }
+}

@@ -1,0 +1,3 @@
+# Mafa Supreme: price in whole yuanbao, wallet debits price * 100; seven days.
+supreme_yuanbao=288
+supreme_days=7

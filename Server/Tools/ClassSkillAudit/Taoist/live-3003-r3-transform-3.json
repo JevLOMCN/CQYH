@@ -1,0 +1,71 @@
+{
+  "success": true,
+  "owned_roles_only": true,
+  "gui_verified": false,
+  "invincible": false,
+  "direct_hp_or_death_used": false,
+  "owner": 1332,
+  "attacker": 1333,
+  "rune": 3,
+  "book": {
+    "book": 33003,
+    "skill": 3003,
+    "before": 1,
+    "after": 0,
+    "acknowledged_level": 0
+  },
+  "pet": 268511177,
+  "initial_states": [
+    {
+      "aura": 60570,
+      "instance": 0,
+      "caster": 268511177,
+      "duration": 3600000
+    }
+  ],
+  "all_incoming": [
+    {
+      "caster": 1333,
+      "spell": 30280,
+      "target": 268511177,
+      "delta": -13
+    },
+    {
+      "caster": 1333,
+      "spell": 30280,
+      "target": 268511177,
+      "delta": -9
+    }
+  ],
+  "normal_incoming": [
+    {
+      "caster": 1333,
+      "spell": 30280,
+      "target": 268511177,
+      "delta": -13
+    },
+    {
+      "caster": 1333,
+      "spell": 30280,
+      "target": 268511177,
+      "delta": -9
+    }
+  ],
+  "explosion": [],
+  "pet_dead": false,
+  "errors": [],
+  "transform": {
+    "aura": 60571,
+    "instance": 234881026,
+    "caster": 268511177,
+    "duration": 60000
+  },
+  "weakness": {
+    "aura": 60572,
+    "instance": 234881027,
+    "caster": 268511177,
+    "duration": 30000
+  },
+  "weakness_natural_expiry": true,
+  "unquantified": "Visual form, exact defense values and repeated-hit retrigger exclusion during weakness not measured."
+}

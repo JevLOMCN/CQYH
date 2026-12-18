@@ -1,0 +1,294 @@
+{
+  "input_hashes": {
+    "spell.txt": "83505269a2f395f4f4490062e98c37b53a240fb4e72dd3829ef02b8e8dc4da52",
+    "spell_var.txt": "420a42693025500abd70cd2f7823ccb4b917382713bdd547352a92eb30f396a1",
+    "modifier_tree.mdf": "da16f6e74f22b5ab0d08ff8969612e016c6818ba0871c1d79727a6b8fc9d692b",
+    "npc.txt": "6795124e08e5b8e31f676726290e2fdbf5a8f6381015ed1fb305a30c05698651",
+    "pet.txt": "c677e54703ffd022d4f43565eb10b98cd11ba2219ce0356aebf15f02653d5ee4",
+    "new_ai.txt": "b1f95365284ead52add08b36e9612121ba55fef985b9fd5935bdbdbcfe4c0b04",
+    "aura.txt": "80b29a4e8bf8a163d95c6fec55beea23e54d08ebb65e539ca545e512ec910af2"
+  },
+  "reference_hashes": {
+    "D:\\TLCY\\\u5929\u9f99\u4f20\u6c38\\\u6e38\u620f\u6570\u636e\\Database\\System\\Npc\u6570\u636e\\\u602a\u7269\u6570\u636e\\2481-\u6708\u7075.txt": "1fb5d8cf1e0c9468bfe904820c9ea32c364c9a7b0f4760f84bfb329cb4d09921",
+    "D:\\TLCY\\\u5929\u9f99\u4f20\u6c38\\\u6e38\u620f\u6570\u636e\\Database\\System\\Npc\u6570\u636e\\\u602a\u7269\u6570\u636e\\2482-\u5e7b\u7075.txt": "e44b3a15bd2da939baecf0fc89d022e491efc53fe83390ab68f6cd87dcbc7c2f",
+    "D:\\TLCY\\\u5929\u9f99\u4f20\u6c38\\\u6e38\u620f\u6570\u636e\\Database\\System\\Npc\u6570\u636e\\\u602a\u7269\u6570\u636e\\2483-\u6708\u9b54.txt": "2c9beee3b230f6c3ee51b755c34863e464a9ec0114066d3e07d594d3bd74a0b2",
+    "D:\\TLCY\\\u5929\u9f99\u4f20\u6c38\\\u6e38\u620f\u6570\u636e\\Database\\System\\Npc\u6570\u636e\\\u602a\u7269\u6570\u636e\\2484-\u6708\u795e.txt": "ae5862a56bd90f78278f2010255cbf42dcadc5f765000afce6d246b533db7e49"
+  },
+  "nodes": [
+    {
+      "id": 18564,
+      "kind": 0,
+      "key": 268,
+      "params": [
+        3024,
+        0,
+        0
+      ],
+      "name": "Taoist_Moon"
+    },
+    {
+      "id": 18565,
+      "kind": 0,
+      "key": 268,
+      "params": [
+        3024,
+        1,
+        0
+      ],
+      "name": "Taoist_Moon"
+    },
+    {
+      "id": 18566,
+      "kind": 0,
+      "key": 268,
+      "params": [
+        3024,
+        0,
+        0
+      ],
+      "name": "Taoist_Moon"
+    },
+    {
+      "id": 18567,
+      "kind": 0,
+      "key": 268,
+      "params": [
+        3024,
+        1,
+        0
+      ],
+      "name": "Taoist_Moon"
+    },
+    {
+      "id": 18568,
+      "kind": 0,
+      "key": 268,
+      "params": [
+        3024,
+        0,
+        0
+      ],
+      "name": "Taoist_Moon"
+    },
+    {
+      "id": 18569,
+      "kind": 0,
+      "key": 268,
+      "params": [
+        3024,
+        1,
+        0
+      ],
+      "name": "Taoist_Moon"
+    },
+    {
+      "id": 18570,
+      "kind": 0,
+      "key": 268,
+      "params": [
+        3024,
+        0,
+        0
+      ],
+      "name": "Taoist_Moon"
+    },
+    {
+      "id": 18571,
+      "kind": 0,
+      "key": 268,
+      "params": [
+        3024,
+        1,
+        0
+      ],
+      "name": "Taoist_Moon"
+    },
+    {
+      "id": 18572,
+      "kind": 0,
+      "key": 5,
+      "params": [
+        0,
+        0,
+        0
+      ],
+      "name": "Taoist_Moon"
+    },
+    {
+      "id": 18573,
+      "kind": 0,
+      "key": 5,
+      "params": [
+        0,
+        0,
+        0
+      ],
+      "name": "Taoist_Moon"
+    },
+    {
+      "id": 18574,
+      "kind": 0,
+      "key": 5,
+      "params": [
+        0,
+        0,
+        0
+      ],
+      "name": "Taoist_Moon"
+    }
+  ],
+  "changes": [
+    {
+      "id": "3024",
+      "rune": "0",
+      "fields": {
+        "OnExCast1": 18564,
+        "OnUnEquip": 18565
+      }
+    },
+    {
+      "id": "3024",
+      "rune": "1",
+      "fields": {
+        "OnExCast1": 18566,
+        "OnUnEquip": 18567
+      }
+    },
+    {
+      "id": "3024",
+      "rune": "2",
+      "fields": {
+        "OnExCast1": 18568,
+        "OnUnEquip": 18569
+      }
+    },
+    {
+      "id": "3024",
+      "rune": "3",
+      "fields": {
+        "OnExCast1": 18570,
+        "OnUnEquip": 18571
+      }
+    },
+    {
+      "id": "6068",
+      "rune": "0",
+      "fields": {
+        "OnExCast1": 18572,
+        "OnCast": 0,
+        "ExCastTime1": 250,
+        "HardTime": 1500,
+        "HardTimeAffectedByCharLevel": 0,
+        "AttackType": 3,
+        "JudgeType": 0
+      }
+    },
+    {
+      "id": "6069",
+      "rune": "0",
+      "fields": {
+        "OnExCast1": 18573,
+        "OnCast": 0,
+        "ExCastTime1": 250,
+        "HardTime": 1500,
+        "HardTimeAffectedByCharLevel": 0,
+        "AttackType": 3,
+        "JudgeType": 0
+      }
+    },
+    {
+      "id": "6070",
+      "rune": "0",
+      "fields": {
+        "OnExCast1": 18574,
+        "OnCast": 0,
+        "ExCastTime1": 250,
+        "HardTime": 1500,
+        "HardTimeAffectedByCharLevel": 0,
+        "AttackType": 3,
+        "JudgeType": 0,
+        "BeforeEffect": 0
+      }
+    },
+    {
+      "id": "60690",
+      "rune": "0",
+      "fields": {
+        "OnCast": 103,
+        "OnExCast1": 0,
+        "LockType": 3,
+        "AttackType": 3,
+        "JudgeType": 0,
+        "HardTime": 0,
+        "MaxDistance": 2560,
+        "MaxGrids": 20
+      }
+    }
+  ],
+  "skipped_foreign_attributes": [
+    {
+      "rune": 0,
+      "attribute": 18,
+      "reason": "foreign speed/attack-speed units or outside native statABI"
+    },
+    {
+      "rune": 0,
+      "attribute": 36,
+      "reason": "foreign speed/attack-speed units or outside native statABI"
+    },
+    {
+      "rune": 0,
+      "attribute": 112,
+      "reason": "foreign speed/attack-speed units or outside native statABI"
+    },
+    {
+      "rune": 1,
+      "attribute": 18,
+      "reason": "foreign speed/attack-speed units or outside native statABI"
+    },
+    {
+      "rune": 1,
+      "attribute": 36,
+      "reason": "foreign speed/attack-speed units or outside native statABI"
+    },
+    {
+      "rune": 1,
+      "attribute": 112,
+      "reason": "foreign speed/attack-speed units or outside native statABI"
+    },
+    {
+      "rune": 2,
+      "attribute": 18,
+      "reason": "foreign speed/attack-speed units or outside native statABI"
+    },
+    {
+      "rune": 2,
+      "attribute": 36,
+      "reason": "foreign speed/attack-speed units or outside native statABI"
+    },
+    {
+      "rune": 2,
+      "attribute": 112,
+      "reason": "foreign speed/attack-speed units or outside native statABI"
+    },
+    {
+      "rune": 3,
+      "attribute": 18,
+      "reason": "foreign speed/attack-speed units or outside native statABI"
+    },
+    {
+      "rune": 3,
+      "attribute": 36,
+      "reason": "foreign speed/attack-speed units or outside native statABI"
+    },
+    {
+      "rune": 3,
+      "attribute": 112,
+      "reason": "foreign speed/attack-speed units or outside native statABI"
+    }
+  ],
+  "basis": "ActualWS2481/2482/2483/2484 exactsame-IDsame-nameC# templates. Native saved pettypes10..13 keepexistingABI, growth/owner inheritance from reference enumerated2..52only; no foreign112import. Nativeproperty37recovery kept, speed8andattack-speed8not blindly copied; locomotion follows owner and attack scheduler1500msreference. Unavoidable reconstructed lifetime30+maxTao seconds capped180; nativepet birthrank/max2rank+1 preserves nativecontract vs reference birth3/max1 contradiction. Real6068/6069/6070normal-targetprojectiles after250ms, Tao3directjudge0(no dodge),20percentleech module needed. Reference6070flat10/15/20/25. MoonDemonarea/debuff,\u5e7b\u7075swap,\u6708\u795eextraHP,spirit-formguard and all lifecycle/WS/GUI remain pending. No deployment.",
+  "gui_verified": false,
+  "ws_verified": false,
+  "later_additions": "MoonDemon actual6069hit:reference50%60690areaattack plus3s60690debuff; accordingtoWSdescription20%outgoingphysical/stab/archeryreduction, not blindforeigneffectclassification. MoonGod ownHP doubled(explicitWSextraHP reconstruction), ownX1flat10/15/20/25afterdefense rather than duplicatingpreflat. Native3024X1=9500..9200interpretedidleownerremainingdamagerate whilevalidsavedMoonexists. Runeunequipcleanup preserves other corepets.\u5e7b\u7075swap/spirit-formanimationandallWSvalidationstillpending."
+}

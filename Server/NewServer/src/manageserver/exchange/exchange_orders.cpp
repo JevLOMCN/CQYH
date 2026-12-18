@@ -1,4 +1,4 @@
-#include "stdafx.h"
+﻿#include "stdafx.h"
 #include "exchange_orders.h"
 #include "exchange_mgr.h"
 #include "exchange_history.h"
@@ -7,6 +7,8 @@
 #include "role_data_mgr.h"
 #include "money_def.h"
 #include "manageserver.h"
+#include "ws_exchange_local.h"
+#include <algorithm>
 
 BOOL CExchangeOrders::Init()
 {
@@ -158,6 +160,35 @@ BOOL CExchangeOrders::MainLoop()
     BOOL bRet = FALSE;
     UINT32 curtime = CManageServer::GetInstance().GetGameTime();
 
+    // Local CloseLocal may erase an entire price level. Never invoke it
+    // while MainLoop/OrderList owns an iterator or reference into that book.
+    if (m_bLocal)
+    {
+        std::vector<UINT64> expired;
+        const auto collect = [&](const auto& book) {
+            for (const auto& level : book)
+                for (const auto* order : level.second.m_lstOrders)
+                    if (order && order->m_dwRoleID && order->m_byOrderStatus == eosEffective &&
+                        UINT64(order->m_dwOrderTime) + EXCHANGE_TIME < curtime)
+                        expired.push_back(order->m_qwOrderID);
+        };
+        collect(m_buy_orders);
+        collect(m_sell_orders);
+        auto& manager = CExchangeMgr::GetInstance();
+        for (const auto id : expired)
+        {
+            // Resolve by authoritative pool ID after each previous close; a
+            // finished-history cap can release old pooled records.
+            auto* order = manager.m_order_pool.Find(id);
+            if (order && order->m_byOrderStatus == eosEffective &&
+                WsExchange::Local(order->m_szBillingOrderID))
+                manager.CloseLocal(order, eosExpired);
+            if (!manager.LocalReady()) return FALSE;
+        }
+        Refresh();
+        return MainLoopLocal();
+    }
+
     //Process expired orders
     for (BUYING_ORDER_MAP::iterator it = m_buy_orders.begin(); it != m_buy_orders.end();)
     {
@@ -185,6 +216,7 @@ BOOL CExchangeOrders::MainLoop()
             ++it;
         }
     }
+
 
     //Match orders
     while (!m_buy_orders.empty() && !m_sell_orders.empty() && m_buy_orders.begin()->first >= m_sell_orders.begin()->first)
@@ -293,6 +325,12 @@ void OrderList::ClearExpireOrder()
 
         if (order->m_dwRoleID && order->m_dwOrderTime + EXCHANGE_TIME < CManageServer::GetInstance().GetGameTime())
         {
+            if (WsExchange::Local(order->m_szBillingOrderID)) {
+                ++it;
+                // Local expiry is processed by the owning book snapshot above.
+                // Closing here could delete this OrderList and its caller iterator.
+                continue;
+            }
             m_nHandCount -= order->m_nCurCount;
             m_lstOrders.erase(it++);
 
@@ -310,4 +348,54 @@ void OrderList::ClearExpireOrder()
             ++it;
         }
     }
+}
+
+void CExchangeOrders::Refresh()
+{
+    const auto prune=[](auto& book) {
+        for (auto level=book.begin();level!=book.end();) {
+            auto& list=level->second;
+            list.m_nHandCount=0;
+            for (auto it=list.m_lstOrders.begin();it!=list.m_lstOrders.end();) {
+                auto* order=*it;
+                if (order->m_byOrderStatus!=eosEffective || order->m_nCurCount<=0) it=list.m_lstOrders.erase(it);
+                else {list.m_nHandCount+=order->m_nCurCount;++it;}
+            }
+            if (list.m_lstOrders.empty()) level=book.erase(level); else ++level;
+        }
+    };
+    prune(m_buy_orders);prune(m_sell_orders);
+}
+BOOL CExchangeOrders::MainLoopLocal()
+{
+    // Price priority, then insertion order. Own characters/accounts cannot
+    // manufacture turnover or block every other eligible pair at that price.
+    Refresh();
+    for (int budget=0;budget<64;++budget) {
+        Order* buyer=nullptr;Order* seller=nullptr;
+        for (auto& buys:m_buy_orders) {
+            for (auto& sells:m_sell_orders) {
+                if (buys.first<sells.first) break;
+                for (auto* b:buys.second.m_lstOrders) {
+                    auto* br=CRoleDataMgr::GetInstance().FindRole(b->m_dwRoleID);
+                    if (!br) continue;
+                    for (auto* a:sells.second.m_lstOrders) {
+                        auto* sr=CRoleDataMgr::GetInstance().FindRole(a->m_dwRoleID);
+                        if (sr && a->m_dwRoleID!=b->m_dwRoleID && strcmp(br->szUserName,sr->szUserName)!=0) {buyer=b;seller=a;break;}
+                    }
+                    if (buyer) break;
+                }
+                if (buyer) break;
+            }
+            if (buyer) break;
+        }
+        if (!buyer || !seller) break;
+        const auto count=(std::min)(buyer->m_nCurCount,seller->m_nCurCount);
+        // Maker price, not the newly submitted taker's limit; any surplus
+        // remains escrowed until the buy order finishes or is cancelled.
+        const auto price=buyer->m_dwOrderTime<seller->m_dwOrderTime ? buyer->m_nPrice : seller->m_nPrice;
+        if (!CExchangeMgr::GetInstance().MatchLocal(m_byGroupID,buyer,seller,price,count)) return FALSE;
+        Refresh();
+    }
+    return TRUE;
 }

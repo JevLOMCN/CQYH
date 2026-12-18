@@ -838,166 +838,47 @@ evtAIInteract =
 			},
 		},
 		
-		-- <#SO:4>Exchange items<#SO/>
-		{ batSequencer,
-			{ batRoleCheckInteractOption, param = { 4 } }, 
-			{  batSelector, 
-				{ batSequencer,
-					{ batRoleOpenDialog, param = { strAI6192_15, 30000, 0, 0 } }, 
-					{  batSelector, 
-					
-						-- <#SO:51>Destiny weapon gift box - 100 luck coins<#SO/>
-						{ batSequencer,
-							{ batRoleCheckInteractOption, param = { 51 } }, 
-							{  batSelector, 
-								{ batSequencer,
-									{ batRoleCheckItemCount, param = { boGTE, 91185, 100 } },  -- 91185 - luck coin
-									{ batRoleDelItem, param = { 91185, 100 } },
-									{ batRoleAddItem, param = { 2000024, 1 } },  -- 2000024 - Destiny weapon gift box
-								},
-							},
-						},
-						
-						-- <#SO:52>Red Moon shoulders<#SO/>
-						{ batSequencer,
-							{ batRoleCheckInteractOption, param = { 52 } }, 
-							{  batSelector, 
-								{ batSequencer,
-									{ batRoleOpenDialog, param = { strAI6192_16, 30000, 0, 0 } }, 
-									{  batSelector, 
-										-- <#SO:61>Warrior Red Moon shoulders - 100 Cangyue brocade<#SO/>
-										{ batSequencer,
-											{ batRoleCheckInteractOption, param = { 61 } }, 
-											{  batSelector, 
-												{ batSequencer,
-													{ batRoleCheckItemCount, param = { boGTE, 111005, 100 } },  -- 111005 - Cangyue brocade
-													{ batRoleDelItem, param = { 111005, 100 } },
-													{ batRoleAddItem, param = { 99990512, 1 } },  -- 99990512 - Cold Wolf shoulders
-												},
-											},
-										},
-										-- <#SO:62>Mage Red Moon shoulders - 100 Cangyue brocade<#SO/>
-										{ batSequencer,
-											{ batRoleCheckInteractOption, param = { 62 } }, 
-											{  batSelector, 
-												{ batSequencer,
-													{ batRoleCheckItemCount, param = { boGTE, 111005, 100 } },  -- 111005 - Cangyue brocade
-													{ batRoleDelItem, param = { 111005, 100 } },
-													{ batRoleAddItem, param = { 99990522, 1 } },  -- 99990522 - Flame Pattern shoulders
-												},
-											},
-										},
-										-- <#SO:63>Taoist Red Moon shoulders - 100 Cangyue brocade<#SO/>
-										{ batSequencer,
-											{ batRoleCheckInteractOption, param = { 63 } }, 
-											{  batSelector, 
-												{ batSequencer,
-													{ batRoleCheckItemCount, param = { boGTE, 111005, 100 } },  -- 111005 - Cangyue brocade
-													{ batRoleDelItem, param = { 111005, 100 } },
-													{ batRoleAddItem, param = { 99990532, 1 } },  -- 99990532 - Flowing Cloud shoulders
-												},
-											},
-										},
-									},
-								},
-							},
-						},
-						
-						-- <#SO:53>Red Moon bracers<#SO/>
-						{ batSequencer,
-							{ batRoleCheckInteractOption, param = { 53 } }, 
-							{  batSelector, 
-								{ batSequencer,
-									{ batRoleOpenDialog, param = { strAI6192_17, 30000, 0, 0 } }, 
-									{  batSelector, 
-										-- <#SO:71>Warrior Red Moon bracers - 100 Cangyue brocade<#SO/>
-										{ batSequencer,
-											{ batRoleCheckInteractOption, param = { 71 } }, 
-											{  batSelector, 
-												{ batSequencer,
-													{ batRoleCheckItemCount, param = { boGTE, 111005, 100 } },  -- 111005 - Cangyue brocade
-													{ batRoleDelItem, param = { 111005, 100 } },
-													{ batRoleAddItem, param = { 99990516, 1 } },  -- 99990516 - Cold Wolf bracers
-												},
-											},
-										},
-										-- <#SO:72>Mage Red Moon bracers - 100 Cangyue brocade<#SO/>
-										{ batSequencer,
-											{ batRoleCheckInteractOption, param = { 72 } }, 
-											{  batSelector, 
-												{ batSequencer,
-													{ batRoleCheckItemCount, param = { boGTE, 111005, 100 } },  -- 111005 - Cangyue brocade
-													{ batRoleDelItem, param = { 111005, 100 } },
-													{ batRoleAddItem, param = { 99990526, 1 } },  -- 99990526 - Flame Pattern bracers
-												},
-											},
-										},
-										-- <#SO:73>Taoist Red Moon bracers - 100 Cangyue brocade<#SO/>
-										{ batSequencer,
-											{ batRoleCheckInteractOption, param = { 73 } }, 
-											{  batSelector, 
-												{ batSequencer,
-													{ batRoleCheckItemCount, param = { boGTE, 111005, 100 } },  -- 111005 - Cangyue brocade
-													{ batRoleDelItem, param = { 111005, 100 } },
-													{ batRoleAddItem, param = { 99990536, 1 } },  -- 99990536 - Flowing Cloud bracers
-												},
-											},
-										},
-									},
-								},
-							},
-						},
-						
-						-- <#SO:54>Level 3 cloak<#SO/>
-						{ batSequencer,
-							{ batRoleCheckInteractOption, param = { 54 } }, 
-							{  batSelector, 
-								{ batSequencer,
-									{ batRoleOpenDialog, param = { strAI6192_18, 30000, 0, 0 } }, 
-									{  batSelector, 
-										-- <#SO:81>Warrior level 3 cloak - 100 Cangyue brocade<#SO/>
-										{ batSequencer,
-											{ batRoleCheckInteractOption, param = { 81 } }, 
-											{  batSelector, 
-												{ batSequencer,
-													{ batRoleCheckItemCount, param = { boGTE, 111005, 100 } },  -- 111005 - Cangyue brocade
-													{ batRoleDelItem, param = { 111005, 100 } },
-													{ batRoleAddItem, param = { 99950013, 1 } },  -- 99950013 - Demon Fang War Cloak: Burning
-												},
-											},
-										},
-										-- <#SO:82>Mage level 3 cloak - 100 Cangyue brocade<#SO/>
-										{ batSequencer,
-											{ batRoleCheckInteractOption, param = { 82 } }, 
-											{  batSelector, 
-												{ batSequencer,
-													{ batRoleCheckItemCount, param = { boGTE, 111005, 100 } },  -- 111005 - Cangyue brocade
-													{ batRoleDelItem, param = { 111005, 100 } },
-													{ batRoleAddItem, param = { 99950023, 1 } },  -- 99950023 - Magic Cloak: Burning
-												},
-											},
-										},
-										-- <#SO:83>Taoist level 3 cloak - 100 Cangyue brocade<#SO/>
-										{ batSequencer,
-											{ batRoleCheckInteractOption, param = { 83 } }, 
-											{  batSelector, 
-												{ batSequencer,
-													{ batRoleCheckItemCount, param = { boGTE, 111005, 100 } },  -- 111005 - Cangyue brocade
-													{ batRoleDelItem, param = { 111005, 100 } },
-													{ batRoleAddItem, param = { 99950033, 1 } },  -- 99950033 - Frostflame Cloak: Burning
-												},
-											},
-										},
-									},
-								},
-							},
-						},
-						
-					},
-				},
-			},
-		},
-		
+        -- Seven-class exchange; original socket/color/query actions are untouched.
+        {batSequencer,
+            {batRoleCheckInteractOption,param={4}},
+            {batRoleOpenDialog,param={strAI6192_15,30000,0,0}},
+            {batSelector,
+                {batSequencer,{batRoleCheckInteractOption,param={51}},{WsBichengExchange51}},
+                {batSequencer,{batRoleCheckInteractOption,param={52}},{batRoleOpenDialog,param={strAI6192_16,30000,0,0}},
+                    {batSelector,
+                        {batSequencer,{batRoleCheckInteractOption,param={61}},{WsBichengExchange61}},
+                        {batSequencer,{batRoleCheckInteractOption,param={62}},{WsBichengExchange62}},
+                        {batSequencer,{batRoleCheckInteractOption,param={63}},{WsBichengExchange63}},
+                        {batSequencer,{batRoleCheckInteractOption,param={64}},{WsBichengExchange64}},
+                        {batSequencer,{batRoleCheckInteractOption,param={65}},{WsBichengExchange65}},
+                        {batSequencer,{batRoleCheckInteractOption,param={66}},{WsBichengExchange66}},
+                        {batSequencer,{batRoleCheckInteractOption,param={67}},{WsBichengExchange67}},
+                    },
+                },
+                {batSequencer,{batRoleCheckInteractOption,param={53}},{batRoleOpenDialog,param={strAI6192_17,30000,0,0}},
+                    {batSelector,
+                        {batSequencer,{batRoleCheckInteractOption,param={71}},{WsBichengExchange71}},
+                        {batSequencer,{batRoleCheckInteractOption,param={72}},{WsBichengExchange72}},
+                        {batSequencer,{batRoleCheckInteractOption,param={73}},{WsBichengExchange73}},
+                        {batSequencer,{batRoleCheckInteractOption,param={74}},{WsBichengExchange74}},
+                        {batSequencer,{batRoleCheckInteractOption,param={75}},{WsBichengExchange75}},
+                        {batSequencer,{batRoleCheckInteractOption,param={76}},{WsBichengExchange76}},
+                        {batSequencer,{batRoleCheckInteractOption,param={77}},{WsBichengExchange77}},
+                    },
+                },
+                {batSequencer,{batRoleCheckInteractOption,param={54}},{batRoleOpenDialog,param={strAI6192_18,30000,0,0}},
+                    {batSelector,
+                        {batSequencer,{batRoleCheckInteractOption,param={81}},{WsBichengExchange81}},
+                        {batSequencer,{batRoleCheckInteractOption,param={82}},{WsBichengExchange82}},
+                        {batSequencer,{batRoleCheckInteractOption,param={83}},{WsBichengExchange83}},
+                        {batSequencer,{batRoleCheckInteractOption,param={84}},{WsBichengExchange84}},
+                        {batSequencer,{batRoleCheckInteractOption,param={85}},{WsBichengExchange85}},
+                        {batSequencer,{batRoleCheckInteractOption,param={86}},{WsBichengExchange86}},
+                        {batSequencer,{batRoleCheckInteractOption,param={87}},{WsBichengExchange87}},
+                    },
+                },
+            },
+        },
 		-- <#SO:10>Query node<#SO/>
 		{ batSequencer,
 			{ batRoleCheckInteractOption, param = { 10 } }, 

@@ -1,0 +1,22 @@
+--- control.py
++++ control.py
+@@ -1,5 +1,5 @@
+ """Local CQYH lifecycle with per-service console modes and coordinated guard shutdown."""
+-import ctypes as c, json, pathlib, socket, struct, subprocess, sys, time, msvcrt
++import ctypes as c, json, pathlib, socket, struct, subprocess, sys, time, msvcrt, os
+ HOME=pathlib.Path(__file__).resolve().parent
+ BIN=HOME/'bin'
+ STATE=HOME/'processes.json'
+@@ -91,7 +91,11 @@
+             return
+         raise RuntimeError(f'Port {port} is already occupied by PID {pid}; no process was stopped')
+     startup=subprocess.STARTUPINFO(); startup.dwFlags=subprocess.STARTF_USESHOWWINDOW; startup.wShowWindow=5 if foreground(name) else 0
+-    process=subprocess.Popen([str(exe),*args],cwd=cwd,startupinfo=startup,creationflags=subprocess.CREATE_NEW_CONSOLE)
++    launch_env=os.environ.copy()
++    settings=json.loads(DISPLAY_CONFIG.read_text(encoding='utf-8-sig')) if DISPLAY_CONFIG.exists() else {}
++    if name=='gateserver' and settings.get('commerce_enabled') is True:
++        launch_env['CQYH_WS_COMMERCE_ENABLED']='1'
++    process=subprocess.Popen([str(exe),*args],cwd=cwd,startupinfo=startup,creationflags=subprocess.CREATE_NEW_CONSOLE,env=launch_env)
+     state['processes'][name]={'pid':process.pid,'identity':identity(process.pid)}
+     save(state)
+     print(f'Started {name}: PID {process.pid}',flush=True)

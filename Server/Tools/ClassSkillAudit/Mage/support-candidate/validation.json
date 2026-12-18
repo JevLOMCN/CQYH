@@ -1,0 +1,8 @@
+{
+  "success": true,
+  "candidate": "Server\\Tools\\ClassSkillAudit\\Mage\\support-candidate",
+  "nodes": 18560,
+  "references_checked": 5329,
+  "errors": [],
+  "unchanged_baseline_warnings": []
+}

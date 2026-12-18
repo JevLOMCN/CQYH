@@ -4,6 +4,7 @@
 add_executable(manageserver
     application_mgr.cpp
     arena/arena_mgr.cpp
+    commerce/ws_gmm.cpp
     auction/auction_mgr.cpp
     auction/auction_thread.cpp
     award/award_mgr.cpp

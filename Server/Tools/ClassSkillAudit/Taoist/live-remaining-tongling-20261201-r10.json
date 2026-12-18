@@ -1,0 +1,12 @@
+{
+  "success": false,
+  "gui_verified": false,
+  "owned_roles_only": true,
+  "rng_override": false,
+  "mode": "tongling",
+  "owner": 1572,
+  "error": "Foreign role",
+  "traceback": "Traceback (most recent call last):\n  File \"D:\\1.05\\1.05CQYH\\CQYH\\Server\\Tools\\ClassSkillAudit\\Taoist\\probe_remaining.py\", line 49, in main\n    assert not {o for o in c.actors if o>>28==0}-{c.role},'Foreign role'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Foreign role\n",
+  "errors": [],
+  "native_traces": []
+}

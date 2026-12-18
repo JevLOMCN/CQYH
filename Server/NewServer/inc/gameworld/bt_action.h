@@ -814,6 +814,22 @@ enum BT_ACTION_TYPE
     batSceneEndArena,               ///< special action, for arena , end arena, all role be defeated, teleport
    
 									
+    batCheckDistanceCM,
+    batCheckDate,
+    batRoleIsTeamLeader,
+    batRoleTeamTeleport,
+    batRoleCheckTitle,
+    batRoleAddTitle,
+    batRoleAddActivityPts,
+    batRoleCheckDailyOnlineTime,
+    batCheckGuildLevel,
+    batCheckGuildWarCharacter,
+    batRoleCheckyuanbao,
+    batRoleSubyuanbao,
+    batRoleCheckRoleArenaStatus,
+    batRoleSetArenaStatus,
+    batRoleJoinArena,
+    batRoleQuitArena,
     batEnd
 };
 

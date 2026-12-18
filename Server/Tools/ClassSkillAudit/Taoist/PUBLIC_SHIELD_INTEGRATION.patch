@@ -1,0 +1,28 @@
+--- a/Server/NewServer/src/gameworld/attribute/char_modifier.cpp
++++ b/Server/NewServer/src/gameworld/attribute/char_modifier.cpp
+@@ -9890,6 +9890,7 @@
+     CCharacter* caster = static_cast<CCharacter*>(object);
+     if (rollback || !caster || caster->IsDead()) return mrcFalse;
+     if (family==1042 || family==1043 || family==1046 || family==1047 || family==1049 || family==1050 || family==1051)return cqyh::warrior::OnCast(caster,family,phase);
++    if (family == 3025)return cqyh::taoist::OnCast(caster,family,phase);
+     if (family == 1541) return cqyh::rogue_dart::OnCast(caster,phase != 0);
+     if (family == 1538) return cqyh::rogue_cold::OnCast(caster,phase != 0);
+     if (family == 1537) return cqyh::rogue_blink::Pulse(caster);
+--- a/Server/NewServer/src/gameworld/spell/spell_bullet.cpp
++++ b/Server/NewServer/src/gameworld/spell/spell_bullet.cpp
+@@ -25,6 +25,7 @@
+ #include "rogue_strengthen.h"
+ #include "spear_skills.h"
+ #include "warrior_skills.h"
++#include "taoist_skills.h"
+ #include "spell_data.h"
+ #include "character.h"
+ #include "game_world.h"
+@@ -611,6 +612,7 @@
+ 	cqyh::spear::Incoming(this);
+ 	cqyh::warrior::Incoming(this);
+ 	m_llEffectValue = cqyh::archer::ScaleRapid(this, m_llEffectValue);
++	cqyh::taoist::AdjustDamage(this);
+ 	cqyh::archer::ResetRapid(this);
+ 	poTarget->GetThreatList().ModifyThreatValue(poCaster, m_nThreatValue);
+ 

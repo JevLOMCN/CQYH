@@ -1,4 +1,4 @@
-#ifndef _MS_MESSAGE_HANDLER_H_
+﻿#ifndef _MS_MESSAGE_HANDLER_H_
 #define _MS_MESSAGE_HANDLER_H_
 
 #include "net.h"
@@ -66,6 +66,7 @@ public:
 		ISocketAcceptor* poMonitorForRoleNumber);
     BOOL UnInit(void);
     static CMessageHandler& GetInstance(void);
+    BOOL DoWsCommerceSend(UINT32 session, UINT16 clientMessage, const char* data, UINT32 length);
 
     void _KickUser(UINT32 dwClientSessionID, INT32 eKickType,
         const char* pcszFileName, const char* pcszFuncName, INT32 nLineNum);
@@ -872,8 +873,10 @@ private:
 
     void OnClientGuildAchievement(PACKET_BUFFER* pPacketBuffer, UINT32 dwSize, MS_ONLINE_ROLE_DATA* pstOnlineRole);
     void OnClientGuildActivity(PACKET_BUFFER* pPacketBuffer, UINT32 dwSize, MS_ONLINE_ROLE_DATA* pstOnlineRole);
+    void OpenGuildActivity(INT32 type, MS_ONLINE_ROLE_DATA* pstOnlineRole, bool tide, int quotedLevel);
 
     // auction
+    void OnClientWsCommerce(PACKET_BUFFER*, UINT32, MS_ONLINE_ROLE_DATA*);
     void OnClientAuctionSearchType(PACKET_BUFFER* pPacketBuffer, UINT32 dwSize, MS_ONLINE_ROLE_DATA* pstOnlineRole);
     void OnClientAuctionSearch(PACKET_BUFFER* pPacketBuffer, UINT32 dwSize, MS_ONLINE_ROLE_DATA* pstOnlineRole);
     void OnClientAuctionQuery(PACKET_BUFFER* pPacketBuffer, UINT32 dwSize, MS_ONLINE_ROLE_DATA* pstOnlineRole);

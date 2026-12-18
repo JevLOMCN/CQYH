@@ -1,0 +1,1 @@
+namespace Wushuang.Launcher; internal static class PublisherKey {internal const string Public="MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEXghzFoEOqRj+CgMFZzeS9hvvPhfGDl78xmnWP4JlnUOE/pi4T/gPNUnXOuI+vJdVEkgoDXxfhk3Xi2VX7W019A==";}

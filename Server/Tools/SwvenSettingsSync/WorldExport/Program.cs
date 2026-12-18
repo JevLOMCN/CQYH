@@ -1,0 +1,10 @@
+using UELib;
+using System.Security.Cryptography;
+if(args.Length!=1)throw new ArgumentException("WorldExport <decrypted-GlobalMapsInfos.upk>");
+var plain=File.ReadAllBytes(args[0]);if(BitConverter.ToUInt32(plain)!=0x9e2a83c1)throw new InvalidDataException("Expected verified UE package magic");
+Console.WriteLine("SOURCE_SHA256="+Convert.ToHexString(SHA256.HashData(plain)));
+var pkg=UnrealLoader.LoadPackage("GlobalMapsInfos",plain);pkg.InitializePackage(UnrealPackage.InitFlags.RegisterClasses|UnrealPackage.InitFlags.Construct);
+var exports=pkg.Exports.Where(e=>e.ClassName.ToString()=="GlobalMapInfo").ToArray();if(exports.Length!=1)throw new InvalidDataException("Expected one GlobalMapInfo");
+var obj=exports[0].Object;obj.BeginDeserializing();foreach(var prop in obj.Properties)if(prop.Name.ToString() is "ExportMaps" or "TeleportLinks" or "NaviPointInfoList" or "QuestVolumeInfoList" or "NPCInfoList")Console.WriteLine($"PROP {prop.Name} type={prop.TypeName} value={prop.GoodValue}");
+Console.WriteLine("PROPERTY_NAMES="+string.Join(",",obj.Properties.Select(p=>p.Name.ToString())));
+Console.WriteLine("EXPORT_CLASSES="+string.Join(",",pkg.Exports.GroupBy(e=>e.ClassName.ToString()).Select(g=>g.Key+":"+g.Count())));

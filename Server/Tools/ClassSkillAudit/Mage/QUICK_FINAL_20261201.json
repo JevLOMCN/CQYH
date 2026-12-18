@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-01",
+  "kind": "one_pass_read_only_final_audit",
+  "root_count": 30,
+  "all_roots_passed": true,
+  "physical_rune_save_matrix_verified": true,
+  "element_runes_same_gs": true,
+  "player_starfall_verified": true,
+  "evidence_reports_checked": 30,
+  "evidence_issues": [],
+  "runtime_table_drift": [
+    "aura.txt",
+    "npc.txt",
+    "new_ai.txt"
+  ],
+  "runtime_gs_sha256": "9547ed0390c189f7ef737f785d7da755a73320226794ed0eb5dbba08a15b876d",
+  "gs_matches_accepted_version": false,
+  "live_probes_run": 0,
+  "repairs_applied": 0,
+  "gui_verified": false,
+  "success": true,
+  "mage_rows_checked": {
+    "aura.txt": 81,
+    "npc.txt": 3,
+    "new_ai.txt": 3
+  },
+  "mage_row_changes": [],
+  "runtime_change_explained_by": "Documentation/WS_FINAL_TASK_CHECKLIST.md current Talent GS9547ED; prior Mage whole-binary fingerprint is historical",
+  "scope": "One-pass evidence integrity and Mage-owned runtime-row regression check; no fresh WS/GUI claim"
+}

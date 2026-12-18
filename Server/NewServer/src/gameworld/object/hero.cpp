@@ -12,6 +12,7 @@
 #include "game_world.h"
 #include "ai_processor.h"
 #include "script_mgr.h"
+#include "sorcerer_clone.h"
 
 #define MAX_FIND_TIMER	(2 * REGION_WIDTH / GRID_WIDTH)
 
@@ -23,6 +24,7 @@ CHero::CHero(void)
 	m_szName[0] = 0;
 	m_nAiType = hatInvalid;
 	m_bIsSummoned = FALSE;
+	m_bPhantom = FALSE;
 }
 
 CHero::~CHero(void)
@@ -32,6 +34,7 @@ CHero::~CHero(void)
 
 BOOL CHero::Init(CRole* poOwner, UINT32 dwHeroID, UINT32 dwExp, INT32 nSex, const HERO_ATTR_DATA* pHeroData)
 {
+	m_bPhantom = FALSE;
 	INT32 nRetCode = 0;
 	INT32 nMoveSpeed = 0;
 
@@ -72,10 +75,28 @@ Exit0:
 BOOL CHero::UnInit(void)
 {
 	CCharacter::UnInit();
+	cqyh::sorcerer_clone::Forget(this);
+	m_bPhantom = FALSE;
 
 	m_SpellBook.UnInit();
 
 	return TRUE;
+}
+
+BOOL CHero::InitPhantom(CRole* owner, UINT32 id)
+{
+    if (!owner || !CCharacter::Init(id)) return FALSE;
+    m_bPhantom = TRUE;
+    m_dwHostID = owner->GetObjID();
+    m_nClass = owner->GetClass(); m_nSex = owner->GetSex(); m_nLevel = owner->GetLevel();
+    m_nFaction = owner->GetFaction(); m_nExp = 0;
+    m_bIsSummoned = TRUE; m_bIsNameChanged = FALSE; m_nAiType = hatFollow;
+    strxcpy(m_szName, owner->GetName(), sizeof(m_szName));
+    SetBodyType(owner->GetBodyType());
+    for (int i=catDefault+1;i<catTotal;++i) m_AttrList.SetAttrBase(this,i,owner->GetAttr(i));
+    m_nCurrentHp=m_AttrList.GetAttr(catMaxHp);m_nCurrentMp=m_AttrList.GetAttr(catMaxMp);
+    SetCanRun(TRUE);
+    return TRUE;
 }
 
 INT32 CHero::GetObjType(void)
@@ -95,7 +116,13 @@ INT32 CHero::GetSpecies(void)
 
 ISpellBook& CHero::GetSpellBook(void)
 {
+	if (m_bPhantom) if (auto book=cqyh::sorcerer_clone::Book(this)) return *book;
 	return m_SpellBook;
+}
+
+INT32 CHero::GetWeaponType(void)
+{
+    return m_bPhantom?cqyh::sorcerer_clone::WeaponType(this):CCharacter::GetWeaponType();
 }
 
 BOOL CHero::_ChangeRegion(CRegion* poDestRegion)
@@ -155,6 +182,7 @@ BOOL CHero::MainLoop(void)
 
 	nRetCode = CCharacter::MainLoop();
 	LOG_PROCESS_ERROR(nRetCode);
+	if (m_bPhantom) return cqyh::sorcerer_clone::Tick(this);
 
 	if(!IsDead())
 	{
@@ -296,6 +324,7 @@ Exit0:
 
 BOOL CHero::Die(INT32 nParam)
 {
+	if (m_bPhantom) return CCharacter::Die(nParam);
 	INT32 nMaxExp = 0;
 	INT32 nSubExp = 0;
 	CRole* poOwner = NULL;
@@ -440,6 +469,7 @@ Exit0:
 
 BOOL CHero::DoSyncAttrChange(INT32 eAttrType)
 {
+	if (m_bPhantom) return TRUE;
 	INT32 nRetCode = 0;
 
 	CRole* poHostRole = GetHostRole();

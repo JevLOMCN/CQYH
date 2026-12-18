@@ -1,0 +1,45 @@
+{
+  "green_total": 1382,
+  "native_total": 1024,
+  "missing_total": 521,
+  "ranges": {
+    "normal": 108,
+    "emergency": 4,
+    "bounty": 108,
+    "repeat-native": 195,
+    "repeat-extended": 106
+  },
+  "with_variable_objective": 215,
+  "with_role_variable": 116,
+  "with_no_reference_blockers": 288,
+  "with_no_schema_blockers": 108,
+  "with_no_schema_or_reference_blockers": 10,
+  "with_version_flags": 258,
+  "exclusive_primary_counts": {
+    "realm_visibility_rule_required": 4,
+    "queued_veteran_or_rift": 5,
+    "npc_monster_item_reference_required": 187,
+    "event_producer_or_variable_semantics_required": 50,
+    "start_completion_or_schema_route_required": 54,
+    "whole_prerequisite_chain_required": 2,
+    "standalone_candidate_after_business_review": 3,
+    "activity_or_generator_required": 112,
+    "high_id_save_extension_required": 104
+  },
+  "business_groups": 27,
+  "green_role_variable_indices": 55,
+  "installed_same_role_conditions": [
+    459,
+    473,
+    485,
+    499,
+    500
+  ],
+  "safe_standalone_proposals": [
+    2011,
+    2012
+  ],
+  "probe_run": false,
+  "shared_tables_changed": false,
+  "runtime_gs_sha256": "1DFCCBCF8C0D8105BBB5CD6F11A687F61F71DB0C0CC21A502DB8772C70696A3E"
+}

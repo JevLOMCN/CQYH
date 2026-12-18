@@ -1,4 +1,4 @@
-#include "stdafx.h"
+﻿#include "stdafx.h"
 #include "exchange_mgr.h"
 #include "role_data.h"
 #include "manageserver.h"
@@ -11,6 +11,11 @@
 #include "real_money_shop/oa_bill_mgr.h"
 #include "server_config.h"
 #include "server_var.h"
+#include "exchange_history.h"
+#include "ws_exchange_local.h"
+#include "ws_exchange_sql.h"
+#include <vector>
+#include <algorithm>
 
 CExchangeMgr CExchangeMgr::ms_Instance;
 
@@ -43,6 +48,8 @@ BOOL CExchangeMgr::Init(UINT32 dwOrderPoolSize)
     for (UINT8 i = 0; i < MAX_SERVER_GROUP_COUNT; i++)
     {
         m_orders[i].m_byGroupID = i;
+        m_local_orders[i].m_byGroupID = i;
+        m_local_orders[i].m_bLocal = TRUE;
     }
 
     bRet = m_log_pool.Init(1024);
@@ -55,6 +62,8 @@ BOOL CExchangeMgr::Init(UINT32 dwOrderPoolSize)
     {
         if (IsValidGroup(i))
         {
+            bRet = m_local_orders[i].Init();
+            LOG_PROCESS_ERROR(bRet);
             bRet = m_orders[i].Init();
             LOG_PROCESS_ERROR(bRet);
 
@@ -128,6 +137,8 @@ BOOL CExchangeMgr::UnInit()
     {
         if (IsValidGroup(i))
         {
+            bRet = m_local_orders[i].UnInit();
+            LOG_CHECK_ERROR(bRet);
             bRet = m_orders[i].UnInit();
             LOG_CHECK_ERROR(bRet);
         }
@@ -159,7 +170,9 @@ BOOL CExchangeMgr::MainLoop()
     {
         if (IsValidGroup(i))
         {
-            BOOL bRet = m_orders[i].MainLoop();
+            BOOL bRet = m_bLocalReady ? m_local_orders[i].MainLoop() : TRUE;
+            LOG_CHECK_ERROR(bRet);
+            bRet = g_ServerConfig.MS.bOABillingEnable ? m_orders[i].MainLoop() : TRUE;
             LOG_CHECK_ERROR(bRet);
 
             if (limit_params[i].nDay != (CManageServer::GetInstance().GetGameTime() + CManageServer::GetInstance().GetTimeZone()) / 86400)
@@ -180,7 +193,9 @@ INT32 CExchangeMgr::AddOrder(MS_ROLE_DATA* role, UINT8 ordertype, INT32 count, I
     MS_ONLINE_ROLE_DATA* pOnlineRole = NULL;
     BOOL bRet = FALSE;
 
-    LOG_PROCESS_ERROR(IsValidGroup(role->byGroup));
+    LOG_PROCESS_ERROR(role && IsValidGroup(role->byGroup));
+    LOG_PROCESS_ERROR(WsExchange::Valid(ordertype, price, count));
+    LOG_PROCESS_ERROR(!WsExchange::Local(billing_order_id) || m_bLocalReady);
 
     orderid = CreateOrderGuid();
     order = m_order_pool.New(orderid);
@@ -196,6 +211,7 @@ INT32 CExchangeMgr::AddOrder(MS_ROLE_DATA* role, UINT8 ordertype, INT32 count, I
     order->m_nCount = count;
     order->m_nCurCount = count;
     order->m_dwOrderTime = CManageServer::GetInstance().GetGameTime();
+    if (billing_order_id) strxcpy(order->m_szBillingOrderID, billing_order_id, OA_BILLING_ORDER_ID_LEN);
     if (ordertype == eotBuy)
     {
         order->m_nCurMoney = price * count;
@@ -210,11 +226,25 @@ INT32 CExchangeMgr::AddOrder(MS_ROLE_DATA* role, UINT8 ordertype, INT32 count, I
         order->m_nCurMoney = count * 10000;
     }
 
-    bRet = CManageServer::GetInstance().GetSqlMgr().AsyncExecSqlStmt(msqlInsertExchangeOrder, NULL, NULL, "uculuducucuddddds",
-        role->byGroup, order->m_qwOrderID, order->m_dwOrderTime, order->m_byOrderType, eosEffective, order->m_dwRoleID, order->m_nPrice, order->m_nCurCount, order->m_nCurCount, order->m_nCurMoney, order->m_szBillingOrderID);
-    LOG_CHECK_ERROR(bRet);
-
-    m_orders[role->byGroup].AddOrder(order);
+    if (WsExchange::Local(billing_order_id))
+    {
+        WsExchange::Sql db;
+        LOG_PROCESS_ERROR(db.Begin());
+        const auto query = std::string("INSERT INTO exchange_order (GroupID,OrderID,OrderTime,OrderType,OrderStatus,RoleID,Price,Count,CurCount,CurMoney,BillingOrderID) VALUES (") +
+            std::to_string(role->byGroup) + "," + std::to_string(orderid) + ",FROM_UNIXTIME(" + std::to_string(order->m_dwOrderTime) + ")," +
+            std::to_string(ordertype) + ",1," + std::to_string(role->dwRoleID) + "," + std::to_string(price) + "," + std::to_string(count) + "," +
+            std::to_string(count) + "," + std::to_string(order->m_nCurMoney) + "," + WsExchange::Sql::Hex(billing_order_id,32) + ")";
+        if (!db.Run(query,"order_insert")) { db.Rollback(); if (db.ambiguous) m_bLocalReady=FALSE; goto Exit0; }
+        if (!db.Commit()) { m_bLocalReady=FALSE; CRI("WS gold exchange commit uncertain; trading disabled until reload, role=%u order=%llu",role->dwRoleID,orderid); goto Exit0; }
+        m_local_orders[role->byGroup].AddOrder(order);
+    }
+    else
+    {
+        bRet = CManageServer::GetInstance().GetSqlMgr().AsyncExecSqlStmt(msqlInsertExchangeOrder, NULL, NULL, "uculuducucuddddds",
+            role->byGroup, orderid, order->m_dwOrderTime, ordertype, eosEffective, role->dwRoleID, price, count, count, order->m_nCurMoney, order->m_szBillingOrderID);
+        LOG_PROCESS_ERROR(bRet);
+        m_orders[role->byGroup].AddOrder(order);
+    }
 
     if (ordertype == eotBuy)
         m_role_buying_order_list[role->dwRoleID].push_back(order);
@@ -245,6 +275,13 @@ INT32 CExchangeMgr::CancelOrder(MS_ONLINE_ROLE_DATA* online_role, UINT64 orderid
 
     LOG_PROCESS_ERROR(order->m_dwRoleID == online_role->pRoleData->dwRoleID);
     LOG_PROCESS_ERROR(order->m_nCurCount > 0);
+    if (WsExchange::Local(order->m_szBillingOrderID)) {
+        if (!m_bLocalReady || !CloseLocal(order, eosCanceled)) return errBillingSystemError;
+        CMessageHandler::GetInstance().DoClientExchangeCancelOrder(online_role->dwCliSessionID,orderid);
+        CMessageHandler::GetInstance().DoClientExchangeListMyOrders(online_role->dwCliSessionID,order->m_dwRoleID);
+        CMessageHandler::GetInstance().DoClientExchangeListPrices(online_role->dwCliSessionID,online_role->pRoleData->byGroup);
+        return errSuccess;
+    }
 
     bRet = m_orders[online_role->pRoleData->byGroup].CancelOrder(order);
     LOG_PROCESS_ERROR(bRet);
@@ -355,12 +392,12 @@ void CExchangeMgr::GetPrices(UINT8 groupid, UINT8 ordertype, UINT8 requirecount,
 
     if (ordertype == eotBuy)
     {
-        m_orders[groupid].GetBuyingPrices(requirecount, count, price, handcount);
+        (g_ServerConfig.MS.bOABillingEnable ? m_orders[groupid] : m_local_orders[groupid]).GetBuyingPrices(requirecount, count, price, handcount);
     }
 
     if (ordertype == eotSell)
     {
-        m_orders[groupid].GetSellingPrices(requirecount, count, price, handcount);
+        (g_ServerConfig.MS.bOABillingEnable ? m_orders[groupid] : m_local_orders[groupid]).GetSellingPrices(requirecount, count, price, handcount);
     }
 
 Exit0:
@@ -442,7 +479,7 @@ void CExchangeMgr::AddLog(UINT32 roleid, UINT64 orderid, UINT32 curtime, UINT8 o
 
     loglist.push_back(log);
 
-    if (loglist.size() >= MAX_EXCHANGE_LOGS)
+    if (loglist.size() > MAX_EXCHANGE_LOGS)
     {
         BOOL bRet = m_log_pool.Delete(loglist.front());
         LOG_PROCESS_ERROR(bRet);
@@ -727,9 +764,10 @@ BOOL CExchangeMgr::_LoadOrder(UINT8 groupid, UINT64 orderid, UINT32 ordertime, U
     order->m_nCurCount = curcount;
     order->m_nCurMoney = curmoney;
 
+    if (billing_order_id) strxcpy(order->m_szBillingOrderID,billing_order_id,OA_BILLING_ORDER_ID_LEN);
     if (ordertype == eotBuy)
     {
-        order->m_nBillingCount = count;
+        order->m_nBillingCount = curcount;
 
         LOG_PROCESS_ERROR(billing_order_id);
         LOG_PROCESS_ERROR(strlen(billing_order_id) == OA_BILLING_ORDER_ID_LEN - 1);
@@ -751,14 +789,15 @@ BOOL CExchangeMgr::_LoadOrder(UINT8 groupid, UINT64 orderid, UINT32 ordertime, U
         }
         else
         {
-            m_orders[groupid].AddOrder(order);
+            (WsExchange::Local(order->m_szBillingOrderID) ? m_local_orders[groupid] : m_orders[groupid]).AddOrder(order);
+            (ordertype == eotBuy ? m_role_buying_order_list : m_role_selling_order_list)[roleid].push_back(order);
         }
     }
     else
     {
         ORDER_LIST& order_list = m_role_finished_order_list[roleid];
         order_list.push_back(order);
-        if (order_list.size() >= MAX_EXCHANGE_FINISHED_ORDERS)
+        if (order_list.size() > MAX_EXCHANGE_FINISHED_ORDERS)
         {
             BOOL bRet = m_order_pool.Delete(order_list.front());
             LOG_CHECK_ERROR(bRet);
@@ -855,7 +894,7 @@ void CExchangeMgr::_DeleteOrder(Order* order, UINT8 status)
     {
         ORDER_LIST& order_list = m_role_finished_order_list[order->m_dwRoleID];
         order_list.push_back(order);
-        if (order_list.size() >= MAX_EXCHANGE_FINISHED_ORDERS)
+        if (order_list.size() > MAX_EXCHANGE_FINISHED_ORDERS)
         {
             bRet = m_order_pool.Delete(order_list.front());
             LOG_CHECK_ERROR(bRet);
@@ -902,4 +941,94 @@ BOOL CExchangeMgr::_LoadLog(std::list<void*>& rResult, void* pUserData)
 
 Exit0:
     return FALSE;
+}
+
+void CExchangeMgr::RememberLocalFinished(Order* order, UINT8 status)
+{
+    order->m_byOrderStatus=status;
+    (order->m_byOrderType==eotBuy ? m_role_buying_order_list : m_role_selling_order_list)[order->m_dwRoleID].remove(order);
+    auto& finished=m_role_finished_order_list[order->m_dwRoleID];
+    finished.push_back(order);
+    if (finished.size()>MAX_EXCHANGE_FINISHED_ORDERS) { m_order_pool.Delete(finished.front());finished.pop_front(); }
+}
+
+BOOL CExchangeMgr::CloseLocal(Order* order, UINT8 status)
+{
+    if (!m_bLocalReady || !order || !WsExchange::Local(order->m_szBillingOrderID) || order->m_byOrderStatus!=eosEffective) return FALSE;
+    auto* role=CRoleDataMgr::GetInstance().FindRole(order->m_dwRoleID);
+    if (!role) return FALSE;
+    auto* mail = order->m_nCurMoney>0 ? CMailMgr::GetInstance().PrepareExchangeMail(role,
+        WsExchange::Utf8(u8"金币交易行订单退还"), WsExchange::Utf8(u8"订单已撤销或到期，未成交的托管货币已返还，请领取附件。"),
+        order->m_byOrderType==eotBuy ? MONEYTYPE_04 : MONEYTYPE_02,order->m_nCurMoney) : nullptr;
+    if (order->m_nCurMoney>0 && !mail) return FALSE;
+    WsExchange::Sql db;
+    bool ok=db.Begin();
+    if (ok) ok=db.Update(order,order->m_nCurCount,0,status) && db.Mail(role->byGroup,mail);
+    if (ok) ok=db.Commit(); else db.Rollback();
+    if (db.ambiguous) { m_bLocalReady=FALSE; CRI("WS gold exchange close commit uncertain, order=%llu; trading disabled",order->m_qwOrderID); }
+    CMailMgr::GetInstance().FinishExchangeMail(mail,ok);
+    if (!ok) return FALSE;
+    m_local_orders[role->byGroup].CancelOrder(order);
+    order->m_nCurMoney=0;
+    RememberLocalFinished(order,status);
+    return TRUE;
+}
+
+BOOL CExchangeMgr::MatchLocal(UINT8 group, Order* buy, Order* sell, INT32 price, INT32 count)
+{
+    if (!m_bLocalReady || !buy || !sell || buy==sell || count<=0 || count>buy->m_nCurCount || count>sell->m_nCurCount ||
+        !WsExchange::Local(buy->m_szBillingOrderID) || !WsExchange::Local(sell->m_szBillingOrderID)) return FALSE;
+    auto* buyer=CRoleDataMgr::GetInstance().FindRole(buy->m_dwRoleID);
+    auto* seller=CRoleDataMgr::GetInstance().FindRole(sell->m_dwRoleID);
+    if (!buyer || !seller || buyer->byGroup!=group || seller->byGroup!=group ||
+        buy->m_dwRoleID==sell->m_dwRoleID || strcmp(buyer->szUserName,seller->szUserName)==0) return FALSE;
+    const INT64 total64=INT64(price)*count;
+    const INT64 gold64=INT64(count)*10000;
+    if (total64<=0 || total64>buy->m_nCurMoney || gold64>sell->m_nCurMoney || total64>2000000000) return FALSE;
+    const int total=INT32(total64), tax=WsExchange::Tax(total), gold=INT32(gold64);
+    const int buyCount=buy->m_nCurCount-count, sellCount=sell->m_nCurCount-count;
+    const int buyMoney=buy->m_nCurMoney-total, sellMoney=sell->m_nCurMoney-gold;
+    const auto now=CManageServer::GetInstance().GetGameTime();
+    std::vector<MailInfo*> mails;
+    const auto addMail=[&](MS_ROLE_DATA* role,const char* subject,const char* content,int currency,int amount) {
+        if (!amount) return true;
+        auto* m=CMailMgr::GetInstance().PrepareExchangeMail(role,subject,content,currency,amount);
+        if (!m) return false; mails.push_back(m);return true;
+    };
+    char buyText[240]{},sellText[240]{};
+    snprintf(buyText,sizeof(buyText),WsExchange::Utf8(u8"买单%llu成交：获得%d金币，支付%.2f元宝。请领取附件。"),buy->m_qwOrderID,gold,total/100.0);
+    snprintf(sellText,sizeof(sellText),WsExchange::Utf8(u8"卖单%llu成交：售出%d金币，总价%.2f元宝，交易税%.2f元宝，实得%.2f元宝。请领取附件。"),sell->m_qwOrderID,gold,total/100.0,tax/100.0,(total-tax)/100.0);
+    bool ok=addMail(buyer,WsExchange::Utf8(u8"金币交易行购买成交"),buyText,MONEYTYPE_02,gold) &&
+        addMail(seller,WsExchange::Utf8(u8"金币交易行出售成交"),sellText,MONEYTYPE_04,total-tax) &&
+        (buyCount!=0 || addMail(buyer,WsExchange::Utf8(u8"金币交易行差价退还"),WsExchange::Utf8(u8"买单已全部成交，退还限价与实际成交价格之间的差额。"),MONEYTYPE_04,buyMoney));
+    WsExchange::Sql db;
+    if (ok) ok=db.Begin();
+    if (ok) ok=db.Update(buy,buyCount,buyCount?buyMoney:0,buyCount?eosEffective:eosFinished) &&
+        db.Update(sell,sellCount,sellMoney,sellCount?eosEffective:eosFinished);
+    for (const auto* mail:mails) if (ok) ok=db.Mail(group,mail);
+    if (ok) ok=db.Run("INSERT INTO exchange_log (GroupID,ExchangeTime,SellerRoleID,SellerOrderID,BuyerRoleID,BuyerOrderID,Price,Count) VALUES ("+
+        std::to_string(group)+",FROM_UNIXTIME("+std::to_string(now)+"),"+std::to_string(sell->m_dwRoleID)+","+std::to_string(sell->m_qwOrderID)+","+
+        std::to_string(buy->m_dwRoleID)+","+std::to_string(buy->m_qwOrderID)+","+std::to_string(price)+","+std::to_string(count)+")","trade_log");
+    if (ok) ok=db.Commit(); else db.Rollback();
+    if (db.ambiguous) { m_bLocalReady=FALSE;CRI("WS gold exchange match commit uncertain; trading disabled until reload"); }
+    for (auto* mail:mails) CMailMgr::GetInstance().FinishExchangeMail(mail,ok);
+    if (!ok) return FALSE;
+    buy->m_nCurCount=buyCount;buy->m_nCurMoney=buyCount?buyMoney:0;
+    sell->m_nCurCount=sellCount;sell->m_nCurMoney=sellMoney;
+    AddLog(sell->m_dwRoleID,sell->m_qwOrderID,now,eotSell,price,count);
+    AddLog(buy->m_dwRoleID,buy->m_qwOrderID,now,eotBuy,price,count);
+    CExchangeHistory::GetInstance().AddPrice(group,price,count,now);
+    if (!buyCount) RememberLocalFinished(buy,eosFinished);
+    if (!sellCount) RememberLocalFinished(sell,eosFinished);
+    m_local_orders[group].Refresh();
+    INF("WS gold exchange matched buy=%llu sell=%llu lots=%d price=%d tax=%d",buy->m_qwOrderID,sell->m_qwOrderID,count,price,tax);
+    for (auto* role:{buyer,seller}) {
+        auto* online=COnlineRoleDataMgr::GetInstance().FindOnlineRoleByRoleID(role->dwRoleID);
+        if (online) {
+            CMessageHandler::GetInstance().DoClientExchangeListPrices(online->dwCliSessionID,group);
+            CMessageHandler::GetInstance().DoClientExchangeListMyOrders(online->dwCliSessionID,role->dwRoleID);
+            CMessageHandler::GetInstance().DoClientExchangeListMyLogs(online->dwCliSessionID,role->dwRoleID);
+        }
+    }
+    return TRUE;
 }

@@ -1,0 +1,9 @@
+# 玩家查看面板客户端候选（2026-12-04）
+
+用户确认移除GS64后仍不弹面板。本轮不再把协议探针通过等同于GUI通过，按用户要求不运行联机/画面测试，仅编译并准备本地更新；远程不操作。
+
+实际Shipping SHA148c90fd...离线dumpbin：InitPlayerRoleId RVA1029920设置面板对象+188与当前role全局308ECB8；D79FF0构造20/22字节请求并通过D33DD0发送，随后21查询；D7A360读取35的role@4/count@40/items@41并先调用E5D3A0，后者仅在manager+88（308ECEC）为真且role等于面板role时走现有打开路径。排行榜ClickViewProfileOnRank原本设置该标记；关闭回调102934C清除。源代码FSMCtrl_ShowPlayerInfo及ClickViewProfile是立即Show，和延迟打开路径有差异。此前日志224/232证明资料相关动作有请求，不能单独证明20已发送。
+
+新增InspectPanelPatch.h，默认PlayerInspectPanel=0；本地启用1。整Shipping SHA/PE不变检查继续，新增Init/Send20/Receive35三个入口精确前导签名，其他DLL占用时跳过此可选功能。先调用原Init，再核对真实玩家ID、对象+188、当前role三者一致，启用同一原生延迟打开标记；不伪造请求/回复，不定时强开，不替换原Show，关闭行为仍原生处理。客户端仅记录有界target/size/selected/deferred，不输出账号或装备明细。Gate另加有界C2S20/515/513和S2C34/35/513元数据日志，保留所有社交适配。该机制是待用户验收的修正候选，不能认定已唯一证明原始GUI根因。
+
+编译：私有inspect-client/build.cmd仅编DLL，gate/build.cmd仅编external_message_handler并隔离链接Gate。没有启动自建角色或重跑历史矩阵。既有本地GS3805A6C2与全部配置保持。DLL须用户正常退出客户端后备份替换并只合并PlayerInspectPanel=1，保留所有原INI选项；不覆盖Shipping、dll1、.u或技能UPK。待用户Shift右键与菜单复现后，以本地ws_105_visual_patch.log和Gate的WS inspect记录区分输入、发送、回包、面板四段。关闭后再收到旧包不应重弹也需用户确认。

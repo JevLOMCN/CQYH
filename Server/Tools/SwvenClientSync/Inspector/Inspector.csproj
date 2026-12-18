@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType><TargetFramework>net9.0-windows</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable>
+    <EditorPublish Condition="'$(EditorPublish)'==''">D:\客户端编辑\Mir3DEditor\publish</EditorPublish>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Mir3DCrypto"><HintPath>$(EditorPublish)\Mir3DCrypto.dll</HintPath></Reference>
+    <Reference Include="StormLibSharp"><HintPath>$(EditorPublish)\StormLibSharp.dll</HintPath></Reference>
+    <None Include="$(EditorPublish)\StormLib.dll" Link="StormLib.dll" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

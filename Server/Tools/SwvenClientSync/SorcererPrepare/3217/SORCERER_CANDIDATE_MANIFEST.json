@@ -1,0 +1,40 @@
+{
+  "source_archive": "D:/1.05/compat-audit-20261213/v63-sorcerer/candidate/00041.sorcerer-client-first.pak",
+  "source_archive_sha256": "784F5988B75342F7C70B139D6138A2C46D40596E6ED0C5C13A3140C93ABCFE08",
+  "candidate_archive": "D:/1.05/compat-audit-20261213/v63-sorcerer-3217\\candidate\\00041.sorcerer-client-first-both.pak",
+  "candidate_archive_sha256": "7C4F788752FAD9CCFA54D69C58CB4817353E258DCFD10EA68BCB90F166303B52",
+  "members": [
+    {
+      "archive": "MMOGame/CookedPC/00041.pak",
+      "member": "MMOContent\\06_Ability\\01_Players\\07_Sorcerer\\3217_CQ_PrimaryDemonMissile.upk",
+      "rawstock_sha256": "085B1BA1AAE5A1B51494395A331107580F031706DB93464A4E956B766E4F1ABC",
+      "rawnew_sha256": "4F82B2B89E4D1C4BAC6AC472C9A1269B2F8723E20AE231893D18C507D39C7BC3",
+      "candidate": "D:/1.05/compat-audit-20261213/v63-sorcerer-3217\\candidate\\3217_CQ_PrimaryDemonMissile.upk.cipher",
+      "stock_plain_sha256": "4FA94FA204836478769C086EBBA19C0C55B916E6B370328356C897EB243657E7",
+      "candidate_plain_sha256": "FA3FDE947768515491FA8E2E9D070803EA6A2770585AB2E008DC91C9FD98FE67",
+      "candidate_plain": "D:/1.05/compat-audit-20261213/v63-sorcerer-3217\\candidate\\3217_CQ_PrimaryDemonMissile.upk"
+    }
+  ],
+  "edit": {
+    "export_index": 28,
+    "export_name": "3217_noRune",
+    "property": "bClientPlayFirst",
+    "old": true,
+    "new": false,
+    "plain_offset": 19972,
+    "plain_changed_bytes": 1,
+    "cipher_changed_bytes": 1
+  },
+  "verified_exports": 31,
+  "verified_properties": 54,
+  "unchanged_archive_members": 1027,
+  "invariants": [
+    "All names/imports/export identity, serial offsets and sizes identical",
+    "All non-target raw exports identical",
+    "All non-target property values identical",
+    "Damage/CD/attack count/components/animations/rune branches preserved",
+    "Previous v59 hit groups and v60 AnimSet package untouched"
+  ],
+  "gui_verified": false,
+  "deployed": false
+}

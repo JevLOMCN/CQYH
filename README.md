@@ -268,6 +268,12 @@ Run `powershell -ExecutionPolicy Bypass -File Client\Test-ClientStartup.ps1` to 
   - The linker rejects objects built with different `_MSC_VER` values, so the `/FAILIFMISMATCH:_MSC_VER=1600` marker inside some prebuilt `.lib` files (`recastd`, `squishd`, `FxSDKd`/`FxCGd`/`FxAnalysisd`, `nvTriStripD`, `NxTetraDebug`, `ConvexDecompositionDEBUG`) was changed to `1900`. The build now applies this change automatically to copies of the Client Assets libraries under `Development\Intermediate\LegacyLibraries`.
   - Debug and Release library variants for Win32 and Win64 are handled automatically; Shipping remains outside the verified build matrix.
 
+### Standalone Win64 scene data
+
+After staging a standalone source client, run `powershell -ExecutionPolicy Bypass -File Client\Stage-ClientSceneData.ps1 -ClientRoot D:\CQYH-Client`. The helper copies and SHA-256 verifies the current server's `.phx`, `.nav` and `.scn` files into the client's `MMOGame\CookedPC\scene` directory, then sets `ServerSceneDataExport` to that local directory in both default and generated editor configuration. An alternative scene source can be passed with `-ServerSceneRoot`.
+
+The non-shipping source client uses this grid data to decide whether a click can produce a movement request. Keeping the developer-only relative path to `Server\NewServer\bin\commonconfig\scene` in a standalone package can allow login and turning while preventing walking and running. Restart the client after changing this path, and verify loading of both `.phx` and `.nav` for the entered map.
+
 <details>
 <summary><strong>Advanced: map lighting, navigation and editor verification</strong></summary>
 

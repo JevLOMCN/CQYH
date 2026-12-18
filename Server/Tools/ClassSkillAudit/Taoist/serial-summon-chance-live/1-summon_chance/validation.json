@@ -1,0 +1,23 @@
+{
+  "success": true,
+  "candidate": "Server\\Tools\\ClassSkillAudit\\Taoist\\serial-summon-chance-live\\1-summon_chance",
+  "nodes": 18607,
+  "references_checked": 5376,
+  "errors": [],
+  "unchanged_baseline_warnings": [
+    [
+      "spell2555:OnPrepare",
+      12800,
+      "wrong-kind",
+      1,
+      0
+    ],
+    [
+      "spell2555:BeforeEffect",
+      7430,
+      "wrong-kind",
+      0,
+      1
+    ]
+  ]
+}

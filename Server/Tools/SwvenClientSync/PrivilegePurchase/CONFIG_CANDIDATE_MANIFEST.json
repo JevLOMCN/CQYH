@@ -1,0 +1,52 @@
+{
+  "source_archive": "C:/CQYH/swvenClassis/MMOGame/Config/00000.pak",
+  "source_archive_sha256": "0332952FE4930B440C569B2BD98A315EAF5922229A9493081A7816F9B4A26B17",
+  "members": [
+    {
+      "archive": "MMOGame/Config/00000.pak",
+      "member": "monthlyCard.txt",
+      "rawstock_sha256": "29C627CB37C7BAA6731F4E096450D4CF7B2650498842A2F2C80225968FAEB17A",
+      "rawnew_sha256": "1FC31C9694C33A083E8A2E7A901910143C12AE26F0EE77C1154383CFB71A47E7",
+      "stock_plain_sha256": "4B2BD7C5963B0A54A7405E32ECC947143A27D7EB51B82798016A9ECF7A294A67",
+      "candidate_plain_sha256": "AEE5E72A25200E1B00D34CDE27C32886768C009815E23696A784F8C40A7D2F50",
+      "candidate": "D:/1.05/compat-audit-20261213/v62-privilege\\candidate\\monthlyCard.txt.cipher",
+      "candidate_plain": "D:/1.05/compat-audit-20261213/v62-privilege\\candidate\\monthlyCard.txt",
+      "changed": true,
+      "edits": [
+        {
+          "id": "0",
+          "field": "Enable",
+          "stock": "1",
+          "candidate": "0"
+        },
+        {
+          "id": "1",
+          "field": "Enable",
+          "stock": "1",
+          "candidate": "0"
+        },
+        {
+          "id": "2",
+          "field": "Enable",
+          "stock": "1",
+          "candidate": "0"
+        }
+      ]
+    },
+    {
+      "archive": "MMOGame/Config/00000.pak",
+      "member": "monthly_card.txt",
+      "rawstock_sha256": "3CFB42A27BF00603D48B261EC4462944668A0BC6E06D3560AA329C2C93B29E8A",
+      "rawnew_sha256": "3CFB42A27BF00603D48B261EC4462944668A0BC6E06D3560AA329C2C93B29E8A",
+      "stock_plain_sha256": "B96B8D63A6DA28917942DB8336E580D9555292A7CC2A0D00BE447B0492069D52",
+      "candidate_plain_sha256": "B96B8D63A6DA28917942DB8336E580D9555292A7CC2A0D00BE447B0492069D52",
+      "candidate": "D:/1.05/compat-audit-20261213/v62-privilege\\candidate\\monthly_card.txt.cipher",
+      "candidate_plain": "D:/1.05/compat-audit-20261213/v62-privilege\\candidate\\monthly_card.txt",
+      "changed": false,
+      "edits": []
+    }
+  ],
+  "whole_pak_not_replaced": true,
+  "gui_verified": false,
+  "deployed": false
+}

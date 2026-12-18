@@ -129,7 +129,7 @@ inline INT32 CRole::GetSceneID(void)
     return m_nSceneID;
 }
 
-inline INT32 CRole::GetExp(void)
+inline UINT32 CRole::GetExp(void)
 {
 	return m_nExp;
 }
@@ -176,7 +176,7 @@ inline void CRole::ClearActivity()
 }
 
 #ifdef _ROBOT
-inline void CRole::SetExp(INT32 nExp)
+inline void CRole::SetExp(UINT32 nExp)
 {
     m_nExp = nExp;
 }
@@ -623,7 +623,7 @@ Exit0:
 
 inline INT32 CRole::GetClientVariable(INT32 nIndex)
 {
-    LOG_PROCESS_ERROR(nIndex >= 0 && nIndex < MAX_CLIENT_VARIABLE_COUNT);
+    LOG_PROCESS_ERROR(nIndex >= 0 && nIndex < cqyh::client_settings::Count);
 
     return m_nClientVarList[nIndex];
 Exit0:

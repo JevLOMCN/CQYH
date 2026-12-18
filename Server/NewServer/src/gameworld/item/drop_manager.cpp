@@ -5,6 +5,8 @@
 #include "npc_def.h"
 #include "doodad_def.h"
 #include "npc_data.h"
+#include "money_def.h"
+#include "ws_green_doodad_drop.h"
 
 CDropManager CDropManager::ms_Instance;
 
@@ -77,7 +79,9 @@ BOOL CDropManager::InitDropGroupData()
         if (data->m_nDropGroupID == 0)
             continue;
 
-        if (item_data == NULL)
+        const bool greenHarvestMoney = GreenDoodadDrop::IsHarvestGroup(data->m_nDropGroupID) &&
+            data->m_nItemID >= MONEYTYPE_01 && data->m_nItemID < MONEYTYPE_COUNT;
+        if (!item_data && !greenHarvestMoney)
         {
             CRI("Unknown ItemID:%d In DropGroup:%d", data->m_nItemID, data->m_nDropGroupID);
             continue;

@@ -1,0 +1,84 @@
+{
+  "success": true,
+  "skill": 3008,
+  "rune": 2,
+  "owned_roles_only": true,
+  "gui_verified": false,
+  "share_rate_from_ws_x1": true,
+  "owner": 1639,
+  "attacker": 1640,
+  "pet": 268511128,
+  "owner_hits": [
+    {
+      "caster": 1640,
+      "spell": 30052,
+      "target": 1639,
+      "delta": -7
+    },
+    {
+      "caster": 1640,
+      "spell": 30052,
+      "target": 1639,
+      "delta": -6
+    },
+    {
+      "caster": 1640,
+      "spell": 30052,
+      "target": 1639,
+      "delta": -7
+    },
+    {
+      "caster": 1640,
+      "spell": 30052,
+      "target": 1639,
+      "delta": -10
+    },
+    {
+      "caster": 1640,
+      "spell": 30052,
+      "target": 1639,
+      "delta": -21
+    }
+  ],
+  "owner_hp": {
+    "before": [
+      764,
+      764
+    ],
+    "after": [
+      713,
+      764
+    ]
+  },
+  "pet_hp_packets": [
+    [
+      98,
+      800
+    ],
+    [
+      109,
+      800
+    ],
+    [
+      107,
+      800
+    ],
+    [
+      104,
+      800
+    ],
+    [
+      115,
+      800
+    ],
+    [
+      111,
+      800
+    ],
+    [
+      102,
+      800
+    ]
+  ],
+  "pet_max_hp": 600
+}

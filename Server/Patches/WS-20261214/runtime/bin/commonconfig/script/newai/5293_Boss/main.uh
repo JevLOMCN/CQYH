@@ -1,0 +1,49 @@
+
+on_init = 
+	{ batSequencer, 
+	  { batSetCDTimer, param = { COOLDOWN_AI, 20, d.nParam[0] } },  --Cooldown index 20 configures boss idle suicide using param0; in-combat suicide uses livetime
+	  { batSetAlwaysRun , param = { true } },
+	};
+
+on_wander = 
+	{ batSequencer, 
+		{ batCheckHost, param = { tarSelf } },
+		{ batCheckCDTimer, param = { COOLDOWN_AI, 20 } },
+		{ batSay, param = { cctScreen, 50568, cltNormal } },
+		{ batSuicide, param = { false, false } },
+	};
+
+
+
+
+on_enter_fight = 
+{ batSequencer, 
+  { batSetCDTimer, param = { COOLDOWN_AI, 10, 15000 } },
+  { batSetCDTimer, param = { COOLDOWN_AI, 11, 1000 } },
+};
+
+
+
+on_live_timer = 
+{ batSequencer, 
+  { batSay, param = { cctScreen, 50568, cltNormal } },
+  { batReturnFail },
+};
+
+
+
+on_cast_spell = 
+{ batSequencer,
+	{ batCheckCanCastSpell },
+	__check_cd_timer(COOLDOWN_AI, nastGlobalCDTimer, d.nGlobalCDTime),
+	{ batSelector, 
+		{ batSequencer,
+			{ batCheckCharHp , param = { tarSelf, boLTE, 5000 } },	
+		    { batCheckCDTimer, param = { COOLDOWN_AI, 11 } },
+			{ batSyncCastSpellToTarget, param = { 5792, tarSelf } },		
+			{ batSetCDTimer, param = { COOLDOWN_AI, 11, 600000 } },
+			{ batSetCDTimer, param = { COOLDOWN_AI, nastGlobalCDTimer, d.nGlobalCDTime } },
+	    },	
+    },
+};
+		

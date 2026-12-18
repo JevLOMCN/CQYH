@@ -1,0 +1,12 @@
+{
+  "release_dir": "D:\\1.05\\releases\\Mount-AutoBattle-Riding-20261206",
+  "zip": "D:\\1.05\\releases\\Mount-AutoBattle-Riding-20261206.zip",
+  "zip_sha256": "9ba40244013b10bcda12103641d888696e7f3874989fce954654c46cb81f5bf2",
+  "zip_size": 8726327,
+  "file_count": 18,
+  "deployment_files": 14,
+  "crc_verified": true,
+  "archive_each_file_sha_verified": true,
+  "remote_touched": false,
+  "local_restart_for_packaging": false
+}

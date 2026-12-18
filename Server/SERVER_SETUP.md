@@ -2,6 +2,28 @@
 
 This guide describes a **single-machine, Windows x64** setup using the maintained CMake build and the included guard process. Paths below are relative to the repository root unless otherwise stated. It is a setup guide based on the checked-in scripts and source; a complete live game session has not been verified as part of writing it.
 
+## Verified local instance (26 November 2026)
+
+For the configured checkout at `D:\1.05`, use these launchers from the workspace root:
+
+- `启动服务端.cmd`: starts the isolated database and all required Debug services, then waits for `READY`.
+- `查看服务端状态.cmd`: reports readiness and the tracked processes.
+- `关闭服务端.cmd`: sends the authenticated guard `stop` command, waits for the core services to exit, then closes NameServer/certserver and shuts down the isolated database with `mysqladmin`.
+
+The implementation is `D:\1.05\server-runtime\server.ps1`. It has been exercised through startup, graceful shutdown with no online players, and restart. The login endpoint is `127.0.0.1:8701`; the gate advertised by BalanceServer currently uses port 8702. This verifies service readiness and lifecycle, not a complete official-client game session.
+
+Window visibility is controlled by `D:\1.05\server-runtime\launcher.json`: `display_mode` sets the default, and `service_display_modes` supplies per-service overrides. The current setup uses `foreground` by default with `mysql` and `certserver` overridden to `background`. Stop and start again after changing it. The launcher supplies the appropriate native console flags to LoginServer, BalanceServer, certserver and guard. Foreground guard prints logs without rendering its legacy dashboard. MySQL uses `--console` in foreground mode; in background mode its error log is under `server-runtime/logs`.
+
+Guard status inspection must read the initial authenticated process synchronization (`control.py guard-status`), not send the operator command `check`: that command launches a separate configuration-check GameServer. Guard accepts repeated readiness registrations only for the same established type/session/PID, and optional notifications do not fail when no management tool is connected.
+
+The local instance uses MySQL 26.10.0 at **127.0.0.1:33360**, with `cqyh_name` for game data and a separate `cqyh_names` database for name reservations. The existing MySQL55 service and its data were left intact. Do not import the installer SQL again for normal restarts. Runtime data, private credentials, logs and original configuration backups are under `D:\1.05\server-runtime`.
+
+Local credentials are in ignored `area_config.local.lua`, `guard_area.local.lua` and `bin/nameserver/nameserver.ini` files. The tracked area files only include those overrides. Keep the runtime credential files private.
+
+NameServer is required by this checkout's role/guild name allocation path, even though it remains an opt-in CMake target. The verified configuration enables it with `-DCQYH_BUILD_NAMESERVER=ON`. Its client library now uses the maintained `cqyh::mysql` dependency. Guard uses `/headless` in background mode or `/foreground` for visible logs; neither renders the legacy dashboard. Certificate and name helpers support Ctrl+C cleanup after the game services have exited.
+
+The current backport still logs nonfatal data/AI/spawn warnings and some cleanup diagnostics. Full gameplay and online-player save behavior remain separate validation tasks. Detailed local instructions and observations are in `D:\1.05\server-runtime\使用说明.txt`. The generic instructions below are for preparing another installation; prefer the verified launchers on this machine.
+
 ## 1. Install the prerequisites
 
 1. Install **Visual Studio 2022 or 2026**, with the **Desktop development with C++** workload, the x64 MSVC toolset and a Windows SDK. The server uses C++23. [Visual Studio downloads](https://visualstudio.microsoft.com/downloads/).
@@ -54,7 +76,7 @@ The services are launched with `Server/NewServer/bin` as their working directory
 
 Check IP addresses, ports, local service counts and all relevant database credentials for your environment. The supplied guard configuration contains example management credentials and binds to `0.0.0.0`; replace the credentials and restrict network access before exposing it. The base guard port is 8810, login port is 8201, and balance external port is 8701; verify overrides and client configuration rather than assuming these are the effective values everywhere.
 
-**Missing loose file in this checkout:** `global_config.lua` includes `globalconfig/additional_spawn_npc.lua`, but that file was not found as a loose file when this guide was written. The loader may also find files in a package; check the runtime log. If the include cannot be opened, the loader logs an error and may continue, and the effect on game data is unknown. Restore the intended file from the appropriate deployment or remove the include only after establishing that the custom spawn configuration is unnecessary. An empty placeholder would not restore its behaviour.
+**Optional deployment hook:** the unconditional reference to the unshipped `globalconfig/additional_spawn_npc.lua` has been removed. It was the only reference to this deployment-specific extension and produced CRC/include errors. This does not reconstruct custom spawn behavior; install a real customization script before adding such an include. The local server loads the supplied loose configuration and scene files, so an absent optional `data` pak folder is not itself a startup failure.
 
 Keep the existing `commonconfig`, Lua scripts, data tables and runtime directories alongside the executables. External authentication, billing and anti-cheat integrations may require additional configuration or services; their complete local setup has not been verified here.
 

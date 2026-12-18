@@ -1,0 +1,5 @@
+{
+  "module_sha256": "470dfe229a339b5099b6c6db812c38728111e6b6580099a694e1bc7e0292a70c",
+  "scope": "Actual Committed and route code, isolated aura/book fixtures; not GS integration or WS",
+  "ws_verified": false
+}

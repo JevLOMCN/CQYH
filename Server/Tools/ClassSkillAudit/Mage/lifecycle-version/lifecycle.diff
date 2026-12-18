@@ -1,0 +1,131 @@
+--- next-version/mage_skills.cpp
++++ lifecycle-version/mage_skills.cpp
+@@ -21,6 +21,31 @@
+ using CastKey=std::pair<UINT32,INT32>;
+ std::map<CastKey,ElementRate>& ElementRates()
+ { static auto* rates=new std::map<CastKey,ElementRate>;return *rates; }
++
++bool OrdinaryElementRoute(int rune,int element)
++{
++    // Reference all-rune routers retain ordinary effects on the other two elements.
++    // The selected element's special effect is still pending; never fake it as base.
++    if(rune<0 || rune>3 || element<0 || element>2)return false;
++    const int special[]={-1,0,2,1};
++    return element!=special[rune];
++}
++std::map<CSpellInstance*,ElementRate>& ScopedSpellRates()
++{ static auto* rates=new std::map<CSpellInstance*,ElementRate>;return *rates; }
++std::map<CMissile*,ElementRate>& FieldRates()
++{ static auto* rates=new std::map<CMissile*,ElementRate>;return *rates; }
++std::map<CBullet*,ElementRate>& BulletRates()
++{ static auto* rates=new std::map<CBullet*,ElementRate>;return *rates; }
++const ElementRate* ResolveSpellRate(CSpellInstance* spell)
++{
++    if(!spell)return nullptr;
++    auto scoped=ScopedSpellRates().find(spell);
++    if(scoped!=ScopedSpellRates().end())return &scoped->second;
++    auto root=ElementRates().find({spell->GetFromObjID(),spell->GetSpellSerial()});
++    if(root==ElementRates().end() || CGameWorld::GetInstance().GetGameFrame()-root->second.frame>=CONVERT_TIME(20000))return nullptr;
++    return &root->second;
++}
++
+ int ElementRoot(int id)
+ {
+     switch(id)
+@@ -35,7 +60,7 @@
+ {
+     switch(id)
+     {
+-    case 25311:case 25312:case 25340:case 2539:case 2540:case 2544:case 2545:
++    case 2534:case 25311:case 25312:case 25340:case 2539:case 2540:case 2544:case 2545:
+     case 25492:case 25491:case 25490:case 2549:
+     case 25310:case 25313:case 25341:case 25342:return 0;
+     case 2537:case 2550:case 25502:case 25504:return 1;
+@@ -84,6 +109,53 @@
+     bullet->SetX(bullet->GetX()+std::max(0,value));
+ }
+ }
++
++FieldSpellScope::~FieldSpellScope()
++{
++    if(m_spell)ScopedSpellRates().erase(m_spell);
++}
++void FieldSpellScope::Bind(CSpellInstance* spell,CSceneObject* source)
++{
++    if(m_spell)ScopedSpellRates().erase(m_spell);
++    m_spell=nullptr;
++    if(!spell || !source)return;
++    if(source->GetObjType()==otMissile)
++    {
++        auto field=FieldRates().find(static_cast<CMissile*>(source));
++        if(field==FieldRates().end())return;
++        ScopedSpellRates()[spell]=field->second;m_spell=spell;
++    }
++    else if(source->GetObjType()==otRole || source->GetObjType()==otNpc)
++    {
++        CSpellInstance* parent=static_cast<CCharacter*>(source)->GetPendingSpell();
++        auto scoped=ScopedSpellRates().find(parent);
++        if(scoped==ScopedSpellRates().end())return;
++        ScopedSpellRates()[spell]=scoped->second;m_spell=spell;
++    }
++}
++void CaptureField(CMissile* field,CSpellInstance* spell)
++{
++    if(!field)return;
++    FieldRates().erase(field);
++    if(!spell || (ElementRoot(spell->GetID())<0 && ElementBullet(spell->GetID())<0))return;
++    if(const ElementRate* rate=ResolveSpellRate(spell))FieldRates()[field]=*rate;
++}
++void ResetField(CMissile* field){FieldRates().erase(field);}
++void CaptureBullet(CBullet* bullet,CSpellInstance* spell)
++{
++    if(!bullet || ElementBullet(bullet->GetSpellID())<0)return;
++    if(const ElementRate* rate=ResolveSpellRate(spell))
++        if(rate->element==ElementBullet(bullet->GetSpellID()))BulletRates()[bullet]=*rate;
++}
++void CaptureBullet(CBullet* bullet,CMissile* field)
++{
++    if(!bullet || ElementBullet(bullet->GetSpellID())<0)return;
++    auto found=FieldRates().find(field);
++    if(found!=FieldRates().end() && found->second.element==ElementBullet(bullet->GetSpellID()))
++        BulletRates()[bullet]=found->second;
++}
++void ResetBullet(CBullet* bullet){BulletRates().erase(bullet);}
++
+ void Committed(CCharacter* owner,CSpellInstance* spell)
+ {
+     const UINT32 now=CGameWorld::GetInstance().GetGameFrame();
+@@ -95,9 +167,8 @@
+     CSpellSet* set=owner->GetSpellBook().GetSpellSet(2558);
+     if(!set || set->GetLevel()<0 || set->GetEquipSlot()<qssPassiveBegin || set->GetEquipSlot()>=qssPassiveEnd)return;
+     CSpell* passive=set->GetSpell();
+-    // Rune effects need separate verified periodic/control contracts. Restore
+-    // only the ordinary entry instead of silently treating every rune as base.
+-    if(!passive || passive->GetRuneSlot()!=0)return;
++    if(!passive || passive->GetRuneSlot()<0 || passive->GetRuneSlot()>3)return;
++    const bool ordinary=OrdinaryElementRoute(passive->GetRuneSlot(),element);
+     const int counters[]={25580,25582,25581};
+     const int visuals[][3]={{25583,25584,25585},{25586,25587,25588},{25589,25510,25511}};
+     for(int id:counters)if(!CSpellConfig::GetInstance().FindAuraTemplate(id))return;
+@@ -107,6 +178,9 @@
+     for(int id:counters)while(CAuraInstance* old=owner->GetFirstAura(id))owner->RemoveAura(old,TRUE);
+     for(const auto& group:visuals)for(int id:group)
+         while(CAuraInstance* old=owner->GetFirstAura(id))owner->RemoveAura(old,TRUE);
++    // Switching to an unresolved special route still clears ordinary counters.
++    // Otherwise returning to the previous element could consume a stale third layer.
++    if(!ordinary)return;
+     ExtraParam params={};
+     if(count>=3)
+     {
+@@ -232,9 +306,8 @@
+                 bullet->SetX(bullet->GetX()*(8000-1000*std::clamp(bullet->GetSpellLevel(),0,3))/RATE_MAX);
+         }
+     }
+-    auto it=ElementRates().find({bullet->GetCasterID(),bullet->GetSpellSerial()});
+-    if(it!=ElementRates().end() && !bullet->IsFromMissile() && ElementBullet(bullet->GetSpellID())==it->second.element
+-       && CGameWorld::GetInstance().GetGameFrame()-it->second.frame<CONVERT_TIME(20000))
++    auto it=BulletRates().find(bullet);
++    if(it!=BulletRates().end() && ElementBullet(bullet->GetSpellID())==it->second.element)
+         bullet->SetX(bullet->GetX()*it->second.rate/RATE_MAX);
+ }
+ void Resolved(CBullet* bullet)

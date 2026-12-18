@@ -1,0 +1,226 @@
+{
+  "success": true,
+  "rune": 1,
+  "gs_sha256": "00f48baaeb3b70190e32b7ff564358c30fc853c38b23e9e617c1917a3636076b",
+  "owned_roles_only": true,
+  "gui_verified": false,
+  "ws_verified": true,
+  "direct_hp_modification": false,
+  "gm_triggered_effect": false,
+  "caster": 1363,
+  "victim": 1364,
+  "rune_equipment": {
+    "temporary_gm_fixture": true,
+    "ws101_acknowledged": true,
+    "physical_item_mapping_missing": true,
+    "persistence_verified": false
+  },
+  "book": {
+    "rune": 1,
+    "level": 0
+  },
+  "before_caster_attributes": {
+    "2": 2,
+    "3": 2,
+    "4": 0,
+    "5": 1,
+    "6": 11,
+    "7": 16,
+    "8": 7,
+    "9": 9,
+    "10": 0,
+    "11": 1,
+    "12": 4,
+    "13": 6,
+    "14": 0,
+    "15": 0,
+    "16": 385,
+    "17": 1861,
+    "18": 8,
+    "19": 12,
+    "20": 7,
+    "21": 15,
+    "22": 1000,
+    "23": 0,
+    "24": 0,
+    "25": 0,
+    "26": 0,
+    "29": 0,
+    "30": 0,
+    "31": 0,
+    "34": 0,
+    "35": 0,
+    "36": 0,
+    "37": 75,
+    "38": 18,
+    "45": 0,
+    "50": 52,
+    "51": 81,
+    "52": 1140
+  },
+  "before_target_attributes": {
+    "2": 0,
+    "3": 10,
+    "4": 0,
+    "5": 1,
+    "6": 11,
+    "7": 12,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0,
+    "15": 0,
+    "16": 1364,
+    "17": 221,
+    "18": 8,
+    "19": 12,
+    "20": 17,
+    "21": 15,
+    "22": 1000,
+    "23": 0,
+    "24": 0,
+    "25": 0,
+    "26": 0,
+    "29": 0,
+    "30": 0,
+    "31": 0,
+    "34": 0,
+    "35": 0,
+    "36": 0,
+    "37": 75,
+    "38": 18,
+    "45": 0,
+    "50": 289,
+    "51": 312,
+    "52": 1500
+  },
+  "casts": [
+    {
+      "index": 1,
+      "hits": [
+        {
+          "caster": 1363,
+          "spell": 25310,
+          "target": 1364,
+          "delta": -11
+        }
+      ],
+      "states": [
+        {
+          "aura": 25580,
+          "instance": 603979778,
+          "caster": 1363,
+          "duration": 20000
+        },
+        {
+          "aura": 25512,
+          "instance": 620756995,
+          "caster": 1363,
+          "duration": 20000
+        }
+      ],
+      "errors": []
+    },
+    {
+      "index": 2,
+      "hits": [
+        {
+          "caster": 1363,
+          "spell": 25310,
+          "target": 1364,
+          "delta": -14
+        }
+      ],
+      "states": [
+        {
+          "aura": 25580,
+          "instance": 603979780,
+          "caster": 1363,
+          "duration": 20000
+        },
+        {
+          "aura": 25513,
+          "instance": 620756997,
+          "caster": 1363,
+          "duration": 20000
+        }
+      ],
+      "errors": []
+    },
+    {
+      "index": 3,
+      "hits": [
+        {
+          "caster": 1363,
+          "spell": 25310,
+          "target": 1364,
+          "delta": -18
+        }
+      ],
+      "states": [
+        {
+          "aura": 25580,
+          "instance": 603979782,
+          "caster": 1363,
+          "duration": 20000
+        },
+        {
+          "aura": 25514,
+          "instance": 620756999,
+          "caster": 1363,
+          "duration": 20000
+        }
+      ],
+      "errors": []
+    },
+    {
+      "index": 4,
+      "hits": [
+        {
+          "caster": 1363,
+          "spell": 25310,
+          "target": 1364,
+          "delta": -19
+        }
+      ],
+      "states": [],
+      "errors": []
+    }
+  ],
+  "effect_caster_cursor": 499,
+  "effect_target_cursor": 443,
+  "effect_state": {
+    "aura": 25521,
+    "instance": 402653186,
+    "caster": 1363,
+    "duration": 10000
+  },
+  "caster_attribute_changes": [],
+  "target_attribute_changes": [],
+  "burn_ticks": [
+    {
+      "delta": -6,
+      "packet": "770002000018b1635305000054050000faffffff0000"
+    },
+    {
+      "delta": -6,
+      "packet": "770002000018b1635305000054050000faffffff0000"
+    },
+    {
+      "delta": -6,
+      "packet": "770002000018b1635305000054050000faffffff0000"
+    },
+    {
+      "delta": -6,
+      "packet": "770002000018b1635305000054050000faffffff0000"
+    },
+    {
+      "delta": -6,
+      "packet": "770002000018b1635305000054050000faffffff0000"
+    }
+  ],
+  "errors": []
+}

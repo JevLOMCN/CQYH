@@ -1,4 +1,5 @@
-#include "stdafx.h"
+﻿#include "stdafx.h"
+#include "ws_system_mail_text.h"
 #include "mail_mgr.h"
 
 #include <time.h>
@@ -440,8 +441,8 @@ BOOL CMailMgr::SendSystemMail(MS_ROLE_DATA* receiver, const char* subject, const
     mail->byMailType = MAILTYPE_SYSTEM;
     mail->byNew = 1;
     memset(mail->szSenderRoleName, 0, ROLE_NAME_LEN);
-    strxcpy(mail->szMailSubject, subject, MAIL_SUBJECT_LEN);
-    strxcpy(mail->szMailContent, content, MAIL_CONTENT_LEN);
+    strxcpy(mail->szMailSubject, cqyh::system_mail::Subject(subject).c_str(), MAIL_SUBJECT_LEN);
+    strxcpy(mail->szMailContent, cqyh::system_mail::Content(content), MAIL_CONTENT_LEN);
 
     mail->ma.byAttachLocked = 0;
     mail->ma.byAttachType = ATTACHTYPE_NONE;
@@ -492,8 +493,8 @@ BOOL CMailMgr::SendSystemMailWithSimpleAttach(MS_ROLE_DATA* receiver, const char
     mail->byMailType = MAILTYPE_SYSTEM;
     mail->byNew = 1;
     memset(mail->szSenderRoleName, 0, ROLE_NAME_LEN);
-    strxcpy(mail->szMailSubject, subject, MAIL_SUBJECT_LEN);
-    strxcpy(mail->szMailContent, content, MAIL_CONTENT_LEN);
+    strxcpy(mail->szMailSubject, cqyh::system_mail::Subject(subject).c_str(), MAIL_SUBJECT_LEN);
+    strxcpy(mail->szMailContent, cqyh::system_mail::Content(content), MAIL_CONTENT_LEN);
 
     mail->ma.byAttachLocked = 0;
     mail->ma.byAttachType = ATTACHTYPE_SIMPLE;
@@ -546,8 +547,8 @@ BOOL CMailMgr::SendSystemMailWithBufferAttach(MS_ROLE_DATA* receiver, const char
     mail->byMailType = MAILTYPE_SYSTEM;
     mail->byNew = 1;
     memset(mail->szSenderRoleName, 0, ROLE_NAME_LEN);
-    strxcpy(mail->szMailSubject, subject, MAIL_SUBJECT_LEN);
-    strxcpy(mail->szMailContent, content, MAIL_CONTENT_LEN);
+    strxcpy(mail->szMailSubject, cqyh::system_mail::Subject(subject).c_str(), MAIL_SUBJECT_LEN);
+    strxcpy(mail->szMailContent, cqyh::system_mail::Content(content), MAIL_CONTENT_LEN);
 
     mail->ma.byAttachLocked = 0;
     mail->ma.byAttachType = ATTACHTYPE_BUFFER;
@@ -920,4 +921,39 @@ UINT32 CMailMgr::SEED_FINDER::FindSeed()
 
 Exit0:
     return 0;
+}
+
+// Exchange owns the SQL transaction, including these reserved mail records.
+MailInfo* CMailMgr::PrepareExchangeMail(MS_ROLE_DATA* receiver, const char* subject,
+                                      const char* content, INT32 currency, INT32 amount)
+{
+    if (!receiver || amount <= 0 || (currency != 1 && currency != 3)) return nullptr;
+    const auto id = _GetMailID(receiver->byGroup);
+    if (!id) return nullptr;
+    auto* mail = m_MailPool.New(id);
+    if (!mail) return nullptr;
+    memset(mail, 0, sizeof(*mail));
+    mail->dwMailID = id;
+    mail->dwMailTime = CManageServer::GetInstance().GetGameTime();
+    mail->dwReceiverRoleID = receiver->dwRoleID;
+    mail->byMailType = MAILTYPE_SYSTEM;
+    mail->byNew = 1;
+    strxcpy(mail->szMailSubject, subject, MAIL_SUBJECT_LEN);
+    strxcpy(mail->szMailContent, content, MAIL_CONTENT_LEN);
+    mail->ma.byAttachType = ATTACHTYPE_SIMPLE;
+    mail->ma.byAttachLen = sizeof(SimpleAttach);
+    mail->ma.sa.nItemID = currency;
+    mail->ma.sa.nItemCount = amount;
+    ClearNode(mail);
+    return mail;
+}
+void CMailMgr::FinishExchangeMail(MailInfo* mail, BOOL committed)
+{
+    if (!mail) return;
+    auto* role = CRoleDataMgr::GetInstance().FindRole(mail->dwReceiverRoleID);
+    if (!committed || !role) { m_MailPool.Delete(mail); return; }
+    ++role->dwMailCounts;
+    role->lstMails.PushRear(mail);
+    auto* online = COnlineRoleDataMgr::GetInstance().FindOnlineRoleByRoleID(role->dwRoleID);
+    if (online) CMessageHandler::GetInstance().DoClientMailNewCount(online->dwCliSessionID, role->lstMails);
 }

@@ -1,0 +1,16 @@
+{
+  "method_id": 1126,
+  "method": "MonthlyCard_CardItemRender.setData",
+  "gfx_offset": 127649,
+  "method_code_offset": 192,
+  "stock_hex": "d166920d",
+  "candidate_hex": "2c010202",
+  "stock_instruction": "getlocal1; getproperty remainingDays",
+  "candidate_instruction": "pushstring pool[1] (empty); nop; nop",
+  "same_stack_effect": 1,
+  "code_length_unchanged": true,
+  "changed_bytes": 4,
+  "placeholder": "%s",
+  "rendered_active_label": "限时特权",
+  "native_date_and_other_methods_unchanged": true
+}

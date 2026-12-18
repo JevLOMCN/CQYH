@@ -1,0 +1,6 @@
+# Authorised reconstructed defaults only. Actual per-tier values stay in attribute.txt Param3.
+# User explicitly approved these four defaults on 2026-12-13.
+ThunderAttackSpeedDurationMs 5000
+ShadowDeathHealMaxHpRateScale 10000
+LightningAreaRadiusGrids 3
+MindCurseAreaRadiusGrids 3

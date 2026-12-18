@@ -1,0 +1,185 @@
+{
+  "success": false,
+  "skill": 3003,
+  "rune": 0,
+  "owned_roles_only": true,
+  "gui_verified": false,
+  "god_for_outgoing_only": true,
+  "owner": 1302,
+  "observer": 1303,
+  "expected_template": 9290,
+  "normal_book_learning": {
+    "book": 33003,
+    "skill": 3003,
+    "before": 1,
+    "after": 0,
+    "acknowledged_level": 0
+  },
+  "actual_templates": {
+    "268511152": 9290
+  },
+  "first_pet": 268511152,
+  "rune_cost": 1,
+  "movement_attempts": [
+    {
+      "from": [
+        32592,
+        3536
+      ],
+      "requested": [
+        32528,
+        3536
+      ],
+      "actual": [
+        32528,
+        3536
+      ]
+    },
+    {
+      "from": [
+        32528,
+        3536
+      ],
+      "requested": [
+        32464,
+        3536
+      ],
+      "actual": [
+        32496,
+        3536
+      ]
+    },
+    {
+      "from": [
+        32496,
+        3536
+      ],
+      "requested": [
+        32432,
+        3536
+      ],
+      "actual": [
+        32496,
+        3536
+      ]
+    },
+    {
+      "from": [
+        32496,
+        3536
+      ],
+      "requested": [
+        32432,
+        3536
+      ],
+      "actual": [
+        32496,
+        3536
+      ]
+    },
+    {
+      "from": [
+        32496,
+        3536
+      ],
+      "requested": [
+        32496,
+        3600
+      ],
+      "actual": [
+        32496,
+        3600
+      ]
+    },
+    {
+      "from": [
+        32496,
+        3600
+      ],
+      "requested": [
+        32496,
+        3664
+      ],
+      "actual": [
+        32496,
+        3664
+      ]
+    }
+  ],
+  "follow": {
+    "owner_start": [
+      32592,
+      3536
+    ],
+    "owner_end": [
+      32496,
+      3664
+    ],
+    "pet_start": [
+      32560,
+      3568
+    ],
+    "pet_end": [
+      32528,
+      3600
+    ]
+  },
+  "pet_hits": [
+    {
+      "caster": 268511152,
+      "spell": 6045,
+      "target": 268511153,
+      "delta": -21
+    }
+  ],
+  "second_cast": {
+    "before": {
+      "runes": 597,
+      "mp": 989
+    },
+    "events": [
+      [
+        79,
+        "4f00cd030000"
+      ],
+      [
+        96,
+        "60000f0016050000bb0b0100020100"
+      ],
+      [
+        99,
+        "6300bb0b02"
+      ]
+    ],
+    "pets": [
+      268511152
+    ],
+    "actors": {
+      "268511152": [
+        32528,
+        3696
+      ],
+      "268511153": [
+        32496,
+        3728
+      ]
+    },
+    "dead": [
+      268511153
+    ],
+    "errors": [
+      "Game returned error 9473"
+    ],
+    "position": [
+      32496,
+      3664
+    ],
+    "runes": 596,
+    "mp": 973
+  },
+  "error": "Second normal summon did not leave two live native pets; inspect second_cast",
+  "traceback": "Traceback (most recent call last):\n  File \"D:\\1.05\\1.05CQYH\\CQYH\\Server\\Tools\\ClassSkillAudit\\Taoist\\probe_saved_summon.py\", line 53, in main\n    assert len(pets())==2,'Second normal summon did not leave two live native pets; inspect second_cast'\n           ^^^^^^^^^^^^^^\nAssertionError: Second normal summon did not leave two live native pets; inspect second_cast\n",
+  "errors": [
+    "Game returned error 9473"
+  ]
+}

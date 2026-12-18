@@ -75,7 +75,13 @@ BOOL CMessageHandler::DoClientGuildQueryName(UINT32 dwClientSessionID, CMsGuild*
         pMsg->bySabacState = 1;
 
     dwNewCRC = crc32(0, (const Bytef*)pMsg, sizeof(M2C_QUERY_GUILD_NAME_ACK));
-    if (dwNewCRC != dwCRC)
+    if (dwClientSessionID == 0)
+    {
+        // Explicit group refresh after a change of ownership.
+        nRetCode = _BroadcastGroupClient(poMSGuild->GetSvrGroup(), (PACKET_BUFFER*)pMsg, sizeof(M2C_QUERY_GUILD_NAME_ACK));
+        LOG_PROCESS_ERROR(nRetCode);
+    }
+    else if (dwNewCRC != dwCRC)
     {
         nRetCode = _SendClient(dwClientSessionID, (PACKET_BUFFER*)pMsg, sizeof(M2C_QUERY_GUILD_NAME_ACK));
         LOG_PROCESS_ERROR(nRetCode);
@@ -118,12 +124,16 @@ BOOL CMessageHandler::DoClientViewGuildListAck(UINT32 dwClientSessionID, UINT8 b
     CMsGuild* pMsGuild = NULL;
     MS_ROLE_DATA* pRoleData = NULL;
     M2C_VIEW_GUILD_LIST_ACK* pMsg = NULL;
+    const bool includeTotal = (byViewType & GUILD_VIEW_INCLUDE_TOTAL) != 0;
+    byViewType &= ~GUILD_VIEW_INCLUDE_TOTAL;
 
-    LOG_PROCESS_ERROR(sizeof(M2C_VIEW_GUILD_LIST_ACK) + MAX_VIEW_GUILD_LIST_COUNT * sizeof(GUILD_VIEW_SUMMARY) < MAX_MESSAGE_SIZE);
+    LOG_PROCESS_ERROR(byViewType <= GUILD_VIEW_DOWN);
+    LOG_PROCESS_ERROR(sizeof(M2C_VIEW_GUILD_LIST_ACK) + MAX_VIEW_GUILD_LIST_COUNT * sizeof(GUILD_VIEW_SUMMARY) + sizeof(UINT32) < MAX_MESSAGE_SIZE);
 
     pMsg = (M2C_VIEW_GUILD_LIST_ACK*)m_pPacketAllocator->Alloc(MAX_MESSAGE_SIZE);
     LOG_PROCESS_ERROR(pMsg);
 
+    memset(pMsg, 0, MAX_MESSAGE_SIZE);
     pMsg->wMsg = m2c_view_guild_list_ack;
     pMsg->byCount = 0;
 
@@ -134,7 +144,7 @@ BOOL CMessageHandler::DoClientViewGuildListAck(UINT32 dwClientSessionID, UINT8 b
 
         if (GUILD_VIEW_UP == byViewType)
             pMsGuild = CMsGuildMgr::GetInstance().GetPrevGuildOnLvlRank(pMsGuild);
-        else if (GUILD_VIEW_DOWN == byViewType)
+        else
             pMsGuild = CMsGuildMgr::GetInstance().GetNextGuildOnLvlRank(pMsGuild);
     }
     else
@@ -150,6 +160,8 @@ BOOL CMessageHandler::DoClientViewGuildListAck(UINT32 dwClientSessionID, UINT8 b
             pMsg->info[pMsg->byCount].byGuildLevel = pMsGuild->GetLevel();
             pMsg->info[pMsg->byCount].byCurrentMemberCount = (UINT8)pMsGuild->GetMemberNum();
             pMsg->info[pMsg->byCount].dwCreateTime = pMsGuild->GetCreateTime();
+            const UINT32 now = CManageServer::GetInstance().GetGameTime();
+            pMsg->info[pMsg->byCount].dwProtectionTime = pMsGuild->GetProtectionTime() > now ? pMsGuild->GetProtectionTime() - now : 0;
             strxcpy(pMsg->info[pMsg->byCount].szGuildName, pMsGuild->GetName(), GUILD_NAME_LEN);
             strxcpy(pMsg->info[pMsg->byCount].szCreaterName, pMsGuild->GetCreaterName(), ROLE_NAME_LEN);
             strxcpy(pMsg->info[pMsg->byCount].szAnnounce, pMsGuild->GetAnnounce(), GUILD_ANNOUNCE_LEN);
@@ -183,12 +195,22 @@ BOOL CMessageHandler::DoClientViewGuildListAck(UINT32 dwClientSessionID, UINT8 b
         }
         if (GUILD_VIEW_UP == byViewType)
             pMsGuild = CMsGuildMgr::GetInstance().GetPrevGuildOnLvlRank(pMsGuild);
-        else if (GUILD_VIEW_DOWN == byViewType)
+        else
             pMsGuild = CMsGuildMgr::GetInstance().GetNextGuildOnLvlRank(pMsGuild);
     }
     pMsg->byViewType = byViewType;
-
     pMsg->wSize = sizeof(M2C_VIEW_GUILD_LIST_ACK) + sizeof(GUILD_VIEW_SUMMARY) * pMsg->byCount;
+    if (includeTotal)
+    {
+        auto& guilds = CMsGuildMgr::GetInstance();
+        UINT32 total = 0;
+        for (auto* guild = guilds.GetFirstGuildOnLvlRank(); guild; guild = guilds.GetNextGuildOnLvlRank(guild))
+            if (guild->GetSvrGroup() == byGroup)
+                ++total;
+        pMsg->byViewType |= GUILD_VIEW_INCLUDE_TOTAL;
+        memcpy(reinterpret_cast<char*>(pMsg) + pMsg->wSize, &total, sizeof(total));
+        pMsg->wSize += sizeof(total);
+    }
 
     nRetCode = _SendClient(dwClientSessionID, (PACKET_BUFFER*)pMsg, pMsg->wSize);
     LOG_PROCESS_ERROR(nRetCode);
@@ -227,6 +249,7 @@ BOOL CMessageHandler::DoClientFindGuildAck(UINT32 dwClientSessionID, UINT8 byGro
     M2C_FIND_GUILD_ACK* pMsg = (M2C_FIND_GUILD_ACK*)m_pPacketAllocator->Alloc(sizeof(M2C_FIND_GUILD_ACK));
     LOG_PROCESS_ERROR(pMsg);
 
+    memset(pMsg, 0, sizeof(*pMsg));
     pMsg->wMsg = m2c_find_guild_ack;
     pMsg->data.dwGuildID = pMsGuild->GetID();
     pMsg->data.byGuildLevel = pMsGuild->GetLevel();
@@ -1883,12 +1906,43 @@ BOOL CMessageHandler::DoClientOccupySabac(UINT32 dwCliSessionID, INT32 nServerGr
     pMsg = (M2C_OCCUPY_SABAC*)m_pPacketAllocator->Alloc(sizeof(M2C_OCCUPY_SABAC));
     LOG_PROCESS_ERROR(pMsg);
 
+    // Populate the guild name cache before the head-name event is evaluated.
+    if(dwCliSessionID && dwNewGuildID) {
+        auto* holder=CMsGuildMgr::GetInstance().FindGuildByID(dwNewGuildID);
+        if(holder && (nServerGroup==-1 || holder->GetSvrGroup()==nServerGroup))
+            DoClientGuildQueryName(dwCliSessionID,holder,0);
+    }
     pMsg->wMsg = m2c_occupy_sabac;
     pMsg->dwOldGuildID = dwOldGuildID;
     pMsg->dwNewGuildID = dwNewGuildID;
 
     if (dwCliSessionID == 0)
     {
+        // Only live group events, never replay a capture on individual login.
+        if (dwOldGuildID && dwOldGuildID != dwNewGuildID)
+        {
+            auto* previous = CMsGuildMgr::GetInstance().FindGuildByID(dwOldGuildID);
+            if (previous && previous->GetSvrGroup() == nServerGroup)
+                DoClientGuildQueryName(0, previous, 0);
+        }
+        if (dwNewGuildID)
+        {
+            auto* holder = CMsGuildMgr::GetInstance().FindGuildByID(dwNewGuildID);
+            if (holder && holder->IsOccupiedSabac() && holder->GetSvrGroup() == nServerGroup)
+            {
+                DoClientGuildQueryName(0, holder, 0);
+                auto* leader = CRoleDataMgr::GetInstance().FindRole(holder->GetLeaderID());
+                const bool finalResult = dwOldGuildID == dwNewGuildID;
+                const char* fmt = finalResult
+                    ? reinterpret_cast<const char*>(u8"【沙巴克】攻城战结束，%s 占领沙巴克！城主 %s")
+                    : reinterpret_cast<const char*>(u8"【沙巴克】%s 夺下皇宫！会长 %s");
+                char announcement[MAX_CHAT_MESSAGE_LEN] = {};
+                const int length = snprintf(announcement, sizeof(announcement), fmt,
+                    holder->GetName(), leader ? leader->szRoleName : "-");
+                if (length > 0 && length < (int)sizeof(announcement))
+                    DoClientChatMessage("", CHAT_SYSTEM_ID, cctGroup, cltLighting, announcement, nServerGroup, FALSE);
+            }
+        }
         nRetCode = _BroadcastGroupClient(nServerGroup, (PACKET_BUFFER*)pMsg, sizeof(M2C_OCCUPY_SABAC));
         LOG_PROCESS_ERROR(nRetCode);
     }
@@ -2094,6 +2148,9 @@ void CMessageHandler::OnClientFindGuild(PACKET_BUFFER* pPacketBuffer, UINT32 dwS
 Exit0:
     if (nResult == errUnknownError)
         KICK_USER(pstOnlineRole->dwCliSessionID, ktLogged);
+    else if (nResult == errGuildNotFind)
+        DoClientChatMessageToTarget(pstOnlineRole->dwCliSessionID, "", 0, pstOnlineRole->pRoleData->dwRoleID, cltTvShow,
+            reinterpret_cast<const char*>(u8"未找到该行会，请核对行会名称或ID。"), pstOnlineRole->pRoleData->byGroup);
     else
         CMessageHandler::GetInstance().DoErrorNotify(pstOnlineRole->dwCliSessionID, nResult, 0, 0);
     return;
@@ -2127,12 +2184,41 @@ void CMessageHandler::OnClientApplyToJoinGuild(PACKET_BUFFER* pPacketBuffer, UIN
     nResult = pMsGuild->RoleDeliverApplication(*pstOnlineRole);
     PROCESS_ERROR(nResult == errSuccess);
 
+    DoClientChatMessageToTarget(pstOnlineRole->dwCliSessionID, "", 0,
+        pstOnlineRole->pRoleData->dwRoleID, cltTvShow,
+        reinterpret_cast<const char*>(u8"入会申请已发送，请等待会长审核。"),
+        pstOnlineRole->pRoleData->byGroup);
+    if (auto* leader = COnlineRoleDataMgr::GetInstance().FindOnlineRoleByRoleID(pMsGuild->GetLeaderID()))
+    {
+        char notice[256]{};
+        snprintf(notice, sizeof(notice), reinterpret_cast<const char*>(u8"%s申请加入行会，请在待定成员中审核。"),
+            pstOnlineRole->pRoleData->szRoleName);
+        DoClientChatMessageToTarget(leader->dwCliSessionID, "", 0, pMsGuild->GetLeaderID(),
+            cltTvShow, notice, pstOnlineRole->pRoleData->byGroup);
+    }
     return;
 Exit0:
     if (nResult == errUnknownError)
         KICK_USER(pstOnlineRole->dwCliSessionID, ktLogged);
     else
-        CMessageHandler::GetInstance().DoErrorNotify(pstOnlineRole->dwCliSessionID, nResult, 0, 0);
+    {
+        const char8_t* notice = nullptr;
+        switch (nResult)
+        {
+        case errGuildAlreadyApply: notice = u8"已向该行会申请，请等待审核。"; break;
+        case errGuildAlreadyJoin: notice = u8"你已加入行会，请先退出当前行会。"; break;
+        case errGuildNotFind: notice = u8"未找到该行会，请刷新列表后重试。"; break;
+        case errGuildJoinCD: notice = u8"退出行会后的等待时间尚未结束。"; break;
+        case errGuildJoinGuildLevelLimit: notice = u8"角色等级不足，暂时无法申请加入行会。"; break;
+        case errGuildAppFull: notice = u8"待审核的入会申请已达上限。"; break;
+        }
+        if (notice)
+            DoClientChatMessageToTarget(pstOnlineRole->dwCliSessionID, "", 0,
+                pstOnlineRole->pRoleData->dwRoleID, cltTvShow,
+                reinterpret_cast<const char*>(notice), pstOnlineRole->pRoleData->byGroup);
+        else
+            CMessageHandler::GetInstance().DoErrorNotify(pstOnlineRole->dwCliSessionID, nResult, 0, 0);
+    }
     return;
 }
 
@@ -2295,6 +2381,12 @@ void CMessageHandler::OnClientDisbandGuild(PACKET_BUFFER* pPacketBuffer, UINT32 
 
     return;
 Exit0:
+    if(nResult==errSabacOccupied||nResult==errGuildCannotDisbandInWar) {
+        const auto* text=nResult==errSabacOccupied
+            ? reinterpret_cast<const char*>(u8"当前行会占领沙巴克，不能解散行会。")
+            : reinterpret_cast<const char*>(u8"当前行会正处于行会战中，不能解散行会。");
+        DoClientChatMessageToTarget(pstOnlineRole->dwCliSessionID,"",0,pstOnlineRole->pRoleData->dwRoleID,cltTvShow,text,pstOnlineRole->pRoleData->byGroup);
+    }
     if (nResult == errUnknownError)
         KICK_USER(pstOnlineRole->dwCliSessionID, ktLogged);
     else
@@ -2937,6 +3029,9 @@ void CMessageHandler::OnClientGuildDeclareWar(PACKET_BUFFER* pPacketBuffer, UINT
     LOG_PROCESS_ERROR_RET_CODE(!poIntruder->IsAlliance(poDefender->GetID()), errGuildAllianceCannotBeDeclared);
     LOG_PROCESS_ERROR_RET_CODE(!poDefender->IsAlliance(poIntruder->GetID()), errGuildAllianceCannotBeDeclared);
 
+    // The WS declaration panel only permits an established enemy relation.
+    PROCESS_ERROR_RET_CODE(poIntruder->IsEnemy(poDefender->GetID()) && poDefender->IsEnemy(poIntruder->GetID()), errGuildDeclearWarMustEnemy);
+
     pTemplate = GetGuildBuildingData(GUILD_B_MAIN, poDefender->GetLevel());
     LOG_PROCESS_ERROR(pTemplate);
     LOG_PROCESS_ERROR_RET_CODE(poIntruder->GetMoney() >= pTemplate->nParam1, errGuildSubMoneyFailed);
@@ -3033,6 +3128,12 @@ Exit0:
 
 void CMessageHandler::OnClientGuildActivity(PACKET_BUFFER* pPacketBuffer, UINT32 dwSize, MS_ONLINE_ROLE_DATA* pstOnlineRole)
 {
+    if (dwSize < sizeof(C2M_GUILD_ACTIVITY)) return;
+    OpenGuildActivity(((C2M_GUILD_ACTIVITY*)pPacketBuffer)->nActivityID, pstOnlineRole, false, 0);
+}
+
+void CMessageHandler::OpenGuildActivity(INT32 type, MS_ONLINE_ROLE_DATA* pstOnlineRole, bool tide, int quotedLevel)
+{
     INT32       nRetCode = 0;
     INT32       nResult = errUnknownError;
     INT64       llEndTime = 0;
@@ -3041,7 +3142,11 @@ void CMessageHandler::OnClientGuildActivity(PACKET_BUFFER* pPacketBuffer, UINT32
     MS_G_B_DATA* pBuilding = NULL;
     const GUILD_ACTIVITY_DATA* pData = NULL;
     INT32       nActivityBeginTime = NULL;
-    C2M_GUILD_ACTIVITY* pMsg = (C2M_GUILD_ACTIVITY*)pPacketBuffer;
+    GUILD_ACTIVITY_DATA cost{};
+    const INT64 now = CManageServer::GetInstance().GetGameTime();
+    const INT32 day = INT32((now + get_time_zone()) / ONE_DAY_SECOND);
+    const INT32 week = (day + 3) / 7;
+    INT32 used = 0;
     CLuaScript* poScript = NULL;
 
     UINT32      dwCurrentDayTime = CManageServer::GetInstance().GetGameTime() + get_time_zone();
@@ -3061,9 +3166,47 @@ void CMessageHandler::OnClientGuildActivity(PACKET_BUFFER* pPacketBuffer, UINT32
     LOG_PROCESS_ERROR_RET_CODE(GUILD_POSITION_NONE < poMember->GetPosition() && poMember->GetPosition() < GUILD_POSITION_TOTAL, errGuildPositionError);
     LOG_PROCESS_ERROR_RET_CODE(g_GuildConfig.nInitGuildPositionRight[poMember->GetPosition()] & G_POS_RIGHT_ACTIVITY, errGuildNoRight);
 
-    pData = CDataManager<GUILD_ACTIVITY_DATA>::GetInstance().GetData(GUILD_ACTIVITY_ID(pMsg->nActivityID, poGuild->GetLevel()));
+    pData = CDataManager<GUILD_ACTIVITY_DATA>::GetInstance().GetData(GUILD_ACTIVITY_ID(type, poGuild->GetLevel()));
     LOG_PROCESS_ERROR_RET_CODE(pData, errGuildActivityConfigError);
 
+    if(type==2){
+        LOG_PROCESS_ERROR_RET_CODE(poMember->GetPosition()==GUILD_POSITION_LEADER || poMember->GetPosition()==GUILD_POSITION_SUBLEADER,errGuildNoRight);
+        LOG_PROCESS_ERROR_RET_CODE(pstOnlineRole->pRoleData->byLevel>=20 && now>=dwCurrentDayTime+43200 && now<dwCurrentDayTime+82800,errGuildActivityConfigError);
+        LOG_PROCESS_ERROR_RET_CODE(poGuild->GetVariable(232)!=week && poGuild->GetVariable(108)<=now,errGuildAcAlreadyOpen);
+        int lv=poGuild->GetLevel()>5?5:poGuild->GetLevel();
+        if(quotedLevel){
+            LOG_PROCESS_ERROR_RET_CODE(quotedLevel>=1 && quotedLevel<=lv,errGuildActivityConfigError);
+            lv=quotedLevel;
+        }
+        cost=*pData;
+        cost.nConsumeMoney=(lv+2)*40000*(tide?3:1);
+        cost.nConsumeHerb=cost.nConsumeSilver=(lv+1)*10000*(tide?3:1);
+        cost.nConsumeWood=cost.nConsumeCrystal=cost.nConsumeHerb*2;
+        pData=&cost;
+    }
+    if (type == 3 || type == 4)
+    {
+        LOG_PROCESS_ERROR_RET_CODE(pstOnlineRole->pRoleData->byLevel >= 20, errGuildNoRight);
+        LOG_PROCESS_ERROR_RET_CODE(!quotedLevel || quotedLevel == poGuild->GetLevel(), errGuildActivityConfigError);
+        LOG_PROCESS_ERROR_RET_CODE(poGuild->GetVariable(pData->nGuildVariableIndex) <= now, errGuildAcAlreadyOpen);
+    }
+    if (type == 3)
+    {
+        LOG_PROCESS_ERROR_RET_CODE(poMember->GetPosition() == GUILD_POSITION_LEADER || poMember->GetPosition() == GUILD_POSITION_SUBLEADER, errGuildNoRight);
+        LOG_PROCESS_ERROR_RET_CODE(now >= dwCurrentDayTime + 43200 && now < dwCurrentDayTime + 82800, errGuildActivityConfigError);
+        used = poGuild->GetVariable(230) == week ? poGuild->GetVariable(129) : 0;
+        LOG_PROCESS_ERROR_RET_CODE(used >= 0 && used < 3, errGuildAcAlreadyOpen);
+        if (tide)
+        {
+            cost = *pData;
+            cost.nConsumeMoney *= 3;
+            cost.nConsumeWood *= 3;
+            cost.nConsumeHerb *= 3;
+            cost.nConsumeCrystal *= 3;
+            cost.nConsumeSilver *= 3;
+            pData = &cost;
+        }
+    }
     if (pData->nBaseBuildingType > GUILD_B_NONE)
     {
         LOG_PROCESS_ERROR_RET_CODE(pData->nBaseBuildingType > GUILD_B_NONE && pData->nBaseBuildingType < GUILD_B_FUNATIONAL_NUM, errGuildConfigError);
@@ -3090,27 +3233,40 @@ void CMessageHandler::OnClientGuildActivity(PACKET_BUFFER* pPacketBuffer, UINT32
 
     llEndTime = CManageServer::GetInstance().GetGameTime() + pData->nLastTime;
 
+    if (type == 3)
+    {
+        poGuild->SetVariable(230, week);
+        poGuild->SetVariable(129, used + 1);
+        poGuild->SetVariable(231, tide ? 2 : 1);
+        poGuild->SetVariable(115, INT32(now));
+    }
+    if(type==2){
+        int rank=quotedLevel?quotedLevel:(poGuild->GetLevel()>5?5:poGuild->GetLevel());
+        poGuild->SetVariable(232,week);
+        poGuild->SetVariable(233,rank+(tide?5:0));
+    }
+    if (type == 4) poGuild->SetVariable(114, INT32(now));
     poGuild->SetVariable(pData->nGuildVariableIndex, llEndTime);
     CServerVar::GetInstance().SetVariable(poGuild->GetSvrGroup(), poGuild->GetID(), 1);
 
-    nRetCode = poGuild->AddGuildChestEvent(GUILD_CHEST_ACTIVITY, pstOnlineRole->pRoleData->dwRoleID, pMsg->nActivityID, GUILD_ATTR_MONEY, pData->nConsumeMoney);
+    nRetCode = poGuild->AddGuildChestEvent(GUILD_CHEST_ACTIVITY, pstOnlineRole->pRoleData->dwRoleID, type, GUILD_ATTR_MONEY, pData->nConsumeMoney);
     LOG_PROCESS_ERROR_RET_CODE(nRetCode, errGuildAddChestEventFailed);
 
-    nRetCode = poGuild->AddGuildChestEvent(GUILD_CHEST_ACTIVITY, pstOnlineRole->pRoleData->dwRoleID, pMsg->nActivityID, GUILD_ATTR_HERB, pData->nConsumeHerb);
+    nRetCode = poGuild->AddGuildChestEvent(GUILD_CHEST_ACTIVITY, pstOnlineRole->pRoleData->dwRoleID, type, GUILD_ATTR_HERB, pData->nConsumeHerb);
     LOG_PROCESS_ERROR_RET_CODE(nRetCode, errGuildAddChestEventFailed);
 
-    nRetCode = poGuild->AddGuildChestEvent(GUILD_CHEST_ACTIVITY, pstOnlineRole->pRoleData->dwRoleID, pMsg->nActivityID, GUILD_ATTR_WOOD, pData->nConsumeWood);
+    nRetCode = poGuild->AddGuildChestEvent(GUILD_CHEST_ACTIVITY, pstOnlineRole->pRoleData->dwRoleID, type, GUILD_ATTR_WOOD, pData->nConsumeWood);
     LOG_PROCESS_ERROR_RET_CODE(nRetCode, errGuildAddChestEventFailed);
 
-    nRetCode = poGuild->AddGuildChestEvent(GUILD_CHEST_ACTIVITY, pstOnlineRole->pRoleData->dwRoleID, pMsg->nActivityID, GUILD_ATTR_CRYSTAL, pData->nConsumeCrystal);
+    nRetCode = poGuild->AddGuildChestEvent(GUILD_CHEST_ACTIVITY, pstOnlineRole->pRoleData->dwRoleID, type, GUILD_ATTR_CRYSTAL, pData->nConsumeCrystal);
     LOG_PROCESS_ERROR_RET_CODE(nRetCode, errGuildAddChestEventFailed);
 
-    nRetCode = poGuild->AddGuildChestEvent(GUILD_CHEST_ACTIVITY, pstOnlineRole->pRoleData->dwRoleID, pMsg->nActivityID, GUILD_ATTR_SILVER, pData->nConsumeSilver);
+    nRetCode = poGuild->AddGuildChestEvent(GUILD_CHEST_ACTIVITY, pstOnlineRole->pRoleData->dwRoleID, type, GUILD_ATTR_SILVER, pData->nConsumeSilver);
     LOG_PROCESS_ERROR_RET_CODE(nRetCode, errGuildAddChestEventFailed);
 
     { // Call script to send lighting, tvshow, etc.
         char        szScriptFuncName[64] = { 0 };
-        snprintf(szScriptFuncName, 64, "OpenActivity_%d", pMsg->nActivityID);
+        snprintf(szScriptFuncName, 64, "OpenActivity_%d", type);
 
         poScript = CScriptMgr::GetInstance().FindScript(GUILD_ACTIVITY_SCRIPT_NAME);
         LOG_PROCESS_ERROR(poScript);

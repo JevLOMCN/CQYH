@@ -1,0 +1,92 @@
+{
+  "success": true,
+  "skill": 3104,
+  "owned_roles_only": true,
+  "gui_verified": false,
+  "formula": "flat_X1 * remain / duration (reconstruction)",
+  "forced_kill_used_for_evidence": false,
+  "role": 1649,
+  "fresh": {
+    "target": 268511140,
+    "witness": 268511141,
+    "poison_states": [
+      {
+        "aura": 30041,
+        "instance": 134217728,
+        "caster": 1649,
+        "duration": 64000
+      }
+    ],
+    "poison_after_wait": [
+      {
+        "aura": 30041,
+        "instance": 134217728,
+        "caster": 1649,
+        "duration": 64000
+      }
+    ],
+    "wait_poison_s": 0.0,
+    "dead": true,
+    "explosion_hits": [
+      {
+        "caster": 1649,
+        "spell": 31040,
+        "target": 268511141,
+        "delta": -20
+      }
+    ],
+    "event_cooldown": [
+      {
+        "aura": 31040,
+        "instance": 2,
+        "caster": 1649,
+        "duration": 20000
+      }
+    ],
+    "damage": 20
+  },
+  "aged": {
+    "target": 268511151,
+    "witness": 268511152,
+    "poison_states": [
+      {
+        "aura": 30041,
+        "instance": 134217728,
+        "caster": 1649,
+        "duration": 51000
+      }
+    ],
+    "poison_after_wait": [
+      {
+        "aura": 30041,
+        "instance": 134217728,
+        "caster": 1649,
+        "duration": 51000
+      }
+    ],
+    "wait_poison_s": 10.0,
+    "dead": true,
+    "explosion_hits": [
+      {
+        "caster": 1649,
+        "spell": 31040,
+        "target": 268511152,
+        "delta": -17
+      }
+    ],
+    "event_cooldown": [
+      {
+        "aura": 31040,
+        "instance": 3,
+        "caster": 1649,
+        "duration": 20000
+      }
+    ],
+    "damage": 17
+  },
+  "compare": {
+    "fresh_damage": 20,
+    "aged_damage": 17,
+    "aged_lower": true
+  }
+}

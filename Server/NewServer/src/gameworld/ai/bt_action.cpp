@@ -25,6 +25,7 @@
 #include "scene_def.h"
 #include "sabac_mgr.h"
 #include "pet_data.h"
+#include "world_boss_policy.h"
 
 #ifdef _ROBOT
 #include "robot_message_handler.h"
@@ -257,6 +258,7 @@ BOOL _CastSpell(CCharacter* poCaster, INT32 nSpellID, CCharacter* poTarget, INT6
 	INT32 nRetCode = 0;
 
 	nRetCode = poCaster->CastSpell(nSpellID, poTarget, llTargetX, llTargetY, llTargetZ);
+    if (nSpellID == 5800) INF("Tower spell 5800 result=%d", nRetCode);
 
 #if defined(_DEBUG) & !defined(_FINAL)
 	if (g_GWConfig.DebugOption.debugai)
@@ -655,11 +657,33 @@ INT32 bfMagePetCastSpellToTarget(BTCustomCtx* pCtx, INT32 nParam[])
     LOG_PROCESS_ERROR(pCtx->poChar->GetAIProcessor());
 
     nSpellID = pCtx->poChar->GetAIProcessor()->GetVariable(PET_AIV_MAGE_PET_SPELL_ID);
+    // Mage conversion switches AI processors asynchronously; the new
+    // processor can reach combat without its inherited attack initialized.
+    // Recover only an authored attack from this pet's original NPC AI.
+    if(nSpellID==0 && pCtx->poChar->GetObjType()==otNpc)
+    {
+        CNpc* pet=static_cast<CNpc*>(pCtx->poChar);
+        const PET_DATA* petData=GetPetData(pet->GetPetType(),pet->GetPetInitLevel());
+        const NEW_AI_DATA* original=CDataManager<NEW_AI_DATA>::GetInstance().GetData(pet->GetOriginalAiID());
+        if(petData && pet->GetPetType()==3 && original && original->nSpellID[nastNormalSpell1]>0)
+        {
+            nSpellID=original->nSpellID[nastNormalSpell1];
+            CAIProcessor* ai=pet->GetAIProcessor();
+            ai->SetVariable(PET_AIV_MAGE_PET_SPELL_ID,nSpellID);
+            ai->SetVariable(PET_AI_MAGE_CHASE_THRESHOLD,CONVERT_LENGTH(original->nChaseThreshold));
+            ai->SetVariable(PET_AI_MAGE_PREFER_DISTANCE,CONVERT_LENGTH(original->nPreferDistance));
+            INF("Restored inherited Mage pet attack: npc=%d original_ai=%d spell=%d",pet->GetNpcData()->nTemplateID,pet->GetOriginalAiID(),nSpellID);
+        }
+    }
     if (nSpellID == 0 && pCtx->poChar->GetObjType() == otNpc)
     {
         LOG_PROCESS_ERROR(((CNpc*)pCtx->poChar)->GetNpcData());
-        CRI("mage pet cast spell, spell is 0. npctype[%d], pet type[%d]", 
-            ((CNpc*)pCtx->poChar)->GetNpcData()->nTemplateID, ((CNpc*)pCtx->poChar)->GetPetType());
+        CNpc* npc=static_cast<CNpc*>(pCtx->poChar);
+        const PET_DATA* data=GetPetData(npc->GetPetType(),npc->GetPetInitLevel());
+        const NEW_AI_DATA* original=CDataManager<NEW_AI_DATA>::GetInstance().GetData(npc->GetOriginalAiID());
+        CRI("mage pet missing inherited attack: npc=%d pet=%d init=%d born=%d original_ai=%d original_spell=%d",
+            npc->GetNpcData()->nTemplateID,npc->GetPetType(),npc->GetPetInitLevel(),data?data->nBornType:-1,
+            npc->GetOriginalAiID(),original?original->nSpellID[nastNormalSpell1]:-1);
     }
     LOG_PROCESS_ERROR(nSpellID != 0);
 
@@ -1215,7 +1239,7 @@ INT32 bfPetChase(BTCustomCtx* pCtx, INT32 nParam[])
     if (pData->nBornType == petBornByMage)
     {
         nChaseThreshold = pCtx->poChar->GetAIProcessor()->GetVariable(PET_AI_MAGE_CHASE_THRESHOLD);
-        nPreferDistance = nChaseThreshold = pCtx->poChar->GetAIProcessor()->GetVariable(PET_AI_MAGE_PREFER_DISTANCE);
+        nPreferDistance = pCtx->poChar->GetAIProcessor()->GetVariable(PET_AI_MAGE_PREFER_DISTANCE);
     }
 
     nRetCode = pCtx->poChar->GetAIProcessor()->Chase(nPreferDistance, nChaseThreshold, nChaseDelayFrame);
@@ -1456,6 +1480,11 @@ Exit0:
 INT32 bfCheckCDTimer(BTCustomCtx* pCtx, INT32 nParam[])
 {
 	INT32 nRetCode = 0;
+
+    // Only the generic lifespan branch is suppressed. Combat/phase timers,
+    // actual lethal damage, explicit scene closure and summon cleanup remain.
+    if (nParam[0] == COOLDOWN_AI && nParam[1] == nastLiveTimer
+        && cqyh::world_boss::Persistent(pCtx->poChar)) return brvFail;
 
 	nRetCode = pCtx->poChar->GetCoolDown().CheckReady(MakeCoolDownID(nParam[0], nParam[1]));
 	if (nRetCode)
@@ -6159,6 +6188,155 @@ Exit0:
 	return brvError;
 }
 
+
+#include "team.h"
+#include "arena_def.h"
+
+static INT32 bfCheckDistanceCM(BTCustomCtx* ctx, INT32 p[])
+{
+    if (!ctx->poChar || p[3]<0) return brvFail;
+    INT32 x=p[1], y=p[2], z=0;
+    ConvertCoordO2N(x,y,z);
+    const INT64 range=INT64(p[3])*POINT_PER_CM;
+    return _CheckOperator(p[0],g_GetDistance2D(ctx->poChar->GetX(),ctx->poChar->GetY(),
+        INT64(x)*POINT_PER_CM,INT64(y)*POINT_PER_CM),range*range);
+}
+static INT32 bfCheckDate(BTCustomCtx*, INT32 p[])
+{
+    const auto& t=CGameWorld::GetInstance().GetLocalTime();
+    const INT64 date=(1900+t.tm_year)*10000+(t.tm_mon+1)*100+t.tm_mday;
+    return _CheckOperator(p[0],date*1000000+t.tm_hour*10000+t.tm_min*100+t.tm_sec,INT64(p[1])*1000000+p[2]);
+}
+static INT32 bfCheckGuildWarCharacter(BTCustomCtx* ctx,INT32 p[])
+{
+    auto* role=CGameWorld::GetInstance().FindValidRole(ctx->dwRoleID);
+    auto* scene=ctx->poChar?ctx->poChar->GetScene():ctx->poScene;
+    UINT32 id=role?role->GetGuildID():(scene && scene->GetSceneData()->nType==estGuild?scene->GetSceneID():0);
+    auto* guild=id?CGuildMgr::GetInstance().FindGuild(id):nullptr;
+    return guild && (guild->GetWarCharacter() & p[0]) ? brvSuccess:brvFail;
+}
+static INT32 bfRoleIsTeamLeader(BTCustomCtx* ctx,INT32 p[])
+{
+    auto& world=CGameWorld::GetInstance();
+    auto* r=world.FindValidRole(ctx->dwRoleID);
+    if (!r) return brvFail;
+    auto* team=r->GetTeamID()?world.FindTeam(r->GetTeamID()):nullptr;
+    return team && team->GetLeaderID()==r->GetObjID()?brvSuccess:brvFail;
+}
+static INT32 bfRoleTeamTeleport(BTCustomCtx* ctx,INT32 p[])
+{
+    auto& world=CGameWorld::GetInstance();
+    auto* r=world.FindValidRole(ctx->dwRoleID);
+    if (!r) return brvFail;
+    if (bfRoleIsTeamLeader(ctx,p)!=brvSuccess || !r->GetScene()) return brvFail;
+    auto* team=world.FindTeam(r->GetTeamID());
+    std::vector<UINT32> ids;
+    for (int i=0;i<team->GetMaxMemberCount();++i) {
+        UINT32 id=team->GetMemberTable(i).dwRoleID;
+        auto* other=id?world.FindValidRole(id):nullptr;
+        if (other && other!=r && other->GetTeamID()==r->GetTeamID() && other->GetScene()==r->GetScene())
+            ids.push_back(id);
+    }
+    for (auto id:ids) {
+        BTCustomCtx copy=*ctx;
+        copy.dwRoleID=id;
+        if (bfRoleTeleport(&copy,p)!=brvSuccess) return brvFail;
+    }
+    return bfRoleTeleport(ctx,p);
+}
+static INT32 bfRoleCheckTitle(BTCustomCtx* ctx,INT32 p[])
+{
+    auto& world=CGameWorld::GetInstance();
+    auto* r=world.FindValidRole(ctx->dwRoleID);
+    if (!r) return brvFail;
+    return p[0]>0 && p[0]<256 && r->GetTitle().IsTitleExist(UINT8(p[0]))?brvSuccess:brvFail;
+}
+static INT32 bfRoleAddTitle(BTCustomCtx* ctx,INT32 p[])
+{
+    auto& world=CGameWorld::GetInstance();
+    auto* r=world.FindValidRole(ctx->dwRoleID);
+    if (!r) return brvFail;
+    return p[0]>0 && p[0]<256 && r->GetTitle().AddTitle(UINT8(p[0]))?brvSuccess:brvFail;
+}
+static INT32 bfRoleAddActivityPts(BTCustomCtx* ctx,INT32 p[])
+{
+    auto& world=CGameWorld::GetInstance();
+    auto* r=world.FindValidRole(ctx->dwRoleID);
+    if (!r) return brvFail;
+    if (p[0]<=0) return brvFail;
+    r->AddActivity(p[0]);
+    return brvSuccess;
+}
+static INT32 bfRoleCheckDailyOnlineTime(BTCustomCtx* ctx,INT32 p[])
+{
+    auto& world=CGameWorld::GetInstance();
+    auto* r=world.FindValidRole(ctx->dwRoleID);
+    if (!r) return brvFail;
+    return _CheckOperator(p[0],r->DailyOnlineSeconds(),p[1]);
+}
+static INT32 bfCheckGuildLevel(BTCustomCtx* ctx,INT32 p[])
+{
+    auto& world=CGameWorld::GetInstance();
+    auto* r=world.FindValidRole(ctx->dwRoleID);
+    if (!r) return brvFail;
+    auto* guild=r->GetGuildID()?CGuildMgr::GetInstance().FindGuild(r->GetGuildID()):nullptr;
+    return guild?_CheckOperator(p[0],guild->GetLevel(),p[1]):brvFail;
+}
+static INT32 bfRoleCheckyuanbao(BTCustomCtx* ctx,INT32 p[])
+{
+    auto& world=CGameWorld::GetInstance();
+    auto* r=world.FindValidRole(ctx->dwRoleID);
+    if (!r) return brvFail;
+    return p[0]>=0 && r->GetItemBag()->GetMoney(MONEYTYPE_04)>=p[0]?brvSuccess:brvFail;
+}
+static INT32 bfRoleSubyuanbao(BTCustomCtx* ctx,INT32 p[])
+{
+    auto& world=CGameWorld::GetInstance();
+    auto* r=world.FindValidRole(ctx->dwRoleID);
+    if (!r) return brvFail;
+    return p[1]>0 && r->GetItemBag()->SubMoney(MONEYTYPE_04,p[1],MONEYLOG_BT_11,p[2])==errSuccess?brvSuccess:brvFail;
+}
+// The queue flags in role.h exist only on robot builds. Track live GS sessions
+// separately and clear on logout, including pooled role reuse.
+#include <map>
+static std::map<CRole*,INT32> arenaState;
+void ForgetArenaState(CRole* role) { arenaState.erase(role); }
+static INT32 bfRoleCheckRoleArenaStatus(BTCustomCtx* ctx,INT32 p[])
+{
+    auto& world=CGameWorld::GetInstance();
+    auto* r=world.FindValidRole(ctx->dwRoleID);
+    if (!r) return brvFail;
+    if (p[0]==ARENA_STAT_WAIT) return arenaState[r]==ARENA_STAT_WAIT?brvSuccess:brvFail;
+    return p[0]==ARENA_STAT_NONE && arenaState[r]==ARENA_STAT_NONE && r->GetArena().IsInSeason() &&
+        r->GetLevel()>=ARENA_JOIN_SEASON_LVL_LIMIT ? brvSuccess:brvFail;
+}
+static INT32 bfRoleSetArenaStatus(BTCustomCtx* ctx,INT32 p[])
+{
+    auto& world=CGameWorld::GetInstance();
+    auto* r=world.FindValidRole(ctx->dwRoleID);
+    if (!r) return brvFail;
+    arenaState[r]=p[0];
+    return brvSuccess;
+}
+static INT32 bfRoleJoinArena(BTCustomCtx* ctx,INT32 p[])
+{
+    auto& world=CGameWorld::GetInstance();
+    auto* r=world.FindValidRole(ctx->dwRoleID);
+    if (!r) return brvFail;
+    if (!r->GetArena().IsInSeason() || r->GetTeamID() || arenaState[r]!=ARENA_STAT_NONE ||
+        r->GetLevel()<ARENA_JOIN_SEASON_LVL_LIMIT || !CCliMessageHandler::GetInstance().DoMSArenaMatch(r->GetObjID())) return brvFail;
+    arenaState[r]=ARENA_STAT_WAIT;
+    return brvSuccess;
+}
+static INT32 bfRoleQuitArena(BTCustomCtx* ctx,INT32 p[])
+{
+    auto& world=CGameWorld::GetInstance();
+    auto* r=world.FindValidRole(ctx->dwRoleID);
+    if (!r) return brvFail;
+    ForgetArenaState(r);
+    return brvSuccess;
+}
+
 #define REG_BT_FUNC(__type__, __func__, __owner_mask__)   \
 { __type__, #__type__, __func__, (INT16)__owner_mask__}
 
@@ -6424,6 +6602,23 @@ CBTManager::ACTION_FUNC_ENTRY CBTManager::ms_ActionFuncList[btTotal] =
 	REG_BT_FUNC(batTpOtherGuildRoleToReturnPos, bfTpOtherGuildRoleToReturnPos,      botSceneBit),
 	REG_BT_FUNC(batSceneRoleSetFaction,         bfSceneRoleSetFaction,              botSceneBit),
 	REG_BT_FUNC(batSceneEndArena,               bfSceneEndArena,                    botSceneBit),
+    REG_BT_FUNC(batCheckDistanceCM, bfCheckDistanceCM, botAll),
+    REG_BT_FUNC(batCheckDate, bfCheckDate, botAll),
+    REG_BT_FUNC(batRoleIsTeamLeader, bfRoleIsTeamLeader, botAll),
+    REG_BT_FUNC(batRoleTeamTeleport, bfRoleTeamTeleport, botAll),
+    REG_BT_FUNC(batRoleCheckTitle, bfRoleCheckTitle, botAll),
+    REG_BT_FUNC(batRoleAddTitle, bfRoleAddTitle, botAll),
+    REG_BT_FUNC(batRoleAddActivityPts, bfRoleAddActivityPts, botAll),
+    REG_BT_FUNC(batRoleCheckDailyOnlineTime, bfRoleCheckDailyOnlineTime, botAll),
+    REG_BT_FUNC(batCheckGuildLevel, bfCheckGuildLevel, botAll),
+    REG_BT_FUNC(batCheckGuildWarCharacter, bfCheckGuildWarCharacter, botAll),
+    REG_BT_FUNC(batRoleCheckyuanbao, bfRoleCheckyuanbao, botAll),
+    REG_BT_FUNC(batRoleSubyuanbao, bfRoleSubyuanbao, botAll),
+    REG_BT_FUNC(batRoleCheckRoleArenaStatus, bfRoleCheckRoleArenaStatus, botAll),
+    REG_BT_FUNC(batRoleSetArenaStatus, bfRoleSetArenaStatus, botAll),
+    REG_BT_FUNC(batRoleJoinArena, bfRoleJoinArena, botAll),
+    REG_BT_FUNC(batRoleQuitArena, bfRoleQuitArena, botAll),
+
 
 	{ 0, 0},
 };

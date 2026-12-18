@@ -41,6 +41,11 @@ void register_aura_definitions(lua_State* L)
     globals["auetType22"] = static_cast<lua_Number>(auetType22);
     globals["auetType23"] = static_cast<lua_Number>(auetType23);
     globals["auetType24"] = static_cast<lua_Number>(auetType24);
+    globals["auetType39"] = static_cast<lua_Number>(auetType39);
+    globals["auetType50"] = static_cast<lua_Number>(auetType50);
+    globals["auetType51"] = static_cast<lua_Number>(auetType51);
+    globals["auetType52"] = static_cast<lua_Number>(auetType52);
+    globals["auetType53"] = static_cast<lua_Number>(auetType53);
     globals["auetTotal"] = static_cast<lua_Number>(auetTotal);
     globals["austInvalid"] = static_cast<lua_Number>(austInvalid);
     globals["austNone"] = static_cast<lua_Number>(austNone);

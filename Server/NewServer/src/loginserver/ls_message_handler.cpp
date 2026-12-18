@@ -18,6 +18,7 @@
 
 #include "ls_session_mgr.h"
 #include "oa_auth_mgr.h"
+#include "ticket_auth.h"
 
 using namespace InternalMessage;
 CLSMessageHandler CLSMessageHandler::ms_Instance;
@@ -632,6 +633,7 @@ void CLSMessageHandler::OnMSLoginQueryAck(PACKET_BUFFER* pPacketBuffer, UINT32 d
     INT32 nResult = errLoginAuthFailed;
     INT32 nRetCode = 0;
     M2L_LOGIN_QUERY_ACK* pMsg = (M2L_LOGIN_QUERY_ACK*)pPacketBuffer;
+    INF("Login query reply session <%08X>, result %u", pMsg->dwClientSessionID, pMsg->dwError);
 
     if (pMsg->dwError == 1)
     {
@@ -706,8 +708,12 @@ Exit0:
     INT32 nRetCode = 0;
     T2L_LOGIN_REQ* pMsg = (T2L_LOGIN_REQ*)pPacketBuffer;
 
-    // For login authentication, ask MS to query the account in the database
-    nRetCode = CLSMessageHandler::GetInstance().DoMsLoginQueryReq(pMsg->dwClientSessionID, pMsg->szUserName, pMsg->szPassword);
+    // Authenticate at the configured account realm and consume a single-use ticket.
+    INF("Login request received from GT, session <%08X>", pMsg->dwClientSessionID);
+    nResult = AuthorizeWithTicket(pMsg->szUserName, pMsg->szPassword, pMsg->dwClientSessionID,
+        g_ServerConfig.Common.nAreaID, GET_GROUP_INDEX_FROM_SESSION_ID(pMsg->dwClientSessionID)) ? errSuccess : errLoginAuthFailed;
+    INF("Account ticket consumed session <%08X>, accepted %d", pMsg->dwClientSessionID, nResult == errSuccess);
+    nRetCode = DoGTLoginAck(pMsg->dwClientSessionID, nResult, "", pMsg->szUserName, "", 1, 0, NULL);
     LOG_CHECK_ERROR(nRetCode);
 
     return;
@@ -762,9 +768,8 @@ void CLSMessageHandler::OnMGLoginReq(PACKET_BUFFER* pPacketBuffer, UINT32 dwSize
 	//#ifndef _FINAL
 	else
 	{
-		nResult = errSuccess;
-
-		nRetCode = DoMGLoginAck(pMsg->dwClientSessionID, nResult, "", pMsg->szUserName, "", 0, 0, NULL);
+		// Mobile protocol has no wired ticket backend yet; never authorize by default.
+		nRetCode = DoMGLoginAck(pMsg->dwClientSessionID, errLoginAuthFailed, "", pMsg->szUserName, "", 0, 0, NULL);
 		LOG_CHECK_ERROR(nResult);
 	}
 	//#endif	// _FINAL

@@ -1,0 +1,12 @@
+{
+  "local_time": "2026-12-11 21:25:20",
+  "target": "C:\\CQYH\\swvenClassis\\JinlinLauncher.exe",
+  "backup": "D:\\1.05\\client-archives\\swven-reentry-stream-20261211-212513",
+  "before_sha256": "E6311B8DD838C1C342FC8390C28921DF05B20CD2BEB3C9DC70563AA39FC7E729",
+  "after_sha256": "5937C00B59D690DE20A8D8F8B1B5B07CA19ED29DC649DEB92F1F0652B5BA5194",
+  "client_replaced": true,
+  "server_restarted": false,
+  "remote_touched": false,
+  "gui_verified": false,
+  "regression_fixture_passed": true
+}

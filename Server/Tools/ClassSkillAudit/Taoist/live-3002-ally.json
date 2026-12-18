@@ -1,0 +1,87 @@
+{
+  "success": false,
+  "ally_mode": true,
+  "owned_roles_only": true,
+  "gui_verified": false,
+  "hp_written_for_evidence": false,
+  "caster": 1288,
+  "target": 1289,
+  "normal_book_learning": {
+    "book": 33002,
+    "skill": 3002,
+    "before": 1,
+    "after": 0,
+    "acknowledged_level": 0
+  },
+  "injury_hits": [
+    {
+      "caster": 268511169,
+      "spell": 3664,
+      "target": 1289,
+      "delta": -8
+    },
+    {
+      "caster": 268511169,
+      "spell": 3664,
+      "target": 1289,
+      "delta": -6
+    },
+    {
+      "caster": 268511169,
+      "spell": 3664,
+      "target": 1289,
+      "delta": -12
+    },
+    {
+      "caster": 268511169,
+      "spell": 3664,
+      "target": 1289,
+      "delta": -12
+    },
+    {
+      "caster": 268511169,
+      "spell": 3664,
+      "target": 1289,
+      "delta": -16
+    },
+    {
+      "caster": 268511169,
+      "spell": 3664,
+      "target": 1289,
+      "delta": -6
+    },
+    {
+      "caster": 268511169,
+      "spell": 3664,
+      "target": 1289,
+      "delta": -19
+    },
+    {
+      "caster": 268511169,
+      "spell": 3664,
+      "target": 1289,
+      "delta": -15
+    },
+    {
+      "caster": 268511169,
+      "spell": 3664,
+      "target": 1289,
+      "delta": -10
+    },
+    {
+      "caster": 268511169,
+      "spell": 3664,
+      "target": 1289,
+      "delta": -11
+    },
+    {
+      "caster": 268511169,
+      "spell": 3664,
+      "target": 1289,
+      "delta": -1
+    }
+  ],
+  "error": "No sufficient actual owned NPC injury",
+  "traceback": "Traceback (most recent call last):\n  File \"D:\\1.05\\1.05CQYH\\CQYH\\Server\\Tools\\ClassSkillAudit\\Taoist\\probe_heal.py\", line 31, in main\n    assert r['injury_hits'] and hp(target)[1]-hp(target)[0]>=120,'No sufficient actual owned NPC injury'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: No sufficient actual owned NPC injury\n",
+  "errors": []
+}

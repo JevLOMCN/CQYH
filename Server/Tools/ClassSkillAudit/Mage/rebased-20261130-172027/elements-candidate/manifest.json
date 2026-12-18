@@ -1,0 +1,792 @@
+{
+  "source": "D:\\1.05\\1.05CQYH\\CQYH\\Server\\Tools\\ClassSkillAudit\\Mage\\rebased-20261130-172027\\arcana-candidate",
+  "prior_manifest": {
+    "source": "D:\\1.05\\1.05CQYH\\CQYH\\Server\\Tools\\ClassSkillAudit\\Mage\\rebased-20261130-172027\\support-candidate",
+    "prior_manifest": {
+      "source": "D:\\1.05\\1.05CQYH\\CQYH\\Server\\Tools\\ClassSkillAudit\\Mage\\rebased-20261130-172027\\basic-fireball-candidate",
+      "prior_manifest": {
+        "input_hashes": {
+          "spell.txt": "d6037fe522484aafe09aa0f5c4f134eea7ec335998ff1f1ec2c0b8b869e2291d",
+          "modifier_tree.mdf": "44e87c38d509219a0506428dda33fe30fb641d7ad36a3e5823792a6ac9b75ec6"
+        },
+        "source": "D:\\1.05\\1.05CQYH\\CQYH\\Server\\Tools\\ClassSkillAudit\\Mage\\rebased-20261130-172027\\awakened-candidate",
+        "prior_manifest": {
+          "input_hashes": {
+            "spell.txt": "515b627dbec14bc5a47b5c4741814ef49367d0dcc7e1899897d69bea18079d13",
+            "spell_var.txt": "1684e495f75e4e5e6de53c94abdcf4c274ac4ae4306e1ce969d07723d6339af7",
+            "modifier_tree.mdf": "6a8f912d29646d2d4e323e1b43060af9e61fef472eb81d009bf32f94dac6be5c"
+          },
+          "changes": [
+            {
+              "id": "2552",
+              "rune": "0",
+              "field": "OnExCast1",
+              "old": "0",
+              "new": "103"
+            },
+            {
+              "id": "2552",
+              "rune": "0",
+              "field": "BeforeEffect",
+              "old": "0",
+              "new": "18591"
+            },
+            {
+              "id": "2552",
+              "rune": "0",
+              "field": "HardTime",
+              "old": "750",
+              "new": "2000"
+            },
+            {
+              "id": "2552",
+              "rune": "0",
+              "field": "HardTimeAffectedByCharLevel",
+              "old": "0",
+              "new": "0"
+            },
+            {
+              "id": "2553",
+              "rune": "0",
+              "field": "OnExCast1",
+              "old": "0",
+              "new": "103"
+            },
+            {
+              "id": "2553",
+              "rune": "0",
+              "field": "BeforeEffect",
+              "old": "0",
+              "new": "18592"
+            },
+            {
+              "id": "2553",
+              "rune": "0",
+              "field": "HardTime",
+              "old": "750",
+              "new": "2000"
+            },
+            {
+              "id": "2553",
+              "rune": "0",
+              "field": "HardTimeAffectedByCharLevel",
+              "old": "0",
+              "new": "0"
+            },
+            {
+              "id": "2553",
+              "rune": "0",
+              "field": "OnExCast2",
+              "old": "0",
+              "new": "103"
+            },
+            {
+              "id": "2553",
+              "rune": "0",
+              "field": "OnExCast3",
+              "old": "0",
+              "new": "103"
+            },
+            {
+              "id": "2555",
+              "rune": "0",
+              "field": "OnPrepare",
+              "old": "12800",
+              "new": "0"
+            },
+            {
+              "id": "2555",
+              "rune": "0",
+              "field": "BeforeEffect",
+              "old": "7430",
+              "new": "0"
+            }
+          ],
+          "nodes": [
+            {
+              "id": 18591,
+              "kind": 1,
+              "key": 1,
+              "params": [
+                0,
+                [
+                  1,
+                  "X1"
+                ],
+                0
+              ],
+              "name": "Mage_Awakened"
+            },
+            {
+              "id": 18592,
+              "kind": 1,
+              "key": 1,
+              "params": [
+                0,
+                [
+                  1,
+                  "X1"
+                ],
+                0
+              ],
+              "name": "Mage_Awakened"
+            }
+          ],
+          "gui_verified": false,
+          "ws_verified": false,
+          "requires_public_integration": true,
+          "basis": "2552 C# has one AoE impact;2553 has three impacts at3:1:1. Retain original native WS1250ms thunder and550/738/1790ms meteor timing, native X1=.8/.9 first impact rather than C#2.5/3.0, native300000ms cooldowns. Mage private bullet hook scales meteor followups1/3, reconstructed native balance .9/.3/.3. HardTime2000ms bounds original final1790ms without level shortening. Original hostile20target/range/obstacle/resource/learning restrictions preserved. Missing reference child trap of2552 is not guessed; core AoE restored only.2555 safety quarantine only."
+        },
+        "changes": [
+          {
+            "id": "2551",
+            "field": "OnExCast1",
+            "old": "0",
+            "new": "103"
+          },
+          {
+            "id": "2560",
+            "field": "OnPrepare",
+            "old": "0",
+            "new": "17"
+          },
+          {
+            "id": "2560",
+            "field": "OnCast",
+            "old": "0",
+            "new": "18593"
+          },
+          {
+            "id": "2560",
+            "field": "OnExCast1",
+            "old": "0",
+            "new": "71"
+          },
+          {
+            "id": "25600",
+            "field": "OnCast",
+            "old": "0",
+            "new": "105"
+          },
+          {
+            "id": "25601",
+            "field": "OnCast",
+            "old": "0",
+            "new": "103"
+          }
+        ],
+        "nodes": [
+          {
+            "id": 18593,
+            "kind": 0,
+            "key": 79,
+            "params": [
+              0,
+              0,
+              0
+            ],
+            "name": "Mage_BasicFireball"
+          },
+          {
+            "id": 18594,
+            "kind": 0,
+            "key": 205,
+            "params": [
+              25600,
+              0,
+              0
+            ],
+            "name": "Mage_BasicFireball"
+          },
+          {
+            "id": 18595,
+            "kind": 0,
+            "key": 206,
+            "params": [
+              25601,
+              0,
+              0
+            ],
+            "name": "Mage_BasicFireball"
+          }
+        ],
+        "gui_verified": false,
+        "ws_verified": false,
+        "basis": "2560 has reference normal target/position projectile and own25600/25601templates but no handlers. Restore same native target preparation/selection as2531, selecting own children and using existing105single target/103scan-damage handlers.2551WSdescription is beginner IceStorm without rune effects, restore scan+damage103 at original563ms only. Keep authored speed, damage, cost,1813msCD,438msEx, learning and levels. Do not reuse2531/2537rune or proficiency hooks. No added missile/NPC, no invented stats. Real target hit, empty cast, travel timing, MP, CD, persistence pending."
+      },
+      "input_hashes": {
+        "D:\\1.05\\1.05CQYH\\CQYH\\Server\\Tools\\ClassSkillAudit\\Mage\\rebased-20261130-172027\\basic-fireball-candidate\\spell.txt": "37766ac9bb342da16d3e7e15ca9961b507fc1997d1ff98e7a7aa3fe091efd780",
+        "D:\\1.05\\1.05CQYH\\CQYH\\Server\\Tools\\ClassSkillAudit\\Mage\\rebased-20261130-172027\\basic-fireball-candidate\\modifier_tree.mdf": "b749d65e4f312a521a2e4c7c0229c24bb3a408edb72ccce70b9c81edc6f65bfe",
+        "D:\\1.05\\server-runtime-ws\\bin\\commonconfig\\setting\\aura.txt": "378a9ae03dfed39eaedeb2492f2d3471ab68c3ef0bf3af63afb3b523e82a7b08",
+        "D:\\WSCY\\CQYH_\u65e0\u53cc\\CQYH_\u65e0\u53cc\\MMOGame\\Config\\aura.txt": "59e0f6045bf8429208d06bb2080b3e4818b961f746c483430d5ad8f8fb1da1a1"
+      },
+      "changes": [
+        {
+          "id": 2554,
+          "rune": "0",
+          "field": "OnExCast1",
+          "old": "0",
+          "new": "18596"
+        },
+        {
+          "id": 2554,
+          "rune": "0",
+          "field": "MaxGrids",
+          "old": "10",
+          "new": "5"
+        },
+        {
+          "id": 2554,
+          "rune": "0",
+          "field": "MaxDistance",
+          "old": "0",
+          "new": "640"
+        },
+        {
+          "id": 2554,
+          "rune": "1",
+          "field": "OnExCast1",
+          "old": "0",
+          "new": "18596"
+        },
+        {
+          "id": 2554,
+          "rune": "1",
+          "field": "MaxGrids",
+          "old": "10",
+          "new": "5"
+        },
+        {
+          "id": 2554,
+          "rune": "1",
+          "field": "MaxDistance",
+          "old": "0",
+          "new": "640"
+        },
+        {
+          "id": 2554,
+          "rune": "2",
+          "field": "OnExCast1",
+          "old": "0",
+          "new": "18596"
+        },
+        {
+          "id": 2554,
+          "rune": "2",
+          "field": "MaxGrids",
+          "old": "10",
+          "new": "5"
+        },
+        {
+          "id": 2554,
+          "rune": "2",
+          "field": "MaxDistance",
+          "old": "0",
+          "new": "640"
+        }
+      ],
+      "nodes": [
+        {
+          "id": 18596,
+          "kind": 0,
+          "key": 268,
+          "params": [
+            2554,
+            1,
+            0
+          ],
+          "name": "Mage_Support"
+        },
+        {
+          "id": 18597,
+          "kind": 0,
+          "key": 1,
+          "params": [
+            17,
+            [
+              1,
+              "X1"
+            ],
+            0
+          ],
+          "name": "Mage_Support"
+        }
+      ],
+      "requires_public_integration": true,
+      "ws_verified": false,
+      "gui_verified": false,
+      "basis": "2554true normal200ms blink via native BlinkTo valid landing and5grid cap. Native rank300/250/200/150MP and6/5/4/3s selfCD retained. Prepare mutates only private instance cost before validation, overload30s multiplies2^stack capped5per actualWSMaxStack5 (C#4differs). Only successful relocation adds overload; blocked landing gets no state. Rune1WSsays maxMP, nativeX2=1..4per stack and5s kept, snapshots total delta and native rollback. C#rune1instead magicattack, deliberately follow actualWSdescription and record difference. Rune2applies already-learned2535actual rune graph only when no shield25350..56, no replacement or invented rank. Missing/unlearned shield does not synthesize one; boundary pending. No guessed spell2030..33variants. Normal cooldown/resource/save/relocation/protection still await live evidence."
+    },
+    "input_hashes": {
+      "D:\\1.05\\1.05CQYH\\CQYH\\Server\\Tools\\ClassSkillAudit\\Mage\\rebased-20261130-172027\\support-candidate\\spell.txt": "2e1ff15f11670cf6a1d87d3ce4492ce7e57de8aa061d6067fa2438f72eaa1a0b",
+      "D:\\1.05\\1.05CQYH\\CQYH\\Server\\Tools\\ClassSkillAudit\\Mage\\rebased-20261130-172027\\support-candidate\\aura.txt": "0d88cb81a9af6fc04f21a14f48d290af2fc453dd3c9d031fa08d8215a4e3887c",
+      "D:\\1.05\\1.05CQYH\\CQYH\\Server\\Tools\\ClassSkillAudit\\Mage\\rebased-20261130-172027\\support-candidate\\modifier_tree.mdf": "6b8500ef9885a400b2cfb2836efba2120ac8b181f98b351d4c7bc70be710fc54",
+      "D:\\1.05\\server-runtime-ws\\bin\\commonconfig\\setting\\spell_var.txt": "1684e495f75e4e5e6de53c94abdcf4c274ac4ae4306e1ce969d07723d6339af7",
+      "D:\\WSCY\\CQYH_\u65e0\u53cc\\CQYH_\u65e0\u53cc\\MMOGame\\Config\\aura.txt": "59e0f6045bf8429208d06bb2080b3e4818b961f746c483430d5ad8f8fb1da1a1"
+    },
+    "changes": [
+      {
+        "id": 2557,
+        "rune": "0",
+        "field": "CastType",
+        "old": "0",
+        "new": "1"
+      },
+      {
+        "id": 2557,
+        "rune": "0",
+        "field": "LockType",
+        "old": "0",
+        "new": "0"
+      },
+      {
+        "id": 2557,
+        "rune": "0",
+        "field": "TargetObjectType",
+        "old": "3",
+        "new": "1"
+      },
+      {
+        "id": 2557,
+        "rune": "0",
+        "field": "TargetRelationship",
+        "old": "1",
+        "new": "1"
+      },
+      {
+        "id": 2557,
+        "rune": "0",
+        "field": "OnExCast1",
+        "old": "0",
+        "new": "18598"
+      },
+      {
+        "id": 2557,
+        "rune": "0",
+        "field": "ExCastTime1",
+        "old": "0",
+        "new": "250"
+      },
+      {
+        "id": 2557,
+        "rune": "0",
+        "field": "HardTime",
+        "old": "0",
+        "new": "725"
+      },
+      {
+        "id": 2557,
+        "rune": "0",
+        "field": "HardTimeAffectedByCharLevel",
+        "old": "0",
+        "new": "0"
+      },
+      {
+        "id": 2557,
+        "rune": "1",
+        "field": "CastType",
+        "old": "0",
+        "new": "1"
+      },
+      {
+        "id": 2557,
+        "rune": "1",
+        "field": "LockType",
+        "old": "0",
+        "new": "0"
+      },
+      {
+        "id": 2557,
+        "rune": "1",
+        "field": "TargetObjectType",
+        "old": "3",
+        "new": "1"
+      },
+      {
+        "id": 2557,
+        "rune": "1",
+        "field": "TargetRelationship",
+        "old": "1",
+        "new": "1"
+      },
+      {
+        "id": 2557,
+        "rune": "1",
+        "field": "OnExCast1",
+        "old": "0",
+        "new": "18598"
+      },
+      {
+        "id": 2557,
+        "rune": "1",
+        "field": "ExCastTime1",
+        "old": "0",
+        "new": "250"
+      },
+      {
+        "id": 2557,
+        "rune": "1",
+        "field": "HardTime",
+        "old": "0",
+        "new": "725"
+      },
+      {
+        "id": 2557,
+        "rune": "1",
+        "field": "HardTimeAffectedByCharLevel",
+        "old": "0",
+        "new": "0"
+      },
+      {
+        "id": 2557,
+        "rune": "2",
+        "field": "CastType",
+        "old": "0",
+        "new": "1"
+      },
+      {
+        "id": 2557,
+        "rune": "2",
+        "field": "LockType",
+        "old": "0",
+        "new": "0"
+      },
+      {
+        "id": 2557,
+        "rune": "2",
+        "field": "TargetObjectType",
+        "old": "3",
+        "new": "1"
+      },
+      {
+        "id": 2557,
+        "rune": "2",
+        "field": "TargetRelationship",
+        "old": "1",
+        "new": "1"
+      },
+      {
+        "id": 2557,
+        "rune": "2",
+        "field": "OnExCast1",
+        "old": "0",
+        "new": "18598"
+      },
+      {
+        "id": 2557,
+        "rune": "2",
+        "field": "ExCastTime1",
+        "old": "0",
+        "new": "250"
+      },
+      {
+        "id": 2557,
+        "rune": "2",
+        "field": "HardTime",
+        "old": "0",
+        "new": "725"
+      },
+      {
+        "id": 2557,
+        "rune": "2",
+        "field": "HardTimeAffectedByCharLevel",
+        "old": "0",
+        "new": "0"
+      },
+      {
+        "id": 2557,
+        "rune": "3",
+        "field": "CastType",
+        "old": "0",
+        "new": "1"
+      },
+      {
+        "id": 2557,
+        "rune": "3",
+        "field": "LockType",
+        "old": "0",
+        "new": "0"
+      },
+      {
+        "id": 2557,
+        "rune": "3",
+        "field": "TargetObjectType",
+        "old": "3",
+        "new": "1"
+      },
+      {
+        "id": 2557,
+        "rune": "3",
+        "field": "TargetRelationship",
+        "old": "1",
+        "new": "1"
+      },
+      {
+        "id": 2557,
+        "rune": "3",
+        "field": "OnExCast1",
+        "old": "0",
+        "new": "18598"
+      },
+      {
+        "id": 2557,
+        "rune": "3",
+        "field": "ExCastTime1",
+        "old": "0",
+        "new": "250"
+      },
+      {
+        "id": 2557,
+        "rune": "3",
+        "field": "HardTime",
+        "old": "0",
+        "new": "725"
+      },
+      {
+        "id": 2557,
+        "rune": "3",
+        "field": "HardTimeAffectedByCharLevel",
+        "old": "0",
+        "new": "0"
+      }
+    ],
+    "cost_changes": [
+      {
+        "rune": "0",
+        "rank": 0,
+        "cost": 4
+      },
+      {
+        "rune": "0",
+        "rank": 1,
+        "cost": 8
+      },
+      {
+        "rune": "0",
+        "rank": 2,
+        "cost": 11
+      },
+      {
+        "rune": "0",
+        "rank": 3,
+        "cost": 15
+      },
+      {
+        "rune": "1",
+        "rank": 0,
+        "cost": 4
+      },
+      {
+        "rune": "1",
+        "rank": 1,
+        "cost": 8
+      },
+      {
+        "rune": "1",
+        "rank": 2,
+        "cost": 11
+      },
+      {
+        "rune": "1",
+        "rank": 3,
+        "cost": 15
+      },
+      {
+        "rune": "2",
+        "rank": 0,
+        "cost": 4
+      },
+      {
+        "rune": "2",
+        "rank": 1,
+        "cost": 8
+      },
+      {
+        "rune": "2",
+        "rank": 2,
+        "cost": 11
+      },
+      {
+        "rune": "2",
+        "rank": 3,
+        "cost": 15
+      },
+      {
+        "rune": "3",
+        "rank": 0,
+        "cost": 4
+      },
+      {
+        "rune": "3",
+        "rank": 1,
+        "cost": 8
+      },
+      {
+        "rune": "3",
+        "rank": 2,
+        "cost": 11
+      },
+      {
+        "rune": "3",
+        "rank": 3,
+        "cost": 15
+      }
+    ],
+    "nodes": [
+      {
+        "id": 18598,
+        "kind": 0,
+        "key": 268,
+        "params": [
+          2557,
+          1,
+          0
+        ],
+        "name": "Mage_Arcana"
+      },
+      {
+        "id": 18599,
+        "kind": 0,
+        "key": 1,
+        "params": [
+          9,
+          [
+            1,
+            "X1"
+          ],
+          0
+        ],
+        "name": "Mage_Arcana"
+      },
+      {
+        "id": 18600,
+        "kind": 0,
+        "key": 1,
+        "params": [
+          16,
+          [
+            2,
+            "X2"
+          ],
+          0
+        ],
+        "name": "Mage_Arcana"
+      },
+      {
+        "id": 18601,
+        "kind": 0,
+        "key": 1,
+        "params": [
+          9,
+          [
+            1,
+            "X1"
+          ],
+          0
+        ],
+        "name": "Mage_Arcana"
+      },
+      {
+        "id": 18602,
+        "kind": 0,
+        "key": 1,
+        "params": [
+          16,
+          [
+            2,
+            "X2"
+          ],
+          0
+        ],
+        "name": "Mage_Arcana"
+      },
+      {
+        "id": 18603,
+        "kind": 0,
+        "key": 1,
+        "params": [
+          9,
+          [
+            1,
+            "X1"
+          ],
+          0
+        ],
+        "name": "Mage_Arcana"
+      },
+      {
+        "id": 18604,
+        "kind": 0,
+        "key": 1,
+        "params": [
+          16,
+          [
+            2,
+            "X2"
+          ],
+          0
+        ],
+        "name": "Mage_Arcana"
+      },
+      {
+        "id": 18605,
+        "kind": 0,
+        "key": 1,
+        "params": [
+          9,
+          [
+            1,
+            "X1"
+          ],
+          0
+        ],
+        "name": "Mage_Arcana"
+      },
+      {
+        "id": 18606,
+        "kind": 0,
+        "key": 1,
+        "params": [
+          16,
+          [
+            2,
+            "X2"
+          ],
+          0
+        ],
+        "name": "Mage_Arcana"
+      }
+    ],
+    "requires_public_integration": true,
+    "ws_verified": false,
+    "gui_verified": false,
+    "fully_restored": false,
+    "basis": "2557only WS5->nativeactive1, C#all4variantsB01/A01prove active. Restore C#normalMP4/8/11/15 at native ranks0..3, retain original180s self/groupCD.250ms effect new reconstructedpoint within725ms lifecycle, nativeX3interpreted24/26/28/30s duration (rune3=36/39/42/45s), explicitly pendingtime verification. Actual WS25571..74indices; native rollback directX1maxmagic+X2maxHPsnapshot. C#maxmagic9+2rank orrune1=16+2rank; actualWSsays currentMPtoHP, snapshot10/12/14/16%or blood16/18/20/22% of post-costcurrentMP. Does not reduceMaxMP; nativeMpToHp223hasdifferentcontract. No fake magicaccuracy20: magicaccuracymechanism/ratio still unresolved, so not fullrestoration. C#MaxMPbasis/duration30/40differs explicitly; nativeX3durationis reconstruction. No sharedtemplate/ExtraParamABI changes."
+  },
+  "input_hashes": {
+    "spell.txt": "6880af8a949489e1dbcff2737d9789befb5e4afe4a34ffdbd60dba0ebd0e2ec1",
+    "spell_var.txt": "bea794c9f0d09c4e4dbd777fa90a44249d9b71c1bc67dc0761bc0f9d73f6330d",
+    "aura.txt": "cf4baa00a4320fba649038996c610ec8500cac870d4c7eeb391a517b3db1c109",
+    "modifier_tree.mdf": "e411eaea12d415513fd19f54f0ee78fd1d8ad1101e89657e4b8d526cb40d59af"
+  },
+  "nodes": [],
+  "new_auras": [
+    25580,
+    25581,
+    25582,
+    25583,
+    25584,
+    25585,
+    25586,
+    25587,
+    25588,
+    25589,
+    25510,
+    25511
+  ],
+  "requires_public_integration": true,
+  "ws_verified": false,
+  "gui_verified": false,
+  "fully_restored": false,
+  "basis": "2558base rune0only. ActualWS/C#fire25580and25583..85/ice25582and25586..88/lightning25581and25589/25510/25511. Successful DoEffect before real OnCast credits onlyauthoritativeelementalrootwhitelist once, afterresourcechecks. Thirdcastreadies; fourthsameelementconsumes once andsnapshotnativeX1=1.1/1.4/1.7/2.0 (C#1.2/1.3/1.4/1.5differs). Same cast serial sharesprivatebonus across allnormaldirecttargets/childbullets; no pertarget consuming. Changingelementclears oldcounters/visuals perreference linkedclearbuffs;20s expiry noDBsaving. Ratecache hasnoobjectpointers and20sboundedprune, noExtraParamABIchange. Exclude missile-origin bullets toavoid associating oldfield child with caster newer serial; persistentfield boost unresolved. Rune1/2/3 burning/boost/slow not silently treatedasbase. New rate snapshot and classpassiveequipguard require livephase/rank/area/expiry/multiowner evidence."
+}

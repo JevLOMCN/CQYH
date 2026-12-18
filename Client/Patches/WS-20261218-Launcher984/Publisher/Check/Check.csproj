@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+<PropertyGroup><EnableDefaultCompileItems>false</EnableDefaultCompileItems><OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable></PropertyGroup>
+<ItemGroup><Compile Include="Program.cs" /><PackageReference Include="Microsoft.Extensions.Http" Version="8.0.1"/>
+<Compile Include="../../login-dotnet8/Wushuang.Launcher/Cloud/**/*.cs" Exclude="../../login-dotnet8/Wushuang.Launcher/Cloud/CloudInstall.cs"/><Compile Include="CloudInstall.cs"/>
+<Compile Include="../../login-dotnet8/Wushuang.Launcher/src/PublisherKey.cs"/>
+<ProjectReference Include="../../login-dotnet8/Wushuang.Launcher.Core/Wushuang.Launcher.Core.csproj"/></ItemGroup></Project>
+
+
+
+

@@ -1,0 +1,237 @@
+{
+  "input_hashes": {
+    "spell.txt": "515b627dbec14bc5a47b5c4741814ef49367d0dcc7e1899897d69bea18079d13",
+    "aura.txt": "378a9ae03dfed39eaedeb2492f2d3471ab68c3ef0bf3af63afb3b523e82a7b08",
+    "modifier_tree.mdf": "6a8f912d29646d2d4e323e1b43060af9e61fef472eb81d009bf32f94dac6be5c"
+  },
+  "changes": [
+    {
+      "id": 3027,
+      "rune": "0",
+      "fields": {
+        "OnExCast1": 18592,
+        "BeforeEffect": 18591,
+        "AttackType": 3
+      }
+    },
+    {
+      "id": 3027,
+      "rune": "1",
+      "fields": {
+        "OnExCast1": 18593,
+        "BeforeEffect": 18591,
+        "AttackType": 3
+      }
+    },
+    {
+      "id": 3027,
+      "rune": "2",
+      "fields": {
+        "OnExCast1": 18594,
+        "BeforeEffect": 18591,
+        "AttackType": 3
+      }
+    },
+    {
+      "id": 3027,
+      "rune": "3",
+      "fields": {
+        "OnExCast1": 18595,
+        "BeforeEffect": 18591,
+        "AttackType": 3
+      }
+    }
+  ],
+  "nodes": [
+    {
+      "id": 18591,
+      "kind": 1,
+      "key": 1,
+      "params": [
+        [
+          1,
+          "X1"
+        ],
+        [
+          2,
+          "X2"
+        ],
+        0
+      ],
+      "name": "Taoist_Four"
+    },
+    {
+      "id": 18592,
+      "kind": 0,
+      "key": 268,
+      "params": [
+        3027,
+        0,
+        0
+      ],
+      "name": "Taoist_Four"
+    },
+    {
+      "id": 18593,
+      "kind": 0,
+      "key": 268,
+      "params": [
+        3027,
+        0,
+        0
+      ],
+      "name": "Taoist_Four"
+    },
+    {
+      "id": 18594,
+      "kind": 0,
+      "key": 268,
+      "params": [
+        3027,
+        0,
+        0
+      ],
+      "name": "Taoist_Four"
+    },
+    {
+      "id": 18595,
+      "kind": 0,
+      "key": 268,
+      "params": [
+        3027,
+        0,
+        0
+      ],
+      "name": "Taoist_Four"
+    },
+    {
+      "id": 18596,
+      "kind": 0,
+      "key": 2,
+      "params": [
+        6,
+        [
+          1,
+          "X1"
+        ],
+        0
+      ],
+      "name": "Taoist_Four"
+    },
+    {
+      "id": 18597,
+      "kind": 0,
+      "key": 2,
+      "params": [
+        7,
+        [
+          1,
+          "X1"
+        ],
+        0
+      ],
+      "name": "Taoist_Four"
+    },
+    {
+      "id": 18598,
+      "kind": 0,
+      "key": 2,
+      "params": [
+        10,
+        [
+          1,
+          "X1"
+        ],
+        0
+      ],
+      "name": "Taoist_Four"
+    },
+    {
+      "id": 18599,
+      "kind": 0,
+      "key": 2,
+      "params": [
+        11,
+        [
+          1,
+          "X1"
+        ],
+        0
+      ],
+      "name": "Taoist_Four"
+    },
+    {
+      "id": 18600,
+      "kind": 0,
+      "key": 2,
+      "params": [
+        2,
+        [
+          2,
+          "X2"
+        ],
+        0
+      ],
+      "name": "Taoist_Four"
+    },
+    {
+      "id": 18601,
+      "kind": 0,
+      "key": 2,
+      "params": [
+        3,
+        [
+          2,
+          "X2"
+        ],
+        0
+      ],
+      "name": "Taoist_Four"
+    },
+    {
+      "id": 18602,
+      "kind": 0,
+      "key": 2,
+      "params": [
+        4,
+        [
+          2,
+          "X2"
+        ],
+        0
+      ],
+      "name": "Taoist_Four"
+    },
+    {
+      "id": 18603,
+      "kind": 0,
+      "key": 2,
+      "params": [
+        5,
+        [
+          2,
+          "X2"
+        ],
+        0
+      ],
+      "name": "Taoist_Four"
+    },
+    {
+      "id": 18604,
+      "kind": 0,
+      "key": 1,
+      "params": [
+        32,
+        [
+          1,
+          "X1"
+        ],
+        0
+      ],
+      "name": "Taoist_Four"
+    }
+  ],
+  "ws_verified": false,
+  "gui_verified": false,
+  "basis": "ActualWS enemy damage plus allied shield, player priority. Separate native scans preserve authored range/point/count and original500ms extra timing; normal root cost/CD unchanged. Reference30270 duration3100+1000rank for allies; rune1 self30276 duration5100+800rank even outside area, nativeX6 capacity instead of ordinary nativeX1. Reference30270/30276 reduce incoming30percent before independent fixed-capacity pool. Pet30273 20s attack/defense percentages from nativeX3/X4; rune3 nativeX6 interpreted as flatcatHolyDmg32 during WS30274 duration10100. Reconstructed damage nativeX2 flat plus Tao*nativeX5percent; olderC# flat25+1.0Tao differs, no official-coefficient claim. Reference shield80+50rank+Tao coefficient replaced by explicit existing nativeX1 capacity, not balance equivalence. X5/X6 use existing sidecar, never extraABI slots. No shared global absorb reset. Requires realWS enemy/friend/resource/expiry and rune tests."
+}

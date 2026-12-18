@@ -1,0 +1,35 @@
+{
+  "success": false,
+  "skill": 3028,
+  "gui_verified": false,
+  "owned_roles_only": true,
+  "role": 1231,
+  "normal_book_learning": {
+    "book": 30103,
+    "skill": 3028,
+    "before": 1,
+    "after": 0,
+    "acknowledged_level": 0
+  },
+  "acknowledged_skill": {
+    "rune": 0,
+    "level": 0
+  },
+  "hits": [
+    {
+      "caster": 1231,
+      "spell": 30280,
+      "target": 268511153,
+      "delta": -33
+    }
+  ],
+  "resource": {
+    "mp_before": 1003,
+    "mp_after": 1001,
+    "material_before": 600,
+    "material_after": 599
+  },
+  "error": "Actual MP not debited by1",
+  "traceback": "Traceback (most recent call last):\n  File \"D:\\1.05\\1.05CQYH\\CQYH\\Server\\Tools\\ClassSkillAudit\\Taoist\\probe_core.py\", line 52, in main\n    assert before_mp-mp(c.received)==1,'Actual MP not debited by1'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Actual MP not debited by1\n",
+  "errors": []
+}

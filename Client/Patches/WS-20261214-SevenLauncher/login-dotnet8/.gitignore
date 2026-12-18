@@ -1,0 +1,17 @@
+**/bin/
+**/obj/
+dist/
+publish-temp/
+publish-obf/
+tools/.store/
+tools/obfuscar.console.exe
+obfuscar.generated.xml
+*.user
+.vs/
+src-decompiled/
+_decompiled_ref/
+libs/
+
+/LauncherBuild.props
+/publish-single/
+/SwvenAdapter/payload/keys/

@@ -1,0 +1,21 @@
+{
+  "version": "v38-wing-visibility-self-echo",
+  "local_time": "2026-12-12 02:18:56",
+  "backup": "D:\\1.05\\compat-audit-20261212\\wing-flicker\\backup-20261212-021815",
+  "files": [
+    {
+      "old_sha256": "253E9E09A2549AC02E450001755C80F443584D9564E458DE549464601BA5E425",
+      "candidate": "D:\\1.05\\compat-audit-20261212\\wing-flicker\\gameserver64.exe",
+      "target": "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime\\bin\\gameserver\\gameserver64.exe",
+      "sha256": "761AB8F0FAAEFBC74FC578A461267C4F2824A249ADD604A3D98243E8031D4D2F"
+    }
+  ],
+  "ready": true,
+  "client_changed": false,
+  "gate_changed": false,
+  "pak_changed": false,
+  "checks": 420,
+  "gui_verified": false,
+  "remote_touched": false,
+  "player_items_or_db_directly_edited": false
+}

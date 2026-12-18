@@ -1,0 +1,9 @@
+{
+  "source": "D:\\1.05\\1.05CQYH\\CQYH\\Server\\NewServer\\src\\gateserver\\ws_protocol.cpp",
+  "before_sha256": "A4C5E6F31C7676795D498201F99E679C6753DBF2C094340CEA682E7FF07E7FAD",
+  "after_sha256": "2102D6F10F02A0C270B2109A948B7ADC4133E9B7CD5590D5D464A105B1DE2222",
+  "test": "D:\\1.05\\1.05CQYH\\CQYH\\Server\\NewServer\\test\\ws_protocol\\test_ws_protocol.cpp",
+  "test_sha256": "108C605752EFDD8F7BA39D22E775D059533F87B60FBB7C2F5E50C648C30A6AEC",
+  "only_production_change": "ClientPacketSize603=2",
+  "runtime_untouched": true
+}

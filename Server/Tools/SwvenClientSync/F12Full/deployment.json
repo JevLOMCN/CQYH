@@ -1,0 +1,37 @@
+﻿{
+    "scope":  "local-only",
+    "backup":  "D:\\1.05\\compat-audit-20261211\\f12-full\\backup-protection-20261211-204147",
+    "files":  [
+                  {
+                      "path":  "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime\\bin\\gameserver\\gameserver64.exe",
+                      "sha256":  "499BB3FA0430F5AE59E727FC3FCAE2CF21123FE39AD75034D9CD5F68810DA407"
+                  },
+                  {
+                      "path":  "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime\\bin\\gateserver\\gateserver64.exe",
+                      "sha256":  "F149826FB4F967F23CB026E1D57CBCFE718B0226F2DE6FA55F53C0CF396BEBC0"
+                  },
+                  {
+                      "path":  "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime\\bin\\commonconfig\\setting\\ws_auto_loot.txt",
+                      "sha256":  "7C322F2255F97FA869E4F4AE1D561C4BA7F81A4ABB4E1D712C59BC24CCB66285"
+                  },
+                  {
+                      "path":  "C:\\CQYH\\swvenClassis\\JinlinLauncher.exe",
+                      "sha256":  "3117B3159F903504DA9B1A24F9B6743B3741B6701C82B3DE9ED4CC741CE5C5F7"
+                  }
+              ],
+    "settings_count":  256,
+    "old_save_tail_read_bytes":  512,
+    "new_save_tail_bytes":  1024,
+    "optional_damage_protection_tail_bytes":  32,
+    "damage_protection_implemented":  true,
+    "native_fixed_settings_abi":  128,
+    "adapter_private_settings_opcode":  900,
+    "current_battle_bytes":  26,
+    "current_filter_groups":  1536,
+    "enter_scene_sync_current_frame":  true,
+    "gui_verified":  false,
+    "remote_modified":  false,
+    "player_data_edited":  false,
+    "pak_changed":  false,
+    "database_directly_edited":  false
+}

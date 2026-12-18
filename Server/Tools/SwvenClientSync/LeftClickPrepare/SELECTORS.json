@@ -1,0 +1,416 @@
+[
+  {
+    "class_id": 0,
+    "factory_entry": "0x11c5816",
+    "vtable": "0x1f8f340",
+    "selector": "0x11c8af0",
+    "methods": [
+      "0x11c4b90",
+      "0x137990",
+      "0x11c3ab0",
+      "0x11ca510",
+      "0x11c8af0",
+      "0x11c71d0",
+      "0x11c73b0",
+      "0x11c5fb0",
+      "0x11c9bb0",
+      "0x11c9790",
+      "0x11c7c50",
+      "0x137990",
+      "0xc8f960",
+      "0x11c4ba0",
+      "0x11c4bb0",
+      "0x11c4190",
+      "0x11c63e0",
+      "0x10a6960",
+      "0x73fa50"
+    ],
+    "selector_callgraph_functions": [
+      "0x11c3ab0",
+      "0x11c41e0",
+      "0x11c4400",
+      "0x11c4a60",
+      "0x11c6180",
+      "0x11c6200",
+      "0x11c6570",
+      "0x11c65f0",
+      "0x11c6a20",
+      "0x11c7020",
+      "0x11c7de0",
+      "0x11c7f70",
+      "0x11c8090",
+      "0x11c8250",
+      "0x11c8370",
+      "0x11c8680",
+      "0x11c8890",
+      "0x11c89d0",
+      "0x11c8af0",
+      "0x11ca510"
+    ],
+    "known_spell_references": [
+      {
+        "address": "0x11c8402",
+        "id": 1432,
+        "instruction": "mov ecx, 0x598"
+      },
+      {
+        "address": "0x11c855c",
+        "id": 1451,
+        "instruction": "mov ecx, 0x5ab"
+      },
+      {
+        "address": "0x11c8314",
+        "id": 1430,
+        "instruction": "mov ecx, 0x596"
+      },
+      {
+        "address": "0x11c8103",
+        "id": 1433,
+        "instruction": "mov ecx, 0x599"
+      },
+      {
+        "address": "0x11c81a9",
+        "id": 1436,
+        "instruction": "mov ecx, 0x59c"
+      },
+      {
+        "address": "0x11c8a74",
+        "id": 1450,
+        "instruction": "mov ecx, 0x5aa"
+      },
+      {
+        "address": "0x11c443e",
+        "id": 1030,
+        "instruction": "mov edx, 0x406"
+      },
+      {
+        "address": "0x11c4499",
+        "id": 1030,
+        "instruction": "mov edx, 0x406"
+      },
+      {
+        "address": "0x11c86f8",
+        "id": 1431,
+        "instruction": "mov ecx, 0x597"
+      },
+      {
+        "address": "0x11c8820",
+        "id": 1431,
+        "instruction": "mov ecx, 0x597"
+      },
+      {
+        "address": "0x11c891c",
+        "id": 1437,
+        "instruction": "mov ecx, 0x59d"
+      },
+      {
+        "address": "0x11c7fe1",
+        "id": 1435,
+        "instruction": "mov ecx, 0x59b"
+      },
+      {
+        "address": "0x11c7e51",
+        "id": 1434,
+        "instruction": "mov ecx, 0x59a"
+      },
+      {
+        "address": "0x11c891c",
+        "id": 1437,
+        "instruction": "mov ecx, 0x59d"
+      },
+      {
+        "address": "0x11c3ab0",
+        "id": 1030,
+        "instruction": "mov dword ptr [rcx + 0x13c], 0x406"
+      }
+    ]
+  },
+  {
+    "class_id": 1,
+    "factory_entry": "0x11c584e",
+    "vtable": "0x1f8f3e0",
+    "selector": "0x11c6200",
+    "methods": [
+      "0x11c4b90",
+      "0x137990",
+      "0x11c3ac0",
+      "0x11c4bc0",
+      "0x11c6200",
+      "0x11c71d0",
+      "0x11c73b0",
+      "0x11c5fb0",
+      "0x11c9bb0",
+      "0x11c9790",
+      "0x11c7c50",
+      "0x137990",
+      "0xc8f960",
+      "0x11c4ba0",
+      "0x11c4bb0",
+      "0x11c4190",
+      "0x11c63e0",
+      "0x10a6960",
+      "0x73fa50"
+    ],
+    "selector_callgraph_functions": [
+      "0x11c3ac0",
+      "0x11c41e0",
+      "0x11c4a60",
+      "0x11c4bc0",
+      "0x11c6200"
+    ],
+    "known_spell_references": [
+      {
+        "address": "0x11c3ac0",
+        "id": 2530,
+        "instruction": "mov dword ptr [rcx + 0x13c], 0x9e2"
+      }
+    ]
+  },
+  {
+    "class_id": 2,
+    "factory_entry": "0x11c5886",
+    "vtable": "0x1f8f480",
+    "selector": "0x11ca970",
+    "methods": [
+      "0x11c4b90",
+      "0x137990",
+      "0x11c4c60",
+      "0x11ca7e0",
+      "0x11ca970",
+      "0x11c71d0",
+      "0x11c73b0",
+      "0x11c5fb0",
+      "0x11c9bb0",
+      "0x11c9790",
+      "0x11c7c50",
+      "0x137990",
+      "0x11c8dc0",
+      "0x11c4ba0",
+      "0x11c4bb0",
+      "0x11c4190",
+      "0x11c63e0",
+      "0x10a6960",
+      "0x73fa50"
+    ],
+    "selector_callgraph_functions": [
+      "0x11c41e0",
+      "0x11c4a60",
+      "0x11c4c60",
+      "0x11c6200",
+      "0x11c8cc0",
+      "0x11ca7e0",
+      "0x11ca970"
+    ],
+    "known_spell_references": [
+      {
+        "address": "0x11c5001",
+        "id": 1530,
+        "instruction": "mov dword ptr [rbx + 0x13c], 0x5fa"
+      }
+    ]
+  },
+  {
+    "class_id": 3,
+    "factory_entry": "0x11c58b3",
+    "vtable": "0x1f8f520",
+    "selector": "0x11c6c80",
+    "methods": [
+      "0x11c4b90",
+      "0x137990",
+      "0x11c44e0",
+      "0x11c4bc0",
+      "0x11c6c80",
+      "0x11c71d0",
+      "0x11c73b0",
+      "0x11c5fb0",
+      "0x11c9bb0",
+      "0x11c9790",
+      "0x11c7c50",
+      "0x137990",
+      "0xc8f960",
+      "0x11c4ba0",
+      "0x11c4bb0",
+      "0x11c4190",
+      "0x11c63e0",
+      "0x10a6960",
+      "0x73fa50"
+    ],
+    "selector_callgraph_functions": [
+      "0x11c41e0",
+      "0x11c44e0",
+      "0x11c4bc0",
+      "0x11c6c80"
+    ],
+    "known_spell_references": [
+      {
+        "address": "0x11c44ea",
+        "id": 2040,
+        "instruction": "mov dword ptr [rcx + 0x13c], 0x7f8"
+      },
+      {
+        "address": "0x11c455b",
+        "id": 2041,
+        "instruction": "mov dword ptr [rdx], 0x7f9"
+      }
+    ]
+  },
+  {
+    "class_id": 4,
+    "factory_entry": "0x11c58eb",
+    "vtable": "0x1f8f5c0",
+    "selector": "0x11c6200",
+    "methods": [
+      "0x11ca630",
+      "0x11c3af0",
+      "0x11c3ad0",
+      "0x11c4bc0",
+      "0x11c6200",
+      "0x11c71d0",
+      "0x11c73b0",
+      "0x11c5fb0",
+      "0x11c9bb0",
+      "0x11c9790",
+      "0x11c7c50",
+      "0x11c3b10",
+      "0xc8f960",
+      "0x11c4ba0",
+      "0x11c4bb0",
+      "0x11c4190",
+      "0x11c63e0",
+      "0x10a6960",
+      "0x73fa50"
+    ],
+    "selector_callgraph_functions": [
+      "0x11c3ad0",
+      "0x11c41e0",
+      "0x11c4a60",
+      "0x11c4bc0",
+      "0x11c6200"
+    ],
+    "known_spell_references": [
+      {
+        "address": "0x11c3ad0",
+        "id": 3000,
+        "instruction": "mov dword ptr [rcx + 0x13c], 0xbb8"
+      }
+    ]
+  },
+  {
+    "class_id": 5,
+    "factory_entry": "0x11c5920",
+    "vtable": "0x1f8f660",
+    "selector": "0x11cad30",
+    "methods": [
+      "0x11c4b90",
+      "0x137990",
+      "0x11c5020",
+      "0x11caaf0",
+      "0x11cad30",
+      "0x11c71d0",
+      "0x11c73b0",
+      "0x11c5fb0",
+      "0x11c9bb0",
+      "0x11c9790",
+      "0x11c7c50",
+      "0x137990",
+      "0xc8f960",
+      "0x11c4ba0",
+      "0x11c4bb0",
+      "0x11c4190",
+      "0x11c63e0",
+      "0x10a6960",
+      "0x73fa50"
+    ],
+    "selector_callgraph_functions": [
+      "0x11c41e0",
+      "0x11c4a60",
+      "0x11c5020",
+      "0x11c5a50",
+      "0x11c6180",
+      "0x11c6200",
+      "0x11c6d10",
+      "0x11c8f20",
+      "0x11c9490",
+      "0x11caaf0",
+      "0x11cad30"
+    ],
+    "known_spell_references": [
+      {
+        "address": "0x11c5106",
+        "id": 1602,
+        "instruction": "mov dword ptr [rdx + 4], 0x642"
+      },
+      {
+        "address": "0x11c51a5",
+        "id": 1607,
+        "instruction": "mov dword ptr [rdx + 4], 0x647"
+      },
+      {
+        "address": "0x11c524c",
+        "id": 1603,
+        "instruction": "mov dword ptr [rdx + 4], 0x643"
+      },
+      {
+        "address": "0x11c52f3",
+        "id": 1604,
+        "instruction": "mov dword ptr [rdx + 4], 0x644"
+      },
+      {
+        "address": "0x11c5392",
+        "id": 1601,
+        "instruction": "mov dword ptr [rdx + 4], 0x641"
+      },
+      {
+        "address": "0x11c5439",
+        "id": 1600,
+        "instruction": "mov dword ptr [rdx + 4], 0x640"
+      },
+      {
+        "address": "0x11c5478",
+        "id": 1200,
+        "instruction": "mov dword ptr [rbx + 0x13c], 0x4b0"
+      }
+    ]
+  },
+  {
+    "class_id": 6,
+    "factory_entry": "0x11c594a",
+    "vtable": "0x1f8f700",
+    "selector": "0x11c6200",
+    "methods": [
+      "0x11c4b90",
+      "0x137990",
+      "0x11c3b50",
+      "0x11c4bc0",
+      "0x11c6200",
+      "0x11c71d0",
+      "0x11c73b0",
+      "0x11c5fb0",
+      "0x11c9bb0",
+      "0x11c9790",
+      "0x11c7c50",
+      "0x137990",
+      "0xc8f960",
+      "0x11c4ba0",
+      "0x11c4bb0",
+      "0x11c4190",
+      "0x11c63e0",
+      "0x10a6960",
+      "0x73fa50"
+    ],
+    "selector_callgraph_functions": [
+      "0x11c3b50",
+      "0x11c41e0",
+      "0x11c4a60",
+      "0x11c4bc0",
+      "0x11c6200"
+    ],
+    "known_spell_references": [
+      {
+        "address": "0x11c3b50",
+        "id": 3200,
+        "instruction": "mov dword ptr [rcx + 0x13c], 0xc80"
+      }
+    ]
+  }
+]

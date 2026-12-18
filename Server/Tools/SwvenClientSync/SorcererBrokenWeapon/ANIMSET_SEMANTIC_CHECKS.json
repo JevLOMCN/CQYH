@@ -1,0 +1,329 @@
+{
+  "checks": 32,
+  "all_candidate_actions_resolve": true,
+  "unchanged_weapon_animsets": true,
+  "ability_packages_unchanged": true,
+  "rows": [
+    {
+      "sex": "F",
+      "spell": 3201,
+      "rune": 0,
+      "rune_label": "无铭文",
+      "pose": "UM",
+      "animation": "Cast_DemonBall_New_1",
+      "stock_available": false,
+      "candidate_available": true
+    },
+    {
+      "sex": "F",
+      "spell": 3201,
+      "rune": 0,
+      "rune_label": "无铭文",
+      "pose": "UM",
+      "animation": "Cast_DemonBall_New_2",
+      "stock_available": false,
+      "candidate_available": true
+    },
+    {
+      "sex": "F",
+      "spell": 3201,
+      "rune": 0,
+      "rune_label": "无铭文",
+      "pose": "WP_Up",
+      "animation": "Cast_DemonBall_New_1",
+      "stock_available": true,
+      "candidate_available": true
+    },
+    {
+      "sex": "F",
+      "spell": 3201,
+      "rune": 0,
+      "rune_label": "无铭文",
+      "pose": "WP_Up",
+      "animation": "Cast_DemonBall_New_2",
+      "stock_available": true,
+      "candidate_available": true
+    },
+    {
+      "sex": "F",
+      "spell": 3201,
+      "rune": 1,
+      "rune_label": "魔染印",
+      "pose": "UM",
+      "animation": "Cast_DemonBall_New_1",
+      "stock_available": false,
+      "candidate_available": true
+    },
+    {
+      "sex": "F",
+      "spell": 3201,
+      "rune": 1,
+      "rune_label": "魔染印",
+      "pose": "UM",
+      "animation": "Cast_DemonBall_New_2",
+      "stock_available": false,
+      "candidate_available": true
+    },
+    {
+      "sex": "F",
+      "spell": 3201,
+      "rune": 1,
+      "rune_label": "魔染印",
+      "pose": "WP_Up",
+      "animation": "Cast_DemonBall_New_1",
+      "stock_available": true,
+      "candidate_available": true
+    },
+    {
+      "sex": "F",
+      "spell": 3201,
+      "rune": 1,
+      "rune_label": "魔染印",
+      "pose": "WP_Up",
+      "animation": "Cast_DemonBall_New_2",
+      "stock_available": true,
+      "candidate_available": true
+    },
+    {
+      "sex": "F",
+      "spell": 3201,
+      "rune": 2,
+      "rune_label": "Rune2",
+      "pose": "UM",
+      "animation": "Cast_DemonBall_New_1",
+      "stock_available": false,
+      "candidate_available": true
+    },
+    {
+      "sex": "F",
+      "spell": 3201,
+      "rune": 2,
+      "rune_label": "Rune2",
+      "pose": "UM",
+      "animation": "Cast_DemonBall_New_2",
+      "stock_available": false,
+      "candidate_available": true
+    },
+    {
+      "sex": "F",
+      "spell": 3201,
+      "rune": 2,
+      "rune_label": "Rune2",
+      "pose": "WP_Up",
+      "animation": "Cast_DemonBall_New_1",
+      "stock_available": true,
+      "candidate_available": true
+    },
+    {
+      "sex": "F",
+      "spell": 3201,
+      "rune": 2,
+      "rune_label": "Rune2",
+      "pose": "WP_Up",
+      "animation": "Cast_DemonBall_New_2",
+      "stock_available": true,
+      "candidate_available": true
+    },
+    {
+      "sex": "F",
+      "spell": 3201,
+      "rune": 3,
+      "rune_label": "Rune3",
+      "pose": "UM",
+      "animation": "Cast_DemonBall_New_1",
+      "stock_available": false,
+      "candidate_available": true
+    },
+    {
+      "sex": "F",
+      "spell": 3201,
+      "rune": 3,
+      "rune_label": "Rune3",
+      "pose": "UM",
+      "animation": "Cast_DemonBall_New_2",
+      "stock_available": false,
+      "candidate_available": true
+    },
+    {
+      "sex": "F",
+      "spell": 3201,
+      "rune": 3,
+      "rune_label": "Rune3",
+      "pose": "WP_Up",
+      "animation": "Cast_DemonBall_New_1",
+      "stock_available": true,
+      "candidate_available": true
+    },
+    {
+      "sex": "F",
+      "spell": 3201,
+      "rune": 3,
+      "rune_label": "Rune3",
+      "pose": "WP_Up",
+      "animation": "Cast_DemonBall_New_2",
+      "stock_available": true,
+      "candidate_available": true
+    },
+    {
+      "sex": "M",
+      "spell": 3201,
+      "rune": 0,
+      "rune_label": "无铭文",
+      "pose": "UM",
+      "animation": "Cast_DemonBall_New_1",
+      "stock_available": false,
+      "candidate_available": true
+    },
+    {
+      "sex": "M",
+      "spell": 3201,
+      "rune": 0,
+      "rune_label": "无铭文",
+      "pose": "UM",
+      "animation": "Cast_DemonBall_New_2",
+      "stock_available": false,
+      "candidate_available": true
+    },
+    {
+      "sex": "M",
+      "spell": 3201,
+      "rune": 0,
+      "rune_label": "无铭文",
+      "pose": "WP_Up",
+      "animation": "Cast_DemonBall_New_1",
+      "stock_available": true,
+      "candidate_available": true
+    },
+    {
+      "sex": "M",
+      "spell": 3201,
+      "rune": 0,
+      "rune_label": "无铭文",
+      "pose": "WP_Up",
+      "animation": "Cast_DemonBall_New_2",
+      "stock_available": true,
+      "candidate_available": true
+    },
+    {
+      "sex": "M",
+      "spell": 3201,
+      "rune": 1,
+      "rune_label": "魔染印",
+      "pose": "UM",
+      "animation": "Cast_DemonBall_New_1",
+      "stock_available": false,
+      "candidate_available": true
+    },
+    {
+      "sex": "M",
+      "spell": 3201,
+      "rune": 1,
+      "rune_label": "魔染印",
+      "pose": "UM",
+      "animation": "Cast_DemonBall_New_2",
+      "stock_available": false,
+      "candidate_available": true
+    },
+    {
+      "sex": "M",
+      "spell": 3201,
+      "rune": 1,
+      "rune_label": "魔染印",
+      "pose": "WP_Up",
+      "animation": "Cast_DemonBall_New_1",
+      "stock_available": true,
+      "candidate_available": true
+    },
+    {
+      "sex": "M",
+      "spell": 3201,
+      "rune": 1,
+      "rune_label": "魔染印",
+      "pose": "WP_Up",
+      "animation": "Cast_DemonBall_New_2",
+      "stock_available": true,
+      "candidate_available": true
+    },
+    {
+      "sex": "M",
+      "spell": 3201,
+      "rune": 2,
+      "rune_label": "Rune2",
+      "pose": "UM",
+      "animation": "Cast_DemonBall_New_1",
+      "stock_available": false,
+      "candidate_available": true
+    },
+    {
+      "sex": "M",
+      "spell": 3201,
+      "rune": 2,
+      "rune_label": "Rune2",
+      "pose": "UM",
+      "animation": "Cast_DemonBall_New_2",
+      "stock_available": false,
+      "candidate_available": true
+    },
+    {
+      "sex": "M",
+      "spell": 3201,
+      "rune": 2,
+      "rune_label": "Rune2",
+      "pose": "WP_Up",
+      "animation": "Cast_DemonBall_New_1",
+      "stock_available": true,
+      "candidate_available": true
+    },
+    {
+      "sex": "M",
+      "spell": 3201,
+      "rune": 2,
+      "rune_label": "Rune2",
+      "pose": "WP_Up",
+      "animation": "Cast_DemonBall_New_2",
+      "stock_available": true,
+      "candidate_available": true
+    },
+    {
+      "sex": "M",
+      "spell": 3201,
+      "rune": 3,
+      "rune_label": "Rune3",
+      "pose": "UM",
+      "animation": "Cast_DemonBall_New_1",
+      "stock_available": false,
+      "candidate_available": true
+    },
+    {
+      "sex": "M",
+      "spell": 3201,
+      "rune": 3,
+      "rune_label": "Rune3",
+      "pose": "UM",
+      "animation": "Cast_DemonBall_New_2",
+      "stock_available": false,
+      "candidate_available": true
+    },
+    {
+      "sex": "M",
+      "spell": 3201,
+      "rune": 3,
+      "rune_label": "Rune3",
+      "pose": "WP_Up",
+      "animation": "Cast_DemonBall_New_1",
+      "stock_available": true,
+      "candidate_available": true
+    },
+    {
+      "sex": "M",
+      "spell": 3201,
+      "rune": 3,
+      "rune_label": "Rune3",
+      "pose": "WP_Up",
+      "animation": "Cast_DemonBall_New_2",
+      "stock_available": true,
+      "candidate_available": true
+    }
+  ],
+  "gui_verified": false
+}

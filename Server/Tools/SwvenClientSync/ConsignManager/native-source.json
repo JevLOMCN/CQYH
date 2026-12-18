@@ -1,0 +1,12 @@
+{
+  "source": "D:\\login-dotnet8\\SwvenAdapter\\Native\\OwnedConsignSellingBridge.h",
+  "before_sha256": "86092475976091D4C84A2E00C2DC754746DB6567871C9D51D828D63233846002",
+  "candidate_sha256": "FB28D7913DFF0E50FD196BCC09899586CC569E782BBF56E79EAF2020D5C2356F",
+  "role_dispatch_source_unchanged_sha256": "6E010EC0C29EB80933AE23947456832DC8DC01376FCCD5FC27A08F6F4D63BF32",
+  "new_manager_rva": "30C810C",
+  "state_rva": "30C811C",
+  "list_rva": "30C81F4",
+  "guard_rva": "30C8578",
+  "source_of_addresses": "two raw RIP-relative LEAs and guard load/store in exact current B40560 getter",
+  "live_memory_read_performed": false
+}

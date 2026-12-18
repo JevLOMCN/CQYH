@@ -1,0 +1,22 @@
+{
+  "files": [
+    {
+      "candidate": "D:\\1.05\\compat-audit-20261211\\new-features\\commerce\\consign-v31\\listing-v2\\CanonicalConsignEnvelope.cs",
+      "target": "D:\\login-dotnet8\\SwvenAdapter\\Runtime\\CanonicalConsignEnvelope.cs",
+      "old_sha256": "E240BD54F0534AA7532539478328782349AED7D142673C7FB3CF75545674821B",
+      "sha256": "75D94A76D181EDA4B590E1B1586595EDF0810CB231C5E604A06781F0EBDC9E20"
+    },
+    {
+      "candidate": "D:\\1.05\\compat-audit-20261211\\new-features\\commerce\\consign-v31\\listing-v2\\SwvenCommerceCodec.cs",
+      "target": "D:\\login-dotnet8\\SwvenAdapter\\Runtime\\SwvenCommerceCodec.cs",
+      "old_sha256": "0154779DA1BA4D876ED8EF9D00C123662E7D6130EE34D9F7510BB8E6E29C59B2",
+      "sha256": "786ADC8BEF2BBD608FD53A5CCEA927277F4FBAB1145F5AB6926844878DF24D3B"
+    },
+    {
+      "candidate": "D:\\1.05\\compat-audit-20261212\\consign-listing-fields\\Native\\OwnedConsignSellingBridge.h",
+      "target": "D:\\login-dotnet8\\SwvenAdapter\\Native\\OwnedConsignSellingBridge.h",
+      "old_sha256": "FB28D7913DFF0E50FD196BCC09899586CC569E782BBF56E79EAF2020D5C2356F",
+      "sha256": "9A9F8963B215E0C13A9E71A2B2CF6101E1BB6AB9FAC67A0208383B928B35F934"
+    }
+  ]
+}

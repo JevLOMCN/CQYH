@@ -1,4 +1,12 @@
-#include "stdafx.h"
+﻿#include "stdafx.h"
+#include "../item/ws_equipped_skill.inc"
+#include "ws_pose_event.h"
+#include "ws_wushuang_runtime.h"
+#include "ws_strengthen_runtime.h"
+#include "warrior_attack_trace.h"
+#include "ws_physical_cadence_policy.h"
+#include "ws_privilege_runtime.h"
+#include "ws_luck_runtime.h"
 #include "message_handler.h"
 #include "imessage_notifier.h"
 #include "g2c_message.h"
@@ -8,20 +16,64 @@
 #include "id_def.h"
 #include "game_world.h"
 #include "role.h"
+#include "taoist_skills.h"
 #include "spell_data.h"
 #include "spell.h"
 #include "spell_config.h"
 #include "server_config.h"
+#include "sorcerer_login_policy.h"
+#include "sorcerer_auto_skill.h"
+#include "sorcerer_cond_switch_policy.h"
+#include "sorcerer_spell_policy.h"
+#include "rogue_instant_self.h"
 
 #ifndef _ROBOT
 
 using namespace ExternalMessage;
 
+BOOL CCliMessageHandler::DoSyncSpellCharges(CRole* role,UINT16 spell,UINT8 charges,UINT32 rechargeMS)
+{
+    G2C_SYNC_SPELL_CHARGES* message=nullptr;INT32 result=0;
+    LOG_PROCESS_ERROR(role);
+    message=reinterpret_cast<G2C_SYNC_SPELL_CHARGES*>(m_poPacketAllocator->Alloc(sizeof(G2C_SYNC_SPELL_CHARGES)));
+    LOG_PROCESS_ERROR(message);
+    message->wMsg=g2c_sync_spell_charges;message->wSpellID=spell;message->byCharges=charges;message->dwRechargeMS=rechargeMS;
+    result=m_poNotifier->SendToUser(role->GetSessionID(),reinterpret_cast<PACKET_BUFFER*>(message),sizeof(*message));
+    LOG_PROCESS_ERROR(result);return TRUE;
+Exit0:
+    if(message)m_poPacketAllocator->Free(reinterpret_cast<PACKET_BUFFER*>(message));
+    return FALSE;
+}
+
 void CCliMessageHandler::OnCastSpellEx(CRole* poRole, const char* pData)
 {
+    const bool mountedRidingRequest = reinterpret_cast<const C2G_CAST_SPELL_EX*>(pData)->wSpellID == 4587 &&
+        (poRole->GetCurrentMountID() != 0 || poRole->GetFlag().CheckFlag(cfOnMount));
+    const auto* selfKey=reinterpret_cast<const C2G_CAST_SPELL_EX*>(pData);
+    if((!selfKey->dwTargetID || selfKey->dwTargetID==poRole->GetObjID()) &&
+       poRole->QueueMeleeSupport(selfKey->wSpellID,selfKey->bySerial))return;
+    if(!mountedRidingRequest && poRole->GetWsPrivilege().QueueBattleSpell(poRole,pData,false))return;
+    poRole->GetWsPrivilege().ManualBattleInput(poRole);
 	INT32 nResult = errUnknownError;
 	INT32 nRetCode = 0;
 	C2G_CAST_SPELL_EX* pMsg = (C2G_CAST_SPELL_EX*)pData;
+	// Empty-ground force melee must not enter the missile/assist replay queue.
+	const bool groundMelee = poRole->GetClass() == clsSorcerer
+		&& pMsg->wSpellID == 3200 && pMsg->dwTargetID == 0;
+	if (groundMelee)
+	{
+		poRole->ClearSpellCache();
+		for (int id : {3200, 3201, 3217})
+		{
+			cqyh::sorcerer_auto::Cancel(poRole, id);
+			if (CSpellSet* burst = poRole->GetSpellBook().GetSpellSet(id))
+				burst->RecordNextSpell(poRole, 0, 0);
+		}
+		poRole->SetClientUploadTargetID(0);
+		poRole->SetLastTargetID(0);
+		poRole->SelectFocus(0);
+	}
+	else if (cqyh::sorcerer_auto::DeferManual(poRole, *pMsg)) return;
 	CCharacter* poTarget = NULL;
 	CSpellSet* poSpellSet = NULL;
 	CSpellSet* poSwitchSet = NULL;
@@ -33,9 +85,26 @@ void CCliMessageHandler::OnCastSpellEx(CRole* poRole, const char* pData)
 	INT64 nTargetX = ConvertCoordN2S(pMsg->wTargetX);
 	INT64 nTargetY = ConvertCoordN2S(pMsg->wTargetY);
 	INT64 nTargetZ = ConvertCoordN2S(pMsg->wTargetZ);
+	const INT32 nRequestSpellID = pMsg->wSpellID;
+	INT32 nResolvedSpellID = nRequestSpellID;
 
 	PROCESS_ERROR_RET_CODE(!poRole->IsFreeMode(), errFreeMode);
 
+	// Sorcerer left-click normally sends 3200; promote to 妖术弹/初级妖术弹.
+	if (poRole->GetClass() == clsSorcerer && nRequestSpellID == 3200)
+	{
+		nResolvedSpellID = cqyh::sorcerer::ResolveLeftClickAttack(
+			poRole->GetClass(),
+			nRequestSpellID,
+			poRole->GetSpellBook().GetSpellSet(3201) != NULL,
+			poRole->GetSpellBook().GetSpellSet(3217) != NULL,
+			pMsg->dwTargetID != 0);
+		pMsg->wSpellID = static_cast<UINT16>(nResolvedSpellID);
+	}
+
+    // Queue before facing changes. Each remaining 1933 scan reads the live direction.
+    if(poRole->GetClass()==clsRogue && poRole->GetSpellBook().GetSpellSet(nRequestSpellID) &&
+       poRole->QueueWarriorHeldAttack(nRequestSpellID,pMsg->bySerial,pMsg->dwTargetID,nTargetX,nTargetY,nTargetZ))return;
 	// Turn to face the target
 	if (pMsg->byRotateToTarget)
 	{
@@ -64,14 +133,51 @@ void CCliMessageHandler::OnCastSpellEx(CRole* poRole, const char* pData)
 
 	//DBG("req serial: %d", pMsg->bySerial);
 
-	poSpell = poSpellSet->GetSpell();
-	LOG_PROCESS_ERROR(poSpell);
+    poSpell = poSpellSet->GetSpell();
+    // A delayed shortcut request can arrive after the last equipment source was removed.
+    if (!poSpell && WsTemporaryWeaponSkill(pMsg->wSpellID) && poSpellSet->GetRefCount()==0) {
+        DoRemoveSpell(poRole,pMsg->wSpellID);
+        nResult=errSpellNotExists;
+        goto Exit0;
+    }
+    LOG_PROCESS_ERROR(poSpell);
+    // The auto-cast request has no separate flag. A satisfied summon request
+    // must settle its own serial before it can interrupt another cast.
+    if(poRole->GetClass()==clsTaoist && !poRole->IsDead() && !poRole->IsLoading() &&
+       ((nRequestSpellID==3003 && poSpell->GetAttr(satCasterCheckNode)==18605) ||
+        (nRequestSpellID==3008 && poSpell->GetAttr(satCasterCheckNode)==18606)) &&
+       poRole->GetPetCount()>=2 && !cqyh::taoist::CanSummonCore(poRole,nRequestSpellID,2)){
+        DoCastOver(poRole,nRequestSpellID,pMsg->bySerial);
+        return;
+    }
+    // Reusing Riding while mounted is an exit command, not another mount-up
+    // cast. Resolve it before recovery/cache admission so a delayed replay
+    // cannot turn an already completed dismount into mounting again.
+    if (poSpell->GetID() == 4587 &&
+        (poRole->GetCurrentMountID() != 0 || poRole->GetFlag().CheckFlag(cfOnMount)))
+    {
+        PROCESS_ERROR_RET_CODE(!poRole->IsDead(), errSpellCastNoLive);
+        poRole->ClearSpellCache();
+        poRole->BreakCast(TRUE, FALSE);
+        poRole->SetSpellSerial(pMsg->bySerial);
+        INF("[MountExit] cause=riding-request role=%u mount=%d serial=%u",
+            poRole->GetObjID(), poRole->GetCurrentMountID(), pMsg->bySerial);
+        poRole->OffMount();
+        DoCastOver(poRole, 4587, pMsg->bySerial);
+        return;
+    }
+    if(poRole->QueueWarriorChargeFollowup(poSpell->GetID(),pMsg->bySerial,pMsg->dwTargetID,
+        nTargetX,nTargetY,nTargetZ))return;
 
 	{
 		// Whether to cancel the current spell
 		CSpellInstance* poCastingSpell = poRole->GetCastingSpell();    // Get the currently casting spell
 		if (poCastingSpell != NULL)
 		{
+            // Native held melee can submit the next swing before recovery ends.
+            // Warrior and spear replacement swings share their own class's base clock.
+            if(poRole->QueueWarriorHeldAttack(poSpell->GetID(),pMsg->bySerial,pMsg->dwTargetID,
+                nTargetX,nTargetY,nTargetZ))return;
 			PROCESS_ERROR_RET_CODE(poCastingSpell->GetID() != poSpell->GetID(), errSpellCasting);
 
 			INT32 nCancelType = poCastingSpell->GetAttr(satCancelType);
@@ -117,6 +223,10 @@ void CCliMessageHandler::OnCastSpellEx(CRole* poRole, const char* pData)
 	poRole->SetClientUploadTargetID(pMsg->dwTargetID);
 
 	poTarget = CGameWorld::GetInstance().FindValidCharacter(pMsg->dwTargetID);
+	if (pMsg->wSpellID == 3201) {
+		static int remaining = 32;
+		if (remaining-- > 0) INF("WS sorcerer request role=%u target=%u found=%d dead=%d x=%u y=%u serial=%u", poRole->GetObjID(), pMsg->dwTargetID, poTarget ? 1 : 0, poTarget && poTarget->IsDead() ? 1 : 0, pMsg->wTargetX, pMsg->wTargetY, pMsg->bySerial);
+	}
 
 	poRole->SetSpellSerial(pMsg->bySerial);
 
@@ -146,7 +256,38 @@ Exit0:
 		LOG_CHECK_ERROR(nRetCode);
 	}
 	else
-		poRole->ErrorCodeNotify( nResult, pMsg->wSpellID, pMsg->bySerial);
+	{
+		const INT32 nFailSpellID = pMsg->wSpellID;
+        // A rejected physical cast never reaches _OnCastOver. Settle only
+        // the rejected serial; preserve focus, queued input and attack clock.
+        if(poSpell && IsPhysicalSpellAttack(poSpell->GetAttr(satAttackType)) &&
+           ((poRole->GetClass()==clsWarrior && !pMsg->dwTargetID) ||
+            nResult==errSpellOutOfMana || nResult==errSpellOutOfRange || nResult==errSpellNoTarget ||
+            nResult==errSpellObstacled || nResult==errSpellInvalidDirection ||
+            (nResult>=errSpellInValidTargetRoleState && nResult<=errSpellInValidTargetNeverBeHit)))
+            DoCastOver(poRole,nRequestSpellID,pMsg->bySerial);
+		// Invalid/far/lost missile targets must clear continuous cast queues and
+		// unlock the client with CastOver; otherwise it keeps empty-swinging.
+		else if (poRole->GetClass() == clsSorcerer
+			&& cqyh::sorcerer::IsMissileBurst(nFailSpellID)
+			&& cqyh::sorcerer::StopsMissileBurst(nResult))
+		{
+			poRole->ClearSpellCache();
+			if (poSpellSet != NULL)
+				poSpellSet->RecordNextSpell(poRole, 0, 0);
+			else if (CSpellSet* burst = poRole->GetSpellBook().GetSpellSet(nFailSpellID))
+				burst->RecordNextSpell(poRole, 0, 0);
+			// Drop continuous lock chain so the client stops empty-swinging.
+			poRole->SetClientUploadTargetID(0);
+			poRole->SetLastTargetID(0);
+			poRole->SelectFocus(0);
+			DoCastOver(poRole, nFailSpellID, pMsg->bySerial);
+			cqyh::sorcerer_auto::Cancel(poRole, nFailSpellID);
+			if (nRequestSpellID != nFailSpellID)
+				cqyh::sorcerer_auto::Cancel(poRole, nRequestSpellID);
+		}
+		poRole->ErrorCodeNotify(nResult, nFailSpellID, pMsg->bySerial);
+	}
 	return;
 }
 
@@ -162,7 +303,13 @@ void CCliMessageHandler::OnDirectlyCastSpell(CRole* poRole, const char* pData)
 	LOG_PROCESS_ERROR_RET_CODE(poSpell != NULL, errSpellNotExists);
 	LOG_PROCESS_ERROR_RET_CODE(poSpell->GetAttr(satCastType) == spctDirectly, errUnknownError);
 
-	poTarget = CGameWorld::GetInstance().FindValidCharacter(pMsg->dwTargetID);
+	if (poSpell->GetID()==4000 || poSpell->GetID()==4001) {
+        // The pose request only acknowledges a pending server event.
+        cqyh::pose::ClientReady(poRole,poSpell->GetID());
+        return;
+    }
+    poRole->GetWsPrivilege().ManualBattleInput(poRole);
+    poTarget = CGameWorld::GetInstance().FindValidCharacter(pMsg->dwTargetID);
 
 
 	nResult = poRole->CastSpell(poSpell, poTarget, ConvertCoordN2S(pMsg->wTargetX), ConvertCoordN2S(pMsg->wTargetY), ConvertCoordN2S(pMsg->wTargetZ));
@@ -183,6 +330,7 @@ void CCliMessageHandler::OnCastSwitchSpell(CRole* poRole, const char* pData)
 	INT32 nRetCode = 0;
 	CSpell* poSpell = NULL;
 	CSpellSet* poSet = NULL;
+    bool seamlessSwitch=false;
 	C2G_CAST_SWITCH_SPELL* pMsg = (C2G_CAST_SWITCH_SPELL*)pData;
 
 	poSet = poRole->GetSpellBook().GetSpellSet(pMsg->wSpellID);
@@ -190,7 +338,70 @@ void CCliMessageHandler::OnCastSwitchSpell(CRole* poRole, const char* pData)
 
 	poSpell = poSet->GetSpell();
 	LOG_PROCESS_ERROR_RET_CODE(poSpell != NULL, errSpellNotExists);
-	LOG_PROCESS_ERROR_RET_CODE(poSpell->GetAttr(satCastType) == spctSwitch, errUnknownError);
+    cqyh::pose::Effect(poRole);
+	if(poRole->GetClass()==clsRogue && cqyh::rogue_instant::Is(poSpell->GetID()))
+	{
+		nResult=cqyh::rogue_instant::Cast(poRole,poSpell);
+		LOG_PROCESS_ERROR_RET_CODE(nResult==errSuccess,nResult);
+		return;
+	}
+    // Ending an owned Archer mode is free and never blocked by its activation CD.
+    if(poRole->GetClass()==clsArcher&&(poSpell->GetID()==2052||poSpell->GetID()==2057)){
+        const int first=poSpell->GetID()==2052?20520:20570;
+        const int last=poSpell->GetID()==2052?20522:20573;
+        bool removed=false;
+        for(int id=first;id<=last;++id)if(auto* state=poRole->GetFirstAura(id))
+            if(state->GetCasterID()==poRole->GetObjID()){poRole->RemoveAura(state,TRUE);removed=true;}
+        if(removed)return;
+    }
+    // A true zero-action switch never needs to seize movement or wait for a
+    // combat step. Keep native switch validation/costs, including during combat.
+    seamlessSwitch=poSpell->GetAttr(satCastType)==spctSwitch
+        &&poSpell->GetAttr(satPrepareTimeMin)==0&&poSpell->GetAttr(satPrepareTimeMax)==0
+        &&poSpell->GetAttr(satHardTime)==0;
+    if(poSpell->GetID()!=1206 && poRole->QueueMeleeSupport(poSpell->GetID(),0))return;
+    if(!seamlessSwitch&&poRole->GetWsPrivilege().QueueBattleSpell(poRole,pData,true))return;
+	// A stale client action or an unsupported imported cast type is a spell
+	// rejection, not a corrupt connection. Actual switch behavior still goes
+	// through CastInstantSpell and its resource/cooldown/condition checks.
+	// WS type5 Taoist timed self casts must use the normal role path:
+	// this preserves MP, bag-rune durability, CC and authored cooldowns.
+	if(poSpell->GetAttr(satCastType)==spctActive
+		&& (cqyh::wushuang::data::FindSpell(poSpell->GetID()) != nullptr
+            || (poRole->GetClass()==clsWarrior && (poSpell->GetID()==1046 || poSpell->GetID()==1047))
+            // The client sends type-5 self-cast 2049 through request33.
+            || (poRole->GetClass()==clsArcher && poSpell->GetID()==2049)
+            || (poRole->GetClass()==clsTaoist && (poSpell->GetID()==3025 || (poSpell->GetID()==3015 && poSpell->GetRuneSlot()==2)))
+			|| (poRole->GetClass()==clsSpear && (poSpell->GetID()==1209 || poSpell->GetID()==1212
+                || poSpell->GetID()==1213 || poSpell->GetID()==1214))
+			// Actual WS type5 -> request33. Native timed self buffs remain
+			// active spells and must retain normal cost, CC and cooldown checks.
+			|| (poRole->GetClass()==clsMage && poSpell->GetID()==2557)
+			|| (poRole->GetClass()==clsRogue && (poSpell->GetID()==1532
+				|| poSpell->GetID()==1533 || poSpell->GetID()==1538
+				|| poSpell->GetID()==1540 || poSpell->GetID()==1545
+				|| poSpell->GetID()==1547))))
+	{
+		PROCESS_ERROR_RET_CODE(!poRole->IsFreeMode(), errFreeMode);
+		poRole->GetWsPrivilege().ManualBattleInput(poRole);
+		nResult=poRole->CastSpell(poSpell,poRole,poRole->GetX(),poRole->GetY(),poRole->GetZ());
+		LOG_PROCESS_ERROR_RET_CODE(nResult==errSuccess,nResult);
+		return;
+	}
+	if(!seamlessSwitch)poRole->GetWsPrivilege().ManualBattleInput(poRole);
+	LOG_PROCESS_ERROR_RET_CODE(poSpell->GetAttr(satCastType) == spctSwitch, errSpellUnknown);
+	if (poSpell->GetID() == 3215)
+	{
+		if (CAuraInstance* aura = cqyh::sorcerer::FindDevour(poRole))
+		{
+			// Turning the existing switch off is free, including during its CD.
+			poRole->RemoveAura(aura, TRUE);
+			return;
+		}
+		LOG_PROCESS_ERROR_RET_CODE(cqyh::sorcerer::CanPayDevour(poRole->GetMp(), cqyh::sorcerer::DevourAmount(
+			poRole->GetAttr(catMaxMp), poSpell->GetExParam()->m_nX[0],
+			poSpell->GetExParam()->m_nX[1]), poRole->IsDead()), errSpellOutOfMana);
+	}
 
 	nResult = poRole->CastInstantSpell(poRole, poSpell, poRole, poRole->GetX(), poRole->GetY(), poRole->GetZ());
 	LOG_PROCESS_ERROR_RET_CODE(nResult == errSuccess, nResult);
@@ -200,7 +411,55 @@ Exit0:
 	if (nResult == errUnknownError)
 		KICK_ROLE(poRole, ktLogged);
 	else
-		poRole->ErrorCodeNotify( nResult, pMsg->wSpellID, 0);
+    {
+        // WS33 has no attack serial. Use the shipping StringMap text without
+        // rejecting the independent normal attack on every automatic retry.
+        if(seamlessSwitch && nResult==errSpellOutOfMana &&
+           (poRole->GetClass()==clsWarrior || poRole->GetClass()==clsSpear || poRole->GetClass()==clsRogue)){
+            struct Notice { UINT32 owner; INT64 until; };
+            static Notice notices[4096]={};
+            const UINT32 id=poRole->GetObjID();
+            const INT64 now=CGameWorld::GetInstance().GetGameFrame();
+            auto& notice=notices[id%4096];
+            if(notice.owner!=id || now>=notice.until){
+                notice={id,now+CONVERT_TIME(2000)};
+                poRole->Say(id,cltTvShow,reinterpret_cast<const char*>(u8"魔法不足,无法使用技能"));
+            }
+            return;
+        }
+        // A premature WS33 is independent of the current WS34 attack. Re-send
+        // the remaining clocks, never re-arm the switch or touch the swing serial.
+        if (nResult==errSpellNotReady && poSpell &&
+            ((poRole->GetClass()==clsSpear && (pMsg->wSpellID==1208 || pMsg->wSpellID==1215)) ||
+             (poRole->GetClass()==clsWarrior && seamlessSwitch)))
+        {
+            auto sync=[&](UINT32 key){
+                const int left=poRole->GetCoolDown().GetRemainFrm(key);
+                if(left>0) DoAddCooldown(poRole,key,left);
+                return left;
+            };
+            const int remaining=sync(MakeCoolDownID(COOLDOWN_SPELL,pMsg->wSpellID));
+            const auto* data=poSpell->GetData();
+            for(int i=0; i<data->m_nCdGrpCount; ++i)
+                sync(MakeCoolDownID(COOLDOWN_GROUP,data->m_CdGrp[i].m_nCdGrpID));
+            cqyh::warrior_trace::Record(poRole,"switch-cd",pMsg->wSpellID,0,poRole->GetFocusID(),remaining);
+            // WS33 carries no attack serial. A CD update is sufficient while a
+            // real swing is locked on a live monster; 1306 cancels held input
+            // on some clients. Do not turn a switch into a fabricated swing.
+            CSpellInstance* swing=poRole->GetCastingSpell();
+            if(poRole->GetClass()==clsWarrior && swing && cqyh::physical_cadence::Base(clsWarrior,swing->GetID())==1030)return;
+            if(swing && cqyh::physical_cadence::Base(clsSpear,swing->GetID())==1200)
+            {
+                const UINT32 target=swing->GetScanner().GetLockedTarget();
+                CCharacter* mob=target ? CGameWorld::GetInstance().FindValidCharacter(target) : nullptr;
+                if(mob && mob->GetObjType()==otNpc && !mob->IsDead() &&
+                   mob->GetScene()==poRole->GetScene() && poRole->CanAttack(mob) &&
+                   (!poRole->GetFocusID() || poRole->GetFocusID()==target))
+                    return;
+            }
+        }
+        poRole->ErrorCodeNotify(nResult,pMsg->wSpellID,0);
+    }
 	return;
 }
 
@@ -208,6 +467,7 @@ void CCliMessageHandler::OnCancelCast(CRole* poRole, const char* pData)
 {
 	INT32 nRetCode = 0;
 	C2G_ROLE_CANCEL_CAST* pMsg = (C2G_ROLE_CANCEL_CAST*)pData;
+	cqyh::sorcerer_auto::Cancel(poRole, pMsg->wSpellID);
 
 	CSpellInstance* spell = poRole->GetPendingSpell();
 
@@ -227,7 +487,10 @@ void CCliMessageHandler::OnSelectFocus(CRole* poRole, const char* pData)
 	CCharacter* poFocusChar = poRole->SelectFocus(pMsg->dwFocusID);
 
 	if (poFocusChar)
+	{
 		DoSyncFocusInfo(poRole, poFocusChar);
+		cqyh::luck::SendOwner(poRole, poFocusChar);
+	}
 
 	return;
 Exit0:
@@ -388,7 +651,20 @@ BOOL CCliMessageHandler::DoLearnItemSpell(CRole* poRole, INT32 nSpellID, INT32 n
 {
 	INT32 nRetCode = 0;
 
-	G2C_ROLE_LEARN_ITEM_SPELL* pMsg = (G2C_ROLE_LEARN_ITEM_SPELL*)m_poPacketAllocator->Alloc(sizeof(G2C_ROLE_LEARN_ITEM_SPELL));
+	// Project into the normal client skill list without writing a learned skill to DB.
+    if(poRole && WsTemporaryWeaponSkill(nSpellID)) {
+        auto set=poRole->GetSpellBook().GetSpellSet(nSpellID);
+        if(!set || set->GetRefCount()<=0)return FALSE;
+        if(poRole->IsInLogin())return TRUE; // replayed once on scene-ready
+        auto msg=(G2C_ROLE_LEARN_SPELL*)m_poPacketAllocator->Alloc(sizeof(G2C_ROLE_LEARN_SPELL));
+        if(!msg)return FALSE;
+        msg->wMsg=g2c_role_learn_spell;
+        msg->dwRoleID=poRole->GetObjID();
+        msg->wSpellID=nSpellID;
+        msg->bySpellLevel=set->GetLevel();
+        return m_poNotifier->SendToUser(poRole->GetSessionID(),(PACKET_BUFFER*)msg,sizeof(*msg));
+    }
+    G2C_ROLE_LEARN_ITEM_SPELL* pMsg = (G2C_ROLE_LEARN_ITEM_SPELL*)m_poPacketAllocator->Alloc(sizeof(G2C_ROLE_LEARN_ITEM_SPELL));
 	LOG_PROCESS_ERROR(poRole);
 	LOG_PROCESS_ERROR(pMsg);
 
@@ -411,7 +687,13 @@ BOOL CCliMessageHandler::DoRemoveItemSpell(CRole* poRole, INT32 nSpellID, INT32 
 {
 	INT32 nRetCode = 0;
 
-	G2C_ROLE_REMOVE_ITEM_SPELL* pMsg = (G2C_ROLE_REMOVE_ITEM_SPELL*)m_poPacketAllocator->Alloc(sizeof(G2C_ROLE_REMOVE_ITEM_SPELL));
+	if(poRole && WsTemporaryWeaponSkill(nSpellID)) {
+        auto set=poRole->GetSpellBook().GetSpellSet(nSpellID);
+        if(set && set->GetRefCount()>0)
+            return DoLearnItemSpell(poRole,nSpellID,set->GetLevel(),nItemSlot);
+        return DoRemoveSpell(poRole,nSpellID);
+    }
+    G2C_ROLE_REMOVE_ITEM_SPELL* pMsg = (G2C_ROLE_REMOVE_ITEM_SPELL*)m_poPacketAllocator->Alloc(sizeof(G2C_ROLE_REMOVE_ITEM_SPELL));
 	LOG_PROCESS_ERROR(poRole);
 	LOG_PROCESS_ERROR(pMsg);
 
@@ -437,6 +719,40 @@ BOOL CCliMessageHandler::DoSyncSpellBook(CRole* poRole)
 
 	LOG_PROCESS_ERROR(poRole);
 
+    // Older Sorcerer saves may predate the seven-class creation defaults.
+    // Repair only the base normal spell and an empty slot; retain every nonempty
+    // player-selected normal spell. The native learning/equipment checks remain.
+    if (poRole->GetClass() == clsSorcerer)
+    {
+        CSpellSlot* normal = poRole->GetSpellSlot(qssNormalAtk);
+        CSpellSet* learned = poRole->GetSpellBook().GetSpellSet(3200);
+        if (normal)
+        {
+            if (normal->GetMainSpellID() != 0 && normal->GetMainSpellID() != 3200)
+                INF("Sorcerer normal slot preserved: role=%u spell=%d locked=%d learned3200=%d",
+                    poRole->GetObjID(), normal->GetMainSpellID(), normal->IsLocked(),
+                    learned && learned->GetLevel() >= 0);
+            const auto repair = cqyh::ws::SorcererLoginPolicy(
+                poRole->GetClass(), learned && learned->GetLevel() >= 0,
+                normal->GetMainSpellID(), normal->IsLocked() != FALSE);
+            if (repair.learnNormal)
+            {
+                nRetCode = poRole->LearnSpell(3200, 0, TRUE);
+                LOG_CHECK_ERROR(nRetCode == errSuccess);
+            }
+            if (repair.unlockNormal)
+            {
+                nRetCode = poRole->UnlockSpellSlot(qssNormalAtk);
+                LOG_CHECK_ERROR(nRetCode);
+            }
+            if (repair.equipNormal)
+            {
+                nRetCode = poRole->EquipSpell(qssNormalAtk, 3200);
+                LOG_CHECK_ERROR(nRetCode == errSuccess);
+            }
+        }
+    }
+
 	pMsg = (G2C_SYNC_SPELL_BOOK*)m_poPacketAllocator->Alloc(MAX_MESSAGE_SIZE);
 	LOG_PROCESS_ERROR(pMsg);
 
@@ -455,7 +771,8 @@ BOOL CCliMessageHandler::DoSyncSpellBook(CRole* poRole)
 
 			pMsg->astSpellData[i].wID = e->GetID();
 			pMsg->astSpellData[i].bySpellLevel = e->GetActualLevel();
-			pMsg->astSpellData[i].byRuneSlot = e->GetActualRuneSlot();
+			// Login must include equipment-derived runes, including passive skills.
+			pMsg->astSpellData[i].byRuneSlot = e->GetRuneSlot();
 			pMsg->astSpellData[i].wCurPts = e->GetPts();
 			i++;
 			pMsg->wSize += sizeof(SPELL_DATA);
@@ -465,6 +782,9 @@ BOOL CCliMessageHandler::DoSyncSpellBook(CRole* poRole)
 	nRetCode = m_poNotifier->SendToUser(poRole->GetSessionID(), (PACKET_BUFFER*)pMsg, pMsg->wSize);
 	LOG_PROCESS_ERROR(nRetCode);
 
+    DoWsRuneNodes(poRole);
+    cqyh::wushuang::Sync(poRole);
+    // Strengthening snapshots are opt-in. Older launchers reject unknown 907 targets.
 	return TRUE;
 Exit0:
 	if (pMsg)
@@ -546,6 +866,12 @@ Exit0:
 }
 
 
+static bool IsSwordChild(CSceneObject* caster, CSpellInstance* spell)
+{
+    return caster && caster->GetObjType()==otNpc && spell &&
+        spell->GetID()>=48900 && spell->GetID()<=48902;
+}
+
 BOOL CCliMessageHandler::DoCharPrepareSpell(CSceneObject* poFromObj, CSpellInstance* poSpell, UINT32 dwTargetID, INT64 llTargetX, INT64 llTargetY, INT64 llTargetZ, INT32 nWeaponType)
 {
 	INT32 nRetCode = 0;
@@ -558,7 +884,7 @@ BOOL CCliMessageHandler::DoCharPrepareSpell(CSceneObject* poFromObj, CSpellInsta
 
 	pMsg->wMsg = g2c_char_prepare_spell;
 	pMsg->dwCasterID = poFromObj->GetObjID();
-	pMsg->wSpellID = (UINT16)poSpell->GetID();
+	pMsg->wSpellID = IsSwordChild(poFromObj,poSpell) ? 4890 : (UINT16)poSpell->GetID();
 	pMsg->bySpellLevel = (UINT8)poSpell->GetLevel();
 	pMsg->byRuneSlot = (UINT8)poSpell->GetRuneSlot();
 	pMsg->dwTargetID = dwTargetID;
@@ -569,9 +895,42 @@ BOOL CCliMessageHandler::DoCharPrepareSpell(CSceneObject* poFromObj, CSpellInsta
 	pMsg->wWeaponSpeedFactor = poSpell->GetWeaponSpeedFactor();
 	pMsg->wAtkSpeedFactor = poSpell->GetAtkSpeedFactor();
 
+    if(poFromObj->GetObjType()==otRole)cqyh::warrior_trace::Record(static_cast<CRole*>(poFromObj),"wire-94",poSpell->GetID(),poSpell->GetSpellSerial(),dwTargetID,0,poSpell);
 	nRetCode = _Broadcast9Region(poFromObj->GetRegion(), (PACKET_BUFFER*)pMsg, sizeof(G2C_CHAR_PREPARE_SPELL));
 	LOG_PROCESS_ERROR(nRetCode);
 
+    // WS_RAIN_PREVIEW. Build target records without allocating bullets or applying effects.
+    if(poFromObj->GetObjType()==otRole && poSpell->GetID()==2540 && poSpell->GetRuneSlot()==1){
+        auto* caster=static_cast<CRole*>(poFromObj);
+        CTargetScanner scan;
+        if(scan.Init(caster,poSpell,poSpell->GetScanner().GetDirection())){
+            scan.SetCenterPt(caster->GetX(),caster->GetY(),caster->GetZ());
+            scan.SetTargetPt(llTargetX,llTargetY,llTargetZ);
+            if(scan.Scan(caster->GetRegion(),caster)){
+                constexpr int bytes=sizeof(G2C_CHAR_CAST_SPELL)+9*sizeof(TARGET_DATA);
+                auto* preview=(G2C_CHAR_CAST_SPELL*)m_poPacketAllocator->Alloc(bytes);
+                if(preview){
+                    std::memset(preview,0,bytes);
+                    preview->wMsg=g2c_char_cast_spell;
+                    preview->wSize=sizeof(G2C_CHAR_CAST_SPELL);
+                    auto& info=preview->SpellCastInfo;
+                    info.dwCasterID=caster->GetObjID();info.wSpellID=2540;
+                    info.bySpellLevel=poSpell->GetLevel();info.byRuneSlot=1;
+                    info.bySerial=poSpell->GetSpellSerial();info.byCastID=1;
+                    scan.BeginTarget();
+                    while(preview->byTargetCount<9){
+                        auto* node=scan.NextTarget();if(!node)break;
+                        auto* target=CGameWorld::GetInstance().FindValidCharacter(node->dwTargetID);
+                        if(!target||target->IsDead()||target->GetScene()!=caster->GetScene())continue;
+                        preview->astTargetList[preview->byTargetCount++].dwTargetID=node->dwTargetID;
+                        preview->wSize+=sizeof(TARGET_DATA);
+                    }
+                    if(!_Broadcast9Region(caster->GetRegion(),(PACKET_BUFFER*)preview,preview->wSize))
+                        m_poPacketAllocator->Free((PACKET_BUFFER*)preview);
+                }
+            }
+        }
+    }
 //	INF("obj %d DoCharPrepareSpell %d", poFromObj->GetObjID(), poSpell->GetID());
 
 	return TRUE;
@@ -614,9 +973,20 @@ BOOL CCliMessageHandler::DoCharExCastSpell(CSceneObject* poFromObj, CSpellInstan
 
 		while ((poBullet = poSpell->NextBullet()) != NULL)
 		{
+			// Critical's third client cue is visual-only. Older damage bullets
+			// can still be linked here; do not repeat their targets in the cue.
+			if (poSpell->GetID() == 1930 && poBullet->GetEffectSerial() != poSpell->GetEffectSerial())
+				continue;
 			CCharacter* poTarget = poBullet->GetTarget();
 			if (poTarget == NULL)
 				continue;
+			if (poSpell->GetID() == 1930)
+			{
+				bool alreadyListed = false;
+				for (UINT32 i = 0; i < pMsg->byTargetCount; ++i)
+					if (pMsg->astTargetList[i].dwTargetID == poTarget->GetObjID()) alreadyListed = true;
+				if (alreadyListed) continue; // Recycled pooled bullets can have two historical list entries.
+			}
 
 			pMsg->astTargetList[pMsg->byTargetCount].dwTargetID = poTarget->GetObjID();
 			pMsg->astTargetList[pMsg->byTargetCount].wFlag = poBullet->GetEffectFlag().GetFlag();
@@ -626,6 +996,7 @@ BOOL CCliMessageHandler::DoCharExCastSpell(CSceneObject* poFromObj, CSpellInstan
 		}
 	}
 
+    if(poFromObj->GetObjType()==otRole)cqyh::warrior_trace::Record(static_cast<CRole*>(poFromObj),"wire-95",poSpell->GetID(),poSpell->GetSpellSerial(),poSpell->GetScanner().GetLockedTarget(),0,poSpell);
 	nRetCode = _Broadcast9Region(poFromObj->GetRegion(), (PACKET_BUFFER*)pMsg, pMsg->wSize);
 	LOG_PROCESS_ERROR(nRetCode);
 
@@ -658,8 +1029,8 @@ BOOL CCliMessageHandler::DoCharCastSpell(CSceneObject* poFromObj, CSpellInstance
 	pMsg->SpellCastInfo.byCastID = poSpell->GetCastSerial();
 	pMsg->byTargetCount = 0;
 
-	{
-		CBullet* poBullet = NULL;
+    if(!(poSpell->GetID()==2540 && poSpell->GetRuneSlot()==0 && poSpell->GetEffectSerial()==4)){
+        CBullet* poBullet = NULL;
 
 		poSpell->BeginBullet();
 
@@ -677,6 +1048,17 @@ BOOL CCliMessageHandler::DoCharCastSpell(CSceneObject* poFromObj, CSpellInstance
 		}
 	}
 
+    if(IsSwordChild(poFromObj,poSpell)){
+        // Complete the controller animation without executing any extra damage script.
+        auto* action = (G2C_CHAR_CAST_SPELL*)m_poPacketAllocator->Alloc(pMsg->wSize);
+        if(action){
+            std::memcpy(action,pMsg,pMsg->wSize);
+            action->SpellCastInfo.wSpellID=4890;
+            if(!_Broadcast9Region(poFromObj->GetRegion(),(PACKET_BUFFER*)action,action->wSize))
+                m_poPacketAllocator->Free((PACKET_BUFFER*)action);
+        }
+    }
+    if(poFromObj->GetObjType()==otRole)cqyh::warrior_trace::Record(static_cast<CRole*>(poFromObj),"wire-96",poSpell->GetID(),poSpell->GetSpellSerial(),poSpell->GetScanner().GetLockedTarget(),0,poSpell);
 	nRetCode = _Broadcast9Region(poFromObj->GetRegion(), (PACKET_BUFFER*)pMsg, pMsg->wSize);
 	LOG_PROCESS_ERROR(nRetCode);
 
@@ -825,6 +1207,28 @@ Exit0:
 	if (pMsg)
 		m_poPacketAllocator->Free((PACKET_BUFFER*)pMsg);
 	return FALSE;
+}
+
+// A server-selected swing can have a different id than the local prediction.
+// OnRecvCastSpell clears WaitingForTheAbilityRespond by *requested* id.
+// Send just the empty original result to its owner. No second prepare,
+// bullet, hit, target, cost or area broadcast. Keep the real cast unchanged.
+BOOL CCliMessageHandler::DoReplacedSwingResponse(CRole* role, INT32 request, INT32 serial)
+{
+    if(!role || role->GetClass()!=clsWarrior ||
+       cqyh::physical_cadence::Base(clsWarrior,request)!=1030)return FALSE;
+    auto* msg=(G2C_CHAR_CAST_SPELL*)m_poPacketAllocator->Alloc(sizeof(G2C_CHAR_CAST_SPELL));
+    if(!msg)return FALSE;
+    std::memset(msg,0,sizeof(*msg));
+    msg->wMsg=g2c_char_cast_spell;
+    msg->wSize=sizeof(*msg);
+    msg->SpellCastInfo.dwCasterID=role->GetObjID();
+    msg->SpellCastInfo.wSpellID=(UINT16)request;
+    msg->SpellCastInfo.bySerial=(UINT8)serial;
+    msg->SpellCastInfo.byCastID=1;
+    if(m_poNotifier->SendToUser(role->GetSessionID(),(PACKET_BUFFER*)msg,sizeof(*msg)))return TRUE;
+    m_poPacketAllocator->Free((PACKET_BUFFER*)msg);
+    return FALSE;
 }
 
 BOOL CCliMessageHandler::DoCastOver(CRole* poRole, INT32 nSpellID, INT32 nSerialID)
@@ -1005,6 +1409,7 @@ BOOL CCliMessageHandler::DoNewAura(CCharacter* poChar, CAuraInstance* poAura)
 	G2C_NEW_AURA* pMsg = NULL;
 
 	LOG_PROCESS_ERROR(poChar);
+    if(poChar->GetObjType()==otRole)cqyh::pose::Effect(static_cast<CRole*>(poChar));
 
 	pMsg = (G2C_NEW_AURA*)m_poPacketAllocator->Alloc(sizeof(G2C_NEW_AURA));
 	LOG_PROCESS_ERROR(pMsg);
@@ -1040,6 +1445,7 @@ BOOL CCliMessageHandler::DoDelAura(CCharacter* poChar, CAuraInstance* poAura)
 	G2C_DEL_AURA* pMsg = NULL;
 
 	LOG_PROCESS_ERROR(poChar);
+    if(poChar->GetObjType()==otRole)cqyh::pose::Effect(static_cast<CRole*>(poChar));
 	LOG_PROCESS_ERROR(poAura);
 
 	pMsg = (G2C_DEL_AURA*)m_poPacketAllocator->Alloc(sizeof(G2C_DEL_AURA));
@@ -1072,6 +1478,7 @@ BOOL CCliMessageHandler::DoAuraChange(CCharacter* poChar, CAuraInstance* poAura)
 	G2C_AURA_CHANGE* pMsg = NULL;
 
 	LOG_PROCESS_ERROR(poChar);
+    if(poChar->GetObjType()==otRole)cqyh::pose::Effect(static_cast<CRole*>(poChar));
 	LOG_PROCESS_ERROR(poAura);
 
 	pMsg = (G2C_AURA_CHANGE*)m_poPacketAllocator->Alloc(sizeof(G2C_AURA_CHANGE));
@@ -1079,6 +1486,7 @@ BOOL CCliMessageHandler::DoAuraChange(CCharacter* poChar, CAuraInstance* poAura)
 
 	pMsg->wMsg = g2c_aura_change;
 	pMsg->dwCharID = poChar->GetObjID();
+	pMsg->AuraData.wID = poAura->GetID();
 	pMsg->AuraData.dwInstanceID = poAura->GetInstanceID();
 	pMsg->AuraData.dwRemainDuration = poAura->GetRemainFrm() * 1000 / GAME_FPS;
 	pMsg->AuraData.dwMaxDuration = poAura->GetDurationFrm() * 1000 / GAME_FPS;

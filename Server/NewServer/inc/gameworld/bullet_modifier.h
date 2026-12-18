@@ -146,6 +146,11 @@ enum BULLET_MODIFIER_INDEX
 	bmi_136,		///< @line		,
 	bmi_137,		///< @line		,
 	bmi_138,		///< @line		,
+	bmi_139,       // Apply a typed character modifier graph to caster/target.
+	bmi_140,       // Rapid-fire child arrows, native enemy selection and repeats.
+	bmi_141,       // Rogue combo readiness from the learned parent's parameters.
+	bmi_142,       // Range- and remaining-HP-bounded shadow guard damage share.
+	bmi_143,       // Authoritative reference monster families, separate from native species.
 
 
 	bmiCount,		

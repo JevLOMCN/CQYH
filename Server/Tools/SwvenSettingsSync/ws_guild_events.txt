@@ -1,0 +1,2 @@
+3 50000 100000 3 10000 2 100 50000
+# DailyBase PrayXPMin PrayXPMax Node1to5 SpringXPPerMinute TideMultiplier FeastTalismans FruitXP

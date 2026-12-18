@@ -1,0 +1,63 @@
+{
+  "sha_before": "8e4036f00d029046d33be433e82c522316dab250b6a5ba84e477892b6f573795",
+  "sha_after": "ac104d5bd8be0882aa8b3920a7c7552ef669c915dd2b7199030a8a674aceee30",
+  "changes": {
+    "4033": {
+      "OnCast": [
+        0,
+        103
+      ]
+    },
+    "4038": {
+      "OnCast": [
+        0,
+        105
+      ]
+    },
+    "4316": {
+      "OnCast": [
+        0,
+        105
+      ]
+    },
+    "4317": {
+      "OnCast": [
+        0,
+        105
+      ]
+    },
+    "4330": {
+      "OnCast": [
+        0,
+        105
+      ]
+    },
+    "4337": {
+      "OnCast": [
+        0,
+        105
+      ],
+      "MaxTargetCount": [
+        0,
+        1
+      ]
+    },
+    "5191": {
+      "MaxDistance": [
+        0,
+        256
+      ],
+      "MaxGrids": [
+        0,
+        2
+      ]
+    },
+    "5591": {
+      "MaxDistance": [
+        0,
+        384
+      ]
+    }
+  },
+  "skills_checked": 17
+}

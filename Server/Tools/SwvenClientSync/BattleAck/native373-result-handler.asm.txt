@@ -1,0 +1,30 @@
+ccb4b0 push rbx
+ccb4b2 sub rsp, 0x40
+ccb4b6 mov eax, dword ptr [rip + 0x23d18e4]
+ccb4bc mov rbx, rdx
+ccb4bf test al, 1
+ccb4c1 jne 0xccb4e6
+ccb4c3 or eax, 1
+ccb4c6 lea rcx, [rip + 0xc61c93]
+ccb4cd mov dword ptr [rip + 0x23d18cd], eax
+ccb4d3 lea rax, [rip + 0x112a55e]
+ccb4da mov qword ptr [rip + 0x23d18af], rax
+ccb4e1 call 0x1622920
+ccb4e6 xor edx, edx
+ccb4e8 lea rcx, [rip + 0x23d18ad]
+ccb4ef cmp dword ptr [rbx + 2], edx
+ccb4f2 sete dl
+ccb4f5 call 0x11c0950
+ccb4fa cmp dword ptr [rbx + 2], 0
+ccb4fe je 0xccb531
+ccb500 xorps xmm0, xmm0
+ccb503 lea rax, [rip + 0x10cd56e]
+ccb50a lea rcx, [rsp + 0x20]
+ccb50f mov qword ptr [rsp + 0x2c], 0x6e
+ccb518 mov qword ptr [rsp + 0x34], 0
+ccb521 movss dword ptr [rsp + 0x28], xmm0
+ccb527 mov qword ptr [rsp + 0x20], rax
+ccb52c call 0x1117dd0
+ccb531 add rsp, 0x40
+ccb535 pop rbx
+ccb536 ret 

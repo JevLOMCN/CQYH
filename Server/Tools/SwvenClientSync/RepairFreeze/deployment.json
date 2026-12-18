@@ -1,0 +1,14 @@
+{
+  "local_time": "2026-12-11 23:31:00",
+  "backup": "D:\\1.05\\client-archives\\swven-repair-20261211-233053",
+  "launcher_sha256": "8828352CFAC99BC7A0C0FD0F831E9942D882B08AC6DCB219081B0587A7727B48",
+  "old_launcher_sha256": "5C61CFD3B49499F852140C6274BBB8772BD492FF840522EA9D197810EBC6017A",
+  "helper_sha256": "64F8A07EA8F6F899C8CCA696E420AFCEBF4B0D1A0C74B4AF79107145153EC075",
+  "native_sha256": "741BCFA83F27D979D701E2324BE24077A7C65ADCA4DE15D7D68609BD0951622D",
+  "focused_checks": 31,
+  "server_restarted": false,
+  "remote_touched": false,
+  "game_resources_changed": false,
+  "player_data_directly_edited": false,
+  "gui_verified": false
+}

@@ -1,0 +1,44 @@
+{
+  "version": "v31-interactions",
+  "local_time": "2026-12-12 00:30:02",
+  "backup": "D:\\1.05\\compat-audit-20261212\\interactions-v31\\backup-20261212-002913",
+  "files": [
+    {
+      "name": "gateserver64.exe",
+      "target": "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime\\bin\\gateserver\\gateserver64.exe",
+      "candidate": "D:\\1.05\\compat-audit-20261212\\interactions-v31\\gate\\gateserver64.exe",
+      "old": "7030B7B3E6376CE4F1A260539AA47064D0283734C4E9C5A3687B8A798D949A57",
+      "sha256": "414EB3F662F067374A682CBB66ED834D2FC874C459C4F4C07B3B58F01CDB9CB5"
+    },
+    {
+      "name": "manageserver64.exe",
+      "target": "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime\\bin\\manageserver\\manageserver64.exe",
+      "candidate": "D:\\1.05\\compat-audit-20261212\\interactions-v31\\manage\\manageserver64.exe",
+      "old": "6EE531952D59990C2BF6447AE3EDD7FBBCD7D3F172F8121DA60C732912436A3F",
+      "sha256": "7811C23235176D7E4720C7E81C1D87B0236FBBFA8777F2E9C2BCBFE1D514D7E5"
+    },
+    {
+      "name": "JinlinLauncher.exe",
+      "target": "C:\\CQYH\\swvenClassis\\JinlinLauncher.exe",
+      "candidate": "D:\\1.05\\releases\\Swven-SingleLauncher-20261212-v31-interactions\\JinlinLauncher.exe",
+      "old": "FAB5BF3B58473A1394C841D4E735FDB22CE78C29D4FC1F1360961ADBD59D2697",
+      "sha256": "C0A051D19A3A49AD33C2C806055E3D3FE4F69B6B8814E7DC96BE931BE6658C22"
+    }
+  ],
+  "ready": true,
+  "gui_verified": false,
+  "remote_touched": false,
+  "player_data_directly_edited": false,
+  "gs_changed": false,
+  "configuration_changed": false,
+  "checks": {
+    "consign_envelope": 135,
+    "consign_ms": 31,
+    "merged_tcp": 64,
+    "gather": 75,
+    "consign_native": 115,
+    "friend_native": 41,
+    "chat_managed": 140,
+    "gate": 1379
+  }
+}

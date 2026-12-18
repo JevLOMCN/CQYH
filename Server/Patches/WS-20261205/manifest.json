@@ -1,0 +1,310 @@
+{
+  "baseline_commit": "b761651358864767f1342d6e75701e9f8078aeff",
+  "files": [
+    {
+      "path": "runtime/bin/commonconfig/script/gs_gm/gm_command.lua",
+      "sha256": "ca1c66f6f5dd381c04f811e94e1017c7b53eab9509c290d79cd8606fc97cb003",
+      "bytes": 10145,
+      "source": "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime\\bin\\commonconfig\\script\\gs_gm\\gm_command.lua",
+      "reasons": [
+        "保留完整覆盖基线，刷新为当前最终文件",
+        "最新统一候选"
+      ]
+    },
+    {
+      "path": "runtime/bin/commonconfig/script/gs_gm/main.lua",
+      "sha256": "2293be63635d2167f648d3ed7a3d03142e62a3a2bea3c4c60691335a512c07bf",
+      "bytes": 128292,
+      "source": "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime\\bin\\commonconfig\\script\\gs_gm\\main.lua",
+      "reasons": [
+        "保留完整覆盖基线，刷新为当前最终文件",
+        "最新统一候选"
+      ]
+    },
+    {
+      "path": "runtime/bin/commonconfig/script/item/main.lua",
+      "sha256": "7fa6b22b3d0219388828d64ec94f36ad82651a2e44248f40e9ecce3c46886a32",
+      "bytes": 132007,
+      "source": "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime\\bin\\commonconfig\\script\\item\\main.lua",
+      "reasons": [
+        "本批必需配置/老兵漏包补齐"
+      ]
+    },
+    {
+      "path": "runtime/bin/commonconfig/script/item/mount_wing.lua",
+      "sha256": "929a8bd873d578320932875846af6e92b615b31a8ad0c045e4505e97e468197d",
+      "bytes": 7840,
+      "source": "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime\\bin\\commonconfig\\script\\item\\mount_wing.lua",
+      "reasons": [
+        "保留完整覆盖基线，刷新为当前最终文件",
+        "最新统一候选"
+      ]
+    },
+    {
+      "path": "runtime/bin/commonconfig/script/item/package.lua",
+      "sha256": "02af001a590ad939934b1f76b91e66431c87d6044c864b537d5304c918a0cd16",
+      "bytes": 148879,
+      "source": "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime\\bin\\commonconfig\\script\\item\\package.lua",
+      "reasons": [
+        "保留完整覆盖基线，刷新为当前最终文件"
+      ]
+    },
+    {
+      "path": "runtime/bin/commonconfig/script/item/ws_destiny.lua",
+      "sha256": "6a947deeefe980ae196e069550b4bb0795dface15e3e3e617d41d9256e48a7e7",
+      "bytes": 480,
+      "source": "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime\\bin\\commonconfig\\script\\item\\ws_destiny.lua",
+      "reasons": [
+        "本批必需配置/老兵漏包补齐"
+      ]
+    },
+    {
+      "path": "runtime/bin/commonconfig/script/item/ws_double_exp.lua",
+      "sha256": "11a8fd1d83e2c2d19dba78df301da12a168a8850b33fd2b54d094f8d6513f303",
+      "bytes": 623,
+      "source": "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime\\bin\\commonconfig\\script\\item\\ws_double_exp.lua",
+      "reasons": [
+        "本批必需配置/老兵漏包补齐"
+      ]
+    },
+    {
+      "path": "runtime/bin/commonconfig/script/newai/6798/main.lua",
+      "sha256": "269bbbcdd267f7307948f710197a893bf80eeaf6f46b37374d17b7f88a5745e6",
+      "bytes": 3994,
+      "source": "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime\\bin\\commonconfig\\script\\newai\\6798\\main.lua",
+      "reasons": [
+        "本批必需配置/老兵漏包补齐"
+      ]
+    },
+    {
+      "path": "runtime/bin/commonconfig/script/newai/6798/main.uh",
+      "sha256": "7f76cb2e7e04ff48d9b26b885b13e815739be53efbc31cfb5e8eb2caf552089a",
+      "bytes": 17263,
+      "source": "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime\\bin\\commonconfig\\script\\newai\\6798\\main.uh",
+      "reasons": [
+        "本批必需配置/老兵漏包补齐"
+      ]
+    },
+    {
+      "path": "runtime/bin/commonconfig/setting/attribute.txt",
+      "sha256": "7d175f91975fa1349d01e4a4c6cacadff2c9614e5027514185ba61569869666d",
+      "bytes": 1121652,
+      "source": "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime\\bin\\commonconfig\\setting\\attribute.txt",
+      "reasons": [
+        "Git提交后的配置修改",
+        "本批必需配置/老兵漏包补齐"
+      ]
+    },
+    {
+      "path": "runtime/bin/commonconfig/setting/aura.txt",
+      "sha256": "acb4acb98b623a7628abe409fd55bbac3a0b9228f0989934ddddac644d744fa4",
+      "bytes": 794436,
+      "source": "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime\\bin\\commonconfig\\setting\\aura.txt",
+      "reasons": [
+        "Git提交后的配置修改",
+        "mage-holywater",
+        "保留完整覆盖基线，刷新为当前最终文件",
+        "本批必需配置/老兵漏包补齐"
+      ]
+    },
+    {
+      "path": "runtime/bin/commonconfig/setting/item_armor.txt",
+      "sha256": "f523fe69285d8a6df0b33a37b46cdf925fc6f91b83164c4ff72b42a40a982db9",
+      "bytes": 1742530,
+      "source": "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime\\bin\\commonconfig\\setting\\item_armor.txt",
+      "reasons": [
+        "Git提交后的配置修改",
+        "weapon-crafting",
+        "保留完整覆盖基线，刷新为当前最终文件",
+        "本批必需配置/老兵漏包补齐"
+      ]
+    },
+    {
+      "path": "runtime/bin/commonconfig/setting/modifier_tree.mdf",
+      "sha256": "70c394173a4a5fbb7c43b5c804b33df2e843bbf758df440dc3f8840ad6612f1c",
+      "bytes": 60768856,
+      "source": "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime\\bin\\commonconfig\\setting\\modifier_tree.mdf",
+      "reasons": [
+        "保留完整覆盖基线，刷新为当前最终文件",
+        "最新统一候选"
+      ]
+    },
+    {
+      "path": "runtime/bin/commonconfig/setting/mount.txt",
+      "sha256": "e010223f3cc4d6660fbcacb7eb8178a20602704169d57dbc3c234f20ebc46ea5",
+      "bytes": 58690,
+      "source": "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime\\bin\\commonconfig\\setting\\mount.txt",
+      "reasons": [
+        "保留完整覆盖基线，刷新为当前最终文件"
+      ]
+    },
+    {
+      "path": "runtime/bin/commonconfig/setting/npc.txt",
+      "sha256": "f464a2a863a36f3fb1d3ac3f6492f895abba0131404be0ef802a43cb2865f6e1",
+      "bytes": 2038446,
+      "source": "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime\\bin\\commonconfig\\setting\\npc.txt",
+      "reasons": [
+        "Git提交后的配置修改",
+        "mage-holywater",
+        "本批必需配置/老兵漏包补齐"
+      ]
+    },
+    {
+      "path": "runtime/bin/commonconfig/setting/soul.txt",
+      "sha256": "3c6f39fd7ec2a26e036703270df6afb0dba37e1f16039395057bf3bb1f998593",
+      "bytes": 12872,
+      "source": "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime\\bin\\commonconfig\\setting\\soul.txt",
+      "reasons": [
+        "Git提交后的配置修改",
+        "本批必需配置/老兵漏包补齐"
+      ]
+    },
+    {
+      "path": "runtime/bin/commonconfig/setting/spell.txt",
+      "sha256": "4fa2e96cb7e10e173b5e06cb3585e7e9ba5e445457089080ebc436a5993f6cf3",
+      "bytes": 4467426,
+      "source": "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime\\bin\\commonconfig\\setting\\spell.txt",
+      "reasons": [
+        "保留完整覆盖基线，刷新为当前最终文件",
+        "最新统一候选"
+      ]
+    },
+    {
+      "path": "runtime/bin/commonconfig/setting/spell_var.txt",
+      "sha256": "b7912e09d14f65dc9191318a9974ecf3f231bdfd7170a86ce1cb3f28ab6228fc",
+      "bytes": 2685514,
+      "source": "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime\\bin\\commonconfig\\setting\\spell_var.txt",
+      "reasons": [
+        "保留完整覆盖基线，刷新为当前最终文件"
+      ]
+    },
+    {
+      "path": "runtime/bin/commonconfig/setting/title.txt",
+      "sha256": "490c277acf9b6ab8d9fcf9a106adccf9c78c87f5d5049ce2f9c700a60cea178b",
+      "bytes": 25435,
+      "source": "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime\\bin\\commonconfig\\setting\\title.txt",
+      "reasons": [
+        "保留完整覆盖基线，刷新为当前最终文件",
+        "最新统一候选"
+      ]
+    },
+    {
+      "path": "runtime/bin/commonconfig/setting/ws_auto_loot.txt",
+      "sha256": "9d106038ff01ecf14120ce1c2657bb88d5f6f96b5c78bc3d1e492f1b5ca07f23",
+      "bytes": 31128,
+      "source": "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime\\bin\\commonconfig\\setting\\ws_auto_loot.txt",
+      "reasons": [
+        "保留完整覆盖基线，刷新为当前最终文件"
+      ]
+    },
+    {
+      "path": "runtime/bin/commonconfig/setting/ws_privilege_price.txt",
+      "sha256": "f45b0b5a4c396077b6d620bff4628907a794146b504c8d6c674f7a0103cabacb",
+      "bytes": 113,
+      "source": "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime\\bin\\commonconfig\\setting\\ws_privilege_price.txt",
+      "reasons": [
+        "保留完整覆盖基线，刷新为当前最终文件",
+        "最新统一候选"
+      ]
+    },
+    {
+      "path": "runtime/bin/commonconfig/setting/ws_quest_locations.txt",
+      "sha256": "7c8dd3343175503f6fa4ef50a8982f122fd3d68a6f7e6aaed1104843cc583a75",
+      "bytes": 9588,
+      "source": "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime\\bin\\commonconfig\\setting\\ws_quest_locations.txt",
+      "reasons": [
+        "Git提交后的配置修改",
+        "quest-stages",
+        "保留完整覆盖基线，刷新为当前最终文件",
+        "最新统一候选",
+        "本批必需配置/老兵漏包补齐"
+      ]
+    },
+    {
+      "path": "runtime/bin/commonconfig/setting/ws_quest_navigation.txt",
+      "sha256": "ab787ee5ef99a1f7791b115f1f5ab5cfd58458be79110079a47b8be0338d9fdd",
+      "bytes": 18677,
+      "source": "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime\\bin\\commonconfig\\setting\\ws_quest_navigation.txt",
+      "reasons": [
+        "quest-stages",
+        "最新统一候选",
+        "本批必需配置/老兵漏包补齐"
+      ]
+    },
+    {
+      "path": "runtime/bin/commonconfig/setting/ws_weapon_upgrade_rates.txt",
+      "sha256": "155adcd1860bd27ece4cb6214865aebb9fa622ba8b0ed81ea1824ae057623954",
+      "bytes": 175,
+      "source": "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime\\bin\\commonconfig\\setting\\ws_weapon_upgrade_rates.txt",
+      "reasons": [
+        "保留完整覆盖基线，刷新为当前最终文件",
+        "最新统一候选"
+      ]
+    },
+    {
+      "path": "runtime/bin/gameserver/gameserver64.exe",
+      "sha256": "de09bf94c77522ba8840d6ea96022e09aa68aa2fd1bb5bdf90799766e43bd495",
+      "bytes": 24646656,
+      "source": "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime\\bin\\gameserver\\gameserver64.exe",
+      "reasons": [
+        "durability-oil",
+        "guild-gifts",
+        "guild-gifts-final",
+        "guild-services",
+        "mage-holywater",
+        "portable-repair",
+        "quest-stages",
+        "rune-services",
+        "rune-switch-scroll",
+        "weapon-crafting",
+        "保留完整覆盖基线，刷新为当前最终文件",
+        "最新统一候选"
+      ]
+    },
+    {
+      "path": "runtime/bin/gateserver/gateserver64.exe",
+      "sha256": "1eebbc4db44359884dbceb9a15a450b93e240bf69c478fed5e514718803fa6eb",
+      "bytes": 9991680,
+      "source": "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime\\bin\\gateserver\\gateserver64.exe",
+      "reasons": [
+        "durability-oil",
+        "guild-exit",
+        "guild-gifts",
+        "guild-manage",
+        "guild-services",
+        "mage-holywater",
+        "portable-repair",
+        "rune-services",
+        "weapon-crafting",
+        "保留完整覆盖基线，刷新为当前最终文件",
+        "最新统一候选"
+      ]
+    },
+    {
+      "path": "runtime/bin/manageserver/manageserver64.exe",
+      "sha256": "4a6f2099ebe8ef2b702d65d159b81f2153c1aabe109914e3d5db272271b03d80",
+      "bytes": 14395392,
+      "source": "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime\\bin\\manageserver\\manageserver64.exe",
+      "reasons": [
+        "guild-exit",
+        "guild-manage",
+        "guild-services",
+        "保留完整覆盖基线，刷新为当前最终文件",
+        "最新统一候选"
+      ]
+    },
+    {
+      "path": "runtime/bin/ws-teleport-link-map.txt",
+      "sha256": "b030d3d37a4f064dd1fd2e94a6bf3902d40960d57bdb10260931d18a0d8e896d",
+      "bytes": 4896,
+      "source": "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime\\bin\\ws-teleport-link-map.txt",
+      "reasons": [
+        "保留完整覆盖基线，刷新为当前最终文件"
+      ]
+    }
+  ],
+  "source_release": "D:\\1.05\\releases\\Final-After-b7616513-20261205",
+  "remote_touched": false,
+  "gui_verified": false,
+  "all_guild_features_complete": false
+}

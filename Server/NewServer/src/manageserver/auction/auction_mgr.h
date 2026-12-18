@@ -2,6 +2,7 @@
 #define _AUCTION_MGR_H_
 
 #include "id_object_pool.h"
+#include <vector>
 #include "../gameworld/item.h"
 #include "server_def.h"
 
@@ -36,6 +37,9 @@ public:
     BOOL UnInit();
     static CAuctionMgr& GetInstance() { return ms_Instance; }
     Auction* GetAuction(UINT32 auctionid);
+    void GetGmmAuctions(std::vector<Auction*>& out);
+    INT32 PaidGmmMoney(Auction* order);
+    INT32 SplitGmmSale(Auction* order,UINT32 buyer,UINT32 quantity,INT64 paid);
 
     BOOL MainLoop(void);
 

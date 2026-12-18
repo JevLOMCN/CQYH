@@ -28,6 +28,8 @@ public:
 
     void DoErrorNotify(UINT32 dwSessionID, INT32 nErrorCode, INT32 nParam1, INT32 nParam2);
     void DoLoginAck(UINT32 dwSessionID);
+    void OnWsAuthenticationComplete(UINT32 session, bool accepted, const char* user);
+    BOOL OnWsLogin(CLIENT_SESSION*, PACKET_BUFFER*, UINT32);
     void DoSyncRoleList(UINT32 dwSessionID, INT32 nRoleCount, CHAR BaseData[]);
     void DoSelectRoleAck(UINT32 dwSessionID, UINT32 dwRoleID);
     void DoCreateRoleAck(UINT32 dwSessionID, CHAR BaseData[]);

@@ -1,0 +1,61 @@
+{
+  "recorded_at": "2026-11-30T19:52:10.138478",
+  "branch": "codex/ws-sync-105",
+  "head": "3e2466547512f7e51dc7f89963606a58be16851b",
+  "gs_pid": 19044,
+  "gate_pid": 23904,
+  "active_ws": false,
+  "gui_verified": false,
+  "files": {
+    "D:\\1.05\\1.05CQYH\\CQYH\\Server\\NewServer\\inc\\gameworld\\taoist_skills.h": "2c8dbfcc4af3503b7110fda4c24f00dcfab8740591efa39be060232b400858cf",
+    "D:\\1.05\\1.05CQYH\\CQYH\\Server\\NewServer\\src\\gameworld\\object\\taoist_skills.cpp": "5d2a429c8ced9c1b53b03a3f0c3cb2de57cf8a60ed218b23b6fc3517bd0b0d61",
+    "D:\\1.05\\1.05CQYH\\CQYH\\Server\\Tools\\ClassSkillAudit\\Taoist\\PUBLIC_DOMAIN_INTEGRATION.patch": "887ccd38b760de92f7a640f68c384efffeb6dc3bba78c65b8f259ea0efe65be3",
+    "D:\\1.05\\1.05CQYH\\CQYH\\Server\\Tools\\ClassSkillAudit\\Taoist\\stage_domain.py": "aa76e84bbfc39f6906496fa1fe1f5a25194dc2745a56b8ce337364868ed7cfe5",
+    "D:\\1.05\\1.05CQYH\\CQYH\\Server\\Tools\\ClassSkillAudit\\Taoist\\build_candidate.py": "0759f3c849fc7cabdf454cfaea059455dcd1e5957a981057350f6ec7ee619e0f",
+    "D:\\1.05\\1.05CQYH\\CQYH\\Server\\Tools\\ClassSkillAudit\\Taoist\\live-3022-domain-2.json": "ca3fbd6ca85e913fe45979452d6b74b0dc2be4d6dfffdae810adc732b0845011",
+    "D:\\1.05\\server-runtime-ws\\bin\\commonconfig\\setting\\spell.txt": "653a923c1ea62fef57d5da7e6f5a1abcf1ec43a830365e8e14f2ec0071dec36d",
+    "D:\\1.05\\server-runtime-ws\\bin\\commonconfig\\setting\\spell_var.txt": "887f126b974be0dc9ceddb2e358b27e5572b49bd09e667295a9f805d014e5d20",
+    "D:\\1.05\\server-runtime-ws\\bin\\commonconfig\\setting\\aura.txt": "d3c59272b4544b69c1d3150b23c0b2bef6d869acfbed140b5c26f868158e9d71",
+    "D:\\1.05\\server-runtime-ws\\bin\\commonconfig\\setting\\modifier_tree.mdf": "a0f9921c65629c1d49a6daa30c5106627d8b26791da099f5370190e30ce06bd7",
+    "D:\\1.05\\server-runtime-ws\\bin\\commonconfig\\setting\\taoist_moon.txt": "237e73e7891d97f3c2df2168c9da04c7b2de844cdf4bcd9dd24b3090be6e87ef",
+    "D:\\1.05\\server-runtime-ws\\bin\\commonconfig\\setting\\taoist_domain.txt": "3f3141371000f997001879fa48b3f382158c3e20f27ba64cdb9866476579d404"
+  },
+  "deployment": {
+    "records": [
+      {
+        "target": "D:\\1.05\\server-runtime-ws\\bin\\commonconfig\\setting\\modifier_tree.mdf",
+        "source": "D:\\1.05\\1.05CQYH\\CQYH\\Server\\Tools\\ClassSkillAudit\\Taoist\\serial-domain-live\\1-domain\\modifier_tree.mdf",
+        "backup": "D:\\1.05\\1.05CQYH\\CQYH\\Server\\Tools\\ClassSkillAudit\\Taoist\\deployment-core-20261130-194341\\0-modifier_tree.mdf",
+        "before_sha256": "20d08077aad8e49a6fd16301860d10ebb2325e2b53792b4cb6e41543ec06fdef",
+        "candidate_sha256": "a0f9921c65629c1d49a6daa30c5106627d8b26791da099f5370190e30ce06bd7"
+      },
+      {
+        "target": "D:\\1.05\\server-runtime-ws\\bin\\commonconfig\\setting\\aura.txt",
+        "source": "D:\\1.05\\1.05CQYH\\CQYH\\Server\\Tools\\ClassSkillAudit\\Taoist\\serial-domain-live\\1-domain\\aura.txt",
+        "backup": "D:\\1.05\\1.05CQYH\\CQYH\\Server\\Tools\\ClassSkillAudit\\Taoist\\deployment-core-20261130-194341\\1-aura.txt",
+        "before_sha256": "aab76ccd629dbe9904bd545d7b2ceeaaa97042ccabf77bc233e55c7a7af456cc",
+        "candidate_sha256": "d3c59272b4544b69c1d3150b23c0b2bef6d869acfbed140b5c26f868158e9d71"
+      },
+      {
+        "target": "D:\\1.05\\server-runtime-ws\\bin\\commonconfig\\setting\\taoist_domain.txt",
+        "source": "D:\\1.05\\1.05CQYH\\CQYH\\Server\\Tools\\ClassSkillAudit\\Taoist\\serial-domain-live\\1-domain\\taoist_domain.txt",
+        "backup": null,
+        "before_sha256": null,
+        "candidate_sha256": "3f3141371000f997001879fa48b3f382158c3e20f27ba64cdb9866476579d404"
+      },
+      {
+        "target": "D:\\1.05\\server-runtime-ws\\bin\\gameserver\\gameserver64_d.exe",
+        "source": "D:\\1.05\\1.05CQYH\\CQYH\\Server\\Tools\\ClassSkillAudit\\Taoist\\binary-domain\\gameserver64_d.exe",
+        "backup": "D:\\1.05\\1.05CQYH\\CQYH\\Server\\Tools\\ClassSkillAudit\\Taoist\\deployment-core-20261130-194341\\3-gameserver64_d.exe",
+        "before_sha256": "55cf90d1c055360a7c9fcf675ee3c39bf95a4d57694719cf233d33d5077329fe",
+        "candidate_sha256": "9d4cfb882b62fcb951d4e84d8e09ff887ebe39cd3c3bf3694cbe9c8b7430ac49"
+      }
+    ],
+    "status": "ready-ws-verified",
+    "ws_verified": true,
+    "gui_verified": false,
+    "gate_unchanged": true,
+    "ws_evidence": "D:\\1.05\\1.05CQYH\\CQYH\\Server\\Tools\\ClassSkillAudit\\Taoist\\live-3022-domain-2.json",
+    "scope": "3022 common core-pet passive and capacity only; Rune1/Rune2 special effects excluded"
+  }
+}

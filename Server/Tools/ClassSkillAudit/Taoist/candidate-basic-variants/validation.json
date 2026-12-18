@@ -1,0 +1,23 @@
+{
+  "success": true,
+  "candidate": "Server\\Tools\\ClassSkillAudit\\Taoist\\candidate-basic-variants",
+  "nodes": 18553,
+  "references_checked": 5314,
+  "errors": [],
+  "unchanged_baseline_warnings": [
+    [
+      "spell2555:OnPrepare",
+      12800,
+      "wrong-kind",
+      1,
+      0
+    ],
+    [
+      "spell2555:BeforeEffect",
+      7430,
+      "wrong-kind",
+      0,
+      1
+    ]
+  ]
+}

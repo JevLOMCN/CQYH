@@ -1,0 +1,3 @@
+# Mafa Supreme: price in yuanbao, shared title/privilege validity in days.
+supreme_yuanbao=188
+supreme_days=7

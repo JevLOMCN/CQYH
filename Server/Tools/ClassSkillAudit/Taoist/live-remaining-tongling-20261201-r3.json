@@ -1,0 +1,35 @@
+{
+  "success": false,
+  "gui_verified": false,
+  "owned_roles_only": true,
+  "rng_override": false,
+  "mode": "tongling",
+  "owner": 1564,
+  "rune": {
+    "rune_id": 30221,
+    "weapon": 99900021,
+    "normal_unequip_equip": true,
+    "gm_item_preparation_only": true
+  },
+  "casting_book": {
+    "rune": 0,
+    "level": 3
+  },
+  "pet": 268511178,
+  "pet_metadata": {
+    "x": 32592,
+    "y": 3568,
+    "hp_percent": 100,
+    "queried": true,
+    "template": 9290,
+    "host": 1564,
+    "max_hp": 2408,
+    "pet_level": 3
+  },
+  "error": "Normal poison did not consume powder",
+  "traceback": "Traceback (most recent call last):\n  File \"D:\\1.05\\1.05CQYH\\CQYH\\Server\\Tools\\ClassSkillAudit\\Taoist\\probe_remaining.py\", line 113, in main\n    assert before_powder>material(c),'Normal poison did not consume powder'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Normal poison did not consume powder\n",
+  "errors": [
+    "Game returned error 9473"
+  ],
+  "native_traces": []
+}

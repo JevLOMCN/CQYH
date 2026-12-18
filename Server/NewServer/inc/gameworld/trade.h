@@ -20,6 +20,8 @@ public:
     INT32 ConfirmTrade();
     INT32 UnlockTrade();
     INT32 CancelTrade();
+    void CancelInvitation();
+    void CheckInvitation();
 
     BOOL IsTrading() const { return m_state != etsFree; }
     BOOL IsTradeItem(UINT8 byContainerSlot, UINT8 byItemSlot) const;

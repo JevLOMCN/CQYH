@@ -1,4 +1,4 @@
-LoadPackage("role.pkg");
+﻿LoadPackage("role.pkg");
 LoadPackage("item.pkg");
 LoadPackage("item_bag.pkg");
 LoadPackage("char_def.pkg");
@@ -10,6 +10,15 @@ LoadPackage("achievement_list.pkg")
 LoadPackage("title.pkg")
 
 function main(oRole)
+    -- Replace the obsolete login gift, including already-created test characters.
+    if oRole:GetClass() == clsSorcerer then
+        if not oRole:GetSpellBook():GetSpellSet(3201) then
+            oRole:LearnSpell(3201, 0, true);
+        end
+        if oRole:GetSpellBook():GetSpellSet(3217) then
+            oRole:RemoveSpell(3217);
+        end
+    end
 
 	--local username = oRole:GetUserName();
 	--oRole:GetItemBag():ChangeYuanbao(username,0,false,0,0);

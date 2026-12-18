@@ -1,0 +1,380 @@
+{
+  "console_exe": "D:\\1.05\\releases\\ws-release-20261201-v2\\开区管理控制台\\开区管理控制台.exe",
+  "sha256": "66683fc013b84aaf9197ae82a427d40d8f5fd8e226435578e28403b1d5096ad0",
+  "source_files": [
+    {
+      "path": "build.ps1",
+      "sha256": "96e0aa82239d784eeebdfb4dcb3b008caab740457b8fdb2cafef75b321774ac5"
+    },
+    {
+      "path": "CqyhConsole.sln",
+      "sha256": "8d075de8250f702cfc2be199bd5364d52eccab7dc76ad93707a2230d110cf4cb"
+    },
+    {
+      "path": "tools/patch_control_start_attempt.py",
+      "sha256": "2ca9056ba6a4130aedd6b11049232154aeed05107d1b3e7de0a0c97a6a025734"
+    },
+    {
+      "path": "src/CqyhConsole/CqyhConsole.csproj",
+      "sha256": "810804d7ee75d00c00bcdbaa66f29824584dd63d64efb108ff274c27f157596d"
+    },
+    {
+      "path": "src/CqyhConsole/Program.cs",
+      "sha256": "6dd52851919cbb4fbaf5956e6e43a9ce50a9bcaced2eb2c2ae7f3a92123d56f8"
+    },
+    {
+      "path": "src/CqyhConsole/Core/AccountServerFallback.cs",
+      "sha256": "dce7aeac4aa82aa7b6f6d25313d9c93a7652788132ed1abc8324f1350f340755"
+    },
+    {
+      "path": "src/CqyhConsole/Core/AccountServerProcessManager.cs",
+      "sha256": "f631eaab9f2bcb38029f5e2442a41bc0ee0f91f594ef3c845bfb0e02bacb0b3c"
+    },
+    {
+      "path": "src/CqyhConsole/Core/AccountServerRuntime.cs",
+      "sha256": "3a7015d4387dba1f5677fd3fe45cdf13bc613dc911b0d5852798e626c54740f6"
+    },
+    {
+      "path": "src/CqyhConsole/Core/CommandSettings.cs",
+      "sha256": "cc28657a534f90ad2d5e058ad814c16b9b89685b9fcb3122334c1a1e507edf37"
+    },
+    {
+      "path": "src/CqyhConsole/Core/ConsoleSettings.cs",
+      "sha256": "bba911d86edb21f8f37fca5f2e7fd32f70ad0030305b3915aad5910ef816cfe3"
+    },
+    {
+      "path": "src/CqyhConsole/Core/DbConfig.cs",
+      "sha256": "6f5dfb61ec4de6d8bb0111d120dd24bb7cbe70c6b91d59645fdce198763f44c0"
+    },
+    {
+      "path": "src/CqyhConsole/Core/EditableTable.cs",
+      "sha256": "5b241f158dd267bad68a7b7f819440ec29cc74f34d61ff1c4e3cd9f7dfa055b0"
+    },
+    {
+      "path": "src/CqyhConsole/Core/EmergencyZoneStop.cs",
+      "sha256": "2d94961649ba754098a80add163fd0f0d30e6c731fd5168e4cc9e600bdd6a0b8"
+    },
+    {
+      "path": "src/CqyhConsole/Core/EndpointConfig.cs",
+      "sha256": "9784731bbb112914e2d523f47074c68fe57e1b5f96743feae31df98cfc40be72"
+    },
+    {
+      "path": "src/CqyhConsole/Core/EnvironmentDiagnosis.cs",
+      "sha256": "d8522bbc9929fb0c705358655c7361d88e594ee9c3c427718543102c798969bf"
+    },
+    {
+      "path": "src/CqyhConsole/Core/GameFiles.cs",
+      "sha256": "723e01cb12b3079ea50d2bf0802ce7972f115662dd592f7546233423acf71759"
+    },
+    {
+      "path": "src/CqyhConsole/Core/HiddenLaunchPolicy.cs",
+      "sha256": "d7a7822fa0641e987c3687b6f07c32022f421126d6ae15227f953c993f9ae7ce"
+    },
+    {
+      "path": "src/CqyhConsole/Core/LifecycleRunner.cs",
+      "sha256": "63da5752af27c2ef0a9641fe6597c8b3236751f274e4bc6eb529941d74f1a153"
+    },
+    {
+      "path": "src/CqyhConsole/Core/LogFiles.cs",
+      "sha256": "2def22ae6e877ee8c80be6331322ccb55386fd29b536dc3fc9d75c4a41c7a438"
+    },
+    {
+      "path": "src/CqyhConsole/Core/MysqlIniFix.cs",
+      "sha256": "3785d68954486ab5e99da693aea7aca4ff87db2def4659e5a9e76e6dade207e3"
+    },
+    {
+      "path": "src/CqyhConsole/Core/MysqlInventory.cs",
+      "sha256": "32bd29081438b1e9882120ff6ce44a4396842b6db6ee7f368625156a12aa874a"
+    },
+    {
+      "path": "src/CqyhConsole/Core/MysqlMaintenance.cs",
+      "sha256": "d6c8e478cb8d42bbf24ac075b8915893c666a86e50c346dd09fdf6edc42e1529"
+    },
+    {
+      "path": "src/CqyhConsole/Core/MysqlPortApply.cs",
+      "sha256": "cd7f1f82a7144d4f752f1d4a6a95ab886c18cc8e75dcc6d7dce214385d1915d2"
+    },
+    {
+      "path": "src/CqyhConsole/Core/MysqlPreflight.cs",
+      "sha256": "880a7f48f30f1b5118dcf58a8b72ca97dd807a1de7a987d154be0ba97e78e339"
+    },
+    {
+      "path": "src/CqyhConsole/Core/Native.cs",
+      "sha256": "c22bd9a589604a4d029d6859af9e0f0e62333113cf2af615938d8b23c5f7df4b"
+    },
+    {
+      "path": "src/CqyhConsole/Core/NewRoleTestMode.cs",
+      "sha256": "bc4376edda80adc8fbad401b083c6e6ddad38061778539bc7a24a667cff08c57"
+    },
+    {
+      "path": "src/CqyhConsole/Core/NewZoneService.cs",
+      "sha256": "6776e0a0c9147dc30461339c6f41184c1aef59951507172dc9a07555feecca6d"
+    },
+    {
+      "path": "src/CqyhConsole/Core/NpcCatalog.cs",
+      "sha256": "dd6b68438de17dee87cf3bf4c3ff44b5dc52225fc2dd472670c26214ee526c3c"
+    },
+    {
+      "path": "src/CqyhConsole/Core/PortConfig.cs",
+      "sha256": "c8d48a2643cb011b74ef53ecc7337aad85e9e977c51ddbe9f085d4ca8cd1f92b"
+    },
+    {
+      "path": "src/CqyhConsole/Core/PrivilegePrice.cs",
+      "sha256": "d3f885929e1807cd81490ec42aba0dc25b8a9c1ed0a65434d24dd53a14184582"
+    },
+    {
+      "path": "src/CqyhConsole/Core/PythonFinder.cs",
+      "sha256": "43b56749e1a10091ba92cabf19e89f5732793f16f9fa52e4b23027a939bc45d9"
+    },
+    {
+      "path": "src/CqyhConsole/Core/ReleaseLayout.cs",
+      "sha256": "be0d9e69a483d467cd1d820eba379c3c21dd86cc98607e33e0cf66b87e03c2a3"
+    },
+    {
+      "path": "src/CqyhConsole/Core/RuntimeStatus.cs",
+      "sha256": "e8d1014f4156ce251ab1c281d790ef2a3b7923ae9b859df207d5a0412c0a1734"
+    },
+    {
+      "path": "src/CqyhConsole/Core/SceneSpawns.cs",
+      "sha256": "e32f78096e98cfd745d5acfb6de6310bcfa841a83342499fd8123021be5c64c3"
+    },
+    {
+      "path": "src/CqyhConsole/Core/ServerPs1Fixer.cs",
+      "sha256": "6c064b54986ca29f6659117a7c8b48266257615314213d61c54f0590172f8af1"
+    },
+    {
+      "path": "src/CqyhConsole/Core/ServiceBinaries.cs",
+      "sha256": "d54f6eaf3fbd3eff934a53b79ce672660f5b49c88112626c2d383b9d4097ff90"
+    },
+    {
+      "path": "src/CqyhConsole/Core/WeaponUpgradeRates.cs",
+      "sha256": "c01d865ce3550ca4411a1f252603d05dee3b138eacedef9dcfffe1022b0768aa"
+    },
+    {
+      "path": "src/CqyhConsole/Core/WorldRates.cs",
+      "sha256": "b484787e5787eb8fcc7cd1aaf487b1b59e63744a11f5df8536a3f09d462fad11"
+    },
+    {
+      "path": "src/CqyhConsole/Core/ZoneCatalog.cs",
+      "sha256": "b30a62f7fee76d79e89cb42220dc1ddaeee4083b1114b3c32513eb8a9760bf97"
+    },
+    {
+      "path": "src/CqyhConsole/NewRealm/empty-schema.sql",
+      "sha256": "81e554c51a3c9c81939e957c43b56b87d4a612df3255a8dbc65c3e6386123129"
+    },
+    {
+      "path": "src/CqyhConsole/NewRealm/initialize_new_realm.py",
+      "sha256": "057d3877afa3ba1b2a1f1fa95fd27bd649b13a7b731e9d94523aa609ded69dbd"
+    },
+    {
+      "path": "src/CqyhConsole/Templates/control.py",
+      "sha256": "6d06ffc6cfd1aee529c46e9efa637f15e341dd53eeeb4b9668d002044234c6e5"
+    },
+    {
+      "path": "src/CqyhConsole/Templates/hide_service_windows.py",
+      "sha256": "ab538da088f676f2b1ac81ee9dd0c48e245c1a5af2d07689d0f2e187cef5c777"
+    },
+    {
+      "path": "src/CqyhConsole/Templates/server.ps1",
+      "sha256": "4093d81a14b6a0be153e91cbe75258539987c1a3bd960f01c334e435a5526fa9"
+    },
+    {
+      "path": "src/CqyhConsole/Ui/ConsoleApp.cs",
+      "sha256": "a27e24dba3fa40434efa17cf6ec4423c55fb6dabf97d8f2bb931f86a287d4715"
+    },
+    {
+      "path": "src/CqyhConsole/Ui/Controls.cs",
+      "sha256": "4c66f9212f51291561e35fc66e58a999ced34133df3b0d7ff93cce2f4afb1327"
+    },
+    {
+      "path": "src/CqyhConsole/Ui/DiagnosisForm.cs",
+      "sha256": "e584c9571f93e57e4359c41f01eac2ba9b44cc59115f76b192a1a883880cb099"
+    },
+    {
+      "path": "src/CqyhConsole/Ui/LogViewerForm.cs",
+      "sha256": "6ead755e85e54dbab728aeec54d8b54e45b3a73d31a24dc576252b8cad934b8f"
+    },
+    {
+      "path": "src/CqyhConsole/Ui/MainForm.cs",
+      "sha256": "fd968d2644e02a2e5f22b4ad134b6adbca0f06050d596e92fa8ea56a2bb6bc4e"
+    },
+    {
+      "path": "src/CqyhConsole/Ui/NewZoneForm.cs",
+      "sha256": "85977b1ed2754ad375c770e5931b97319e09b9b1bb0fd32831624896a3dc2c8e"
+    },
+    {
+      "path": "src/CqyhConsole/Ui/SetupForm.cs",
+      "sha256": "68711ad557a36938770081e973be57d7c51aa26973accbbf2cb1843288800076"
+    },
+    {
+      "path": "src/CqyhConsole/Ui/Theme.cs",
+      "sha256": "2f5cd74144eb4dc98da3869ccfeb56890504d7a0bce3dcc79b8872121bf96701"
+    },
+    {
+      "path": "src/CqyhConsole/IntegratedEditors/Drops/Dialogs.cs",
+      "sha256": "517cce3e9878672acc9a08c32ae900ef606c92ecb3e9e5ba9f924f398cbba0a7"
+    },
+    {
+      "path": "src/CqyhConsole/IntegratedEditors/Drops/Editor.cs",
+      "sha256": "2ef2f0f5e3fdb175e4ed3576c3437c3d84f213299bda85086ac2ccab2d14a9ef"
+    },
+    {
+      "path": "src/CqyhConsole/IntegratedEditors/Drops/Locate.cs",
+      "sha256": "158e5b2211f50a4416acf44121780577c0c7bc050ece90e4ff31a53099201485"
+    },
+    {
+      "path": "src/CqyhConsole/IntegratedEditors/Drops/Names.cs",
+      "sha256": "12dc25e37255f8bcfa1c9097d379efafc495eae03c6d4631a2988ca898e204c9"
+    },
+    {
+      "path": "src/CqyhConsole/IntegratedEditors/Drops/SourceSync.cs",
+      "sha256": "2c1931dfb7d12efbaa4dd16fa64dad7fd54a7bdb3726a5dc1772cfc40f4edad0"
+    },
+    {
+      "path": "src/CqyhConsole/IntegratedEditors/Drops/SourceSyncUi.cs",
+      "sha256": "3cb9b42901f87dc0a6d1f0787a68c55dc70afeb2d7f0ed3351174279b39c0496"
+    },
+    {
+      "path": "src/CqyhConsole/IntegratedEditors/Drops/StormLib.dll",
+      "sha256": "a803e8c7b536fe9ead9554cb58315329dfc6c514dfc28912b54925304cd116dc"
+    },
+    {
+      "path": "src/CqyhConsole/IntegratedEditors/Drops/Stress.cs",
+      "sha256": "b2c51314838cda989f9297089a3c1af58708a8bfcc093b1518ea698d3f7c817a"
+    },
+    {
+      "path": "src/CqyhConsole/IntegratedEditors/Drops/Tests.cs",
+      "sha256": "70f035b3341b9bed9fc3e521fb7c45296ee4c521922f0d7e7fac2082fa7e335d"
+    },
+    {
+      "path": "src/CqyhConsole/IntegratedEditors/Drops/UiStress.cs",
+      "sha256": "688c7b6d02c40f380c83e245b8704f0074d6743fd0883cad882edac9092230d2"
+    },
+    {
+      "path": "src/CqyhConsole/IntegratedEditors/Spawns/Editor.cs",
+      "sha256": "a8547646f6a7337cddc11fc2bd5be8f74063acad09e82bfef5fb3c28195fba46"
+    },
+    {
+      "path": "src/CqyhConsole/IntegratedEditors/Spawns/Tests.cs",
+      "sha256": "02fa1d00bd569e12f9cf2e715767e5b324d527eaa73091d96a8e078311866a41"
+    },
+    {
+      "path": "src/CqyhConsole/Ui/Pages/BanPage.cs",
+      "sha256": "33ca668b558080e2e1d8775f2480b58be5fa300b7b125a249f02e2b36c58fe3f"
+    },
+    {
+      "path": "src/CqyhConsole/Ui/Pages/BoardPage.cs",
+      "sha256": "5dc1b334c7d0c812951039d9d4a41dbcdf8cc980d2c677a672bb9331428401c8"
+    },
+    {
+      "path": "src/CqyhConsole/Ui/Pages/CertPage.cs",
+      "sha256": "a9333026eb1cd3e366aa051092dadee034335f05b5651fd70b0ed63758f864b5"
+    },
+    {
+      "path": "src/CqyhConsole/Ui/Pages/DatabasePage.cs",
+      "sha256": "bab925e3ee2bad4aa73c9d2f70c52f6002b2420412162c9e139cf4b8cf707413"
+    },
+    {
+      "path": "src/CqyhConsole/Ui/Pages/DeployPage.cs",
+      "sha256": "c83d333572e3d6270b5d9125b1293343d03e800ec14bb625cb385df378e66e8a"
+    },
+    {
+      "path": "src/CqyhConsole/Ui/Pages/DropsPage.cs",
+      "sha256": "ee556c0d0f77c64341409c6bb32ded2665156872b124772f009d5bf3945d321a"
+    },
+    {
+      "path": "src/CqyhConsole/Ui/Pages/GmmPage.cs",
+      "sha256": "d155d7496080fb3f189ac38ef98711f8d568c8b0fca51a2d67360ac31b6139c3"
+    },
+    {
+      "path": "src/CqyhConsole/Ui/Pages/GmPage.cs",
+      "sha256": "14e55ebbf96b88498b91ba99a2e1a25149fd3026580df717a01f6e3891bab3fc"
+    },
+    {
+      "path": "src/CqyhConsole/Ui/Pages/NoticePage.cs",
+      "sha256": "9e73612055d9ed49350b4bbf056635d519515b8cdca845b056f078c90e00fedf"
+    },
+    {
+      "path": "src/CqyhConsole/Ui/Pages/NpcPage.cs",
+      "sha256": "1ef00be5217b9f592842628fa6bde21e7946182a528412d668d21392dc025da5"
+    },
+    {
+      "path": "src/CqyhConsole/Ui/Pages/PortsPage.cs",
+      "sha256": "0f029ca3f569410f9568d2e004206b6c2bb28141eeed97347609b79d94a04873"
+    },
+    {
+      "path": "src/CqyhConsole/Ui/Pages/PowerPage.cs",
+      "sha256": "f55cbf2e781ec3edadd590f2e89ad8631871eef74cb8f2995ab3f5cea136c143"
+    },
+    {
+      "path": "src/CqyhConsole/Ui/Pages/RolesPage.cs",
+      "sha256": "f1373380bb9e77c588db2f872bdc6f6734a9e7bf7548d1fe1c7d81a115c875fc"
+    },
+    {
+      "path": "src/CqyhConsole/Ui/Pages/SceneSpawnsPage.cs",
+      "sha256": "a9c77858387014ba896d8fd992365628dabf5314056a0bdd469e2495969f07c7"
+    },
+    {
+      "path": "src/CqyhConsole/Ui/Pages/ShopEditorPage.cs",
+      "sha256": "82479deea3bcfe34805c17f3e5d1157a7466edb11dc3e5571c8778c1235d916b"
+    },
+    {
+      "path": "src/CqyhConsole/Ui/Pages/WipePage.cs",
+      "sha256": "57d95881dbaf7100f02835103af50e093fa1eaecacf72723e8a42f13d757f615"
+    },
+    {
+      "path": "tests/CqyhConsole.Tests/ConsoleFeatureTests.cs",
+      "sha256": "94a44dac6cc5140c7041bc50e39f473b56b6152e82857e9f23dac8914552a074"
+    },
+    {
+      "path": "tests/CqyhConsole.Tests/CoreTests.cs",
+      "sha256": "e9d8fa4902153ee77dc0e36158797398d2966c300ee505fa20c82e3ba2880ddd"
+    },
+    {
+      "path": "tests/CqyhConsole.Tests/CqyhConsole.Tests.csproj",
+      "sha256": "f5eba5588aadcd9ca101dfb79a8645e34f7249e88a7bc1d5b5dbe159d1e3d84d"
+    },
+    {
+      "path": "tests/CqyhConsole.Tests/DeploymentRepairTests.cs",
+      "sha256": "3c460d1a4d7f90537f8df01a143d9e31258a7482a7243272a58a77eb79c2dbe4"
+    },
+    {
+      "path": "tests/CqyhConsole.Tests/EmergencyStopTests.cs",
+      "sha256": "ff74e9f902fd70b14a6f308a155ae841966663b8f4ce6026cf91aaa2340ffa60"
+    },
+    {
+      "path": "tests/CqyhConsole.Tests/MysqlDataDirectoryTests.cs",
+      "sha256": "86c88363743603efa739366651287c1c0f8b9f8401db7d81b91ec7f77e3567ef"
+    },
+    {
+      "path": "tests/CqyhConsole.Tests/NewRoleTestModeTests.cs",
+      "sha256": "c23e5916e10faa993b5acabba5f45f604fcf6d125bad3b3155330e76883d7954"
+    },
+    {
+      "path": "tests/CqyhConsole.Tests/NpcVisibilityTests.cs",
+      "sha256": "cd42daaab5d284295551f165868eb3826b1ff9624be66dd8b23c3e87c5c5af76"
+    },
+    {
+      "path": "tests/CqyhConsole.Tests/PrivilegeDurationTests.cs",
+      "sha256": "32d9fb6cf376482f9a7454625c93cf498964255dbaeef7e514c00e12b66fd8e5"
+    },
+    {
+      "path": "tests/CqyhConsole.Tests/PrivilegePriceTests.cs",
+      "sha256": "bcee671bb0fe28027780d501717f3003dd736200204aa8675d621028d4ba5e7f"
+    },
+    {
+      "path": "tests/CqyhConsole.Tests/WeaponUpgradeRatesTests.cs",
+      "sha256": "f7e9199fdac80b29535ba28368e68321d8a63629517e1e6514c33ec12f6d9d03"
+    },
+    {
+      "path": "tests/CqyhConsole.Tests/WorldRatesTests.cs",
+      "sha256": "cc6c84957cd231bad6553b2918c777c035217e8c1784363ed29a934d0404118b"
+    },
+    {
+      "path": "src/CqyhConsole/Core/AutoLearnSkills.cs",
+      "sha256": "db3d2ce9c0e7b0564e028d90ab7241a1966609a12a6315761f264b3b8d0d4bd2"
+    }
+  ],
+  "tests_run_this_update": false,
+  "update": "starter-skills-20261207"
+}

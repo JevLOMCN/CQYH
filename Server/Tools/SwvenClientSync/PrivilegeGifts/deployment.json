@@ -1,0 +1,38 @@
+﻿{
+    "local_time":  "2026-12-11 22:04:14",
+    "backup":  "D:\\1.05\\compat-audit-20261211\\privilege-align\\backup-20261211-220308",
+    "files":  [
+                  {
+                      "path":  "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime\\bin\\gameserver\\gameserver64.exe",
+                      "sha256":  "4572AD6E7AD07B640806D34F4E41CDE0480855273C1CF659D5AAFA6C70A90A01"
+                  },
+                  {
+                      "path":  "C:\\CQYH\\swvenClassis\\JinlinLauncher.exe",
+                      "sha256":  "5E7E3BC1883632F1CC5BEC25052130AE73C4A77687B41E9BE5BA0DFE99B40C3A"
+                  },
+                  {
+                      "path":  "C:\\CQYH\\swvenClassis\\MMOGame\\Config\\00000.pak",
+                      "sha256":  "DF4EBD1566795217BF6F3411AC7BFC5905AAF388A2C77BA34E1C421020C109BE"
+                  },
+                  {
+                      "path":  "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime\\bin\\commonconfig\\setting\\item.txt",
+                      "sha256":  "72666DACB7FBB511225E78935C17EE5055474C873EA1EF43699C567D7F0242B8"
+                  },
+                  {
+                      "path":  "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime\\bin\\commonconfig\\setting\\aura.txt",
+                      "sha256":  "46881BBD881FCC891D3D50EC65A1E62C303F907F1079C2A4A45CEBD3DB9C3577"
+                  },
+                  {
+                      "path":  "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime\\bin\\commonconfig\\setting\\ws_privilege_rewards.txt",
+                      "sha256":  "957CCA81295A32F4EF5F0A28997ABE63B907E5C82C57FAD713821E0CAF1EA79B"
+                  }
+              ],
+    "preserve_privilege_expiry_claim_bits":  true,
+    "stored_supreme_type":  7,
+    "new_client_supreme_type":  10,
+    "gift_fixture_checks":  881,
+    "codec_checks":  182,
+    "gui_verified":  false,
+    "remote_touched":  false,
+    "database_directly_edited":  false
+}

@@ -1,0 +1,81 @@
+{
+  "version": "v33-gifts-chat-consign",
+  "local_time": "2026-12-12 01:00:52",
+  "backup": "D:\\1.05\\compat-audit-20261212\\gift-realign\\backup-20261212-005944",
+  "files": [
+    {
+      "name": "gameserver64.exe",
+      "target": "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime\\bin\\gameserver\\gameserver64.exe",
+      "candidate": "D:\\1.05\\compat-audit-20261212\\gift-realign\\gameserver\\gameserver64.exe",
+      "old": "79CFE44C18E04F55E56C43C4C3DFF4B02FCADE4FA24EAE69991A0C6FED3A40A2",
+      "sha256": "BB1FB9D7247376B828DCDF3715AC9919D583A02087CBB294DA9BB512AFE81E11"
+    },
+    {
+      "name": "manageserver64.exe",
+      "target": "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime\\bin\\manageserver\\manageserver64.exe",
+      "candidate": "D:\\1.05\\compat-audit-20261212\\gift-realign\\manageserver\\manageserver64.exe",
+      "old": "7811C23235176D7E4720C7E81C1D87B0236FBBFA8777F2E9C2BCBFE1D514D7E5",
+      "sha256": "F2E7C9B4785FC05DA0F8E7D14C399154724BEBB3F1539FE19B76D2E1E2E45991"
+    },
+    {
+      "name": "00000.pak",
+      "target": "C:\\CQYH\\swvenClassis\\MMOGame\\Config\\00000.pak",
+      "candidate": "D:\\1.05\\compat-audit-20261212\\gift-realign\\candidate\\00000.pak",
+      "old": "DF4EBD1566795217BF6F3411AC7BFC5905AAF388A2C77BA34E1C421020C109BE",
+      "sha256": "B0663CAA182341C2128A7A687B9C069DCFCFA47EEC4D0ABDA185362808CBDBFE"
+    },
+    {
+      "name": "JinlinLauncher.exe",
+      "target": "C:\\CQYH\\swvenClassis\\JinlinLauncher.exe",
+      "candidate": "D:\\1.05\\releases\\Swven-SingleLauncher-20261212-v33-gifts-chat\\JinlinLauncher.exe",
+      "old": "C0A051D19A3A49AD33C2C806055E3D3FE4F69B6B8814E7DC96BE931BE6658C22",
+      "sha256": "ABD05048FF50DF866439BBF2135388009A6E66AEBF4789E9788129781B54CDA5"
+    },
+    {
+      "name": "item.txt",
+      "target": "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime\\bin\\commonconfig\\setting\\item.txt",
+      "candidate": "D:\\1.05\\compat-audit-20261212\\gift-realign\\candidate\\item.txt",
+      "old": "72666DACB7FBB511225E78935C17EE5055474C873EA1EF43699C567D7F0242B8",
+      "sha256": "F28C6D5A3BDF9F60A278277457C426AA9AF5F65D4AA3BAFFFEBBD62FA567516D"
+    },
+    {
+      "name": "real_money_shop.txt",
+      "target": "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime\\bin\\commonconfig\\setting\\real_money_shop.txt",
+      "candidate": "D:\\1.05\\compat-audit-20261212\\gift-realign\\candidate\\real_money_shop.txt",
+      "old": "76C9BC81F16F512D0256C68514ABDD3E0FF2BD28A877641C662FADC8A1055697",
+      "sha256": "884FAF968CFBADF89DC477C9D1EF967BE3042A6AC742A117E8AC3284F98570B3"
+    },
+    {
+      "name": "package.lua",
+      "target": "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime\\bin\\commonconfig\\script\\item\\package.lua",
+      "candidate": "D:\\1.05\\compat-audit-20261212\\gift-realign\\candidate\\package.lua",
+      "old": "02AF001A590AD939934B1F76B91E66431C87D6044C864B537D5304C918A0CD16",
+      "sha256": "79CE76260578DD82B907FE1D34549DD43BA620901FFE255EE607C99651B35BE1"
+    }
+  ],
+  "ready": true,
+  "gate_changed": false,
+  "gui_verified": false,
+  "remote_touched": false,
+  "player_data_directly_edited": false,
+  "old_inventory_ids_migrated": false,
+  "mount_prices_rewards_limits_preserved": true,
+  "new_gift_ids": [
+    19990001,
+    19990002,
+    19990003,
+    19990004,
+    19990005
+  ],
+  "client_changed_members": [
+    "item.txt"
+  ],
+  "checks": {
+    "oil_lua": 162,
+    "mount_id_policy": 38,
+    "chat_managed": 199,
+    "consign_native": 115,
+    "config_shared_fields": 466,
+    "chat_native": 61
+  }
+}

@@ -1,4 +1,5 @@
 #include "stdafx.h"
+#include "c2m_message.h"
 #include "external_message_handler.h"
 
 #include "time_ex.h"
@@ -12,6 +13,14 @@
 #include "role_db_def.h"
 
 #include "gateserver.h"
+#include "ws_protocol.h"
+#include "ws_connection.h"
+#include "ws_mount_protocol.h"
+#include "ws_privilege_protocol.h"
+#include "gameworld/ws_f12_settings.h"
+#include "chat_def.h"
+#include "error_def.h"
+#include "ws_inventory_protocol.h"
 #include "gt_session_mgr.h"
 #include "internal_message_handler.h"
 #include "c2g_message.h"
@@ -24,11 +33,65 @@
 
 #include "utf8.h"
 #include <time.h>
+#include <atomic>
 
 #define MAX_WHITE_LIST_SIZE				(1000)
 #define MAX_MESSAGE_SIZE_BUFFER_SIZE	(1024)
 
 using namespace ExternalMessage;
+
+// Bounded inspect metadata, enough to distinguish a client not sending from
+// server response suppression. Never log character names, tickets or item data.
+static void TraceWsInspect(const unsigned char* p,size_t size,bool outbound,UINT32 session)
+{
+    if(size<6)return;
+    const unsigned id=p[0]|(unsigned(p[1])<<8);
+    if((!outbound&&id!=20&&id!=515&&id!=513)||
+       (outbound&&id!=34&&id!=35&&id!=513))return;
+    const size_t offset=outbound&&(id==34||id==35)?4:2;
+    if(size<offset+4)return;
+    static std::atomic<unsigned> budget{128};
+    auto left=budget.load(std::memory_order_relaxed);
+    while(left&&!budget.compare_exchange_weak(left,left-1,std::memory_order_relaxed)){}
+    if(!left)return;
+    UINT32 target=0;memcpy(&target,p+offset,4);
+    INF("WS inspect %s session=%08X id=%u target=%u size=%u equipment=%u",
+        outbound?"S2C":"C2S",session,id,target,unsigned(size),outbound&&id==35&&size>=41?unsigned(p[40]):0);
+}
+
+// Opt-in, bounded diagnostics of movement metadata only (never login payloads).
+static void TraceWsMovement(const unsigned char* p, size_t size, bool outbound, UINT32 session)
+{
+#ifdef _WIN32
+    static const bool enabled=GetPrivateProfileIntA("WS","TraceMovement",0,".\\ws-compat.ini")!=0;
+#else
+    static const bool enabled=false;
+#endif
+    static std::atomic<unsigned> budget{96};
+    static std::atomic<unsigned> objectBudget{96};
+    if(enabled&&size>=2) {
+        auto read=[&](size_t offset,unsigned bytes)->UINT32 {UINT32 v=0; if(offset+bytes<=size)for(unsigned i=0;i<bytes;++i)v|=UINT32(p[offset+i])<<(8*i);return v;};
+        auto id=read(0,2);
+        if((!outbound&&(id==19||id==22))||(outbound&&(id==60||id==62||id==65))) {
+            auto left=objectBudget.load(std::memory_order_relaxed);
+            while(left&&!objectBudget.compare_exchange_weak(left,left-1,std::memory_order_relaxed)){}
+            if(left)INF("WS object %s session=%08X id=%u size=%u object=%08X fields=%u,%u,%u,%u",
+                outbound?"S2C":"C2S",session,id,unsigned(size),read(id==60?3:2,4),
+                read(6,2),read(8,2),read(10,2),read(12,2));
+        }
+    }
+    if(!enabled||budget.load(std::memory_order_relaxed)==0||size<2)return;
+    auto take=[&] {auto left=budget.load(std::memory_order_relaxed);
+        while(left&&!budget.compare_exchange_weak(left,left-1,std::memory_order_relaxed)){}
+        return left!=0;};
+    auto word=[&](size_t offset)->unsigned {return offset+2<=size ? p[offset]|(unsigned(p[offset+1])<<8):0;};
+    const auto id=word(0);
+    if(!outbound&&(id==14||id==17||id==18||id==40)) {
+        if(take())INF("WS move C2S session=%08X id=%u size=%u words=%u,%u,%u,%u",session,id,unsigned(size),word(2),word(4),word(6),word(8));
+    } else if(outbound&&(id==46||id==47||id==48||id==105)) {
+        if(take())INF("WS move S2C session=%08X id=%u size=%u meta=%u,%u,%u,%u",session,id,unsigned(size),word(6),word(8),word(10),word(12));
+    }
+}
 
 INT32 s_nDownMsgCount[max_message_count] = { 0 };
 INT32 s_nDownMsgSize[max_message_count] = { 0 };
@@ -50,7 +113,7 @@ void CExternalMessageHandler::OnAccepted(ISocketAcceptor* pSocketAcceptor, ISock
 	struct in_addr addr;
 
 	PROCESS_ERROR_RET_CODE(
-		CGTSessionMgr::GetInstance().GetServerState() == sgsAllReady,
+		CGateServer::GetInstance().IsWsAcceptor(pSocketAcceptor) || CGTSessionMgr::GetInstance().GetServerState() == sgsAllReady,
 		errLoginServerNotReady);
 
 	pSession = CGTSessionMgr::GetInstance().NewClientSession();
@@ -59,6 +122,7 @@ void CExternalMessageHandler::OnAccepted(ISocketAcceptor* pSocketAcceptor, ISock
 	pSocketSession->SetUserData(pSession);
 
 	pSession->pSocketSession = pSocketSession;
+    pSession->bWushuang = CGateServer::GetInstance().IsWsAcceptor(pSocketAcceptor);
 	pSession->byShutDownType = csdtClient;
 	pSession->byServerGroup = 0;
 	pSession->bAdult = TRUE;
@@ -145,14 +209,35 @@ Exit0:
 void CExternalMessageHandler::OnRecv(ISocketSession* pSocketSession, PACKET_BUFFER* pPacketBuffer, UINT32 dwSize)
 {
 	INT32 nRetCode = 0;
+    bool restoreProtection = false;
 	CLIENT_SESSION* pSession = NULL;
 	ExternalMessage::MESSAGE_HEADER* pHeader = (ExternalMessage::MESSAGE_HEADER*)pPacketBuffer;
 
 	g_ChangeStatisInfo(statExternalNetflowIncome, (INT32)dwSize);
 	g_ChangeStatisInfo(statExternalPacketIncome, 1);
 
-	if (CGTSessionMgr::GetInstance().GetServerState() != sgsAllReady)
-		return;
+    // Status is served on the game listener and reports actual core/group readiness.
+    // It is explicitly plaintext and never consumes a login ticket.
+    if(pSocketSession && dwSize==2 && pHeader->wMsg==1013) {
+        auto* ws=static_cast<CLIENT_SESSION*>(pSocketSession->GetUserData());
+        if(ws && ws->bWushuang) {
+            const auto ready=CGTSessionMgr::GetInstance().GetServerState()==sgsAllReady;
+            const auto state=ready ? (CGTSessionMgr::GetInstance().IsOpened(cqyh::ws::Config().group) ? 1 : 2) : 0;
+            const auto count=CGTSessionMgr::GetInstance().GetClientSessionCount();
+            const auto status=cqyh::ws::EncodeStatus(static_cast<UINT8>(state),count>0 ? count-1 : 0);
+            auto* wire=m_pPacketAllocator->Alloc(8);
+            if(wire) {
+                memcpy(wire,status.bytes.data(),8);
+                if(pSocketSession->Send(wire,8,0)!=8) m_pPacketAllocator->Free(wire);
+            }
+            m_pPacketAllocator->Free(pPacketBuffer);return;
+        }
+    }
+    if(CGTSessionMgr::GetInstance().GetServerState()!=sgsAllReady) {
+        m_pPacketAllocator->Free(pPacketBuffer);
+        if(pSocketSession) pSocketSession->Close();
+        return;
+    }
 
 	LOG_PROCESS_ERROR(pSocketSession);
 	LOG_PROCESS_ERROR(pPacketBuffer);
@@ -170,6 +255,152 @@ void CExternalMessageHandler::OnRecv(ISocketSession* pSocketSession, PACKET_BUFF
 		}
 	}
 
+    if(pSession->bWushuang) {
+        if(pHeader->wMsg == 1001) {
+            const bool accepted = OnWsLogin(pSession, pPacketBuffer, dwSize) != FALSE;
+            m_pPacketAllocator->Free(pPacketBuffer);
+            if(!accepted) pSocketSession->Close();
+            return;
+        }
+        if(pHeader->wMsg == cqyh::ws::CurrentMountProfileRequest) {
+            if(dwSize==2 && pSession->eState==cssRoleOperating)
+                cqyh::ws::EnableCurrentMountProfile(pSession->dwSessionID);
+            m_pPacketAllocator->Free(pPacketBuffer);
+            return;
+        }
+        if(pHeader->wMsg != 1006 && pHeader->wMsg != 1007) {
+            TraceWsInspect(reinterpret_cast<const unsigned char*>(pPacketBuffer),dwSize,false,pSession->dwSessionID);
+            TraceWsMovement(reinterpret_cast<const unsigned char*>(pPacketBuffer),dwSize,false,pSession->dwSessionID);
+            const std::span<const std::uint8_t> wsPacket{reinterpret_cast<const std::uint8_t*>(pPacketBuffer),dwSize};
+            if(pHeader->wMsg==86 && dwSize==5)
+                INF("WS decompose bag=%u slot=%u option=%u",wsPacket[2],wsPacket[3],wsPacket[4]);
+            auto decoded=pHeader->wMsg==22
+                ? cqyh::ws::DecodeTeleportInbound(wsPacket,cqyh::ws::PlayerScene(pSession->dwSessionID).value_or(0),
+                    [](std::uint32_t scene,std::uint32_t link){return cqyh::ws::Config().teleportLinks.Find(scene,link);})
+                : cqyh::ws::DecodeInbound(wsPacket);
+            if(decoded.status == cqyh::ws::Status::Unsupported) {
+                if(pHeader->wMsg==39 && dwSize==5) WRN("WS skill slot unsupported: slot=%u spell=%u",wsPacket[2],static_cast<unsigned>(wsPacket[3])|(static_cast<unsigned>(wsPacket[4])<<8));
+                static bool noted[ExternalMessage::max_message_count]{};
+                if(pHeader->wMsg < ExternalMessage::max_message_count && !noted[pHeader->wMsg]) {
+                    noted[pHeader->wMsg]=true;WRN("WS inbound message %u needs business adapter; ignored",pHeader->wMsg);
+                }
+                m_pPacketAllocator->Free(pPacketBuffer);return;
+            }
+            if(decoded.status != cqyh::ws::Status::Ok) {
+                m_pPacketAllocator->Free(pPacketBuffer);pSocketSession->Close();return;
+            }
+            if(pHeader->wMsg==642 && pSession->eState==cssPlaying) {
+                const auto* profile=cqyh::ws::PlayerMountState(pSession->dwSessionID);
+                restoreProtection=profile&&profile->sixSoulSlots;
+            }
+            if((pHeader->wMsg==113||pHeader->wMsg==114||pHeader->wMsg==115||pHeader->wMsg==236)&&wsPacket.size()>=6) {
+                UINT32 questId=0;memcpy(&questId,wsPacket.data()+2,sizeof(questId));
+                if(questId&&!cqyh::ws::Config().questIds.contains(questId)) {
+                    // New-client-only quests must not reach GS OnAcceptQuest's
+                    // anti-tamper Kick branch. Preserve all rules for loaded IDs.
+                    WRN("WS quest rejected before GS: unconfigured quest=%u request=%u",questId,pHeader->wMsg);
+                    DoErrorNotify(pSession->dwSessionID,errAcceptQuestScriptUseFail,0,0);
+                    constexpr char8_t text[]=u8"该任务暂未开放，请选择其他任务。";
+                    const auto size=sizeof(G2C_CHAT_MESSAGE)+sizeof(text)+1;
+                    auto* notice=(G2C_CHAT_MESSAGE*)m_pPacketAllocator->Alloc(static_cast<UINT32>(size));
+                    if(notice) {
+                        memset(notice,0,size);notice->wMsg=g2c_chat_message;notice->wSize=static_cast<UINT16>(size);
+                        notice->dwTargetID=cctScreen;notice->dwSrcID=CHAT_SYSTEM_ID;notice->uLocation=cltNormal;
+                        memcpy(notice->szMessage,text,sizeof(text));
+                        if(!Send(pSession->dwSessionID,(PACKET_BUFFER*)notice,static_cast<UINT32>(size)))m_pPacketAllocator->Free((PACKET_BUFFER*)notice);
+                    }
+                    m_pPacketAllocator->Free(pPacketBuffer);return;
+                }
+            }
+            if(pHeader->wMsg==20 && decoded.bytes.size()==22 && pSession->eState==cssPlaying) {
+                UINT32 target=0;memcpy(&target,decoded.bytes.data()+2,sizeof(target));
+                if(target && (target>>28)==0) {
+                    // WS's inspect panel also requires513 identity/name data.
+                    // GS64 is an actor snapshot, not that panel's identity reply.
+                    // Phantom/hero inspect remains GS-only.
+                    ExternalMessage::C2M_QUERY_ROLE_INFO query{};
+                    query.wMsg=ExternalMessage::c2m_query_role_info;query.dwRoleID=target;
+                    auto* frame=m_pPacketAllocator->Alloc(sizeof(query));
+                    if(!frame){m_pPacketAllocator->Free(pPacketBuffer);pSocketSession->Close();return;}
+                    memcpy(frame,&query,sizeof(query));
+                    if(!CInternalMessageHandler::GetInstance().DoMSClientMsg(pSession->dwSessionID,frame,sizeof(query))) {
+                        m_pPacketAllocator->Free(frame);m_pPacketAllocator->Free(pPacketBuffer);pSocketSession->Close();return;
+                    }
+                }
+            }
+            if(pHeader->wMsg==70&&wsPacket.size()==8)
+                if(auto state=cqyh::ws::PlayerRefinementState(pSession->dwSessionID))state->Request(wsPacket[2],wsPacket[3]);
+            if(!decoded.packets.empty()) {
+                // WS settings137 contains many variable updates. Validate the whole
+                // expansion before forwarding, and use allocator-backed packets:
+                // DoGSClientMsg prepends its internal header into allocator headroom.
+                bool valid=pHeader->wMsg==137 && pSession->eState==cssPlaying
+                    && decoded.bytes.empty() && decoded.packets.size()<=256;
+                for(const auto& packet:decoded.packets) {
+                    ExternalMessage::C2G_UPDATE_CLIENT_VARIABLE update{};
+                    if(packet.size()!=sizeof(update)) {valid=false;break;}
+                    memcpy(&update,packet.data(),sizeof(update));
+                    if(update.wMsg!=c2g_update_client_variable) {valid=false;break;}
+                }
+                if(!valid) {m_pPacketAllocator->Free(pPacketBuffer);pSocketSession->Close();return;}
+                // F12 variable updates are independently validated. A missing or
+                // late mount profile must not turn saving into a no-op.
+                const bool syncProtection = std::any_of(decoded.packets.begin(), decoded.packets.end(), [](const auto& packet) {
+                        ExternalMessage::C2G_UPDATE_CLIENT_VARIABLE update{};
+                        memcpy(&update, packet.data(), sizeof(update));
+                        return cqyh::f12::swven::IsProtectionVariable(update.byVarIndex);
+                    });
+                std::vector<PACKET_BUFFER*> frames;
+                frames.reserve(decoded.packets.size() + (syncProtection ? 1 : 0));
+                for(const auto& packet:decoded.packets) {
+                    auto* frame=m_pPacketAllocator->Alloc(static_cast<UINT32>(packet.size()));
+                    if(!frame) {
+                        for(auto* owned:frames)m_pPacketAllocator->Free(owned);
+                        m_pPacketAllocator->Free(pPacketBuffer);pSocketSession->Close();return;
+                    }
+                    memcpy(frame,packet.data(),packet.size());frames.push_back(frame);
+                }
+                const UINT16 apply[] = {cqyh::ws::NativePrivilegeMessage, 6, cqyh::f12::swven::ApplySettings};
+                if(syncProtection) {
+                    // Queue the apply after all saved keys on the same GS stream.
+                    auto* frame = m_pPacketAllocator->Alloc(sizeof(apply));
+                    if(!frame) {
+                        for(auto* owned : frames) m_pPacketAllocator->Free(owned);
+                        m_pPacketAllocator->Free(pPacketBuffer); pSocketSession->Close(); return;
+                    }
+                    memcpy(frame, apply, sizeof(apply));
+                    frames.push_back(frame);
+                }
+                m_pPacketAllocator->Free(pPacketBuffer);
+                for(size_t i=0;i<frames.size();++i) {
+                    const auto size=i < decoded.packets.size()
+                        ? static_cast<UINT32>(decoded.packets[i].size()) : sizeof(apply);
+                    if(!CInternalMessageHandler::GetInstance().DoGSClientMsg(
+                        pSession->dwGSSessionID,pSession->dwSessionID,frames[i],size)) {
+                        for(size_t j=i;j<frames.size();++j)m_pPacketAllocator->Free(frames[j]);
+                        pSocketSession->Close();return;
+                    }
+                }
+                return;
+            }
+            if(decoded.bytes.empty()) {
+                // A valid settings upload can contain no changed variables.
+                const bool allowed=pHeader->wMsg==137 && pSession->eState==cssPlaying;
+                m_pPacketAllocator->Free(pPacketBuffer);
+                if(!allowed)pSocketSession->Close();
+                return;
+            }
+            if(decoded.bytes.size()>dwSize) {
+                auto* expanded=m_pPacketAllocator->Alloc(static_cast<UINT32>(decoded.bytes.size()));
+                if(!expanded) {m_pPacketAllocator->Free(pPacketBuffer);pSocketSession->Close();return;}
+                m_pPacketAllocator->Free(pPacketBuffer);pPacketBuffer=expanded;
+                pHeader=reinterpret_cast<ExternalMessage::MESSAGE_HEADER*>(pPacketBuffer);
+            }
+            memcpy(pPacketBuffer,decoded.bytes.data(),decoded.bytes.size());
+            dwSize=static_cast<UINT32>(decoded.bytes.size());
+        } else if(dwSize != 6) {m_pPacketAllocator->Free(pPacketBuffer);pSocketSession->Close();return;}
+
+    }
 	// Route data to GS, MS, or LS based on the packet ID
 	if (pHeader->wMsg > c2g_message_begin && pHeader->wMsg < ExternalMessage::c2g_message_end)
 	{
@@ -177,6 +408,19 @@ void CExternalMessageHandler::OnRecv(ISocketSession* pSocketSession, PACKET_BUFF
 
 		nRetCode = CInternalMessageHandler::GetInstance().DoGSClientMsg(pSession->dwGSSessionID, pSession->dwSessionID, pPacketBuffer, dwSize);
 		LOG_PROCESS_ERROR(nRetCode);
+        if(restoreProtection) {
+            // 642 restores the role to rsPlaying. Its settings callback must
+            // follow the translated readiness message on the same GS stream.
+            const UINT16 apply[] = {cqyh::ws::NativePrivilegeMessage, 6, cqyh::f12::swven::ApplySettings};
+            auto* frame=m_pPacketAllocator->Alloc(sizeof(apply));
+            if(frame) {
+                memcpy(frame,apply,sizeof(apply));
+                if(!CInternalMessageHandler::GetInstance().DoGSClientMsg(
+                    pSession->dwGSSessionID,pSession->dwSessionID,frame,sizeof(apply))) {
+                    m_pPacketAllocator->Free(frame);
+                }
+            }
+        }
 	}
 	else if (pHeader->wMsg < ExternalMessage::c2m_message_end)
 	{
@@ -232,6 +476,8 @@ void CExternalMessageHandler::OnDisconnected(ISocketSession* pSocketSession, BOO
 
 	pSession = (CLIENT_SESSION*)pSocketSession->GetUserData();
 	PROCESS_ERROR(pSession);        // failed to accept
+
+    if(pSession->bWushuang)cqyh::ws::ForgetConnection(pSession->dwSessionID);
 
 	pSession->pSocketSession = NULL;
 	pSession->bConnected = FALSE;
@@ -397,6 +643,70 @@ BOOL CExternalMessageHandler::Send(UINT32 dwSessionID, PACKET_BUFFER* pPacketBuf
 		LOG_PROCESS_ERROR(FALSE);
 	}
 
+    if(pSession->bWushuang) {
+        cqyh::ws::LoginAckSettings settings;
+        const auto* native=reinterpret_cast<const unsigned char*>(pPacketBuffer+nOffset);
+        if(msgID==g2c_sync_game_data_begin&&dwSize==sizeof(G2C_SYNC_GAME_DATA_BEGIN)){
+            G2C_SYNC_GAME_DATA_BEGIN begin{};memcpy(&begin,native,sizeof(begin));
+            cqyh::ws::ObservePlayer(pSession->dwSessionID,begin.dwRoleID,begin.byLevel);
+        }else if(msgID==g2c_role_level_up&&dwSize==sizeof(G2C_ROLE_LEVEL_UP)){
+            G2C_ROLE_LEVEL_UP level{};memcpy(&level,native,sizeof(level));
+            cqyh::ws::ObservePlayerLevel(level.dwRoleID,level.byLevel);
+        }else if(msgID==t2c_return_select_role)cqyh::ws::ForgetPlayer(pSession->dwSessionID);
+        settings.mountState = cqyh::ws::PlayerMountState(pSession->dwSessionID);
+        settings.refinement = cqyh::ws::PlayerRefinementState(pSession->dwSessionID);
+        settings.openingNode = cqyh::ws::Config().openingNode;
+        settings.openingDate = cqyh::ws::Config().openingDate;
+        settings.sceneState=0; // No line-load state exists in native weather; query538 supplies real state.
+        if(msgID==g2c_enter_scene&&dwSize==sizeof(G2C_ENTER_SCENE)){
+            G2C_ENTER_SCENE scene{};memcpy(&scene,native,sizeof(scene));
+            settings.sceneRouteId=static_cast<std::uint32_t>(scene.nSceneID);
+            cqyh::ws::ObservePlayerScene(pSession->dwSessionID,static_cast<std::uint32_t>(scene.nSceneTempID));
+        }
+        if(msgID==g2c_changescene_enter&&dwSize==sizeof(G2C_CHANGESCENE_ENTER)){
+            G2C_CHANGESCENE_ENTER scene{};memcpy(&scene,native,sizeof(scene));
+            settings.sceneRouteId=static_cast<std::uint32_t>(scene.nSceneID);
+            cqyh::ws::ObservePlayerScene(pSession->dwSessionID,static_cast<std::uint32_t>(scene.nSceneTempID));
+        }
+        settings.isEquipmentTemplate=[](std::uint32_t id){return cqyh::ws::Config().equipmentIds.contains(id);};
+        settings.roleLevel=cqyh::ws::PlayerLevel;
+        settings.boundOnPurchase=[](std::uint32_t id)->std::optional<bool>{
+            const auto& types=cqyh::ws::Config().itemBindTypes;auto found=types.find(id);
+            if(found==types.end())return std::nullopt;
+            return found->second==3||found->second==10;
+        };
+        auto encoded = cqyh::ws::EncodeOutbound({reinterpret_cast<const std::uint8_t*>(pPacketBuffer+nOffset),dwSize},pSession->szUserName,settings);
+        if(encoded.status == cqyh::ws::Status::Unsupported) {
+            static bool noted[ExternalMessage::max_message_count]{};
+            if(msgID < ExternalMessage::max_message_count && !noted[msgID]) {noted[msgID]=true;WRN("WS outbound message %u needs codec; suppressed",msgID);}
+            m_pPacketAllocator->Free(pPacketBuffer); return TRUE;
+        }
+        if(encoded.status != cqyh::ws::Status::Ok) return FALSE;
+        if(!encoded.bytes.empty()) encoded.packets.push_back(std::move(encoded.bytes));
+        // A native appearance list becomes separate WS messages; encrypt each payload independently.
+        for(const auto& packet:encoded.packets) {
+            if(!cqyh::ws::ValidServerFrame(packet)) {
+                ERR("WS refused outbound frame inconsistent with advertised table: session=%08X id=%u size=%u",pSession->dwSessionID,
+                    packet.size()>=2 ? unsigned(packet[0])|(unsigned(packet[1])<<8):0,unsigned(packet.size()));
+                return FALSE;
+            }
+            TraceWsInspect(packet.data(),packet.size(),true,pSession->dwSessionID);
+            TraceWsMovement(packet.data(),packet.size(),true,pSession->dwSessionID);
+            static std::atomic<unsigned> frameBudget{256};
+            static const bool traceFrames=GetPrivateProfileIntA("WS","TraceMovement",0,".\\ws-compat.ini")!=0;
+            if(traceFrames){auto left=frameBudget.load();while(left&&!frameBudget.compare_exchange_weak(left,left-1)){}
+                if(left)INF("WS frame S2C session=%08X native=%u id=%u size=%u",pSession->dwSessionID,msgID,
+                    unsigned(packet[0])|(unsigned(packet[1])<<8),unsigned(packet.size()));}
+            auto* wire=m_pPacketAllocator->Alloc(static_cast<UINT32>(packet.size()));
+            if(!wire) return FALSE;
+            memcpy(wire,packet.data(),packet.size());
+            const auto wireId=packet.size() >= 2 ? static_cast<unsigned char>(wire[0]) | (static_cast<unsigned char>(wire[1])<<8) : 0;
+            if(wireId != 1002) for(size_t i=4;i<packet.size();++i) wire[i]^=129;
+            const auto sent=pSession->pSocketSession->Send(wire,static_cast<UINT32>(packet.size()),0);
+            if(sent!=packet.size()) {m_pPacketAllocator->Free(wire);return FALSE;}
+        }
+        m_pPacketAllocator->Free(pPacketBuffer); return TRUE;
+    }
 	// Encrypt
 	if (pSession->byEncryptCode)
 	{
@@ -472,7 +782,7 @@ void CExternalMessageHandler::DoLoginAck(UINT32 dwSessionID)
 	nRetCode = Send(dwSessionID, (PACKET_BUFFER*)pMsg, pMsg->wSize);
 	LOG_PROCESS_ERROR(nRetCode);
 
-	pSession->byEncryptCode = (UINT8)g_ServerConfig.GT.nEncryptCode;
+	pSession->byEncryptCode = pSession->bWushuang ? 129 : (UINT8)g_ServerConfig.GT.nEncryptCode;
 
 	return;
 Exit0:
@@ -554,6 +864,9 @@ void CExternalMessageHandler::DoCreateRoleAck(UINT32 dwSessionID, CHAR BaseData[
 
 	T2C_CREATE_ROLE_ACK* pMsg = (T2C_CREATE_ROLE_ACK*)m_pPacketAllocator->Alloc(sizeof(T2C_CREATE_ROLE_ACK));
 	LOG_PROCESS_ERROR(pMsg);
+	// Pooled packets are not zeroed. New roles have no saved refinement/delete
+	// metadata yet; do not serialize stale bytes from a previous allocation.
+	memset(pMsg, 0, sizeof(*pMsg));
 
 	pBaseData = (ROLE_DB_BASE_DATA*)BaseData;
 
@@ -707,7 +1020,7 @@ BOOL CExternalMessageHandler::OnLoginReq(CLIENT_SESSION* pSession, PACKET_BUFFER
 
 	// Convert uppercase letters to lowercase
 	_strlwr(pMsg->szUserName);
-	_strlwr(pMsg->szPassword);
+	// Passwords are case-sensitive at the account service; preserve their bytes.
 
 	// Copy
 	strxcpy(pSession->szUserName, pMsg->szUserName, USER_NAME_LEN);
@@ -907,7 +1220,11 @@ BOOL CExternalMessageHandler::OnDeleteRole(CLIENT_SESSION* pSession, PACKET_BUFF
 		if (pSession->RoleList[i].byDeleted == 1)
 			nDeletedRoles++;
 	}
-	LOG_PROCESS_ERROR(nDeletedRoles < MAX_DELETE_ROLE_PER_USER);
+	if (nDeletedRoles >= MAX_DELETE_ROLE_PER_USER)
+	{
+		DoErrorNotify(pSession->dwSessionID, errLoginCreateRoleTooMany, MAX_DELETE_ROLE_PER_USER, nDeletedRoles);
+		return TRUE; // Expected capacity refusal; keep selection state and connection.
+	}
 
 	nRetCode = CInternalMessageHandler::GetInstance().DoDBDeleteRole(pSession->dwSessionID, pMsg->dwRoleID);
 	LOG_PROCESS_ERROR(nRetCode);
@@ -948,7 +1265,11 @@ BOOL CExternalMessageHandler::OnUnDeleteRole(CLIENT_SESSION* pSession, PACKET_BU
 		if (pSession->RoleList[i].byDeleted == 0)
 			nUsableRoles++;
 	}
-	LOG_PROCESS_ERROR(nUsableRoles < MAX_USABLE_ROLE_PER_USER);
+	if (nUsableRoles >= MAX_USABLE_ROLE_PER_USER)
+	{
+		DoErrorNotify(pSession->dwSessionID, errLoginCreateRoleTooMany, MAX_USABLE_ROLE_PER_USER, nUsableRoles);
+		return TRUE;
+	}
 
 	nRetCode = CInternalMessageHandler::GetInstance().DoDBUnDeleteRole(pSession->dwSessionID, pMsg->dwRoleID);
 	LOG_PROCESS_ERROR(nRetCode);
@@ -1007,4 +1328,37 @@ BOOL CExternalMessageHandler::OnPing(CLIENT_SESSION* pSession, PACKET_BUFFER* pP
 	CExternalMessageHandler::GetInstance().DoPingAck(pSession->dwSessionID, pMsg->dwPingTick);
 
 	return TRUE;
+}
+
+// WS authenticates the launcher's already-issued ticket; no password is sent to the client or LS.
+BOOL CExternalMessageHandler::OnWsLogin(CLIENT_SESSION* session, PACKET_BUFFER* data, UINT32 size) {
+    if(size != 164 || session->eState != cssUnAuthed) return FALSE;
+    const auto& config=cqyh::ws::Config();
+    if(config.group >= MAX_SERVER_GROUP_COUNT || !(g_ServerConfig.MS.nInitGroup & (1 << config.group))
+        || !CGTSessionMgr::GetInstance().IsOpened(config.group)) return FALSE;
+    const auto* begin=reinterpret_cast<const char*>(data+72);
+    const auto length=strnlen(begin,38);
+    if(length != 32) return FALSE;
+    memcpy(session->szMac,data+136,17);session->szMac[17]=0;
+    for(unsigned i=0;i<17;++i) {
+        const auto ch=static_cast<unsigned char>(session->szMac[i]);
+        if(i%3==2 ? ch!=':' : !isxdigit(ch)) return FALSE;
+    }
+    session->byServerGroup=static_cast<UINT8>(config.group);
+    SET_GROUP_INDEX_TO_SESSION_ID(session->dwSessionID,config.group);
+    if(!session->pSocketSession->GetRemoteAddress(session->dwClientIp,session->wClientPort)) return FALSE;
+    if(!cqyh::ws::BeginAuthentication(session->dwSessionID,std::string(begin,length))) return FALSE;
+    session->eState=cssLSAuthing;
+    session->qwTimer=GetTickCountEx()+g_ServerConfig.GT.nLoginAuthTimeout;
+    return TRUE;
+}
+void CExternalMessageHandler::OnWsAuthenticationComplete(UINT32 id, bool accepted, const char* user) {
+    auto* session=CGTSessionMgr::GetInstance().FindClientSession(id);
+    if(!session || !session->bWushuang || !session->pSocketSession || session->eState!=cssLSAuthing) return;
+    if(!accepted) {DoErrorNotify(id,errLoginUnknownError,0,0);session->pSocketSession->Close();return;}
+    strxcpy(session->szUserName,user,USER_NAME_LEN);session->szPassword[0]=0;
+    strxcpy(session->szOASessionID,"ws-ticket",OA_SESSION_ID_LEN);
+    session->eState=cssMSAuthing;
+    session->qwTimer=GetTickCountEx()+g_ServerConfig.GT.nLoginAuthTimeout;
+    if(!CInternalMessageHandler::GetInstance().DoMSEnterGate(id)) session->pSocketSession->Close();
 }

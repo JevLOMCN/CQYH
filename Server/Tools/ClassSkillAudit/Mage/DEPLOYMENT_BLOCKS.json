@@ -1,0 +1,29 @@
+{
+  "blocked": true,
+  "blocked_source_sha256": "bcfc7b25b22c68f07350f9d77d79a0477fd13e9813aa26a235531608e6ac7f6e",
+  "blocked_scopes": [
+    "2559 player damage coefficient in frozen module"
+  ],
+  "blocked_combined_candidates": [
+    "starfall-candidate",
+    "void-candidate"
+  ],
+  "core_candidates_not_affected": [
+    "awakened-candidate",
+    "basic-fireball-candidate"
+  ],
+  "reason": "GetAttackRandom backing field never assigned beyond zero initialization, so old player coefficient vanishes",
+  "replacement_source": "D:\\1.05\\1.05CQYH\\CQYH\\Server\\Tools\\ClassSkillAudit\\Mage\\runes-version\\mage_skills.cpp",
+  "replacement_sha256": "4e5a4058724250d5e5767bc2b08152b9007ee5e165da60c4e1ce740236e9c0b7",
+  "replacement_state": "Independent lifecycle version; requires freeze release and explicit coordinated build/deployment window",
+  "isolated_formula_execution": {
+    "success": true,
+    "native_formula_cases": 98328,
+    "old_zero_random_failures": 98289,
+    "ws_verified": false
+  },
+  "ws_verified": false,
+  "gui_verified": false,
+  "replacement_header": "D:\\1.05\\1.05CQYH\\CQYH\\Server\\Tools\\ClassSkillAudit\\Mage\\runes-version\\mage_skills.h",
+  "replacement_full_patch": "D:\\1.05\\1.05CQYH\\CQYH\\Server\\Tools\\ClassSkillAudit\\Mage\\runes-version\\INTEGRATION_REVIEW.patch"
+}

@@ -1,0 +1,20 @@
+{
+  "installed": false,
+  "requires_freeze_release": true,
+  "requires_additional_public_hooks": true,
+  "prior": {
+    "installed": false,
+    "requires_freeze_release": true,
+    "source_sha256": "bcfc7b25b22c68f07350f9d77d79a0477fd13e9813aa26a235531608e6ac7f6e",
+    "next_sha256": "ec3106481694fcabb6e2e9fb6fc9cf6a81709f3de972cd0e7b4d1f6a4de13f33",
+    "scope": "2741 Mage actual owned living registered same-scene charm pets >=3; current pet must be registered. Learned+bound passive only. Fix2559player coefficient: nativeGetAttackRandomisneverassignedandstays0; transformalreadyrolledNPCscaledattackbyplayer/NPCcoefficientratio. Existing BeforeDamage entry, no additional public hooks/ABI/HP mutation.",
+    "reconstruction": "Native X1=2/2/3/5 against players, X2=3/3/6/9 ordinary targets interpreted as flat damage points before defense, not guessed percent. >=3 is explicit threshold interpretation.27411/27412visuals not synthesized.",
+    "ws_verified": false,
+    "gui_verified": false
+  },
+  "source_sha256": "470dfe229a339b5099b6c6db812c38728111e6b6580099a694e1bc7e0292a70c",
+  "header_sha256": "aa7fd54e5016b9f3491b2612607d5c3f541931322637d5dbebd464547b5efa43",
+  "scope": "2558 base field snapshot propagation. Missile owns cast bonus; stack InstantSpell RAII scope carries it to child bullets; bullets snapshot and clear on Init/UnInit; fields clear on UnInit. Actual native fire-wall4845->Char232field25340->Missile7883/function2 emitsroot2534damage, so2534explicitlymapsfire alongsideC#25340. Native spell/packet/aura ABI unchanged. Actual lifetime owns snapshot, not caster newer serial or arbitrary20s field cutoff.",
+  "ws_verified": false,
+  "gui_verified": false
+}

@@ -1,6 +1,7 @@
 #include "stdafx.h"
 #include "attr_modifier.h"
 #include "missile_modifier.h"
+#include "ws_dragon_smoke.h"
 #include "missile.h"
 #include "missile_data.h"
 #include "spell_bullet.h"
@@ -19,6 +20,7 @@ INT32 ModifierMissile_001(void* poTarget, BOOL bIsRollingBack, INT32 nParam1, IN
 	LOG_PROCESS_ERROR(poMissile);
 
 	PROCESS_ERROR(!bIsRollingBack);
+    if(nParam1==15420)cqyh::dragon::SmokePulse(poMissile);
 
 	target = CGameWorld::GetInstance().FindValidCharacter(poMissile->GetLockedTargetID());
 
@@ -740,6 +742,34 @@ Exit0:
 }
 
 
+// Ground control fields need a scan without manufacturing a damage bullet.
+// Reuse the missile scanner so attack-mode/team/target restrictions stay native.
+INT32 ModifierMissile_023(void* poTarget, BOOL bIsRollingBack, INT32 nParam1, INT32 nParam2, INT32 nParam3, void* pExParam)
+{
+    CMissile* missile = static_cast<CMissile*>(poTarget);
+    if (!missile || bIsRollingBack) return mrcError;
+    CCharacter* owner = CGameWorld::GetInstance().FindValidCharacter(missile->GetOwnerID());
+    CAuraTemplate* aura = CSpellConfig::GetInstance().FindAuraTemplate(nParam1);
+    if (!owner || !aura || !missile->GetRegion()) return mrcFalse;
+    CTargetScanner& scanner = missile->GetScanner();
+    scanner.ClearTarget();
+    scanner.SetCenterPt(missile->GetX(), missile->GetY(), missile->GetZ());
+    scanner.SetTargetPt(missile->GetX(), missile->GetY(), missile->GetZ());
+    scanner.SetDirection(missile->GetFaceDirection());
+    if (!scanner.Scan(missile->GetRegion(), owner)) return mrcError;
+    BOOL applied = FALSE;
+    scanner.BeginTarget();
+    while (TARGET_NODE* node = scanner.NextTarget())
+    {
+        CCharacter* target = CGameWorld::GetInstance().FindValidCharacter(node->dwTargetID);
+        if (target && target->AppendAura(aura, owner, missile->GetObjID(),
+            static_cast<ExtraParam*>(pExParam), CONVERT_TIME(nParam3), 0,
+            missile->GetSpellData()->m_nID, missile->GetSpellData()->m_nLevel))
+            applied = TRUE;
+    }
+    return applied ? mrcTrue : mrcFalse;
+}
+
 ModifierFunc g_MissileModifier[mmiCount] = 
 {
 	{ NULL, FALSE }, 
@@ -765,4 +795,5 @@ ModifierFunc g_MissileModifier[mmiCount] =
 	{ ModifierMissile_020, FALSE },  // RemoveSameMissile						 Remove projectiles of the same type (avoid duplicate effects)
 	{ ModifierMissile_021, FALSE },  // RemoveSameMissile						 Remove projectiles of the same type (avoid duplicate effects)
 	{ ModifierMissile_022, FALSE },  // RemoveSameMissile						 Remove projectiles of the same type (avoid duplicate effects)
+	{ ModifierMissile_023, FALSE },  // AuraToEachScanTarget (no damage).
 };

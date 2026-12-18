@@ -1,0 +1,46 @@
+{
+  "success": false,
+  "skill": 3003,
+  "rune": 0,
+  "owned_roles_only": true,
+  "gui_verified": false,
+  "god_for_outgoing_only": true,
+  "owner": 1292,
+  "observer": 1293,
+  "expected_template": 9290,
+  "normal_book_learning": {
+    "book": 33003,
+    "skill": 3003,
+    "before": 1,
+    "after": 0,
+    "acknowledged_level": 0
+  },
+  "actual_templates": {
+    "268511176": 9290
+  },
+  "first_pet": 268511176,
+  "rune_cost": 1,
+  "follow": {
+    "owner_start": [
+      32592,
+      3536
+    ],
+    "owner_end": [
+      32528,
+      3536
+    ],
+    "pet_start": [
+      32592,
+      3568
+    ],
+    "pet_end": [
+      32592,
+      3568
+    ]
+  },
+  "error": "Actual owner/pet following failed",
+  "traceback": "Traceback (most recent call last):\n  File \"D:\\1.05\\1.05CQYH\\CQYH\\Server\\Tools\\ClassSkillAudit\\Taoist\\probe_saved_summon.py\", line 36, in main\n    assert c.position!=origin and c.actors.get(pet)!=start and max(abs(c.actors[pet][i]-c.position[i]) for i in (0,1))<=64,'Actual owner/pet following failed'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Actual owner/pet following failed\n",
+  "errors": [
+    "Game returned error 9473"
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "input_sha256": {
+    "modifier_tree.mdf": "db06c903aa0987e5d8a5a737c95fc4fbc99bb8ccda7c48d47f6127bbfc447042",
+    "rune.txt": "6947df948aa1815f7c0e4c33bd5cdeb3b436befa82bc621c524bb5714bf23d1a"
+  },
+  "reference_sha256": {
+    "D:\\TLCY\\天龙传永\\游戏数据\\Database\\System\\技能数据\\Buff数据\\30225-通灵.txt": "9d05b99cbb808fa85e0dd3798dcfb09d6aac9a93de1d39e7b5cb04bd921229f9",
+    "D:\\WSCY\\CQYH_无双\\CQYH_无双\\MMOGame\\Config\\rune.txt": "124c5a9b9348194defc0e959e9dccdae3cd1ee7af6f4c5820b2277fd68aadf7d"
+  },
+  "nodes": [
+    {
+      "id": 18678,
+      "kind": 1,
+      "key": 1,
+      "params": [
+        [
+          1,
+          "X1"
+        ],
+        [
+          2,
+          "X2"
+        ],
+        0
+      ],
+      "name": "Taoist_Domain_Area"
+    }
+  ],
+  "changes": [
+    "Append one bullet1 node; add private sidecar; restore actualWS30221/30222 rune identities. No spell/var/aura/npc/progress changes. Existing rune rows and weights preserved; new unknown acquisition weights zero, no invented drop/gambling balance."
+  ],
+  "reconstruction": {
+    "tongling": "Live registered core pet primary hit against its owner-poisoned ordinary wild NPC only; pre-global/post-defense +flat3/5/7/10 and20%. Area has same reference flat +physical primary coefficient20%, excludes players/pets/elites. No foreign attribute112 or unconditional30 import.",
+    "area_probability": "Reference/currentWS specify chance without number. Explicitly reuse existing native pet modifier235:300 basis points per actual pet level, capped7; at level0 disabled. Not asserted official probability.",
+    "area_identity": "Dynamic copy of actual core primary attack ID; grid rectangle3, max9, native scanner +DoSingleBullet, X4 private sentinel prevents recursion; no invented skill/template ID. No nested CastInstantSpell, cost or cooldown modification. Filter ordinary wild NPCs before bullet creation. GUI visual still unverified.",
+    "tongtian": "CurrentWS root description requires both Skeleton and Beast. Variable description says either; choose stricter both, live same scene/registered. Original native3022r2X1=4/6/8/10 added once after defense to actual30052 and3010 only. No30280, no pet attacks, no dead/foreign/Moon substitutes."
+  },
+  "deployment_ready": false,
+  "reason": "Independent candidate; isolated syntax is not behavior acceptance. Rebase MDF on latest baseline under returned window; review/test proc identity, generic cast callbacks, cooldown preservation and exact geometry before deployment.",
+  "ws_verified": false,
+  "gui_verified": false
+}

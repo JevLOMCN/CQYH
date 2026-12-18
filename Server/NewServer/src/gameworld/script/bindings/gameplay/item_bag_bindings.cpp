@@ -10,8 +10,58 @@
 #include "../../../../../inc/gameworld/character.h"
 #include "../../../../../inc/gameworld/hero.h"
 #include "../../../../../inc/gameworld/role.h"
+#include "attribute_data.h"
+#include "modifier_tree.h"
+#include "trade.h"
+#include "message_handler.h"
 
 namespace cqyh::gameworld::bindings {
+
+// The GM edits an already active item. Change just this modifier, leaving
+// runes, granted skills and the rest of the equipment lifecycle untouched.
+static bool GmEquippedAttribute(CItemBag* bag, int slot, int index, int id)
+{
+    auto* role = bag->GetOwner();
+    if (!role || role->IsDead() || role->IsLoading() || role->GetMoveState() == CMS_STALL ||
+        role->GetTrade()->IsTrading() || slot < 0 || slot >= NES_TOTAL ||
+        index < 0 || index >= MAX_RANDOM_ATTR_COUNT || id < 0 || id > 65535)
+        return false;
+
+    Item* item = bag->GetItem(CONSLOT_EQUIPPED, static_cast<UINT8>(slot));
+    if (!item || !item->m_bAttrEffective || !item->m_pTemplate ||
+        item->m_pTemplate->m_byType != ITEMTYPE_EQUIP || role->GetPendingItem()) return false;
+
+    auto& info = item->m_iteminfo;
+    const auto oldId = info.GetRandomAttribute(index);
+    auto& attrs = CDataManager<ATTRIBUTE_DATA>::GetInstance();
+    const auto* before = oldId ? attrs.GetData(oldId) : nullptr;
+    const auto* after = id ? attrs.GetData(id) : nullptr;
+    if ((oldId && (!before || before->m_nNodeID <= 0)) ||
+        (id && (!after || after->m_nNodeID <= 0))) return false;
+    if (oldId == id) return true;
+
+    auto& tree = CModifierTree::GetInstance();
+    const int previousSlot = role->GetPendingItemSlot();
+    role->SetPendingItem(item);
+    role->SetPendingItemSlot(slot);
+    bool ok = !before || tree.RollBackExtraNode(before->m_nNodeID, role, nullptr) >= 0;
+    if (ok) {
+        info.SetRandomAttribute(index, static_cast<UINT16>(id));
+        if (after && tree.ApplyExtraNode(after->m_nNodeID, role, nullptr) < 0) {
+            info.SetRandomAttribute(index, oldId);
+            if (before) tree.ApplyExtraNode(before->m_nNodeID, role, nullptr);
+            ok = false;
+        }
+    }
+    role->SetPendingItem(nullptr);
+    role->SetPendingItemSlot(previousSlot);
+    if (!ok) return false;
+    auto& handler = CCliMessageHandler::GetInstance();
+    handler.DoSendItemChange(role, item);
+    handler.DoSyncRolePow(role, role);
+    handler.DoSaveRole(role, FALSE);
+    return true;
+}
 
 void register_item_bag_bindings(lua_State* L)
 {
@@ -53,9 +103,12 @@ void register_item_bag_bindings(lua_State* L)
     c_item_bag_type.set_function("SetWeaponLuck", [](CItemBag* self, signed char v) -> decltype(auto) { self->SetWeaponLuck(v); });
     c_item_bag_type.set_function("IncreaseWeaponLuck", [](CItemBag* self, signed char v) -> decltype(auto) { self->IncreaseWeaponLuck(v); });
     c_item_bag_type.set_function("DecreaseWeaponLuck", [](CItemBag* self) -> decltype(auto) { self->DecreaseWeaponLuck(); });
+    c_item_bag_type.set_function("GmWeaponRunes", [](CItemBag* self, int a, int b) {return self->GmWeaponRunes(a,b);});
+    c_item_bag_type.set_function("GmEquippedAttribute", &GmEquippedAttribute);
     c_item_bag_type.set_function("RuneTest", [](CItemBag* self, signed int nRuneID) -> decltype(auto) { return self->RuneTest(nRuneID); });
     c_item_bag_type.set_function("EquipAddSocket", [](CItemBag* self, signed int nIndex) -> decltype(auto) { return self->EquipAddSocket(nIndex); });
     c_item_bag_type.set_function("SetSocketColor", [](CItemBag* self, signed int nIndex, signed int nColor) -> decltype(auto) { return self->SetSocketColor(nIndex,nColor); });
+    c_item_bag_type.set_function("ExchangeBichengItem", [](CItemBag* self, signed int option) { return self->ExchangeBichengItem(option); });
     c_item_bag_type.set_function("AddDestinyWeapon", [](CItemBag* self, signed int nItemID, signed int nLevel) -> decltype(auto) { return self->AddDestinyWeapon(nItemID,nLevel); });
 }
 

@@ -1,4 +1,4 @@
-#ifndef _ITEM_BAG_H_
+﻿#ifndef _ITEM_BAG_H_
 #define _ITEM_BAG_H_
 
 
@@ -21,6 +21,7 @@ public:
 	CRole* GetOwner();
 	BOOL Load_v_1(const char* pcData, UINT32 dwSize);
 	BOOL Load_v_2(const char* pcData, UINT32 dwSize);
+	// rdwSize is input capacity, then output length (includes wallet extension).
 	BOOL Save(const char* pcData, UINT32& rdwSize);
 
     BOOL LoadBlackMarket_v_1(const char* pcData, UINT32 dwSize);
@@ -42,6 +43,7 @@ public:
     void CheckWeight();
 
 	void GetRefineLevels(UINT16 levels[]);
+    UINT16 EquipmentRefineLevel(UINT8 slot) const { return slot < NES_TOTAL ? m_refine_levels[slot] : 0; }
 	void GetContainerSizes(UINT8 sizes[]);
 
 	void Begin();
@@ -60,11 +62,13 @@ public:
 	INT32 MoveItem(UINT8 srcconslot, UINT8 srcitemslot, UINT8 dstconslot, UINT8 dstitemslot);
 	INT32 SplitItem(UINT8 srcconslot, UINT8 srcitemslot, UINT8 dstconslot, UINT8 dstitemslot, INT16 itemcount);
 	INT32 DeleteItem(UINT8 conslot, UINT8 itemslot, INT16 itemcount);
-	INT32 SellItem(UINT8 conslot, UINT8 itemslot, INT32 shoptypesell);
+	INT32 SellItem(UINT8 conslot, UINT8 itemslot, INT32 shoptypesell, INT16 itemcount);
 	INT32 ViewSoldItems();
 	INT32 BuyBackItem(UINT8 slot);
 	INT32 RepairItem(UINT8 conslot, UINT8 itemslot, BOOL bSpecial);
 	INT32 RepairAllEquippedItem();
+	INT32 PortableRepair(UINT8 conslot, UINT8 itemslot, INT32 oil, bool all);
+	INT32 UseDurabilityOil(UINT8 conslot, UINT8 itemslot, bool& failed);
 	INT32 IdentifyItem(UINT8 conslot, UINT8 itemslot);
 	INT32 RandomizeItem(UINT8 conslot, UINT8 itemslot);
 	INT32 ConfirmRandomizeItem();
@@ -134,7 +138,15 @@ public:
 		INT32 anWeeklyUsedLimit[]);
 
 	INT32 AddMoney(INT32 moneytype, INT32 nCount, EMoneyLog reason, UINT32 dwSourceID);
-	INT32 SubMoney(INT32 moneytype, INT32 nCount, EMoneyLog reason, UINT32 dwTargetID);
+    INT32 SubMoney(INT32 moneytype, INT32 nCount, EMoneyLog reason, UINT32 dwTargetID);
+    INT32 WsGuildGift(const std::vector<UINT32>& ids, INT32 total);
+    INT32 WsWeaponCraft(INT32 operation, UINT8 container, UINT8 slot, INT32 hole, INT32 color);
+    INT32 WsRuneInherit(UINT8 sourceContainer, UINT8 sourceSlot, UINT8 targetContainer, UINT8 targetSlot);
+    INT32 WsRuneService(INT32 command, UINT8 container, UINT8 slot, INT32 parameter, UINT16 result[3]);
+    void WsClearRunePending();
+    INT32 WsExcellentRefine(UINT8 slot, INT32 firstLock, INT32 secondLock, bool confirm, UINT16 result[5]);
+    void WsClearExcellentRefine();
+    INT32 WsSwitchRunePreset(UINT8 container, UINT8 slot, INT32 target);
 
 	//Note: SetMoney is for GM use only
 	INT32 SetMoney(INT32 moneytype, INT32 nCount);
@@ -163,13 +175,20 @@ public:
 
     //Equipment upgrade
     INT32 WeaponLevelUpPutIn();
+    INT32 WeaponLevelUpPutInSelected(const UINT8 jewelry[6], const UINT8 ore[6]);
     INT32 WeaponLevelUpTakeOut();
 	INT32 WeaponLevelUpTakeOutImmediately();
+    INT32 WeaponLevelUpTakeOutProtected();
+    INT32 WeaponLevelUpTakeOutMode(BOOL protectedReturn);
     void OnPhyAttack();
 
 	//Decomposition and crafting
 	INT32 Decompose(UINT8 conslot, UINT8 itemslot);
 	INT32 Compose(INT32 formulaid);
+    INT32 WsPeng(int option);
+    INT32 WsYouShu(int option,const unsigned char* request=nullptr);
+    INT32 WsWushuangSpend(INT32 firstItem,INT32 firstCount,INT32 secondItem,INT32 secondCount);
+    INT32 WsWushuangStone(INT32 price);
 
 	void OpenHeroContainers(void);
 	void CloseHeroContainers(void);
@@ -229,6 +248,7 @@ public:
 
 	BOOL CheckTemplateIDIsTimeCard(INT32 nTemplateID);
 	INT32 RuneTest(INT32 nRuneID);
+    bool GmWeaponRunes(int first,int second);
 
 	INT32 EquipAddSocket(INT32 nIndex);
 	INT32 SetSocketColor(INT32 nIndex, INT32 nColor);
@@ -236,6 +256,13 @@ public:
 
 	// Destiny gift box
 	INT32 AddDestinyWeapon(INT32 nItemID, INT32 nLevel);
+    INT32 ExchangeBichengItem(INT32 option);
+    Item* GetWargear();
+    BOOL CanReplaceSpellItem(INT32 id,INT32 type,INT32 subtype,INT32 count);
+    void ConsumeWargearDur(INT32 amount);
+    INT32 WargearHitBonus();
+    INT32 WargearFlatDamage();
+    void WargearHitRecovery();
 
 	// Upgrade equipment to the specified maximum level
 	INT32 EquipLevelUpToSpecifiedLevel(Item* item, INT32 nLevel);
@@ -250,10 +277,13 @@ public:
 #endif // _ROBOT
 
 private:
+
+    INT32 _WeaponLevelUpPutIn(const UINT8* jewelry, const UINT8* ore);
 	typedef std::map<UINT8, Item*> Container;
 	typedef Container::iterator ConIt;
     typedef Container::const_iterator CConIt;
 
+	INT32 _WsScholarCompound(INT32 formula);
 	INT32 AddItemToContainer(Item* item, UINT8 conslot, EItemLog reason, UINT64 userdefine);
 
 	inline BOOL _CheckValidItemPos(UINT8 conslot, UINT8 itemslot);

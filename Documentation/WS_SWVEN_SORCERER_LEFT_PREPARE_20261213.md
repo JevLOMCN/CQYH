@@ -1,0 +1,15 @@
+# 妖术弹左键 prepare 修正（v63候选）
+
+用户实测：损坏武器后，左键直接点目标自动妖术弹无施法动作，手动按妖术弹有动作。故不能再把通用动作资源缺失作为结论。上一轮00025两男女UM补动画引用没有修好这条路径。
+
+实际日志 `C:/CQYH/swvenClassis/Logs/swven-20261213-073855-c67d59f0/role-dispatch-23280.log`：own192多次3201/rune0，当前请求序号与wire相同，调用前后state均0；中间rune1一次同条件after state1。真实weapon13/attitude0/model12，不能声称损坏武器变type0。clientFirst与male=-1为反射读取失败，不能解读为false。
+
+静态链：服务端OnCastSpellEx可把左键3200提升为3201，保留请求serial。3201_noRune资源是四分支唯一显式 `bClientPlayFirst=true`。原生AD148D测试ability+44C掩码04；本地角色且同serial时假定已有本地SpellComponent，缺实例则AD1903返回。手动键已先播，与左键提升形成差异。原生AD1930的本地先播路径在AD1A29测试同一掩码，false直接返回，不先建组件；服务器prepare在false时AD1494直接走AD1533正常建实例。因此本轮只改noRune为显式false，让两种输入都以已接受的服务器prepare驱动动作，不额外发攻击或修改技能时间。
+
+候选目录 `D:/1.05/compat-audit-20261213/v63-sorcerer`，`SORCERER_CANDIDATE_MANIFEST.json`列整包及逐成员哈希。基线live00041 SHA1E2966EAE14E0ED1111FA93D4C0D81E94A2F99FA7106D31F516EC32CEE1F9F86；候选整包SHA784F5988B75342F7C70B139D6138A2C46D40596E6ED0C5C13A3140C93ABCFE08。
+
+唯一成员 `MMOContent\06_Ability\01_Players\07_Sorcerer\3201_CQ_DemonMissile.upk`，rawstock E076265C60E0330EE0739E80C518DAA53483A67798A989320B8C1FA730194606 → rawnew EE78A96BFE0B06C83CA287A050FA5257063624F79F75E51A9EA923290CF098C4。明文绝对0x816E（export110 3201_noRune BoolProperty）01→00；明文及密文各严格只改1字节。不重排包，不改表名、导入、offset、export size。127 exports和216属性逐项回读通过，1027个其他PAK成员字节相同；伤害/CD/攻击次数/铭文分支/HitGroups/动画组件及00025均保留。
+
+候选工具已用当前1536B multi key、真实成员path及originalCipher重新加密并解密回读；未改密钥或编辑器DLL。本子任务未覆盖现场资源、重启服务或改玩家装备。正常/损坏、手按/左键、男女与铭文四分支的渲染效果仍需当前新客户端实际验收，不以静态控制流等同GUI通过。
+
+七职业只读共同链审计另放 `compat-audit-20261213/seven-class-leftclick-audit`。截至本候选交付，已发现低阶3217_noRune具有同一true与左键提升组合，待独立候选；不把其他职业已有本地先播普攻全局设false。

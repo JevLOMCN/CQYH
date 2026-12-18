@@ -1,0 +1,125 @@
+{
+  "release": "Final-After-d3943033-20261207",
+  "branch": "codex/ws-sync-105",
+  "base_commit": "d3943033c9269a2a451c01f9be00e5fb131d2ed4",
+  "server_files": 6,
+  "client_files": 9,
+  "single_source_incremental_build": "Server/NewServer/src/gameworld/message/message_handler.cpp",
+  "cooldown_notice": "silent; cooldown unchanged",
+  "tests_run_this_turn": false,
+  "lifecycle_run_this_turn": false,
+  "remote_touched": false,
+  "local_runtime_replaced_this_turn": false,
+  "gui_verified_for_this_final_gs": false,
+  "warrior_user_reported_no_repro": true,
+  "files": [
+    {
+      "path": "服务端/runtime/bin/gameserver/gameserver64.exe",
+      "kind": "server-required",
+      "size": 24694784,
+      "sha256": "adec4302b9a4869c04d1b89cdf1ad9898c62bc913f0ab55bbae5b8915333afe0"
+    },
+    {
+      "path": "服务端/runtime/bin/gateserver/gateserver64.exe",
+      "kind": "server-required",
+      "size": 9992192,
+      "sha256": "70014b750e73abb80b7090d160b4db5ace2c9628d1f0152ba331a7610f8c680c"
+    },
+    {
+      "path": "服务端/runtime/bin/commonconfig/setting/item.txt",
+      "kind": "server-required",
+      "size": 1836162,
+      "sha256": "3e2ab8da004521dc7f4081d7d60eb43d3355098d9a65f8fb536d8b9fe39be166"
+    },
+    {
+      "path": "服务端/runtime/bin/commonconfig/script/newai/6167_MoChongKu/main.lua",
+      "kind": "server-required",
+      "size": 5005,
+      "sha256": "d1ba9a83bffa9e8a4824027152a44248ab9778df1e733a44c3c06b179c6e630d"
+    },
+    {
+      "path": "服务端/runtime/bin/commonconfig/script/newai/6167_MoChongKu/main.uh",
+      "kind": "server-required",
+      "size": 2726,
+      "sha256": "290353ebfb015db212445d286f84d3d325dde514d02e7739b81dae2c5d265223"
+    },
+    {
+      "path": "服务端/runtime/bin/commonconfig/script/stringtable/stringtable.lh",
+      "kind": "server-required",
+      "size": 25705,
+      "sha256": "a377ba306ea39c380681086908024b4599c57a01204f295eeec8c9872c523074"
+    },
+    {
+      "path": "客户端/Binaries/Win64/ws_105_visual_patch.dll",
+      "kind": "client-required",
+      "size": 366592,
+      "sha256": "f8106d03039f50c529decb921d8f9ff7058052eda91c02aef80a2e6aa8a0dbff"
+    },
+    {
+      "path": "客户端/MMOGame/Config/item.txt",
+      "kind": "client-required",
+      "size": 2818172,
+      "sha256": "fff3f0281ae2c5fb7a5d3b39f6452ba79b91ca47ca68108481f7d9969561dfe3"
+    },
+    {
+      "path": "客户端/MMOGame/Config/item_fast.txt",
+      "kind": "client-required",
+      "size": 2814578,
+      "sha256": "b53c6d4d8cc036d166ee7a93612bd51cf8999b6f50a4d27e27d3f112a5ea0db0"
+    },
+    {
+      "path": "客户端/MMOGame/CookedPC/MMOContent/06_Ability/01_Players/01_Warrior/1030_cq_normal.upk",
+      "kind": "client-required",
+      "size": 13785,
+      "sha256": "42a0f556d8765dd9fe6132074c7c15919f5878093cf810e9f39b1867ed04e23a"
+    },
+    {
+      "path": "客户端/MMOGame/CookedPC/MMOContent/06_Ability/01_Players/01_Warrior/1033_cq_PunctureSword.upk",
+      "kind": "client-required",
+      "size": 84030,
+      "sha256": "d428dcf6c84b6cf748a9f6be494ebb5b4e934fcf940b59bd1129c25defb2b853"
+    },
+    {
+      "path": "客户端/MMOGame/CookedPC/MMOContent/06_Ability/01_Players/01_Warrior/1036_cq_FireSword.upk",
+      "kind": "client-required",
+      "size": 102457,
+      "sha256": "802ca4cf65a24c5860b699e2a9182e6f6a2dfea996f83dd9d887cc4c7cacce0f"
+    },
+    {
+      "path": "客户端/MMOGame/CookedPC/MMOContent/06_Ability/01_Players/01_Warrior/1038_cq_FlameSword.upk",
+      "kind": "client-required",
+      "size": 145644,
+      "sha256": "184f85cb5b090bd3bdacd83a206fb8ea61729c6c8b69e8a6df8464d6026b3ef1"
+    },
+    {
+      "path": "客户端/MMOGame/CookedPC/MMOContent/06_Ability/01_Players/01_Warrior/1043_cq_JuniorFireSword.upk",
+      "kind": "client-required",
+      "size": 22168,
+      "sha256": "e047fa018bb398b35fd3df8e7600f5a49231e7824f3ba593921b9fcccd511914"
+    },
+    {
+      "path": "客户端/MMOGame/CookedPC/MMOContent/06_Ability/01_Players/01_Warrior/1051_cq_PrimaryMoonSword.upk",
+      "kind": "client-required",
+      "size": 27456,
+      "sha256": "a965b780137ac1689fe08cfe40fbc0b8784457e2847ae58ff8756b05204587dd"
+    },
+    {
+      "path": "发布说明.md",
+      "kind": "notes",
+      "size": 4090,
+      "sha256": "2ad094c1575d166e4d14a80f60e265586fd30904148905398937bbc2096b6ff6"
+    },
+    {
+      "path": "修复记录/WARRIOR_SWING_TRACE_20261207.md",
+      "kind": "reference",
+      "size": 4211,
+      "sha256": "aa61ac3aac22a262f2a834e249c30c683b86ebecb9cc2f10690792f55bb562f3"
+    },
+    {
+      "path": "修复记录/POTIONS_PRIVILEGE_20261207.md",
+      "kind": "reference",
+      "size": 4709,
+      "sha256": "6dd0f10baf179d51e4ab0a70fbaf6e2f32d9a636693e00f77261134252068b71"
+    }
+  ]
+}

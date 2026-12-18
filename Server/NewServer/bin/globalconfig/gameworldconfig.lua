@@ -24,7 +24,7 @@
     nExpShareDistance = 2000,
 
 	--- Level cap / maximum level
-	nLevelLimit = 52,
+	nLevelLimit = 62,
 
 	--- Team auction bidding duration
 	nTeamAuctionTimeout = 120000,
@@ -66,7 +66,7 @@
 	--- Respawn time adjustment factor
 	nRespawnTimeRate = 10000,
 	--- Daily check-in days
-	nCheckInValidDays = 30,
+	nCheckInValidDays = 0, -- Always available. Positive values limit availability to that many days after opening.
 
 	--- Bag slot expansion prices
 	nBagSlotCost =
@@ -1087,7 +1087,7 @@
         [99] = 4000
     },
 	--- Global item drop rate
-    nGlobalDropRate = 100000,
+    nGlobalDropRate = 10000,
 
 	--- Free character level
 	nFreeRoleLevel = 16,
@@ -1154,7 +1154,7 @@
 	    bShowErrorDialog = false,
 	    debugsp = false,
 	    dropstat = false,
-		anticheat = true,
+		anticheat = false,
 		nRetryTimesOnTransferError = 3,
 		gpkauth = true,
 		logfps = false,

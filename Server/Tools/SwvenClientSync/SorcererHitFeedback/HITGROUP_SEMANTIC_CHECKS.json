@@ -1,0 +1,3945 @@
+{
+  "changed_templates": 56,
+  "unchanged_audited_objects": 499,
+  "attack_templates": 82,
+  "normal_critical_weapon_cases": 328,
+  "coverage": [
+    {
+      "package": "3200_CQ_NormalAttack",
+      "spell": 3200,
+      "object": "3200_noRune",
+      "weapon": "EWT_Weapon_0",
+      "result": 6,
+      "hit_type": "EWHT_HitType5",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3200_CQ_NormalAttack",
+      "spell": 3200,
+      "object": "3200_noRune",
+      "weapon": "EWT_Weapon_0",
+      "result": 7,
+      "hit_type": "EWHT_HitType5",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3200_CQ_NormalAttack",
+      "spell": 3200,
+      "object": "3200_noRune",
+      "weapon": "EWT_Weapon_13",
+      "result": 6,
+      "hit_type": "EWHT_HitType5",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3200_CQ_NormalAttack",
+      "spell": 3200,
+      "object": "3200_noRune",
+      "weapon": "EWT_Weapon_13",
+      "result": 7,
+      "hit_type": "EWHT_HitType5",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3201_CQ_DemonMissile",
+      "spell": 32010,
+      "object": "32010",
+      "weapon": "EWT_Weapon_0",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3201_CQ_DemonMissile",
+      "spell": 32010,
+      "object": "32010",
+      "weapon": "EWT_Weapon_0",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3201_CQ_DemonMissile",
+      "spell": 32010,
+      "object": "32010",
+      "weapon": "EWT_Weapon_13",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3201_CQ_DemonMissile",
+      "spell": 32010,
+      "object": "32010",
+      "weapon": "EWT_Weapon_13",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3201_CQ_DemonMissile",
+      "spell": 32011,
+      "object": "32011",
+      "weapon": "EWT_Weapon_0",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3201_CQ_DemonMissile",
+      "spell": 32011,
+      "object": "32011",
+      "weapon": "EWT_Weapon_0",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3201_CQ_DemonMissile",
+      "spell": 32011,
+      "object": "32011",
+      "weapon": "EWT_Weapon_13",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3201_CQ_DemonMissile",
+      "spell": 32011,
+      "object": "32011",
+      "weapon": "EWT_Weapon_13",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3201_CQ_DemonMissile",
+      "spell": 3201,
+      "object": "3201_noRune",
+      "weapon": "EWT_Weapon_0",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3201_CQ_DemonMissile",
+      "spell": 3201,
+      "object": "3201_noRune",
+      "weapon": "EWT_Weapon_0",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3201_CQ_DemonMissile",
+      "spell": 3201,
+      "object": "3201_noRune",
+      "weapon": "EWT_Weapon_13",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3201_CQ_DemonMissile",
+      "spell": 3201,
+      "object": "3201_noRune",
+      "weapon": "EWT_Weapon_13",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3201_CQ_DemonMissile",
+      "spell": 32012,
+      "object": "32012",
+      "weapon": "EWT_Weapon_0",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3201_CQ_DemonMissile",
+      "spell": 32012,
+      "object": "32012",
+      "weapon": "EWT_Weapon_0",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3201_CQ_DemonMissile",
+      "spell": 32012,
+      "object": "32012",
+      "weapon": "EWT_Weapon_13",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3201_CQ_DemonMissile",
+      "spell": 32012,
+      "object": "32012",
+      "weapon": "EWT_Weapon_13",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3201_CQ_DemonMissile",
+      "spell": 32013,
+      "object": "32013",
+      "weapon": "EWT_Weapon_0",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3201_CQ_DemonMissile",
+      "spell": 32013,
+      "object": "32013",
+      "weapon": "EWT_Weapon_0",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3201_CQ_DemonMissile",
+      "spell": 32013,
+      "object": "32013",
+      "weapon": "EWT_Weapon_13",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3201_CQ_DemonMissile",
+      "spell": 32013,
+      "object": "32013",
+      "weapon": "EWT_Weapon_13",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3201_CQ_DemonMissile",
+      "spell": 3201,
+      "object": "3201_Rune1",
+      "weapon": "EWT_Weapon_0",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3201_CQ_DemonMissile",
+      "spell": 3201,
+      "object": "3201_Rune1",
+      "weapon": "EWT_Weapon_0",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3201_CQ_DemonMissile",
+      "spell": 3201,
+      "object": "3201_Rune1",
+      "weapon": "EWT_Weapon_13",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3201_CQ_DemonMissile",
+      "spell": 3201,
+      "object": "3201_Rune1",
+      "weapon": "EWT_Weapon_13",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3201_CQ_DemonMissile",
+      "spell": 32014,
+      "object": "32014",
+      "weapon": "EWT_Weapon_0",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3201_CQ_DemonMissile",
+      "spell": 32014,
+      "object": "32014",
+      "weapon": "EWT_Weapon_0",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3201_CQ_DemonMissile",
+      "spell": 32014,
+      "object": "32014",
+      "weapon": "EWT_Weapon_13",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3201_CQ_DemonMissile",
+      "spell": 32014,
+      "object": "32014",
+      "weapon": "EWT_Weapon_13",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3201_CQ_DemonMissile",
+      "spell": 32015,
+      "object": "32015",
+      "weapon": "EWT_Weapon_0",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3201_CQ_DemonMissile",
+      "spell": 32015,
+      "object": "32015",
+      "weapon": "EWT_Weapon_0",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3201_CQ_DemonMissile",
+      "spell": 32015,
+      "object": "32015",
+      "weapon": "EWT_Weapon_13",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3201_CQ_DemonMissile",
+      "spell": 32015,
+      "object": "32015",
+      "weapon": "EWT_Weapon_13",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3201_CQ_DemonMissile",
+      "spell": 3201,
+      "object": "3201_Rune2",
+      "weapon": "EWT_Weapon_0",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3201_CQ_DemonMissile",
+      "spell": 3201,
+      "object": "3201_Rune2",
+      "weapon": "EWT_Weapon_0",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3201_CQ_DemonMissile",
+      "spell": 3201,
+      "object": "3201_Rune2",
+      "weapon": "EWT_Weapon_13",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3201_CQ_DemonMissile",
+      "spell": 3201,
+      "object": "3201_Rune2",
+      "weapon": "EWT_Weapon_13",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3201_CQ_DemonMissile",
+      "spell": 32016,
+      "object": "32016",
+      "weapon": "EWT_Weapon_0",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3201_CQ_DemonMissile",
+      "spell": 32016,
+      "object": "32016",
+      "weapon": "EWT_Weapon_0",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3201_CQ_DemonMissile",
+      "spell": 32016,
+      "object": "32016",
+      "weapon": "EWT_Weapon_13",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3201_CQ_DemonMissile",
+      "spell": 32016,
+      "object": "32016",
+      "weapon": "EWT_Weapon_13",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3201_CQ_DemonMissile",
+      "spell": 32017,
+      "object": "32017",
+      "weapon": "EWT_Weapon_0",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3201_CQ_DemonMissile",
+      "spell": 32017,
+      "object": "32017",
+      "weapon": "EWT_Weapon_0",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3201_CQ_DemonMissile",
+      "spell": 32017,
+      "object": "32017",
+      "weapon": "EWT_Weapon_13",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3201_CQ_DemonMissile",
+      "spell": 32017,
+      "object": "32017",
+      "weapon": "EWT_Weapon_13",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3201_CQ_DemonMissile",
+      "spell": 3201,
+      "object": "3201_Rune3",
+      "weapon": "EWT_Weapon_0",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3201_CQ_DemonMissile",
+      "spell": 3201,
+      "object": "3201_Rune3",
+      "weapon": "EWT_Weapon_0",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3201_CQ_DemonMissile",
+      "spell": 3201,
+      "object": "3201_Rune3",
+      "weapon": "EWT_Weapon_13",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3201_CQ_DemonMissile",
+      "spell": 3201,
+      "object": "3201_Rune3",
+      "weapon": "EWT_Weapon_13",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3202_CQ_SoulTrap",
+      "spell": 3202,
+      "object": "3202_noRune",
+      "weapon": "EWT_Weapon_0",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3202_CQ_SoulTrap",
+      "spell": 3202,
+      "object": "3202_noRune",
+      "weapon": "EWT_Weapon_0",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3202_CQ_SoulTrap",
+      "spell": 3202,
+      "object": "3202_noRune",
+      "weapon": "EWT_Weapon_13",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3202_CQ_SoulTrap",
+      "spell": 3202,
+      "object": "3202_noRune",
+      "weapon": "EWT_Weapon_13",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3202_CQ_SoulTrap",
+      "spell": 3202,
+      "object": "3202_Rune1",
+      "weapon": "EWT_Weapon_0",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3202_CQ_SoulTrap",
+      "spell": 3202,
+      "object": "3202_Rune1",
+      "weapon": "EWT_Weapon_0",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3202_CQ_SoulTrap",
+      "spell": 3202,
+      "object": "3202_Rune1",
+      "weapon": "EWT_Weapon_13",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3202_CQ_SoulTrap",
+      "spell": 3202,
+      "object": "3202_Rune1",
+      "weapon": "EWT_Weapon_13",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3202_CQ_SoulTrap",
+      "spell": 3202,
+      "object": "3202_Rune2",
+      "weapon": "EWT_Weapon_0",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3202_CQ_SoulTrap",
+      "spell": 3202,
+      "object": "3202_Rune2",
+      "weapon": "EWT_Weapon_0",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3202_CQ_SoulTrap",
+      "spell": 3202,
+      "object": "3202_Rune2",
+      "weapon": "EWT_Weapon_13",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3202_CQ_SoulTrap",
+      "spell": 3202,
+      "object": "3202_Rune2",
+      "weapon": "EWT_Weapon_13",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3202_CQ_SoulTrap",
+      "spell": 3202,
+      "object": "3202_Rune3",
+      "weapon": "EWT_Weapon_0",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3202_CQ_SoulTrap",
+      "spell": 3202,
+      "object": "3202_Rune3",
+      "weapon": "EWT_Weapon_0",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3202_CQ_SoulTrap",
+      "spell": 3202,
+      "object": "3202_Rune3",
+      "weapon": "EWT_Weapon_13",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3202_CQ_SoulTrap",
+      "spell": 3202,
+      "object": "3202_Rune3",
+      "weapon": "EWT_Weapon_13",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3202_CQ_SoulTrap",
+      "spell": 32020,
+      "object": "32020_Rune4",
+      "weapon": "EWT_Weapon_0",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3202_CQ_SoulTrap",
+      "spell": 32020,
+      "object": "32020_Rune4",
+      "weapon": "EWT_Weapon_0",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3202_CQ_SoulTrap",
+      "spell": 32020,
+      "object": "32020_Rune4",
+      "weapon": "EWT_Weapon_13",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3202_CQ_SoulTrap",
+      "spell": 32020,
+      "object": "32020_Rune4",
+      "weapon": "EWT_Weapon_13",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3202_CQ_SoulTrap",
+      "spell": 3202,
+      "object": "3202_Rune4",
+      "weapon": "EWT_Weapon_0",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3202_CQ_SoulTrap",
+      "spell": 3202,
+      "object": "3202_Rune4",
+      "weapon": "EWT_Weapon_0",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3202_CQ_SoulTrap",
+      "spell": 3202,
+      "object": "3202_Rune4",
+      "weapon": "EWT_Weapon_13",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3202_CQ_SoulTrap",
+      "spell": 3202,
+      "object": "3202_Rune4",
+      "weapon": "EWT_Weapon_13",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3203_CQ_WarSoul",
+      "spell": 32033,
+      "object": "32033_zb",
+      "weapon": "EWT_Weapon_0",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3203_CQ_WarSoul",
+      "spell": 32033,
+      "object": "32033_zb",
+      "weapon": "EWT_Weapon_0",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3203_CQ_WarSoul",
+      "spell": 32033,
+      "object": "32033_zb",
+      "weapon": "EWT_Weapon_13",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3203_CQ_WarSoul",
+      "spell": 32033,
+      "object": "32033_zb",
+      "weapon": "EWT_Weapon_13",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3203_CQ_WarSoul",
+      "spell": 32037,
+      "object": "32037_pet",
+      "weapon": "EWT_Weapon_0",
+      "result": 6,
+      "hit_type": "EWHT_HitType5",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3203_CQ_WarSoul",
+      "spell": 32037,
+      "object": "32037_pet",
+      "weapon": "EWT_Weapon_0",
+      "result": 7,
+      "hit_type": "EWHT_HitType5",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3203_CQ_WarSoul",
+      "spell": 32037,
+      "object": "32037_pet",
+      "weapon": "EWT_Weapon_13",
+      "result": 6,
+      "hit_type": "EWHT_HitType5",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3203_CQ_WarSoul",
+      "spell": 32037,
+      "object": "32037_pet",
+      "weapon": "EWT_Weapon_13",
+      "result": 7,
+      "hit_type": "EWHT_HitType5",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3203_CQ_WarSoul",
+      "spell": 32034,
+      "object": "32034_pet",
+      "weapon": "EWT_Weapon_0",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3203_CQ_WarSoul",
+      "spell": 32034,
+      "object": "32034_pet",
+      "weapon": "EWT_Weapon_0",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3203_CQ_WarSoul",
+      "spell": 32034,
+      "object": "32034_pet",
+      "weapon": "EWT_Weapon_13",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3203_CQ_WarSoul",
+      "spell": 32034,
+      "object": "32034_pet",
+      "weapon": "EWT_Weapon_13",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3203_CQ_WarSoul",
+      "spell": 32035,
+      "object": "32035_pet",
+      "weapon": "EWT_Weapon_0",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3203_CQ_WarSoul",
+      "spell": 32035,
+      "object": "32035_pet",
+      "weapon": "EWT_Weapon_0",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3203_CQ_WarSoul",
+      "spell": 32035,
+      "object": "32035_pet",
+      "weapon": "EWT_Weapon_13",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3203_CQ_WarSoul",
+      "spell": 32035,
+      "object": "32035_pet",
+      "weapon": "EWT_Weapon_13",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3205_CQ_CurseSoul",
+      "spell": 3205,
+      "object": "3205_noRune",
+      "weapon": "EWT_Weapon_0",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3205_CQ_CurseSoul",
+      "spell": 3205,
+      "object": "3205_noRune",
+      "weapon": "EWT_Weapon_0",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3205_CQ_CurseSoul",
+      "spell": 3205,
+      "object": "3205_noRune",
+      "weapon": "EWT_Weapon_13",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3205_CQ_CurseSoul",
+      "spell": 3205,
+      "object": "3205_noRune",
+      "weapon": "EWT_Weapon_13",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3205_CQ_CurseSoul",
+      "spell": 3205,
+      "object": "3205_Rune1",
+      "weapon": "EWT_Weapon_0",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3205_CQ_CurseSoul",
+      "spell": 3205,
+      "object": "3205_Rune1",
+      "weapon": "EWT_Weapon_0",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3205_CQ_CurseSoul",
+      "spell": 3205,
+      "object": "3205_Rune1",
+      "weapon": "EWT_Weapon_13",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3205_CQ_CurseSoul",
+      "spell": 3205,
+      "object": "3205_Rune1",
+      "weapon": "EWT_Weapon_13",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3205_CQ_CurseSoul",
+      "spell": 3205,
+      "object": "3205_Rune2",
+      "weapon": "EWT_Weapon_0",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3205_CQ_CurseSoul",
+      "spell": 3205,
+      "object": "3205_Rune2",
+      "weapon": "EWT_Weapon_0",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3205_CQ_CurseSoul",
+      "spell": 3205,
+      "object": "3205_Rune2",
+      "weapon": "EWT_Weapon_13",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3205_CQ_CurseSoul",
+      "spell": 3205,
+      "object": "3205_Rune2",
+      "weapon": "EWT_Weapon_13",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3205_CQ_CurseSoul",
+      "spell": 32050,
+      "object": "32050",
+      "weapon": "EWT_Weapon_0",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3205_CQ_CurseSoul",
+      "spell": 32050,
+      "object": "32050",
+      "weapon": "EWT_Weapon_0",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3205_CQ_CurseSoul",
+      "spell": 32050,
+      "object": "32050",
+      "weapon": "EWT_Weapon_13",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3205_CQ_CurseSoul",
+      "spell": 32050,
+      "object": "32050",
+      "weapon": "EWT_Weapon_13",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3205_CQ_CurseSoul",
+      "spell": 3205,
+      "object": "3205_Rune3",
+      "weapon": "EWT_Weapon_0",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3205_CQ_CurseSoul",
+      "spell": 3205,
+      "object": "3205_Rune3",
+      "weapon": "EWT_Weapon_0",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3205_CQ_CurseSoul",
+      "spell": 3205,
+      "object": "3205_Rune3",
+      "weapon": "EWT_Weapon_13",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3205_CQ_CurseSoul",
+      "spell": 3205,
+      "object": "3205_Rune3",
+      "weapon": "EWT_Weapon_13",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3206_CQ_DemonSoulChange",
+      "spell": 3206,
+      "object": "3206_noRune",
+      "weapon": "EWT_Weapon_0",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3206_CQ_DemonSoulChange",
+      "spell": 3206,
+      "object": "3206_noRune",
+      "weapon": "EWT_Weapon_0",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3206_CQ_DemonSoulChange",
+      "spell": 3206,
+      "object": "3206_noRune",
+      "weapon": "EWT_Weapon_13",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3206_CQ_DemonSoulChange",
+      "spell": 3206,
+      "object": "3206_noRune",
+      "weapon": "EWT_Weapon_13",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3206_CQ_DemonSoulChange",
+      "spell": 3206,
+      "object": "3206_Rune1",
+      "weapon": "EWT_Weapon_0",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3206_CQ_DemonSoulChange",
+      "spell": 3206,
+      "object": "3206_Rune1",
+      "weapon": "EWT_Weapon_0",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3206_CQ_DemonSoulChange",
+      "spell": 3206,
+      "object": "3206_Rune1",
+      "weapon": "EWT_Weapon_13",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3206_CQ_DemonSoulChange",
+      "spell": 3206,
+      "object": "3206_Rune1",
+      "weapon": "EWT_Weapon_13",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3206_CQ_DemonSoulChange",
+      "spell": 32060,
+      "object": "32060_Rune2",
+      "weapon": "EWT_Weapon_0",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3206_CQ_DemonSoulChange",
+      "spell": 32060,
+      "object": "32060_Rune2",
+      "weapon": "EWT_Weapon_0",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3206_CQ_DemonSoulChange",
+      "spell": 32060,
+      "object": "32060_Rune2",
+      "weapon": "EWT_Weapon_13",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3206_CQ_DemonSoulChange",
+      "spell": 32060,
+      "object": "32060_Rune2",
+      "weapon": "EWT_Weapon_13",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3206_CQ_DemonSoulChange",
+      "spell": 3206,
+      "object": "3206_Rune2",
+      "weapon": "EWT_Weapon_0",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3206_CQ_DemonSoulChange",
+      "spell": 3206,
+      "object": "3206_Rune2",
+      "weapon": "EWT_Weapon_0",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3206_CQ_DemonSoulChange",
+      "spell": 3206,
+      "object": "3206_Rune2",
+      "weapon": "EWT_Weapon_13",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3206_CQ_DemonSoulChange",
+      "spell": 3206,
+      "object": "3206_Rune2",
+      "weapon": "EWT_Weapon_13",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3206_CQ_DemonSoulChange",
+      "spell": 3206,
+      "object": "3206_Rune3",
+      "weapon": "EWT_Weapon_0",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3206_CQ_DemonSoulChange",
+      "spell": 3206,
+      "object": "3206_Rune3",
+      "weapon": "EWT_Weapon_0",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3206_CQ_DemonSoulChange",
+      "spell": 3206,
+      "object": "3206_Rune3",
+      "weapon": "EWT_Weapon_13",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3206_CQ_DemonSoulChange",
+      "spell": 3206,
+      "object": "3206_Rune3",
+      "weapon": "EWT_Weapon_13",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3207_CQ_SoulDestruction",
+      "spell": 32070,
+      "object": "32070_LW",
+      "weapon": "EWT_Weapon_0",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3207_CQ_SoulDestruction",
+      "spell": 32070,
+      "object": "32070_LW",
+      "weapon": "EWT_Weapon_0",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3207_CQ_SoulDestruction",
+      "spell": 32070,
+      "object": "32070_LW",
+      "weapon": "EWT_Weapon_13",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3207_CQ_SoulDestruction",
+      "spell": 32070,
+      "object": "32070_LW",
+      "weapon": "EWT_Weapon_13",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3207_CQ_SoulDestruction",
+      "spell": 3207,
+      "object": "3207_noRune",
+      "weapon": "EWT_Weapon_0",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3207_CQ_SoulDestruction",
+      "spell": 3207,
+      "object": "3207_noRune",
+      "weapon": "EWT_Weapon_0",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3207_CQ_SoulDestruction",
+      "spell": 3207,
+      "object": "3207_noRune",
+      "weapon": "EWT_Weapon_13",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3207_CQ_SoulDestruction",
+      "spell": 3207,
+      "object": "3207_noRune",
+      "weapon": "EWT_Weapon_13",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3207_CQ_SoulDestruction",
+      "spell": 3207,
+      "object": "3207_Rune1",
+      "weapon": "EWT_Weapon_0",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3207_CQ_SoulDestruction",
+      "spell": 3207,
+      "object": "3207_Rune1",
+      "weapon": "EWT_Weapon_0",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3207_CQ_SoulDestruction",
+      "spell": 3207,
+      "object": "3207_Rune1",
+      "weapon": "EWT_Weapon_13",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3207_CQ_SoulDestruction",
+      "spell": 3207,
+      "object": "3207_Rune1",
+      "weapon": "EWT_Weapon_13",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3207_CQ_SoulDestruction",
+      "spell": 3207,
+      "object": "3207_Rune2",
+      "weapon": "EWT_Weapon_0",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3207_CQ_SoulDestruction",
+      "spell": 3207,
+      "object": "3207_Rune2",
+      "weapon": "EWT_Weapon_0",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3207_CQ_SoulDestruction",
+      "spell": 3207,
+      "object": "3207_Rune2",
+      "weapon": "EWT_Weapon_13",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3207_CQ_SoulDestruction",
+      "spell": 3207,
+      "object": "3207_Rune2",
+      "weapon": "EWT_Weapon_13",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3207_CQ_SoulDestruction",
+      "spell": 3207,
+      "object": "3207_Rune3",
+      "weapon": "EWT_Weapon_0",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3207_CQ_SoulDestruction",
+      "spell": 3207,
+      "object": "3207_Rune3",
+      "weapon": "EWT_Weapon_0",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3207_CQ_SoulDestruction",
+      "spell": 3207,
+      "object": "3207_Rune3",
+      "weapon": "EWT_Weapon_13",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3207_CQ_SoulDestruction",
+      "spell": 3207,
+      "object": "3207_Rune3",
+      "weapon": "EWT_Weapon_13",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3208_CQ_GhostDisturbance",
+      "spell": 32081,
+      "object": "32081",
+      "weapon": "EWT_Weapon_0",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3208_CQ_GhostDisturbance",
+      "spell": 32081,
+      "object": "32081",
+      "weapon": "EWT_Weapon_0",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3208_CQ_GhostDisturbance",
+      "spell": 32081,
+      "object": "32081",
+      "weapon": "EWT_Weapon_13",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3208_CQ_GhostDisturbance",
+      "spell": 32081,
+      "object": "32081",
+      "weapon": "EWT_Weapon_13",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3208_CQ_GhostDisturbance",
+      "spell": 3208,
+      "object": "3208_noRune",
+      "weapon": "EWT_Weapon_0",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3208_CQ_GhostDisturbance",
+      "spell": 3208,
+      "object": "3208_noRune",
+      "weapon": "EWT_Weapon_0",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3208_CQ_GhostDisturbance",
+      "spell": 3208,
+      "object": "3208_noRune",
+      "weapon": "EWT_Weapon_13",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3208_CQ_GhostDisturbance",
+      "spell": 3208,
+      "object": "3208_noRune",
+      "weapon": "EWT_Weapon_13",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3208_CQ_GhostDisturbance",
+      "spell": 3208,
+      "object": "3208_Rune1",
+      "weapon": "EWT_Weapon_0",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3208_CQ_GhostDisturbance",
+      "spell": 3208,
+      "object": "3208_Rune1",
+      "weapon": "EWT_Weapon_0",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3208_CQ_GhostDisturbance",
+      "spell": 3208,
+      "object": "3208_Rune1",
+      "weapon": "EWT_Weapon_13",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3208_CQ_GhostDisturbance",
+      "spell": 3208,
+      "object": "3208_Rune1",
+      "weapon": "EWT_Weapon_13",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3208_CQ_GhostDisturbance",
+      "spell": 3208,
+      "object": "3208_Rune2",
+      "weapon": "EWT_Weapon_0",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3208_CQ_GhostDisturbance",
+      "spell": 3208,
+      "object": "3208_Rune2",
+      "weapon": "EWT_Weapon_0",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3208_CQ_GhostDisturbance",
+      "spell": 3208,
+      "object": "3208_Rune2",
+      "weapon": "EWT_Weapon_13",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3208_CQ_GhostDisturbance",
+      "spell": 3208,
+      "object": "3208_Rune2",
+      "weapon": "EWT_Weapon_13",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3208_CQ_GhostDisturbance",
+      "spell": 3208,
+      "object": "3208_Rune3",
+      "weapon": "EWT_Weapon_0",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3208_CQ_GhostDisturbance",
+      "spell": 3208,
+      "object": "3208_Rune3",
+      "weapon": "EWT_Weapon_0",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3208_CQ_GhostDisturbance",
+      "spell": 3208,
+      "object": "3208_Rune3",
+      "weapon": "EWT_Weapon_13",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3208_CQ_GhostDisturbance",
+      "spell": 3208,
+      "object": "3208_Rune3",
+      "weapon": "EWT_Weapon_13",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3209_CQ_SoulLeech",
+      "spell": 32090,
+      "object": "32090_noRune",
+      "weapon": "EWT_Weapon_0",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3209_CQ_SoulLeech",
+      "spell": 32090,
+      "object": "32090_noRune",
+      "weapon": "EWT_Weapon_0",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3209_CQ_SoulLeech",
+      "spell": 32090,
+      "object": "32090_noRune",
+      "weapon": "EWT_Weapon_13",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3209_CQ_SoulLeech",
+      "spell": 32090,
+      "object": "32090_noRune",
+      "weapon": "EWT_Weapon_13",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3209_CQ_SoulLeech",
+      "spell": 32094,
+      "object": "32094_noRune",
+      "weapon": "EWT_Weapon_0",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3209_CQ_SoulLeech",
+      "spell": 32094,
+      "object": "32094_noRune",
+      "weapon": "EWT_Weapon_0",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3209_CQ_SoulLeech",
+      "spell": 32094,
+      "object": "32094_noRune",
+      "weapon": "EWT_Weapon_13",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3209_CQ_SoulLeech",
+      "spell": 32094,
+      "object": "32094_noRune",
+      "weapon": "EWT_Weapon_13",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3209_CQ_SoulLeech",
+      "spell": 32099,
+      "object": "32099",
+      "weapon": "EWT_Weapon_0",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3209_CQ_SoulLeech",
+      "spell": 32099,
+      "object": "32099",
+      "weapon": "EWT_Weapon_0",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3209_CQ_SoulLeech",
+      "spell": 32099,
+      "object": "32099",
+      "weapon": "EWT_Weapon_13",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3209_CQ_SoulLeech",
+      "spell": 32099,
+      "object": "32099",
+      "weapon": "EWT_Weapon_13",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3209_CQ_SoulLeech",
+      "spell": 3209,
+      "object": "3209_noRune",
+      "weapon": "EWT_Weapon_0",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3209_CQ_SoulLeech",
+      "spell": 3209,
+      "object": "3209_noRune",
+      "weapon": "EWT_Weapon_0",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3209_CQ_SoulLeech",
+      "spell": 3209,
+      "object": "3209_noRune",
+      "weapon": "EWT_Weapon_13",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3209_CQ_SoulLeech",
+      "spell": 3209,
+      "object": "3209_noRune",
+      "weapon": "EWT_Weapon_13",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3209_CQ_SoulLeech",
+      "spell": 32091,
+      "object": "32091",
+      "weapon": "EWT_Weapon_0",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3209_CQ_SoulLeech",
+      "spell": 32091,
+      "object": "32091",
+      "weapon": "EWT_Weapon_0",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3209_CQ_SoulLeech",
+      "spell": 32091,
+      "object": "32091",
+      "weapon": "EWT_Weapon_13",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3209_CQ_SoulLeech",
+      "spell": 32091,
+      "object": "32091",
+      "weapon": "EWT_Weapon_13",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3209_CQ_SoulLeech",
+      "spell": 32095,
+      "object": "32095_Rune1",
+      "weapon": "EWT_Weapon_0",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3209_CQ_SoulLeech",
+      "spell": 32095,
+      "object": "32095_Rune1",
+      "weapon": "EWT_Weapon_0",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3209_CQ_SoulLeech",
+      "spell": 32095,
+      "object": "32095_Rune1",
+      "weapon": "EWT_Weapon_13",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3209_CQ_SoulLeech",
+      "spell": 32095,
+      "object": "32095_Rune1",
+      "weapon": "EWT_Weapon_13",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3209_CQ_SoulLeech",
+      "spell": 3209,
+      "object": "3209_Rune1",
+      "weapon": "EWT_Weapon_0",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3209_CQ_SoulLeech",
+      "spell": 3209,
+      "object": "3209_Rune1",
+      "weapon": "EWT_Weapon_0",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3209_CQ_SoulLeech",
+      "spell": 3209,
+      "object": "3209_Rune1",
+      "weapon": "EWT_Weapon_13",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3209_CQ_SoulLeech",
+      "spell": 3209,
+      "object": "3209_Rune1",
+      "weapon": "EWT_Weapon_13",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3209_CQ_SoulLeech",
+      "spell": 32092,
+      "object": "32092",
+      "weapon": "EWT_Weapon_0",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3209_CQ_SoulLeech",
+      "spell": 32092,
+      "object": "32092",
+      "weapon": "EWT_Weapon_0",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3209_CQ_SoulLeech",
+      "spell": 32092,
+      "object": "32092",
+      "weapon": "EWT_Weapon_13",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3209_CQ_SoulLeech",
+      "spell": 32092,
+      "object": "32092",
+      "weapon": "EWT_Weapon_13",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3209_CQ_SoulLeech",
+      "spell": 32096,
+      "object": "32096_Rune2",
+      "weapon": "EWT_Weapon_0",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3209_CQ_SoulLeech",
+      "spell": 32096,
+      "object": "32096_Rune2",
+      "weapon": "EWT_Weapon_0",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3209_CQ_SoulLeech",
+      "spell": 32096,
+      "object": "32096_Rune2",
+      "weapon": "EWT_Weapon_13",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3209_CQ_SoulLeech",
+      "spell": 32096,
+      "object": "32096_Rune2",
+      "weapon": "EWT_Weapon_13",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3209_CQ_SoulLeech",
+      "spell": 3209,
+      "object": "3209_Rune2",
+      "weapon": "EWT_Weapon_0",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3209_CQ_SoulLeech",
+      "spell": 3209,
+      "object": "3209_Rune2",
+      "weapon": "EWT_Weapon_0",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3209_CQ_SoulLeech",
+      "spell": 3209,
+      "object": "3209_Rune2",
+      "weapon": "EWT_Weapon_13",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3209_CQ_SoulLeech",
+      "spell": 3209,
+      "object": "3209_Rune2",
+      "weapon": "EWT_Weapon_13",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3209_CQ_SoulLeech",
+      "spell": 32093,
+      "object": "32093",
+      "weapon": "EWT_Weapon_0",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3209_CQ_SoulLeech",
+      "spell": 32093,
+      "object": "32093",
+      "weapon": "EWT_Weapon_0",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3209_CQ_SoulLeech",
+      "spell": 32093,
+      "object": "32093",
+      "weapon": "EWT_Weapon_13",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3209_CQ_SoulLeech",
+      "spell": 32093,
+      "object": "32093",
+      "weapon": "EWT_Weapon_13",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3209_CQ_SoulLeech",
+      "spell": 32097,
+      "object": "32097_Rune3",
+      "weapon": "EWT_Weapon_0",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3209_CQ_SoulLeech",
+      "spell": 32097,
+      "object": "32097_Rune3",
+      "weapon": "EWT_Weapon_0",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3209_CQ_SoulLeech",
+      "spell": 32097,
+      "object": "32097_Rune3",
+      "weapon": "EWT_Weapon_13",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3209_CQ_SoulLeech",
+      "spell": 32097,
+      "object": "32097_Rune3",
+      "weapon": "EWT_Weapon_13",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3209_CQ_SoulLeech",
+      "spell": 3209,
+      "object": "3209_Rune3",
+      "weapon": "EWT_Weapon_0",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3209_CQ_SoulLeech",
+      "spell": 3209,
+      "object": "3209_Rune3",
+      "weapon": "EWT_Weapon_0",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3209_CQ_SoulLeech",
+      "spell": 3209,
+      "object": "3209_Rune3",
+      "weapon": "EWT_Weapon_13",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3209_CQ_SoulLeech",
+      "spell": 3209,
+      "object": "3209_Rune3",
+      "weapon": "EWT_Weapon_13",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3210_CQ_SoulPuncture",
+      "spell": 3210,
+      "object": "3210_noRune",
+      "weapon": "EWT_Weapon_0",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3210_CQ_SoulPuncture",
+      "spell": 3210,
+      "object": "3210_noRune",
+      "weapon": "EWT_Weapon_0",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3210_CQ_SoulPuncture",
+      "spell": 3210,
+      "object": "3210_noRune",
+      "weapon": "EWT_Weapon_13",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3210_CQ_SoulPuncture",
+      "spell": 3210,
+      "object": "3210_noRune",
+      "weapon": "EWT_Weapon_13",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3210_CQ_SoulPuncture",
+      "spell": 3210,
+      "object": "3210_Rune1",
+      "weapon": "EWT_Weapon_0",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3210_CQ_SoulPuncture",
+      "spell": 3210,
+      "object": "3210_Rune1",
+      "weapon": "EWT_Weapon_0",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3210_CQ_SoulPuncture",
+      "spell": 3210,
+      "object": "3210_Rune1",
+      "weapon": "EWT_Weapon_13",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3210_CQ_SoulPuncture",
+      "spell": 3210,
+      "object": "3210_Rune1",
+      "weapon": "EWT_Weapon_13",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3210_CQ_SoulPuncture",
+      "spell": 3210,
+      "object": "3210_Rune2",
+      "weapon": "EWT_Weapon_0",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3210_CQ_SoulPuncture",
+      "spell": 3210,
+      "object": "3210_Rune2",
+      "weapon": "EWT_Weapon_0",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3210_CQ_SoulPuncture",
+      "spell": 3210,
+      "object": "3210_Rune2",
+      "weapon": "EWT_Weapon_13",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3210_CQ_SoulPuncture",
+      "spell": 3210,
+      "object": "3210_Rune2",
+      "weapon": "EWT_Weapon_13",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3210_CQ_SoulPuncture",
+      "spell": 3210,
+      "object": "3210_Rune3",
+      "weapon": "EWT_Weapon_0",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3210_CQ_SoulPuncture",
+      "spell": 3210,
+      "object": "3210_Rune3",
+      "weapon": "EWT_Weapon_0",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3210_CQ_SoulPuncture",
+      "spell": 3210,
+      "object": "3210_Rune3",
+      "weapon": "EWT_Weapon_13",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3210_CQ_SoulPuncture",
+      "spell": 3210,
+      "object": "3210_Rune3",
+      "weapon": "EWT_Weapon_13",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3211_CQ_ResentmentSwamp",
+      "spell": 32110,
+      "object": "32110",
+      "weapon": "EWT_Weapon_0",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3211_CQ_ResentmentSwamp",
+      "spell": 32110,
+      "object": "32110",
+      "weapon": "EWT_Weapon_0",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3211_CQ_ResentmentSwamp",
+      "spell": 32110,
+      "object": "32110",
+      "weapon": "EWT_Weapon_13",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3211_CQ_ResentmentSwamp",
+      "spell": 32110,
+      "object": "32110",
+      "weapon": "EWT_Weapon_13",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3211_CQ_ResentmentSwamp",
+      "spell": 3211,
+      "object": "3211_norune",
+      "weapon": "EWT_Weapon_0",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3211_CQ_ResentmentSwamp",
+      "spell": 3211,
+      "object": "3211_norune",
+      "weapon": "EWT_Weapon_0",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3211_CQ_ResentmentSwamp",
+      "spell": 3211,
+      "object": "3211_norune",
+      "weapon": "EWT_Weapon_13",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3211_CQ_ResentmentSwamp",
+      "spell": 3211,
+      "object": "3211_norune",
+      "weapon": "EWT_Weapon_13",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3211_CQ_ResentmentSwamp",
+      "spell": 32114,
+      "object": "32114_zb",
+      "weapon": "EWT_Weapon_0",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3211_CQ_ResentmentSwamp",
+      "spell": 32114,
+      "object": "32114_zb",
+      "weapon": "EWT_Weapon_0",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3211_CQ_ResentmentSwamp",
+      "spell": 32114,
+      "object": "32114_zb",
+      "weapon": "EWT_Weapon_13",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3211_CQ_ResentmentSwamp",
+      "spell": 32114,
+      "object": "32114_zb",
+      "weapon": "EWT_Weapon_13",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3211_CQ_ResentmentSwamp",
+      "spell": 3211,
+      "object": "3211_rune1",
+      "weapon": "EWT_Weapon_0",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3211_CQ_ResentmentSwamp",
+      "spell": 3211,
+      "object": "3211_rune1",
+      "weapon": "EWT_Weapon_0",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3211_CQ_ResentmentSwamp",
+      "spell": 3211,
+      "object": "3211_rune1",
+      "weapon": "EWT_Weapon_13",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3211_CQ_ResentmentSwamp",
+      "spell": 3211,
+      "object": "3211_rune1",
+      "weapon": "EWT_Weapon_13",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3211_CQ_ResentmentSwamp",
+      "spell": 32112,
+      "object": "32112",
+      "weapon": "EWT_Weapon_0",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3211_CQ_ResentmentSwamp",
+      "spell": 32112,
+      "object": "32112",
+      "weapon": "EWT_Weapon_0",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3211_CQ_ResentmentSwamp",
+      "spell": 32112,
+      "object": "32112",
+      "weapon": "EWT_Weapon_13",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3211_CQ_ResentmentSwamp",
+      "spell": 32112,
+      "object": "32112",
+      "weapon": "EWT_Weapon_13",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3211_CQ_ResentmentSwamp",
+      "spell": 3211,
+      "object": "3211_rune2",
+      "weapon": "EWT_Weapon_0",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3211_CQ_ResentmentSwamp",
+      "spell": 3211,
+      "object": "3211_rune2",
+      "weapon": "EWT_Weapon_0",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3211_CQ_ResentmentSwamp",
+      "spell": 3211,
+      "object": "3211_rune2",
+      "weapon": "EWT_Weapon_13",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3211_CQ_ResentmentSwamp",
+      "spell": 3211,
+      "object": "3211_rune2",
+      "weapon": "EWT_Weapon_13",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3211_CQ_ResentmentSwamp",
+      "spell": 32113,
+      "object": "32113",
+      "weapon": "EWT_Weapon_0",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3211_CQ_ResentmentSwamp",
+      "spell": 32113,
+      "object": "32113",
+      "weapon": "EWT_Weapon_0",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3211_CQ_ResentmentSwamp",
+      "spell": 32113,
+      "object": "32113",
+      "weapon": "EWT_Weapon_13",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3211_CQ_ResentmentSwamp",
+      "spell": 32113,
+      "object": "32113",
+      "weapon": "EWT_Weapon_13",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3211_CQ_ResentmentSwamp",
+      "spell": 3211,
+      "object": "3211_rune3",
+      "weapon": "EWT_Weapon_0",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3211_CQ_ResentmentSwamp",
+      "spell": 3211,
+      "object": "3211_rune3",
+      "weapon": "EWT_Weapon_0",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3211_CQ_ResentmentSwamp",
+      "spell": 3211,
+      "object": "3211_rune3",
+      "weapon": "EWT_Weapon_13",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3211_CQ_ResentmentSwamp",
+      "spell": 3211,
+      "object": "3211_rune3",
+      "weapon": "EWT_Weapon_13",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3214_CQ_SoulGuardian",
+      "spell": 3214,
+      "object": "3214_norune",
+      "weapon": "EWT_Weapon_0",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3214_CQ_SoulGuardian",
+      "spell": 3214,
+      "object": "3214_norune",
+      "weapon": "EWT_Weapon_0",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3214_CQ_SoulGuardian",
+      "spell": 3214,
+      "object": "3214_norune",
+      "weapon": "EWT_Weapon_13",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3214_CQ_SoulGuardian",
+      "spell": 3214,
+      "object": "3214_norune",
+      "weapon": "EWT_Weapon_13",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3214_CQ_SoulGuardian",
+      "spell": 3214,
+      "object": "3214_rune1",
+      "weapon": "EWT_Weapon_0",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3214_CQ_SoulGuardian",
+      "spell": 3214,
+      "object": "3214_rune1",
+      "weapon": "EWT_Weapon_0",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3214_CQ_SoulGuardian",
+      "spell": 3214,
+      "object": "3214_rune1",
+      "weapon": "EWT_Weapon_13",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3214_CQ_SoulGuardian",
+      "spell": 3214,
+      "object": "3214_rune1",
+      "weapon": "EWT_Weapon_13",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3214_CQ_SoulGuardian",
+      "spell": 3214,
+      "object": "3214_rune2",
+      "weapon": "EWT_Weapon_0",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3214_CQ_SoulGuardian",
+      "spell": 3214,
+      "object": "3214_rune2",
+      "weapon": "EWT_Weapon_0",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3214_CQ_SoulGuardian",
+      "spell": 3214,
+      "object": "3214_rune2",
+      "weapon": "EWT_Weapon_13",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3214_CQ_SoulGuardian",
+      "spell": 3214,
+      "object": "3214_rune2",
+      "weapon": "EWT_Weapon_13",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3214_CQ_SoulGuardian",
+      "spell": 3214,
+      "object": "3214_rune3",
+      "weapon": "EWT_Weapon_0",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3214_CQ_SoulGuardian",
+      "spell": 3214,
+      "object": "3214_rune3",
+      "weapon": "EWT_Weapon_0",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3214_CQ_SoulGuardian",
+      "spell": 3214,
+      "object": "3214_rune3",
+      "weapon": "EWT_Weapon_13",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3214_CQ_SoulGuardian",
+      "spell": 3214,
+      "object": "3214_rune3",
+      "weapon": "EWT_Weapon_13",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3216_CQ_DemonGrip",
+      "spell": 3216,
+      "object": "3216_noRune",
+      "weapon": "EWT_Weapon_0",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3216_CQ_DemonGrip",
+      "spell": 3216,
+      "object": "3216_noRune",
+      "weapon": "EWT_Weapon_0",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3216_CQ_DemonGrip",
+      "spell": 3216,
+      "object": "3216_noRune",
+      "weapon": "EWT_Weapon_13",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3216_CQ_DemonGrip",
+      "spell": 3216,
+      "object": "3216_noRune",
+      "weapon": "EWT_Weapon_13",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3216_CQ_DemonGrip",
+      "spell": 3216,
+      "object": "3216_Rune1",
+      "weapon": "EWT_Weapon_0",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3216_CQ_DemonGrip",
+      "spell": 3216,
+      "object": "3216_Rune1",
+      "weapon": "EWT_Weapon_0",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3216_CQ_DemonGrip",
+      "spell": 3216,
+      "object": "3216_Rune1",
+      "weapon": "EWT_Weapon_13",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3216_CQ_DemonGrip",
+      "spell": 3216,
+      "object": "3216_Rune1",
+      "weapon": "EWT_Weapon_13",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3216_CQ_DemonGrip",
+      "spell": 3216,
+      "object": "3216_Rune2",
+      "weapon": "EWT_Weapon_0",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3216_CQ_DemonGrip",
+      "spell": 3216,
+      "object": "3216_Rune2",
+      "weapon": "EWT_Weapon_0",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3216_CQ_DemonGrip",
+      "spell": 3216,
+      "object": "3216_Rune2",
+      "weapon": "EWT_Weapon_13",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3216_CQ_DemonGrip",
+      "spell": 3216,
+      "object": "3216_Rune2",
+      "weapon": "EWT_Weapon_13",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3216_CQ_DemonGrip",
+      "spell": 3216,
+      "object": "3216_Rune3",
+      "weapon": "EWT_Weapon_0",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3216_CQ_DemonGrip",
+      "spell": 3216,
+      "object": "3216_Rune3",
+      "weapon": "EWT_Weapon_0",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3216_CQ_DemonGrip",
+      "spell": 3216,
+      "object": "3216_Rune3",
+      "weapon": "EWT_Weapon_13",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3216_CQ_DemonGrip",
+      "spell": 3216,
+      "object": "3216_Rune3",
+      "weapon": "EWT_Weapon_13",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3217_CQ_PrimaryDemonMissile",
+      "spell": 32170,
+      "object": "32170",
+      "weapon": "EWT_Weapon_0",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3217_CQ_PrimaryDemonMissile",
+      "spell": 32170,
+      "object": "32170",
+      "weapon": "EWT_Weapon_0",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3217_CQ_PrimaryDemonMissile",
+      "spell": 32170,
+      "object": "32170",
+      "weapon": "EWT_Weapon_13",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3217_CQ_PrimaryDemonMissile",
+      "spell": 32170,
+      "object": "32170",
+      "weapon": "EWT_Weapon_13",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3217_CQ_PrimaryDemonMissile",
+      "spell": 32171,
+      "object": "32171",
+      "weapon": "EWT_Weapon_0",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3217_CQ_PrimaryDemonMissile",
+      "spell": 32171,
+      "object": "32171",
+      "weapon": "EWT_Weapon_0",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3217_CQ_PrimaryDemonMissile",
+      "spell": 32171,
+      "object": "32171",
+      "weapon": "EWT_Weapon_13",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3217_CQ_PrimaryDemonMissile",
+      "spell": 32171,
+      "object": "32171",
+      "weapon": "EWT_Weapon_13",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3217_CQ_PrimaryDemonMissile",
+      "spell": 3217,
+      "object": "3217_noRune",
+      "weapon": "EWT_Weapon_0",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3217_CQ_PrimaryDemonMissile",
+      "spell": 3217,
+      "object": "3217_noRune",
+      "weapon": "EWT_Weapon_0",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3217_CQ_PrimaryDemonMissile",
+      "spell": 3217,
+      "object": "3217_noRune",
+      "weapon": "EWT_Weapon_13",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3217_CQ_PrimaryDemonMissile",
+      "spell": 3217,
+      "object": "3217_noRune",
+      "weapon": "EWT_Weapon_13",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3218_CQ_PrimarySoulDestruction",
+      "spell": 3218,
+      "object": "3218_noRune",
+      "weapon": "EWT_Weapon_0",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3218_CQ_PrimarySoulDestruction",
+      "spell": 3218,
+      "object": "3218_noRune",
+      "weapon": "EWT_Weapon_0",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3218_CQ_PrimarySoulDestruction",
+      "spell": 3218,
+      "object": "3218_noRune",
+      "weapon": "EWT_Weapon_13",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3218_CQ_PrimarySoulDestruction",
+      "spell": 3218,
+      "object": "3218_noRune",
+      "weapon": "EWT_Weapon_13",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3219_UlimateAttack",
+      "spell": 3219,
+      "object": "3219",
+      "weapon": "EWT_Weapon_0",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3219_UlimateAttack",
+      "spell": 3219,
+      "object": "3219",
+      "weapon": "EWT_Weapon_0",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3219_UlimateAttack",
+      "spell": 3219,
+      "object": "3219",
+      "weapon": "EWT_Weapon_13",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3219_UlimateAttack",
+      "spell": 3219,
+      "object": "3219",
+      "weapon": "EWT_Weapon_13",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3220_KaitianAttack",
+      "spell": 3220,
+      "object": "3220",
+      "weapon": "EWT_Weapon_0",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3220_KaitianAttack",
+      "spell": 3220,
+      "object": "3220",
+      "weapon": "EWT_Weapon_0",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    },
+    {
+      "package": "3220_KaitianAttack",
+      "spell": 3220,
+      "object": "3220",
+      "weapon": "EWT_Weapon_13",
+      "result": 6,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Wound1",
+        "Wound2"
+      ]
+    },
+    {
+      "package": "3220_KaitianAttack",
+      "spell": 3220,
+      "object": "3220",
+      "weapon": "EWT_Weapon_13",
+      "result": 7,
+      "hit_type": "EWHT_HitType6",
+      "animations": [
+        "Woundcritical1",
+        "Woundcritical2"
+      ]
+    }
+  ],
+  "gui_verified": false
+}

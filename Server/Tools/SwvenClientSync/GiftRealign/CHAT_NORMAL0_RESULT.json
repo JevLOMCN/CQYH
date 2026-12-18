@@ -1,0 +1,24 @@
+{
+  "observed_owned_failures": 4,
+  "observed_routes": [
+    "nearby132",
+    "world132"
+  ],
+  "actual_location": 0,
+  "client_hint": 1,
+  "native_normal_location": 1,
+  "capture_upstream_bytes": 62239,
+  "capture_zero_resync": true,
+  "baseline_checks": 2,
+  "managed_candidate_checks": 199,
+  "production_gate_private_checks": 61,
+  "all_passed": true,
+  "candidate_sha256": "4be3eccf53269d36249fbe53fa83bc097eb2885b82da3343a7c505657bfc56c2",
+  "production_sources_changed": false,
+  "production_build_run": false,
+  "private_test_build_run": true,
+  "deployed": false,
+  "online_run": false,
+  "gui_verified": false,
+  "remote_operated": false
+}

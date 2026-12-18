@@ -1,4 +1,4 @@
-#ifndef _ITEM_DATA_H_
+﻿#ifndef _ITEM_DATA_H_
 #define _ITEM_DATA_H_
 
 #include "item_def.h"
@@ -26,7 +26,12 @@ static const INT16 FixAttrTable[] =
     catAccurate,   // 12
     catAgility,    // 13
     catAtkSpeed,   // 14
-    catMagDodge    // 15
+    catMagDodge,   // 15
+    // Append new classes without changing the legacy0..15 fixed-attribute indices.
+    catStabAtk,    // 16
+    catMaxStabAtk, // 17
+    catArcheryAtk, // 18
+    catMaxArcheryAtk // 19
 };
 
 static const INT32 FixAttrTableSize = sizeof(FixAttrTable) / sizeof(FixAttrTable[0]);
@@ -104,6 +109,8 @@ struct EQUIP_DATA : public ITEM_DATA
     INT32 m_nRequireMaxPhyAtk;
     INT32 m_nRequireMaxMagAtk;
     INT32 m_nRequireMaxTaoAtk;
+    INT32 m_nRequireMaxStabAtk;
+    INT32 m_nRequireMaxArcheryAtk;
     UINT8 m_byEquipType;
     UINT8 m_byEquipStrength;
     UINT8 m_byIdentified;

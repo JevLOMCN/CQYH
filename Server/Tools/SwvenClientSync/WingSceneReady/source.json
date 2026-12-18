@@ -1,0 +1,10 @@
+{
+  "path": "D:\\1.05\\1.05CQYH\\CQYH\\Server\\NewServer\\src\\gameworld\\message\\message_handler.cpp",
+  "sha256": "AAC5F2423232C393CFB549DD9721178997D82F0AE7CC45F0C78CD2E7AF8C4D72",
+  "baseline": "D:\\1.05\\compat-audit-20261212\\wing-flicker\\link.rsp",
+  "changed_object": "message_handler.obj",
+  "client_changed": false,
+  "gate_changed": false,
+  "existing_duplicate_readiness_guard_preserved": true,
+  "note": "Move existing one-time SyncWingInfo after final attributes/options snapshot; no new retry/timer or synthetic activation."
+}

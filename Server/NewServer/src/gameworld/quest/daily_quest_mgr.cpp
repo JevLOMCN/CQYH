@@ -44,7 +44,7 @@ INT32 CDailyQuestMgr::AddDailyQuest(QUEST_DATA* pQuest)
 		if ((pQuest->nMinLevelLimit <= nIndex*5) && (pQuest->nMaxLevelLimit >= ((nIndex+1)*5)-1))
 		{
 			nRetCode = _AddDailyQuest(nIndex, pQuest->nQuestID);
-			LOG_CHECK_ERROR(nRetCode);
+			LOG_PROCESS_ERROR(nRetCode);
 		}
 	}
 
@@ -58,47 +58,59 @@ INT32 CDailyQuestMgr::GetRandomQuestIndex(INT32 nIndex)
 	INT32 nRetCode = 0;
 	INT32 nRandom = 0;
 
-	LOG_PROCESS_ERROR(nIndex>0 && nIndex<MAX_DAILY_QUEST_GROUP_COUNT);
-	PROCESS_ERROR(m_DailyQuestGroupSize[nIndex]);
+	LOG_PROCESS_ERROR(GetQuestCount(nIndex)>0);
+	
 
-	nRandom = g_Random(m_DailyQuestGroupSize[nIndex]);
+	nRandom = g_Random(GetQuestCount(nIndex));
 	LOG_PROCESS_ERROR(nRandom < MAX_REWARD_QUEST_COUNT_PER_GROUP);
 
-	LOG_PROCESS_ERROR(m_DailyQuestGroup[nIndex][nRandom] != INVALID_QUEST_ID);
+	LOG_PROCESS_ERROR(GetQuestIDByIndex(nIndex,nRandom) != INVALID_QUEST_ID);
 
 	return nRandom;
 Exit0:
 	return -1;
 }
 
-INT32 CDailyQuestMgr::GetQuestIDByIndex(INT32 nLevelIndex, INT32 nIndex)
+// Keep the original 0..19 save keys and first 64 slots byte compatible.
+// A later page uses the high bits of the same INT32 key, never a wider shift.
+namespace {
+constexpr int stride = 32;
+constexpr int width = MAX_REWARD_QUEST_COUNT_PER_GROUP;
+static_assert(MAX_DAILY_QUEST_GROUP_COUNT <= stride && width == 64);
+}
+INT32 CDailyQuestMgr::SelectPage(INT32 bracket) const
 {
-	INT32 nRetCode = 0;
+    if (bracket < 0 || bracket >= MAX_DAILY_QUEST_GROUP_COUNT) return 0;
+    const int count = m_DailyQuestGroupSize[bracket];
+    if (count <= width) return bracket;
+    return bracket + stride * (g_Random(count) / width);
+}
 
-	LOG_PROCESS_ERROR(nLevelIndex>=0 && nLevelIndex<MAX_DAILY_QUEST_GROUP_COUNT);
-	LOG_PROCESS_ERROR(nIndex>=0 && nIndex<MAX_REWARD_QUEST_COUNT_PER_GROUP);
-	LOG_PROCESS_ERROR(m_DailyQuestGroup[nLevelIndex][nIndex] != INVALID_QUEST_ID);
+INT32 CDailyQuestMgr::GetQuestIDByIndex(INT32 key, INT32 slot)
+{
+    if (slot < 0 || slot >= GetQuestCount(key)) return INVALID_QUEST_ID;
+    return m_DailyQuestGroup[key % stride][key / stride * width + slot];
+}
 
-	return m_DailyQuestGroup[nLevelIndex][nIndex];
-Exit0:
-	return INVALID_QUEST_ID;
+INT32 CDailyQuestMgr::GetQuestCount(INT32 key) const
+{
+    if (key < 0 || key % stride >= MAX_DAILY_QUEST_GROUP_COUNT ||
+        key / stride > (MAX_REWARD_QUEST_COUNT - 1) / width) return 0;
+    const int left = m_DailyQuestGroupSize[key % stride] - key / stride * width;
+    return left < 0 ? 0 : (left > width ? width : left);
 }
 
 INT32 CDailyQuestMgr::GetIndexByQuestID(INT32 nLevelIndex, INT32 nQuestID)
 {
-	INT32 nRetCode = 0;
-	INT32 nGroupIndex = 0;
-	LOG_PROCESS_ERROR(nLevelIndex>0 && nLevelIndex<MAX_ROLE_LEVEL);
-
-	for (INT32 nIndex = 0; nIndex < MAX_REWARD_QUEST_COUNT_PER_GROUP; nIndex++)
+	const INT32 count = GetQuestCount(nLevelIndex);
+	for (INT32 nIndex = 0; nIndex < count; nIndex++)
 	{
-		if (m_DailyQuestGroup[nLevelIndex][nIndex] == nQuestID)
+		if (GetQuestIDByIndex(nLevelIndex, nIndex) == nQuestID)
 		{
 			return nIndex;
 		}
 	}
 
-Exit0:
 	return -1;
 }
 
@@ -110,7 +122,7 @@ BOOL CDailyQuestMgr::_AddDailyQuest(INT32 nIndex, INT32 nQuestID)
 	LOG_PROCESS_ERROR(nIndex >= 0 && nIndex < MAX_DAILY_QUEST_GROUP_COUNT);
 
 	nQuestCount = m_DailyQuestGroupSize[nIndex];
-	LOG_PROCESS_ERROR(nQuestCount < MAX_REWARD_QUEST_COUNT_PER_GROUP);	// At most 64 quests are currently maintained per level bracket
+	LOG_PROCESS_ERROR(nQuestCount < MAX_REWARD_QUEST_COUNT);
 
 	m_DailyQuestGroup[nIndex][nQuestCount] = nQuestID;
 	m_DailyQuestGroupSize[nIndex]++;

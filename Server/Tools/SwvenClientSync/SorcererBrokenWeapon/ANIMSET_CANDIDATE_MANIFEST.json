@@ -1,0 +1,64 @@
+{
+  "source_archive": "C:/CQYH/swvenClassis/MMOGame/CookedPC/00025.pak",
+  "source_archive_sha256": "410DEB9107925F0E212EFB9F3EE96EBF424BD81109616E05844EBDA31F8B7CF4",
+  "candidate_archive": "D:/1.05/compat-audit-20261213/sorcerer-broken-weapon\\candidate-animset\\00025.sorcerer-broken-weapon.pak",
+  "candidate_archive_sha256": "A3ED098DD14C41DE3BE0B2CB5667B210DB96644F2911AF19D554663C7AB89EA3",
+  "members": [
+    {
+      "archive": "MMOGame/CookedPC/00025.pak",
+      "member": "MMOContent\\02_Characters\\Encode\\YS\\YS_F_Animation_Encode.upk",
+      "rawstock_sha256": "0A710D2FB2DE34F0CE6452DE94E86E2D7AC0FB5F0B43D6E916E4C3B5A055C8BF",
+      "rawnew_sha256": "FD9BA9E3ED18CB387440088668126F974C949E0198F057F43BC113AFA1054AC4",
+      "stock_plain_sha256": "65212DC5634A71A804D1E0F89AD18C6238CD1ABA5F03FD870C5F45B953016289",
+      "candidate_plain_sha256": "6ECF1FDB4765764EA877E891F9F80AEE03F9255FE638AE70870F2E3D505B1D22",
+      "candidate": "D:/1.05/compat-audit-20261213/sorcerer-broken-weapon\\candidate-animset\\YS_F_Animation_Encode.upk.cipher",
+      "candidate_plain": "D:/1.05/compat-audit-20261213/sorcerer-broken-weapon\\candidate-animset\\YS_F_Animation_Encode.upk",
+      "verified_actual_bucket": 2,
+      "export_index": 298,
+      "object_name": "UM",
+      "property": "Sequences",
+      "old_count": 57,
+      "new_count": 59,
+      "append_existing_refs": [
+        244,
+        265
+      ],
+      "added_sequence_names": [
+        "Cast_DemonBall_New_1",
+        "Cast_DemonBall_New_2"
+      ],
+      "verified_exports": 652
+    },
+    {
+      "archive": "MMOGame/CookedPC/00025.pak",
+      "member": "MMOContent\\02_Characters\\Encode\\YS\\YS_M_Animation_Encode.upk",
+      "rawstock_sha256": "255984F820B52496165420A44B2047E7A6ED2874B21A43D15E91124A73CDF3B6",
+      "rawnew_sha256": "15D108635D92A5964BDB7FEEA16E0DA9033F15ADC1BC1D7230644C4894B10041",
+      "stock_plain_sha256": "E0AE163CAAEA72A7EC13924885E0C61CAC67B952398E78DF11CB3CA306B39509",
+      "candidate_plain_sha256": "D1059E4BC569936E7B7720383BA6BB104348CED1329984AD407E7268678BF156",
+      "candidate": "D:/1.05/compat-audit-20261213/sorcerer-broken-weapon\\candidate-animset\\YS_M_Animation_Encode.upk.cipher",
+      "candidate_plain": "D:/1.05/compat-audit-20261213/sorcerer-broken-weapon\\candidate-animset\\YS_M_Animation_Encode.upk",
+      "verified_actual_bucket": 4,
+      "export_index": 217,
+      "object_name": "UM",
+      "property": "Sequences",
+      "old_count": 58,
+      "new_count": 60,
+      "append_existing_refs": [
+        182,
+        183
+      ],
+      "added_sequence_names": [
+        "Cast_DemonBall_New_1",
+        "Cast_DemonBall_New_2"
+      ],
+      "verified_exports": 606
+    }
+  ],
+  "verified_exports": 1258,
+  "unchanged_archive_members": 236,
+  "only_existing_animation_references": true,
+  "ability_packages_unchanged": true,
+  "gui_verified": false,
+  "deployed": false
+}

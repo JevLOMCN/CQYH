@@ -1,0 +1,75 @@
+{
+  "success": true,
+  "source": "D:\\1.05\\1.05CQYH\\CQYH\\Server\\Tools\\ClassSkillAudit\\Taoist\\live-3008-r3-area-players.json",
+  "source_sha256": "bc1ffd3ded0864420b14bc6ac98738438bd98ef47bd16a1348ca34269a3ce8cc",
+  "original_result_preserved": true,
+  "original_failure": "No single natural60550 event damaged both targets within bounded window",
+  "scope": "One natural pet attack damaged its6055 primary and another target through60550. Does not claim two60550-only hits.",
+  "actual_group": [
+    {
+      "time": 28.70299999997951,
+      "caster": 268511193,
+      "spell": 60550,
+      "serial": "360100",
+      "target": 1352,
+      "delta": -55,
+      "hex": "6100d927011086ec000036010048050000c9ffffff00000000200005",
+      "caster_xy": [
+        32592,
+        3632
+      ],
+      "target_xy": [
+        32624,
+        3600
+      ],
+      "target_positions": {
+        "1352": [
+          32624,
+          3600
+        ],
+        "1351": [
+          32656,
+          3600
+        ]
+      }
+    },
+    {
+      "time": 28.70299999997951,
+      "caster": 268511193,
+      "spell": 6055,
+      "serial": "360100",
+      "target": 1351,
+      "delta": -41,
+      "hex": "6100d9270110a717000036010047050000d7ffffff00000000200005",
+      "caster_xy": [
+        32592,
+        3632
+      ],
+      "target_xy": [
+        32656,
+        3600
+      ],
+      "target_positions": {
+        "1352": [
+          32624,
+          3600
+        ],
+        "1351": [
+          32656,
+          3600
+        ]
+      }
+    }
+  ],
+  "same_event_span_seconds": 0.0,
+  "owner": 1350,
+  "pet": 268511193,
+  "targets": [
+    1351,
+    1352
+  ],
+  "gui_verified": false,
+  "rng_override": false,
+  "invincible_defenders": false,
+  "limitation": "60550 alone target cap and exact radius are not quantified; no source/config change made for this probe failure."
+}

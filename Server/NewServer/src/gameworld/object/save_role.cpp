@@ -1,5 +1,30 @@
 #include "stdafx.h"
+#include "ws_strengthen_runtime.h"
+#include "ws_appearance_runtime.h"
+#include "ws_wushuang_runtime.h"
+#include "ws_f12_protect.h"
 #include "role.h"
+#include "wallet_extension.h"
+#include "ws_dragon_runtime.h"
+#include <cstdlib>
+#include <cstring>
+namespace {
+// Opt-in selection is limited to one role or explicitly owned probe accounts.
+bool TraceWalletRole(CRole* owner) {
+    if (!owner) return false;
+    const char* selected = std::getenv("CQYH_WALLET_TRACE_ROLE");
+    if (!selected || !*selected) return false;
+    if (std::strcmp(selected, "owned-tests") == 0) {
+        const char* user = owner->GetUserName();
+        return user && (std::strncmp(user, "wsflow_", 7) == 0 || std::strncmp(user, "wschain_", 8) == 0);
+    }
+    char* end = NULL;
+    const unsigned long parsed = std::strtoul(selected, &end, 10);
+    return end && *end == 0 && parsed == owner->GetObjID();
+}
+}
+
+#include <vector>
 
 #include "zlib.h"
 #include "role_db_def.h"
@@ -10,6 +35,7 @@
 
 BOOL CRole::CheckDBDataLength(void)
 {
+    static_assert(MONEYTYPE_COUNT == cqyh::wallet::Count, "wallet count mismatch");
 	ROLE_DB_BASE_DATA BaseData;
 	ROLE_DB_ITEM_DATA Itemdata;
 	ROLE_DB_AURA_DATA AuraData;
@@ -34,11 +60,11 @@ BOOL CRole::CheckDBDataLength(void)
 	LOG_PROCESS_ERROR(sizeof(BaseData.nAvatar) == sizeof(BaseData.nAvatar[0]) * NES_VISIBLE_TOTAL);
 
 	LOG_PROCESS_ERROR(sizeof(Itemdata.wRefineLevels) == sizeof(Itemdata.wRefineLevels[0]) * NES_TOTAL);
-	LOG_PROCESS_ERROR(sizeof(Itemdata.llMoneys) == sizeof(Itemdata.llMoneys[0]) * MONEYTYPE_COUNT);
-	LOG_PROCESS_ERROR(sizeof(Itemdata.nMoneyDailyEarned) == sizeof(Itemdata.nMoneyDailyEarned[0]) * MONEYTYPE_COUNT);
-	LOG_PROCESS_ERROR(sizeof(Itemdata.nMoneyDailyUsed) == sizeof(Itemdata.nMoneyDailyUsed[0]) * MONEYTYPE_COUNT);
-	LOG_PROCESS_ERROR(sizeof(Itemdata.nMoneyWeekleEarned) == sizeof(Itemdata.nMoneyWeekleEarned[0]) * MONEYTYPE_COUNT);
-	LOG_PROCESS_ERROR(sizeof(Itemdata.nMoneyWeekleUsed) == sizeof(Itemdata.nMoneyWeekleUsed[0]) * MONEYTYPE_COUNT);
+	LOG_PROCESS_ERROR(sizeof(Itemdata.llMoneys) == sizeof(Itemdata.llMoneys[0]) * cqyh::wallet::LegacyCount);
+	LOG_PROCESS_ERROR(sizeof(Itemdata.nMoneyDailyEarned) == sizeof(Itemdata.nMoneyDailyEarned[0]) * cqyh::wallet::LegacyCount);
+	LOG_PROCESS_ERROR(sizeof(Itemdata.nMoneyDailyUsed) == sizeof(Itemdata.nMoneyDailyUsed[0]) * cqyh::wallet::LegacyCount);
+	LOG_PROCESS_ERROR(sizeof(Itemdata.nMoneyWeekleEarned) == sizeof(Itemdata.nMoneyWeekleEarned[0]) * cqyh::wallet::LegacyCount);
+	LOG_PROCESS_ERROR(sizeof(Itemdata.nMoneyWeekleUsed) == sizeof(Itemdata.nMoneyWeekleUsed[0]) * cqyh::wallet::LegacyCount);
 
 	LOG_PROCESS_ERROR(sizeof(AuraData.nX) == sizeof(AuraData.nX[0]) * MAX_EX_PARAM_COUNT);
 
@@ -112,8 +138,12 @@ BOOL CRole::Save(char* pData, UINT32& rdwSize)
 	ROLE_DB_DATA* pRoleData = NULL;
 	UINT32 dwBlockOffSet = 0;
 	UINT32 dwBlockSize = 0;
+    const UINT32 capacity = rdwSize;
+    std::vector<char> blockBuffer;
 
 	LOG_PROCESS_ERROR(pData);
+    LOG_PROCESS_ERROR(capacity >= sizeof(ROLE_DB_DATA));
+    blockBuffer.resize(capacity);
 
 	pRoleData = (ROLE_DB_DATA*)pData;
 	pRoleData->dwLen = sizeof(ROLE_DB_DATA);
@@ -125,99 +155,105 @@ BOOL CRole::Save(char* pData, UINT32& rdwSize)
 		switch (i)
 		{
 		case rbtBase:
-			nRetCode = _SaveBaseData(&pRoleData->RoleData[dwBlockOffSet], dwBlockSize);
+			nRetCode = _SaveBaseData(blockBuffer.data(), dwBlockSize);
 			break;
 		case rbtSpell:
-			nRetCode = _SaveSpell(&pRoleData->RoleData[dwBlockOffSet], dwBlockSize);
+			nRetCode = _SaveSpell(blockBuffer.data(), dwBlockSize);
 			break;
 		case rbtAura:
-			nRetCode = _SaveAura(&pRoleData->RoleData[dwBlockOffSet], dwBlockSize);
+			nRetCode = _SaveAura(blockBuffer.data(), dwBlockSize);
 			break;
 		case rbtProcessedMails:
-			nRetCode = m_ProMails.Save(&pRoleData->RoleData[dwBlockOffSet], dwBlockSize);
+			nRetCode = m_ProMails.Save(blockBuffer.data(), dwBlockSize);
 			break;
 		case rbtItem:
-			nRetCode = m_ItemBag.Save(&pRoleData->RoleData[dwBlockOffSet], dwBlockSize);
+            dwBlockSize = capacity - pRoleData->dwLen;
+			nRetCode = m_ItemBag.Save(blockBuffer.data(), dwBlockSize);
 			break;
 		case rbtQuest:
-			nRetCode = m_QuestList.Save(&pRoleData->RoleData[dwBlockOffSet], dwBlockSize);
+			nRetCode = m_QuestList.Save(blockBuffer.data(), dwBlockSize);
 			break;
 		case rbtReputation:
-			nRetCode = m_Reputation.Save(&pRoleData->RoleData[dwBlockOffSet], dwBlockSize);
+			nRetCode = m_Reputation.Save(blockBuffer.data(), dwBlockSize);
 			break;
 		case rbtSpellSlot:
-			nRetCode = _SaveSpellSlot(&pRoleData->RoleData[dwBlockOffSet], dwBlockSize);
+			nRetCode = _SaveSpellSlot(blockBuffer.data(), dwBlockSize);
 			break;
 		case rbtStall:
-			nRetCode = m_Stall.Save(&pRoleData->RoleData[dwBlockOffSet], dwBlockSize);
+			nRetCode = m_Stall.Save(blockBuffer.data(), dwBlockSize);
 			break;
 		case rbtFriend:
-			nRetCode = m_Friend.Save(&pRoleData->RoleData[dwBlockOffSet], dwBlockSize);
+			nRetCode = m_Friend.Save(blockBuffer.data(), dwBlockSize);
 			break;
 		case rbtVariable:
-			nRetCode = _SaveVariable(&pRoleData->RoleData[dwBlockOffSet], dwBlockSize);
+			nRetCode = _SaveVariable(blockBuffer.data(), dwBlockSize);
 			break;
 		case rbtTitle:
-			nRetCode = m_Title.Save(&pRoleData->RoleData[dwBlockOffSet], dwBlockSize);
+			nRetCode = m_Title.Save(blockBuffer.data(), dwBlockSize);
 			break;
 		case rbtAchievement:
-			nRetCode = m_AchievementList.Save(&pRoleData->RoleData[dwBlockOffSet], dwBlockSize);
+			nRetCode = m_AchievementList.Save(blockBuffer.data(), dwBlockSize);
 			break;
 		case rbtDungeonRecord:
-			nRetCode = _SaveDungeonRecord(&pRoleData->RoleData[dwBlockOffSet], dwBlockSize);
+			nRetCode = _SaveDungeonRecord(blockBuffer.data(), dwBlockSize);
 			break;
 		case rbtTeleportPlatform:
-			nRetCode = _SaveTeleportPlatform(&pRoleData->RoleData[dwBlockOffSet], dwBlockSize);
+			nRetCode = _SaveTeleportPlatform(blockBuffer.data(), dwBlockSize);
 			break;
 		case rbtActivatedMount:
-			nRetCode = _SaveMount(&pRoleData->RoleData[dwBlockOffSet], dwBlockSize);
+			nRetCode = _SaveMount(blockBuffer.data(), dwBlockSize);
 			break;
 		case rbtSpirit:
-			nRetCode = m_Spirit.Save(&pRoleData->RoleData[dwBlockOffSet], dwBlockSize);
+			nRetCode = m_Spirit.Save(blockBuffer.data(), dwBlockSize);
 			break;
 		case rbtHero:
-			nRetCode = _SaveHero(&pRoleData->RoleData[dwBlockOffSet], dwBlockSize);
+			nRetCode = _SaveHero(blockBuffer.data(), dwBlockSize);
 			break;
 		case rbtShield:
-			nRetCode = m_ShieldList.Save(&pRoleData->RoleData[dwBlockOffSet], dwBlockSize);
+			nRetCode = m_ShieldList.Save(blockBuffer.data(), dwBlockSize);
 			break;
 		case rbtMaster:
-			nRetCode = m_Master.SaveByGS(&pRoleData->RoleData[dwBlockOffSet], dwBlockSize);
+			nRetCode = m_Master.SaveByGS(blockBuffer.data(), dwBlockSize);
 			break;
 		case rbtGuild:
-			nRetCode = m_Guild.Save(&pRoleData->RoleData[dwBlockOffSet], dwBlockSize);
+			nRetCode = m_Guild.Save(blockBuffer.data(), dwBlockSize);
 			break;
 		case rbtMisc:
-			nRetCode = _SaveMisc(&pRoleData->RoleData[dwBlockOffSet], dwBlockSize);
+			nRetCode = _SaveMisc(blockBuffer.data(), dwBlockSize);
 			break;
 		case rbtArena:
-			nRetCode = m_Arena.Save(&pRoleData->RoleData[dwBlockOffSet], dwBlockSize);
+			nRetCode = m_Arena.Save(blockBuffer.data(), dwBlockSize);
 			break;
         case rbtPet:
-            nRetCode = _SavePet(&pRoleData->RoleData[dwBlockOffSet], dwBlockSize);
+            nRetCode = _SavePet(blockBuffer.data(), dwBlockSize);
             break;
 		case rbtKillNpcQuest:
-			nRetCode = m_KillNpcQuest.Save(&pRoleData->RoleData[dwBlockOffSet], dwBlockSize);
+			nRetCode = m_KillNpcQuest.Save(blockBuffer.data(), dwBlockSize);
 			break;
 		case rbtCoolDown:
-			nRetCode = _SaveCoolDown(&pRoleData->RoleData[dwBlockOffSet], dwBlockSize);
+			nRetCode = _SaveCoolDown(blockBuffer.data(), dwBlockSize);
 			break;
 		case rbtCheckIn:
-			nRetCode = _SaveCheckIn(&pRoleData->RoleData[dwBlockOffSet], dwBlockSize);
+			nRetCode = _SaveCheckIn(blockBuffer.data(), dwBlockSize);
 			break;
         case rbtBlackMarketLimit:
-            nRetCode = m_ItemBag.SaveBlackMarketLimit(&pRoleData->RoleData[dwBlockOffSet], dwBlockSize);
+            nRetCode = m_ItemBag.SaveBlackMarketLimit(blockBuffer.data(), dwBlockSize);
             break;
         case rbtBlackMarketCooldown:
-            nRetCode = m_ItemBag.SaveBlackMarketCooldown(&pRoleData->RoleData[dwBlockOffSet], dwBlockSize);
+            nRetCode = m_ItemBag.SaveBlackMarketCooldown(blockBuffer.data(), dwBlockSize);
             break;
-		case rbtGamble:    // Code still to be added
+		case rbtGamble:
+            nRetCode = m_Gamble.Save(blockBuffer.data(), dwBlockSize);
 			break;
 		default:
 			LOG_PROCESS_ERROR(FALSE);
 		}
 
 		LOG_PROCESS_ERROR(nRetCode);
+        LOG_PROCESS_ERROR(dwBlockSize <= capacity - pRoleData->dwLen);
+        // Legacy block writers have output-only lengths. Copy only after the
+        // block fits, so a wallet extension cannot push later writes off-buffer.
+        memcpy(&pRoleData->RoleData[dwBlockOffSet], blockBuffer.data(), dwBlockSize);
 
 		pRoleData->BlockTable[i].btBlockType = i;
 		pRoleData->BlockTable[i].dwStartOffset = dwBlockOffSet;
@@ -286,6 +322,10 @@ BOOL CRole::_SaveBaseData(const char* pcData, UINT32& rdwSize)
 	pBaseData->wReviveFaceDirection = m_RevivePos.nFaceDirection;
 
 	GetItemBag()->GetAppearance(pBaseData->nAvatar);
+    // Role picker has weapon, body and back only. Leave equipped items intact.
+    static_assert(NES_BODY < NES_VISIBLE_TOTAL && NES_HEAD >= NES_VISIBLE_TOTAL);
+    if (const int display = cqyh::appearance::BodyOverride(this))
+        pBaseData->nAvatar[NES_BODY] = display;
 	pBaseData->byRefineFx = GetItemBag()->GetRefineFx();
 
     guild = CGuildMgr::GetInstance().FindGuild(m_dwGuildID);
@@ -334,6 +374,7 @@ BOOL CRole::_SaveVariable(char* pData, UINT32& rdwSize)
 	memcpy(pData, m_nClientVarList, sizeof(m_nClientVarList));
 
 	rdwSize = sizeof(*pnCount) + *pnCount * (sizeof(INT16) + sizeof(INT32)) + sizeof(m_nClientVarList);
+    rdwSize += cqyh::f12::SaveProtection(this,reinterpret_cast<unsigned char*>(pData)+sizeof(m_nClientVarList));
 
 	return TRUE;
 Exit0:
@@ -365,7 +406,16 @@ BOOL CRole::_SaveSpell(char* pData, UINT32& rdwSize)
 		i++;
 	}
 
-	return TRUE;
+
+    for(const auto& s:cqyh::strengthen::skills)if(s.job==GetClass()){
+        const int level=cqyh::strengthen::Stored(this,s);
+        if(!level||m_SpellBook.GetSpellSet(s.spell))continue;
+        ROLE_DB_SPELL_DATA row={};
+        row.wSpellID=s.spell;row.bySpellLevel=level;row.wCurPts=cqyh::strengthen::Dormant;
+        memcpy(pData+rdwSize,&row,sizeof(row));
+        rdwSize+=sizeof(row);
+    }
+    return TRUE;
 }
 
 BOOL CRole::_SaveAura(char* pDbData, UINT32& rdwSize)
@@ -510,6 +560,7 @@ BOOL CRole::_SaveMisc(char* pData, UINT32& rdwSize)
 	pMiscData->byGMLevel = GetGMLevel();
 
 	pMiscData->dwLastDailyRefreshTime = m_dwLastDailyRefreshTime;
+    pMiscData->nDailyOnlineTime = DailyOnlineSeconds();
 	pMiscData->dwLastWeeklyRefreshTime = m_dwLastWeeklyRefreshTime;
 	pMiscData->dwLastLineSceneTempID = m_dwLastLineSceneTempID;
 	pMiscData->dwLastLineSceneID = m_dwLastLineSceneID;
@@ -537,6 +588,18 @@ BOOL CRole::_SaveMisc(char* pData, UINT32& rdwSize)
 
 
 	rdwSize += sizeof(ROLE_DB_MISC_DATA);
+    {
+        const auto talent=m_WsTalent.Save();
+        const auto privilege=m_WsPrivilege.Save();
+        auto* dst=reinterpret_cast<char*>(pMiscData)+sizeof(ROLE_DB_MISC_DATA);
+        memcpy(dst,talent.data(),talent.size());
+        memcpy(dst+talent.size(),privilege.data(),privilege.size());
+        const auto dragon=cqyh::dragon::Save(this);
+        memcpy(dst+talent.size()+privilege.size(),dragon.data(),dragon.size());
+        const auto wushuang=cqyh::wushuang::Save(this);
+        memcpy(dst+talent.size()+privilege.size()+dragon.size(),wushuang.data(),wushuang.size());
+        rdwSize+=UINT32(talent.size()+privilege.size()+dragon.size()+wushuang.size());
+    }
 
 	return TRUE;
 Exit0:
@@ -765,12 +828,18 @@ BOOL CTitle::Save(const char* pcData, UINT32& rdwSize)
 BOOL CItemBag::Save(const char* pcData, UINT32& rdwSize)
 {
 	ROLE_DB_ITEM_DATA* pItemData = (ROLE_DB_ITEM_DATA*)pcData;
+    const UINT32 capacity = rdwSize;
+    UINT32 itemCapacity = 0;
+    cqyh::wallet::Extension walletExtra;
 
 	LOG_PROCESS_ERROR(pcData);
+    LOG_PROCESS_ERROR(capacity >= sizeof(ROLE_DB_ITEM_DATA) + sizeof(walletExtra));
+    itemCapacity = capacity - static_cast<UINT32>(sizeof(ROLE_DB_ITEM_DATA) + sizeof(walletExtra));
+    cqyh::wallet::Init(walletExtra);
 
 	memcpy(pItemData->wRefineLevels, m_refine_levels, sizeof(m_refine_levels));
 
-	for (INT32 i = 0; i < MONEYTYPE_COUNT; i++)
+	for (INT32 i = 0; i < static_cast<INT32>(cqyh::wallet::LegacyCount); i++)
 	{
 		pItemData->llMoneys[i] = m_moneys[i];
 		pItemData->nMoneyDailyEarned[i] = m_moneys_daily_earned[i];
@@ -802,17 +871,42 @@ BOOL CItemBag::Save(const char* pcData, UINT32& rdwSize)
 		for (ConIt it = con.begin(); it != con.end(); ++it)
 		{
 			Item* item = it->second;
-			pItemData->dwItemInfoBufLen += item->m_iteminfo.Save(pItemData->acItemInfos + pItemData->dwItemInfoBufLen);
+			char itemBuffer[sizeof(ItemInfo) + 16];
+            const UINT32 itemBytes = item->m_iteminfo.Save(itemBuffer);
+            LOG_PROCESS_ERROR(itemBytes <= sizeof(itemBuffer));
+            LOG_PROCESS_ERROR(itemBytes <= itemCapacity - pItemData->dwItemInfoBufLen);
+            memcpy(pItemData->acItemInfos + pItemData->dwItemInfoBufLen, itemBuffer, itemBytes);
+            pItemData->dwItemInfoBufLen += itemBytes;
 			pItemData->dwItemInfoCount++;
 		}
 	}
 
     if (m_WeaponItem)
     {
-        pItemData->dwItemInfoBufLen += m_WeaponItem->m_iteminfo.Save(pItemData->acItemInfos + pItemData->dwItemInfoBufLen);
+        char itemBuffer[sizeof(ItemInfo) + 16];
+        const UINT32 itemBytes = m_WeaponItem->m_iteminfo.Save(itemBuffer);
+        LOG_PROCESS_ERROR(itemBytes <= sizeof(itemBuffer));
+        LOG_PROCESS_ERROR(itemBytes <= itemCapacity - pItemData->dwItemInfoBufLen);
+        memcpy(pItemData->acItemInfos + pItemData->dwItemInfoBufLen, itemBuffer, itemBytes);
+        pItemData->dwItemInfoBufLen += itemBytes;
         pItemData->dwItemInfoCount++;
     }
-	rdwSize = sizeof(ROLE_DB_ITEM_DATA) + pItemData->dwItemInfoBufLen;
+	for (std::size_t n = 0; n < cqyh::wallet::ExtraCount; ++n) {
+        const std::size_t i = cqyh::wallet::LegacyCount + n;
+        cqyh::wallet::ExtraMoney& e = walletExtra.money[n];
+        e.balance = m_moneys[i];
+        e.dailyEarned = m_moneys_daily_earned[i];
+        e.dailyUsed = m_moneys_daily_used[i];
+        e.weeklyEarned = m_moneys_weekly_earned[i];
+        e.weeklyUsed = m_moneys_weekly_used[i];
+    }
+    if (TraceWalletRole(m_pOwner))
+        INF("wallet_trace op=save-wallet role=%u memory13=%lld raw13=%lld itemBytes=%u tailBytes=%u",
+            m_pOwner->GetObjID(), static_cast<long long>(m_moneys[13]), static_cast<long long>(pItemData->llMoneys[13]),
+            pItemData->dwItemInfoBufLen, static_cast<unsigned>(sizeof(walletExtra)));
+    LOG_PROCESS_ERROR(cqyh::wallet::Valid(walletExtra));
+    memcpy(pItemData->acItemInfos + pItemData->dwItemInfoBufLen, &walletExtra, sizeof(walletExtra));
+    rdwSize = static_cast<UINT32>(sizeof(ROLE_DB_ITEM_DATA) + pItemData->dwItemInfoBufLen + sizeof(walletExtra));
 
 	return TRUE;
 

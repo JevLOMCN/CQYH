@@ -1,4 +1,12 @@
 #include "stdafx.h"
+#include "ws_wushuang_runtime.h"
+#include "ws_legend.h"
+#include "ws_dragon_effects.h"
+#include "mage_skills.h"
+#include "mount_effects.h"
+#include "role.h"
+#include "mage_guard_capture.h"
+#include "attribute/ws_class_attack_policy.h"
 #include "char_modifier.h"
 
 #include "error_def.h"
@@ -17,6 +25,19 @@
 #include "message_handler.h"
 #include "npc_data.h"
 #include "script_mgr.h"
+#include "sorcerer_spell_policy.h"
+#include "sorcerer_aura_policy.h"
+#include "guild_mgr.h"
+#include "rogue_combo.h"
+#include "rogue_guard.h"
+#include "rogue_dart.h"
+#include "rogue_cold.h"
+#include "rogue_blink.h"
+#include "rogue_hunt.h"
+#include "rogue_strengthen.h"
+#include "spear_skills.h"
+#include "warrior_skills.h"
+#include "taoist_skills.h"
 
 #if defined(WIN32) | defined(WIN64)
 #pragma warning(disable:4102)
@@ -115,6 +136,12 @@ INT32 ModifierChar_004(void* poTarget, BOOL bIsRollingBack, INT32 nParam1, INT32
     else
         nAddValue = -poAura->GetEffectValue();
 
+    // SoulPuncture's X1 is DOT damage; X3/X4 are independent walk/run
+    // step-duration penalties. Do not reuse the damage snapshot as speed.
+    if (cqyh::sorcerer::IsSoulPunctureDot(poAura->GetID())
+        && (nParam1 == catWalkSpeed || nParam1 == catRunSpeed))
+        nAddValue = nParam2; // modifier-tree rollback already negates parameters
+
     if (nParam1 == catWalkSpeed || nParam1 == catRunSpeed)
         nAddValue = CONVERT_SPEED(nAddValue);
 
@@ -145,6 +172,20 @@ INT32 ModifierChar_005(void* poTarget, BOOL bIsRollingBack, INT32 nParam1, INT32
     LOG_PROCESS_ERROR(spell);
 
     target = CGameWorld::GetInstance().FindValidCharacter(spell->GetScanner().GetLockedTarget());
+    // SoulPuncture has SmartPos locking but a Single target range. Clearing
+    // and scanning that range cannot discover an object. Reuse only the
+    // request's real object, with the normal native target/range validation.
+    if (!target && cqyh::sorcerer::UseRequestTargetForSingleDamage(spell->GetID())
+        && poChar->GetObjType() == otRole)
+    {
+        target = CGameWorld::GetInstance().FindValidCharacter(static_cast<CRole*>(poChar)->GetClientUploadTargetID());
+        if (target && (poChar->CheckTarget(spell, target) != errSuccess
+            || poChar->CheckTargetPos(poChar, spell, target->GetX(), target->GetY(), target->GetZ(), target->GetRadius(), 0) != errSuccess))
+            target = NULL;
+        if (target) spell->GetScanner().LockTarget(target);
+    }
+    if (target == NULL && spell->GetID() == 3208)
+        return mrcFalse; // the authored ground scan is this node's false branch
     PROCESS_SUCCESS(target == NULL);
 
     poBullet = spell->GetScanner().DoSingleBullet(spell, poChar, target, poChar, betDamage, TRUE);
@@ -1224,7 +1265,7 @@ INT32 ModifierChar_035(void* poTarget, BOOL bIsRollingBack, INT32 nParam1, INT32
     nHpChange = nParam1 + (poChar->GetAttr(catMaxHp) * nParam2) / RATE_MAX;
 
     if (nParam3 > 0)
-        nHpChange = nHpChange * (RATE_MAX + poChar->GetAttr(catDrugHpRecovery)) / RATE_MAX;
+        nHpChange = nHpChange * (RATE_MAX + poChar->GetAttr(catDrugHpRecovery) + (poChar->GetObjType()==otRole?static_cast<CRole*>(poChar)->GetWsTalent().PotionRate(static_cast<CRole*>(poChar),true):0)) / RATE_MAX;
 
     poChar->DirectlyHpChange(nHpChange);
 
@@ -1320,7 +1361,7 @@ INT32 ModifierChar_039(void* poTarget, BOOL bIsRollingBack, INT32 nParam1, INT32
 
     PROCESS_ERROR(!bIsRollingBack);
 
-    if (g_Random(RATE_MAX) < nParam1)
+    if (cqyh::dragon::CharTriggerRoll(poChar,nParam1,g_Random(RATE_MAX)))
         return mrcTrue;
 Exit1:
     return mrcFalse;
@@ -1701,7 +1742,7 @@ INT32 ModifierChar_050(void* poTarget, BOOL bIsRollingBack, INT32 nParam1, INT32
         PROCESS_SUCCESS(nResCost > poChar->GetMp());
 
     if (nParam3 > 0)
-        nResCost = nResCost * (RATE_MAX + poChar->GetAttr(catDrugMpRecovery)) / RATE_MAX;
+        nResCost = nResCost * (RATE_MAX + poChar->GetAttr(catDrugMpRecovery) + (poChar->GetObjType()==otRole?static_cast<CRole*>(poChar)->GetWsTalent().PotionRate(static_cast<CRole*>(poChar),true):0)) / RATE_MAX;
 
     poChar->ChangeMp(-nResCost);
 
@@ -2199,7 +2240,7 @@ INT32 ModifierChar_065(void* poTarget, BOOL bIsRollingBack, INT32 nParam1, INT32
     nDirection = poChar->GetFaceDirection();
 
     {
-        INT64 llInitX = 0, llInitY = 0, llInitZ = 0;
+        INT64 llInitX = poChar->GetX(), llInitY = poChar->GetY(), llInitZ = poChar->GetZ();
 
         const MISSILE_DATA* poMissileData = CDataManager<MISSILE_DATA>::GetInstance().GetData(nMissileID);
         LOG_PROCESS_ERROR(poMissileData);
@@ -2214,7 +2255,7 @@ INT32 ModifierChar_065(void* poTarget, BOOL bIsRollingBack, INT32 nParam1, INT32
             llInitZ = poChar->GetZ();
 
         }
-        else if (spell->GetAttr(satLockType == spltPos))
+        else if (spell->GetAttr(satLockType) == spltPos)
         {
             spell->GetScanner().GetTargetPt(llInitX, llInitY, llInitZ);
         }
@@ -2235,6 +2276,7 @@ INT32 ModifierChar_065(void* poTarget, BOOL bIsRollingBack, INT32 nParam1, INT32
         LOG_PROCESS_ERROR(nRetCode);
     }
 
+    return mrcTrue;
 Exit1:
     return mrcFalse;
 Exit0:
@@ -2392,6 +2434,18 @@ INT32 ModifierChar_069(void* poTarget, BOOL bIsRollingBack, INT32 nParam1, INT32
         nSpellID = spell->GetID();
         nSpellLevel = spell->GetLevel();
     }
+    else if (SpellEventNode* event = poChar->GetPendingEventNode())
+    {
+        // Passive/timer character graphs have no casting spell. Preserve the
+        // registered root so later aura triggers still resolve its true rank.
+        nSpellID = event->nRootSpellID;
+        nSpellLevel = event->nRootSpellLevel;
+    }
+    else if (CAuraInstance* sourceAura = poChar->GetPendingAura())
+    {
+        nSpellID = sourceAura->GetSpellID();
+        nSpellLevel = sourceAura->GetSpellLevel();
+    }
 
     inst = poChar->AppendAura(t, poChar, dwFromObjID, (ExtraParam*)pExParam, CONVERT_TIME(nParam3), 0, nSpellID, nSpellLevel);
     PROCESS_SUCCESS(inst == NULL);
@@ -2457,6 +2511,7 @@ INT32 ModifierChar_071(void* poTarget, BOOL bIsRollingBack, INT32 nParam1, INT32
     {
         //		DBG("---------------- Slowed TRUE: %s, ref count : %d", poChar->GetName(), poChar->GetControlCount(cclSlowed));
         poChar->IncControlCount(cclSlowed);
+        cqyh::wushuang::ControlApplied(poChar,cclSlowed);
         poChar->BreakCast(TRUE, TRUE);
     }
     else
@@ -2835,6 +2890,7 @@ INT32 ModifierChar_084(void* poTarget, BOOL bIsRollingBack, INT32 nParam1, INT32
     {
         //		DBG("---------------- Freeze TRUE: %u, ref count : %d", poChar->GetObjID(), poChar->GetControlCount(cclFreeze));
         poChar->IncControlCount(cclFreeze);
+        cqyh::wushuang::ControlApplied(poChar,cclFreeze);
         poChar->Freeze(TRUE);
     }
     else
@@ -6260,7 +6316,7 @@ INT32 ModifierChar_175(void* poTarget, BOOL bIsRollingBack, INT32 nParam1, INT32
     LOG_PROCESS_ERROR(nRetCode);
     nStep = 2;
 
-    // refresh
+    cqyh::taoist::EnhanceCorePet(poMaster,poPet,true);
     poPet->SetHp(poPet->GetAttr(catMaxHp));
 
     return mrcTrue;
@@ -6337,7 +6393,7 @@ INT32 ModifierChar_176(void* poTarget, BOOL bIsRollingBack, INT32 nParam1, INT32
     LOG_PROCESS_ERROR(nRetCode);
     nStep = 2;
 
-    // refresh
+    cqyh::taoist::EnhanceCorePet(poMaster,poPet,true);
     poPet->SetHp(poPet->GetAttr(catMaxHp));
 
     return mrcTrue;
@@ -6926,13 +6982,14 @@ INT32 ModifierChar_185(void* poTarget, BOOL bIsRollingBack, INT32 nParam1, INT32
 
     if (nParam2 == 0)
     {
-        nHpRecovery = nParam1 * (RATE_MAX + poChar->GetAttr(catDrugHpRecovery) + poChar->GetAttr(catDrugHpSlowRecovery)) / RATE_MAX;
+        nHpRecovery = INT64(nParam1) * (RATE_MAX + poChar->GetAttr(catDrugHpRecovery) + poChar->GetAttr(catDrugHpSlowRecovery) + (poChar->GetObjType()==otRole?static_cast<CRole*>(poChar)->GetWsTalent().PotionRate(static_cast<CRole*>(poChar),false):0)) / RATE_MAX;
     }
     else
     {
         nHpRecovery = nParam1;
     }
 
+    if(poChar->GetObjType()==otRole&&std::strncmp(static_cast<CRole*>(poChar)->GetUserName(),"wsflow_",7)==0)INF("WS talent slow potion role=%u base=%d talent_rate=%d total=%d",poChar->GetObjID(),nParam1,static_cast<CRole*>(poChar)->GetWsTalent().PotionRate(static_cast<CRole*>(poChar),false),nHpRecovery);
     poChar->ChangeTotalDrugCureHp(nHpRecovery);
 
     return mrcTrue;
@@ -6953,7 +7010,7 @@ INT32 ModifierChar_186(void* poTarget, BOOL bIsRollingBack, INT32 nParam1, INT32
 
     LOG_PROCESS_ERROR(!bIsRollingBack);
 
-    poChar->ChangeTotalDrugCureMp(nParam1 * (RATE_MAX + poChar->GetAttr(catDrugMpRecovery)) / RATE_MAX);
+    poChar->ChangeTotalDrugCureMp(INT64(nParam1) * (RATE_MAX + poChar->GetAttr(catDrugMpRecovery) + (poChar->GetObjType()==otRole?static_cast<CRole*>(poChar)->GetWsTalent().PotionRate(static_cast<CRole*>(poChar),false):0)) / RATE_MAX);
 
     return mrcTrue;
 Exit1:
@@ -7081,6 +7138,8 @@ INT32 ModifierChar_190(void* poTarget, BOOL bIsRollingBack, INT32 nParam1, INT32
 
     poRole = static_cast<CRole*>(poChar);
 
+    if(poRole->GetClass()==clsTaoist && poRole->GetPendingSpell() && (poRole->GetPendingSpell()->GetID()==3003 || poRole->GetPendingSpell()->GetID()==3008))
+        return cqyh::taoist::CanSummonCore(poRole,poRole->GetPendingSpell()->GetID(),nParam1)?mrcTrue:mrcFalse;
     PROCESS_SUCCESS(poRole->GetPetCount() >= nParam1);
 
     return mrcTrue;
@@ -7129,7 +7188,8 @@ INT32 ModifierChar_192(void* poTarget, BOOL bIsRollingBack, INT32 nParam1, INT32
     CCharacter* poChar = static_cast<CCharacter*>(poTarget);
     LOG_PROCESS_ERROR(poChar);
 
-    LOG_PROCESS_ERROR(!bIsRollingBack);
+    // Forgetting already detached the equipped slot; do not equip it again.
+    PROCESS_ERROR(!bIsRollingBack);
 
     spell = poChar->GetEquippingSpell();
     LOG_PROCESS_ERROR(spell);
@@ -7596,9 +7656,18 @@ INT32 ModifierChar_205(void* poTarget, BOOL bIsRollingBack, INT32 nParam1, INT32
     LOG_PROCESS_ERROR(spell);
 
     target = CGameWorld::GetInstance().FindValidCharacter(spell->GetScanner().GetLockedTarget());
+    // Smart-position parent spells do not populate LockedTarget. Preserve the
+    // actual current request's target for Demon Missile's object sub-spell.
+    // CastInstantSpell still validates the target, range and spell conditions.
+    if (!target && cqyh::sorcerer::UseRequestTarget(spell->GetID(), nParam1)
+        && poChar->GetObjType() == otRole)
+    {
+        target = CGameWorld::GetInstance().FindValidCharacter(static_cast<CRole*>(poChar)->GetClientUploadTargetID());
+        if (target && target->IsDead()) target = NULL;
+    }
     PROCESS_SUCCESS(target == NULL);
 
-    subspell = CSpellConfig::GetInstance().FindSpellTemplate(nParam1, spell->GetLevel(), 0);
+    subspell = CSpellConfig::GetInstance().FindTriggeredSpellTemplate(nParam1, spell->GetLevel(), 0);
     LOG_PROCESS_ERROR(subspell);
 
     nRetCode = poChar->CastInstantSpell(poChar, subspell, target, target->GetX(), target->GetY(), target->GetZ());
@@ -8377,7 +8446,9 @@ INT32 ModifierChar_230(void* poTarget, BOOL bIsRollingBack, INT32 nParam1, INT32
             if (target == NULL)
                 continue;
 
-            if (target->GetLevel() < poChar->GetLevel())
+            if (target->GetLevel() < poChar->GetLevel() ||
+                ((spell->GetID()==1035||spell->GetID()==1135)&&
+                 cqyh::legend::Push(poChar,target,spell->GetSpellSerial(),spell->GetStartFrm())))
             {
                 Ift[nInfectedTargetCount].target = target;
                 nInfectedTargetCount++;
@@ -8413,6 +8484,7 @@ INT32 ModifierChar_230(void* poTarget, BOOL bIsRollingBack, INT32 nParam1, INT32
                 nRetCode = Ift[i].target->KnockBack(nSpeed, Ift[i].llDestX, Ift[i].llDestY);
                 if (nRetCode)
                 {
+                    cqyh::warrior::ChargeHit(poChar,Ift[i].target);
                     CAuraInstance* poAuraInst = NULL;
 
                     poAuraInst = Ift[i].target->GetFirstAura(nParam3);
@@ -8431,6 +8503,8 @@ INT32 ModifierChar_230(void* poTarget, BOOL bIsRollingBack, INT32 nParam1, INT32
         }
 
         nRetCode = poChar->Dash(nSpeed, llDestX, llDestY);
+        if (nRetCode && spell->GetID() == 1035 && nInfectedTargetCount == 0)
+            cqyh::warrior::ChargeHit(poChar, nullptr);
         if (!nRetCode)
         {
             if (nInfectedTargetCount <= 0)
@@ -8510,7 +8584,9 @@ INT32 ModifierChar_231(void* poTarget, BOOL bIsRollingBack, INT32 nParam1, INT32
             if (target == NULL)
                 continue;
 
-            if (target->GetLevel() < poChar->GetLevel())
+            if (target->GetLevel() < poChar->GetLevel() ||
+                ((spell->GetID()==1035||spell->GetID()==1135)&&
+                 cqyh::legend::Push(poChar,target,spell->GetSpellSerial(),spell->GetStartFrm())))
             {
                 Ift[nInfectedTargetCount].target = target;
                 nInfectedTargetCount++;
@@ -8544,6 +8620,7 @@ INT32 ModifierChar_231(void* poTarget, BOOL bIsRollingBack, INT32 nParam1, INT32
                 nRetCode = Ift[i].target->KnockBack(nSpeed, Ift[i].llDestX, Ift[i].llDestY);
                 if (nRetCode)
                 {
+                    cqyh::warrior::ChargeHit(poChar,Ift[i].target);
                     CAuraInstance* poAuraInst = Ift[i].target->GetFirstAura(nParam3);
 
                     if (poAuraInst != NULL)
@@ -8564,6 +8641,8 @@ INT32 ModifierChar_231(void* poTarget, BOOL bIsRollingBack, INT32 nParam1, INT32
         }
 
         nRetCode = poChar->Dash(nSpeed, llDestX, llDestY);
+        if (nRetCode && spell->GetID() == 1035 && nInfectedTargetCount == 0)
+            cqyh::warrior::ChargeHit(poChar, nullptr);
         PROCESS_SUCCESS(!nRetCode);
         {
             CAuraInstance* poAuraInst = poChar->GetFirstAura(nParam2);
@@ -8742,7 +8821,7 @@ INT32 ModifierChar_235(void* poTarget, BOOL bIsRollingBack, INT32 nParam1, INT32
     {
         // Default code
         nRate = nParam1 * poNpc->GetPetLevel() + nParam2;
-        PROCESS_SUCCESS(g_Random(0, RATE_MAX) > nRate);
+        PROCESS_SUCCESS(!cqyh::dragon::PetTriggerRoll(poChar,nRate));
 
         // Get the owner object here - temporarily disabled
         {
@@ -8800,7 +8879,7 @@ INT32 ModifierChar_235(void* poTarget, BOOL bIsRollingBack, INT32 nParam1, INT32
     else
     {
         nRate = nParam1 * poNpc->GetPetLevel() + (nParam3 - 1) * poNpc->GetPetLevel() + nParam2;
-        PROCESS_SUCCESS(g_Random(0, RATE_MAX) > nRate);
+        PROCESS_SUCCESS(!cqyh::dragon::PetTriggerRoll(poChar,nRate));
     }
 
     return mrcTrue;
@@ -8936,7 +9015,7 @@ INT32 ModifierChar_239(void* poTarget, BOOL bIsRollingBack, INT32 nParam1, INT32
     eAttackType = poAura->GetAttr(aatAttackType);
     LOG_PROCESS_ERROR(eAttackType > spatInvalid && eAttackType < spatTotal);
 
-    nEffectValue = poAura->GetEffectValue() + g_Max(poCaster->GetAttr(s_MaxAtkTable[eAttackType]) + nParam3, 0) * nParam2 / nParam1;
+    nEffectValue = poAura->GetEffectValue() + g_Max(poCaster->GetAttr(s_MaxAtkTable[WsClassAttackPolicy::SourceType(poCaster->GetClass(), eAttackType, (poCaster->GetObjType() == otRole || poCaster->GetObjType() == otHero))]) + nParam3, 0) * nParam2 / nParam1;
 
     poAura->SetEffectValue(nEffectValue);
 
@@ -8991,6 +9070,7 @@ INT32 ModifierChar_241(void* poTarget, BOOL bIsRollingBack, INT32 nParam1, INT32
 
     target = CGameWorld::GetInstance().FindValidCharacter(spell->GetScanner().GetLockedTarget());
     PROCESS_SUCCESS(target == NULL);
+    if(cqyh::dragon::BloodClawMonster(poChar,target))return mrcTrue;
 
     PROCESS_SUCCESS(target->GetObjType() != otNpc);
 
@@ -9448,7 +9528,13 @@ INT32 ModifierChar_253(void* poTarget, BOOL bIsRollingBack, INT32 nParam1, INT32
         {
             if (aura->GetID() == nParam1 || aura->GetAttr(aatType) == nParam2)
             {
-                aura->ResetFrm(aura->GetRemainFrm() - 16 * nParam3 / 1000, 0, TRUE);
+                INT32 frames = aura->GetRemainFrm() - 16 * nParam3 / 1000;
+                // Negative type is an opt-in maximum remaining duration in
+                // milliseconds. Legacy graphs only use nonnegative types.
+                // This supports bounded extensions without replacing an aura
+                // and re-registering its currently executing event callback.
+                if (nParam2 < 0) frames = g_Min(frames, static_cast<INT32>(CONVERT_TIME(-static_cast<INT64>(nParam2))));
+                aura->ResetFrm(frames, 0, TRUE);
             }
         }
     }
@@ -9763,6 +9849,141 @@ Exit0:
 
 
 
+INT32 ModifierChar_265(void* poTarget, BOOL bIsRollingBack, INT32 nParam1, INT32 nParam2, INT32 nParam3, void* pExParam)
+{
+    CCharacter* character = static_cast<CCharacter*>(poTarget);
+    if (!character || bIsRollingBack || nParam1 <= 0 || nParam2 <= 0) return mrcError;
+    CAuraInstance* aura = character->GetPendingAura();
+    if (!aura) return mrcError;
+    aura->SetAttr(aatDelay, nParam3 < 0 ? nParam2 : nParam3);
+    aura->ResetFrm(CONVERT_TIME(nParam1), CONVERT_TIME(nParam2), TRUE);
+    return mrcTrue;
+}
+
+INT32 ModifierChar_266(void* poTarget, BOOL bIsRollingBack, INT32 nParam1, INT32 nParam2, INT32 nParam3, void* pExParam)
+{
+    CCharacter* character = static_cast<CCharacter*>(poTarget);
+    if (!character || bIsRollingBack) return mrcError;
+    CSpellInstance* spell = character->GetPendingSpell();
+    if (!spell) return mrcError;
+    const INT32 maxGrids = nParam1 > 0 ? nParam1 : spell->GetAttr(satMaxGrids);
+    const INT64 x = spell->GetScanner().GetTargetX();
+    const INT64 y = spell->GetScanner().GetTargetY();
+    if (maxGrids <= 0 || g_Abs(x / GRID_WIDTH - character->GetX() / GRID_WIDTH) > maxGrids
+        || g_Abs(y / GRID_WIDTH - character->GetY() / GRID_WIDTH) > maxGrids)
+        return mrcFalse;
+    if(!character->BlinkTo(x,y))return mrcFalse;
+    cqyh::rogue_blink::Arrived(character,spell);
+    return mrcTrue;
+}
+
+INT32 ModifierChar_267(void* poTarget, BOOL bIsRollingBack, INT32 nParam1, INT32 nParam2, INT32 nParam3, void* pExParam)
+{
+    CCharacter* character = static_cast<CCharacter*>(poTarget);
+    if (!character || bIsRollingBack || character->GetObjType() != otRole || !character->GetRegion())
+        return mrcFalse;
+    CRole* owner = static_cast<CRole*>(character);
+    CTargetScanner scanner;
+    const int distance = g_Max(0, g_Min(nParam1, 20));
+    // The reference reveals Stealth within three tiles of another player,
+    // excluding teammates, guildmates and allied guilds regardless of PK mode.
+    if (!scanner.Init(character, sprtGridRect, distance * 2 + 1, 0, 0,
+        character->GetFaceDirection(), 1 << otRole, (1 << sptrEnemy) | (1 << sptrFriendly), 7,
+        FALSE, FALSE, TRUE, 0)) return mrcError;
+    scanner.SetTargetPt(character->GetX(), character->GetY(), character->GetZ());
+    scanner.Scan(character->GetRegion(), character);
+    scanner.BeginTarget();
+    while (TARGET_NODE* node = scanner.NextTarget())
+    {
+        CCharacter* target = CGameWorld::GetInstance().FindValidCharacter(node->dwTargetID);
+        if (!target || target->GetObjType() != otRole || target == character || target->IsDead()) continue;
+        CRole* other = static_cast<CRole*>(target);
+        if (owner->GetTeamID() && owner->GetTeamID() == other->GetTeamID()) continue;
+        if (owner->GetGuildID() && other->GetGuildID()
+            && (owner->GetGuildID() == other->GetGuildID()
+                || CGuildMgr::GetInstance().IsFriendly(owner->GetGuildID(), other->GetGuildID()))) continue;
+        return mrcTrue;
+    }
+    return mrcFalse;
+}
+
+// Scatter root chooses victims once. Authored child IDs own projectile/hit
+// components; every bullet snapshots root damage/rank, never a second scan.
+static INT32 ArcherScatter(CCharacter* owner)
+{
+    CSpellInstance* cast=owner?owner->GetPendingSpell():nullptr;
+    if(!cast||cast->GetID()!=2045||owner->IsDead()||owner->GetObjType()!=otRole
+        ||static_cast<CRole*>(owner)->GetClass()!=clsArcher||cast->GetRuneSlot()>2)return mrcFalse;
+    auto& scan=cast->GetScanner();if(!owner->GetRegion()||!scan.Scan(owner->GetRegion(),owner))return mrcFalse;
+    std::vector<CCharacter*> targets;const int cap=cast->GetRuneSlot()==1?4:3;
+    scan.BeginTarget();while(auto* node=scan.NextTarget()){
+        auto* target=CGameWorld::GetInstance().FindValidCharacter(node->dwTargetID);
+        if(!target||target==owner||target->IsDead()||!owner->CanAttack(target))continue;
+        if(targets.size()<static_cast<size_t>(cap))targets.push_back(target);
+    }
+    if(targets.empty())return mrcTrue;
+    // The scanner sorts its locked victim first. Child20450 is the main arrow;
+    // 20451/52 and rune siblings contain the remaining arrow emitters.
+    const int rune=cast->GetRuneSlot(),extra=static_cast<int>(targets.size())-1;
+    const int secondary=rune==1?(extra>=3?20455:extra==2?20456:20457)
+        :rune==2?(extra>=2?20442:20443):(extra>=2?20451:20452);
+    for(int group=0;group<(extra?2:1);++group){
+        CSpellInstance child;
+        if(!child.Init(cast,owner,owner->GetObjID(),CGameWorld::GetInstance().GetGameFrame(),owner->GetX(),owner->GetY(),owner->GetZ()))return mrcFalse;
+        child.SetIDLevelRune(group?secondary:(rune==2?20446:20450),cast->GetLevel(),0);
+        child.SetAttr(satSpeed,2560);child.ResetTimeParam();
+        if(!child.GetScanner().Init(owner,&child,owner->GetFaceDirection()))return mrcFalse;
+        child.GetScanner().SetCenterPt(owner->GetX(),owner->GetY(),owner->GetZ());
+        const int first=group?1:0,last=group?static_cast<int>(targets.size()):1;
+        // Shipping creates the child ability instance on WS94. A bare WS96
+        // cannot start the child's authored CastComponentList / flying emitter.
+        auto* anchor=targets[first];
+        child.GetScanner().LockTarget(anchor);
+        child.GetScanner().SetTargetPt(anchor->GetX(),anchor->GetY(),anchor->GetZ());
+        CCliMessageHandler::GetInstance().DoCharPrepareSpell(owner,&child,anchor->GetObjID(),
+            anchor->GetX(),anchor->GetY(),anchor->GetZ(),owner->GetWeaponType());
+        for(int i=first;i<last;++i){auto* target=targets[i];child.GetScanner().SetTargetPt(target->GetX(),target->GetY(),target->GetZ());
+            child.GetScanner().DoSingleBullet(&child,owner,target,owner,betDamage,i==0);
+        }
+        cast->HitTarget(cast->HasHitTarget()||child.HasHitTarget());cast->HitRole(cast->HasHitRole()||child.HasHitRole());
+        CCliMessageHandler::GetInstance().DoCharCastSpell(owner,&child,owner);
+    }
+    return mrcTrue;
+}
+
+INT32 ModifierChar_268(void* object, BOOL rollback, INT32 family, INT32 phase, INT32, void*)
+{
+    CCharacter* caster = static_cast<CCharacter*>(object);
+    if (rollback || !caster || caster->IsDead()) return mrcFalse;
+    if(family==45873||family==45878||family==45986)return cqyh::mount::OnCast(caster,family);
+    if (family==2045)return ArcherScatter(caster);
+    if (family==1032 || family==1038 || family==1042 || family==1043 || family==1046 || family==1047 || family==1049 || family==1050 || family==1051)return cqyh::warrior::OnCast(caster,family,phase);
+    if (family == 3019 || family == 3025 || family == 3024 || family == 3027 || family == 3008)return cqyh::taoist::OnCast(caster,family,phase);
+    if (family == 2554 || family == 2557 || family == 2559) return cqyh::mage::OnCast(caster,family,phase);
+    if (family == 2555 || family == 2556) return cqyh::mage_guard::OnCast(caster,family,phase);
+    if (family == 1541) return cqyh::rogue_dart::OnCast(caster,phase != 0);
+    if (family == 1538) return cqyh::rogue_cold::OnCast(caster,phase != 0);
+    if (family == 1537) return cqyh::rogue_blink::Pulse(caster);
+    if (family == 1548) return cqyh::rogue_hunt::OnCast(caster);
+    if (family == 1732) return cqyh::rogue_strengthen::Stealth(caster);
+    if (family == 12126) return cqyh::spear::SteedExit(caster);
+    if (family == 1212) return cqyh::spear::OnCast(caster,family);
+    if (family == 1214) return cqyh::spear::OnCast(caster,family);
+    if (family == 1207 || family == 1218) return cqyh::spear::OnCast(caster,family);
+    if (family == 12181) return cqyh::spear::Decay(caster);
+    if (family == 1211) return cqyh::spear::OnCast(caster,family);
+    if (family == 1206 || family == 1606 || family == 1203 || family == 1208 || family == 1209 || family == 1213 || family == 1210 || family == 1215 || (family >= 1600 && family <= 1604) || family == 1607) return cqyh::spear::OnCast(caster,family);
+    cqyh::rogue::Ready(caster, 1531, 15310, true);
+    cqyh::rogue::Ready(caster, 1535, 15350, true);
+    cqyh::rogue::Ready(caster, 1539, 15390, true);
+    return mrcTrue;
+}
+
+INT32 ModifierChar_269(void* object, BOOL rollback, INT32, INT32, INT32, void*)
+{
+    return rollback ? mrcFalse : cqyh::rogue_guard::Summon(static_cast<CCharacter*>(object));
+}
+
 ModifierFunc g_CharModifier[cmiCount] =
 {
     { NULL, FALSE },
@@ -10031,5 +10252,11 @@ ModifierFunc g_CharModifier[cmiCount] =
     { ModifierChar_261, FALSE },
     { ModifierChar_262, FALSE },
     { ModifierChar_263, FALSE },
+    { NULL, FALSE }, //264 is handled by the existing Sorcerer dispatcher.
+    { ModifierChar_265, FALSE },
+    { ModifierChar_266, FALSE },
+    { ModifierChar_267, FALSE },
+    { ModifierChar_268, FALSE },
+    { ModifierChar_269, FALSE },
 };
 

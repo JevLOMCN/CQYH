@@ -1,0 +1,45 @@
+{
+  "success": true,
+  "owned_roles_only": true,
+  "gui_verified": false,
+  "invincible": false,
+  "defender": 1245,
+  "attacker": 1246,
+  "baseline_hits": [
+    {
+      "caster": 1246,
+      "spell": 30280,
+      "target": 1245,
+      "delta": -35
+    }
+  ],
+  "shield": {
+    "aura": 30250,
+    "instance": 2,
+    "caster": 1245,
+    "duration": 25000
+  },
+  "shielded_hits": [
+    {
+      "caster": 1246,
+      "spell": 30280,
+      "target": 1245,
+      "delta": 0
+    },
+    {
+      "caster": 1246,
+      "spell": 30280,
+      "target": 1245,
+      "delta": 0
+    },
+    {
+      "caster": 1246,
+      "spell": 30280,
+      "target": 1245,
+      "delta": -7
+    }
+  ],
+  "elapsed_seconds": 11.110000000015134,
+  "unquantified": "Exact capacity and pet penalty need deterministic counterfactual; this proves absorb, depletion and overflow only.",
+  "errors": []
+}

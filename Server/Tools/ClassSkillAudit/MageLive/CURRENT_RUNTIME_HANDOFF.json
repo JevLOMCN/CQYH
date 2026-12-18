@@ -1,0 +1,46 @@
+{
+  "branch": "codex/ws-sync-105",
+  "head": "3e2466547512f7e51dc7f89963606a58be16851b",
+  "current_gs_sha256": "05198b0693578872564efa26b6c237dbec9692a66b75d1e8259d3af03296fa8b",
+  "current_gate_sha256": "0c5e0ebe563c3b9d36aa74a09a28c7815e45eb56b01e13c9f24ddb58fb04291e",
+  "current_config_sha256": {
+    "spell.txt": "52c936e3cf00cda37d32e3d796f11a8e7e5a8dbb1a3aee36d8560f1892ce1e27",
+    "spell_var.txt": "7a84dd23d1eb70cf385d2b9f0afe7886da1c5817b6402be754daf326457e6114",
+    "aura.txt": "1c59fdca42a355fec56f632e33a8e9b75e6be98e47ff217876533e2c09376878",
+    "missile.txt": "645b823466fb66b8e76ceef5778663ac51900442e7f8266ad5de84584842c5b2",
+    "modifier_tree.mdf": "c2a564442c4d635a6a44afba985166a9a538b05addbd4adfc8953f23cf2395e1",
+    "npc.txt": "d5afe7a13c8dd46414caed24550ab44baf2c70bec6364268ea040db3b72eca4c",
+    "new_ai.txt": "596a36da58b5fc9f5373428bf61114a30153669089ac4620e2d14e1ee613ce07",
+    "rune.txt": "330ca601654e710bc7d37d833243571ebe769d64cb4be9334e7aed767b0230da"
+  },
+  "mdf_nodes": 18680,
+  "root_count": 30,
+  "all_roots_exercised": true,
+  "physical_rune_save_matrix_verified": true,
+  "player_starfall_verified": true,
+  "gui_verified": false,
+  "created_at": "2026-11-30T21:35:08.297149+08:00",
+  "ready": true,
+  "gs_pid": 4360,
+  "gate_pid": 12460,
+  "active_ws": false,
+  "normal_probe_cleanup": true,
+  "owner_after_handoff": "Talent chat: public source/build plus runtime lifecycle/WS",
+  "final_data_deployment": "mage-tiger-scan-candidate-20261130-deployment.json",
+  "acceptance_path": "D:\\1.05\\1.05CQYH\\CQYH\\Server\\Tools\\ClassSkillAudit\\MageLive\\ACCEPTANCE.json",
+  "acceptance_sha256": "40121d64138e6b114e47198b1c675c285b6b826abdf376a4e9bc55c35c739e0f",
+  "source_mirror_manifest": "D:/1.05/compat-audit-20261127/class-skill-audit-20261129/mage-repository-mirror-20261130/manifest.json",
+  "preserve": [
+    "All Mage hooks, Guard source, Rune identities, NPC AIData9911/9912 and18680MDF; no stale full-table restore.",
+    "Warrior/Archer/basic-arrow/Tao/other accepted skills, equipment extra slots and seven-class rune fixes.",
+    "Zero pet offline grace and normal map following; no arbitrary pet persistence policy change."
+  ],
+  "bounds": [
+    "Root coverage means the listed ordinary WS behavior and cases, not an exhaustive all-level/all-rune Cartesian test.",
+    "2557 magic-accuracy numerical effect has no verified authored value; physical accuracy was not substituted.",
+    "15 appended RuneID identities use explicit0 issuance weights; equipment/save success is not reroll acquisition.",
+    "Guard2h/maxgrowth7 and ice188ms/speed3frames are disclosed native reconstructions.",
+    "Pet logout follows the existing zero offline-grace/reference policy; ordinary map following and skillbook saving verified separately.",
+    "Current public sources additionally contain a separately staged Talent integration; the running binary is identified by SHA, not HEAD alone."
+  ]
+}

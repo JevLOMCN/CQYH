@@ -1,0 +1,40 @@
+{
+  "input_hashes": {
+    "spell_var.txt": "1684e495f75e4e5e6de53c94abdcf4c274ac4ae4306e1ce969d07723d6339af7"
+  },
+  "changes": [
+    {
+      "id": 3008,
+      "rune": 3,
+      "level": 0,
+      "X1": 2500,
+      "X2": 10000
+    },
+    {
+      "id": 3008,
+      "rune": 3,
+      "level": 1,
+      "X1": 2500,
+      "X2": 10000
+    },
+    {
+      "id": 3008,
+      "rune": 3,
+      "level": 2,
+      "X1": 2500,
+      "X2": 10000
+    },
+    {
+      "id": 3008,
+      "rune": 3,
+      "level": 3,
+      "X1": 2500,
+      "X2": 10000
+    }
+  ],
+  "client_spell_sha256": "372e7b6e70eb8ad3ac94a9f9ec7d39bdaa52d690f4cd9b50d326643cab5a565c",
+  "actual_ws_description": "召唤出的神兽有(25%/25%/25%/25%)概率最大HP和攻击力提升，灵兽攻击时有几率迸发火环攻击周围敌人。[隐藏属性：装备龙纹剑后，概率变为(100%/100%/100%/100%)]",
+  "basis": "Current WS explicitly25% all four ranks,100% when Dragon Sword equipped. Authored native1645 chooses X2 with ExFlag19 else X1, Char39 uses RATE_MAX10000; current native X1/X2 were entirely unset, hence zero chance. Restore only these inputs, preserve authored graph, MP, materials, cooldown, timing, templates and other rune rows. No RNG override; C# unconditional Spirit summon is not copied.",
+  "gui_verified": false,
+  "ws_verified": false
+}

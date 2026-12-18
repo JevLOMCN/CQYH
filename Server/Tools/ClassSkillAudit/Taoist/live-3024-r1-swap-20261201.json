@@ -1,0 +1,22 @@
+{
+  "success": false,
+  "skill": 3024,
+  "rune": 1,
+  "owned_roles_only": true,
+  "gui_verified": false,
+  "spirit_form_gui_pending": true,
+  "role": 1638,
+  "normal_book_learning": {
+    "book": 33017,
+    "skill": 3024,
+    "before": 1,
+    "after": 0,
+    "acknowledged_level": 0
+  },
+  "error": "['Game returned error 1306']",
+  "traceback": "Traceback (most recent call last):\n  File \"D:\\1.05\\1.05CQYH\\CQYH\\Server\\Tools\\ClassSkillAudit\\Taoist\\probe_moon_swap.py\", line 70, in main\n    assert c.errors[err:] == [], c.errors[err:]\n           ^^^^^^^^^^^^^^^^^^^^\nAssertionError: ['Game returned error 1306']\n",
+  "errors": [
+    "Game returned error 9473",
+    "Game returned error 1306"
+  ]
+}

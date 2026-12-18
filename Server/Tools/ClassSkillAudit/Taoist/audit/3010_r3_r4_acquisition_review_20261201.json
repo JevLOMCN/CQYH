@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-01",
+  "skill": 3010,
+  "runes": [3, 4],
+  "conclusion": {
+    "is_real_acquirable_implemented_branch": false,
+    "should_open_or_implement": false,
+    "reasons": [
+      "spell.txt RuneSlot 3/4 have OnPrepare/OnCast/OnExCast all 0",
+      "empty_variants.json marks rune 3/4 review_only",
+      "base/r0-r2 retain handlers; do not open empty r3/r4 without authoritative effect data"
+    ]
+  },
+  "gui_verified": false
+}

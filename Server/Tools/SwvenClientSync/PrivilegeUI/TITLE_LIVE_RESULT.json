@@ -1,0 +1,109 @@
+{
+  "completed": true,
+  "gs_sha256": "1DFCCBCF8C0D8105BBB5CD6F11A687F61F71DB0C0CC21A502DB8772C70696A3E",
+  "own_new_role_only": true,
+  "gui_verified": false,
+  "role": 2244,
+  "first_use": {
+    "items": [
+      {
+        "template": 331,
+        "container": 1,
+        "slot": 0,
+        "dur": 1,
+        "guid_hex": "0000410067e91d6b",
+        "groups": []
+      },
+      {
+        "template": 331,
+        "container": 1,
+        "slot": 1,
+        "dur": 1,
+        "guid_hex": "0100410067e91d6b",
+        "groups": []
+      },
+      {
+        "template": 331,
+        "container": 1,
+        "slot": 2,
+        "dur": 1,
+        "guid_hex": "0200410067e91d6b",
+        "groups": []
+      },
+      {
+        "template": 331,
+        "container": 1,
+        "slot": 3,
+        "dur": 1,
+        "guid_hex": "0300410067e91d6b",
+        "groups": []
+      },
+      {
+        "template": 331,
+        "container": 1,
+        "slot": 4,
+        "dur": 1,
+        "guid_hex": "0400410067e91d6b",
+        "groups": []
+      },
+      {
+        "template": 99900199,
+        "container": 1,
+        "slot": 5,
+        "dur": 4000,
+        "guid_hex": "0500410067e91d6b",
+        "groups": [
+          {
+            "index": 0,
+            "mask": 0,
+            "wash": 0,
+            "runes": {}
+          }
+        ]
+      }
+    ],
+    "events": [
+      [
+        213,
+        "d5009360270000"
+      ]
+    ],
+    "messages": [],
+    "title": {
+      "messages": [],
+      "titles_minutes": [
+        10080
+      ],
+      "state": null,
+      "errors": []
+    },
+    "errors": []
+  },
+  "restored": {
+    "messages": [],
+    "titles_minutes": [
+      10079,
+      10079
+    ],
+    "state": null,
+    "errors": []
+  },
+  "repeat": {
+    "item_remains": false,
+    "title": {
+      "messages": [],
+      "titles_minutes": [
+        10080
+      ],
+      "state": null,
+      "errors": []
+    },
+    "errors": [],
+    "messages": []
+  },
+  "cleanup": {
+    "role": 2244,
+    "normal_save": true,
+    "account_index_removed": true
+  }
+}

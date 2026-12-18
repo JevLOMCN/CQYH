@@ -1,0 +1,14 @@
+{
+  "sourceSha": "8082AF6956F18AB5156E8BF917D6415270C4DCBF0F7E64F5E8A69D50B289D7A6",
+  "candidateSha": "ED626B5411FBDCFB53F4E24DB4D378536590D514B5AB8429D549AA521C7ED215",
+  "members": 359,
+  "changedEntries": [
+    "quest.txt"
+  ],
+  "quest": 2039,
+  "field": "StartNPCNew",
+  "oldNpc": 6796,
+  "newNpc": 6493,
+  "changedOffset": 1228458,
+  "liveFilesModified": false
+}

@@ -4,6 +4,7 @@
 #include "guild_config.h"
 #include "game_world.h"
 #include "message_handler.h"
+#include "ws_guild_donation_policy.h"
 
 CRoleGuildData::CRoleGuildData()
 {
@@ -126,6 +127,16 @@ GUILD_BUY_AURA_RECORD* CRoleGuildData::GetNextRecord()
     return &(*m_Cursor);
 Exit0:
     return NULL;
+}
+
+INT32 CRoleGuildData::GetFundDonationAllowance(INT32 nPosition) const
+{
+    if (nPosition <= GUILD_POSITION_NONE || nPosition >= GUILD_POSITION_TOTAL)
+        return 0;
+
+    const UINT32 day = (CGameWorld::GetInstance().GetGameTime() + get_time_zone()) / ONE_DAY_SECOND;
+    const INT32 donated = day == m_nDonateMoneyDayTime ? (std::max)(0, m_nDonateMoneyPerDay) : 0;
+    return cqyh::guild::DonationAllowance(g_GuildConfig.nMaxDonateMoneyPerDay[nPosition], donated);
 }
 
 INT32 CRoleGuildData::CalculateFundLimit(INT32 nPosition, INT32 nMoney)

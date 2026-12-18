@@ -1,3 +1,4 @@
+#include "ws_rune_scope_policy.h"
 #include "stdafx.h"
 #include "item_mgr.h"
 #include "server_config.h"
@@ -597,11 +598,35 @@ UINT16 CItemMgr::_GenerateRuneID(INT32 cls, INT32 level, INT32 runegroup)
 
     LOG_PROCESS_ERROR(cls >= 0 && cls <clsPlayerTotal);
 
+    if(WsRuneScope::IsCompleteGroup(runegroup)) {
+        std::vector<const RUNE_DATA*> legal;
+        UINT32 minimum=0;
+        for(const auto* row:m_vec_rune_data[cls]) {
+            if(!WsRuneScope::IsLegal(row->nRuneID,row->nClass,row->nSpellID,row->nRuneSlot))continue;
+            legal.push_back(row);
+            const UINT32 current=row->dwWeight[0][0];
+            if(current&&(!minimum||current<minimum))minimum=current;
+        }
+        if(legal.empty())return 0;
+        if(!minimum)return static_cast<UINT16>(legal[g_Random(static_cast<UINT32>(legal.size()))]->nRuneID);
+        UINT64 total=0;
+        for(const auto* row:legal)total+=WsRuneScope::FilledWeight(row->dwWeight[0][0],minimum);
+        if(!total||total>0xffffffffu)return 0;
+        UINT32 roll=g_Random(static_cast<UINT32>(total));
+        for(const auto* row:legal) {
+            const UINT32 current=WsRuneScope::FilledWeight(row->dwWeight[0][0],minimum);
+            if(roll<current)return static_cast<UINT16>(row->nRuneID);
+            roll-=current;
+        }
+        return 0;
+    }
+
+
     // Calculate total weight for the class
     for (std::vector<const RUNE_DATA*>::iterator it = m_vec_rune_data[cls].begin(); it != m_vec_rune_data[cls].end(); ++it)
     {
         const RUNE_DATA* data = *it;
-        if (level >= data->nLevel && runegroup >= data->nGroup)
+        if (runegroup >= data->nGroup)
         {
             temp_vec_rune_data.push_back(data);
             //weight += data->dwWeight;
@@ -609,6 +634,14 @@ UINT16 CItemMgr::_GenerateRuneID(INT32 cls, INT32 level, INT32 runegroup)
         }
     }
     LOG_PROCESS_ERROR(!temp_vec_rune_data.empty());
+
+    // The four backported class pools originate from the client table: every
+    // server-only drop weight is zero. For these stone-refinement pools
+    // use an explicit equal-choice fallback over the already legal group
+    // candidates. Do not change drop weights or weighted pools of other classes.
+    if (weight == 0 && (cls == clsRogue || cls == clsArcher || cls == clsSpear || cls == clsSorcerer))
+        return (UINT16)temp_vec_rune_data[g_Random((UINT32)temp_vec_rune_data.size())]->nRuneID;
+    LOG_PROCESS_ERROR(weight > 0);
 
     // Choose a random weight
     random_number = g_Random(weight);

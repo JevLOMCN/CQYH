@@ -1,0 +1,137 @@
+{
+  "source_sha256": "b2b80fe7e9e70cc04f330c9e495a294eac1fa406c6f61145f7c419338042c12c",
+  "stream_bytes": 695822,
+  "total_frames": 24166,
+  "resync_bytes": 0,
+  "drops": {
+    "152": {
+      "count": 17,
+      "lengths": {
+        "42": 15,
+        "38": 2
+      },
+      "first_offsets": [
+        116628,
+        120478,
+        120520,
+        128386,
+        128428,
+        128470,
+        128512,
+        128554
+      ]
+    },
+    "153": {
+      "count": 12,
+      "lengths": {
+        "75": 1,
+        "141": 2,
+        "31": 7,
+        "53": 2
+      },
+      "first_offsets": [
+        106774,
+        107261,
+        107835,
+        191399,
+        199937,
+        221010,
+        334910,
+        411051
+      ],
+      "tail_dword_counts": {
+        "0": 26
+      },
+      "public_drop_samples": [
+        {
+          "drop_id": "0x5000451d",
+          "xyz": [
+            30224,
+            16752,
+            1132
+          ],
+          "template": 301,
+          "count": 2,
+          "tail_dword": 0
+        },
+        {
+          "drop_id": "0x5000451b",
+          "xyz": [
+            30224,
+            16784,
+            1132
+          ],
+          "template": 301,
+          "count": 1,
+          "tail_dword": 0
+        },
+        {
+          "drop_id": "0x50004514",
+          "xyz": [
+            30224,
+            16816,
+            1132
+          ],
+          "template": 99920001,
+          "count": 1,
+          "tail_dword": 0
+        },
+        {
+          "drop_id": "0x500045c2",
+          "xyz": [
+            29712,
+            16464,
+            1128
+          ],
+          "template": 0,
+          "count": 88,
+          "tail_dword": 0
+        },
+        {
+          "drop_id": "0x500045bf",
+          "xyz": [
+            29968,
+            16656,
+            1132
+          ],
+          "template": 0,
+          "count": 107,
+          "tail_dword": 0
+        },
+        {
+          "drop_id": "0x5000451f",
+          "xyz": [
+            30160,
+            16816,
+            1132
+          ],
+          "template": 321,
+          "count": 2,
+          "tail_dword": 0
+        },
+        {
+          "drop_id": "0x5000451e",
+          "xyz": [
+            30160,
+            16752,
+            1132
+          ],
+          "template": 321,
+          "count": 2,
+          "tail_dword": 0
+        },
+        {
+          "drop_id": "0x5000451c",
+          "xyz": [
+            30160,
+            16784,
+            1132
+          ],
+          "template": 301,
+          "count": 1,
+          "tail_dword": 0
+        }
+      ]
+    }
+  }
+}

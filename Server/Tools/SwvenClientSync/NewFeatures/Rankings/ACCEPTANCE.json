@@ -1,0 +1,20 @@
+{
+  "ms_production_compile_exit_code": 0,
+  "helper_checks": 867,
+  "production_query_include_checks": 386,
+  "gate_codec_checks": 859,
+  "gui_verified": false,
+  "live_ws_verified": false,
+  "remote_touched": false,
+  "shared_build_touched": false,
+  "files": {
+    "D:\\1.05\\1.05CQYH\\CQYH\\Server\\Common\\define\\ws_rank_policy.h": "45FFA51F7A0A3606974EBA263D7E6ACE2602D1AA97F4B9D8A0F2A7EF17F847D9",
+    "D:\\1.05\\1.05CQYH\\CQYH\\Server\\NewServer\\src\\gateserver\\ws_rank_protocol.h": "284FC1D7ACDFF3B1DB9368A9627D9DA15208059DF3D8145BE4C35DF3DC8AF689",
+    "D:\\1.05\\1.05CQYH\\CQYH\\Server\\NewServer\\src\\manageserver\\ranklist\\ws_current_rank_query.inc": "608AF22854DBB5F594FD4218ECED40A4AE2CD84D4EDB6F0005787FF3F3F60AB0",
+    "D:\\1.05\\1.05CQYH\\CQYH\\Server\\NewServer\\src\\manageserver\\message_handler_client.cpp": "F649B967108EBD5B1B24D3FAD3AA02518BF8B37FEB4F6CD23F4CBC5A6DEE1D46",
+    "D:\\1.05\\1.05CQYH\\CQYH\\Server\\Tools\\SwvenClientSync\\NewFeatures\\Rankings\\SwvenRankingCodec.cs": "C1CEBCD03DC16519D9065366A2D992223BD13F2E2B2852C3B9008458BD05A40F"
+  },
+  "private_obj": "D:\\1.05\\compat-audit-20261211\\new-features\\rankings\\message_handler_client.obj",
+  "private_obj_sha256": "F822ACD39F2BEF212A465C22A3697E637E79752B057258A68928ADC146698FF7",
+  "warning": "Recompile MS if any other function of message_handler_client.cpp changes after this snapshot."
+}

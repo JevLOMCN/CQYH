@@ -1,0 +1,49 @@
+{
+  "success": true,
+  "gui_verified": false,
+  "owned_roles_only": true,
+  "rng_override": false,
+  "mode": "3108",
+  "owner": 1583,
+  "book45": {
+    "rune": 0,
+    "level": 3
+  },
+  "positive": [
+    {
+      "phase": "strengthen3108",
+      "owner": 1583,
+      "actor": 268511193,
+      "target": 268511194,
+      "spell": 6048,
+      "serial": 4,
+      "cast": 1,
+      "effect": 5,
+      "before": 43,
+      "after": 47,
+      "chance": -1,
+      "roll": -1
+    }
+  ],
+  "saved_book": {
+    "rune": 0,
+    "level": 3
+  },
+  "final_errors": [],
+  "native_traces": [
+    {
+      "phase": "strengthen3108",
+      "owner": 1583,
+      "actor": 268511193,
+      "target": 268511194,
+      "spell": 6048,
+      "serial": 4,
+      "cast": 1,
+      "effect": 5,
+      "before": 43,
+      "after": 47,
+      "chance": -1,
+      "roll": -1
+    }
+  ]
+}

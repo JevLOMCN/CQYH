@@ -1,6 +1,19 @@
 #include "stdafx.h"
+#include "ws_daygate.h"
+#include "ws_wushuang_materials.h"
+#include "ws_island_faction.h"
+#include "ws_dragon_effects.h"
+#include "excellent_effects.h"
+#include "ws_chapter_mechanics.h"
 #include <memory>
 #include "npc.h"
+#include "sorcerer_summon.h"
+#include "rogue_guard.h"
+#include "ws_elite_runtime.h"
+#include "ws_chapter_npc.h"
+#include "ws_team_pve.h"
+#include "ws_rift_service.h"
+#include "taoist_skills.h"
 
 #include "utf8.h"
 #include <tchar.h>  // Add this header
@@ -29,6 +42,7 @@
 #include "pet_data.h"
 #include "attr_conversion_data.h"
 #include "ai_data.h"
+#include "ws_monster_cut.h"
 
 #define MAX_FIND_TIMER	(2 * REGION_WIDTH / GRID_WIDTH)
 
@@ -215,6 +229,15 @@ Exit0:
 
 BOOL CNpc::UnInit(void)
 {
+#ifndef _ROBOT
+    cqyh::chapter_mechanics::Finished(this);
+#endif
+#ifndef _ROBOT
+    cqyh::elite_panel::OnRemoved(this);
+    cqyh::chapter_npc::NodeRemoved(this);
+#endif
+    cqyh::sorcerer_summon::Forget(this);
+    cqyh::rogue_guard::Forget(this);
     INT32 nRetCode = 0;
 
     if (m_dwHostID > 0)
@@ -264,6 +287,14 @@ BOOL CNpc::MainLoop(void)
 
     nRetCode = CSceneObject::CheckLoop();
     PROCESS_SUCCESS(!nRetCode);
+
+    if (!cqyh::sorcerer_summon::Tick(this)) return TRUE;
+    if (!cqyh::rogue_guard::Tick(this)) return TRUE;
+    if (!cqyh::taoist::TickMoon(this)) return TRUE;
+#ifndef _ROBOT
+    cqyh::chapter_mechanics::Tick(this);
+    cqyh::island_faction::BearTick(this);
+#endif
 
     nRetCode = CCharacter::MainLoop();
     LOG_PROCESS_ERROR(nRetCode);
@@ -440,6 +471,7 @@ BOOL CNpc::_DistributeRegionBonus(CRole* poRole, CTeamInGS* poTeam, CRole* poKil
         // add exp
         if (llBaseExp > 0)
         {
+            if(cqyh::daygate::Active(poRole,GetScene()))llBaseExp*=2;
             Item* exp_bottle = poRole->GetItemBag()->GetItem(CONSLOT_DEPOSIT, DEPOSIT_EXP_SLOT);
             INT64 exp_bottle_exp = 0;
             if (exp_bottle && exp_bottle->m_iteminfo.m_nCurDur < exp_bottle->m_iteminfo.m_nMaxDur)
@@ -571,8 +603,14 @@ BOOL CNpc::Die(INT32 nParam)
     nRetCode = CCharacter::Die(nParam);
     LOG_PROCESS_ERROR(nRetCode);
 
+    cqyh::excellent::NpcDied(this,nParam);
     // Monster state
     m_nNpcState = npcCorpse;
+#ifndef _ROBOT
+    cqyh::elite_panel::OnDied(this);
+    cqyh::chapter_npc::NodeDied(this);
+    cqyh::chapter_mechanics::Finished(this);
+#endif
 
     // Monster time
     m_nNpcTimer = CGameWorld::GetInstance().GetGameFrame() + m_pNpcData->nCorpseTime;
@@ -607,6 +645,10 @@ BOOL CNpc::Die(INT32 nParam)
             poKiller = (CRole*)poDirectKiller;
     }
 
+#ifndef _ROBOT
+    if(m_bGenerateDrop)cqyh::monster_cut::Award(this);
+    cqyh::island_faction::Killed(m_bGenerateDrop ? poKiller : nullptr,this);
+#endif
     // Add experience and reputation, complete quests, and update map variables (e.g. spawn a boss after X kills)
     if (poKiller && m_bGenerateDrop)
     {
@@ -703,17 +745,25 @@ BOOL CNpc::Die(INT32 nParam)
         (m_pSpawnPoint == NULL || m_pSpawnPoint->bCanDropItem))
     {
         const NPC_DROP_DATA* npc_drop_data = CDataManager<NPC_DROP_DATA>::GetInstance().GetData(m_pNpcData->nTemplateID);
-        if (npc_drop_data)
+        std::vector<DROP_CHANCE_DATA> wsChances;
+        if(npc_drop_data)wsChances.assign(npc_drop_data->DropChanceData,npc_drop_data->DropChanceData+npc_drop_data->nChanceCount);
+        DROP_CHANCE_DATA wsExtra{};
+        if(cqyh::wushuang_materials::ExtraChance(this,poKiller,nParam,wsExtra)&&wsChances.size()<MAX_NPC_DROP_CHANCE)wsChances.push_back(wsExtra);
+        if (!wsChances.empty())
         {
             BOOL big_drop = CDropManager::GetInstance().IsBigDrop(m_pNpcData->nTemplateID);
             nRetCode = CDropGenerator::GetInstance().GenerateDrops(m_poScene->GetServerGroup(),
-                npc_drop_data->DropChanceData, npc_drop_data->nChanceCount,
+                wsChances.data(), static_cast<INT32>(wsChances.size()),
                 m_poScene, m_llX, m_llY, m_llZ,
                 poKiller ? poKiller->GetObjID() : 0,
                 GetObjID(), GetLevel(), GetQuality() >= nqElite, big_drop);
             LOG_PROCESS_ERROR(nRetCode);
         }
     }
+
+    cqyh::chapter_npc::ForestBossDied(this, poKiller);
+    cqyh::team_pve::NpcDied(this, poKiller, nParam);
+    cqyh::rift::NpcDied(this, poKiller, nParam);
 
     // Check the monster’s final target ID (purpose currently unknown)
     if (m_poScene->CheckTargetID(m_pNpcData->nTemplateID))
@@ -827,6 +877,9 @@ BOOL CNpc::_NpcLoop(void)
 
                 nRetCode = m_poScene->AddNpcToRespawnList(this);
                 LOG_PROCESS_ERROR(nRetCode);
+#ifndef _ROBOT
+                cqyh::elite_panel::OnRespawnScheduled(this, m_nNpcTimer);
+#endif
             }
             else
             {
@@ -847,6 +900,9 @@ BOOL CNpc::_NpcLoop(void)
             else
             {
                 m_nNpcTimer = CGameWorld::GetInstance().GetGameFrame() + 5 * 60 * GAME_FPS;
+#ifndef _ROBOT
+                cqyh::elite_panel::OnRespawnScheduled(this, m_nNpcTimer);
+#endif
             }
         }
         break;
@@ -1070,6 +1126,7 @@ BOOL CNpc::TransformToPet(INT32 nPetType, INT32 nCurLevel, INT32 nSpellLevel, IN
     nRetCode = SetPetLevel(nCurLevel, FALSE);
     LOG_CHECK_ERROR(nRetCode);
 
+    if(pcPetData->nBornType==petBornByMage)dwAliveFrm=CONVERT_TIME(cqyh::dragon::CharmDuration(poHost,int((std::min)(INT64(2147483647),INT64(dwAliveFrm)*1000/GAME_FPS))));
     m_dwPetAliveFrm = dwAliveFrm + CGameWorld::GetInstance().GetGameFrame();
     m_nPetExp = nPetExp;
     m_bGenerateDrop = FALSE;
@@ -1105,6 +1162,7 @@ BOOL CNpc::TransformToPet(INT32 nPetType, INT32 nCurLevel, INT32 nSpellLevel, IN
     //	m_poAIProcessor->SetVariable(PET_AI_MAGE_PREFER_DISTANCE, CONVERT_LENGTH(pAIData->nPreferDistance));
     SetHome(m_poScene->GetSceneTempID(), GetX(), GetY(), GetZ());
     SetNewAiID(pcPetData->nAIID);
+    cqyh::dragon::Summoned(poHost,this,0);
 
     //	GetAIProcessor()->CallInitBT();
     //

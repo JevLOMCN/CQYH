@@ -1,0 +1,206 @@
+{
+  "runtime": "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime",
+  "files": [
+    {
+      "relative": "bin\\commonconfig\\setting\\npc.txt",
+      "candidate": "D:\\1.05\\compat-audit-20261211\\new-features\\deployment-payload\\bin\\commonconfig\\setting\\npc.txt",
+      "target": "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime\\bin\\commonconfig\\setting\\npc.txt",
+      "before_sha256": "FA3248FDB12905DD3F9AF2385DB5348E484507309DC228B5BCBAE4FA6E38F3BB",
+      "sha256": "D74E3CAFAF57AA93C1276DFE621CB0BECAC0826B93DB1922D1AC0BD3A45ACB24"
+    },
+    {
+      "relative": "bin\\commonconfig\\setting\\new_ai.txt",
+      "candidate": "D:\\1.05\\compat-audit-20261211\\new-features\\deployment-payload\\bin\\commonconfig\\setting\\new_ai.txt",
+      "target": "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime\\bin\\commonconfig\\setting\\new_ai.txt",
+      "before_sha256": "06F7460A1C8B25A94B3C5D3341833D6CB3728B5BA6DCF18463A998713E5436BD",
+      "sha256": "E988345F772842F398D763C60C7B75C02BD67CCC056FF720C8FCDE31B4DD5044"
+    },
+    {
+      "relative": "bin\\commonconfig\\scene\\MirAct05_1\\MirAct05_1.scn",
+      "candidate": "D:\\1.05\\compat-audit-20261211\\new-features\\deployment-payload\\bin\\commonconfig\\scene\\MirAct05_1\\MirAct05_1.scn",
+      "target": "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime\\bin\\commonconfig\\scene\\MirAct05_1\\MirAct05_1.scn",
+      "before_sha256": "272FB9079A3248269CF9C8EEB2945521D17488B618551AC5269C0D5AA127469D",
+      "sha256": "D2E61E63232BDE5C4B1E758E26D4CAD0451DAFA06ECFD1A13DE7C40FAE9A06D1"
+    },
+    {
+      "relative": "bin\\commonconfig\\scene\\MirAct05_2\\MirAct05_2.scn",
+      "candidate": "D:\\1.05\\compat-audit-20261211\\new-features\\deployment-payload\\bin\\commonconfig\\scene\\MirAct05_2\\MirAct05_2.scn",
+      "target": "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime\\bin\\commonconfig\\scene\\MirAct05_2\\MirAct05_2.scn",
+      "before_sha256": "EDC12C13BFA74A2BF7386396A0324ECEFC2DE3F00A359C3077656F95CC0274F0",
+      "sha256": "42E2545902007479DCAA31EB2F4B1E0DD2EAA41A7D64609BA372FE5B55415CE0"
+    },
+    {
+      "relative": "bin\\commonconfig\\scene\\MirAct05_3\\MirAct05_3.scn",
+      "candidate": "D:\\1.05\\compat-audit-20261211\\new-features\\deployment-payload\\bin\\commonconfig\\scene\\MirAct05_3\\MirAct05_3.scn",
+      "target": "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime\\bin\\commonconfig\\scene\\MirAct05_3\\MirAct05_3.scn",
+      "before_sha256": "CD3433F353AC982B6288FDE94C1467847C4679BDA91B3A77F349072C9A16EB59",
+      "sha256": "26213F658C68104C829B14DA2DD158EEBB92063AE5A8E6E8A352E58DD83ED313"
+    },
+    {
+      "relative": "bin\\commonconfig\\scene\\MirAct05_4\\MirAct05_4.scn",
+      "candidate": "D:\\1.05\\compat-audit-20261211\\new-features\\deployment-payload\\bin\\commonconfig\\scene\\MirAct05_4\\MirAct05_4.scn",
+      "target": "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime\\bin\\commonconfig\\scene\\MirAct05_4\\MirAct05_4.scn",
+      "before_sha256": "058F270CFE973C8768C55F6524476AC47E492A3675ADCBE8826390AC5A027EF0",
+      "sha256": "F4AB7318967EA1D0F04FC26EF532B512574A7C437D8FCF566B2DB0F0B86B4F00"
+    },
+    {
+      "relative": "bin\\commonconfig\\scene\\MirCt01\\MirCt01.scn",
+      "candidate": "D:\\1.05\\compat-audit-20261211\\new-features\\deployment-payload\\bin\\commonconfig\\scene\\MirCt01\\MirCt01.scn",
+      "target": "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime\\bin\\commonconfig\\scene\\MirCt01\\MirCt01.scn",
+      "before_sha256": "D1E751944B64797DB238EFA4734287CDBA8909D385EBECEFFC33FF4DAA80D62E",
+      "sha256": "76AAE5801BA8E15CEE15ED8632AB943EB4A72F38CEC69EC2081EB50B0F3EA28B"
+    },
+    {
+      "relative": "bin\\commonconfig\\scene\\MirDg11_7\\MirDg11_7.scn",
+      "candidate": "D:\\1.05\\compat-audit-20261211\\new-features\\deployment-payload\\bin\\commonconfig\\scene\\MirDg11_7\\MirDg11_7.scn",
+      "target": "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime\\bin\\commonconfig\\scene\\MirDg11_7\\MirDg11_7.scn",
+      "before_sha256": "525B6CFB0CD66F701461FDCD42ED46B6AAA2821943B9F5DEA35F4EC1D719FCAD",
+      "sha256": "71AF40D5FE6D9FFEFCAD086817952B414C30F89EC1E9DAEF38595AC3DA35343B"
+    },
+    {
+      "relative": "bin\\commonconfig\\scene\\MirDg11_9\\MirDg11_9.scn",
+      "candidate": "D:\\1.05\\compat-audit-20261211\\new-features\\deployment-payload\\bin\\commonconfig\\scene\\MirDg11_9\\MirDg11_9.scn",
+      "target": "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime\\bin\\commonconfig\\scene\\MirDg11_9\\MirDg11_9.scn",
+      "before_sha256": "68F2C61902EA4297B36E626C8883555EA3DB422CDF74AF1D36252F82AC954BC0",
+      "sha256": "8D322E888120CD37502DCA9999BBD9FC36E30C5F62752BFAF6EF814A955EE7BD"
+    },
+    {
+      "relative": "bin\\commonconfig\\scene\\MirDg12_13\\MirDg12_13.scn",
+      "candidate": "D:\\1.05\\compat-audit-20261211\\new-features\\deployment-payload\\bin\\commonconfig\\scene\\MirDg12_13\\MirDg12_13.scn",
+      "target": "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime\\bin\\commonconfig\\scene\\MirDg12_13\\MirDg12_13.scn",
+      "before_sha256": "17C09A66FF981D5C2458B86B8973F658DFFEF5DA76132C42D3C00D013C26C5E0",
+      "sha256": "7F80AB2CEBB486C135103B1F92D5013AB728451DEE123E56D7B03013E264E905"
+    },
+    {
+      "relative": "bin\\commonconfig\\scene\\MirDg19\\MirDg19.scn",
+      "candidate": "D:\\1.05\\compat-audit-20261211\\new-features\\deployment-payload\\bin\\commonconfig\\scene\\MirDg19\\MirDg19.scn",
+      "target": "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime\\bin\\commonconfig\\scene\\MirDg19\\MirDg19.scn",
+      "before_sha256": "3FD88CCC9F7CF339E5EDF931C32F42D6C3C41E1ED1D8DAC8EC050BEE843EB6EA",
+      "sha256": "0348B939B97153F5A862C6477159E213DA548BD3156C125EE1D985AF22CDF2EC"
+    },
+    {
+      "relative": "bin\\commonconfig\\scene\\MirPb01\\MirPb01.scn",
+      "candidate": "D:\\1.05\\compat-audit-20261211\\new-features\\deployment-payload\\bin\\commonconfig\\scene\\MirPb01\\MirPb01.scn",
+      "target": "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime\\bin\\commonconfig\\scene\\MirPb01\\MirPb01.scn",
+      "before_sha256": "8D94454089D90DAF12B53DA476B19E0ED9563107E99F7583A824A6A00CF3BF41",
+      "sha256": "7F702A93FCDE14530987B8FA8560FA9CFCE257E5B03A49A337147DE6CEB9DC56"
+    },
+    {
+      "relative": "bin\\commonconfig\\scene\\MirPb04\\MirPb04.scn",
+      "candidate": "D:\\1.05\\compat-audit-20261211\\new-features\\deployment-payload\\bin\\commonconfig\\scene\\MirPb04\\MirPb04.scn",
+      "target": "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime\\bin\\commonconfig\\scene\\MirPb04\\MirPb04.scn",
+      "before_sha256": "18873A322FE6F7497CE12C925F90BD2FA05E08C6F1BB2CB841057EB77F2D8FC9",
+      "sha256": "FFED7083CBE458BCE4212DE72A63A3CA136714922A440ED6FB8F38ED3D86477E"
+    },
+    {
+      "relative": "bin\\commonconfig\\scene\\MirPb05\\MirPb05.scn",
+      "candidate": "D:\\1.05\\compat-audit-20261211\\new-features\\deployment-payload\\bin\\commonconfig\\scene\\MirPb05\\MirPb05.scn",
+      "target": "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime\\bin\\commonconfig\\scene\\MirPb05\\MirPb05.scn",
+      "before_sha256": "84019B8622A87E9789A7736A3BC068EF904C02B426703117DC50A8CF1E366FD2",
+      "sha256": "3C84F02C9E4FC8EBD4F1F577EBED361508F0159E11C6D8745C59B772A43911FE"
+    },
+    {
+      "relative": "bin\\commonconfig\\scene\\Mir_Pb02\\Mir_Pb02.scn",
+      "candidate": "D:\\1.05\\compat-audit-20261211\\new-features\\deployment-payload\\bin\\commonconfig\\scene\\Mir_Pb02\\Mir_Pb02.scn",
+      "target": "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime\\bin\\commonconfig\\scene\\Mir_Pb02\\Mir_Pb02.scn",
+      "before_sha256": "1B7F07E4BF3FEC85C301DBFEF32C60D17206D2CB01783E50D81593BD82A10F91",
+      "sha256": "7A760668AC748BB413EBB35CA2845FF600C89801FD4DFDA5B6C179B7DFB8F766"
+    },
+    {
+      "relative": "bin\\commonconfig\\setting\\modifier_tree.mdf",
+      "candidate": "D:\\1.05\\compat-audit-20261211\\new-features\\deployment-payload\\bin\\commonconfig\\setting\\modifier_tree.mdf",
+      "target": "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime\\bin\\commonconfig\\setting\\modifier_tree.mdf",
+      "before_sha256": "ABFC853573EF6F6C1D9F57BC97B3FC75838AF7BDD8FD7CF38A1700366F7ED87B",
+      "sha256": "153BDD71689406A55BC844EBEEFBA690E59705D90051CF50563500859DEF7035"
+    },
+    {
+      "relative": "bin\\commonconfig\\setting\\aura.txt",
+      "candidate": "D:\\1.05\\compat-audit-20261211\\new-features\\deployment-payload\\bin\\commonconfig\\setting\\aura.txt",
+      "target": "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime\\bin\\commonconfig\\setting\\aura.txt",
+      "before_sha256": "46881BBD881FCC891D3D50EC65A1E62C303F907F1079C2A4A45CEBD3DB9C3577",
+      "sha256": "86C2DEB4496457FFD656A06DF8C24F59C5073707DDEE934783CF439E61E5A912"
+    },
+    {
+      "relative": "bin\\commonconfig\\setting\\spell.txt",
+      "candidate": "D:\\1.05\\compat-audit-20261211\\new-features\\deployment-payload\\bin\\commonconfig\\setting\\spell.txt",
+      "target": "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime\\bin\\commonconfig\\setting\\spell.txt",
+      "before_sha256": "C417F2B7E36EFE09310AB41A1F9D8B9EFD7B2C717B061D41C9D1B382E344D443",
+      "sha256": "BC9241BC8B0E2FA214709C55708A48CD9CCD67303BA498EDC83147906261DBA3"
+    },
+    {
+      "relative": "bin\\commonconfig\\setting\\spell_var.txt",
+      "candidate": "D:\\1.05\\compat-audit-20261211\\new-features\\deployment-payload\\bin\\commonconfig\\setting\\spell_var.txt",
+      "target": "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime\\bin\\commonconfig\\setting\\spell_var.txt",
+      "before_sha256": "B7912E09D14F65DC9191318A9974ECF3F231BDFD7170A86CE1CB3F28AB6228FC",
+      "sha256": "55CC8199DCB8F9B6692938287F24DB393D292FC42C39FB0322D9F49D3DB724F6"
+    },
+    {
+      "relative": "bin\\commonconfig\\setting\\spell_progress.txt",
+      "candidate": "D:\\1.05\\compat-audit-20261211\\new-features\\deployment-payload\\bin\\commonconfig\\setting\\spell_progress.txt",
+      "target": "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime\\bin\\commonconfig\\setting\\spell_progress.txt",
+      "before_sha256": "45BD0B24D40F52A30641D1C2DA05E64F3D41FB13C984DCABB219CECF4EB5D746",
+      "sha256": "B9768AFC1425E06B4A170A1A2A81D43F3BFA300F81966443B3A0B72E51037FA7"
+    },
+    {
+      "relative": "bin\\commonconfig\\setting\\wing_skill_defaults.txt",
+      "candidate": "D:\\1.05\\compat-audit-20261211\\new-features\\deployment-payload\\bin\\commonconfig\\setting\\wing_skill_defaults.txt",
+      "target": "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime\\bin\\commonconfig\\setting\\wing_skill_defaults.txt",
+      "before_sha256": null,
+      "sha256": "E3E5A83A8AA67339D9BCD95264C27E312BE8BD77DC73C4B4932CB92497A3BAAB"
+    },
+    {
+      "relative": "bin\\gameserver\\gameserver64.exe",
+      "candidate": "D:\\1.05\\compat-audit-20261211\\new-features\\deployment-payload\\bin\\gameserver\\gameserver64.exe",
+      "target": "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime\\bin\\gameserver\\gameserver64.exe",
+      "before_sha256": "B90D247F10C28A22812FCAF587A58F9B95CC2434A32CC77482847CEAA6735109",
+      "sha256": "79CFE44C18E04F55E56C43C4C3DFF4B02FCADE4FA24EAE69991A0C6FED3A40A2"
+    },
+    {
+      "relative": "bin\\gateserver\\gateserver64.exe",
+      "candidate": "D:\\1.05\\compat-audit-20261212\\interactions-v31\\gate\\gateserver64.exe",
+      "target": "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime\\bin\\gateserver\\gateserver64.exe",
+      "before_sha256": "A14F612F7DEC4D2E2AABF6A80D37FCC8374ED33B1D169B500EF4051854AF354E",
+      "sha256": "414EB3F662F067374A682CBB66ED834D2FC874C459C4F4C07B3B58F01CDB9CB5"
+    },
+    {
+      "relative": "bin\\manageserver\\manageserver64.exe",
+      "candidate": "D:\\1.05\\compat-audit-20261212\\interactions-v31\\manage\\manageserver64.exe",
+      "target": "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime\\bin\\manageserver\\manageserver64.exe",
+      "before_sha256": "D260B01F9BB269B35FCDF7AEC09BD2FBC8DC13E5FCC6A7F4F6F6107C2753CFBF",
+      "sha256": "7811C23235176D7E4720C7E81C1D87B0236FBBFA8777F2E9C2BCBFE1D514D7E5"
+    },
+    {
+      "relative": "client\\JinlinLauncher.exe",
+      "candidate": "D:\\1.05\\releases\\Swven-SingleLauncher-20261212-v31-interactions\\JinlinLauncher.exe",
+      "target": "C:\\CQYH\\swvenClassis\\JinlinLauncher.exe",
+      "before_sha256": "8828352CFAC99BC7A0C0FD0F831E9942D882B08AC6DCB219081B0587A7727B48",
+      "sha256": "C0A051D19A3A49AD33C2C806055E3D3FE4F69B6B8814E7DC96BE931BE6658C22"
+    }
+  ],
+  "remote_touched": false,
+  "gui_verified": false,
+  "npc_points_added": 31,
+  "npc_maps_changed": 13,
+  "default_values_authorized": true,
+  "normal_save_required": true,
+  "initial_mdf_failed": "A6001BB35AF578F6A79013C97B14A089361242DB3426B05C3DAEB94596E19C90",
+  "corrected_mdf": "153BDD71689406A55BC844EBEEFBA690E59705D90051CF50563500859DEF7035",
+  "version": "v31-interactions",
+  "ready": true,
+  "deployment": "D:\\1.05\\compat-audit-20261212\\interactions-v31\\deployment.json",
+  "status": "D:\\1.05\\compat-audit-20261212\\interactions-v31\\status.json",
+  "local_time": "2026-12-12 00:30:02",
+  "gate_checks": 1379,
+  "managed_checks": 2451,
+  "checks": {
+    "consign_envelope": 135,
+    "consign_ms": 31,
+    "merged_tcp": 64,
+    "gather": 75,
+    "consign_native": 115,
+    "friend_native": 41,
+    "chat_managed": 140,
+    "gate": 1379
+  },
+  "notes": "Email547 framing,574..579 mail replies, all supported chat routes/real friend level, gathering117/71, authoritative own-consign UI; GS/config unchanged. Cross-group/Army/Sworn not implemented."
+}

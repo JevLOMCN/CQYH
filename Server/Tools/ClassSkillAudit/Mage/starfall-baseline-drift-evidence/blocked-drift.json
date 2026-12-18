@@ -1,0 +1,90 @@
+{
+  "deploy_blocked": true,
+  "reason": "Runtime archer handlers changed after mage candidate generation; guard correctly rejected old table",
+  "differences": [
+    {
+      "id": "2041",
+      "rune": "0",
+      "diff": [
+        [
+          "SpellCommonAttribute.ExCastTime1",
+          "0",
+          "438"
+        ],
+        [
+          "SpellCommonAttribute.OnExCast1",
+          "0",
+          "101"
+        ],
+        [
+          "SpellCommonAttribute.OnCast",
+          "101",
+          "0"
+        ]
+      ]
+    },
+    {
+      "id": "2041",
+      "rune": "1",
+      "diff": [
+        [
+          "SpellCommonAttribute.ExCastTime1",
+          "0",
+          "438"
+        ],
+        [
+          "SpellCommonAttribute.OnExCast1",
+          "0",
+          "101"
+        ],
+        [
+          "SpellCommonAttribute.OnCast",
+          "101",
+          "0"
+        ]
+      ]
+    },
+    {
+      "id": "2041",
+      "rune": "2",
+      "diff": [
+        [
+          "SpellCommonAttribute.ExCastTime1",
+          "0",
+          "438"
+        ],
+        [
+          "SpellCommonAttribute.OnExCast1",
+          "0",
+          "101"
+        ],
+        [
+          "SpellCommonAttribute.OnCast",
+          "101",
+          "0"
+        ]
+      ]
+    },
+    {
+      "id": "2059",
+      "rune": "0",
+      "diff": [
+        [
+          "SpellCommonAttribute.ExCastTime1",
+          "0",
+          "438"
+        ],
+        [
+          "SpellCommonAttribute.OnExCast1",
+          "0",
+          "101"
+        ],
+        [
+          "SpellCommonAttribute.OnCast",
+          "101",
+          "0"
+        ]
+      ]
+    }
+  ]
+}

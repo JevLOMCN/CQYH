@@ -1,0 +1,75 @@
+{
+  "success": true,
+  "gui_verified": false,
+  "gifts": [
+    1502103,
+    1502104,
+    1502105,
+    1502106,
+    1502107
+  ],
+  "prices": [
+    38,
+    98,
+    198,
+    348,
+    598
+  ],
+  "gs_sha256": "㐷䄵㑆㙂㙆㈸㠶䌳䄰〳䍄䄴㜸〰㡂䘲䄶㐴㤲䅂㤶䔶䄱䐶㜸䘲ㄶ䘴䘰䈲㤰㍆",
+  "role": 1674,
+  "catalog_count": 28,
+  "catalog_gift_rows": [
+    {
+      "id": 1502103,
+      "quantity": 1,
+      "price": 38
+    },
+    {
+      "id": 1502104,
+      "quantity": 1,
+      "price": 98
+    },
+    {
+      "id": 1502105,
+      "quantity": 1,
+      "price": 198
+    },
+    {
+      "id": 1502106,
+      "quantity": 1,
+      "price": 348
+    },
+    {
+      "id": 1502107,
+      "quantity": 1,
+      "price": 598
+    }
+  ],
+  "buy_38": {
+    "before_yuanbao": 5000,
+    "after_yuanbao": 4962,
+    "delivered": true
+  },
+  "bag_full_open": {
+    "bag_used_before_open": 59,
+    "gift_still_present": true
+  },
+  "role_open": 1675,
+  "open_38": {
+    "gift_consumed": true,
+    "sample_gains": {
+      "39102": 1,
+      "39109": 1,
+      "39113": 1,
+      "3920053": 1,
+      "39104": 1
+    }
+  },
+  "rebuy_exception": "('missing reply', 659, [118, 119, 46, 118, 46, 46], [])",
+  "rebuy_38": {
+    "yuanbao_unchanged": true,
+    "rebuy_charged": false
+  },
+  "buy_98_independent": true,
+  "errors": []
+}

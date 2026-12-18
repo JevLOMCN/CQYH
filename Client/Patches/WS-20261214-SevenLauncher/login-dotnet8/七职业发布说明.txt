@@ -1,0 +1,7 @@
+﻿七职业登录器 · Windows x64
+1. 编辑 LauncherBuild.props，保存为 UTF-8。LauncherName 填成品名，不带 .exe。LauncherListUrl 填列表网址。LauncherAccountServer 填列表缺省时的账号服地址，格式为主机加端口。其余项随七职业客户端版本保留。
+2. 双击 publish.cmd，或在本目录 CMD 运行 publish.cmd。需要支持 .NET 8 Windows 桌面工程的 SDK，首次还原缺少的 NuGet 依赖时需要联网。
+3. 看到 OK 后只分发 dist 里本次生成的同名 EXE，放在匹配版本的七职业客户端根目录。其他名称的旧文件会保留。同名发布会覆盖上一版。失败不要发旧包。
+4. 默认对登录器和核心程序集运行 Obfuscar，保留 JSON 属性名称和公开接口。仅调试可运行 publish.cmd -SkipObfuscar。不要对外分发源码、构建目录和 Mapping.txt。
+5. SwvenAdapter 包含本次的固定版本资源包、清单和配套读表文件。发布前自动校验。改列表、名称无需重新制作资源包。修改游戏组件时需另行更新资源和清单，脚本不会自动采集游戏目录。
+6. 启动时按远端列表读取账号服、区服和客服地址。正式发布前核对列表内容。建议有条件时改用 HTTPS。

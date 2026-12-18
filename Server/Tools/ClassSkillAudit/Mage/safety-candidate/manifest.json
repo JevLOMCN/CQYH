@@ -1,0 +1,30 @@
+{
+  "input_hashes": {
+    "spell.txt": "600f23dc510759e93f2521402bdfde2dcde0c4c408f8abf9234aac3d7381260e",
+    "modifier_tree.mdf": "5bbb69f0b733f72caeafb9abc0018cc72618e6475ef7ff58dbf60657b38e90cc"
+  },
+  "changes": [
+    {
+      "id": 2555,
+      "rune": "0",
+      "field": "OnPrepare",
+      "old": 12800,
+      "new": 0,
+      "actual_kind": 1
+    },
+    {
+      "id": 2555,
+      "rune": "0",
+      "field": "BeforeEffect",
+      "old": 7430,
+      "new": 0,
+      "actual_kind": 0
+    }
+  ],
+  "nodes": [],
+  "deployable_only_as_safety_prerequisite": true,
+  "gameplay_restored": false,
+  "gui_verified": false,
+  "ws_verified": false,
+  "basis": "12800 is Bullet4 applying warrior aura1035, 7430 Character106 distance condition with branches. Neither is a valid mage2555 hook. No swap, no guessed replacement, all other cells preserved."
+}

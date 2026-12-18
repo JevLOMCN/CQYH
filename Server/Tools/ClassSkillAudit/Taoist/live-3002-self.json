@@ -1,0 +1,43 @@
+{
+  "success": false,
+  "ally_mode": false,
+  "owned_roles_only": true,
+  "gui_verified": false,
+  "hp_written_for_evidence": false,
+  "caster": 1286,
+  "target": 1286,
+  "normal_book_learning": {
+    "book": 33002,
+    "skill": 3002,
+    "before": 1,
+    "after": 0,
+    "acknowledged_level": 0
+  },
+  "injury_hits": [
+    {
+      "caster": 268511163,
+      "spell": 3664,
+      "target": 1286,
+      "delta": -17
+    }
+  ],
+  "actual_heals": [],
+  "hp_before": [
+    747,
+    764
+  ],
+  "hp_after": [
+    764,
+    764
+  ],
+  "states": [],
+  "mp": {
+    "before": 1003,
+    "updates": [
+      1001
+    ]
+  },
+  "error": "No actual positive skill heal; passive recovery is not sufficient",
+  "traceback": "Traceback (most recent call last):\n  File \"D:\\1.05\\1.05CQYH\\CQYH\\Server\\Tools\\ClassSkillAudit\\Taoist\\probe_heal.py\", line 38, in main\n    assert r['actual_heals'],'No actual positive skill heal; passive recovery is not sufficient'\n           ~^^^^^^^^^^^^^^^^\nAssertionError: No actual positive skill heal; passive recovery is not sufficient\n",
+  "errors": []
+}

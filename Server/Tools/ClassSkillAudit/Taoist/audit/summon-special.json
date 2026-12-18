@@ -1,0 +1,4934 @@
+{
+  "spell.txt": [
+    {
+      "Index": "3008_SummonMythicalCreatures.norune.3008",
+      "PackageFolder": "05_Taoist",
+      "SpellCommonAttribute.ID": "3008",
+      "SpellCommonAttribute.Class": "16",
+      "SpellCommonAttribute.RequireLevel": "35",
+      "SpellCommonAttribute.BindSlot": "4294967294",
+      "SpellCommonAttribute.NeedCache": "1",
+      "SpellCommonAttribute.WeaponTypeR": "3",
+      "SpellCommonAttribute.WeaponTypeL": "229377",
+      "SpellCommonAttribute.CanEquip": "1",
+      "SpellCommonAttribute.TrigEvent": "1",
+      "SpellCommonAttribute.CastType": "1",
+      "SpellCommonAttribute.AttackType": "3",
+      "SpellCommonAttribute.ElementaryType": "1",
+      "SpellCommonAttribute.LockType": "4",
+      "SpellCommonAttribute.MaxTargetCount": "1",
+      "SpellCommonAttribute.SceneDifficultyLimit": "62",
+      "SpellCommonAttribute.SceneTypeLimit": "510",
+      "SpellCommonAttribute.TargetObjectType": "3",
+      "SpellCommonAttribute.TargetRelationship": "1",
+      "SpellCommonAttribute.TargetRace": "4095",
+      "SpellCommonAttribute.TargetSex": "7",
+      "SpellCommonAttribute.TargetDirection": "3",
+      "SpellCommonAttribute.TargetStance": "7",
+      "SpellCommonAttribute.SelfStance": "1",
+      "SpellCommonAttribute.ConsumeOffHand": "5",
+      "SpellCommonAttribute.ItemCostType": "ITEMTYPE_USABLE",
+      "SpellCommonAttribute.ItemCostSubType": "ITEMSUBTYPE_USABLE_RUNE",
+      "SpellCommonAttribute.ItemCostCount": "5",
+      "SpellCommonAttribute.SelfCoolDown": "2375",
+      "SpellCommonAttribute.GroupCoolDown": "1-2375;",
+      "SpellCommonAttribute.PrepareType": "2",
+      "SpellCommonAttribute.PrepareTimeMin": "625",
+      "SpellCommonAttribute.HardTime": "1750",
+      "SpellCommonAttribute.WalkDelayTime": "875",
+      "SpellCommonAttribute.RunDelayTime": "650",
+      "SpellCommonAttribute.CanMoveInHardTime": "1",
+      "SpellCommonAttribute.CancelType": "1",
+      "SpellCommonAttribute.CancelLevel": "1",
+      "SpellCommonAttribute.IgnoreDefRate": "10000",
+      "SpellCommonAttribute.TrigSpecialEffectRate": "10000",
+      "SpellCommonAttribute.CasterCCLimitBits": "43",
+      "SpellCommonAttribute.DaytimeLimit": "3",
+      "SpellCommonAttribute.WeatherLimit": "127",
+      "SpellCommonAttribute.ExCastTime1": "688",
+      "SpellCommonAttribute.Description": "Summon Divine Beast",
+      "SpellCommonAttribute.CasterCheckNode": "18606",
+      "SpellCommonAttribute.OnCast": "1641",
+      "ClientCommonAttribute.AbilityName": "Summon Divine Beast",
+      "ClientCommonAttribute.AbilityDescribe": "Summons a Divine Beast that transforms when it attacks",
+      "ClientCommonAttribute.DisplayIcon": "Texture2D MMO_UIIcon.Formal_SkillIcon.Tao_SummonMon",
+      "ClientCommonAttribute.bUseHitEffectByWeaponBodyMatrialType": "1",
+      "ClientCommonAttribute.RotateSpeed": "983040.000000",
+      "ClientCommonAttribute.ShowOnUI": "1",
+      "ClientCommonAttribute.bShowLeadUI": "1",
+      "ClientCommonAttribute.CanLMouseEquip": "1",
+      "ClientCommonAttribute.CanLevelMax": "3",
+      "ClientCommonAttribute.EquipSpellWhenLearn": "1",
+      "ClientCommonAttribute.ShowUIWhenUnlearn": "1",
+      "graphs": {
+        "CasterCheckNode": [
+          {
+            "node": 18606,
+            "kind": 0,
+            "function": 190,
+            "params": [
+              "2",
+              "45",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          }
+        ],
+        "OnCast": [
+          {
+            "node": 1641,
+            "kind": 0,
+            "function": 190,
+            "params": [
+              "2",
+              "45",
+              "0"
+            ],
+            "yes": 1643,
+            "no": 0,
+            "next": 0
+          },
+          {
+            "node": 1643,
+            "kind": 0,
+            "function": 175,
+            "params": [
+              "9291",
+              "1",
+              "32"
+            ],
+            "yes": 1642,
+            "no": 0,
+            "next": 0
+          },
+          {
+            "node": 1642,
+            "kind": 0,
+            "function": 188,
+            "params": [
+              "3008",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          }
+        ]
+      }
+    },
+    {
+      "Index": "3008_SummonMythicalCreatures.rune1.3008_rune1",
+      "PackageFolder": "05_Taoist",
+      "SpellCommonAttribute.ID": "3008",
+      "SpellCommonAttribute.Class": "16",
+      "SpellCommonAttribute.RuneSlotID": "1",
+      "SpellCommonAttribute.BindSlot": "4294967294",
+      "SpellCommonAttribute.NeedCache": "1",
+      "SpellCommonAttribute.WeaponTypeR": "3",
+      "SpellCommonAttribute.WeaponTypeL": "229377",
+      "SpellCommonAttribute.CanEquip": "1",
+      "SpellCommonAttribute.TrigEvent": "1",
+      "SpellCommonAttribute.CastType": "1",
+      "SpellCommonAttribute.AttackType": "3",
+      "SpellCommonAttribute.ElementaryType": "1",
+      "SpellCommonAttribute.LockType": "5",
+      "SpellCommonAttribute.MaxDistance": "1152",
+      "SpellCommonAttribute.MaxGrids": "9",
+      "SpellCommonAttribute.MaxTargetCount": "1",
+      "SpellCommonAttribute.SceneDifficultyLimit": "62",
+      "SpellCommonAttribute.SceneTypeLimit": "510",
+      "SpellCommonAttribute.TargetObjectType": "3",
+      "SpellCommonAttribute.TargetRelationship": "4",
+      "SpellCommonAttribute.TargetRace": "4095",
+      "SpellCommonAttribute.TargetSex": "7",
+      "SpellCommonAttribute.TargetDirection": "3",
+      "SpellCommonAttribute.TargetStance": "7",
+      "SpellCommonAttribute.SelfStance": "1",
+      "SpellCommonAttribute.ConsumeOffHand": "3",
+      "SpellCommonAttribute.ItemCostType": "ITEMTYPE_USABLE",
+      "SpellCommonAttribute.ItemCostSubType": "ITEMSUBTYPE_USABLE_RUNE",
+      "SpellCommonAttribute.ItemCostCount": "3",
+      "SpellCommonAttribute.SelfCoolDown": "2375",
+      "SpellCommonAttribute.GroupCoolDown": "1-2375;",
+      "SpellCommonAttribute.PrepareType": "2",
+      "SpellCommonAttribute.PrepareTimeMin": "625",
+      "SpellCommonAttribute.HardTime": "1750",
+      "SpellCommonAttribute.WalkDelayTime": "875",
+      "SpellCommonAttribute.RunDelayTime": "650",
+      "SpellCommonAttribute.CanMoveInHardTime": "1",
+      "SpellCommonAttribute.CancelType": "1",
+      "SpellCommonAttribute.CancelLevel": "1",
+      "SpellCommonAttribute.Speed": "2000",
+      "SpellCommonAttribute.IgnoreDefRate": "10000",
+      "SpellCommonAttribute.TrigSpecialEffectRate": "10000",
+      "SpellCommonAttribute.CasterCCLimitBits": "43",
+      "SpellCommonAttribute.DaytimeLimit": "3",
+      "SpellCommonAttribute.WeatherLimit": "127",
+      "SpellCommonAttribute.ExCastTime1": "600",
+      "SpellCommonAttribute.ExCastTime2": "1500",
+      "SpellCommonAttribute.Description": "Summon Divine Beast - Holy Beast Seal",
+      "SpellCommonAttribute.OnExCast1": "1614",
+      "SpellCommonAttribute.OnUnEquip": "1644",
+      "ClientCommonAttribute.AbilityName": "Summon Divine Beast - Holy Beast Seal",
+      "ClientCommonAttribute.AbilityDescribe": "The Divine Beast becomes stronger; its attacks have a (30%) chance to cause a burn lasting 5 seconds; the burn drains 6 HP per second",
+      "ClientCommonAttribute.DisplayIcon": "Texture2D MMO_UIIcon.Formal_SkillIcon.Tao_SummonMon",
+      "ClientCommonAttribute.bUseHitEffectByWeaponBodyMatrialType": "1",
+      "ClientCommonAttribute.RotateSpeed": "983040.000000",
+      "ClientCommonAttribute.ShowOnUI": "1",
+      "ClientCommonAttribute.bShowLeadUI": "1",
+      "ClientCommonAttribute.CanLMouseEquip": "1",
+      "ClientCommonAttribute.CanLevelMax": "3",
+      "ClientCommonAttribute.EquipSpellWhenLearn": "1",
+      "ClientCommonAttribute.ShowUIWhenUnlearn": "1",
+      "graphs": {
+        "OnExCast1": [
+          {
+            "node": 1614,
+            "kind": 0,
+            "function": 190,
+            "params": [
+              "2",
+              "45",
+              "0"
+            ],
+            "yes": 1617,
+            "no": 0,
+            "next": 0
+          },
+          {
+            "node": 1617,
+            "kind": 0,
+            "function": 226,
+            "params": [
+              "3008",
+              "1",
+              "0"
+            ],
+            "yes": 1615,
+            "no": 1618,
+            "next": 0
+          },
+          {
+            "node": 1618,
+            "kind": 0,
+            "function": 175,
+            "params": [
+              "9291",
+              "1",
+              "32"
+            ],
+            "yes": 1619,
+            "no": 0,
+            "next": 0
+          },
+          {
+            "node": 1619,
+            "kind": 0,
+            "function": 188,
+            "params": [
+              "3008",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          },
+          {
+            "node": 1615,
+            "kind": 0,
+            "function": 175,
+            "params": [
+              "9298",
+              "5",
+              "32"
+            ],
+            "yes": 1616,
+            "no": 0,
+            "next": 1625
+          },
+          {
+            "node": 1625,
+            "kind": 0,
+            "function": 39,
+            "params": [
+              "0",
+              "0",
+              "0"
+            ],
+            "yes": 1620,
+            "no": 0,
+            "next": 0
+          },
+          {
+            "node": 1620,
+            "kind": 0,
+            "function": 226,
+            "params": [
+              "3004",
+              "1",
+              "0"
+            ],
+            "yes": 1621,
+            "no": 1623,
+            "next": 0
+          },
+          {
+            "node": 1623,
+            "kind": 0,
+            "function": 226,
+            "params": [
+              "3003",
+              "3",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 1624
+          },
+          {
+            "node": 1624,
+            "kind": 0,
+            "function": 9,
+            "params": [
+              "60630",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          },
+          {
+            "node": 1621,
+            "kind": 0,
+            "function": 259,
+            "params": [
+              "0",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 1622
+          },
+          {
+            "node": 1622,
+            "kind": 0,
+            "function": 9,
+            "params": [
+              "60630",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          },
+          {
+            "node": 1616,
+            "kind": 0,
+            "function": 188,
+            "params": [
+              "3008",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          }
+        ],
+        "OnUnEquip": [
+          {
+            "node": 1644,
+            "kind": 0,
+            "function": 217,
+            "params": [
+              "32",
+              "1",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          }
+        ]
+      }
+    },
+    {
+      "Index": "3008_SummonMythicalCreatures.rune2.3008_rune2",
+      "PackageFolder": "05_Taoist",
+      "SpellCommonAttribute.ID": "3008",
+      "SpellCommonAttribute.Class": "16",
+      "SpellCommonAttribute.RuneSlotID": "2",
+      "SpellCommonAttribute.BindSlot": "4294967294",
+      "SpellCommonAttribute.NeedCache": "1",
+      "SpellCommonAttribute.WeaponTypeR": "3",
+      "SpellCommonAttribute.WeaponTypeL": "229377",
+      "SpellCommonAttribute.CanEquip": "1",
+      "SpellCommonAttribute.TrigEvent": "1",
+      "SpellCommonAttribute.CastType": "1",
+      "SpellCommonAttribute.AttackType": "3",
+      "SpellCommonAttribute.ElementaryType": "1",
+      "SpellCommonAttribute.LockType": "4",
+      "SpellCommonAttribute.MaxTargetCount": "1",
+      "SpellCommonAttribute.SceneDifficultyLimit": "62",
+      "SpellCommonAttribute.SceneTypeLimit": "510",
+      "SpellCommonAttribute.TargetObjectType": "3",
+      "SpellCommonAttribute.TargetRelationship": "1",
+      "SpellCommonAttribute.TargetRace": "4095",
+      "SpellCommonAttribute.TargetSex": "7",
+      "SpellCommonAttribute.TargetDirection": "3",
+      "SpellCommonAttribute.TargetStance": "7",
+      "SpellCommonAttribute.SelfStance": "1",
+      "SpellCommonAttribute.ConsumeOffHand": "5",
+      "SpellCommonAttribute.ItemCostType": "ITEMTYPE_USABLE",
+      "SpellCommonAttribute.ItemCostSubType": "ITEMSUBTYPE_USABLE_RUNE",
+      "SpellCommonAttribute.ItemCostCount": "5",
+      "SpellCommonAttribute.SelfCoolDown": "2375",
+      "SpellCommonAttribute.GroupCoolDown": "1-2375;",
+      "SpellCommonAttribute.PrepareType": "2",
+      "SpellCommonAttribute.PrepareTimeMin": "625",
+      "SpellCommonAttribute.HardTime": "1750",
+      "SpellCommonAttribute.WalkDelayTime": "875",
+      "SpellCommonAttribute.RunDelayTime": "650",
+      "SpellCommonAttribute.CanMoveInHardTime": "1",
+      "SpellCommonAttribute.CancelType": "1",
+      "SpellCommonAttribute.CancelLevel": "1",
+      "SpellCommonAttribute.IgnoreDefRate": "10000",
+      "SpellCommonAttribute.TrigSpecialEffectRate": "10000",
+      "SpellCommonAttribute.CasterCCLimitBits": "43",
+      "SpellCommonAttribute.DaytimeLimit": "3",
+      "SpellCommonAttribute.WeatherLimit": "127",
+      "SpellCommonAttribute.ExCastTime1": "688",
+      "SpellCommonAttribute.Description": "Summon Divine Beast - Blood Beast Inscription",
+      "SpellCommonAttribute.OnUnEquip": "1644",
+      "SpellCommonAttribute.OnCast": "1626",
+      "ClientCommonAttribute.AbilityName": "Summon Divine Beast - Blood Beast Inscription",
+      "ClientCommonAttribute.AbilityDescribe": "When the summoned Divine Beast attacks other summoned creatures, it strikes them with its sharp claws for heavy damage; when attacking players, it also has a chance to use its claws. Claw attacks add 6 damage, or 12 against summons. The Blood Beast also increases the Taoist's physical attack",
+      "ClientCommonAttribute.DisplayIcon": "Texture2D MMO_UIIcon.Formal_SkillIcon.Tao_SummonMon",
+      "ClientCommonAttribute.bUseHitEffectByWeaponBodyMatrialType": "1",
+      "ClientCommonAttribute.RotateSpeed": "983040.000000",
+      "ClientCommonAttribute.ShowOnUI": "1",
+      "ClientCommonAttribute.bShowLeadUI": "1",
+      "ClientCommonAttribute.CanLMouseEquip": "1",
+      "ClientCommonAttribute.CanLevelMax": "3",
+      "ClientCommonAttribute.EquipSpellWhenLearn": "1",
+      "ClientCommonAttribute.ShowUIWhenUnlearn": "1",
+      "graphs": {
+        "OnUnEquip": [
+          {
+            "node": 1644,
+            "kind": 0,
+            "function": 217,
+            "params": [
+              "32",
+              "1",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          }
+        ],
+        "OnCast": [
+          {
+            "node": 1626,
+            "kind": 0,
+            "function": 190,
+            "params": [
+              "2",
+              "45",
+              "0"
+            ],
+            "yes": 1629,
+            "no": 0,
+            "next": 0
+          },
+          {
+            "node": 1629,
+            "kind": 0,
+            "function": 226,
+            "params": [
+              "3008",
+              "2",
+              "0"
+            ],
+            "yes": 1627,
+            "no": 1630,
+            "next": 0
+          },
+          {
+            "node": 1630,
+            "kind": 0,
+            "function": 175,
+            "params": [
+              "9291",
+              "1",
+              "32"
+            ],
+            "yes": 1631,
+            "no": 0,
+            "next": 0
+          },
+          {
+            "node": 1631,
+            "kind": 0,
+            "function": 188,
+            "params": [
+              "3008",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          },
+          {
+            "node": 1627,
+            "kind": 0,
+            "function": 175,
+            "params": [
+              "9300",
+              "9",
+              "32"
+            ],
+            "yes": 1628,
+            "no": 0,
+            "next": 0
+          },
+          {
+            "node": 1628,
+            "kind": 0,
+            "function": 188,
+            "params": [
+              "3008",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          }
+        ]
+      }
+    },
+    {
+      "Index": "3008_SummonMythicalCreatures.rune3.3008_rune3",
+      "PackageFolder": "05_Taoist",
+      "SpellCommonAttribute.ID": "3008",
+      "SpellCommonAttribute.Class": "16",
+      "SpellCommonAttribute.RuneSlotID": "3",
+      "SpellCommonAttribute.BindSlot": "4294967294",
+      "SpellCommonAttribute.NeedCache": "1",
+      "SpellCommonAttribute.WeaponTypeR": "3",
+      "SpellCommonAttribute.WeaponTypeL": "229377",
+      "SpellCommonAttribute.CanEquip": "1",
+      "SpellCommonAttribute.TrigEvent": "1",
+      "SpellCommonAttribute.CastType": "1",
+      "SpellCommonAttribute.AttackType": "3",
+      "SpellCommonAttribute.ElementaryType": "1",
+      "SpellCommonAttribute.LockType": "4",
+      "SpellCommonAttribute.MaxTargetCount": "1",
+      "SpellCommonAttribute.SceneDifficultyLimit": "62",
+      "SpellCommonAttribute.SceneTypeLimit": "510",
+      "SpellCommonAttribute.TargetObjectType": "3",
+      "SpellCommonAttribute.TargetRelationship": "1",
+      "SpellCommonAttribute.TargetRace": "4095",
+      "SpellCommonAttribute.TargetSex": "7",
+      "SpellCommonAttribute.TargetDirection": "3",
+      "SpellCommonAttribute.TargetStance": "7",
+      "SpellCommonAttribute.SelfStance": "1",
+      "SpellCommonAttribute.ConsumeOffHand": "5",
+      "SpellCommonAttribute.ItemCostType": "ITEMTYPE_USABLE",
+      "SpellCommonAttribute.ItemCostSubType": "ITEMSUBTYPE_USABLE_RUNE",
+      "SpellCommonAttribute.ItemCostCount": "5",
+      "SpellCommonAttribute.SelfCoolDown": "2375",
+      "SpellCommonAttribute.GroupCoolDown": "1-2375;",
+      "SpellCommonAttribute.PrepareType": "2",
+      "SpellCommonAttribute.PrepareTimeMin": "625",
+      "SpellCommonAttribute.HardTime": "1750",
+      "SpellCommonAttribute.WalkDelayTime": "875",
+      "SpellCommonAttribute.RunDelayTime": "650",
+      "SpellCommonAttribute.CanMoveInHardTime": "1",
+      "SpellCommonAttribute.CancelType": "1",
+      "SpellCommonAttribute.CancelLevel": "1",
+      "SpellCommonAttribute.IgnoreDefRate": "10000",
+      "SpellCommonAttribute.TrigSpecialEffectRate": "10000",
+      "SpellCommonAttribute.CasterCCLimitBits": "43",
+      "SpellCommonAttribute.DaytimeLimit": "3",
+      "SpellCommonAttribute.WeatherLimit": "127",
+      "SpellCommonAttribute.ExCastTime1": "688",
+      "SpellCommonAttribute.Description": "Summon Divine Beast - Spirit Beast Seal",
+      "SpellCommonAttribute.OnUnEquip": "1644",
+      "SpellCommonAttribute.OnPrepare": "1645",
+      "SpellCommonAttribute.OnCast": "1632",
+      "ClientCommonAttribute.AbilityName": "Summon Divine Beast - Spirit Beast Seal",
+      "ClientCommonAttribute.AbilityDescribe": "The summoned Divine Beast has a (25%/25%/25%/25%) chance to gain increased max HP and attack; the Spirit Beast has a chance to burst out a ring of fire hitting surrounding enemies when attacking. [Hidden attribute: with the Dragon Pattern Sword equipped, the chance becomes (100%/100%/100%/100%)]",
+      "ClientCommonAttribute.DisplayIcon": "Texture2D MMO_UIIcon.Formal_SkillIcon.Tao_SummonMon",
+      "ClientCommonAttribute.bUseHitEffectByWeaponBodyMatrialType": "1",
+      "ClientCommonAttribute.RotateSpeed": "983040.000000",
+      "ClientCommonAttribute.ShowOnUI": "1",
+      "ClientCommonAttribute.bShowLeadUI": "1",
+      "ClientCommonAttribute.CanLMouseEquip": "1",
+      "ClientCommonAttribute.CanLevelMax": "3",
+      "ClientCommonAttribute.EquipSpellWhenLearn": "1",
+      "ClientCommonAttribute.ShowUIWhenUnlearn": "1",
+      "graphs": {
+        "OnUnEquip": [
+          {
+            "node": 1644,
+            "kind": 0,
+            "function": 217,
+            "params": [
+              "32",
+              "1",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          }
+        ],
+        "OnPrepare": [
+          {
+            "node": 1645,
+            "kind": 0,
+            "function": 58,
+            "params": [
+              "19",
+              "0",
+              "0"
+            ],
+            "yes": 1648,
+            "no": 1649,
+            "next": 0
+          },
+          {
+            "node": 1649,
+            "kind": 0,
+            "function": 39,
+            "params": [
+              "X1",
+              "0",
+              "0"
+            ],
+            "yes": 1650,
+            "no": 1651,
+            "next": 0
+          },
+          {
+            "node": 1651,
+            "kind": 0,
+            "function": 27,
+            "params": [
+              "30082",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          },
+          {
+            "node": 1650,
+            "kind": 0,
+            "function": 27,
+            "params": [
+              "30081",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 1653
+          },
+          {
+            "node": 1653,
+            "kind": 0,
+            "function": 69,
+            "params": [
+              "30080",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          },
+          {
+            "node": 1648,
+            "kind": 0,
+            "function": 39,
+            "params": [
+              "X2",
+              "0",
+              "0"
+            ],
+            "yes": 1646,
+            "no": 1647,
+            "next": 0
+          },
+          {
+            "node": 1647,
+            "kind": 0,
+            "function": 27,
+            "params": [
+              "30082",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          },
+          {
+            "node": 1646,
+            "kind": 0,
+            "function": 27,
+            "params": [
+              "30081",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 1652
+          },
+          {
+            "node": 1652,
+            "kind": 0,
+            "function": 69,
+            "params": [
+              "30080",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          }
+        ],
+        "OnCast": [
+          {
+            "node": 1632,
+            "kind": 0,
+            "function": 190,
+            "params": [
+              "2",
+              "45",
+              "0"
+            ],
+            "yes": 1633,
+            "no": 0,
+            "next": 0
+          },
+          {
+            "node": 1633,
+            "kind": 0,
+            "function": 58,
+            "params": [
+              "6",
+              "0",
+              "0"
+            ],
+            "yes": 1638,
+            "no": 1636,
+            "next": 0
+          },
+          {
+            "node": 1636,
+            "kind": 0,
+            "function": 175,
+            "params": [
+              "9291",
+              "1",
+              "32"
+            ],
+            "yes": 1637,
+            "no": 0,
+            "next": 0
+          },
+          {
+            "node": 1637,
+            "kind": 0,
+            "function": 188,
+            "params": [
+              "3008",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          },
+          {
+            "node": 1638,
+            "kind": 0,
+            "function": 226,
+            "params": [
+              "3008",
+              "3",
+              "0"
+            ],
+            "yes": 1634,
+            "no": 1639,
+            "next": 0
+          },
+          {
+            "node": 1639,
+            "kind": 0,
+            "function": 175,
+            "params": [
+              "9291",
+              "1",
+              "32"
+            ],
+            "yes": 1640,
+            "no": 0,
+            "next": 0
+          },
+          {
+            "node": 1640,
+            "kind": 0,
+            "function": 188,
+            "params": [
+              "3008",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          },
+          {
+            "node": 1634,
+            "kind": 0,
+            "function": 175,
+            "params": [
+              "9299",
+              "6",
+              "32"
+            ],
+            "yes": 1635,
+            "no": 0,
+            "next": 0
+          },
+          {
+            "node": 1635,
+            "kind": 0,
+            "function": 188,
+            "params": [
+              "3008",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          }
+        ]
+      }
+    },
+    {
+      "Index": "Monster_Summon.6059",
+      "PackageFolder": "09_Mercenary",
+      "SpellCommonAttribute.ID": "6059",
+      "SpellCommonAttribute.Class": "32",
+      "SpellCommonAttribute.BindSlot": "4293918944",
+      "SpellCommonAttribute.WeaponTypeR": "32767",
+      "SpellCommonAttribute.WeaponTypeL": "229377",
+      "SpellCommonAttribute.CanEquip": "1",
+      "SpellCommonAttribute.TrigEvent": "1",
+      "SpellCommonAttribute.CastType": "1",
+      "SpellCommonAttribute.ElementaryType": "12",
+      "SpellCommonAttribute.AffectedByAtkSpeed": "1",
+      "SpellCommonAttribute.MaxTargetCount": "1",
+      "SpellCommonAttribute.SceneDifficultyLimit": "62",
+      "SpellCommonAttribute.SceneTypeLimit": "510",
+      "SpellCommonAttribute.TargetObjectType": "3",
+      "SpellCommonAttribute.TargetRelationship": "1",
+      "SpellCommonAttribute.TargetRace": "4095",
+      "SpellCommonAttribute.TargetSex": "7",
+      "SpellCommonAttribute.TargetDirection": "3",
+      "SpellCommonAttribute.TargetStance": "7",
+      "SpellCommonAttribute.SelfStance": "1",
+      "SpellCommonAttribute.PrepareType": "3",
+      "SpellCommonAttribute.HardTime": "439",
+      "SpellCommonAttribute.CancelType": "1",
+      "SpellCommonAttribute.CancelLevel": "1",
+      "SpellCommonAttribute.ThreatPct": "10000",
+      "SpellCommonAttribute.ThreatValue": "1",
+      "SpellCommonAttribute.ThreatMax": "99999",
+      "SpellCommonAttribute.IgnoreDefRate": "10000",
+      "SpellCommonAttribute.TrigSpecialEffectRate": "10000",
+      "SpellCommonAttribute.CasterCCLimitBits": "31",
+      "SpellCommonAttribute.DaytimeLimit": "3",
+      "SpellCommonAttribute.WeatherLimit": "127",
+      "SpellCommonAttribute.OnCast": "3587",
+      "ClientCommonAttribute.AbilityName": "Whirlwind",
+      "ClientCommonAttribute.AbilityDescribe": "The whirlwind moves on its own and continuously damages the surroundings",
+      "ClientCommonAttribute.DisplayIcon": "Texture2D MMO_UIIcon.Formal_SkillIcon.Warrior_CrashNew",
+      "ClientCommonAttribute.bUseHitEffectByWeaponBodyMatrialType": "1",
+      "ClientCommonAttribute.RotateSpeed": "983040.000000",
+      "ClientCommonAttribute.CanLMouseEquip": "1",
+      "ClientCommonAttribute.CanLevelMax": "3",
+      "ClientCommonAttribute.EquipSpellWhenLearn": "1",
+      "graphs": {
+        "OnCast": [
+          {
+            "node": 3587,
+            "kind": 0,
+            "function": 69,
+            "params": [
+              "60590",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          }
+        ]
+      }
+    },
+    {
+      "Index": "Taoist_Summon.6049_NormalAttack_Rune1",
+      "PackageFolder": "09_Mercenary",
+      "SpellCommonAttribute.ID": "6049",
+      "SpellCommonAttribute.Class": "32",
+      "SpellCommonAttribute.BindSlot": "4293918944",
+      "SpellCommonAttribute.WeaponTypeR": "262143",
+      "SpellCommonAttribute.WeaponTypeL": "229377",
+      "SpellCommonAttribute.TrigEvent": "1",
+      "SpellCommonAttribute.CastType": "1",
+      "SpellCommonAttribute.JudgeType": "1",
+      "SpellCommonAttribute.AttackType": "1",
+      "SpellCommonAttribute.ElementaryType": "3",
+      "SpellCommonAttribute.LockType": "1",
+      "SpellCommonAttribute.MaxGrids": "3",
+      "SpellCommonAttribute.RangeType": "6",
+      "SpellCommonAttribute.RangeParam1": "2",
+      "SpellCommonAttribute.IgnoreTargetRadius": "1",
+      "SpellCommonAttribute.MaxTargetCount": "2",
+      "SpellCommonAttribute.SceneDifficultyLimit": "62",
+      "SpellCommonAttribute.SceneTypeLimit": "510",
+      "SpellCommonAttribute.TargetObjectType": "3",
+      "SpellCommonAttribute.TargetRelationship": "4",
+      "SpellCommonAttribute.TargetRace": "4095",
+      "SpellCommonAttribute.TargetSex": "7",
+      "SpellCommonAttribute.TargetDirection": "3",
+      "SpellCommonAttribute.TargetStance": "7",
+      "SpellCommonAttribute.SelfStance": "1",
+      "SpellCommonAttribute.PrepareType": "2",
+      "SpellCommonAttribute.PrepareTimeMin": "375",
+      "SpellCommonAttribute.HardTime": "538",
+      "SpellCommonAttribute.CancelType": "1",
+      "SpellCommonAttribute.ThreatPct": "10000",
+      "SpellCommonAttribute.ThreatValue": "1",
+      "SpellCommonAttribute.ThreatMax": "99999",
+      "SpellCommonAttribute.IgnoreDefRate": "3300",
+      "SpellCommonAttribute.TrigSpecialEffectRate": "3300",
+      "SpellCommonAttribute.CasterCCLimitBits": "191",
+      "SpellCommonAttribute.DaytimeLimit": "3",
+      "SpellCommonAttribute.WeatherLimit": "127",
+      "SpellCommonAttribute.ExCastTime1": "313",
+      "SpellCommonAttribute.MonsterChaseDelayTime": "63",
+      "SpellCommonAttribute.Description": "[Divine Beast (Holy Beast Seal)] Spit",
+      "SpellCommonAttribute.OnExCast1": "3500",
+      "SpellCommonAttribute.OnPrepare": "3506",
+      "SpellCommonAttribute.OnCast": "3466",
+      "SpellCommonAttribute.BeforeEffect": "547",
+      "SpellCommonAttribute.AfterEffect": "3048",
+      "ClientCommonAttribute.AbilityName": "[Divine Beast (Holy Beast Seal)] Spit",
+      "ClientCommonAttribute.AbilityDescribe": "[Divine Beast (Holy Beast Seal)] Spit",
+      "ClientCommonAttribute.bUseHitEffectByWeaponBodyMatrialType": "1",
+      "ClientCommonAttribute.RotateSpeed": "983040.000000",
+      "ClientCommonAttribute.CanLevelMax": "3",
+      "ClientCommonAttribute.EquipSpellWhenLearn": "1",
+      "graphs": {
+        "OnExCast1": [
+          {
+            "node": 3500,
+            "kind": 0,
+            "function": 79,
+            "params": [
+              "0",
+              "0",
+              "0"
+            ],
+            "yes": 3501,
+            "no": 0,
+            "next": 0
+          },
+          {
+            "node": 3501,
+            "kind": 0,
+            "function": 91,
+            "params": [
+              "0",
+              "360",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          }
+        ],
+        "OnPrepare": [
+          {
+            "node": 3506,
+            "kind": 0,
+            "function": 58,
+            "params": [
+              "6",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 3509,
+            "next": 3507
+          },
+          {
+            "node": 3507,
+            "kind": 0,
+            "function": 191,
+            "params": [
+              "0",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 3525,
+            "next": 0
+          },
+          {
+            "node": 3525,
+            "kind": 0,
+            "function": 85,
+            "params": [
+              "b(otRole)",
+              "b(spcPlayer)",
+              "3"
+            ],
+            "yes": 3508,
+            "no": 0,
+            "next": 0
+          },
+          {
+            "node": 3508,
+            "kind": 0,
+            "function": 198,
+            "params": [
+              "0",
+              "0",
+              "0"
+            ],
+            "yes": 3510,
+            "no": 3512,
+            "next": 0
+          },
+          {
+            "node": 3512,
+            "kind": 0,
+            "function": 106,
+            "params": [
+              "270",
+              "0",
+              "0"
+            ],
+            "yes": 3515,
+            "no": 3514,
+            "next": 0
+          },
+          {
+            "node": 3514,
+            "kind": 0,
+            "function": 106,
+            "params": [
+              "300",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 3516,
+            "next": 0
+          },
+          {
+            "node": 3516,
+            "kind": 0,
+            "function": 225,
+            "params": [
+              "0",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          },
+          {
+            "node": 3515,
+            "kind": 0,
+            "function": 225,
+            "params": [
+              "0",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          },
+          {
+            "node": 3510,
+            "kind": 0,
+            "function": 106,
+            "params": [
+              "375",
+              "0",
+              "0"
+            ],
+            "yes": 3511,
+            "no": 3513,
+            "next": 0
+          },
+          {
+            "node": 3513,
+            "kind": 0,
+            "function": 106,
+            "params": [
+              "395",
+              "0",
+              "0"
+            ],
+            "yes": 3518,
+            "no": 3520,
+            "next": 0
+          },
+          {
+            "node": 3520,
+            "kind": 0,
+            "function": 106,
+            "params": [
+              "480",
+              "0",
+              "0"
+            ],
+            "yes": 3521,
+            "no": 3523,
+            "next": 0
+          },
+          {
+            "node": 3523,
+            "kind": 0,
+            "function": 39,
+            "params": [
+              "4000",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 3524,
+            "next": 0
+          },
+          {
+            "node": 3524,
+            "kind": 0,
+            "function": 225,
+            "params": [
+              "0",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          },
+          {
+            "node": 3521,
+            "kind": 0,
+            "function": 39,
+            "params": [
+              "2500",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 3522,
+            "next": 0
+          },
+          {
+            "node": 3522,
+            "kind": 0,
+            "function": 225,
+            "params": [
+              "0",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          },
+          {
+            "node": 3518,
+            "kind": 0,
+            "function": 39,
+            "params": [
+              "5000",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 3519,
+            "next": 0
+          },
+          {
+            "node": 3519,
+            "kind": 0,
+            "function": 225,
+            "params": [
+              "0",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          },
+          {
+            "node": 3511,
+            "kind": 0,
+            "function": 39,
+            "params": [
+              "6500",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 3517,
+            "next": 0
+          },
+          {
+            "node": 3517,
+            "kind": 0,
+            "function": 225,
+            "params": [
+              "0",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          },
+          {
+            "node": 3509,
+            "kind": 0,
+            "function": 69,
+            "params": [
+              "60520",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          }
+        ],
+        "OnCast": [
+          {
+            "node": 3466,
+            "kind": 0,
+            "function": 79,
+            "params": [
+              "0",
+              "0",
+              "0"
+            ],
+            "yes": 3469,
+            "no": 3472,
+            "next": 0
+          },
+          {
+            "node": 3472,
+            "kind": 0,
+            "function": 70,
+            "params": [
+              "0",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 3473
+          },
+          {
+            "node": 3473,
+            "kind": 0,
+            "function": 48,
+            "params": [
+              "0",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          },
+          {
+            "node": 3469,
+            "kind": 0,
+            "function": 5,
+            "params": [
+              "0",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 3474
+          },
+          {
+            "node": 3474,
+            "kind": 0,
+            "function": 106,
+            "params": [
+              "270",
+              "0",
+              "0"
+            ],
+            "yes": 3467,
+            "no": 3475,
+            "next": 0
+          },
+          {
+            "node": 3475,
+            "kind": 0,
+            "function": 106,
+            "params": [
+              "300",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 3476,
+            "next": 0
+          },
+          {
+            "node": 3476,
+            "kind": 0,
+            "function": 23,
+            "params": [
+              "satMaxTargetCount",
+              "1",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 3477
+          },
+          {
+            "node": 3477,
+            "kind": 0,
+            "function": 93,
+            "params": [
+              "0",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 3478
+          },
+          {
+            "node": 3478,
+            "kind": 0,
+            "function": 99,
+            "params": [
+              "0",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 3479
+          },
+          {
+            "node": 3479,
+            "kind": 0,
+            "function": 6,
+            "params": [
+              "0",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          },
+          {
+            "node": 3467,
+            "kind": 0,
+            "function": 23,
+            "params": [
+              "satMaxTargetCount",
+              "1",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 3468
+          },
+          {
+            "node": 3468,
+            "kind": 0,
+            "function": 93,
+            "params": [
+              "0",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 3470
+          },
+          {
+            "node": 3470,
+            "kind": 0,
+            "function": 99,
+            "params": [
+              "0",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 3471
+          },
+          {
+            "node": 3471,
+            "kind": 0,
+            "function": 6,
+            "params": [
+              "0",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          }
+        ],
+        "BeforeEffect": [
+          {
+            "node": 547,
+            "kind": 1,
+            "function": 108,
+            "params": [
+              "1",
+              "0",
+              "0"
+            ],
+            "yes": 548,
+            "no": 549,
+            "next": 553
+          },
+          {
+            "node": 553,
+            "kind": 1,
+            "function": 59,
+            "params": [
+              "satAttackType",
+              "spatMag",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          },
+          {
+            "node": 549,
+            "kind": 1,
+            "function": 108,
+            "params": [
+              "256",
+              "0",
+              "0"
+            ],
+            "yes": 551,
+            "no": 550,
+            "next": 0
+          },
+          {
+            "node": 550,
+            "kind": 1,
+            "function": 108,
+            "params": [
+              "512",
+              "0",
+              "0"
+            ],
+            "yes": 552,
+            "no": 0,
+            "next": 0
+          },
+          {
+            "node": 552,
+            "kind": 1,
+            "function": 1,
+            "params": [
+              "2",
+              "10000",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          },
+          {
+            "node": 551,
+            "kind": 1,
+            "function": 1,
+            "params": [
+              "2",
+              "10000",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          },
+          {
+            "node": 548,
+            "kind": 1,
+            "function": 1,
+            "params": [
+              "2",
+              "10000",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          }
+        ],
+        "AfterEffect": [
+          {
+            "node": 3048,
+            "kind": 1,
+            "function": 89,
+            "params": [
+              "0",
+              "0",
+              "0"
+            ],
+            "yes": 3051,
+            "no": 3050,
+            "next": 3059
+          },
+          {
+            "node": 3059,
+            "kind": 1,
+            "function": 138,
+            "params": [
+              "-1",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          },
+          {
+            "node": 3050,
+            "kind": 1,
+            "function": 2,
+            "params": [
+              "X1",
+              "0",
+              "0"
+            ],
+            "yes": 3049,
+            "no": 0,
+            "next": 0
+          },
+          {
+            "node": 3049,
+            "kind": 1,
+            "function": 4,
+            "params": [
+              "60490",
+              "1",
+              "X2"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          },
+          {
+            "node": 3051,
+            "kind": 1,
+            "function": 134,
+            "params": [
+              "catMaxHp",
+              "catMaxHp",
+              "0"
+            ],
+            "yes": 3052,
+            "no": 3056,
+            "next": 0
+          },
+          {
+            "node": 3056,
+            "kind": 1,
+            "function": 134,
+            "params": [
+              "catMaxPhyAtk",
+              "catMaxPhyAtk",
+              "0"
+            ],
+            "yes": 3057,
+            "no": 3054,
+            "next": 0
+          },
+          {
+            "node": 3054,
+            "kind": 1,
+            "function": 2,
+            "params": [
+              "X1",
+              "0",
+              "0"
+            ],
+            "yes": 3055,
+            "no": 0,
+            "next": 0
+          },
+          {
+            "node": 3055,
+            "kind": 1,
+            "function": 4,
+            "params": [
+              "60490",
+              "0",
+              "X2"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          },
+          {
+            "node": 3057,
+            "kind": 1,
+            "function": 8,
+            "params": [
+              "0",
+              "X4",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 3058
+          },
+          {
+            "node": 3058,
+            "kind": 1,
+            "function": 4,
+            "params": [
+              "60490",
+              "0",
+              "X2"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          },
+          {
+            "node": 3052,
+            "kind": 1,
+            "function": 8,
+            "params": [
+              "0",
+              "X4",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 3053
+          },
+          {
+            "node": 3053,
+            "kind": 1,
+            "function": 4,
+            "params": [
+              "60490",
+              "0",
+              "X2"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          }
+        ]
+      }
+    },
+    {
+      "Index": "Taoist_Summon.6051_SelfDestruction",
+      "PackageFolder": "09_Mercenary",
+      "SpellCommonAttribute.ID": "6051",
+      "SpellCommonAttribute.Class": "32",
+      "SpellCommonAttribute.BindSlot": "4293918944",
+      "SpellCommonAttribute.WeaponTypeR": "32767",
+      "SpellCommonAttribute.WeaponTypeL": "229377",
+      "SpellCommonAttribute.CanEquip": "1",
+      "SpellCommonAttribute.TrigEvent": "1",
+      "SpellCommonAttribute.CastType": "1",
+      "SpellCommonAttribute.JudgeType": "2",
+      "SpellCommonAttribute.AttackType": "1",
+      "SpellCommonAttribute.ElementaryType": "1",
+      "SpellCommonAttribute.LockType": "4",
+      "SpellCommonAttribute.MaxGrids": "5",
+      "SpellCommonAttribute.RangeType": "7",
+      "SpellCommonAttribute.RangeParam1": "5",
+      "SpellCommonAttribute.MaxTargetCount": "5",
+      "SpellCommonAttribute.SceneDifficultyLimit": "62",
+      "SpellCommonAttribute.SceneTypeLimit": "510",
+      "SpellCommonAttribute.TargetObjectType": "3",
+      "SpellCommonAttribute.TargetRelationship": "4",
+      "SpellCommonAttribute.TargetRace": "4095",
+      "SpellCommonAttribute.TargetSex": "7",
+      "SpellCommonAttribute.TargetDirection": "3",
+      "SpellCommonAttribute.TargetStance": "7",
+      "SpellCommonAttribute.SelfStance": "1",
+      "SpellCommonAttribute.PrepareType": "2",
+      "SpellCommonAttribute.AdjustFaceDirection": "1",
+      "SpellCommonAttribute.PrepareTimeMin": "250",
+      "SpellCommonAttribute.HardTime": "1000",
+      "SpellCommonAttribute.BreakMove": "1",
+      "SpellCommonAttribute.ThreatPct": "10000",
+      "SpellCommonAttribute.ThreatValue": "1",
+      "SpellCommonAttribute.ThreatMax": "99999",
+      "SpellCommonAttribute.IgnoreDefRate": "3300",
+      "SpellCommonAttribute.TrigSpecialEffectRate": "3300",
+      "SpellCommonAttribute.CasterCCLimitBits": "191",
+      "SpellCommonAttribute.DaytimeLimit": "3",
+      "SpellCommonAttribute.WeatherLimit": "127",
+      "SpellCommonAttribute.Description": "[Skeleton (Monarch Seal)] Chain Explosion",
+      "SpellCommonAttribute.OnCast": "9696",
+      "SpellCommonAttribute.AfterRoll": "3060",
+      "SpellCommonAttribute.BeforeEffect": "993",
+      "ClientCommonAttribute.AbilityName": "[Skeleton (Monarch Seal)] Chain Explosion",
+      "ClientCommonAttribute.AbilityDescribe": "[Skeleton (Monarch Seal)] Chain Explosion",
+      "ClientCommonAttribute.DisplayIcon": "Texture2D MMO_UIIcon.Formal_SkillIcon.archer_temp_1",
+      "ClientCommonAttribute.RotateSpeed": "0.000000",
+      "ClientCommonAttribute.CanLevelMax": "3",
+      "ClientCommonAttribute.EquipSpellWhenLearn": "1",
+      "graphs": {
+        "OnCast": [
+          {
+            "node": 9696,
+            "kind": 0,
+            "function": 70,
+            "params": [
+              "0",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 9697
+          },
+          {
+            "node": 9697,
+            "kind": 0,
+            "function": 6,
+            "params": [
+              "0",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 9698
+          },
+          {
+            "node": 9698,
+            "kind": 0,
+            "function": 95,
+            "params": [
+              "0",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          }
+        ],
+        "AfterRoll": [
+          {
+            "node": 3060,
+            "kind": 1,
+            "function": 22,
+            "params": [
+              "b(otRole)",
+              "b(spcPlayer)",
+              "3"
+            ],
+            "yes": 3063,
+            "no": 0,
+            "next": 0
+          },
+          {
+            "node": 3063,
+            "kind": 1,
+            "function": 29,
+            "params": [
+              "290",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 3061,
+            "next": 0
+          },
+          {
+            "node": 3061,
+            "kind": 1,
+            "function": 2,
+            "params": [
+              "7500",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 3062,
+            "next": 0
+          },
+          {
+            "node": 3062,
+            "kind": 1,
+            "function": 45,
+            "params": [
+              "2",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          }
+        ],
+        "BeforeEffect": [
+          {
+            "node": 993,
+            "kind": 1,
+            "function": 22,
+            "params": [
+              "b(otRole)",
+              "b(spcPlayer)",
+              "3"
+            ],
+            "yes": 998,
+            "no": 1008,
+            "next": 0
+          },
+          {
+            "node": 1008,
+            "kind": 1,
+            "function": 89,
+            "params": [
+              "0",
+              "0",
+              "0"
+            ],
+            "yes": 1009,
+            "no": 997,
+            "next": 0
+          },
+          {
+            "node": 997,
+            "kind": 1,
+            "function": 1,
+            "params": [
+              "0",
+              "X2",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          },
+          {
+            "node": 1009,
+            "kind": 1,
+            "function": 83,
+            "params": [
+              "32",
+              "1",
+              "0"
+            ],
+            "yes": 1010,
+            "no": 1011,
+            "next": 0
+          },
+          {
+            "node": 1011,
+            "kind": 1,
+            "function": 1,
+            "params": [
+              "0",
+              "X1",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          },
+          {
+            "node": 1010,
+            "kind": 1,
+            "function": 1,
+            "params": [
+              "0",
+              "X2",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          },
+          {
+            "node": 998,
+            "kind": 1,
+            "function": 29,
+            "params": [
+              "190",
+              "0",
+              "0"
+            ],
+            "yes": 1002,
+            "no": 1004,
+            "next": 0
+          },
+          {
+            "node": 1004,
+            "kind": 1,
+            "function": 83,
+            "params": [
+              "32",
+              "1",
+              "0"
+            ],
+            "yes": 999,
+            "no": 1005,
+            "next": 0
+          },
+          {
+            "node": 1005,
+            "kind": 1,
+            "function": 2,
+            "params": [
+              "4000",
+              "0",
+              "0"
+            ],
+            "yes": 1006,
+            "no": 1007,
+            "next": 0
+          },
+          {
+            "node": 1007,
+            "kind": 1,
+            "function": 1,
+            "params": [
+              "0",
+              "X1",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          },
+          {
+            "node": 1006,
+            "kind": 1,
+            "function": 1,
+            "params": [
+              "0",
+              "X4",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          },
+          {
+            "node": 999,
+            "kind": 1,
+            "function": 2,
+            "params": [
+              "4000",
+              "0",
+              "0"
+            ],
+            "yes": 1000,
+            "no": 1001,
+            "next": 0
+          },
+          {
+            "node": 1001,
+            "kind": 1,
+            "function": 1,
+            "params": [
+              "0",
+              "X1",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          },
+          {
+            "node": 1000,
+            "kind": 1,
+            "function": 1,
+            "params": [
+              "0",
+              "X3",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          },
+          {
+            "node": 1002,
+            "kind": 1,
+            "function": 83,
+            "params": [
+              "32",
+              "1",
+              "0"
+            ],
+            "yes": 994,
+            "no": 1003,
+            "next": 0
+          },
+          {
+            "node": 1003,
+            "kind": 1,
+            "function": 1,
+            "params": [
+              "0",
+              "X3",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          },
+          {
+            "node": 994,
+            "kind": 1,
+            "function": 2,
+            "params": [
+              "5000",
+              "0",
+              "0"
+            ],
+            "yes": 995,
+            "no": 996,
+            "next": 0
+          },
+          {
+            "node": 996,
+            "kind": 1,
+            "function": 1,
+            "params": [
+              "0",
+              "X3",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          },
+          {
+            "node": 995,
+            "kind": 1,
+            "function": 1,
+            "params": [
+              "0",
+              "X2",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          }
+        ]
+      }
+    },
+    {
+      "Index": "Taoist_Summon.6055_NormalAttack_Rune3",
+      "PackageFolder": "09_Mercenary",
+      "SpellCommonAttribute.ID": "6055",
+      "SpellCommonAttribute.Class": "32",
+      "SpellCommonAttribute.BindSlot": "4293918944",
+      "SpellCommonAttribute.WeaponTypeR": "262143",
+      "SpellCommonAttribute.WeaponTypeL": "229377",
+      "SpellCommonAttribute.TrigEvent": "1",
+      "SpellCommonAttribute.CastType": "1",
+      "SpellCommonAttribute.JudgeType": "1",
+      "SpellCommonAttribute.AttackType": "1",
+      "SpellCommonAttribute.ElementaryType": "3",
+      "SpellCommonAttribute.LockType": "1",
+      "SpellCommonAttribute.MaxGrids": "3",
+      "SpellCommonAttribute.RangeType": "6",
+      "SpellCommonAttribute.RangeParam1": "2",
+      "SpellCommonAttribute.IgnoreTargetRadius": "1",
+      "SpellCommonAttribute.MaxTargetCount": "2",
+      "SpellCommonAttribute.SceneDifficultyLimit": "62",
+      "SpellCommonAttribute.SceneTypeLimit": "510",
+      "SpellCommonAttribute.TargetObjectType": "3",
+      "SpellCommonAttribute.TargetRelationship": "4",
+      "SpellCommonAttribute.TargetRace": "4095",
+      "SpellCommonAttribute.TargetSex": "7",
+      "SpellCommonAttribute.TargetDirection": "3",
+      "SpellCommonAttribute.TargetStance": "7",
+      "SpellCommonAttribute.SelfStance": "1",
+      "SpellCommonAttribute.PrepareType": "2",
+      "SpellCommonAttribute.PrepareTimeMin": "375",
+      "SpellCommonAttribute.HardTime": "538",
+      "SpellCommonAttribute.CancelType": "1",
+      "SpellCommonAttribute.ThreatPct": "10000",
+      "SpellCommonAttribute.ThreatValue": "1",
+      "SpellCommonAttribute.ThreatMax": "99999",
+      "SpellCommonAttribute.IgnoreDefRate": "3300",
+      "SpellCommonAttribute.TrigSpecialEffectRate": "3300",
+      "SpellCommonAttribute.CasterCCLimitBits": "191",
+      "SpellCommonAttribute.DaytimeLimit": "3",
+      "SpellCommonAttribute.WeatherLimit": "127",
+      "SpellCommonAttribute.ExCastTime1": "313",
+      "SpellCommonAttribute.ExCastTime2": "380",
+      "SpellCommonAttribute.MonsterChaseDelayTime": "63",
+      "SpellCommonAttribute.Description": "[Divine Beast (Spirit Beast Seal)] Spirit Beast Spit",
+      "SpellCommonAttribute.OnExCast1": "3500",
+      "SpellCommonAttribute.OnExCast2": "1821",
+      "SpellCommonAttribute.OnPrepare": "3527",
+      "SpellCommonAttribute.OnCast": "3466",
+      "SpellCommonAttribute.BeforeEffect": "547",
+      "ClientCommonAttribute.AbilityName": "[Divine Beast (Spirit Beast Seal)] Spirit Beast Spit",
+      "ClientCommonAttribute.AbilityDescribe": "[Divine Beast (Spirit Beast Seal)] Spirit Beast Spit",
+      "ClientCommonAttribute.bUseHitEffectByWeaponBodyMatrialType": "1",
+      "ClientCommonAttribute.RotateSpeed": "983040.000000",
+      "ClientCommonAttribute.CanLevelMax": "3",
+      "ClientCommonAttribute.EquipSpellWhenLearn": "1",
+      "graphs": {
+        "OnExCast1": [
+          {
+            "node": 3500,
+            "kind": 0,
+            "function": 79,
+            "params": [
+              "0",
+              "0",
+              "0"
+            ],
+            "yes": 3501,
+            "no": 0,
+            "next": 0
+          },
+          {
+            "node": 3501,
+            "kind": 0,
+            "function": 91,
+            "params": [
+              "0",
+              "360",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          }
+        ],
+        "OnExCast2": [
+          {
+            "node": 1821,
+            "kind": 0,
+            "function": 235,
+            "params": [
+              "300",
+              "0",
+              "0"
+            ],
+            "yes": 1822,
+            "no": 0,
+            "next": 0
+          },
+          {
+            "node": 1822,
+            "kind": 0,
+            "function": 27,
+            "params": [
+              "60550",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          }
+        ],
+        "OnPrepare": [
+          {
+            "node": 3527,
+            "kind": 0,
+            "function": 58,
+            "params": [
+              "6",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 3530,
+            "next": 3528
+          },
+          {
+            "node": 3528,
+            "kind": 0,
+            "function": 191,
+            "params": [
+              "0",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 3546,
+            "next": 0
+          },
+          {
+            "node": 3546,
+            "kind": 0,
+            "function": 85,
+            "params": [
+              "b(otRole)",
+              "b(spcPlayer)",
+              "3"
+            ],
+            "yes": 3529,
+            "no": 0,
+            "next": 0
+          },
+          {
+            "node": 3529,
+            "kind": 0,
+            "function": 198,
+            "params": [
+              "0",
+              "0",
+              "0"
+            ],
+            "yes": 3531,
+            "no": 3533,
+            "next": 0
+          },
+          {
+            "node": 3533,
+            "kind": 0,
+            "function": 106,
+            "params": [
+              "270",
+              "0",
+              "0"
+            ],
+            "yes": 3536,
+            "no": 3535,
+            "next": 0
+          },
+          {
+            "node": 3535,
+            "kind": 0,
+            "function": 106,
+            "params": [
+              "300",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 3537,
+            "next": 0
+          },
+          {
+            "node": 3537,
+            "kind": 0,
+            "function": 225,
+            "params": [
+              "0",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          },
+          {
+            "node": 3536,
+            "kind": 0,
+            "function": 225,
+            "params": [
+              "0",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          },
+          {
+            "node": 3531,
+            "kind": 0,
+            "function": 106,
+            "params": [
+              "375",
+              "0",
+              "0"
+            ],
+            "yes": 3532,
+            "no": 3534,
+            "next": 0
+          },
+          {
+            "node": 3534,
+            "kind": 0,
+            "function": 106,
+            "params": [
+              "395",
+              "0",
+              "0"
+            ],
+            "yes": 3539,
+            "no": 3541,
+            "next": 0
+          },
+          {
+            "node": 3541,
+            "kind": 0,
+            "function": 106,
+            "params": [
+              "480",
+              "0",
+              "0"
+            ],
+            "yes": 3542,
+            "no": 3544,
+            "next": 0
+          },
+          {
+            "node": 3544,
+            "kind": 0,
+            "function": 39,
+            "params": [
+              "4000",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 3545,
+            "next": 0
+          },
+          {
+            "node": 3545,
+            "kind": 0,
+            "function": 225,
+            "params": [
+              "0",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          },
+          {
+            "node": 3542,
+            "kind": 0,
+            "function": 39,
+            "params": [
+              "2500",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 3543,
+            "next": 0
+          },
+          {
+            "node": 3543,
+            "kind": 0,
+            "function": 225,
+            "params": [
+              "0",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          },
+          {
+            "node": 3539,
+            "kind": 0,
+            "function": 39,
+            "params": [
+              "5000",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 3540,
+            "next": 0
+          },
+          {
+            "node": 3540,
+            "kind": 0,
+            "function": 225,
+            "params": [
+              "0",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          },
+          {
+            "node": 3532,
+            "kind": 0,
+            "function": 39,
+            "params": [
+              "6500",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 3538,
+            "next": 0
+          },
+          {
+            "node": 3538,
+            "kind": 0,
+            "function": 225,
+            "params": [
+              "0",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          },
+          {
+            "node": 3530,
+            "kind": 0,
+            "function": 69,
+            "params": [
+              "60610",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          }
+        ],
+        "OnCast": [
+          {
+            "node": 3466,
+            "kind": 0,
+            "function": 79,
+            "params": [
+              "0",
+              "0",
+              "0"
+            ],
+            "yes": 3469,
+            "no": 3472,
+            "next": 0
+          },
+          {
+            "node": 3472,
+            "kind": 0,
+            "function": 70,
+            "params": [
+              "0",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 3473
+          },
+          {
+            "node": 3473,
+            "kind": 0,
+            "function": 48,
+            "params": [
+              "0",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          },
+          {
+            "node": 3469,
+            "kind": 0,
+            "function": 5,
+            "params": [
+              "0",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 3474
+          },
+          {
+            "node": 3474,
+            "kind": 0,
+            "function": 106,
+            "params": [
+              "270",
+              "0",
+              "0"
+            ],
+            "yes": 3467,
+            "no": 3475,
+            "next": 0
+          },
+          {
+            "node": 3475,
+            "kind": 0,
+            "function": 106,
+            "params": [
+              "300",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 3476,
+            "next": 0
+          },
+          {
+            "node": 3476,
+            "kind": 0,
+            "function": 23,
+            "params": [
+              "satMaxTargetCount",
+              "1",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 3477
+          },
+          {
+            "node": 3477,
+            "kind": 0,
+            "function": 93,
+            "params": [
+              "0",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 3478
+          },
+          {
+            "node": 3478,
+            "kind": 0,
+            "function": 99,
+            "params": [
+              "0",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 3479
+          },
+          {
+            "node": 3479,
+            "kind": 0,
+            "function": 6,
+            "params": [
+              "0",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          },
+          {
+            "node": 3467,
+            "kind": 0,
+            "function": 23,
+            "params": [
+              "satMaxTargetCount",
+              "1",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 3468
+          },
+          {
+            "node": 3468,
+            "kind": 0,
+            "function": 93,
+            "params": [
+              "0",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 3470
+          },
+          {
+            "node": 3470,
+            "kind": 0,
+            "function": 99,
+            "params": [
+              "0",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 3471
+          },
+          {
+            "node": 3471,
+            "kind": 0,
+            "function": 6,
+            "params": [
+              "0",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          }
+        ],
+        "BeforeEffect": [
+          {
+            "node": 547,
+            "kind": 1,
+            "function": 108,
+            "params": [
+              "1",
+              "0",
+              "0"
+            ],
+            "yes": 548,
+            "no": 549,
+            "next": 553
+          },
+          {
+            "node": 553,
+            "kind": 1,
+            "function": 59,
+            "params": [
+              "satAttackType",
+              "spatMag",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          },
+          {
+            "node": 549,
+            "kind": 1,
+            "function": 108,
+            "params": [
+              "256",
+              "0",
+              "0"
+            ],
+            "yes": 551,
+            "no": 550,
+            "next": 0
+          },
+          {
+            "node": 550,
+            "kind": 1,
+            "function": 108,
+            "params": [
+              "512",
+              "0",
+              "0"
+            ],
+            "yes": 552,
+            "no": 0,
+            "next": 0
+          },
+          {
+            "node": 552,
+            "kind": 1,
+            "function": 1,
+            "params": [
+              "2",
+              "10000",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          },
+          {
+            "node": 551,
+            "kind": 1,
+            "function": 1,
+            "params": [
+              "2",
+              "10000",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          },
+          {
+            "node": 548,
+            "kind": 1,
+            "function": 1,
+            "params": [
+              "2",
+              "10000",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          }
+        ]
+      }
+    },
+    {
+      "Index": "Taoist_Summon.60570_Transforme",
+      "PackageFolder": "09_Mercenary",
+      "SpellCommonAttribute.ID": "60570",
+      "SpellCommonAttribute.Class": "32",
+      "SpellCommonAttribute.BindSlot": "4293918944",
+      "SpellCommonAttribute.WeaponTypeR": "262143",
+      "SpellCommonAttribute.WeaponTypeL": "229377",
+      "SpellCommonAttribute.TrigEvent": "1",
+      "SpellCommonAttribute.CastType": "2",
+      "SpellCommonAttribute.AttackType": "1",
+      "SpellCommonAttribute.MaxGrids": "21",
+      "SpellCommonAttribute.MaxTargetCount": "1",
+      "SpellCommonAttribute.SceneDifficultyLimit": "62",
+      "SpellCommonAttribute.SceneTypeLimit": "510",
+      "SpellCommonAttribute.TargetObjectType": "3",
+      "SpellCommonAttribute.TargetRelationship": "1",
+      "SpellCommonAttribute.TargetRace": "4095",
+      "SpellCommonAttribute.TargetSex": "7",
+      "SpellCommonAttribute.TargetDirection": "3",
+      "SpellCommonAttribute.TargetStance": "7",
+      "SpellCommonAttribute.SelfStance": "7",
+      "SpellCommonAttribute.PrepareType": "3",
+      "SpellCommonAttribute.HardTime": "1000",
+      "SpellCommonAttribute.BreakMove": "1",
+      "SpellCommonAttribute.ThreatValue": "1",
+      "SpellCommonAttribute.ThreatMax": "1",
+      "SpellCommonAttribute.IgnoreDefRate": "3300",
+      "SpellCommonAttribute.TrigSpecialEffectRate": "3300",
+      "SpellCommonAttribute.DaytimeLimit": "3",
+      "SpellCommonAttribute.WeatherLimit": "127",
+      "SpellCommonAttribute.Description": "[Heaven-Stealing Seal] Transformation Effect",
+      "SpellCommonAttribute.OnCast": "1831",
+      "ClientCommonAttribute.AbilityName": "[Heaven-Stealing Seal] Transformation Effect",
+      "ClientCommonAttribute.AbilityDescribe": "[Heaven-Stealing Seal] Transformation Effect",
+      "ClientCommonAttribute.RotateSpeed": "983040.000000",
+      "ClientCommonAttribute.CanLevelMax": "3",
+      "ClientCommonAttribute.EquipSpellWhenLearn": "1",
+      "graphs": {
+        "OnCast": [
+          {
+            "node": 1831,
+            "kind": 0,
+            "function": 9,
+            "params": [
+              "60571",
+              "0",
+              "X3"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          }
+        ]
+      }
+    },
+    {
+      "Index": "Taoist_Summon.60571_Transforme_Reduction",
+      "PackageFolder": "09_Mercenary",
+      "SpellCommonAttribute.ID": "60571",
+      "SpellCommonAttribute.Class": "32",
+      "SpellCommonAttribute.BindSlot": "4293918944",
+      "SpellCommonAttribute.WeaponTypeR": "262143",
+      "SpellCommonAttribute.WeaponTypeL": "229377",
+      "SpellCommonAttribute.TrigEvent": "1",
+      "SpellCommonAttribute.CastType": "2",
+      "SpellCommonAttribute.AttackType": "1",
+      "SpellCommonAttribute.MaxTargetCount": "1",
+      "SpellCommonAttribute.SceneDifficultyLimit": "62",
+      "SpellCommonAttribute.SceneTypeLimit": "510",
+      "SpellCommonAttribute.TargetObjectType": "3",
+      "SpellCommonAttribute.TargetRelationship": "1",
+      "SpellCommonAttribute.TargetRace": "4095",
+      "SpellCommonAttribute.TargetSex": "7",
+      "SpellCommonAttribute.TargetDirection": "3",
+      "SpellCommonAttribute.TargetStance": "7",
+      "SpellCommonAttribute.SelfStance": "7",
+      "SpellCommonAttribute.PrepareType": "3",
+      "SpellCommonAttribute.HardTime": "750",
+      "SpellCommonAttribute.BreakMove": "1",
+      "SpellCommonAttribute.ThreatValue": "1",
+      "SpellCommonAttribute.ThreatMax": "1",
+      "SpellCommonAttribute.IgnoreDefRate": "3300",
+      "SpellCommonAttribute.TrigSpecialEffectRate": "3300",
+      "SpellCommonAttribute.DaytimeLimit": "3",
+      "SpellCommonAttribute.WeatherLimit": "127",
+      "SpellCommonAttribute.Description": "[Heaven-Stealing Seal] Transformation Weakness",
+      "SpellCommonAttribute.OnCast": "1830",
+      "ClientCommonAttribute.AbilityName": "[Heaven-Stealing Seal] Transformation Weakness",
+      "ClientCommonAttribute.AbilityDescribe": "[Heaven-Stealing Seal] Transformation Weakness",
+      "ClientCommonAttribute.bUseHitEffectByWeaponBodyMatrialType": "1",
+      "ClientCommonAttribute.RotateSpeed": "983040.000000",
+      "ClientCommonAttribute.ShowOnUI": "1",
+      "ClientCommonAttribute.bShowLeadUI": "1",
+      "ClientCommonAttribute.CanLMouseEquip": "1",
+      "ClientCommonAttribute.CanLevelMax": "3",
+      "ClientCommonAttribute.EquipSpellWhenLearn": "1",
+      "graphs": {
+        "OnCast": [
+          {
+            "node": 1830,
+            "kind": 0,
+            "function": 9,
+            "params": [
+              "60572",
+              "0",
+              "X4"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          }
+        ]
+      }
+    },
+    {
+      "Index": "Taoist_Summon.60580_skeleton",
+      "PackageFolder": "09_Mercenary",
+      "SpellCommonAttribute.ID": "60580",
+      "SpellCommonAttribute.Class": "32",
+      "SpellCommonAttribute.BindSlot": "4293918944",
+      "SpellCommonAttribute.WeaponTypeR": "262143",
+      "SpellCommonAttribute.WeaponTypeL": "229377",
+      "SpellCommonAttribute.CastType": "2",
+      "SpellCommonAttribute.JudgeType": "1",
+      "SpellCommonAttribute.AttackType": "1",
+      "SpellCommonAttribute.ElementaryType": "1",
+      "SpellCommonAttribute.LockType": "4",
+      "SpellCommonAttribute.MaxGrids": "3",
+      "SpellCommonAttribute.RangeType": "6",
+      "SpellCommonAttribute.RangeParam1": "2",
+      "SpellCommonAttribute.IgnoreTargetRadius": "1",
+      "SpellCommonAttribute.MaxTargetCount": "2",
+      "SpellCommonAttribute.SceneDifficultyLimit": "62",
+      "SpellCommonAttribute.SceneTypeLimit": "510",
+      "SpellCommonAttribute.TargetObjectType": "3",
+      "SpellCommonAttribute.TargetRelationship": "4",
+      "SpellCommonAttribute.TargetRace": "4095",
+      "SpellCommonAttribute.TargetSex": "7",
+      "SpellCommonAttribute.TargetDirection": "3",
+      "SpellCommonAttribute.TargetStance": "7",
+      "SpellCommonAttribute.SelfStance": "1",
+      "SpellCommonAttribute.PrepareType": "3",
+      "SpellCommonAttribute.AdjustFaceDirection": "1",
+      "SpellCommonAttribute.HardTime": "538",
+      "SpellCommonAttribute.CancelType": "1",
+      "SpellCommonAttribute.ThreatPct": "10000",
+      "SpellCommonAttribute.ThreatValue": "1",
+      "SpellCommonAttribute.ThreatMax": "99999",
+      "SpellCommonAttribute.IgnoreDefRate": "3300",
+      "SpellCommonAttribute.TrigSpecialEffectRate": "3300",
+      "SpellCommonAttribute.CasterCCLimitBits": "191",
+      "SpellCommonAttribute.DaytimeLimit": "3",
+      "SpellCommonAttribute.WeatherLimit": "127",
+      "SpellCommonAttribute.Description": "[Heaven-Stealing Seal] Skeleton Basic Attack Visual",
+      "ClientCommonAttribute.AbilityName": "[Heaven-Stealing Seal] Skeleton Basic Attack Visual",
+      "ClientCommonAttribute.AbilityDescribe": "[Heaven-Stealing Seal] Skeleton Basic Attack Visual",
+      "ClientCommonAttribute.bUseHitEffectByWeaponBodyMatrialType": "1",
+      "ClientCommonAttribute.RotateSpeed": "983040.000000",
+      "ClientCommonAttribute.CanLevelMax": "3",
+      "ClientCommonAttribute.EquipSpellWhenLearn": "1",
+      "graphs": {}
+    },
+    {
+      "Index": "Taoist_Summon.60581_deathknight",
+      "PackageFolder": "09_Mercenary",
+      "SpellCommonAttribute.ID": "60581",
+      "SpellCommonAttribute.Class": "32",
+      "SpellCommonAttribute.BindSlot": "4293918944",
+      "SpellCommonAttribute.WeaponTypeR": "262143",
+      "SpellCommonAttribute.WeaponTypeL": "229377",
+      "SpellCommonAttribute.CastType": "2",
+      "SpellCommonAttribute.JudgeType": "1",
+      "SpellCommonAttribute.AttackType": "1",
+      "SpellCommonAttribute.ElementaryType": "1",
+      "SpellCommonAttribute.LockType": "4",
+      "SpellCommonAttribute.MaxGrids": "3",
+      "SpellCommonAttribute.RangeType": "6",
+      "SpellCommonAttribute.RangeParam1": "2",
+      "SpellCommonAttribute.IgnoreTargetRadius": "1",
+      "SpellCommonAttribute.MaxTargetCount": "2",
+      "SpellCommonAttribute.SceneDifficultyLimit": "62",
+      "SpellCommonAttribute.SceneTypeLimit": "510",
+      "SpellCommonAttribute.TargetObjectType": "3",
+      "SpellCommonAttribute.TargetRelationship": "4",
+      "SpellCommonAttribute.TargetRace": "4095",
+      "SpellCommonAttribute.TargetSex": "7",
+      "SpellCommonAttribute.TargetDirection": "3",
+      "SpellCommonAttribute.TargetStance": "7",
+      "SpellCommonAttribute.SelfStance": "1",
+      "SpellCommonAttribute.PrepareType": "3",
+      "SpellCommonAttribute.AdjustFaceDirection": "1",
+      "SpellCommonAttribute.HardTime": "538",
+      "SpellCommonAttribute.CancelType": "1",
+      "SpellCommonAttribute.ThreatPct": "10000",
+      "SpellCommonAttribute.ThreatValue": "1",
+      "SpellCommonAttribute.ThreatMax": "99999",
+      "SpellCommonAttribute.IgnoreDefRate": "3300",
+      "SpellCommonAttribute.TrigSpecialEffectRate": "3300",
+      "SpellCommonAttribute.CasterCCLimitBits": "191",
+      "SpellCommonAttribute.DaytimeLimit": "3",
+      "SpellCommonAttribute.WeatherLimit": "127",
+      "SpellCommonAttribute.Description": "[Heaven-Stealing Seal] Monarch Basic Attack Visual",
+      "ClientCommonAttribute.AbilityName": "[Heaven-Stealing Seal] Monarch Basic Attack Visual",
+      "ClientCommonAttribute.AbilityDescribe": "[Heaven-Stealing Seal] Monarch Basic Attack Visual",
+      "ClientCommonAttribute.bUseHitEffectByWeaponBodyMatrialType": "1",
+      "ClientCommonAttribute.RotateSpeed": "983040.000000",
+      "ClientCommonAttribute.CanLevelMax": "3",
+      "ClientCommonAttribute.EquipSpellWhenLearn": "1",
+      "graphs": {}
+    },
+    {
+      "Index": "Taoist_Summon.6060_InBattle_rune2",
+      "PackageFolder": "09_Mercenary",
+      "SpellCommonAttribute.ID": "6060",
+      "SpellCommonAttribute.Class": "32",
+      "SpellCommonAttribute.BindSlot": "4293918944",
+      "SpellCommonAttribute.WeaponTypeR": "262143",
+      "SpellCommonAttribute.WeaponTypeL": "229377",
+      "SpellCommonAttribute.TrigEvent": "1",
+      "SpellCommonAttribute.CastType": "1",
+      "SpellCommonAttribute.AttackType": "1",
+      "SpellCommonAttribute.MaxTargetCount": "1",
+      "SpellCommonAttribute.SceneDifficultyLimit": "62",
+      "SpellCommonAttribute.SceneTypeLimit": "510",
+      "SpellCommonAttribute.TargetObjectType": "3",
+      "SpellCommonAttribute.TargetRelationship": "1",
+      "SpellCommonAttribute.TargetRace": "4095",
+      "SpellCommonAttribute.TargetSex": "7",
+      "SpellCommonAttribute.TargetDirection": "3",
+      "SpellCommonAttribute.TargetStance": "7",
+      "SpellCommonAttribute.SelfStance": "7",
+      "SpellCommonAttribute.PrepareType": "2",
+      "SpellCommonAttribute.PrepareTimeMin": "813",
+      "SpellCommonAttribute.HardTime": "1188",
+      "SpellCommonAttribute.BreakMove": "1",
+      "SpellCommonAttribute.ThreatValue": "1",
+      "SpellCommonAttribute.ThreatMax": "1",
+      "SpellCommonAttribute.IgnoreDefRate": "3300",
+      "SpellCommonAttribute.TrigSpecialEffectRate": "3300",
+      "SpellCommonAttribute.DaytimeLimit": "3",
+      "SpellCommonAttribute.WeatherLimit": "127",
+      "SpellCommonAttribute.Description": "[Divine Beast (Blood Beast Seal)] Enter Combat",
+      "SpellCommonAttribute.OnCast": "3588",
+      "ClientCommonAttribute.AbilityName": "[Divine Beast (Blood Beast Seal)] Enter Combat",
+      "ClientCommonAttribute.AbilityDescribe": "[Divine Beast (Blood Beast Seal)] Enter Combat",
+      "ClientCommonAttribute.bUseHitEffectByWeaponBodyMatrialType": "1",
+      "ClientCommonAttribute.RotateSpeed": "983040.000000",
+      "ClientCommonAttribute.ShowOnUI": "1",
+      "ClientCommonAttribute.bShowLeadUI": "1",
+      "ClientCommonAttribute.CanLMouseEquip": "1",
+      "ClientCommonAttribute.CanLevelMax": "3",
+      "ClientCommonAttribute.EquipSpellWhenLearn": "1",
+      "graphs": {
+        "OnCast": [
+          {
+            "node": 3588,
+            "kind": 0,
+            "function": 9,
+            "params": [
+              "60600",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          }
+        ]
+      }
+    },
+    {
+      "Index": "Taoist_Summon.6061_InBattle_rune3",
+      "PackageFolder": "09_Mercenary",
+      "SpellCommonAttribute.ID": "6061",
+      "SpellCommonAttribute.Class": "32",
+      "SpellCommonAttribute.BindSlot": "4293918944",
+      "SpellCommonAttribute.WeaponTypeR": "262143",
+      "SpellCommonAttribute.WeaponTypeL": "229377",
+      "SpellCommonAttribute.TrigEvent": "1",
+      "SpellCommonAttribute.CastType": "1",
+      "SpellCommonAttribute.AttackType": "1",
+      "SpellCommonAttribute.MaxTargetCount": "1",
+      "SpellCommonAttribute.SceneDifficultyLimit": "62",
+      "SpellCommonAttribute.SceneTypeLimit": "510",
+      "SpellCommonAttribute.TargetObjectType": "3",
+      "SpellCommonAttribute.TargetRelationship": "1",
+      "SpellCommonAttribute.TargetRace": "4095",
+      "SpellCommonAttribute.TargetSex": "7",
+      "SpellCommonAttribute.TargetDirection": "3",
+      "SpellCommonAttribute.TargetStance": "7",
+      "SpellCommonAttribute.SelfStance": "7",
+      "SpellCommonAttribute.PrepareType": "2",
+      "SpellCommonAttribute.PrepareTimeMin": "813",
+      "SpellCommonAttribute.HardTime": "1188",
+      "SpellCommonAttribute.BreakMove": "1",
+      "SpellCommonAttribute.ThreatValue": "1",
+      "SpellCommonAttribute.ThreatMax": "1",
+      "SpellCommonAttribute.IgnoreDefRate": "3300",
+      "SpellCommonAttribute.TrigSpecialEffectRate": "3300",
+      "SpellCommonAttribute.DaytimeLimit": "3",
+      "SpellCommonAttribute.WeatherLimit": "127",
+      "SpellCommonAttribute.Description": "[Divine Beast (Spirit Beast Seal)] Enter Combat",
+      "SpellCommonAttribute.OnCast": "3589",
+      "ClientCommonAttribute.AbilityName": "[Divine Beast (Spirit Beast Seal)] Enter Combat",
+      "ClientCommonAttribute.AbilityDescribe": "[Divine Beast (Spirit Beast Seal)] Enter Combat",
+      "ClientCommonAttribute.bUseHitEffectByWeaponBodyMatrialType": "1",
+      "ClientCommonAttribute.RotateSpeed": "983040.000000",
+      "ClientCommonAttribute.ShowOnUI": "1",
+      "ClientCommonAttribute.bShowLeadUI": "1",
+      "ClientCommonAttribute.CanLMouseEquip": "1",
+      "ClientCommonAttribute.CanLevelMax": "3",
+      "ClientCommonAttribute.EquipSpellWhenLearn": "1",
+      "graphs": {
+        "OnCast": [
+          {
+            "node": 3589,
+            "kind": 0,
+            "function": 9,
+            "params": [
+              "60610",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          }
+        ]
+      }
+    },
+    {
+      "Index": "Taoist_Summon.60550",
+      "PackageFolder": "09_Mercenary",
+      "SpellCommonAttribute.ID": "60550",
+      "SpellCommonAttribute.Class": "32",
+      "SpellCommonAttribute.BindSlot": "4293918944",
+      "SpellCommonAttribute.TrigEvent": "1",
+      "SpellCommonAttribute.CastType": "2",
+      "SpellCommonAttribute.JudgeType": "1",
+      "SpellCommonAttribute.AttackType": "1",
+      "SpellCommonAttribute.ElementaryType": "3",
+      "SpellCommonAttribute.LockType": "4",
+      "SpellCommonAttribute.MaxGrids": "21",
+      "SpellCommonAttribute.RangeType": "7",
+      "SpellCommonAttribute.RangeParam1": "3",
+      "SpellCommonAttribute.MaxTargetCount": "8",
+      "SpellCommonAttribute.SceneDifficultyLimit": "62",
+      "SpellCommonAttribute.SceneTypeLimit": "510",
+      "SpellCommonAttribute.TargetObjectType": "3",
+      "SpellCommonAttribute.TargetRelationship": "4",
+      "SpellCommonAttribute.TargetRace": "4095",
+      "SpellCommonAttribute.TargetSex": "7",
+      "SpellCommonAttribute.TargetDirection": "3",
+      "SpellCommonAttribute.TargetStance": "7",
+      "SpellCommonAttribute.SelfStance": "7",
+      "SpellCommonAttribute.CostType": "3",
+      "SpellCommonAttribute.PrepareType": "3",
+      "SpellCommonAttribute.HardTime": "875",
+      "SpellCommonAttribute.CancelLevel": "1",
+      "SpellCommonAttribute.ThreatPct": "10000",
+      "SpellCommonAttribute.ThreatValue": "1",
+      "SpellCommonAttribute.ThreatMax": "99999",
+      "SpellCommonAttribute.IgnoreDefRate": "3300",
+      "SpellCommonAttribute.TrigSpecialEffectRate": "3300",
+      "SpellCommonAttribute.DaytimeLimit": "3",
+      "SpellCommonAttribute.WeatherLimit": "127",
+      "SpellCommonAttribute.Description": "[Divine Beast (Spirit Beast Seal)] Spirit Beast Fire Ring",
+      "SpellCommonAttribute.OnCast": "103",
+      "SpellCommonAttribute.BeforeEffect": "547",
+      "SpellCommonAttribute.AfterEffect": "3064",
+      "ClientCommonAttribute.AbilityName": "[Divine Beast (Spirit Beast Seal)] Spirit Beast Fire Ring",
+      "ClientCommonAttribute.AbilityDescribe": "[Divine Beast (Spirit Beast Seal)] Spirit Beast Fire Ring",
+      "ClientCommonAttribute.bUseHitEffectByWeaponBodyMatrialType": "1",
+      "ClientCommonAttribute.RotateSpeed": "983040.000000",
+      "ClientCommonAttribute.CanLevelMax": "3",
+      "ClientCommonAttribute.EquipSpellWhenLearn": "1",
+      "graphs": {
+        "OnCast": [
+          {
+            "node": 103,
+            "kind": 0,
+            "function": 70,
+            "params": [
+              "0",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 104
+          },
+          {
+            "node": 104,
+            "kind": 0,
+            "function": 6,
+            "params": [
+              "0",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          }
+        ],
+        "BeforeEffect": [
+          {
+            "node": 547,
+            "kind": 1,
+            "function": 108,
+            "params": [
+              "1",
+              "0",
+              "0"
+            ],
+            "yes": 548,
+            "no": 549,
+            "next": 553
+          },
+          {
+            "node": 553,
+            "kind": 1,
+            "function": 59,
+            "params": [
+              "satAttackType",
+              "spatMag",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          },
+          {
+            "node": 549,
+            "kind": 1,
+            "function": 108,
+            "params": [
+              "256",
+              "0",
+              "0"
+            ],
+            "yes": 551,
+            "no": 550,
+            "next": 0
+          },
+          {
+            "node": 550,
+            "kind": 1,
+            "function": 108,
+            "params": [
+              "512",
+              "0",
+              "0"
+            ],
+            "yes": 552,
+            "no": 0,
+            "next": 0
+          },
+          {
+            "node": 552,
+            "kind": 1,
+            "function": 1,
+            "params": [
+              "2",
+              "10000",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          },
+          {
+            "node": 551,
+            "kind": 1,
+            "function": 1,
+            "params": [
+              "2",
+              "10000",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          },
+          {
+            "node": 548,
+            "kind": 1,
+            "function": 1,
+            "params": [
+              "2",
+              "10000",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          }
+        ],
+        "AfterEffect": [
+          {
+            "node": 3064,
+            "kind": 1,
+            "function": 108,
+            "params": [
+              "32",
+              "0",
+              "0"
+            ],
+            "yes": 3065,
+            "no": 0,
+            "next": 0
+          },
+          {
+            "node": 3065,
+            "kind": 1,
+            "function": 8,
+            "params": [
+              "X4",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          }
+        ]
+      }
+    },
+    {
+      "Index": "Taoist_Summon.6056_NormalAttack_Rune2",
+      "PackageFolder": "09_Mercenary",
+      "SpellCommonAttribute.ID": "6056",
+      "SpellCommonAttribute.Class": "32",
+      "SpellCommonAttribute.BindSlot": "4293918944",
+      "SpellCommonAttribute.WeaponTypeR": "262143",
+      "SpellCommonAttribute.WeaponTypeL": "229377",
+      "SpellCommonAttribute.TrigEvent": "1",
+      "SpellCommonAttribute.CastType": "1",
+      "SpellCommonAttribute.JudgeType": "1",
+      "SpellCommonAttribute.AttackType": "1",
+      "SpellCommonAttribute.ElementaryType": "3",
+      "SpellCommonAttribute.LockType": "1",
+      "SpellCommonAttribute.MaxGrids": "3",
+      "SpellCommonAttribute.RangeType": "6",
+      "SpellCommonAttribute.RangeParam1": "2",
+      "SpellCommonAttribute.IgnoreTargetRadius": "1",
+      "SpellCommonAttribute.MaxTargetCount": "2",
+      "SpellCommonAttribute.SceneDifficultyLimit": "62",
+      "SpellCommonAttribute.SceneTypeLimit": "510",
+      "SpellCommonAttribute.TargetObjectType": "3",
+      "SpellCommonAttribute.TargetRelationship": "4",
+      "SpellCommonAttribute.TargetRace": "4095",
+      "SpellCommonAttribute.TargetSex": "7",
+      "SpellCommonAttribute.TargetDirection": "3",
+      "SpellCommonAttribute.TargetStance": "7",
+      "SpellCommonAttribute.SelfStance": "1",
+      "SpellCommonAttribute.PrepareType": "2",
+      "SpellCommonAttribute.PrepareTimeMin": "375",
+      "SpellCommonAttribute.HardTime": "538",
+      "SpellCommonAttribute.CancelType": "1",
+      "SpellCommonAttribute.ThreatPct": "10000",
+      "SpellCommonAttribute.ThreatValue": "1",
+      "SpellCommonAttribute.ThreatMax": "99999",
+      "SpellCommonAttribute.IgnoreDefRate": "3300",
+      "SpellCommonAttribute.TrigSpecialEffectRate": "3300",
+      "SpellCommonAttribute.CasterCCLimitBits": "191",
+      "SpellCommonAttribute.DaytimeLimit": "3",
+      "SpellCommonAttribute.WeatherLimit": "127",
+      "SpellCommonAttribute.ExCastTime1": "313",
+      "SpellCommonAttribute.MonsterChaseDelayTime": "63",
+      "SpellCommonAttribute.Description": "[Divine Beast (Blood Beast Seal)] Blood Beast Claw Strike",
+      "SpellCommonAttribute.OnExCast1": "3500",
+      "SpellCommonAttribute.OnPrepare": "3547",
+      "SpellCommonAttribute.OnCast": "3466",
+      "SpellCommonAttribute.BeforeEffect": "3066",
+      "ClientCommonAttribute.AbilityName": "[Divine Beast (Blood Beast Seal)] Blood Beast Claw Strike",
+      "ClientCommonAttribute.AbilityDescribe": "[Divine Beast (Blood Beast Seal)] Blood Beast Claw Strike",
+      "ClientCommonAttribute.bUseHitEffectByWeaponBodyMatrialType": "1",
+      "ClientCommonAttribute.RotateSpeed": "983040.000000",
+      "ClientCommonAttribute.CanLevelMax": "3",
+      "ClientCommonAttribute.EquipSpellWhenLearn": "1",
+      "graphs": {
+        "OnExCast1": [
+          {
+            "node": 3500,
+            "kind": 0,
+            "function": 79,
+            "params": [
+              "0",
+              "0",
+              "0"
+            ],
+            "yes": 3501,
+            "no": 0,
+            "next": 0
+          },
+          {
+            "node": 3501,
+            "kind": 0,
+            "function": 91,
+            "params": [
+              "0",
+              "360",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          }
+        ],
+        "OnPrepare": [
+          {
+            "node": 3547,
+            "kind": 0,
+            "function": 58,
+            "params": [
+              "6",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 3557,
+            "next": 3558
+          },
+          {
+            "node": 3558,
+            "kind": 0,
+            "function": 191,
+            "params": [
+              "0",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 3575,
+            "next": 3548
+          },
+          {
+            "node": 3548,
+            "kind": 0,
+            "function": 85,
+            "params": [
+              "b(otRole)",
+              "b(spcPlayer)",
+              "3"
+            ],
+            "yes": 3553,
+            "no": 3552,
+            "next": 0
+          },
+          {
+            "node": 3552,
+            "kind": 0,
+            "function": 241,
+            "params": [
+              "0",
+              "0",
+              "0"
+            ],
+            "yes": 3554,
+            "no": 3555,
+            "next": 0
+          },
+          {
+            "node": 3555,
+            "kind": 0,
+            "function": 27,
+            "params": [
+              "60561",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          },
+          {
+            "node": 3554,
+            "kind": 0,
+            "function": 27,
+            "params": [
+              "60560",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 3574
+          },
+          {
+            "node": 3574,
+            "kind": 0,
+            "function": 138,
+            "params": [
+              "1",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          },
+          {
+            "node": 3553,
+            "kind": 0,
+            "function": 235,
+            "params": [
+              "700",
+              "1000",
+              "0"
+            ],
+            "yes": 3556,
+            "no": 3551,
+            "next": 0
+          },
+          {
+            "node": 3551,
+            "kind": 0,
+            "function": 27,
+            "params": [
+              "60561",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          },
+          {
+            "node": 3556,
+            "kind": 0,
+            "function": 27,
+            "params": [
+              "60560",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 3573
+          },
+          {
+            "node": 3573,
+            "kind": 0,
+            "function": 138,
+            "params": [
+              "1",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          },
+          {
+            "node": 3575,
+            "kind": 0,
+            "function": 85,
+            "params": [
+              "b(otRole)",
+              "b(spcPlayer)",
+              "3"
+            ],
+            "yes": 3559,
+            "no": 0,
+            "next": 0
+          },
+          {
+            "node": 3559,
+            "kind": 0,
+            "function": 198,
+            "params": [
+              "0",
+              "0",
+              "0"
+            ],
+            "yes": 3549,
+            "no": 3550,
+            "next": 0
+          },
+          {
+            "node": 3550,
+            "kind": 0,
+            "function": 106,
+            "params": [
+              "270",
+              "0",
+              "0"
+            ],
+            "yes": 3570,
+            "no": 3571,
+            "next": 0
+          },
+          {
+            "node": 3571,
+            "kind": 0,
+            "function": 106,
+            "params": [
+              "300",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 3572,
+            "next": 0
+          },
+          {
+            "node": 3572,
+            "kind": 0,
+            "function": 225,
+            "params": [
+              "0",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          },
+          {
+            "node": 3570,
+            "kind": 0,
+            "function": 225,
+            "params": [
+              "0",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          },
+          {
+            "node": 3549,
+            "kind": 0,
+            "function": 106,
+            "params": [
+              "305",
+              "0",
+              "0"
+            ],
+            "yes": 3560,
+            "no": 3562,
+            "next": 0
+          },
+          {
+            "node": 3562,
+            "kind": 0,
+            "function": 106,
+            "params": [
+              "395",
+              "0",
+              "0"
+            ],
+            "yes": 3563,
+            "no": 3565,
+            "next": 0
+          },
+          {
+            "node": 3565,
+            "kind": 0,
+            "function": 106,
+            "params": [
+              "480",
+              "0",
+              "0"
+            ],
+            "yes": 3566,
+            "no": 3568,
+            "next": 0
+          },
+          {
+            "node": 3568,
+            "kind": 0,
+            "function": 39,
+            "params": [
+              "4000",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 3569,
+            "next": 0
+          },
+          {
+            "node": 3569,
+            "kind": 0,
+            "function": 225,
+            "params": [
+              "0",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          },
+          {
+            "node": 3566,
+            "kind": 0,
+            "function": 39,
+            "params": [
+              "2500",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 3567,
+            "next": 0
+          },
+          {
+            "node": 3567,
+            "kind": 0,
+            "function": 225,
+            "params": [
+              "0",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          },
+          {
+            "node": 3563,
+            "kind": 0,
+            "function": 39,
+            "params": [
+              "5000",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 3564,
+            "next": 0
+          },
+          {
+            "node": 3564,
+            "kind": 0,
+            "function": 225,
+            "params": [
+              "0",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          },
+          {
+            "node": 3560,
+            "kind": 0,
+            "function": 39,
+            "params": [
+              "6500",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 3561,
+            "next": 0
+          },
+          {
+            "node": 3561,
+            "kind": 0,
+            "function": 225,
+            "params": [
+              "0",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          },
+          {
+            "node": 3557,
+            "kind": 0,
+            "function": 69,
+            "params": [
+              "60600",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          }
+        ],
+        "OnCast": [
+          {
+            "node": 3466,
+            "kind": 0,
+            "function": 79,
+            "params": [
+              "0",
+              "0",
+              "0"
+            ],
+            "yes": 3469,
+            "no": 3472,
+            "next": 0
+          },
+          {
+            "node": 3472,
+            "kind": 0,
+            "function": 70,
+            "params": [
+              "0",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 3473
+          },
+          {
+            "node": 3473,
+            "kind": 0,
+            "function": 48,
+            "params": [
+              "0",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          },
+          {
+            "node": 3469,
+            "kind": 0,
+            "function": 5,
+            "params": [
+              "0",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 3474
+          },
+          {
+            "node": 3474,
+            "kind": 0,
+            "function": 106,
+            "params": [
+              "270",
+              "0",
+              "0"
+            ],
+            "yes": 3467,
+            "no": 3475,
+            "next": 0
+          },
+          {
+            "node": 3475,
+            "kind": 0,
+            "function": 106,
+            "params": [
+              "300",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 3476,
+            "next": 0
+          },
+          {
+            "node": 3476,
+            "kind": 0,
+            "function": 23,
+            "params": [
+              "satMaxTargetCount",
+              "1",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 3477
+          },
+          {
+            "node": 3477,
+            "kind": 0,
+            "function": 93,
+            "params": [
+              "0",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 3478
+          },
+          {
+            "node": 3478,
+            "kind": 0,
+            "function": 99,
+            "params": [
+              "0",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 3479
+          },
+          {
+            "node": 3479,
+            "kind": 0,
+            "function": 6,
+            "params": [
+              "0",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          },
+          {
+            "node": 3467,
+            "kind": 0,
+            "function": 23,
+            "params": [
+              "satMaxTargetCount",
+              "1",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 3468
+          },
+          {
+            "node": 3468,
+            "kind": 0,
+            "function": 93,
+            "params": [
+              "0",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 3470
+          },
+          {
+            "node": 3470,
+            "kind": 0,
+            "function": 99,
+            "params": [
+              "0",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 3471
+          },
+          {
+            "node": 3471,
+            "kind": 0,
+            "function": 6,
+            "params": [
+              "0",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          }
+        ],
+        "BeforeEffect": [
+          {
+            "node": 3066,
+            "kind": 1,
+            "function": 64,
+            "params": [
+              "1",
+              "0",
+              "0"
+            ],
+            "yes": 3067,
+            "no": 0,
+            "next": 3071
+          },
+          {
+            "node": 3071,
+            "kind": 1,
+            "function": 108,
+            "params": [
+              "1",
+              "0",
+              "0"
+            ],
+            "yes": 3074,
+            "no": 3072,
+            "next": 3077
+          },
+          {
+            "node": 3077,
+            "kind": 1,
+            "function": 59,
+            "params": [
+              "satAttackType",
+              "spatMag",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          },
+          {
+            "node": 3072,
+            "kind": 1,
+            "function": 108,
+            "params": [
+              "256",
+              "0",
+              "0"
+            ],
+            "yes": 3075,
+            "no": 3073,
+            "next": 0
+          },
+          {
+            "node": 3073,
+            "kind": 1,
+            "function": 108,
+            "params": [
+              "512",
+              "0",
+              "0"
+            ],
+            "yes": 3076,
+            "no": 0,
+            "next": 0
+          },
+          {
+            "node": 3076,
+            "kind": 1,
+            "function": 1,
+            "params": [
+              "2",
+              "10000",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          },
+          {
+            "node": 3075,
+            "kind": 1,
+            "function": 1,
+            "params": [
+              "2",
+              "10000",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          },
+          {
+            "node": 3074,
+            "kind": 1,
+            "function": 1,
+            "params": [
+              "2",
+              "10000",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          },
+          {
+            "node": 3067,
+            "kind": 1,
+            "function": 22,
+            "params": [
+              "b(otRole)",
+              "b(spcPlayer)",
+              "3"
+            ],
+            "yes": 3068,
+            "no": 3069,
+            "next": 0
+          },
+          {
+            "node": 3069,
+            "kind": 1,
+            "function": 89,
+            "params": [
+              "0",
+              "0",
+              "0"
+            ],
+            "yes": 3070,
+            "no": 0,
+            "next": 0
+          },
+          {
+            "node": 3070,
+            "kind": 1,
+            "function": 1,
+            "params": [
+              "X2",
+              "10000",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          },
+          {
+            "node": 3068,
+            "kind": 1,
+            "function": 1,
+            "params": [
+              "X1",
+              "10000",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 3078
+          },
+          {
+            "node": 3078,
+            "kind": 1,
+            "function": 138,
+            "params": [
+              "-1",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          }
+        ]
+      }
+    },
+    {
+      "Index": "Taoist_Summon.6058_DeathKnight_NormalAttack",
+      "PackageFolder": "09_Mercenary",
+      "SpellCommonAttribute.ID": "6058",
+      "SpellCommonAttribute.Class": "32",
+      "SpellCommonAttribute.BindSlot": "4293918944",
+      "SpellCommonAttribute.WeaponTypeR": "262143",
+      "SpellCommonAttribute.WeaponTypeL": "229377",
+      "SpellCommonAttribute.TrigEvent": "1",
+      "SpellCommonAttribute.CastType": "1",
+      "SpellCommonAttribute.JudgeType": "1",
+      "SpellCommonAttribute.AttackType": "1",
+      "SpellCommonAttribute.LockType": "1",
+      "SpellCommonAttribute.MaxGrids": "3",
+      "SpellCommonAttribute.RangeType": "6",
+      "SpellCommonAttribute.RangeParam1": "1",
+      "SpellCommonAttribute.MaxTargetCount": "1",
+      "SpellCommonAttribute.SceneDifficultyLimit": "62",
+      "SpellCommonAttribute.SceneTypeLimit": "510",
+      "SpellCommonAttribute.TargetObjectType": "3",
+      "SpellCommonAttribute.TargetRelationship": "4",
+      "SpellCommonAttribute.TargetRace": "4095",
+      "SpellCommonAttribute.TargetSex": "7",
+      "SpellCommonAttribute.TargetDirection": "3",
+      "SpellCommonAttribute.TargetStance": "7",
+      "SpellCommonAttribute.SelfStance": "1",
+      "SpellCommonAttribute.PrepareType": "2",
+      "SpellCommonAttribute.AdjustFaceDirection": "1",
+      "SpellCommonAttribute.PrepareTimeMin": "250",
+      "SpellCommonAttribute.HardTime": "688",
+      "SpellCommonAttribute.ThreatValue": "1",
+      "SpellCommonAttribute.ThreatMax": "1",
+      "SpellCommonAttribute.IgnoreDefRate": "3300",
+      "SpellCommonAttribute.TrigSpecialEffectRate": "3300",
+      "SpellCommonAttribute.CasterCCLimitBits": "191",
+      "SpellCommonAttribute.DaytimeLimit": "3",
+      "SpellCommonAttribute.WeatherLimit": "127",
+      "SpellCommonAttribute.Description": "[Skeleton (Heaven-Stealing Seal)] Double Attack",
+      "SpellCommonAttribute.OnPrepare": "3576",
+      "SpellCommonAttribute.OnCast": "3458",
+      "SpellCommonAttribute.BeforeEffect": "3079",
+      "ClientCommonAttribute.AbilityName": "[Skeleton (Heaven-Stealing Seal)] Double Attack",
+      "ClientCommonAttribute.AbilityDescribe": "[Skeleton (Heaven-Stealing Seal)] Double Attack",
+      "ClientCommonAttribute.bUseHitEffectByWeaponBodyMatrialType": "1",
+      "ClientCommonAttribute.RotateSpeed": "983040.000000",
+      "ClientCommonAttribute.CanLevelMax": "3",
+      "ClientCommonAttribute.EquipSpellWhenLearn": "1",
+      "graphs": {
+        "OnPrepare": [
+          {
+            "node": 3576,
+            "kind": 0,
+            "function": 79,
+            "params": [
+              "0",
+              "0",
+              "0"
+            ],
+            "yes": 3577,
+            "no": 0,
+            "next": 3582
+          },
+          {
+            "node": 3582,
+            "kind": 0,
+            "function": 58,
+            "params": [
+              "14",
+              "0",
+              "0"
+            ],
+            "yes": 3583,
+            "no": 3584,
+            "next": 0
+          },
+          {
+            "node": 3584,
+            "kind": 0,
+            "function": 27,
+            "params": [
+              "60580",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          },
+          {
+            "node": 3583,
+            "kind": 0,
+            "function": 27,
+            "params": [
+              "60581",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          },
+          {
+            "node": 3577,
+            "kind": 0,
+            "function": 191,
+            "params": [
+              "0",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 3585,
+            "next": 0
+          },
+          {
+            "node": 3585,
+            "kind": 0,
+            "function": 85,
+            "params": [
+              "b(otRole)",
+              "b(spcPlayer)",
+              "3"
+            ],
+            "yes": 3578,
+            "no": 0,
+            "next": 0
+          },
+          {
+            "node": 3578,
+            "kind": 0,
+            "function": 198,
+            "params": [
+              "0",
+              "0",
+              "0"
+            ],
+            "yes": 3580,
+            "no": 3579,
+            "next": 0
+          },
+          {
+            "node": 3579,
+            "kind": 0,
+            "function": 225,
+            "params": [
+              "0",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          },
+          {
+            "node": 3580,
+            "kind": 0,
+            "function": 39,
+            "params": [
+              "5000",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 3581,
+            "next": 0
+          },
+          {
+            "node": 3581,
+            "kind": 0,
+            "function": 225,
+            "params": [
+              "0",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          }
+        ],
+        "OnCast": [
+          {
+            "node": 3458,
+            "kind": 0,
+            "function": 79,
+            "params": [
+              "0",
+              "0",
+              "0"
+            ],
+            "yes": 3459,
+            "no": 3460,
+            "next": 0
+          },
+          {
+            "node": 3460,
+            "kind": 0,
+            "function": 70,
+            "params": [
+              "0",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 3461
+          },
+          {
+            "node": 3461,
+            "kind": 0,
+            "function": 6,
+            "params": [
+              "0",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          },
+          {
+            "node": 3459,
+            "kind": 0,
+            "function": 5,
+            "params": [
+              "0",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          }
+        ],
+        "BeforeEffect": [
+          {
+            "node": 3079,
+            "kind": 1,
+            "function": 43,
+            "params": [
+              "14",
+              "0",
+              "0"
+            ],
+            "yes": 3080,
+            "no": 0,
+            "next": 0
+          },
+          {
+            "node": 3080,
+            "kind": 1,
+            "function": 22,
+            "params": [
+              "b(otRole)",
+              "b(spcPlayer)",
+              "3"
+            ],
+            "yes": 3083,
+            "no": 3081,
+            "next": 0
+          },
+          {
+            "node": 3081,
+            "kind": 1,
+            "function": 44,
+            "params": [
+              "0",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 3082,
+            "next": 0
+          },
+          {
+            "node": 3082,
+            "kind": 1,
+            "function": 1,
+            "params": [
+              "X1",
+              "10000",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          },
+          {
+            "node": 3083,
+            "kind": 1,
+            "function": 138,
+            "params": [
+              "-1",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          }
+        ]
+      }
+    },
+    {
+      "Index": "Taoist_Summon.6057_Transforme",
+      "PackageFolder": "09_Mercenary",
+      "SpellCommonAttribute.ID": "6057",
+      "SpellCommonAttribute.Class": "32",
+      "SpellCommonAttribute.BindSlot": "4293918944",
+      "SpellCommonAttribute.WeaponTypeR": "262143",
+      "SpellCommonAttribute.WeaponTypeL": "229377",
+      "SpellCommonAttribute.TrigEvent": "1",
+      "SpellCommonAttribute.CastType": "1",
+      "SpellCommonAttribute.AttackType": "1",
+      "SpellCommonAttribute.MaxTargetCount": "1",
+      "SpellCommonAttribute.SceneDifficultyLimit": "62",
+      "SpellCommonAttribute.SceneTypeLimit": "510",
+      "SpellCommonAttribute.TargetObjectType": "3",
+      "SpellCommonAttribute.TargetRelationship": "1",
+      "SpellCommonAttribute.TargetRace": "4095",
+      "SpellCommonAttribute.TargetSex": "7",
+      "SpellCommonAttribute.TargetDirection": "3",
+      "SpellCommonAttribute.TargetStance": "7",
+      "SpellCommonAttribute.SelfStance": "7",
+      "SpellCommonAttribute.PrepareType": "3",
+      "SpellCommonAttribute.HardTime": "750",
+      "SpellCommonAttribute.BreakMove": "1",
+      "SpellCommonAttribute.ThreatValue": "1",
+      "SpellCommonAttribute.ThreatMax": "1",
+      "SpellCommonAttribute.IgnoreDefRate": "3300",
+      "SpellCommonAttribute.TrigSpecialEffectRate": "3300",
+      "SpellCommonAttribute.DaytimeLimit": "3",
+      "SpellCommonAttribute.WeatherLimit": "127",
+      "SpellCommonAttribute.Description": "[Skeleton (Heaven-Stealing Seal)] Monarch Transformation",
+      "SpellCommonAttribute.OnCast": "1832",
+      "ClientCommonAttribute.AbilityName": "[Skeleton (Heaven-Stealing Seal)] Monarch Transformation",
+      "ClientCommonAttribute.AbilityDescribe": "[Skeleton (Heaven-Stealing Seal)] Monarch Transformation",
+      "ClientCommonAttribute.RotateSpeed": "983040.000000",
+      "ClientCommonAttribute.CanLevelMax": "3",
+      "ClientCommonAttribute.EquipSpellWhenLearn": "1",
+      "graphs": {
+        "OnCast": [
+          {
+            "node": 1832,
+            "kind": 0,
+            "function": 9,
+            "params": [
+              "60570",
+              "1",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          }
+        ]
+      }
+    }
+  ],
+  "aura.txt": [
+    {
+      "Index": "CQ_Skill_Monster.60490_Burn",
+      "PackageFolder": "CQ_Buff",
+      "RemoveWhenDead": "1",
+      "IgnoreDefense": "1",
+      "Category": "2",
+      "Type": "24",
+      "StackSameIdSameCaster": "1",
+      "StackSameTypeSameCaster": "1",
+      "StackSameGroupSameCaster": "3",
+      "StackSameIdDiffCaster": "1",
+      "StackSameTypeDiffCaster": "1",
+      "StackSameGroupDiffCaster": "3",
+      "AttackType": "1",
+      "ElementaryType": "3",
+      "EffectValueX": "3",
+      "ResistType": "4",
+      "TemplateID": "60490",
+      "BuffName": "Holy Beast Burn",
+      "Duration": "6000",
+      "Delay": "1250",
+      "Interval": "1000",
+      "InitStackCount": "1",
+      "MaxStackCount": "1",
+      "StrengthLevel": "1",
+      "DisplayValue": "39",
+      "OnTimeupID": "172",
+      "graphs": {
+        "OnTimeupID": [
+          {
+            "node": 172,
+            "kind": 0,
+            "function": 63,
+            "params": [
+              "0",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 173
+          },
+          {
+            "node": 173,
+            "kind": 0,
+            "function": 260,
+            "params": [
+              "-1",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          }
+        ]
+      }
+    },
+    {
+      "Index": "CQ_Skill_Monster.60571_PowerHp",
+      "PackageFolder": "CQ_Buff",
+      "TrigOnRemoveWhenTimeup": "1",
+      "RemoveWhenDead": "1",
+      "SaveToDB": "1",
+      "Category": "1",
+      "Type": "14",
+      "StackSameTypeSameCaster": "1",
+      "StackSameGroupSameCaster": "3",
+      "StackSameTypeDiffCaster": "1",
+      "StackSameGroupDiffCaster": "3",
+      "DisplayGroup": "1",
+      "TemplateID": "60571",
+      "BuffName": "Undead Lord",
+      "Group": "6057",
+      "Duration": "60000",
+      "Interval": "60000",
+      "InitStackCount": "1",
+      "MaxStackCount": "1",
+      "StrengthLevel": "1",
+      "DisplayValue": "99",
+      "OnAppendID": "1826",
+      "OnRemoveID": "1825",
+      "graphs": {
+        "OnAppendID": [
+          {
+            "node": 1826,
+            "kind": 0,
+            "function": 59,
+            "params": [
+              "14",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 1827
+          },
+          {
+            "node": 1827,
+            "kind": 0,
+            "function": 2,
+            "params": [
+              "catMaxPhyDef",
+              "X1",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 1828
+          },
+          {
+            "node": 1828,
+            "kind": 0,
+            "function": 2,
+            "params": [
+              "catMaxMagDef",
+              "X2",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          }
+        ],
+        "OnRemoveID": [
+          {
+            "node": 1825,
+            "kind": 0,
+            "function": 61,
+            "params": [
+              "60571",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          }
+        ]
+      }
+    },
+    {
+      "Index": "CQ_Skill_Monster.60631_Bigger",
+      "PackageFolder": "CQ_Buff",
+      "TrigOnRemoveWhenTimeup": "1",
+      "RemoveWhenDead": "1",
+      "SaveToDB": "1",
+      "Category": "1",
+      "Type": "13",
+      "StackSameIdSameCaster": "1",
+      "StackSameTypeSameCaster": "1",
+      "StackSameGroupSameCaster": "3",
+      "StackSameIdDiffCaster": "1",
+      "StackSameTypeDiffCaster": "1",
+      "StackSameGroupDiffCaster": "3",
+      "TemplateID": "60631",
+      "BuffName": "Berserk State",
+      "Duration": "30000",
+      "Interval": "1000",
+      "InitStackCount": "1",
+      "MaxStackCount": "1",
+      "StrengthLevel": "1",
+      "DisplayValue": "100",
+      "OnAppendID": "3611",
+      "OnTimeupID": "3618",
+      "OnRemoveID": "3448",
+      "graphs": {
+        "OnAppendID": [
+          {
+            "node": 3611,
+            "kind": 0,
+            "function": 59,
+            "params": [
+              "28",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 3612
+          },
+          {
+            "node": 3612,
+            "kind": 0,
+            "function": 14,
+            "params": [
+              "meoOnBulletHitAsCaster",
+              "3091",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 3613
+          },
+          {
+            "node": 3613,
+            "kind": 0,
+            "function": 1,
+            "params": [
+              "catPhyDef",
+              "6",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 3614
+          },
+          {
+            "node": 3614,
+            "kind": 0,
+            "function": 1,
+            "params": [
+              "catMaxPhyDef",
+              "6",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 3615
+          },
+          {
+            "node": 3615,
+            "kind": 0,
+            "function": 1,
+            "params": [
+              "catMagDef",
+              "6",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 3616
+          },
+          {
+            "node": 3616,
+            "kind": 0,
+            "function": 1,
+            "params": [
+              "catMaxMagDef",
+              "6",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 3617
+          },
+          {
+            "node": 3617,
+            "kind": 0,
+            "function": 1,
+            "params": [
+              "catWalkSpeed",
+              "-100",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          }
+        ],
+        "OnTimeupID": [
+          {
+            "node": 3618,
+            "kind": 0,
+            "function": 58,
+            "params": [
+              "6",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 3619,
+            "next": 0
+          },
+          {
+            "node": 3619,
+            "kind": 0,
+            "function": 118,
+            "params": [
+              "0",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          }
+        ],
+        "OnRemoveID": [
+          {
+            "node": 3448,
+            "kind": 0,
+            "function": 69,
+            "params": [
+              "60362",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          }
+        ]
+      }
+    },
+    {
+      "Index": "CQ_Skill_Monster.60570_CheckHp",
+      "PackageFolder": "CQ_Buff",
+      "RemoveWhenDead": "1",
+      "SaveToDB": "1",
+      "Eternal": "1",
+      "Category": "1",
+      "StackSameTypeSameCaster": "3",
+      "StackSameGroupSameCaster": "3",
+      "StackSameTypeDiffCaster": "3",
+      "StackSameGroupDiffCaster": "3",
+      "TemplateID": "60570",
+      "BuffName": "[Heaven Stealing Seal] Trigger Transformation",
+      "Duration": "3600000",
+      "Interval": "3600000",
+      "InitStackCount": "1",
+      "MaxStackCount": "1",
+      "StrengthLevel": "1",
+      "OnAppendID": "1824",
+      "graphs": {
+        "OnAppendID": [
+          {
+            "node": 1824,
+            "kind": 0,
+            "function": 14,
+            "params": [
+              "meoAfterDamageAsTarget",
+              "1012",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          }
+        ]
+      }
+    },
+    {
+      "Index": "CQ_Skill_Monster.60572_PowerDown",
+      "PackageFolder": "CQ_Buff",
+      "RemoveWhenDead": "1",
+      "SaveToDB": "1",
+      "Category": "2",
+      "Type": "14",
+      "StackSameIdSameCaster": "1",
+      "StackSameTypeSameCaster": "1",
+      "StackSameGroupSameCaster": "3",
+      "StackSameIdDiffCaster": "1",
+      "StackSameTypeDiffCaster": "1",
+      "StackSameGroupDiffCaster": "3",
+      "TemplateID": "60572",
+      "BuffName": "Weakness",
+      "Group": "6057",
+      "Duration": "30000",
+      "Interval": "30000",
+      "InitStackCount": "1",
+      "MaxStackCount": "1",
+      "StrengthLevel": "2",
+      "graphs": {}
+    },
+    {
+      "Index": "CQ_Skill_Monster.60630_MainFunction",
+      "PackageFolder": "CQ_Buff",
+      "RemoveWhenDead": "1",
+      "SaveToDB": "1",
+      "HiddenToClient": "1",
+      "HiddenToSelf": "1",
+      "Eternal": "1",
+      "Category": "1",
+      "StackSameIdSameCaster": "1",
+      "StackSameTypeSameCaster": "3",
+      "StackSameGroupSameCaster": "3",
+      "StackSameIdDiffCaster": "1",
+      "StackSameTypeDiffCaster": "3",
+      "StackSameGroupDiffCaster": "3",
+      "TemplateID": "60630",
+      "BuffName": "Bloodthirsty Rage",
+      "Duration": "86400000",
+      "Interval": "2000",
+      "OnAppendID": "3610",
+      "graphs": {
+        "OnAppendID": [
+          {
+            "node": 3610,
+            "kind": 0,
+            "function": 14,
+            "params": [
+              "meoOnCharCastSuccess",
+              "3597",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          }
+        ]
+      }
+    },
+    {
+      "Index": "CQ_Skill_Taoist.60560_AtkUp",
+      "PackageFolder": "CQ_Buff",
+      "TimeCover": "1",
+      "RemoveWhenDead": "1",
+      "SaveToDB": "1",
+      "Category": "1",
+      "StackSameTypeSameCaster": "1",
+      "StackSameGroupSameCaster": "3",
+      "StackSameTypeDiffCaster": "1",
+      "StackSameGroupDiffCaster": "3",
+      "TemplateID": "60560",
+      "BuffName": "Blood Beast Talent",
+      "Duration": "3600000",
+      "Interval": "3600000",
+      "InitStackCount": "1",
+      "MaxStackCount": "1",
+      "StrengthLevel": "1",
+      "OnAppendID": "1823",
+      "graphs": {
+        "OnAppendID": [
+          {
+            "node": 1823,
+            "kind": 0,
+            "function": 2,
+            "params": [
+              "catMaxPhyAtk",
+              "X1",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          }
+        ]
+      }
+    }
+  ],
+  "event1012": [
+    {
+      "node": 1012,
+      "kind": 1,
+      "function": 35,
+      "params": [
+        "0",
+        "9000",
+        "0"
+      ],
+      "yes": 1013,
+      "no": 0,
+      "next": 0
+    },
+    {
+      "node": 1013,
+      "kind": 1,
+      "function": 117,
+      "params": [
+        "300",
+        "5000",
+        "0"
+      ],
+      "yes": 1015,
+      "no": 0,
+      "next": 0
+    },
+    {
+      "node": 1015,
+      "kind": 1,
+      "function": 30,
+      "params": [
+        "14",
+        "0",
+        "0"
+      ],
+      "yes": 0,
+      "no": 1014,
+      "next": 0
+    },
+    {
+      "node": 1014,
+      "kind": 1,
+      "function": 38,
+      "params": [
+        "60570",
+        "0",
+        "0"
+      ],
+      "yes": 0,
+      "no": 0,
+      "next": 0
+    }
+  ]
+}

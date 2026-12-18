@@ -25,6 +25,9 @@ public:
 	INT32 GetHighestLevel(INT32 nSpellID);
 
 	CSpellTemplate* FindSpellTemplate(INT32 nSpellID, INT32 nSpellLevel, INT32 nRuneID);
+	// Internal triggers may reference a hidden, rank-independent child. Player
+	// learning/casting keeps the exact-rank lookup above.
+	CSpellTemplate* FindTriggeredSpellTemplate(INT32 nSpellID, INT32 nSpellLevel, INT32 nRuneID);
 
 	CSpellTemplate* SetSpellTemplate(INT32 nSpellID, INT32 nSpellLevel, INT32 nRuneID, const SPELL_ENTRY* pData);
 

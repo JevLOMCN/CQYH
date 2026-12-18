@@ -449,8 +449,8 @@ function PetAiInit(owner)
 
 	--print("final walk "..walk_spd);
 
-	npc:GetAttrList():SetAttrA(npc, catWalkSpeed, walk_spd);
-	npc:SetGlobalCDDelayFrame(atk_spd);
+	npc:GetAttrList():SetAttrA(npc, catWalkSpeed, math.floor(walk_spd));
+	npc:SetGlobalCDDelayFrame(math.floor(atk_spd));
 
 	ai_processor:SetVariable(PET_AI_IS_EXTRA_WALK, 0);
 	ai_processor:SetVariable(PET_AIV_MAGE_PET_SPELL_ID, original_ai_data.nSpellID[nastNormalSpell1]);

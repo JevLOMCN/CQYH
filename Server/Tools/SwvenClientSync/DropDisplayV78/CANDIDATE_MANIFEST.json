@@ -1,0 +1,90 @@
+{
+  "files": [
+    {
+      "name": "CanonicalDropEnvelope.cs",
+      "path": "D:\\1.05\\compat-audit-20261213\\v78-drop-display\\CanonicalDropEnvelope.cs",
+      "sha256": "E7107803FE0AF30FBDE58E92E3AA04D0D7302BF4F31BC12287C295B8715DA867"
+    },
+    {
+      "name": "DropSnapshot.h",
+      "path": "D:\\1.05\\compat-audit-20261213\\v78-drop-display\\DropSnapshot.h",
+      "sha256": "819D28826C4B9094C4EE0323C79A481CE78187A8FAAA59E5B1C2C51D0E43D13D"
+    },
+    {
+      "name": "OwnedDropBridge.h",
+      "path": "D:\\1.05\\compat-audit-20261213\\v78-drop-display\\OwnedDropBridge.h",
+      "sha256": "6CA427202FB9DCFD2E1CB1202C150A444C59C9DFA198F06AE62EBE9B09338249"
+    },
+    {
+      "name": "SHARED_INSERTIONS.md",
+      "path": "D:\\1.05\\compat-audit-20261213\\v78-drop-display\\SHARED_INSERTIONS.md",
+      "sha256": "F41E69307C5BF827629449411C8C35D783E93172B5D29928748B0988761AEC52"
+    }
+  ],
+  "fixtures": [
+    {
+      "file": "D:\\1.05\\compat-audit-20261213\\v78-drop-display\\fixtures\\actual150.bin",
+      "sha256": "E8CCA8B6F13D30FDEF8A2B05BE2A8D9485327118759EFEB0176101C9828B4CAA",
+      "canonical_opcode": 150,
+      "bytes": 30,
+      "drops": [
+        {
+          "drop_id": "0x5000000e",
+          "xyz": [
+            35920,
+            13296,
+            1348
+          ],
+          "template": 91127,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "file": "D:\\1.05\\compat-audit-20261213\\v78-drop-display\\fixtures\\actual151.bin",
+      "sha256": "337DD1933FF16696FCABE0F1DB5C5B1D87F14CA5D65F93069BC5B6B87621B348",
+      "canonical_opcode": 151,
+      "bytes": 53,
+      "drops": [
+        {
+          "drop_id": "0x50000011",
+          "xyz": [
+            35856,
+            13296,
+            1348
+          ],
+          "template": 91127,
+          "count": 1
+        },
+        {
+          "drop_id": "0x5000000e",
+          "xyz": [
+            35920,
+            13296,
+            1348
+          ],
+          "template": 91127,
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "checks": {
+    "native_body": 142,
+    "managed_envelope": 1539,
+    "complete_native_header_compiled": true
+  },
+  "shared_files_to_root": [
+    "SwvenAdapter/Runtime/OwnedLoginBridge.cs",
+    "SwvenAdapter/Runtime/SwvenGameplayCodec.cs",
+    "SwvenAdapter/Native/RoleDispatchTrace.cpp"
+  ],
+  "unchanged": [
+    "original native152 handler",
+    "native153 parser and packet frequency",
+    "GS ownership and pickup authority",
+    "player filters"
+  ],
+  "gui_verified": false,
+  "deployed_by_agent": false
+}

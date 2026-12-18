@@ -25,6 +25,12 @@ void register_money_definitions(lua_State* L)
     money_type_namespace["MONEYTYPE_MORAL"] = static_cast<lua_Number>(MONEYTYPE_MORAL);
     money_type_namespace["MONEYTYPE_ARENA"] = static_cast<lua_Number>(MONEYTYPE_ARENA);
     money_type_namespace["MONEYTYPE_ACHIEVEMENTPTS"] = static_cast<lua_Number>(MONEYTYPE_ACHIEVEMENTPTS);
+    money_type_namespace["MONEYTYPE_14"] = static_cast<lua_Number>(MONEYTYPE_14);
+    money_type_namespace["MONEYTYPE_15"] = static_cast<lua_Number>(MONEYTYPE_15);
+    money_type_namespace["MONEYTYPE_MARFA"] = static_cast<lua_Number>(MONEYTYPE_MARFA);
+    money_type_namespace["MONEYTYPE_HERO"] = static_cast<lua_Number>(MONEYTYPE_HERO);
+    money_type_namespace["MONEYTYPE_MIBAO"] = static_cast<lua_Number>(MONEYTYPE_MIBAO);
+    money_type_namespace["MONEYTYPE_XIULUO"] = static_cast<lua_Number>(MONEYTYPE_XIULUO);
     money_type_namespace["MONEYTYPE_COUNT"] = static_cast<lua_Number>(MONEYTYPE_COUNT);
 }
 

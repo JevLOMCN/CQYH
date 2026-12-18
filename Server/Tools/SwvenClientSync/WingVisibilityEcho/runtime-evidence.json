@@ -1,0 +1,14 @@
+{
+  "scope": "Opcode/value counters and own native full-wing application metadata only; no credentials or inventory exports",
+  "source_launch": "swven-20261212-020416-924975c0",
+  "visibility297_low16_counts": {
+    "0": 18231,
+    "1": 18229
+  },
+  "adjacent_value_changes": 36457,
+  "full_state_duplicate_success_count": 17,
+  "full_state_changed_success_count": 2,
+  "menu_and_open_panel_user_accepted": true,
+  "model_colors_confirmed_restored": false,
+  "extra_live_read_failed_because_user_closed_process": true
+}

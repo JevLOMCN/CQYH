@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-04",
+  "files": [
+    {
+      "path": "MMOGame/CookedPC/MMOContent/06_Ability/01_Players/04_Assassin/1530_CQ_NormalAttack.upk",
+      "sha256": "87a47984452363c1e0d74c73d1192b12eafb67c96f0bcbdd0268e767cc66b067"
+    },
+    {
+      "path": "MMOGame/CookedPC/MMOContent/06_Ability/01_Players/04_Assassin/1533_CQ_CripplePoison.upk",
+      "sha256": "bf7d756f4975ca03d469cfb9645bd8a767910c619361b62df80077168e64d53a"
+    },
+    {
+      "path": "MMOGame/CookedPC/MMOContent/06_Ability/01_Players/04_Assassin/1538_CQ_Grim.upk",
+      "sha256": "f3bb43872a0d7c3d1fd28dc271aa2a31122d03c69a7e0272764c9650de9a229c"
+    },
+    {
+      "path": "MMOGame/CookedPC/MMOContent/06_Ability/01_Players/04_Assassin/1545_CQ_Tusk.upk",
+      "sha256": "31cc0863cc6329a102e67e9177b7e260dec1d4e17c79d96bed5c3c27a045bb9b"
+    },
+    {
+      "path": "MMOGame/CookedPC/MMOContent/06_Ability/01_Players/04_Assassin/1547_CQ_RotateBlade.upk",
+      "sha256": "79dff4e9489fa1f162bd5239125661a5d2c851fc27b4bbe14f49da54941844fd"
+    }
+  ],
+  "gui_verified": false,
+  "critical_stall_fixed": false
+}

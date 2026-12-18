@@ -1,0 +1,16 @@
+# WS_WUSHUANG_SWORD_V1
+# Explicit user-authorised reconstruction from EFFECT_DEFAULT_PROPOSAL SwordPet.
+# Baseline is current npc_pattern2499; actor appearance IDs2499/2956/2957/2958.
+# Controller uses native CastSpell and hardtime600ms, never a second AI attack.
+Enabled 1
+GrowthPerLevelBP 500
+LifetimeMs 60000
+HalfChanceBP 2000
+HalfRadiusGrids 1
+HalfTargets 5
+FullChanceBP 2000
+FullRadiusGrids 1
+FullTargets 9
+DefenseFlat 10
+DefenseDurationMs 5000
+ShareBP 1000

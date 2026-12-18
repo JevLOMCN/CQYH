@@ -42,6 +42,7 @@ public:
     UINT8   GetEquipedTitleID()     { return m_nEquipedTitleID; }
 
     BOOL    AddTitle(UINT8 titleTemplateID);
+    BOOL    SetTitleExpiry(UINT8 titleTemplateID, UINT32 expireTime);
     BOOL    DeleteTitle(UINT8 titleTemplateID, UINT8 nDelType);
     INT32   EquipTile(UINT8 titleTemplateID);
     BOOL    UnEquipTitle();

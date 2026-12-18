@@ -1,0 +1,107 @@
+{
+  "members": [
+    {
+      "archive": "MMOGame/Config/00000.pak",
+      "member": "monthlyCard.txt",
+      "rawstock_sha256": "1FC31C9694C33A083E8A2E7A901910143C12AE26F0EE77C1154383CFB71A47E7",
+      "rawnew_sha256": "C4AED7C00E3C44A8DC835BF3988AF98445789599D603F4E44E0ADA5803C677D5",
+      "stock_plain_sha256": "AEE5E72A25200E1B00D34CDE27C32886768C009815E23696A784F8C40A7D2F50",
+      "candidate_plain_sha256": "10F01839BC09B88660AF61CFDA046130DEC6CF8587D8EAA27EF7D8E987770BF7",
+      "candidate": "D:/1.05/compat-audit-20261213/v69-privilege-ui\\candidate\\monthlyCard.txt.cipher",
+      "candidate_plain": "D:/1.05/compat-audit-20261213/v69-privilege-ui\\candidate\\monthlyCard.txt"
+    },
+    {
+      "archive": "MMOGame/Config/00000.pak",
+      "member": "monthlyCard_fast.txt",
+      "rawstock_sha256": "1540EAB8BB35FEEE13C82DFB553328F200C448B6BFD0267222B6A476491F0A7F",
+      "rawnew_sha256": "E6E5940D1A3A265A3905557C10E23BC766830BA12F8913E88E373A0150A2A436",
+      "stock_plain_sha256": "A5964DDE8A6D7996A5C153C0967B0C0253DB897D66D4220BD0EE010382CD8D31",
+      "candidate_plain_sha256": "0338162802ABEC693212E1388666DA0E27CA08D0433108C3C7D3510405CCDEB0",
+      "candidate": "D:/1.05/compat-audit-20261213/v69-privilege-ui\\candidate\\monthlyCard_fast.txt.cipher",
+      "candidate_plain": "D:/1.05/compat-audit-20261213/v69-privilege-ui\\candidate\\monthlyCard_fast.txt"
+    },
+    {
+      "archive": "MMOGame/Config/00000.pak",
+      "member": "monthlyCard_green.txt",
+      "rawstock_sha256": "B748C9D3268B0867818CED14854720E12EE3765590C5A669E8EA9574D250C7FC",
+      "rawnew_sha256": "C6136993CBB913519BF645750271B08CE956B0F133C452E14A7DDAAA8A569285",
+      "stock_plain_sha256": "BE09B6A4ADEF434DE7C6A159779330BBFD89E5BA0A76A1E189E4C58C9A81B29F",
+      "candidate_plain_sha256": "3C3FA3D6E3B98A2FA409DF78AC6400EE34FB2FA65A3E302A352CCCB310B0F184",
+      "candidate": "D:/1.05/compat-audit-20261213/v69-privilege-ui\\candidate\\monthlyCard_green.txt.cipher",
+      "candidate_plain": "D:/1.05/compat-audit-20261213/v69-privilege-ui\\candidate\\monthlyCard_green.txt"
+    },
+    {
+      "archive": "MMOGame/Config/00000.pak",
+      "member": "monthlyCard_classic.txt",
+      "rawstock_sha256": "493B052FCB237DF26F81F7C8E73E2B23702A7D2A90ED74AF175580C55925A2F8",
+      "rawnew_sha256": "755A07B234FBB621B18BB8A2B3E784A731020C824D5376705F425D8D0F88EE8D",
+      "stock_plain_sha256": "BBA6CE923142182C18DAED848EB705608894C7637ADE72995A4FABAD7342EB97",
+      "candidate_plain_sha256": "8A4D637C3E0D1275F783CFA9A28246B87E756515A0AEDC0670355FF9DA9163BB",
+      "candidate": "D:/1.05/compat-audit-20261213/v69-privilege-ui\\candidate\\monthlyCard_classic.txt.cipher",
+      "candidate_plain": "D:/1.05/compat-audit-20261213/v69-privilege-ui\\candidate\\monthlyCard_classic.txt"
+    },
+    {
+      "archive": "MMOGame/Config/00000.pak",
+      "member": "title_classic.txt",
+      "rawstock_sha256": "530275445870F3E543BB4D4E762D3DAF5E41FD76FC61D44C70C153A788911903",
+      "rawnew_sha256": "EFBC38ADB7B7362E4D834F765B9C52A421D7F9975496344FBECBFA8DBFFB813D",
+      "stock_plain_sha256": "B4B0BABA2FA3CE88AF6B98B16024B37C5431E15F4F54091C24FF565E3A1717A2",
+      "candidate_plain_sha256": "D7EA26C6F825DD6584BB0B91CEE058DC7854860C98D7EE1AACE686666B1C212F",
+      "candidate": "D:/1.05/compat-audit-20261213/v69-privilege-ui\\candidate\\title_classic.txt.cipher",
+      "candidate_plain": "D:/1.05/compat-audit-20261213/v69-privilege-ui\\candidate\\title_classic.txt"
+    },
+    {
+      "archive": "MMOGame/Localization/00000.pak",
+      "member": "INT\\MMOGame.int",
+      "rawstock_sha256": "1D4C7F1DA0B65D0051D7A4875E785700E443D7E05CBF6432B305DA3FF4A4C53B",
+      "rawnew_sha256": "356CAF70F0CEE9F301CD8CB27EC2623447B5DB756F3C625FF4B9E885276B249F",
+      "stock_plain_sha256": "BA17287171ACF1A740D2D76EB627256ABCA83060E41AB0C88E4D26019C1CC57B",
+      "candidate_plain_sha256": "5D68C4C964755EFDF09DB205A8A44726FF3FA7CBEBA92A493CD125F6C70C2E4A",
+      "candidate": "D:/1.05/compat-audit-20261213/v69-privilege-ui\\candidate\\MMOGame.int.cipher",
+      "candidate_plain": "D:/1.05/compat-audit-20261213/v69-privilege-ui\\candidate\\MMOGame.int"
+    },
+    {
+      "archive": "MMOGame/CookedPC/00042.pak",
+      "member": "MMOContent\\08.UI\\UI_MonthlyCard.upk",
+      "rawstock_sha256": "ED07E32705C488EE5A47628B3996049E57D6A7180782FB0F8DFDECB59F787F25",
+      "rawnew_sha256": "015B4F16AC8DC11729275C0B96EDB6EA31B47E2159533962AA64C4A519BDBE37",
+      "stock_plain_sha256": "7AB8158AC054982D700033D1DD5C9D60FAA146D0E91FBE875600ABC0FFEA25D5",
+      "candidate_plain_sha256": "851FC41939B84A9FE483A167BA9720FAB6747671DF876E0AED2FF95AE424C0AC",
+      "candidate": "D:/1.05/compat-audit-20261213/v69-privilege-ui\\candidate\\UI_MonthlyCard.upk.cipher",
+      "candidate_plain": "D:/1.05/compat-audit-20261213/v69-privilege-ui\\candidate\\UI_MonthlyCard.upk"
+    }
+  ],
+  "archives": [
+    {
+      "archive": "MMOGame/Config/00000.pak",
+      "source": "C:/CQYH/swvenClassis\\MMOGame/Config/00000.pak",
+      "source_sha256": "AB5385ECBB8A18CE337A058E04E6881872B26255EDD18F14F6324A489879B0F9",
+      "candidate": "D:/1.05/compat-audit-20261213/v69-privilege-ui\\candidate\\00000.config.privilege-ui.pak",
+      "candidate_sha256": "4CA930CABD30059FA100C6552CCBF61A14B60FEF87E8E18F7F4B33318566D714",
+      "changed_members": 5,
+      "other_members_exact": 354
+    },
+    {
+      "archive": "MMOGame/Localization/00000.pak",
+      "source": "C:/CQYH/swvenClassis\\MMOGame/Localization/00000.pak",
+      "source_sha256": "B1F763C2E875ED96B7541EED65E91154E31739FFE79425E18540A4FD0EBFCAA0",
+      "candidate": "D:/1.05/compat-audit-20261213/v69-privilege-ui\\candidate\\00000.localization.privilege-ui.pak",
+      "candidate_sha256": "8CE1BA65AE49BFD47EA8B6A69BC082BF5C8F2F32D4D6A233EB4EEB2CE7ED6259",
+      "changed_members": 1,
+      "other_members_exact": 7
+    },
+    {
+      "archive": "MMOGame/CookedPC/00042.pak",
+      "source": "C:/CQYH/swvenClassis\\MMOGame/CookedPC/00042.pak",
+      "source_sha256": "4EB41174111FC6F3E6BF0051B945BF9D889A103A98ECEB2EA5D28736616E520D",
+      "candidate": "D:/1.05/compat-audit-20261213/v69-privilege-ui\\candidate\\00042.privilege-ui.pak",
+      "candidate_sha256": "C16C0D49B5039FF78CAF684B806E11357EA6B8CB1468D0F5B64AD09094742C01",
+      "changed_members": 1,
+      "other_members_exact": 629
+    }
+  ],
+  "gui_verified": false,
+  "deployed": false,
+  "seven_day_expiry_helper_unchanged": true,
+  "entitlement_and_reward_tables_unchanged": true
+}

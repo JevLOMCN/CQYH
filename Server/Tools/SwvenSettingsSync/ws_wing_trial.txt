@@ -1,0 +1,8 @@
+# WS_WING_TRIAL_V1
+# openTier (0 closed, 1 Red Moon, 2 Demon Dragon, 3 Azure Moon), seconds, HP/ATK bonus percentages for gaps 200/400/600
+3 900 10 20 30
+# tier, bound feathers after waves 1/2/3, recommended power for waves 1/2/3
+1 6 12 20 1000 1200 1400
+2 5 10 15 1600 1800 2000
+3 4 8 12 2200 2400 2600
+

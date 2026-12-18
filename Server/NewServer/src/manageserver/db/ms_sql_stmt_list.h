@@ -99,6 +99,10 @@ enum MS_SQL_STMT_ID
     msqlInserAuctionDeposit,
     msqlDeleteAuctionDeposit,
 
+    msqlSelectMountGiftBuy,
+    msqlCommitGmmSplit,
+    msqlReserveGmmSplit,
+    msqlSelectGmmSplitState,
 
     msqlTotal
 };

@@ -1,0 +1,21 @@
+{
+  "success": true,
+  "owned_roles_only": true,
+  "gui_verified": false,
+  "forced_kill_used_for_evidence": false,
+  "poisoner": 1636,
+  "killer": 1637,
+  "foreign_poison_states": [
+    {
+      "aura": 30041,
+      "instance": 134217728,
+      "caster": 1636,
+      "duration": 56000
+    }
+  ],
+  "kill": {
+    "dead": true,
+    "killer_explosions": [],
+    "poisoner_view_killer_explosions": []
+  }
+}

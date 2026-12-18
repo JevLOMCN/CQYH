@@ -1,0 +1,40 @@
+10bf837 call 0x10ebd70
+10bf83c cmp eax, 4
+10bf83f jne 0x10bfe2b
+10bf845 lea ecx, [rax + 0xd]
+10bf848 call 0x10ebe50
+10bf84d movzx ebx, ax
+10bf850 and ebx, 0x8000
+10bf856 mov dword ptr [rbp + 0x7f], ebx
+10bf859 mov ecx, 0x12
+10bf85e call 0x10ebe50
+10bf863 movzx r13d, ax
+10bf867 and r13d, 0x8000
+10bf86e mov dword ptr [rbp - 0x39], r13d
+10bf872 test r14d, r14d
+10bf875 je 0x10bf9b3
+10bf87b test ebx, ebx
+10bf87d je 0x10bf8d3
+10bf87f cmp dil, 0x51
+10bf883 jne 0x10bf8d3
+10bf885 call 0xabd180
+10bf88a cmp dword ptr [rax + 0x748], esi
+10bf890 je 0x10bf8d3
+10bf892 call 0x10f0210
+10bf897 mov rcx, qword ptr [rax + 0x868]
+10bf89e call 0x11175d0
+10bf8a3 test rax, rax
+10bf8a6 je 0x10bf8d3
+10bf8a8 mov rcx, rax
+10bf8ab call 0xe65390
+10bf8b0 test eax, eax
+10bf8b2 jne 0x10bf8d3
+10bf8b4 call 0xacf920
+10bf8b9 mov ebx, esi
+10bf8bb cmp dword ptr [rax + 0x10], ebx
+10bf8be sete bl
+10bf8c1 call 0xacf920
+10bf8c6 mov rcx, rax
+10bf8c9 mov edx, ebx
+10bf8cb call 0x11aecb0
+10bf8d0 mov ebx, dword ptr [rbp + 0x7f]

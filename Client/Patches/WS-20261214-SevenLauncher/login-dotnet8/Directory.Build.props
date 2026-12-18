@@ -1,0 +1,9 @@
+<Project>
+  <Import Project="LauncherBuild.props" Condition="Exists('$(MSBuildThisFileDirectory)LauncherBuild.props')" />
+  <PropertyGroup>
+    <LangVersion>12.0</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+</Project>

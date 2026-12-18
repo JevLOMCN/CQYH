@@ -3,8 +3,9 @@
 
 #include "item_data.h"
 #include "attribute_def.h"
+#include <cstddef>
 
-static const UINT8 ITEM_VERSION = 3;
+static const UINT8 ITEM_VERSION = 4;
 
 class CCharacter;
 
@@ -14,6 +15,8 @@ struct ItemInfo
     INT32 m_nTemplateID;
     UINT8 m_byConSlot;
     UINT8 m_byItemSlot;
+    // Occupies the original14..15 padding; every existing member offset stays fixed.
+    UINT16 m_wFifthRandomAttrID;
     INT32 m_nCurDur;
     INT32 m_nMaxDur;
     UINT8 m_byBindType;
@@ -51,6 +54,14 @@ struct ItemInfo
     ItemInfo()
     {
         memset(this, 0, sizeof(ItemInfo));
+    }
+
+    UINT16 GetRandomAttribute(unsigned index) const {
+        return index < MAX_RANDOM_ATTR_COUNT ? m_wRandomAttrID[index] : index == 4 ? m_wFifthRandomAttrID : 0;
+    }
+    void SetRandomAttribute(unsigned index, UINT16 value) {
+        if(index < MAX_RANDOM_ATTR_COUNT) m_wRandomAttrID[index] = value;
+        else if(index == 4) m_wFifthRandomAttrID = value;
     }
 
     UINT8 GetSocketType(UINT8 socketindex) const
@@ -114,6 +125,12 @@ struct ItemInfo
             return bufsize + Load_v2(pData + bufsize);
         case 3:
             return bufsize + Load_v3(pData + bufsize);
+        case 4: {
+            const UINT32 bytes = Load_v3(pData + bufsize);
+            bufsize += bytes;
+            ReadBuf(m_wFifthRandomAttrID, bufsize, pData);
+            return bufsize;
+        }
         default:
             WRN("Wrong Item Version: %d, Correct Item Version: %d", itemver, ITEM_VERSION);
             return 0;
@@ -476,7 +493,9 @@ struct ItemInfo
         UINT32 bufsize = 0;
         UINT32* field_bits = NULL;
 
-        WriteBuf(ITEM_VERSION, bufsize, pData);
+        // Existing records remain byte-identical v3. v4 appends one WORD after
+        // the full v3 body, and never steals a legacy rune/flag/cost field.
+        WriteBuf(static_cast<UINT8>(m_wFifthRandomAttrID ? 4 : 3), bufsize, pData);
         WriteBuf(m_llGuid, bufsize, pData);
         WriteBuf(m_nTemplateID, bufsize, pData);
         WriteBuf(m_byConSlot, bufsize, pData);
@@ -609,11 +628,19 @@ struct ItemInfo
             WriteBuf(m_dwCostMoney, bufsize, pData);
         }
 
+        if(m_wFifthRandomAttrID) WriteBuf(m_wFifthRandomAttrID, bufsize, pData);
         return bufsize;
     }
 
     void SaveString(char* buff, UINT32 bufflen) const;
 };
+
+static_assert(sizeof(ItemInfo) == 80, "ItemInfo layout must stay ABI-compatible");
+static_assert(offsetof(ItemInfo,m_wFifthRandomAttrID)==14 && offsetof(ItemInfo,m_nCurDur)==16 &&
+    offsetof(ItemInfo,m_wRandomAttrID)==28 && offsetof(ItemInfo,m_dwRoleID)==36 &&
+    offsetof(ItemInfo,m_byLuck)==44 && offsetof(ItemInfo,m_wRune)==52 &&
+    offsetof(ItemInfo,m_dwSocketCombination)==64 && offsetof(ItemInfo,m_nSoulID)==68,
+    "Fifth attribute must consume only former padding");
 
 struct Item
 {

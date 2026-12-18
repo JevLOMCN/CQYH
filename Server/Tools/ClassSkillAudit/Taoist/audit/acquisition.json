@@ -1,0 +1,1953 @@
+{
+  "client_item_sha256": "14d6115cb803774f788f9f228b1e60654b5cf88a8b554549667860656d31cd10",
+  "runtime_hashes": {
+    "spell.txt": "1cfd4d53d33401d9aff091b28aa628f21335aaae70fa152ebc26de48ae9ce8c0",
+    "spell_var.txt": "732aea7efebda5097cfd21dad3df6472d9e613d36b1f6179f3e65e7ad5b378c0",
+    "item.txt": "05d1c4e316982eadd47d0610eca5181befe2307c6eff321d3cc0fc41892ca1c9",
+    "spell_progress.txt": "c8ca7dd175bac593ff8f1ed78c57e4ddb78304f849782439301ce3ca09e289a8"
+  },
+  "records": [
+    {
+      "id": 3000,
+      "native_exists": true,
+      "auto_learning_eligible": false,
+      "native_books": [],
+      "client_books": [],
+      "variable_levels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "progress_rows": [],
+      "entry_status": "not in auto/direct books; other scripted route not established",
+      "verified_by_real_use": false
+    },
+    {
+      "id": 3001,
+      "native_exists": true,
+      "auto_learning_eligible": true,
+      "native_books": [
+        {
+          "ID": "33001",
+          "Name": "精神力战法",
+          "Type": "ITEMTYPE_SPELLBOOK",
+          "SubType": "ITEMSUBTYPE_SPELLBOOK_PLAYER",
+          "SpellID": "3001",
+          "RequireLevel": "9",
+          "RequireClass": "clsTaoist"
+        }
+      ],
+      "client_books": [
+        {
+          "ID": "33001",
+          "Name": "精神力战法",
+          "Type": "ITEMTYPE_SPELLBOOK",
+          "SubType": "ITEMSUBTYPE_SPELLBOOK_PLAYER",
+          "SpellID": "3001",
+          "RequireLevel": "9",
+          "RequireClass": "clsTaoist"
+        }
+      ],
+      "variable_levels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "progress_rows": [
+        {
+          "SpellID": "3001",
+          "RuneSlot": "0",
+          "Level": "0",
+          "ConsumePts": "100",
+          "RequireLevel": "9",
+          "RequireItem": "1",
+          "RequireItemCount": "100",
+          "Pow": "6",
+          "ConsumeType": "1"
+        },
+        {
+          "SpellID": "3001",
+          "RuneSlot": "0",
+          "Level": "1",
+          "ConsumePts": "400",
+          "RequireLevel": "13",
+          "RequireItem": "1",
+          "RequireItemCount": "100",
+          "Pow": "9",
+          "ConsumeType": "1"
+        },
+        {
+          "SpellID": "3001",
+          "RuneSlot": "0",
+          "Level": "2",
+          "ConsumePts": "800",
+          "RequireLevel": "19",
+          "RequireItem": "21001",
+          "RequireItemCount": "1",
+          "Pow": "12",
+          "ConsumeType": "1"
+        },
+        {
+          "SpellID": "3001",
+          "RuneSlot": "0",
+          "Level": "3",
+          "ConsumePts": "0",
+          "RequireLevel": "23",
+          "RequireItem": "21001",
+          "RequireItemCount": "5",
+          "Pow": "15",
+          "ConsumeType": "0"
+        }
+      ],
+      "entry_status": "native auto/book route exists",
+      "verified_by_real_use": false
+    },
+    {
+      "id": 3002,
+      "native_exists": true,
+      "auto_learning_eligible": true,
+      "native_books": [
+        {
+          "ID": "33002",
+          "Name": "治愈术",
+          "Type": "ITEMTYPE_SPELLBOOK",
+          "SubType": "ITEMSUBTYPE_SPELLBOOK_PLAYER",
+          "SpellID": "3002",
+          "RequireLevel": "7",
+          "RequireClass": "clsTaoist"
+        }
+      ],
+      "client_books": [
+        {
+          "ID": "33002",
+          "Name": "治愈术",
+          "Type": "ITEMTYPE_SPELLBOOK",
+          "SubType": "ITEMSUBTYPE_SPELLBOOK_PLAYER",
+          "SpellID": "3002",
+          "RequireLevel": "7",
+          "RequireClass": "clsTaoist"
+        }
+      ],
+      "variable_levels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "progress_rows": [
+        {
+          "SpellID": "3002",
+          "RuneSlot": "0",
+          "Level": "0",
+          "ConsumePts": "50",
+          "RequireLevel": "7",
+          "RequireItem": "1",
+          "RequireItemCount": "100",
+          "Pow": "6",
+          "ConsumeType": "1"
+        },
+        {
+          "SpellID": "3002",
+          "RuneSlot": "0",
+          "Level": "1",
+          "ConsumePts": "150",
+          "RequireLevel": "11",
+          "RequireItem": "1",
+          "RequireItemCount": "100",
+          "Pow": "9",
+          "ConsumeType": "1"
+        },
+        {
+          "SpellID": "3002",
+          "RuneSlot": "0",
+          "Level": "2",
+          "ConsumePts": "300",
+          "RequireLevel": "16",
+          "RequireItem": "21001",
+          "RequireItemCount": "1",
+          "Pow": "12",
+          "ConsumeType": "1"
+        },
+        {
+          "SpellID": "3002",
+          "RuneSlot": "0",
+          "Level": "3",
+          "ConsumePts": "0",
+          "RequireLevel": "20",
+          "RequireItem": "21001",
+          "RequireItemCount": "5",
+          "Pow": "15",
+          "ConsumeType": "0"
+        }
+      ],
+      "entry_status": "native auto/book route exists",
+      "verified_by_real_use": false
+    },
+    {
+      "id": 3003,
+      "native_exists": true,
+      "auto_learning_eligible": true,
+      "native_books": [
+        {
+          "ID": "33003",
+          "Name": "召唤骷髅",
+          "Type": "ITEMTYPE_SPELLBOOK",
+          "SubType": "ITEMSUBTYPE_SPELLBOOK_PLAYER",
+          "SpellID": "3003",
+          "RequireLevel": "19",
+          "RequireClass": "clsTaoist"
+        }
+      ],
+      "client_books": [
+        {
+          "ID": "33003",
+          "Name": "召唤骷髅",
+          "Type": "ITEMTYPE_SPELLBOOK",
+          "SubType": "ITEMSUBTYPE_SPELLBOOK_PLAYER",
+          "SpellID": "3003",
+          "RequireLevel": "19",
+          "RequireClass": "clsTaoist"
+        }
+      ],
+      "variable_levels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "progress_rows": [
+        {
+          "SpellID": "3003",
+          "RuneSlot": "0",
+          "Level": "0",
+          "ConsumePts": "200",
+          "RequireLevel": "19",
+          "RequireItem": "1",
+          "RequireItemCount": "100",
+          "Pow": "6",
+          "ConsumeType": "1"
+        },
+        {
+          "SpellID": "3003",
+          "RuneSlot": "0",
+          "Level": "1",
+          "ConsumePts": "400",
+          "RequireLevel": "23",
+          "RequireItem": "1",
+          "RequireItemCount": "100",
+          "Pow": "9",
+          "ConsumeType": "1"
+        },
+        {
+          "SpellID": "3003",
+          "RuneSlot": "0",
+          "Level": "2",
+          "ConsumePts": "800",
+          "RequireLevel": "26",
+          "RequireItem": "21001",
+          "RequireItemCount": "1",
+          "Pow": "12",
+          "ConsumeType": "1"
+        },
+        {
+          "SpellID": "3003",
+          "RuneSlot": "0",
+          "Level": "3",
+          "ConsumePts": "0",
+          "RequireLevel": "30",
+          "RequireItem": "21001",
+          "RequireItemCount": "5",
+          "Pow": "15",
+          "ConsumeType": "0"
+        }
+      ],
+      "entry_status": "native auto/book route exists",
+      "verified_by_real_use": false
+    },
+    {
+      "id": 3004,
+      "native_exists": true,
+      "auto_learning_eligible": true,
+      "native_books": [
+        {
+          "ID": "33004",
+          "Name": "施毒术",
+          "Type": "ITEMTYPE_SPELLBOOK",
+          "SubType": "ITEMSUBTYPE_SPELLBOOK_PLAYER",
+          "SpellID": "3004",
+          "RequireLevel": "14",
+          "RequireClass": "clsTaoist"
+        }
+      ],
+      "client_books": [
+        {
+          "ID": "33004",
+          "Name": "施毒术",
+          "Type": "ITEMTYPE_SPELLBOOK",
+          "SubType": "ITEMSUBTYPE_SPELLBOOK_PLAYER",
+          "SpellID": "3004",
+          "RequireLevel": "14",
+          "RequireClass": "clsTaoist"
+        }
+      ],
+      "variable_levels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "progress_rows": [
+        {
+          "SpellID": "3004",
+          "RuneSlot": "0",
+          "Level": "0",
+          "ConsumePts": "100",
+          "RequireLevel": "14",
+          "RequireItem": "1",
+          "RequireItemCount": "100",
+          "Pow": "6",
+          "ConsumeType": "1"
+        },
+        {
+          "SpellID": "3004",
+          "RuneSlot": "0",
+          "Level": "1",
+          "ConsumePts": "200",
+          "RequireLevel": "17",
+          "RequireItem": "1",
+          "RequireItemCount": "100",
+          "Pow": "9",
+          "ConsumeType": "1"
+        },
+        {
+          "SpellID": "3004",
+          "RuneSlot": "0",
+          "Level": "2",
+          "ConsumePts": "400",
+          "RequireLevel": "20",
+          "RequireItem": "21001",
+          "RequireItemCount": "1",
+          "Pow": "12",
+          "ConsumeType": "1"
+        },
+        {
+          "SpellID": "3004",
+          "RuneSlot": "0",
+          "Level": "3",
+          "ConsumePts": "0",
+          "RequireLevel": "23",
+          "RequireItem": "21001",
+          "RequireItemCount": "5",
+          "Pow": "15",
+          "ConsumeType": "0"
+        }
+      ],
+      "entry_status": "native auto/book route exists",
+      "verified_by_real_use": false
+    },
+    {
+      "id": 3005,
+      "native_exists": true,
+      "auto_learning_eligible": true,
+      "native_books": [
+        {
+          "ID": "33005",
+          "Name": "灵魂火符",
+          "Type": "ITEMTYPE_SPELLBOOK",
+          "SubType": "ITEMSUBTYPE_SPELLBOOK_PLAYER",
+          "SpellID": "3005",
+          "RequireLevel": "18",
+          "RequireClass": "clsTaoist"
+        }
+      ],
+      "client_books": [
+        {
+          "ID": "33005",
+          "Name": "灵魂火符",
+          "Type": "ITEMTYPE_SPELLBOOK",
+          "SubType": "ITEMSUBTYPE_SPELLBOOK_PLAYER",
+          "SpellID": "3005",
+          "RequireLevel": "18",
+          "RequireClass": "clsTaoist"
+        }
+      ],
+      "variable_levels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "progress_rows": [
+        {
+          "SpellID": "3005",
+          "RuneSlot": "0",
+          "Level": "0",
+          "ConsumePts": "200",
+          "RequireLevel": "18",
+          "RequireItem": "1",
+          "RequireItemCount": "100",
+          "Pow": "6",
+          "ConsumeType": "1"
+        },
+        {
+          "SpellID": "3005",
+          "RuneSlot": "0",
+          "Level": "1",
+          "ConsumePts": "400",
+          "RequireLevel": "21",
+          "RequireItem": "1",
+          "RequireItemCount": "100",
+          "Pow": "9",
+          "ConsumeType": "1"
+        },
+        {
+          "SpellID": "3005",
+          "RuneSlot": "0",
+          "Level": "2",
+          "ConsumePts": "600",
+          "RequireLevel": "24",
+          "RequireItem": "21001",
+          "RequireItemCount": "1",
+          "Pow": "12",
+          "ConsumeType": "1"
+        },
+        {
+          "SpellID": "3005",
+          "RuneSlot": "0",
+          "Level": "3",
+          "ConsumePts": "0",
+          "RequireLevel": "27",
+          "RequireItem": "21001",
+          "RequireItemCount": "5",
+          "Pow": "15",
+          "ConsumeType": "0"
+        }
+      ],
+      "entry_status": "native auto/book route exists",
+      "verified_by_real_use": false
+    },
+    {
+      "id": 3006,
+      "native_exists": true,
+      "auto_learning_eligible": true,
+      "native_books": [
+        {
+          "ID": "33006",
+          "Name": "幽灵盾",
+          "Type": "ITEMTYPE_SPELLBOOK",
+          "SubType": "ITEMSUBTYPE_SPELLBOOK_PLAYER",
+          "SpellID": "3006",
+          "RequireLevel": "22",
+          "RequireClass": "clsTaoist"
+        }
+      ],
+      "client_books": [
+        {
+          "ID": "33006",
+          "Name": "幽灵盾",
+          "Type": "ITEMTYPE_SPELLBOOK",
+          "SubType": "ITEMSUBTYPE_SPELLBOOK_PLAYER",
+          "SpellID": "3006",
+          "RequireLevel": "22",
+          "RequireClass": "clsTaoist"
+        }
+      ],
+      "variable_levels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "progress_rows": [
+        {
+          "SpellID": "3006",
+          "RuneSlot": "0",
+          "Level": "0",
+          "ConsumePts": "500",
+          "RequireLevel": "22",
+          "RequireItem": "1",
+          "RequireItemCount": "100",
+          "Pow": "6",
+          "ConsumeType": "1"
+        },
+        {
+          "SpellID": "3006",
+          "RuneSlot": "0",
+          "Level": "1",
+          "ConsumePts": "1000",
+          "RequireLevel": "24",
+          "RequireItem": "1",
+          "RequireItemCount": "100",
+          "Pow": "9",
+          "ConsumeType": "1"
+        },
+        {
+          "SpellID": "3006",
+          "RuneSlot": "0",
+          "Level": "2",
+          "ConsumePts": "1500",
+          "RequireLevel": "26",
+          "RequireItem": "21001",
+          "RequireItemCount": "1",
+          "Pow": "12",
+          "ConsumeType": "1"
+        },
+        {
+          "SpellID": "3006",
+          "RuneSlot": "0",
+          "Level": "3",
+          "ConsumePts": "0",
+          "RequireLevel": "28",
+          "RequireItem": "21001",
+          "RequireItemCount": "5",
+          "Pow": "15",
+          "ConsumeType": "0"
+        }
+      ],
+      "entry_status": "native auto/book route exists",
+      "verified_by_real_use": false
+    },
+    {
+      "id": 3007,
+      "native_exists": true,
+      "auto_learning_eligible": true,
+      "native_books": [
+        {
+          "ID": "33007",
+          "Name": "神圣战甲术",
+          "Type": "ITEMTYPE_SPELLBOOK",
+          "SubType": "ITEMSUBTYPE_SPELLBOOK_PLAYER",
+          "SpellID": "3007",
+          "RequireLevel": "25",
+          "RequireClass": "clsTaoist"
+        }
+      ],
+      "client_books": [
+        {
+          "ID": "33007",
+          "Name": "神圣战甲术",
+          "Type": "ITEMTYPE_SPELLBOOK",
+          "SubType": "ITEMSUBTYPE_SPELLBOOK_PLAYER",
+          "SpellID": "3007",
+          "RequireLevel": "25",
+          "RequireClass": "clsTaoist"
+        }
+      ],
+      "variable_levels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "progress_rows": [
+        {
+          "SpellID": "3007",
+          "RuneSlot": "0",
+          "Level": "0",
+          "ConsumePts": "500",
+          "RequireLevel": "25",
+          "RequireItem": "1",
+          "RequireItemCount": "100",
+          "Pow": "6",
+          "ConsumeType": "1"
+        },
+        {
+          "SpellID": "3007",
+          "RuneSlot": "0",
+          "Level": "1",
+          "ConsumePts": "1000",
+          "RequireLevel": "27",
+          "RequireItem": "1",
+          "RequireItemCount": "100",
+          "Pow": "9",
+          "ConsumeType": "1"
+        },
+        {
+          "SpellID": "3007",
+          "RuneSlot": "0",
+          "Level": "2",
+          "ConsumePts": "1500",
+          "RequireLevel": "29",
+          "RequireItem": "21001",
+          "RequireItemCount": "1",
+          "Pow": "12",
+          "ConsumeType": "1"
+        },
+        {
+          "SpellID": "3007",
+          "RuneSlot": "0",
+          "Level": "3",
+          "ConsumePts": "0",
+          "RequireLevel": "31",
+          "RequireItem": "21001",
+          "RequireItemCount": "5",
+          "Pow": "15",
+          "ConsumeType": "0"
+        }
+      ],
+      "entry_status": "native auto/book route exists",
+      "verified_by_real_use": false
+    },
+    {
+      "id": 3008,
+      "native_exists": true,
+      "auto_learning_eligible": true,
+      "native_books": [
+        {
+          "ID": "33008",
+          "Name": "召唤神兽",
+          "Type": "ITEMTYPE_SPELLBOOK",
+          "SubType": "ITEMSUBTYPE_SPELLBOOK_PLAYER",
+          "SpellID": "3008",
+          "RequireLevel": "35",
+          "RequireClass": "clsTaoist"
+        }
+      ],
+      "client_books": [
+        {
+          "ID": "33008",
+          "Name": "召唤神兽",
+          "Type": "ITEMTYPE_SPELLBOOK",
+          "SubType": "ITEMSUBTYPE_SPELLBOOK_PLAYER",
+          "SpellID": "3008",
+          "RequireLevel": "35",
+          "RequireClass": "clsTaoist"
+        }
+      ],
+      "variable_levels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "progress_rows": [
+        {
+          "SpellID": "3008",
+          "RuneSlot": "0",
+          "Level": "0",
+          "ConsumePts": "200",
+          "RequireLevel": "35",
+          "RequireItem": "1",
+          "RequireItemCount": "100",
+          "Pow": "20",
+          "ConsumeType": "1"
+        },
+        {
+          "SpellID": "3008",
+          "RuneSlot": "0",
+          "Level": "1",
+          "ConsumePts": "400",
+          "RequireLevel": "37",
+          "RequireItem": "1",
+          "RequireItemCount": "100",
+          "Pow": "30",
+          "ConsumeType": "1"
+        },
+        {
+          "SpellID": "3008",
+          "RuneSlot": "0",
+          "Level": "2",
+          "ConsumePts": "800",
+          "RequireLevel": "40",
+          "RequireItem": "21001",
+          "RequireItemCount": "1",
+          "Pow": "40",
+          "ConsumeType": "1"
+        },
+        {
+          "SpellID": "3008",
+          "RuneSlot": "0",
+          "Level": "3",
+          "ConsumePts": "0",
+          "RequireLevel": "42",
+          "RequireItem": "21001",
+          "RequireItemCount": "5",
+          "Pow": "50",
+          "ConsumeType": "0"
+        }
+      ],
+      "entry_status": "native auto/book route exists",
+      "verified_by_real_use": false
+    },
+    {
+      "id": 3009,
+      "native_exists": true,
+      "auto_learning_eligible": true,
+      "native_books": [
+        {
+          "ID": "33009",
+          "Name": "隐身术",
+          "Type": "ITEMTYPE_SPELLBOOK",
+          "SubType": "ITEMSUBTYPE_SPELLBOOK_PLAYER",
+          "SpellID": "3009",
+          "RequireLevel": "20",
+          "RequireClass": "clsTaoist"
+        }
+      ],
+      "client_books": [
+        {
+          "ID": "33009",
+          "Name": "隐身术",
+          "Type": "ITEMTYPE_SPELLBOOK",
+          "SubType": "ITEMSUBTYPE_SPELLBOOK_PLAYER",
+          "SpellID": "3009",
+          "RequireLevel": "20",
+          "RequireClass": "clsTaoist"
+        }
+      ],
+      "variable_levels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "progress_rows": [
+        {
+          "SpellID": "3009",
+          "RuneSlot": "0",
+          "Level": "0",
+          "ConsumePts": "300",
+          "RequireLevel": "20",
+          "RequireItem": "1",
+          "RequireItemCount": "100",
+          "Pow": "6",
+          "ConsumeType": "1"
+        },
+        {
+          "SpellID": "3009",
+          "RuneSlot": "0",
+          "Level": "1",
+          "ConsumePts": "600",
+          "RequireLevel": "23",
+          "RequireItem": "1",
+          "RequireItemCount": "100",
+          "Pow": "9",
+          "ConsumeType": "1"
+        },
+        {
+          "SpellID": "3009",
+          "RuneSlot": "0",
+          "Level": "2",
+          "ConsumePts": "900",
+          "RequireLevel": "26",
+          "RequireItem": "21001",
+          "RequireItemCount": "1",
+          "Pow": "12",
+          "ConsumeType": "1"
+        },
+        {
+          "SpellID": "3009",
+          "RuneSlot": "0",
+          "Level": "3",
+          "ConsumePts": "0",
+          "RequireLevel": "29",
+          "RequireItem": "21001",
+          "RequireItemCount": "5",
+          "Pow": "15",
+          "ConsumeType": "0"
+        }
+      ],
+      "entry_status": "native auto/book route exists",
+      "verified_by_real_use": false
+    },
+    {
+      "id": 3010,
+      "native_exists": true,
+      "auto_learning_eligible": true,
+      "native_books": [
+        {
+          "ID": "33010",
+          "Name": "噬血术",
+          "Type": "ITEMTYPE_SPELLBOOK",
+          "SubType": "ITEMSUBTYPE_SPELLBOOK_PLAYER",
+          "SpellID": "3010",
+          "RequireLevel": "47",
+          "RequireClass": "clsTaoist"
+        }
+      ],
+      "client_books": [
+        {
+          "ID": "33010",
+          "Name": "噬血术",
+          "Type": "ITEMTYPE_SPELLBOOK",
+          "SubType": "ITEMSUBTYPE_SPELLBOOK_PLAYER",
+          "SpellID": "3010",
+          "RequireLevel": "47",
+          "RequireClass": "clsTaoist"
+        }
+      ],
+      "variable_levels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "progress_rows": [
+        {
+          "SpellID": "3010",
+          "RuneSlot": "0",
+          "Level": "0",
+          "ConsumePts": "100",
+          "RequireLevel": "47",
+          "RequireItem": "1",
+          "RequireItemCount": "100",
+          "Pow": "12",
+          "ConsumeType": "1"
+        },
+        {
+          "SpellID": "3010",
+          "RuneSlot": "0",
+          "Level": "1",
+          "ConsumePts": "200",
+          "RequireLevel": "50",
+          "RequireItem": "1",
+          "RequireItemCount": "100",
+          "Pow": "18",
+          "ConsumeType": "1"
+        },
+        {
+          "SpellID": "3010",
+          "RuneSlot": "0",
+          "Level": "2",
+          "ConsumePts": "400",
+          "RequireLevel": "53",
+          "RequireItem": "21001",
+          "RequireItemCount": "1",
+          "Pow": "24",
+          "ConsumeType": "1"
+        },
+        {
+          "SpellID": "3010",
+          "RuneSlot": "0",
+          "Level": "3",
+          "ConsumePts": "0",
+          "RequireLevel": "56",
+          "RequireItem": "21001",
+          "RequireItemCount": "5",
+          "Pow": "30",
+          "ConsumeType": "0"
+        }
+      ],
+      "entry_status": "native auto/book route exists",
+      "verified_by_real_use": false
+    },
+    {
+      "id": 3011,
+      "native_exists": true,
+      "auto_learning_eligible": true,
+      "native_books": [
+        {
+          "ID": "33011",
+          "Name": "困魔咒",
+          "Type": "ITEMTYPE_SPELLBOOK",
+          "SubType": "ITEMSUBTYPE_SPELLBOOK_PLAYER",
+          "SpellID": "3011",
+          "RequireLevel": "28",
+          "RequireClass": "clsTaoist"
+        }
+      ],
+      "client_books": [
+        {
+          "ID": "33011",
+          "Name": "困魔咒",
+          "Type": "ITEMTYPE_SPELLBOOK",
+          "SubType": "ITEMSUBTYPE_SPELLBOOK_PLAYER",
+          "SpellID": "3011",
+          "RequireLevel": "28",
+          "RequireClass": "clsTaoist"
+        }
+      ],
+      "variable_levels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "progress_rows": [
+        {
+          "SpellID": "3011",
+          "RuneSlot": "0",
+          "Level": "0",
+          "ConsumePts": "300",
+          "RequireLevel": "28",
+          "RequireItem": "1",
+          "RequireItemCount": "100",
+          "Pow": "6",
+          "ConsumeType": "1"
+        },
+        {
+          "SpellID": "3011",
+          "RuneSlot": "0",
+          "Level": "1",
+          "ConsumePts": "600",
+          "RequireLevel": "30",
+          "RequireItem": "1",
+          "RequireItemCount": "100",
+          "Pow": "9",
+          "ConsumeType": "1"
+        },
+        {
+          "SpellID": "3011",
+          "RuneSlot": "0",
+          "Level": "2",
+          "ConsumePts": "1200",
+          "RequireLevel": "32",
+          "RequireItem": "21001",
+          "RequireItemCount": "1",
+          "Pow": "12",
+          "ConsumeType": "1"
+        },
+        {
+          "SpellID": "3011",
+          "RuneSlot": "0",
+          "Level": "3",
+          "ConsumePts": "0",
+          "RequireLevel": "34",
+          "RequireItem": "21001",
+          "RequireItemCount": "5",
+          "Pow": "15",
+          "ConsumeType": "0"
+        }
+      ],
+      "entry_status": "native auto/book route exists",
+      "verified_by_real_use": false
+    },
+    {
+      "id": 3012,
+      "native_exists": true,
+      "auto_learning_eligible": true,
+      "native_books": [
+        {
+          "ID": "33012",
+          "Name": "群体治愈术",
+          "Type": "ITEMTYPE_SPELLBOOK",
+          "SubType": "ITEMSUBTYPE_SPELLBOOK_PLAYER",
+          "SpellID": "3012",
+          "RequireLevel": "33",
+          "RequireClass": "clsTaoist"
+        }
+      ],
+      "client_books": [
+        {
+          "ID": "33012",
+          "Name": "群体治愈术",
+          "Type": "ITEMTYPE_SPELLBOOK",
+          "SubType": "ITEMSUBTYPE_SPELLBOOK_PLAYER",
+          "SpellID": "3012",
+          "RequireLevel": "33",
+          "RequireClass": "clsTaoist"
+        }
+      ],
+      "variable_levels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "progress_rows": [
+        {
+          "SpellID": "3012",
+          "RuneSlot": "0",
+          "Level": "0",
+          "ConsumePts": "400",
+          "RequireLevel": "33",
+          "RequireItem": "1",
+          "RequireItemCount": "100",
+          "Pow": "12",
+          "ConsumeType": "1"
+        },
+        {
+          "SpellID": "3012",
+          "RuneSlot": "0",
+          "Level": "1",
+          "ConsumePts": "800",
+          "RequireLevel": "35",
+          "RequireItem": "1",
+          "RequireItemCount": "100",
+          "Pow": "18",
+          "ConsumeType": "1"
+        },
+        {
+          "SpellID": "3012",
+          "RuneSlot": "0",
+          "Level": "2",
+          "ConsumePts": "1200",
+          "RequireLevel": "38",
+          "RequireItem": "21001",
+          "RequireItemCount": "1",
+          "Pow": "24",
+          "ConsumeType": "1"
+        },
+        {
+          "SpellID": "3012",
+          "RuneSlot": "0",
+          "Level": "3",
+          "ConsumePts": "0",
+          "RequireLevel": "40",
+          "RequireItem": "21001",
+          "RequireItemCount": "5",
+          "Pow": "30",
+          "ConsumeType": "0"
+        }
+      ],
+      "entry_status": "native auto/book route exists",
+      "verified_by_real_use": false
+    },
+    {
+      "id": 3014,
+      "native_exists": true,
+      "auto_learning_eligible": true,
+      "native_books": [
+        {
+          "ID": "33014",
+          "Name": "集体隐身术",
+          "Type": "ITEMTYPE_SPELLBOOK",
+          "SubType": "ITEMSUBTYPE_SPELLBOOK_PLAYER",
+          "SpellID": "3014",
+          "RequireLevel": "21",
+          "RequireClass": "clsTaoist"
+        }
+      ],
+      "client_books": [
+        {
+          "ID": "33014",
+          "Name": "集体隐身术",
+          "Type": "ITEMTYPE_SPELLBOOK",
+          "SubType": "ITEMSUBTYPE_SPELLBOOK_PLAYER",
+          "SpellID": "3014",
+          "RequireLevel": "21",
+          "RequireClass": "clsTaoist"
+        }
+      ],
+      "variable_levels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "progress_rows": [
+        {
+          "SpellID": "3014",
+          "RuneSlot": "0",
+          "Level": "0",
+          "ConsumePts": "200",
+          "RequireLevel": "21",
+          "RequireItem": "1",
+          "RequireItemCount": "100",
+          "Pow": "6",
+          "ConsumeType": "1"
+        },
+        {
+          "SpellID": "3014",
+          "RuneSlot": "0",
+          "Level": "1",
+          "ConsumePts": "400",
+          "RequireLevel": "25",
+          "RequireItem": "1",
+          "RequireItemCount": "100",
+          "Pow": "9",
+          "ConsumeType": "1"
+        },
+        {
+          "SpellID": "3014",
+          "RuneSlot": "0",
+          "Level": "2",
+          "ConsumePts": "800",
+          "RequireLevel": "29",
+          "RequireItem": "21001",
+          "RequireItemCount": "1",
+          "Pow": "12",
+          "ConsumeType": "1"
+        },
+        {
+          "SpellID": "3014",
+          "RuneSlot": "0",
+          "Level": "3",
+          "ConsumePts": "0",
+          "RequireLevel": "33",
+          "RequireItem": "21001",
+          "RequireItemCount": "5",
+          "Pow": "15",
+          "ConsumeType": "0"
+        }
+      ],
+      "entry_status": "native auto/book route exists",
+      "verified_by_real_use": false
+    },
+    {
+      "id": 3015,
+      "native_exists": true,
+      "auto_learning_eligible": true,
+      "native_books": [
+        {
+          "ID": "33015",
+          "Name": "无极真气",
+          "Type": "ITEMTYPE_SPELLBOOK",
+          "SubType": "ITEMSUBTYPE_SPELLBOOK_PLAYER",
+          "SpellID": "3015",
+          "RequireLevel": "37",
+          "RequireClass": "clsTaoist"
+        }
+      ],
+      "client_books": [
+        {
+          "ID": "33015",
+          "Name": "无极真气",
+          "Type": "ITEMTYPE_SPELLBOOK",
+          "SubType": "ITEMSUBTYPE_SPELLBOOK_PLAYER",
+          "SpellID": "3015",
+          "RequireLevel": "37",
+          "RequireClass": "clsTaoist"
+        }
+      ],
+      "variable_levels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "progress_rows": [
+        {
+          "SpellID": "3015",
+          "RuneSlot": "0",
+          "Level": "0",
+          "ConsumePts": "500",
+          "RequireLevel": "37",
+          "RequireItem": "1",
+          "RequireItemCount": "100",
+          "Pow": "12",
+          "ConsumeType": "1"
+        },
+        {
+          "SpellID": "3015",
+          "RuneSlot": "0",
+          "Level": "1",
+          "ConsumePts": "800",
+          "RequireLevel": "39",
+          "RequireItem": "1",
+          "RequireItemCount": "100",
+          "Pow": "18",
+          "ConsumeType": "1"
+        },
+        {
+          "SpellID": "3015",
+          "RuneSlot": "0",
+          "Level": "2",
+          "ConsumePts": "1000",
+          "RequireLevel": "42",
+          "RequireItem": "21001",
+          "RequireItemCount": "1",
+          "Pow": "24",
+          "ConsumeType": "1"
+        },
+        {
+          "SpellID": "3015",
+          "RuneSlot": "0",
+          "Level": "3",
+          "ConsumePts": "0",
+          "RequireLevel": "45",
+          "RequireItem": "21001",
+          "RequireItemCount": "5",
+          "Pow": "30",
+          "ConsumeType": "0"
+        }
+      ],
+      "entry_status": "native auto/book route exists",
+      "verified_by_real_use": false
+    },
+    {
+      "id": 3018,
+      "native_exists": true,
+      "auto_learning_eligible": true,
+      "native_books": [
+        {
+          "ID": "33018",
+          "Name": "气功波",
+          "Type": "ITEMTYPE_SPELLBOOK",
+          "SubType": "ITEMSUBTYPE_SPELLBOOK_PLAYER",
+          "SpellID": "3018",
+          "RequireLevel": "29",
+          "RequireClass": "clsTaoist"
+        }
+      ],
+      "client_books": [
+        {
+          "ID": "33018",
+          "Name": "气功波",
+          "Type": "ITEMTYPE_SPELLBOOK",
+          "SubType": "ITEMSUBTYPE_SPELLBOOK_PLAYER",
+          "SpellID": "3018",
+          "RequireLevel": "29",
+          "RequireClass": "clsTaoist"
+        }
+      ],
+      "variable_levels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "progress_rows": [
+        {
+          "SpellID": "3018",
+          "RuneSlot": "0",
+          "Level": "0",
+          "ConsumePts": "200",
+          "RequireLevel": "29",
+          "RequireItem": "1",
+          "RequireItemCount": "100",
+          "Pow": "12",
+          "ConsumeType": "1"
+        },
+        {
+          "SpellID": "3018",
+          "RuneSlot": "0",
+          "Level": "1",
+          "ConsumePts": "400",
+          "RequireLevel": "31",
+          "RequireItem": "1",
+          "RequireItemCount": "100",
+          "Pow": "18",
+          "ConsumeType": "1"
+        },
+        {
+          "SpellID": "3018",
+          "RuneSlot": "0",
+          "Level": "2",
+          "ConsumePts": "800",
+          "RequireLevel": "34",
+          "RequireItem": "21001",
+          "RequireItemCount": "1",
+          "Pow": "24",
+          "ConsumeType": "1"
+        },
+        {
+          "SpellID": "3018",
+          "RuneSlot": "0",
+          "Level": "3",
+          "ConsumePts": "0",
+          "RequireLevel": "36",
+          "RequireItem": "21001",
+          "RequireItemCount": "5",
+          "Pow": "30",
+          "ConsumeType": "0"
+        }
+      ],
+      "entry_status": "native auto/book route exists",
+      "verified_by_real_use": false
+    },
+    {
+      "id": 3019,
+      "native_exists": true,
+      "auto_learning_eligible": false,
+      "native_books": [
+        {
+          "ID": "30003",
+          "Name": "初级召唤神兽",
+          "Type": "ITEMTYPE_SPELLBOOK",
+          "SubType": "ITEMSUBTYPE_SPELLBOOK_PLAYER",
+          "SpellID": "3019",
+          "RequireLevel": "35",
+          "RequireClass": "clsTaoist"
+        }
+      ],
+      "client_books": [
+        {
+          "ID": "30003",
+          "Name": "初级召唤神兽",
+          "Type": "ITEMTYPE_SPELLBOOK",
+          "SubType": "ITEMSUBTYPE_SPELLBOOK_PLAYER",
+          "SpellID": "3019",
+          "RequireLevel": "35",
+          "RequireClass": "clsTaoist"
+        }
+      ],
+      "variable_levels": [
+        0,
+        1
+      ],
+      "progress_rows": [
+        {
+          "SpellID": "3019",
+          "RuneSlot": "0",
+          "Level": "0",
+          "ConsumePts": "200",
+          "RequireLevel": "35",
+          "RequireItem": "1",
+          "RequireItemCount": "100",
+          "Pow": "20",
+          "ConsumeType": "1"
+        },
+        {
+          "SpellID": "3019",
+          "RuneSlot": "0",
+          "Level": "1",
+          "ConsumePts": "0",
+          "RequireLevel": "60",
+          "RequireItem": "1",
+          "RequireItemCount": "100",
+          "Pow": "30",
+          "ConsumeType": "0"
+        }
+      ],
+      "entry_status": "native auto/book route exists",
+      "verified_by_real_use": false
+    },
+    {
+      "id": 3020,
+      "native_exists": true,
+      "auto_learning_eligible": false,
+      "native_books": [],
+      "client_books": [],
+      "variable_levels": [
+        0
+      ],
+      "progress_rows": [
+        {
+          "SpellID": "3020",
+          "RuneSlot": "0",
+          "Level": "0",
+          "ConsumePts": "0",
+          "RequireLevel": "1",
+          "RequireItem": "1",
+          "RequireItemCount": "1",
+          "Pow": "35",
+          "ConsumeType": "0"
+        }
+      ],
+      "entry_status": "not in auto/direct books; other scripted route not established",
+      "verified_by_real_use": false
+    },
+    {
+      "id": 3021,
+      "native_exists": true,
+      "auto_learning_eligible": false,
+      "native_books": [],
+      "client_books": [],
+      "variable_levels": [
+        0
+      ],
+      "progress_rows": [
+        {
+          "SpellID": "3021",
+          "RuneSlot": "0",
+          "Level": "0",
+          "ConsumePts": "0",
+          "RequireLevel": "1",
+          "RequireItem": "1",
+          "RequireItemCount": "1",
+          "Pow": "35",
+          "ConsumeType": "0"
+        }
+      ],
+      "entry_status": "not in auto/direct books; other scripted route not established",
+      "verified_by_real_use": false
+    },
+    {
+      "id": 3022,
+      "native_exists": true,
+      "auto_learning_eligible": true,
+      "native_books": [
+        {
+          "ID": "33016",
+          "Name": "道尊天谕",
+          "Type": "ITEMTYPE_SPELLBOOK",
+          "SubType": "ITEMSUBTYPE_SPELLBOOK_PLAYER",
+          "SpellID": "3022",
+          "RequireLevel": "51",
+          "RequireClass": "clsTaoist"
+        }
+      ],
+      "client_books": [
+        {
+          "ID": "33016",
+          "Name": "道尊天谕",
+          "Type": "ITEMTYPE_SPELLBOOK",
+          "SubType": "ITEMSUBTYPE_SPELLBOOK_PLAYER",
+          "SpellID": "3022",
+          "RequireLevel": "51",
+          "RequireClass": "clsTaoist"
+        }
+      ],
+      "variable_levels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "progress_rows": [
+        {
+          "SpellID": "3022",
+          "RuneSlot": "0",
+          "Level": "0",
+          "ConsumePts": "400",
+          "RequireLevel": "51",
+          "RequireItem": "1",
+          "RequireItemCount": "100",
+          "Pow": "30",
+          "ConsumeType": "1"
+        },
+        {
+          "SpellID": "3022",
+          "RuneSlot": "0",
+          "Level": "1",
+          "ConsumePts": "800",
+          "RequireLevel": "53",
+          "RequireItem": "1",
+          "RequireItemCount": "100",
+          "Pow": "40",
+          "ConsumeType": "1"
+        },
+        {
+          "SpellID": "3022",
+          "RuneSlot": "0",
+          "Level": "2",
+          "ConsumePts": "1600",
+          "RequireLevel": "55",
+          "RequireItem": "21001",
+          "RequireItemCount": "1",
+          "Pow": "50",
+          "ConsumeType": "1"
+        },
+        {
+          "SpellID": "3022",
+          "RuneSlot": "0",
+          "Level": "3",
+          "ConsumePts": "0",
+          "RequireLevel": "57",
+          "RequireItem": "21001",
+          "RequireItemCount": "5",
+          "Pow": "60",
+          "ConsumeType": "0"
+        }
+      ],
+      "entry_status": "native auto/book route exists",
+      "verified_by_real_use": false
+    },
+    {
+      "id": 3023,
+      "native_exists": true,
+      "auto_learning_eligible": false,
+      "native_books": [],
+      "client_books": [],
+      "variable_levels": [
+        0
+      ],
+      "progress_rows": [],
+      "entry_status": "not in auto/direct books; other scripted route not established",
+      "verified_by_real_use": false
+    },
+    {
+      "id": 3024,
+      "native_exists": true,
+      "auto_learning_eligible": true,
+      "native_books": [
+        {
+          "ID": "33017",
+          "Name": "觉醒·召唤月灵",
+          "Type": "ITEMTYPE_SPELLBOOK",
+          "SubType": "ITEMSUBTYPE_SPELLBOOK_PLAYER",
+          "SpellID": "3024",
+          "RequireLevel": "40",
+          "RequireClass": "clsTaoist"
+        }
+      ],
+      "client_books": [
+        {
+          "ID": "33017",
+          "Name": "觉醒·召唤月灵",
+          "Type": "ITEMTYPE_SPELLBOOK",
+          "SubType": "ITEMSUBTYPE_SPELLBOOK_PLAYER",
+          "SpellID": "3024",
+          "RequireLevel": "40",
+          "RequireClass": "clsTaoist"
+        }
+      ],
+      "variable_levels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "progress_rows": [
+        {
+          "SpellID": "3024",
+          "RuneSlot": "0",
+          "Level": "0",
+          "ConsumePts": "60000000",
+          "RequireLevel": "45",
+          "RequireItem": "1",
+          "RequireItemCount": "100",
+          "Pow": "30",
+          "ConsumeType": "0"
+        },
+        {
+          "SpellID": "3024",
+          "RuneSlot": "0",
+          "Level": "1",
+          "ConsumePts": "140000000",
+          "RequireLevel": "47",
+          "RequireItem": "1",
+          "RequireItemCount": "100",
+          "Pow": "40",
+          "ConsumeType": "0"
+        },
+        {
+          "SpellID": "3024",
+          "RuneSlot": "0",
+          "Level": "2",
+          "ConsumePts": "300000000",
+          "RequireLevel": "51",
+          "RequireItem": "21001",
+          "RequireItemCount": "1",
+          "Pow": "50",
+          "ConsumeType": "0"
+        },
+        {
+          "SpellID": "3024",
+          "RuneSlot": "0",
+          "Level": "3",
+          "ConsumePts": "0",
+          "RequireLevel": "51",
+          "RequireItem": "21001",
+          "RequireItemCount": "5",
+          "Pow": "60",
+          "ConsumeType": "0"
+        }
+      ],
+      "entry_status": "native auto/book route exists",
+      "verified_by_real_use": false
+    },
+    {
+      "id": 3025,
+      "native_exists": true,
+      "auto_learning_eligible": true,
+      "native_books": [
+        {
+          "ID": "33019",
+          "Name": "觉醒·阴阳道盾",
+          "Type": "ITEMTYPE_SPELLBOOK",
+          "SubType": "ITEMSUBTYPE_SPELLBOOK_PLAYER",
+          "SpellID": "3025",
+          "RequireLevel": "45",
+          "RequireClass": "clsTaoist"
+        }
+      ],
+      "client_books": [
+        {
+          "ID": "33019",
+          "Name": "觉醒·阴阳道盾",
+          "Type": "ITEMTYPE_SPELLBOOK",
+          "SubType": "ITEMSUBTYPE_SPELLBOOK_PLAYER",
+          "SpellID": "3025",
+          "RequireLevel": "45",
+          "RequireClass": "clsTaoist"
+        }
+      ],
+      "variable_levels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "progress_rows": [
+        {
+          "SpellID": "3025",
+          "RuneSlot": "0",
+          "Level": "0",
+          "ConsumePts": "70000000",
+          "RequireLevel": "46",
+          "RequireItem": "1",
+          "RequireItemCount": "100",
+          "Pow": "30",
+          "ConsumeType": "0"
+        },
+        {
+          "SpellID": "3025",
+          "RuneSlot": "0",
+          "Level": "1",
+          "ConsumePts": "160000000",
+          "RequireLevel": "48",
+          "RequireItem": "1",
+          "RequireItemCount": "100",
+          "Pow": "40",
+          "ConsumeType": "0"
+        },
+        {
+          "SpellID": "3025",
+          "RuneSlot": "0",
+          "Level": "2",
+          "ConsumePts": "320000000",
+          "RequireLevel": "52",
+          "RequireItem": "21001",
+          "RequireItemCount": "1",
+          "Pow": "50",
+          "ConsumeType": "0"
+        },
+        {
+          "SpellID": "3025",
+          "RuneSlot": "0",
+          "Level": "3",
+          "ConsumePts": "0",
+          "RequireLevel": "52",
+          "RequireItem": "21001",
+          "RequireItemCount": "5",
+          "Pow": "60",
+          "ConsumeType": "0"
+        }
+      ],
+      "entry_status": "native auto/book route exists",
+      "verified_by_real_use": false
+    },
+    {
+      "id": 3026,
+      "native_exists": true,
+      "auto_learning_eligible": false,
+      "native_books": [],
+      "client_books": [],
+      "variable_levels": [
+        0
+      ],
+      "progress_rows": [],
+      "entry_status": "not in auto/direct books; other scripted route not established",
+      "verified_by_real_use": false
+    },
+    {
+      "id": 3027,
+      "native_exists": true,
+      "auto_learning_eligible": true,
+      "native_books": [
+        {
+          "ID": "33020",
+          "Name": "觉醒·四象之力",
+          "Type": "ITEMTYPE_SPELLBOOK",
+          "SubType": "ITEMSUBTYPE_SPELLBOOK_PLAYER",
+          "SpellID": "3027",
+          "RequireLevel": "50",
+          "RequireClass": "clsTaoist"
+        }
+      ],
+      "client_books": [
+        {
+          "ID": "33020",
+          "Name": "觉醒·四象之力",
+          "Type": "ITEMTYPE_SPELLBOOK",
+          "SubType": "ITEMSUBTYPE_SPELLBOOK_PLAYER",
+          "SpellID": "3027",
+          "RequireLevel": "50",
+          "RequireClass": "clsTaoist"
+        }
+      ],
+      "variable_levels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "progress_rows": [
+        {
+          "SpellID": "3027",
+          "RuneSlot": "0",
+          "Level": "0",
+          "ConsumePts": "110000000",
+          "RequireLevel": "50",
+          "RequireItem": "1",
+          "RequireItemCount": "100",
+          "Pow": "30",
+          "ConsumeType": "0"
+        },
+        {
+          "SpellID": "3027",
+          "RuneSlot": "0",
+          "Level": "1",
+          "ConsumePts": "220000000",
+          "RequireLevel": "50",
+          "RequireItem": "1",
+          "RequireItemCount": "100",
+          "Pow": "40",
+          "ConsumeType": "0"
+        },
+        {
+          "SpellID": "3027",
+          "RuneSlot": "0",
+          "Level": "2",
+          "ConsumePts": "420000000",
+          "RequireLevel": "54",
+          "RequireItem": "21001",
+          "RequireItemCount": "1",
+          "Pow": "50",
+          "ConsumeType": "0"
+        },
+        {
+          "SpellID": "3027",
+          "RuneSlot": "0",
+          "Level": "3",
+          "ConsumePts": "0",
+          "RequireLevel": "54",
+          "RequireItem": "21001",
+          "RequireItemCount": "5",
+          "Pow": "60",
+          "ConsumeType": "0"
+        }
+      ],
+      "entry_status": "native auto/book route exists",
+      "verified_by_real_use": false
+    },
+    {
+      "id": 3028,
+      "native_exists": true,
+      "auto_learning_eligible": false,
+      "native_books": [
+        {
+          "ID": "30103",
+          "Name": "初级灵魂火符",
+          "Type": "ITEMTYPE_SPELLBOOK",
+          "SubType": "ITEMSUBTYPE_SPELLBOOK_PLAYER",
+          "SpellID": "3028",
+          "RequireLevel": "1",
+          "RequireClass": "clsTaoist"
+        }
+      ],
+      "client_books": [
+        {
+          "ID": "30103",
+          "Name": "初级灵魂火符",
+          "Type": "ITEMTYPE_SPELLBOOK",
+          "SubType": "ITEMSUBTYPE_SPELLBOOK_PLAYER",
+          "SpellID": "3028",
+          "RequireLevel": "1",
+          "RequireClass": "clsTaoist"
+        }
+      ],
+      "variable_levels": [
+        0,
+        1
+      ],
+      "progress_rows": [
+        {
+          "SpellID": "3028",
+          "RuneSlot": "0",
+          "Level": "0",
+          "ConsumePts": "200",
+          "RequireLevel": "0",
+          "RequireItem": "1",
+          "RequireItemCount": "100",
+          "Pow": "6",
+          "ConsumeType": "1"
+        },
+        {
+          "SpellID": "3028",
+          "RuneSlot": "0",
+          "Level": "1",
+          "ConsumePts": "0",
+          "RequireLevel": "60",
+          "RequireItem": "1",
+          "RequireItemCount": "100",
+          "Pow": "9",
+          "ConsumeType": "0"
+        }
+      ],
+      "entry_status": "native auto/book route exists",
+      "verified_by_real_use": false
+    },
+    {
+      "id": 3101,
+      "native_exists": true,
+      "auto_learning_eligible": true,
+      "native_books": [],
+      "client_books": [],
+      "variable_levels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "progress_rows": [
+        {
+          "SpellID": "3101",
+          "RuneSlot": "0",
+          "Level": "0",
+          "ConsumePts": "1",
+          "RequireLevel": "40",
+          "RequireItem": "1",
+          "RequireItemCount": "1",
+          "Pow": "30",
+          "ConsumeType": "0"
+        },
+        {
+          "SpellID": "3101",
+          "RuneSlot": "0",
+          "Level": "1",
+          "ConsumePts": "1",
+          "RequireLevel": "40",
+          "RequireItem": "1",
+          "RequireItemCount": "1",
+          "Pow": "30",
+          "ConsumeType": "0"
+        },
+        {
+          "SpellID": "3101",
+          "RuneSlot": "0",
+          "Level": "2",
+          "ConsumePts": "1",
+          "RequireLevel": "40",
+          "RequireItem": "1",
+          "RequireItemCount": "1",
+          "Pow": "45",
+          "ConsumeType": "0"
+        },
+        {
+          "SpellID": "3101",
+          "RuneSlot": "0",
+          "Level": "3",
+          "ConsumePts": "1",
+          "RequireLevel": "40",
+          "RequireItem": "1",
+          "RequireItemCount": "1",
+          "Pow": "60",
+          "ConsumeType": "0"
+        }
+      ],
+      "entry_status": "native auto/book route exists",
+      "verified_by_real_use": false
+    },
+    {
+      "id": 3104,
+      "native_exists": true,
+      "auto_learning_eligible": true,
+      "native_books": [],
+      "client_books": [],
+      "variable_levels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "progress_rows": [
+        {
+          "SpellID": "3104",
+          "RuneSlot": "0",
+          "Level": "0",
+          "ConsumePts": "1",
+          "RequireLevel": "40",
+          "RequireItem": "1",
+          "RequireItemCount": "1",
+          "Pow": "30",
+          "ConsumeType": "0"
+        },
+        {
+          "SpellID": "3104",
+          "RuneSlot": "0",
+          "Level": "1",
+          "ConsumePts": "1",
+          "RequireLevel": "40",
+          "RequireItem": "1",
+          "RequireItemCount": "1",
+          "Pow": "30",
+          "ConsumeType": "0"
+        },
+        {
+          "SpellID": "3104",
+          "RuneSlot": "0",
+          "Level": "2",
+          "ConsumePts": "1",
+          "RequireLevel": "40",
+          "RequireItem": "1",
+          "RequireItemCount": "1",
+          "Pow": "45",
+          "ConsumeType": "0"
+        },
+        {
+          "SpellID": "3104",
+          "RuneSlot": "0",
+          "Level": "3",
+          "ConsumePts": "1",
+          "RequireLevel": "40",
+          "RequireItem": "1",
+          "RequireItemCount": "1",
+          "Pow": "60",
+          "ConsumeType": "0"
+        }
+      ],
+      "entry_status": "native auto/book route exists",
+      "verified_by_real_use": false
+    },
+    {
+      "id": 3108,
+      "native_exists": false,
+      "auto_learning_eligible": false,
+      "native_books": [],
+      "client_books": [],
+      "variable_levels": [],
+      "progress_rows": [],
+      "entry_status": "not in auto/direct books; other scripted route not established",
+      "verified_by_real_use": false
+    },
+    {
+      "id": 31040,
+      "native_exists": true,
+      "auto_learning_eligible": false,
+      "native_books": [],
+      "client_books": [],
+      "variable_levels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "progress_rows": [
+        {
+          "SpellID": "31040",
+          "RuneSlot": "0",
+          "Level": "0",
+          "ConsumePts": "1",
+          "RequireLevel": "40",
+          "RequireItem": "1",
+          "RequireItemCount": "1",
+          "Pow": "0",
+          "ConsumeType": "0"
+        },
+        {
+          "SpellID": "31040",
+          "RuneSlot": "0",
+          "Level": "1",
+          "ConsumePts": "1",
+          "RequireLevel": "40",
+          "RequireItem": "1",
+          "RequireItemCount": "1",
+          "Pow": "0",
+          "ConsumeType": "0"
+        },
+        {
+          "SpellID": "31040",
+          "RuneSlot": "0",
+          "Level": "2",
+          "ConsumePts": "1",
+          "RequireLevel": "40",
+          "RequireItem": "1",
+          "RequireItemCount": "1",
+          "Pow": "0",
+          "ConsumeType": "0"
+        },
+        {
+          "SpellID": "31040",
+          "RuneSlot": "0",
+          "Level": "3",
+          "ConsumePts": "1",
+          "RequireLevel": "40",
+          "RequireItem": "1",
+          "RequireItemCount": "1",
+          "Pow": "0",
+          "ConsumeType": "0"
+        }
+      ],
+      "entry_status": "not in auto/direct books; other scripted route not established",
+      "verified_by_real_use": false
+    }
+  ],
+  "warning": "No auto/book route is not proof of an unused skill; scripted/quest acquisition must be traced separately. GM acceptance is not qualification evidence.",
+  "ws_verified": false,
+  "gui_verified": false
+}

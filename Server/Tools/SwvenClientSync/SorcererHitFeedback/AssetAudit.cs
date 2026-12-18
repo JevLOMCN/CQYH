@@ -1,0 +1,17 @@
+using UELib;using UELib.Core;using System.Text.Json;using Mir3DCrypto;using StormLibSharp;
+var output=args.Contains("candidate")?@"D:/1.05/compat-audit-20261213/v59-sorcerer-hit/candidate-audit":@"D:/1.05/compat-audit-20261213/v59-sorcerer-hit/assets";Directory.CreateDirectory(output);
+if(!Constants.TryLoadSwvenMultiTablesBytes(File.ReadAllBytes(@"D:/login-dotnet8/SwvenAdapter/payload/keys/swven_multi_tables.bin"),"sorcerer-hit-readonly"))throw new Exception("Existing key validation failed");
+using var archive=new MpqArchive(args.Contains("candidate")?@"D:/1.05/compat-audit-20261213/v59-sorcerer-hit/candidate/00041.sorcerer-hit.pak":@"C:/CQYH/swvenClassis/MMOGame/CookedPC/00041.pak",FileAccess.Read);
+using var damageArchive=new MpqArchive(@"C:/CQYH/swvenClassis/MMOGame/CookedPC/00040.pak",FileAccess.Read);
+var inventory=JsonDocument.Parse(File.ReadAllText(@"D:/1.05/compat-audit-20261211/swven-settings-full/client-export/resource-inventory.json"));
+var names=inventory.RootElement.GetProperty("paks").EnumerateArray().SelectMany(p=>p.GetProperty("members").EnumerateArray()).Select(n=>n.GetString()!).Where(n=>n.Contains(@"06_Ability\01_Players\07_Sorcerer\")||n.Contains("1030_cq_normal",StringComparison.OrdinalIgnoreCase)||n.Contains("2531_CQ_SmallFireBall",StringComparison.OrdinalIgnoreCase)||n.Contains("3000_NormalAttack")||n.Contains("1200_NormalAttack")||n.EndsWith("GamePlayData.upk")).ToArray();
+foreach(string file in names){
+ using var stream=(file.EndsWith("GamePlayData.upk")?damageArchive:archive).OpenFile(file);byte[] raw=new byte[stream.Length];stream.ReadExactly(raw);byte[] plain=Crypto.Decrypt(raw,file);string name=Path.GetFileNameWithoutExtension(file);
+ File.WriteAllBytes(Path.Combine(output,name+".upk"),plain);
+ using var pkg=UnrealLoader.LoadPackage(name,plain);pkg.InitializePackage(UnrealPackage.InitFlags.RegisterClasses|UnrealPackage.InitFlags.Construct);
+ using var w=new StreamWriter(Path.Combine(output,name+".txt"));var records=new List<object>();
+ foreach(var e in pkg.Exports){var cls=e.ClassName.ToString();if(cls is not ("MMOAbility" or "AbilityHitPointComponent" or "AbilityAnimationComponent" or "AbilityActionsComponent" or "AbilityHitEffectComponent" or "DamageProcessData"))continue;
+ var ob=e.Object;ob.BeginDeserializing();w.WriteLine($"OBJECT {e.ObjectName} CLASS {cls} OUTER {ob.Outer?.Name} INDEX {e.Index}");if(ob.Properties!=null){records.Add(new {index=e.Index,name=ob.Name,cls,outer=ob.Outer?.Name,archetype=e.ArchetypeTable?.Object?.GetOuterGroup(),archetypeId=e.ArchetypeIndex,properties=ob.Properties.Select(p=>new{name=p.Name.ToString(),type=p.Type.ToString(),data=Convert.ToHexString(p.ValueData??[]),extra=Convert.ToHexString(p.PropData??[])}).ToArray()});foreach(var property in ob.Properties){try{w.WriteLine(property.Decompile());}catch(Exception ex){w.WriteLine("PROP_ERROR "+property.Name+" "+ex.Message);}}}
+ }
+ File.WriteAllText(Path.Combine(output,name+".json"),JsonSerializer.Serialize(new{names=pkg.Names.Select(n=>n.Name).ToArray(),exports=pkg.Exports.Select(e=>new{index=e.Index,name=e.ObjectName.ToString(),cls=e.ClassName.ToString(),outer=e.Object.Outer?.Name}).ToArray(),imports=pkg.Imports.Select(e=>new{index=e.Index,name=e.ObjectName.ToString(),path=e.Object?.GetOuterGroup(),cls=e.ClassName.ToString()}).ToArray(),records},new JsonSerializerOptions{WriteIndented=true}));Console.WriteLine(name+" "+plain.Length);
+}

@@ -1,0 +1,19 @@
+{
+  "success": false,
+  "owned_roles_only": true,
+  "gui_verified": false,
+  "invincible": false,
+  "defender": 1243,
+  "attacker": 1244,
+  "baseline_hits": [
+    {
+      "caster": 1244,
+      "spell": 30280,
+      "target": 1243,
+      "delta": 0
+    }
+  ],
+  "error": "Normal fire did not hurt defender",
+  "traceback": "Traceback (most recent call last):\n  File \"D:\\1.05\\1.05CQYH\\CQYH\\Server\\Tools\\ClassSkillAudit\\Taoist\\probe_shield_damage.py\", line 31, in main\n    r['baseline_hits']=baseline;assert any(h['delta']<0 for h in baseline),'Normal fire did not hurt defender'\n                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Normal fire did not hurt defender\n",
+  "errors": []
+}

@@ -42,6 +42,7 @@ struct BASE_SESSION : BASE_LIST_NODE
 
 struct CLIENT_SESSION : BASE_SESSION
 {
+    bool bWushuang;
 	UINT8               bConnected;
 	UINT8				byShutDownType;
 	UINT8				byServerGroup;

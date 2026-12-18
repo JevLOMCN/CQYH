@@ -89,6 +89,7 @@ char g_StringTable[STRING_TABLE_STR_COUNT][STRING_TABLE_STR_LEN];
 UINT32 CManageServer::ms_dwDBGroup;
 
 extern int sol_common_open(lua_State* L);
+extern int sol_ms_data_manager_open(lua_State* L);
 extern int sol_error_def_open(lua_State* L);
 extern int sol_role_data_open(lua_State* L);
 extern int sol_role_data_mgr_open(lua_State* L);
@@ -1096,6 +1097,9 @@ BOOL _InitScript(void)
 {
     INT32 nRetCode = 0;
     CLuaScript* poScript;
+
+    nRetCode = CScriptMgr::GetInstance().RegisterPackage("data_manager.pkg", sol_ms_data_manager_open);
+    LOG_PROCESS_ERROR(nRetCode);
 
     nRetCode = CScriptMgr::GetInstance().RegisterPackage("common.pkg", sol_common_open);
     LOG_PROCESS_ERROR(nRetCode);

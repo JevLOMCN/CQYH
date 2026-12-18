@@ -27,6 +27,7 @@ public:
 	INT32 GetDelayFrm(CSceneObject* poFromObj, CSceneObject* poTargetObj);
 
 	void ResetTimeParam(void);
+	BOOL IsInstantDismount(void) const { return m_bInstantDismount; }
 
 	inline INT32 GetBulletAttack(void);
 	inline INT32 GetCasterFaceDirection(void);
@@ -118,6 +119,7 @@ protected:
 	BOOL m_bFastStop;
 	BOOL m_bBreakMark;
 	BOOL m_bSelfCanceled;
+	BOOL m_bInstantDismount;
 
 	INT32 m_nExCastFrm[MAX_EX_CAST];
 

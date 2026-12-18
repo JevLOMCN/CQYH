@@ -3,14 +3,27 @@ param(
     [string[]]$Platform = @('Win32', 'Win64'),
     [ValidateSet('Debug', 'Release')]
     [string[]]$Configuration = @('Debug', 'Release'),
-    [switch]$SkipScripts
+    [switch]$SkipScripts,
+    [switch]$SkipWxWidgets
 )
 
 $ErrorActionPreference = 'Stop'
 $source = Join-Path $PSScriptRoot 'client/UE3/Development/Src'
 $logDirectory = Join-Path $PSScriptRoot 'client/UE3/Development/Intermediate/BuildLogs'
 New-Item -ItemType Directory -Force $logDirectory | Out-Null
-& (Join-Path $PSScriptRoot 'Build-WxWidgets.ps1') -Platform $Platform -Configuration $Configuration
+if (!$SkipWxWidgets) {
+    & (Join-Path $PSScriptRoot 'Build-WxWidgets.ps1') -Platform $Platform -Configuration $Configuration
+} else {
+    foreach ($architecture in $Platform) {
+        $runtime = Join-Path $PSScriptRoot "client/UE3/Binaries/$architecture"
+        foreach ($build in $Configuration) {
+            $version = if ($build -eq 'Debug') { '3212ud' } else { '3212u' }
+            if (!(Get-ChildItem -LiteralPath $runtime -Filter "wxmsw${version}_core_*.dll" -File -ErrorAction SilentlyContinue)) {
+                throw "Build wxWidgets $architecture $build before using -SkipWxWidgets."
+            }
+        }
+    }
+}
 for ($pass = 0; $pass -lt 2; $pass++) {
     $failed = @()
     Push-Location $source

@@ -1,0 +1,9 @@
+-- StringMap 50460. Only confirm leaves MirAct04. Cancel and timeout have no cost.
+-- Param1/2 are original map coordinates; batRoleTeleport calls ConvertCoordO2N.
+-- Both MirPb01 PHX files place the floor at 6544, above legacy Param3 (6521).
+evtAIInteract =
+{ batSequencer,
+    { batRoleOpenDialog, param = { d.nParam[0], 30000 } },
+    { batRoleCheckInteractOption, param = { 1 } },
+    { batRoleTeleport, param = { d.nParam[1], d.nParam[2], 6560, d.nParam[4] } },
+};

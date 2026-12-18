@@ -1,0 +1,76 @@
+{
+  "release": "Mount-AutoBattle-Riding-20261206",
+  "base_commit": "8518cfc5",
+  "source": "exact verified release bytes",
+  "required_files": 10,
+  "optional_files": 1,
+  "related_client": "Client/Patches/WS-20261206",
+  "files": [
+    {
+      "path": "runtime/bin/gameserver/gameserver64.exe",
+      "kind": "server-required",
+      "size": 24678400,
+      "sha256": "74d82234b9314e7fa5d5507bbeb14f9acf7ef5e288b4ce8a2ad9971c43095b62"
+    },
+    {
+      "path": "runtime/bin/commonconfig/setting/aura.txt",
+      "kind": "server-required",
+      "size": 807436,
+      "sha256": "779f462617a2707574670c1eba1ab28a5e0a250e567010161982c67711eb7675"
+    },
+    {
+      "path": "runtime/bin/commonconfig/setting/modifier_tree.mdf",
+      "kind": "server-required",
+      "size": 60904768,
+      "sha256": "abfc853573ef6f6c1d9f57bc97b3fc75838af7bdd8fd7cf38a1700366f7ed87b"
+    },
+    {
+      "path": "runtime/bin/commonconfig/setting/spell.txt",
+      "kind": "server-required",
+      "size": 4467442,
+      "sha256": "1c302a4fa2b417c6ebdd287e1472ca05f4740c61dceeb2adb006c740576b0d21"
+    },
+    {
+      "path": "runtime/bin/commonconfig/setting/missile.txt",
+      "kind": "server-required",
+      "size": 152950,
+      "sha256": "889c1d346a81093fb70d62d31e6eecd443bd030c434b94c97643a3e8019fa297"
+    },
+    {
+      "path": "runtime/bin/commonconfig/setting/ws_mount_defaults.txt",
+      "kind": "server-required",
+      "size": 686,
+      "sha256": "9ece82abb9b990c9ca7a879445fac270c9bcfb6fc66022ca3b8dd72aa6980f23"
+    },
+    {
+      "path": "runtime/bin/commonconfig/setting/ws_mount_effects.txt",
+      "kind": "server-required",
+      "size": 494,
+      "sha256": "9988eb0d1a44227e29bca54eaff3356465affb6b86e0252a9a7701cd5503553b"
+    },
+    {
+      "path": "runtime/bin/commonconfig/setting/ws_mount_bleed.txt",
+      "kind": "server-required",
+      "size": 204,
+      "sha256": "4043fb1d26f8f4c780cbf473c3997c1d014928969a4eaedb8fefdb4b45f7cb28"
+    },
+    {
+      "path": "runtime/bin/commonconfig/setting/ws_auto_battle_targets.txt",
+      "kind": "server-required",
+      "size": 436,
+      "sha256": "3e41b126cfdb2e9119b0bc66fb66cace2982cec31ae919d6a33c352e3e5e27df"
+    },
+    {
+      "path": "runtime/bin/commonconfig/setting/ws_auto_loot.txt",
+      "kind": "server-required",
+      "size": 31128,
+      "sha256": "9d106038ff01ecf14120ce1c2657bb88d5f6f96b5c78bc3d1e492f1b5ca07f23"
+    },
+    {
+      "path": "optional/runtime/ws_runtime.py",
+      "kind": "optional-runtime-code",
+      "size": 24678,
+      "sha256": "a678896cb62c48a3802ccb8c3aeb345d91eebbf1b5e5f6c093433b612fe96b9b"
+    }
+  ]
+}

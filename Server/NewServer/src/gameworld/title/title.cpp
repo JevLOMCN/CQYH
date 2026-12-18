@@ -139,6 +139,21 @@ Exit0:
 
 }
 
+BOOL CTitle::SetTitleExpiry(UINT8 titleTemplateID, UINT32 expireTime)
+{
+#ifndef _ROBOT
+    const UINT32 now=CGameWorld::GetInstance().GetGameTime();
+    if(!GetTitleTemplate(titleTemplateID)||expireTime<=now||expireTime>0x7fffffffu)return FALSE;
+    auto found=m_Title_Map.find(titleTemplateID);
+    if(found!=m_Title_Map.end()&&found->second.m_nExpireTime==static_cast<INT32>(expireTime))return TRUE;
+    TITLE data;data.m_nTemplateID=titleTemplateID;data.m_nExpireTime=static_cast<INT32>(expireTime);
+    // Updating the expiry must not unequip an already worn title.
+    m_Title_Map[titleTemplateID]=data;
+    CCliMessageHandler::GetInstance().DoAddTitle(m_pOwner,titleTemplateID,expireTime-now);
+#endif
+    return TRUE;
+}
+
 BOOL CTitle::DeleteTitle(UINT8 titleTemplateID, UINT8 nDelType)
 {
 #ifndef _ROBOT

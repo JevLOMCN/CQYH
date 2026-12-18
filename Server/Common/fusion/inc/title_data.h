@@ -36,7 +36,8 @@ struct TITLE_TEMPLATE
     static BOOL ReadLine(INT32& rnID, const char*& rpcszName, TITLE_TEMPLATE* pData, CTabFile* pTabConfig, INT32 nRow);
 };
 
-const TITLE_TEMPLATE* GetTitleTemplate(INT8 nTemplateID);
+// Title IDs are UINT8 (0..255). INT8 truncated 147 to -109 and broke 玛法至尊.
+const TITLE_TEMPLATE* GetTitleTemplate(INT32 nTemplateID);
 
 #endif //_H_TITLE_DATA_H_
 

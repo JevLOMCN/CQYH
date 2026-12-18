@@ -1,13 +1,1 @@
-
-evtAIInteract = 
-{ batSequencer,
-	{ batRoleOpenDialog, param = { 50036, 30000 , 0, 0 } },
-	{ batSelector,	
-		{ batSequencer, 
-			{ batRoleCheckInteractOption, param = { 1 } },
-				{ Check_Yuanbao },
-				{ batRoleTeleport, param = { 23500, 13400, 6000, 223 } },
-		},
-	},
-	
-};
+evtAIInteract={batSequencer,{batRoleOpenDialog,param={strWorldNether,30000,0,0}},{batRoleCheckInteractOption,param={1}},{batSelector,{batSequencer,{batRoleCheckMoney,param={boGTE,1,10000}},{batRoleTeleport,param={23500,13400,6000,223}},{batRoleSubMoney,param={tarRole,1,10000}}},{batRoleOpenDialog,param={strWorldNetherFail,30000,0,0}}}};

@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+*.upk
+*.gfx
+*.swf
+*.abc

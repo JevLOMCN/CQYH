@@ -1,0 +1,13 @@
+# Additional mount reconstruction values where original numerical nodes are absent.
+# Reference values (not listed here): thunder20/20s, shield300/20%/30s,
+# cloud heal30, wolfHP500/30s, bull def5/30s, phoenix heal50%/4h.
+# These adjustable defaults are implementation choices, NOT official balance.
+cloud_max_hp 100
+rabbit_heal_tick 5
+scorpion_poison_tick 5
+ice_retaliate_damage 20
+ice_retaliate_cooldown_ms 20000
+dragon_freeze_chance 20
+phoenix_burn_chance 20
+holy_defense 10
+pegasus_holy 10

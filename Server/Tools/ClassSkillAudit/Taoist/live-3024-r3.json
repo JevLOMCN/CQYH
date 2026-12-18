@@ -1,0 +1,42 @@
+{
+  "success": false,
+  "rune": 3,
+  "gui_verified": false,
+  "owned_roles_only": true,
+  "lifetime_reconstructed": true,
+  "owner": 1262,
+  "observer": 1263,
+  "normal_book_learning": {
+    "book": 33017,
+    "skill": 3024,
+    "before": 1,
+    "after": 0,
+    "acknowledged_level": 0
+  },
+  "rank": {
+    "rune": 3,
+    "level": 0
+  },
+  "expected_reconstructed_seconds": 38,
+  "pet": 268511155,
+  "resources": {
+    "runes_before": 600,
+    "runes_after": 595,
+    "mp_before": 1003,
+    "mp_after": 953,
+    "mp_updates": [
+      953
+    ]
+  },
+  "metadata": [
+    "4200b3270110b40900000328a40600000200ee040000666361313231303932000000000000000000000000000000000000000000000000000000"
+  ],
+  "moon_god_max_hp": [
+    1700
+  ],
+  "error": "MoonGod metadata does not expose reconstructed double HP",
+  "traceback": "Traceback (most recent call last):\n  File \"D:\\1.05\\1.05CQYH\\CQYH\\Server\\Tools\\ClassSkillAudit\\Taoist\\probe_moon.py\", line 37, in main\n    assert 1600 in r['moon_god_max_hp'],'MoonGod metadata does not expose reconstructed double HP'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: MoonGod metadata does not expose reconstructed double HP\n",
+  "errors": [
+    "Game returned error 9473"
+  ]
+}

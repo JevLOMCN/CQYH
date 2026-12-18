@@ -1,0 +1,32 @@
+diff --git a/Server/NewServer/src/gameworld/attribute/modifier_tree.cpp b/Server/NewServer/src/gameworld/attribute/modifier_tree.cpp
+index f9827a83..2dd18e76 100644
+--- a/Server/NewServer/src/gameworld/attribute/modifier_tree.cpp
++++ b/Server/NewServer/src/gameworld/attribute/modifier_tree.cpp
+@@ -133,27 +133,6 @@ BOOL CModifierTree::Reload(void)
+             break;
+         }
+ 
+-        // Summon skeleton / divine beast: change the maximum summon count from 2 to 1
+-        case 1134:
+-        case 1100:
+-        case 1138:
+-        case 1128:
+-        case 1641:
+-        case 1614:
+-        case 1626:
+-        case 1632:
+-        {
+-            m_pData[i].Param[0].nXType = FileNode.Param[0].nXType;
+-            m_pData[i].Param[0].nParam = 1;  // Control the Taoist summon count
+-
+-            m_pData[i].Param[1].nXType = FileNode.Param[1].nXType;
+-            m_pData[i].Param[1].nParam = 1;  // This parameter is not very useful
+-
+-            m_pData[i].Param[2].nXType = FileNode.Param[2].nXType;
+-            m_pData[i].Param[2].nParam = 0;
+-            break;
+-        }
+-
+         // Summon skeleton - Jialan inscription: change extra attribute type from 7 to 4, matching the monarch inscription
+         case 1152:
+         case 1155:

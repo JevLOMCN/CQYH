@@ -1,0 +1,11 @@
+{
+  "archive": "D:\\1.05\\releases\\Final-Evening-20261207.zip",
+  "bytes": 76761776,
+  "sha256": "afc1986b50eb86ae9c95843c758cdd75efc50bed2bd6e03badaff961df132c0b",
+  "payload_files": 25,
+  "player_client_payload_files": 0,
+  "archive_members": 40,
+  "crc_verified": true,
+  "all_member_sha_verified": true,
+  "remote_touched": false
+}

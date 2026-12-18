@@ -1,0 +1,20 @@
+# Explicitly reconstructed server values. Client text specifies the behavior
+# and timers but does not include these magnitudes. Values are adjustable.
+ShieldHpRate 1000
+ShieldDurationMs 5000
+MindCurseDamageRate 2000
+SoulDestructionDamageRate 3000
+CrystalManaRecoveryRate 500
+PhantomDamageDurationMs 5000
+SpiritLockDurationMs 15000
+# Obsolete/unused compatibility key: actual areas use native spell scanners.
+ProcAreaGrids 1
+
+# Reconstructed wild-monster Blood Beast special chance. Native MDT has player/pet branches only.
+# Only enabled by an equipped active1031 entry. Actual damage uses authored6056 X2=12 and native Flag1.
+BloodWildBasePerLevel 700
+BloodWildBaseChance 1000
+
+# Reconstructed from reference: current client specifies an extra Lightning hit, but no delay.
+LightningExtraDelayMs 1000
+# All7 added native aura duration/interval defaults are recovered from current client aura.txt.

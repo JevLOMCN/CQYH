@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-01",
+  "scope": "P1-2 remaining Taoist skills",
+  "deployed_binary_changed": false,
+  "gs_sha256": "56EA78EE9CA2D707C5E37DEBB734A988EF623228600CA037C107AE8BDBAEBF9C",
+  "mdf": 18681,
+  "gui_verified": false,
+  "closed_by_config_review": [
+    "audit/3005_rune5_acquisition_review_20261201.json",
+    "audit/3023_3026_acquisition_review_20261201.json",
+    "audit/3010_r3_r4_acquisition_review_20261201.json"
+  ],
+  "ws_verified": {
+    "3006": "live-3006-ghost-shield-final-20261201.json",
+    "3007": "live-3007-holy-armor-final-20261201.json",
+    "3009": "live-3009-stealth-final-20261201.json",
+    "3014": "live-3014-group-stealth-final-20261201.json",
+    "3010": "live-3010-blood-final-20261201.json",
+    "3011": "live-3011-trap-final-20261201.json",
+    "3012": "live-3012-group-heal-final-20261201.json",
+    "3015_r0": "live-3015-r0-final-20261201.json",
+    "3015_r1": "live-3015-r1-final-20261201.json",
+    "3018": "live-3018-qi-wave-final-20261201.json"
+  },
+  "notes": [
+    "Armor buffs raise max defense columns (attr 3/5) and roll back on natural expiry.",
+    "3015 base/Tiangang use WS34; pure-yang r2 remains on WS33 switch path.",
+    "3018 knockback is terrain-sensitive; contact packet plus observed displacement on open strip accepted.",
+    "Most inscription deep branches not re-verified."
+  ]
+}

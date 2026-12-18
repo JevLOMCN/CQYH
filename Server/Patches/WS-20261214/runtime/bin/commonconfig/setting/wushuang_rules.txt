@@ -1,0 +1,2 @@
+Enabled	BaseMaxWP	FirstUnlockWP	RecoveryAmount	RecoveryIntervalMs	BreakthroughMaxWP	AllMingwuOnLearn	MingwuFollowParent
+1	50	50	1	5000	5	1	1

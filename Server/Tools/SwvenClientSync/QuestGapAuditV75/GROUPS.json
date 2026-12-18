@@ -1,0 +1,1068 @@
+[
+  {
+    "group": "Qst_Act01",
+    "count": 104,
+    "ids": [
+      157,
+      10000010,
+      10000011,
+      10000012,
+      10000013,
+      10000014,
+      10000015,
+      10000016,
+      10000017,
+      10000018,
+      10000019,
+      10000020,
+      10000021,
+      10000022,
+      10000023,
+      10000024,
+      10000025,
+      10000026,
+      10000027,
+      10000028,
+      10000029,
+      10000030,
+      10000031,
+      10000032,
+      10000033,
+      10000034,
+      10000035,
+      10000036,
+      10000037,
+      10000038,
+      10000039,
+      10000040,
+      10000041,
+      10000042,
+      10000043,
+      10000044,
+      10000046,
+      10000051,
+      10000052,
+      10000053,
+      10000054,
+      10000055,
+      10000056,
+      10000057,
+      10000058,
+      10000059,
+      10000060,
+      10000061,
+      10000062,
+      10000063,
+      10000064,
+      10000065,
+      10000066,
+      10000067,
+      10000068,
+      10000080,
+      10000081,
+      10000082,
+      10000083,
+      10000084,
+      10000085,
+      10000086,
+      10000087,
+      10000088,
+      10000149,
+      10000171,
+      10000172,
+      10000173,
+      10000174,
+      10000181,
+      10000182,
+      10000183,
+      10000184,
+      10000185,
+      10000186,
+      10000187,
+      10000188,
+      10000193,
+      10000194,
+      10000195,
+      10000196,
+      10000197,
+      10000198,
+      10000200,
+      10000201,
+      10000204,
+      10000205,
+      10000206,
+      10000207,
+      10000208,
+      10000209,
+      10000210,
+      10000211,
+      10000220,
+      10000221,
+      10000222,
+      10000223,
+      10000224,
+      10000225,
+      10000229,
+      10000230,
+      10000231,
+      10000232,
+      10000233
+    ],
+    "ranges": {
+      "normal": 1,
+      "repeat-native": 103
+    },
+    "role_var_indices": [
+      379,
+      597,
+      640,
+      641,
+      992,
+      993
+    ],
+    "without_reference_blockers": 13,
+    "missing_npc_templates": [
+      6198,
+      6309,
+      6310,
+      6417,
+      6437,
+      6456,
+      6459,
+      6464,
+      6467,
+      6469,
+      6472,
+      6501,
+      6502,
+      6504,
+      6513,
+      7118,
+      7151,
+      7154,
+      7163,
+      7165,
+      9641,
+      9657,
+      9662
+    ],
+    "npcs_without_auto_sources": [
+      6198,
+      6309,
+      6310,
+      6417,
+      6437,
+      6456,
+      6459,
+      6464,
+      6467,
+      6469,
+      6472,
+      6501,
+      6502,
+      6504,
+      6513,
+      7118,
+      7151,
+      7154,
+      7163,
+      7165,
+      8215,
+      9641,
+      9657,
+      9662
+    ],
+    "required_bindings": 10
+  },
+  {
+    "group": "Qt_Bounty",
+    "count": 81,
+    "ids": [
+      5750,
+      5751,
+      5752,
+      5753,
+      5754,
+      5755,
+      5756,
+      5757,
+      5758,
+      5759,
+      5760,
+      5761,
+      5762,
+      5763,
+      5764,
+      5765,
+      5766,
+      5767,
+      5768,
+      5769,
+      5770,
+      5771,
+      5772,
+      5773,
+      5801,
+      5802,
+      5803,
+      5804,
+      5805,
+      5806,
+      5807,
+      5808,
+      5809,
+      5810,
+      5811,
+      5812,
+      5813,
+      5814,
+      5815,
+      5816,
+      5817,
+      5818,
+      5819,
+      5820,
+      5821,
+      5822,
+      5823,
+      5841,
+      5842,
+      5843,
+      5844,
+      5845,
+      5846,
+      5847,
+      5848,
+      5849,
+      5851,
+      5852,
+      5853,
+      5854,
+      5855,
+      5856,
+      5857,
+      5858,
+      5859,
+      5860,
+      5861,
+      5862,
+      5863,
+      5864,
+      5865,
+      5866,
+      5867,
+      5868,
+      5869,
+      5870,
+      5871,
+      5872,
+      5873,
+      5874,
+      5875
+    ],
+    "ranges": {
+      "bounty": 81
+    },
+    "role_var_indices": [],
+    "without_reference_blockers": 81,
+    "missing_npc_templates": [],
+    "npcs_without_auto_sources": [],
+    "required_bindings": 0
+  },
+  {
+    "group": "Qst_SevenDays",
+    "count": 68,
+    "ids": [
+      10000301,
+      10000302,
+      10000303,
+      10000304,
+      10000305,
+      10000306,
+      10000307,
+      10000308,
+      10000309,
+      10000310,
+      10000311,
+      10000312,
+      10000313,
+      10000314,
+      10000315,
+      10000316,
+      10000317,
+      10000318,
+      10000319,
+      10000320,
+      10000321,
+      10000322,
+      10000331,
+      10000332,
+      10000333,
+      10000334,
+      10000335,
+      10000336,
+      10000337,
+      10000338,
+      10000339,
+      10000340,
+      10000341,
+      10000342,
+      10000343,
+      10000344,
+      10000345,
+      10000346,
+      10000347,
+      10000348,
+      10000349,
+      10000350,
+      10000351,
+      10000352,
+      10000353,
+      10000354,
+      10000355,
+      10000356,
+      10000357,
+      10000358,
+      10000359,
+      10000360,
+      10000361,
+      10000362,
+      10000363,
+      10000364,
+      10000365,
+      10000366,
+      10000367,
+      10000368,
+      10000369,
+      10000371,
+      10000372,
+      10000373,
+      10000374,
+      10000375,
+      10000376,
+      10000377
+    ],
+    "ranges": {
+      "repeat-extended": 68
+    },
+    "role_var_indices": [
+      345,
+      369,
+      370,
+      371,
+      372,
+      373,
+      374,
+      376,
+      380,
+      409,
+      431,
+      442,
+      443,
+      597,
+      612,
+      615,
+      648,
+      658,
+      967,
+      1077,
+      1078
+    ],
+    "without_reference_blockers": 64,
+    "missing_npc_templates": [],
+    "npcs_without_auto_sources": [],
+    "required_bindings": 0
+  },
+  {
+    "group": "Qst_Hunt",
+    "count": 59,
+    "ids": [
+      1899,
+      1900,
+      1901,
+      1902,
+      1903,
+      1904,
+      1905,
+      1906,
+      1907,
+      1908,
+      1909,
+      1910,
+      1911,
+      1912,
+      1913,
+      1914,
+      1915,
+      1916,
+      1917,
+      1918,
+      1919,
+      1920,
+      1921,
+      1922,
+      1923,
+      1924,
+      1925,
+      1926,
+      1927,
+      1928,
+      1929,
+      1930,
+      1931,
+      1932,
+      1933,
+      1934,
+      1935,
+      1936,
+      1937,
+      1938,
+      1939,
+      1940,
+      1941,
+      1942,
+      1943,
+      1944,
+      1945,
+      1946,
+      1947,
+      1948,
+      1949,
+      1950,
+      1951,
+      1952,
+      1953,
+      1954,
+      1997,
+      1998,
+      1999
+    ],
+    "ranges": {
+      "normal": 59
+    },
+    "role_var_indices": [],
+    "without_reference_blockers": 0,
+    "missing_npc_templates": [
+      6999
+    ],
+    "npcs_without_auto_sources": [
+      6999
+    ],
+    "required_bindings": 3
+  },
+  {
+    "group": "Qst_Awaken",
+    "count": 47,
+    "ids": [
+      2027,
+      2028,
+      2029,
+      10000143,
+      10000144,
+      10000145,
+      10000146,
+      10000147,
+      10000148,
+      10000150,
+      10000159,
+      10000239,
+      10000240,
+      10000241,
+      10000242,
+      10000243,
+      10000244,
+      10000245,
+      10000246,
+      10000247,
+      10000248,
+      10000249,
+      10000250,
+      10000251,
+      10000252,
+      10000253,
+      10000254,
+      10000255,
+      10000256,
+      10000257,
+      10000258,
+      10000259,
+      10000260,
+      10000261,
+      10000262,
+      10000263,
+      10000264,
+      10000265,
+      10000266,
+      10000267,
+      10000268,
+      10000269,
+      10000270,
+      10000271,
+      10000272,
+      10000273,
+      10000274
+    ],
+    "ranges": {
+      "normal": 3,
+      "repeat-native": 25,
+      "repeat-extended": 19
+    },
+    "role_var_indices": [
+      329,
+      379,
+      411,
+      532,
+      618,
+      619,
+      620,
+      621,
+      698,
+      841,
+      1079
+    ],
+    "without_reference_blockers": 38,
+    "missing_npc_templates": [],
+    "npcs_without_auto_sources": [
+      8231
+    ],
+    "required_bindings": 0
+  },
+  {
+    "group": "Qt_Bounty_Weekly",
+    "count": 27,
+    "ids": [
+      5696,
+      5697,
+      5774,
+      5775,
+      5776,
+      5777,
+      5778,
+      5779,
+      5780,
+      5781,
+      5782,
+      5783,
+      5784,
+      5785,
+      5786,
+      5787,
+      5788,
+      5789,
+      5790,
+      5791,
+      5792,
+      5793,
+      5794,
+      5795,
+      5796,
+      5797,
+      5798
+    ],
+    "ranges": {
+      "bounty": 27
+    },
+    "role_var_indices": [],
+    "without_reference_blockers": 27,
+    "missing_npc_templates": [],
+    "npcs_without_auto_sources": [],
+    "required_bindings": 0
+  },
+  {
+    "group": "Qst_Special",
+    "count": 20,
+    "ids": [
+      1961,
+      1962,
+      1963,
+      1964,
+      1965,
+      1966,
+      1967,
+      1968,
+      1969,
+      1970,
+      1971,
+      1972,
+      1973,
+      1974,
+      1975,
+      1976,
+      1977,
+      1978,
+      1979,
+      1980
+    ],
+    "ranges": {
+      "normal": 20
+    },
+    "role_var_indices": [],
+    "without_reference_blockers": 0,
+    "missing_npc_templates": [
+      6998,
+      7134
+    ],
+    "npcs_without_auto_sources": [
+      6998,
+      7134
+    ],
+    "required_bindings": 0
+  },
+  {
+    "group": "Qst_Talent",
+    "count": 15,
+    "ids": [
+      10000112,
+      10000113,
+      10000114,
+      10000115,
+      10000116,
+      10000212,
+      10000213,
+      10000214,
+      10000215,
+      10000216,
+      10000217,
+      10000218,
+      10000219,
+      10000235,
+      10000236
+    ],
+    "ranges": {
+      "repeat-native": 15
+    },
+    "role_var_indices": [],
+    "without_reference_blockers": 15,
+    "missing_npc_templates": [],
+    "npcs_without_auto_sources": [],
+    "required_bindings": 0
+  },
+  {
+    "group": "Qt_Mir_Dg26",
+    "count": 12,
+    "ids": [
+      10000160,
+      10000161,
+      10000162,
+      10000163,
+      10000164,
+      10000165,
+      10000166,
+      10000167,
+      10000168,
+      10000169,
+      10000203,
+      10000276
+    ],
+    "ranges": {
+      "repeat-native": 11,
+      "repeat-extended": 1
+    },
+    "role_var_indices": [],
+    "without_reference_blockers": 11,
+    "missing_npc_templates": [],
+    "npcs_without_auto_sources": [],
+    "required_bindings": 0
+  },
+  {
+    "group": "Qt_Mir_Act25",
+    "count": 10,
+    "ids": [
+      10000070,
+      10000071,
+      10000072,
+      10000073,
+      10000074,
+      10000075,
+      10000076,
+      10000077,
+      10000078,
+      10000079
+    ],
+    "ranges": {
+      "repeat-native": 10
+    },
+    "role_var_indices": [],
+    "without_reference_blockers": 0,
+    "missing_npc_templates": [],
+    "npcs_without_auto_sources": [
+      6350
+    ],
+    "required_bindings": 0
+  },
+  {
+    "group": "Qst_DailyGuide",
+    "count": 9,
+    "ids": [
+      1569,
+      1570,
+      1571,
+      1572,
+      1573,
+      1574,
+      1575,
+      1576,
+      1577
+    ],
+    "ranges": {
+      "normal": 9
+    },
+    "role_var_indices": [
+      664,
+      1079,
+      1217,
+      1218,
+      1219,
+      1247
+    ],
+    "without_reference_blockers": 3,
+    "missing_npc_templates": [
+      4808,
+      6098,
+      9679
+    ],
+    "npcs_without_auto_sources": [
+      4808,
+      6098,
+      9679
+    ],
+    "required_bindings": 1
+  },
+  {
+    "group": "Qst_Guild",
+    "count": 9,
+    "ids": [
+      10000381,
+      10000382,
+      10000383,
+      10000384,
+      10000385,
+      10000386,
+      10000387,
+      10000388,
+      10000389
+    ],
+    "ranges": {
+      "repeat-extended": 9
+    },
+    "role_var_indices": [
+      553,
+      554,
+      559,
+      1072
+    ],
+    "without_reference_blockers": 9,
+    "missing_npc_templates": [],
+    "npcs_without_auto_sources": [],
+    "required_bindings": 0
+  },
+  {
+    "group": "Qst_Phy",
+    "count": 8,
+    "ids": [
+      2001,
+      2002,
+      2003,
+      10000095,
+      10000096,
+      10000097,
+      10000098,
+      10000099
+    ],
+    "ranges": {
+      "normal": 3,
+      "repeat-native": 5
+    },
+    "role_var_indices": [],
+    "without_reference_blockers": 0,
+    "missing_npc_templates": [
+      6497,
+      6500
+    ],
+    "npcs_without_auto_sources": [
+      6497,
+      6500
+    ],
+    "required_bindings": 7
+  },
+  {
+    "group": "Qst_Act02",
+    "count": 7,
+    "ids": [
+      10000048,
+      10000189,
+      10000190,
+      10000191,
+      10000192,
+      10000401,
+      10000402
+    ],
+    "ranges": {
+      "repeat-native": 5,
+      "repeat-extended": 2
+    },
+    "role_var_indices": [],
+    "without_reference_blockers": 2,
+    "missing_npc_templates": [
+      6469,
+      6504
+    ],
+    "npcs_without_auto_sources": [
+      6469,
+      6504
+    ],
+    "required_bindings": 0
+  },
+  {
+    "group": "Qt_Mir_Dg28",
+    "count": 7,
+    "ids": [
+      10000226,
+      10000227,
+      10000228,
+      10000234,
+      10000237,
+      10000238,
+      10000277
+    ],
+    "ranges": {
+      "repeat-native": 6,
+      "repeat-extended": 1
+    },
+    "role_var_indices": [
+      710
+    ],
+    "without_reference_blockers": 3,
+    "missing_npc_templates": [],
+    "npcs_without_auto_sources": [],
+    "required_bindings": 3
+  },
+  {
+    "group": "Qst_Rift",
+    "count": 6,
+    "ids": [
+      10000280,
+      10000281,
+      10000282,
+      10000283,
+      10000284,
+      10000285
+    ],
+    "ranges": {
+      "repeat-extended": 6
+    },
+    "role_var_indices": [
+      1156,
+      1157,
+      1158,
+      1159
+    ],
+    "without_reference_blockers": 4,
+    "missing_npc_templates": [],
+    "npcs_without_auto_sources": [],
+    "required_bindings": 5
+  },
+  {
+    "group": "Qt_Mir_Dg27",
+    "count": 6,
+    "ids": [
+      10000170,
+      10000175,
+      10000176,
+      10000177,
+      10000178,
+      10000179
+    ],
+    "ranges": {
+      "repeat-native": 6
+    },
+    "role_var_indices": [],
+    "without_reference_blockers": 5,
+    "missing_npc_templates": [],
+    "npcs_without_auto_sources": [],
+    "required_bindings": 1
+  },
+  {
+    "group": "Qst_Ancient",
+    "count": 5,
+    "ids": [
+      2031,
+      2032,
+      2033,
+      2034,
+      10000111
+    ],
+    "ranges": {
+      "normal": 4,
+      "repeat-native": 1
+    },
+    "role_var_indices": [],
+    "without_reference_blockers": 0,
+    "missing_npc_templates": [
+      6401
+    ],
+    "npcs_without_auto_sources": [
+      6401
+    ],
+    "required_bindings": 2
+  },
+  {
+    "group": "Qst_Chongfu02",
+    "count": 4,
+    "ids": [
+      2175,
+      2176,
+      2177,
+      2178
+    ],
+    "ranges": {
+      "emergency": 4
+    },
+    "role_var_indices": [],
+    "without_reference_blockers": 3,
+    "missing_npc_templates": [],
+    "npcs_without_auto_sources": [],
+    "required_bindings": 0
+  },
+  {
+    "group": "Qst_Brother",
+    "count": 3,
+    "ids": [
+      2035,
+      2036,
+      2037
+    ],
+    "ranges": {
+      "normal": 3
+    },
+    "role_var_indices": [
+      1067
+    ],
+    "without_reference_blockers": 3,
+    "missing_npc_templates": [],
+    "npcs_without_auto_sources": [],
+    "required_bindings": 3
+  },
+  {
+    "group": "Qst_Chongfu",
+    "count": 3,
+    "ids": [
+      10000100,
+      10000101,
+      10000102
+    ],
+    "ranges": {
+      "repeat-native": 3
+    },
+    "role_var_indices": [
+      1191
+    ],
+    "without_reference_blockers": 3,
+    "missing_npc_templates": [],
+    "npcs_without_auto_sources": [],
+    "required_bindings": 1
+  },
+  {
+    "group": "Qst_Kuafu",
+    "count": 3,
+    "ids": [
+      10000151,
+      10000152,
+      10000153
+    ],
+    "ranges": {
+      "repeat-native": 3
+    },
+    "role_var_indices": [],
+    "without_reference_blockers": 0,
+    "missing_npc_templates": [],
+    "npcs_without_auto_sources": [],
+    "required_bindings": 0
+  },
+  {
+    "group": "Qst_WuShuang",
+    "count": 3,
+    "ids": [
+      2006,
+      2007,
+      2008
+    ],
+    "ranges": {
+      "normal": 3
+    },
+    "role_var_indices": [],
+    "without_reference_blockers": 1,
+    "missing_npc_templates": [
+      9674
+    ],
+    "npcs_without_auto_sources": [
+      9674
+    ],
+    "required_bindings": 3
+  },
+  {
+    "group": "Qst_Craft",
+    "count": 2,
+    "ids": [
+      2011,
+      2012
+    ],
+    "ranges": {
+      "normal": 2
+    },
+    "role_var_indices": [],
+    "without_reference_blockers": 2,
+    "missing_npc_templates": [],
+    "npcs_without_auto_sources": [],
+    "required_bindings": 0
+  },
+  {
+    "group": "Qst_ActCommon",
+    "count": 1,
+    "ids": [
+      10000045
+    ],
+    "ranges": {
+      "repeat-native": 1
+    },
+    "role_var_indices": [],
+    "without_reference_blockers": 0,
+    "missing_npc_templates": [
+      7103
+    ],
+    "npcs_without_auto_sources": [
+      7103
+    ],
+    "required_bindings": 0
+  },
+  {
+    "group": "Qt_Mir_Dg01",
+    "count": 1,
+    "ids": [
+      1687
+    ],
+    "ranges": {
+      "normal": 1
+    },
+    "role_var_indices": [],
+    "without_reference_blockers": 1,
+    "missing_npc_templates": [],
+    "npcs_without_auto_sources": [],
+    "required_bindings": 0
+  },
+  {
+    "group": "Qt_Mir_Dg22",
+    "count": 1,
+    "ids": [
+      10000140
+    ],
+    "ranges": {
+      "repeat-native": 1
+    },
+    "role_var_indices": [],
+    "without_reference_blockers": 0,
+    "missing_npc_templates": [],
+    "npcs_without_auto_sources": [],
+    "required_bindings": 1
+  }
+]

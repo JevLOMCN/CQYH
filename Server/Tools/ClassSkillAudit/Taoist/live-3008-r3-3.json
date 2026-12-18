@@ -1,0 +1,241 @@
+{
+  "success": true,
+  "skill": 3008,
+  "rune": 3,
+  "owned_roles_only": true,
+  "gui_verified": false,
+  "god_for_outgoing_only": true,
+  "owner": 1336,
+  "observer": 1337,
+  "expected_template": 9299,
+  "normal_book_learning": {
+    "book": 33008,
+    "skill": 3008,
+    "before": 1,
+    "after": 0,
+    "acknowledged_level": 0
+  },
+  "physical_rune_fixture": {
+    "rune_id": 30083,
+    "weapon": 99900038,
+    "normal_unequip_equip": true,
+    "gm_item_preparation_only": true
+  },
+  "natural_attempts": [
+    {
+      "attempt": 1,
+      "actual_templates": [
+        9291
+      ],
+      "paid_runes": 5,
+      "actual_book": {
+        "rune": 3,
+        "level": 1
+      }
+    },
+    {
+      "attempt": 2,
+      "actual_templates": [
+        9291
+      ],
+      "paid_runes": 5,
+      "actual_book": {
+        "rune": 3,
+        "level": 3
+      }
+    },
+    {
+      "attempt": 3,
+      "actual_templates": [
+        9291
+      ],
+      "paid_runes": 5,
+      "actual_book": {
+        "rune": 3,
+        "level": 3
+      }
+    },
+    {
+      "attempt": 4,
+      "actual_templates": [
+        9291
+      ],
+      "paid_runes": 5,
+      "actual_book": {
+        "rune": 3,
+        "level": 3
+      }
+    },
+    {
+      "attempt": 5,
+      "actual_templates": [
+        9291
+      ],
+      "paid_runes": 5,
+      "actual_book": {
+        "rune": 3,
+        "level": 3
+      }
+    },
+    {
+      "attempt": 6,
+      "actual_templates": [
+        9291
+      ],
+      "paid_runes": 5,
+      "actual_book": {
+        "rune": 3,
+        "level": 3
+      }
+    },
+    {
+      "attempt": 7,
+      "actual_templates": [
+        9291
+      ],
+      "paid_runes": 5,
+      "actual_book": {
+        "rune": 3,
+        "level": 3
+      }
+    },
+    {
+      "attempt": 8,
+      "actual_templates": [
+        9291
+      ],
+      "paid_runes": 5,
+      "actual_book": {
+        "rune": 3,
+        "level": 3
+      }
+    }
+  ],
+  "actual_templates": {
+    "268511186": 9291
+  },
+  "strong_branch_observed": false,
+  "natural_fallback_template": 9291,
+  "first_pet": 268511186,
+  "rune_cost": 5,
+  "movement_attempts": [
+    {
+      "from": [
+        32592,
+        3536
+      ],
+      "requested": [
+        32528,
+        3536
+      ],
+      "actual": [
+        32528,
+        3536
+      ]
+    },
+    {
+      "from": [
+        32528,
+        3536
+      ],
+      "requested": [
+        32464,
+        3536
+      ],
+      "actual": [
+        32496,
+        3536
+      ]
+    },
+    {
+      "from": [
+        32496,
+        3536
+      ],
+      "requested": [
+        32432,
+        3536
+      ],
+      "actual": [
+        32496,
+        3536
+      ]
+    },
+    {
+      "from": [
+        32496,
+        3536
+      ],
+      "requested": [
+        32432,
+        3536
+      ],
+      "actual": [
+        32496,
+        3536
+      ]
+    },
+    {
+      "from": [
+        32496,
+        3536
+      ],
+      "requested": [
+        32496,
+        3600
+      ],
+      "actual": [
+        32496,
+        3600
+      ]
+    },
+    {
+      "from": [
+        32496,
+        3600
+      ],
+      "requested": [
+        32496,
+        3664
+      ],
+      "actual": [
+        32496,
+        3664
+      ]
+    }
+  ],
+  "follow": {
+    "owner_start": [
+      32592,
+      3536
+    ],
+    "owner_end": [
+      32496,
+      3664
+    ],
+    "pet_start": [
+      32592,
+      3568
+    ],
+    "pet_end": [
+      32496,
+      3600
+    ]
+  },
+  "pet_hits": [
+    {
+      "caster": 268511186,
+      "spell": 6048,
+      "target": 268511187,
+      "delta": -32
+    }
+  ],
+  "map_change": {
+    "from": 174,
+    "to": 147,
+    "pets": [
+      268511186
+    ]
+  },
+  "errors": []
+}

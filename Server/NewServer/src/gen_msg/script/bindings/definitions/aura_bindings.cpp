@@ -43,6 +43,11 @@ void register_aura_definitions(lua_State* L)
     aura_effect_type_namespace["auetType22"] = static_cast<lua_Number>(auetType22);
     aura_effect_type_namespace["auetType23"] = static_cast<lua_Number>(auetType23);
     aura_effect_type_namespace["auetType24"] = static_cast<lua_Number>(auetType24);
+    aura_effect_type_namespace["auetType39"] = static_cast<lua_Number>(auetType39);
+    aura_effect_type_namespace["auetType50"] = static_cast<lua_Number>(auetType50);
+    aura_effect_type_namespace["auetType51"] = static_cast<lua_Number>(auetType51);
+    aura_effect_type_namespace["auetType52"] = static_cast<lua_Number>(auetType52);
+    aura_effect_type_namespace["auetType53"] = static_cast<lua_Number>(auetType53);
     aura_effect_type_namespace["auetTotal"] = static_cast<lua_Number>(auetTotal);
     sol::table aura_stack_type_namespace = globals["AURA_STACK_TYPE"].get_or_create<sol::table>();
     aura_stack_type_namespace["austInvalid"] = static_cast<lua_Number>(austInvalid);

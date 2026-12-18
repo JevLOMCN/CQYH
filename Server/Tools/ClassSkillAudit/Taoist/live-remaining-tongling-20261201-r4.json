@@ -1,0 +1,1727 @@
+{
+  "success": false,
+  "gui_verified": false,
+  "owned_roles_only": true,
+  "rng_override": false,
+  "mode": "tongling",
+  "owner": 1565,
+  "rune": {
+    "rune_id": 30221,
+    "weapon": 99900021,
+    "normal_unequip_equip": true,
+    "gm_item_preparation_only": true
+  },
+  "casting_book": {
+    "rune": 0,
+    "level": 3
+  },
+  "pet": 268511184,
+  "pet_metadata": {
+    "x": 32592,
+    "y": 3568,
+    "hp_percent": 100,
+    "queried": true,
+    "template": 9290,
+    "host": 1565,
+    "max_hp": 1568,
+    "pet_level": 3
+  },
+  "area_group": [],
+  "poisoned": [
+    268511189,
+    268511192,
+    268511198,
+    268511201,
+    268511205,
+    268511207,
+    268511210
+  ],
+  "all_pet_effects": [
+    {
+      "time": 6379.843,
+      "caster": 268511184,
+      "spell": 6045,
+      "serial": "010100",
+      "target": 268511187,
+      "delta": -42,
+      "hex": "6100d02701109d170000010100d3270110d6ffffff00000000200005",
+      "caster_xy": [
+        32560,
+        3536
+      ],
+      "target_xy": [
+        32528,
+        3536
+      ],
+      "target_positions": {
+        "268511186": [
+          32592,
+          3600
+        ],
+        "268511187": [
+          32528,
+          3536
+        ],
+        "268511188": [
+          32656,
+          3600
+        ]
+      }
+    },
+    {
+      "time": 6381.078,
+      "caster": 268511184,
+      "spell": 6045,
+      "serial": "020100",
+      "target": 268511187,
+      "delta": -33,
+      "hex": "6100d02701109d170000020100d3270110dfffffff00000000a00005",
+      "caster_xy": [
+        32560,
+        3536
+      ],
+      "target_xy": [
+        32528,
+        3536
+      ],
+      "target_positions": {
+        "268511186": [
+          32592,
+          3600
+        ],
+        "268511188": [
+          32656,
+          3600
+        ],
+        "268511189": [
+          32528,
+          3600
+        ]
+      }
+    },
+    {
+      "time": 6383.531,
+      "caster": 268511184,
+      "spell": 6045,
+      "serial": "030100",
+      "target": 268511188,
+      "delta": -28,
+      "hex": "6100d02701109d170000030100d4270110e4ffffff00000000200005",
+      "caster_xy": [
+        32624,
+        3600
+      ],
+      "target_xy": [
+        32656,
+        3600
+      ],
+      "target_positions": {
+        "268511186": [
+          32592,
+          3600
+        ],
+        "268511188": [
+          32656,
+          3600
+        ],
+        "268511189": [
+          32528,
+          3600
+        ]
+      }
+    },
+    {
+      "time": 6384.781,
+      "caster": 268511184,
+      "spell": 6045,
+      "serial": "040100",
+      "target": 268511188,
+      "delta": -35,
+      "hex": "6100d02701109d170000040100d4270110ddffffff00000000a00005",
+      "caster_xy": [
+        32624,
+        3600
+      ],
+      "target_xy": [
+        32656,
+        3600
+      ],
+      "target_positions": {
+        "268511186": [
+          32592,
+          3600
+        ],
+        "268511189": [
+          32528,
+          3600
+        ]
+      }
+    },
+    {
+      "time": 6386.031,
+      "caster": 268511184,
+      "spell": 6045,
+      "serial": "050100",
+      "target": 268511186,
+      "delta": -26,
+      "hex": "6100d02701109d170000050100d2270110e6ffffff00000000200005",
+      "caster_xy": [
+        32624,
+        3600
+      ],
+      "target_xy": [
+        32592,
+        3600
+      ],
+      "target_positions": {
+        "268511186": [
+          32592,
+          3600
+        ],
+        "268511189": [
+          32528,
+          3600
+        ]
+      }
+    },
+    {
+      "time": 6387.281,
+      "caster": 268511184,
+      "spell": 6045,
+      "serial": "060100",
+      "target": 268511186,
+      "delta": -38,
+      "hex": "6100d02701109d170000060100d2270110daffffff00000000a00005",
+      "caster_xy": [
+        32624,
+        3600
+      ],
+      "target_xy": [
+        32592,
+        3600
+      ],
+      "target_positions": {
+        "268511189": [
+          32528,
+          3600
+        ]
+      }
+    },
+    {
+      "time": 6389.781,
+      "caster": 268511184,
+      "spell": 6045,
+      "serial": "070100",
+      "target": 268511189,
+      "delta": -78,
+      "hex": "6100d02701109d170000070100d5270110b2ffffff00000000a00005",
+      "caster_xy": [
+        32560,
+        3600
+      ],
+      "target_xy": [
+        32528,
+        3600
+      ],
+      "target_positions": {
+        "268511190": [
+          32528,
+          3536
+        ],
+        "268511191": [
+          32592,
+          3600
+        ]
+      }
+    },
+    {
+      "time": 6391.078,
+      "caster": 268511184,
+      "spell": 6045,
+      "serial": "080100",
+      "target": 268511191,
+      "delta": -37,
+      "hex": "6100d02701109d170000080100d7270110dbffffff00000000200005",
+      "caster_xy": [
+        32560,
+        3600
+      ],
+      "target_xy": [
+        32592,
+        3600
+      ],
+      "target_positions": {
+        "268511190": [
+          32528,
+          3536
+        ],
+        "268511191": [
+          32592,
+          3600
+        ],
+        "268511192": [
+          32656,
+          3600
+        ]
+      }
+    },
+    {
+      "time": 6392.328,
+      "caster": 268511184,
+      "spell": 6045,
+      "serial": "090100",
+      "target": 268511191,
+      "delta": -33,
+      "hex": "6100d02701109d170000090100d7270110dfffffff00000000a00005",
+      "caster_xy": [
+        32560,
+        3600
+      ],
+      "target_xy": [
+        32592,
+        3600
+      ],
+      "target_positions": {
+        "268511190": [
+          32528,
+          3536
+        ],
+        "268511192": [
+          32656,
+          3600
+        ]
+      }
+    },
+    {
+      "time": 6394.281,
+      "caster": 268511184,
+      "spell": 6045,
+      "serial": "0a0100",
+      "target": 268511190,
+      "delta": -36,
+      "hex": "6100d02701109d1700000a0100d6270110dcffffff00000000200005",
+      "caster_xy": [
+        32528,
+        3568
+      ],
+      "target_xy": [
+        32528,
+        3536
+      ],
+      "target_positions": {
+        "268511190": [
+          32528,
+          3536
+        ],
+        "268511192": [
+          32656,
+          3600
+        ]
+      }
+    },
+    {
+      "time": 6395.531,
+      "caster": 268511184,
+      "spell": 6045,
+      "serial": "0b0100",
+      "target": 268511190,
+      "delta": -29,
+      "hex": "6100d02701109d1700000b0100d6270110e3ffffff00000000a00005",
+      "caster_xy": [
+        32528,
+        3568
+      ],
+      "target_xy": [
+        32528,
+        3536
+      ],
+      "target_positions": {
+        "268511192": [
+          32656,
+          3600
+        ]
+      }
+    },
+    {
+      "time": 6398.531,
+      "caster": 268511184,
+      "spell": 6045,
+      "serial": "0c0100",
+      "target": 268511192,
+      "delta": -85,
+      "hex": "6100d02701109d1700000c0100d8270110abffffff00000000a00005",
+      "caster_xy": [
+        32624,
+        3600
+      ],
+      "target_xy": [
+        32656,
+        3600
+      ],
+      "target_positions": {}
+    },
+    {
+      "time": 6399.828,
+      "caster": 268511184,
+      "spell": 6045,
+      "serial": "0d0100",
+      "target": 268511193,
+      "delta": -64,
+      "hex": "6100d02701109d1700000d0100d9270110c0ffffff00000000a00005",
+      "caster_xy": [
+        32624,
+        3600
+      ],
+      "target_xy": [
+        32592,
+        3600
+      ],
+      "target_positions": {
+        "268511194": [
+          32528,
+          3536
+        ]
+      }
+    },
+    {
+      "time": 6401.078,
+      "caster": 268511184,
+      "spell": 6045,
+      "serial": "0e0100",
+      "target": 268511196,
+      "delta": -45,
+      "hex": "6100d02701109d1700000e0100dc270110d3ffffff00000000200005",
+      "caster_xy": [
+        32624,
+        3600
+      ],
+      "target_xy": [
+        32592,
+        3600
+      ],
+      "target_positions": {
+        "268511194": [
+          32528,
+          3536
+        ],
+        "268511195": [
+          32656,
+          3600
+        ],
+        "268511196": [
+          32592,
+          3600
+        ]
+      }
+    },
+    {
+      "time": 6402.328,
+      "caster": 268511184,
+      "spell": 6045,
+      "serial": "0f0100",
+      "target": 268511196,
+      "delta": -28,
+      "hex": "6100d02701109d1700000f0100dc270110e4ffffff00000000a00005",
+      "caster_xy": [
+        32624,
+        3600
+      ],
+      "target_xy": [
+        32592,
+        3600
+      ],
+      "target_positions": {
+        "268511194": [
+          32528,
+          3536
+        ],
+        "268511195": [
+          32656,
+          3600
+        ]
+      }
+    },
+    {
+      "time": 6403.578,
+      "caster": 268511184,
+      "spell": 6045,
+      "serial": "100100",
+      "target": 268511195,
+      "delta": -10,
+      "hex": "6100d02701109d170000100100db270110f6ffffff00000000200005",
+      "caster_xy": [
+        32624,
+        3600
+      ],
+      "target_xy": [
+        32656,
+        3600
+      ],
+      "target_positions": {
+        "268511194": [
+          32528,
+          3536
+        ],
+        "268511195": [
+          32656,
+          3600
+        ]
+      }
+    },
+    {
+      "time": 6404.828,
+      "caster": 268511184,
+      "spell": 6045,
+      "serial": "110100",
+      "target": 268511195,
+      "delta": -32,
+      "hex": "6100d02701109d170000110100db270110e0ffffff00000000200005",
+      "caster_xy": [
+        32624,
+        3600
+      ],
+      "target_xy": [
+        32656,
+        3600
+      ],
+      "target_positions": {
+        "268511194": [
+          32528,
+          3536
+        ],
+        "268511195": [
+          32656,
+          3600
+        ]
+      }
+    },
+    {
+      "time": 6406.328,
+      "caster": 268511184,
+      "spell": 6045,
+      "serial": "120100",
+      "target": 268511197,
+      "delta": -40,
+      "hex": "6100d02701109d170000120100dd270110d8ffffff00000000200005",
+      "caster_xy": [
+        32624,
+        3600
+      ],
+      "target_xy": [
+        32592,
+        3600
+      ],
+      "target_positions": {
+        "268511194": [
+          32528,
+          3536
+        ],
+        "268511195": [
+          32656,
+          3600
+        ],
+        "268511197": [
+          32592,
+          3600
+        ],
+        "268511198": [
+          32528,
+          3600
+        ]
+      }
+    },
+    {
+      "time": 6407.578,
+      "caster": 268511184,
+      "spell": 6045,
+      "serial": "130100",
+      "target": 268511197,
+      "delta": -49,
+      "hex": "6100d02701109d170000130100dd270110cfffffff00000000a00005",
+      "caster_xy": [
+        32624,
+        3600
+      ],
+      "target_xy": [
+        32592,
+        3600
+      ],
+      "target_positions": {
+        "268511194": [
+          32528,
+          3536
+        ],
+        "268511195": [
+          32656,
+          3600
+        ],
+        "268511198": [
+          32528,
+          3600
+        ]
+      }
+    },
+    {
+      "time": 6408.828,
+      "caster": 268511184,
+      "spell": 6045,
+      "serial": "140100",
+      "target": 268511195,
+      "delta": -44,
+      "hex": "6100d02701109d170000140100db270110d4ffffff00000000a00005",
+      "caster_xy": [
+        32624,
+        3600
+      ],
+      "target_xy": [
+        32656,
+        3600
+      ],
+      "target_positions": {
+        "268511194": [
+          32528,
+          3536
+        ],
+        "268511198": [
+          32528,
+          3600
+        ]
+      }
+    },
+    {
+      "time": 6411.281,
+      "caster": 268511184,
+      "spell": 6045,
+      "serial": "150100",
+      "target": 268511194,
+      "delta": -25,
+      "hex": "6100d02701109d170000150100da270110e7ffffff00000000200005",
+      "caster_xy": [
+        32560,
+        3536
+      ],
+      "target_xy": [
+        32528,
+        3536
+      ],
+      "target_positions": {
+        "268511194": [
+          32528,
+          3536
+        ],
+        "268511198": [
+          32528,
+          3600
+        ]
+      }
+    },
+    {
+      "time": 6412.531,
+      "caster": 268511184,
+      "spell": 6045,
+      "serial": "160100",
+      "target": 268511194,
+      "delta": -22,
+      "hex": "6100d02701109d170000160100da270110eaffffff00000000200005",
+      "caster_xy": [
+        32560,
+        3536
+      ],
+      "target_xy": [
+        32528,
+        3536
+      ],
+      "target_positions": {
+        "268511194": [
+          32528,
+          3536
+        ],
+        "268511198": [
+          32528,
+          3600
+        ]
+      }
+    },
+    {
+      "time": 6413.781,
+      "caster": 268511184,
+      "spell": 6045,
+      "serial": "170100",
+      "target": 268511194,
+      "delta": -42,
+      "hex": "6100d02701109d170000170100da270110d6ffffff00000000a00005",
+      "caster_xy": [
+        32560,
+        3536
+      ],
+      "target_xy": [
+        32528,
+        3536
+      ],
+      "target_positions": {
+        "268511198": [
+          32528,
+          3600
+        ]
+      }
+    },
+    {
+      "time": 6415.781,
+      "caster": 268511184,
+      "spell": 6045,
+      "serial": "180100",
+      "target": 268511198,
+      "delta": -70,
+      "hex": "6100d02701109d170000180100de270110baffffff00000000a00005",
+      "caster_xy": [
+        32528,
+        3568
+      ],
+      "target_xy": [
+        32528,
+        3600
+      ],
+      "target_positions": {
+        "268511199": [
+          32592,
+          3600
+        ],
+        "268511200": [
+          32528,
+          3536
+        ]
+      }
+    },
+    {
+      "time": 6417.078,
+      "caster": 268511184,
+      "spell": 6045,
+      "serial": "190100",
+      "target": 268511200,
+      "delta": -19,
+      "hex": "6100d02701109d170000190100e0270110edffffff00000000200005",
+      "caster_xy": [
+        32528,
+        3568
+      ],
+      "target_xy": [
+        32528,
+        3536
+      ],
+      "target_positions": {
+        "268511199": [
+          32592,
+          3600
+        ],
+        "268511200": [
+          32528,
+          3536
+        ],
+        "268511201": [
+          32656,
+          3600
+        ]
+      }
+    },
+    {
+      "time": 6418.328,
+      "caster": 268511184,
+      "spell": 6045,
+      "serial": "1a0100",
+      "target": 268511200,
+      "delta": -41,
+      "hex": "6100d02701109d1700001a0100e0270110d7ffffff00000000a00005",
+      "caster_xy": [
+        32528,
+        3568
+      ],
+      "target_xy": [
+        32528,
+        3536
+      ],
+      "target_positions": {
+        "268511199": [
+          32592,
+          3600
+        ],
+        "268511201": [
+          32656,
+          3600
+        ]
+      }
+    },
+    {
+      "time": 6420.281,
+      "caster": 268511184,
+      "spell": 6045,
+      "serial": "1b0100",
+      "target": 268511199,
+      "delta": -41,
+      "hex": "6100d02701109d1700001b0100df270110d7ffffff00000000200005",
+      "caster_xy": [
+        32560,
+        3600
+      ],
+      "target_xy": [
+        32592,
+        3600
+      ],
+      "target_positions": {
+        "268511199": [
+          32592,
+          3600
+        ],
+        "268511201": [
+          32656,
+          3600
+        ]
+      }
+    },
+    {
+      "time": 6421.531,
+      "caster": 268511184,
+      "spell": 6045,
+      "serial": "1c0100",
+      "target": 268511199,
+      "delta": -31,
+      "hex": "6100d02701109d1700001c0100df270110e1ffffff00000000a00005",
+      "caster_xy": [
+        32560,
+        3600
+      ],
+      "target_xy": [
+        32592,
+        3600
+      ],
+      "target_positions": {
+        "268511201": [
+          32656,
+          3600
+        ]
+      }
+    },
+    {
+      "time": 6424.031,
+      "caster": 268511184,
+      "spell": 6045,
+      "serial": "1d0100",
+      "target": 268511201,
+      "delta": -22,
+      "hex": "6100d02701109d1700001d0100e1270110eaffffff00000000a00005",
+      "caster_xy": [
+        32624,
+        3600
+      ],
+      "target_xy": [
+        32656,
+        3600
+      ],
+      "target_positions": {}
+    },
+    {
+      "time": 6427.031,
+      "caster": 268511184,
+      "spell": 6045,
+      "serial": "1e0100",
+      "target": 268511203,
+      "delta": -24,
+      "hex": "6100d02701109d1700001e0100e3270110e8ffffff00000000200005",
+      "caster_xy": [
+        32560,
+        3536
+      ],
+      "target_xy": [
+        32528,
+        3536
+      ],
+      "target_positions": {
+        "268511202": [
+          32592,
+          3600
+        ],
+        "268511203": [
+          32528,
+          3536
+        ],
+        "268511204": [
+          32656,
+          3600
+        ],
+        "268511205": [
+          32528,
+          3600
+        ]
+      }
+    },
+    {
+      "time": 6428.281,
+      "caster": 268511184,
+      "spell": 6045,
+      "serial": "1f0100",
+      "target": 268511203,
+      "delta": -8,
+      "hex": "6100d02701109d1700001f0100e3270110f8ffffff00000000200005",
+      "caster_xy": [
+        32560,
+        3536
+      ],
+      "target_xy": [
+        32528,
+        3536
+      ],
+      "target_positions": {
+        "268511202": [
+          32592,
+          3600
+        ],
+        "268511203": [
+          32528,
+          3536
+        ],
+        "268511204": [
+          32656,
+          3600
+        ],
+        "268511205": [
+          32528,
+          3600
+        ]
+      }
+    },
+    {
+      "time": 6429.531,
+      "caster": 268511184,
+      "spell": 6045,
+      "serial": "200100",
+      "target": 268511203,
+      "delta": -37,
+      "hex": "6100d02701109d170000200100e3270110dbffffff00000000a00005",
+      "caster_xy": [
+        32560,
+        3536
+      ],
+      "target_xy": [
+        32528,
+        3536
+      ],
+      "target_positions": {
+        "268511202": [
+          32592,
+          3600
+        ],
+        "268511204": [
+          32656,
+          3600
+        ],
+        "268511205": [
+          32528,
+          3600
+        ]
+      }
+    },
+    {
+      "time": 6431.531,
+      "caster": 268511184,
+      "spell": 6045,
+      "serial": "210100",
+      "target": 268511205,
+      "delta": -57,
+      "hex": "6100d02701109d170000210100e5270110c7ffffff00000000a00005",
+      "caster_xy": [
+        32528,
+        3568
+      ],
+      "target_xy": [
+        32528,
+        3600
+      ],
+      "target_positions": {
+        "268511202": [
+          32592,
+          3600
+        ],
+        "268511204": [
+          32656,
+          3600
+        ]
+      }
+    },
+    {
+      "time": 6434.531,
+      "caster": 268511184,
+      "spell": 6045,
+      "serial": "220100",
+      "target": 268511204,
+      "delta": -16,
+      "hex": "6100d02701109d170000220100e4270110f0ffffff00000000200005",
+      "caster_xy": [
+        32624,
+        3600
+      ],
+      "target_xy": [
+        32656,
+        3600
+      ],
+      "target_positions": {
+        "268511202": [
+          32592,
+          3600
+        ],
+        "268511204": [
+          32656,
+          3600
+        ]
+      }
+    },
+    {
+      "time": 6435.781,
+      "caster": 268511184,
+      "spell": 6045,
+      "serial": "230100",
+      "target": 268511204,
+      "delta": -16,
+      "hex": "6100d02701109d170000230100e4270110f0ffffff00000000200005",
+      "caster_xy": [
+        32624,
+        3600
+      ],
+      "target_xy": [
+        32656,
+        3600
+      ],
+      "target_positions": {
+        "268511202": [
+          32592,
+          3600
+        ],
+        "268511204": [
+          32656,
+          3600
+        ],
+        "268511206": [
+          32528,
+          3536
+        ]
+      }
+    },
+    {
+      "time": 6437.031,
+      "caster": 268511184,
+      "spell": 6045,
+      "serial": "240100",
+      "target": 268511204,
+      "delta": -48,
+      "hex": "6100d02701109d170000240100e4270110d0ffffff00000000a00005",
+      "caster_xy": [
+        32624,
+        3600
+      ],
+      "target_xy": [
+        32656,
+        3600
+      ],
+      "target_positions": {
+        "268511202": [
+          32592,
+          3600
+        ],
+        "268511206": [
+          32528,
+          3536
+        ],
+        "268511207": [
+          32528,
+          3600
+        ]
+      }
+    },
+    {
+      "time": 6438.281,
+      "caster": 268511184,
+      "spell": 6045,
+      "serial": "250100",
+      "target": 268511202,
+      "delta": -18,
+      "hex": "6100d02701109d170000250100e2270110eeffffff00000000200005",
+      "caster_xy": [
+        32624,
+        3600
+      ],
+      "target_xy": [
+        32592,
+        3600
+      ],
+      "target_positions": {
+        "268511202": [
+          32592,
+          3600
+        ],
+        "268511206": [
+          32528,
+          3536
+        ],
+        "268511207": [
+          32528,
+          3600
+        ]
+      }
+    },
+    {
+      "time": 6439.531,
+      "caster": 268511184,
+      "spell": 6045,
+      "serial": "260100",
+      "target": 268511202,
+      "delta": -49,
+      "hex": "6100d02701109d170000260100e2270110cfffffff00000000a00005",
+      "caster_xy": [
+        32624,
+        3600
+      ],
+      "target_xy": [
+        32592,
+        3600
+      ],
+      "target_positions": {
+        "268511206": [
+          32528,
+          3536
+        ],
+        "268511207": [
+          32528,
+          3600
+        ]
+      }
+    },
+    {
+      "time": 6442.031,
+      "caster": 268511184,
+      "spell": 6045,
+      "serial": "270100",
+      "target": 268511206,
+      "delta": -23,
+      "hex": "6100d02701109d170000270100e6270110e9ffffff00000000200005",
+      "caster_xy": [
+        32560,
+        3536
+      ],
+      "target_xy": [
+        32528,
+        3536
+      ],
+      "target_positions": {
+        "268511206": [
+          32528,
+          3536
+        ],
+        "268511207": [
+          32528,
+          3600
+        ]
+      }
+    },
+    {
+      "time": 6443.281,
+      "caster": 268511184,
+      "spell": 6045,
+      "serial": "280100",
+      "target": 268511206,
+      "delta": -56,
+      "hex": "6100d02701109d170000280100e6270110c8ffffff00000000a00005",
+      "caster_xy": [
+        32560,
+        3536
+      ],
+      "target_xy": [
+        32528,
+        3536
+      ],
+      "target_positions": {
+        "268511207": [
+          32528,
+          3600
+        ]
+      }
+    },
+    {
+      "time": 6445.281,
+      "caster": 268511184,
+      "spell": 6045,
+      "serial": "290100",
+      "target": 268511207,
+      "delta": -92,
+      "hex": "6100d02701109d170000290100e7270110a4ffffff00000000a00005",
+      "caster_xy": [
+        32528,
+        3568
+      ],
+      "target_xy": [
+        32528,
+        3600
+      ],
+      "target_positions": {
+        "268511208": [
+          32592,
+          3600
+        ]
+      }
+    },
+    {
+      "time": 6446.578,
+      "caster": 268511184,
+      "spell": 6045,
+      "serial": "2a0100",
+      "target": 268511209,
+      "delta": -28,
+      "hex": "6100d02701109d1700002a0100e9270110e4ffffff00000000200005",
+      "caster_xy": [
+        32528,
+        3568
+      ],
+      "target_xy": [
+        32528,
+        3536
+      ],
+      "target_positions": {
+        "268511208": [
+          32592,
+          3600
+        ],
+        "268511209": [
+          32528,
+          3536
+        ],
+        "268511210": [
+          32656,
+          3600
+        ]
+      }
+    },
+    {
+      "time": 6447.828,
+      "caster": 268511184,
+      "spell": 6045,
+      "serial": "2b0100",
+      "target": 268511209,
+      "delta": -44,
+      "hex": "6100d02701109d1700002b0100e9270110d4ffffff00000000a00005",
+      "caster_xy": [
+        32528,
+        3568
+      ],
+      "target_xy": [
+        32528,
+        3536
+      ],
+      "target_positions": {
+        "268511208": [
+          32592,
+          3600
+        ],
+        "268511210": [
+          32656,
+          3600
+        ]
+      }
+    },
+    {
+      "time": 6449.781,
+      "caster": 268511184,
+      "spell": 6045,
+      "serial": "2c0100",
+      "target": 268511208,
+      "delta": -64,
+      "hex": "6100d02701109d1700002c0100e8270110c0ffffff00000000a00005",
+      "caster_xy": [
+        32560,
+        3600
+      ],
+      "target_xy": [
+        32592,
+        3600
+      ],
+      "target_positions": {
+        "268511210": [
+          32656,
+          3600
+        ]
+      }
+    },
+    {
+      "time": 6452.281,
+      "caster": 268511184,
+      "spell": 6045,
+      "serial": "2d0100",
+      "target": 268511210,
+      "delta": -72,
+      "hex": "6100d02701109d1700002d0100ea270110b8ffffff00000000a00005",
+      "caster_xy": [
+        32624,
+        3600
+      ],
+      "target_xy": [
+        32656,
+        3600
+      ],
+      "target_positions": {}
+    }
+  ],
+  "traces": [
+    {
+      "phase": "tongling",
+      "owner": 1565,
+      "actor": 268511184,
+      "target": 268511189,
+      "spell": 6045,
+      "serial": 7,
+      "cast": 1,
+      "effect": 5,
+      "before": 46,
+      "after": 65,
+      "chance": -1,
+      "roll": -1
+    },
+    {
+      "phase": "area-roll",
+      "owner": 1565,
+      "actor": 268511184,
+      "target": 268511189,
+      "spell": 6045,
+      "serial": 7,
+      "cast": 1,
+      "effect": 5,
+      "before": 0,
+      "after": 0,
+      "chance": 900,
+      "roll": 6488
+    },
+    {
+      "phase": "tongling",
+      "owner": 1565,
+      "actor": 268511184,
+      "target": 268511192,
+      "spell": 6045,
+      "serial": 12,
+      "cast": 1,
+      "effect": 5,
+      "before": 51,
+      "after": 71,
+      "chance": -1,
+      "roll": -1
+    },
+    {
+      "phase": "area-roll",
+      "owner": 1565,
+      "actor": 268511184,
+      "target": 268511192,
+      "spell": 6045,
+      "serial": 12,
+      "cast": 1,
+      "effect": 5,
+      "before": 0,
+      "after": 0,
+      "chance": 900,
+      "roll": 2321
+    },
+    {
+      "phase": "tongling",
+      "owner": 1565,
+      "actor": 268511184,
+      "target": 268511196,
+      "spell": 6045,
+      "serial": 15,
+      "cast": 1,
+      "effect": 5,
+      "before": 12,
+      "after": 24,
+      "chance": -1,
+      "roll": -1
+    },
+    {
+      "phase": "area-roll",
+      "owner": 1565,
+      "actor": 268511184,
+      "target": 268511196,
+      "spell": 6045,
+      "serial": 15,
+      "cast": 1,
+      "effect": 5,
+      "before": 0,
+      "after": 0,
+      "chance": 900,
+      "roll": 8560
+    },
+    {
+      "phase": "tongling",
+      "owner": 1565,
+      "actor": 268511184,
+      "target": 268511198,
+      "spell": 6045,
+      "serial": 24,
+      "cast": 1,
+      "effect": 5,
+      "before": 41,
+      "after": 59,
+      "chance": -1,
+      "roll": -1
+    },
+    {
+      "phase": "area-roll",
+      "owner": 1565,
+      "actor": 268511184,
+      "target": 268511198,
+      "spell": 6045,
+      "serial": 24,
+      "cast": 1,
+      "effect": 5,
+      "before": 0,
+      "after": 0,
+      "chance": 900,
+      "roll": 8995
+    },
+    {
+      "phase": "tongling",
+      "owner": 1565,
+      "actor": 268511184,
+      "target": 268511201,
+      "spell": 6045,
+      "serial": 29,
+      "cast": 1,
+      "effect": 5,
+      "before": 8,
+      "after": 19,
+      "chance": -1,
+      "roll": -1
+    },
+    {
+      "phase": "area-roll",
+      "owner": 1565,
+      "actor": 268511184,
+      "target": 268511201,
+      "spell": 6045,
+      "serial": 29,
+      "cast": 1,
+      "effect": 5,
+      "before": 0,
+      "after": 0,
+      "chance": 900,
+      "roll": 4523
+    },
+    {
+      "phase": "tongling",
+      "owner": 1565,
+      "actor": 268511184,
+      "target": 268511205,
+      "spell": 6045,
+      "serial": 33,
+      "cast": 1,
+      "effect": 5,
+      "before": 32,
+      "after": 48,
+      "chance": -1,
+      "roll": -1
+    },
+    {
+      "phase": "area-roll",
+      "owner": 1565,
+      "actor": 268511184,
+      "target": 268511205,
+      "spell": 6045,
+      "serial": 33,
+      "cast": 1,
+      "effect": 5,
+      "before": 0,
+      "after": 0,
+      "chance": 900,
+      "roll": 7127
+    },
+    {
+      "phase": "tongling",
+      "owner": 1565,
+      "actor": 268511184,
+      "target": 268511207,
+      "spell": 6045,
+      "serial": 41,
+      "cast": 1,
+      "effect": 5,
+      "before": 56,
+      "after": 77,
+      "chance": -1,
+      "roll": -1
+    },
+    {
+      "phase": "area-roll",
+      "owner": 1565,
+      "actor": 268511184,
+      "target": 268511207,
+      "spell": 6045,
+      "serial": 41,
+      "cast": 1,
+      "effect": 5,
+      "before": 0,
+      "after": 0,
+      "chance": 900,
+      "roll": 525
+    },
+    {
+      "phase": "tongling",
+      "owner": 1565,
+      "actor": 268511184,
+      "target": 268511210,
+      "spell": 6045,
+      "serial": 45,
+      "cast": 1,
+      "effect": 5,
+      "before": 42,
+      "after": 60,
+      "chance": -1,
+      "roll": -1
+    },
+    {
+      "phase": "area-roll",
+      "owner": 1565,
+      "actor": 268511184,
+      "target": 268511210,
+      "spell": 6045,
+      "serial": 45,
+      "cast": 1,
+      "effect": 5,
+      "before": 0,
+      "after": 0,
+      "chance": 900,
+      "roll": 9956
+    }
+  ],
+  "error": "No two real NPCs damaged by one natural3x3 event",
+  "traceback": "Traceback (most recent call last):\n  File \"D:\\1.05\\1.05CQYH\\CQYH\\Server\\Tools\\ClassSkillAudit\\Taoist\\probe_remaining.py\", line 128, in main\n    assert group,'No two real NPCs damaged by one natural3x3 event'\n           ^^^^^\nAssertionError: No two real NPCs damaged by one natural3x3 event\n",
+  "errors": [
+    "Game returned error 9473",
+    "Game returned error 1297"
+  ],
+  "native_traces": [
+    {
+      "phase": "tongling",
+      "owner": 1565,
+      "actor": 268511184,
+      "target": 268511189,
+      "spell": 6045,
+      "serial": 7,
+      "cast": 1,
+      "effect": 5,
+      "before": 46,
+      "after": 65,
+      "chance": -1,
+      "roll": -1
+    },
+    {
+      "phase": "area-roll",
+      "owner": 1565,
+      "actor": 268511184,
+      "target": 268511189,
+      "spell": 6045,
+      "serial": 7,
+      "cast": 1,
+      "effect": 5,
+      "before": 0,
+      "after": 0,
+      "chance": 900,
+      "roll": 6488
+    },
+    {
+      "phase": "tongling",
+      "owner": 1565,
+      "actor": 268511184,
+      "target": 268511192,
+      "spell": 6045,
+      "serial": 12,
+      "cast": 1,
+      "effect": 5,
+      "before": 51,
+      "after": 71,
+      "chance": -1,
+      "roll": -1
+    },
+    {
+      "phase": "area-roll",
+      "owner": 1565,
+      "actor": 268511184,
+      "target": 268511192,
+      "spell": 6045,
+      "serial": 12,
+      "cast": 1,
+      "effect": 5,
+      "before": 0,
+      "after": 0,
+      "chance": 900,
+      "roll": 2321
+    },
+    {
+      "phase": "tongling",
+      "owner": 1565,
+      "actor": 268511184,
+      "target": 268511196,
+      "spell": 6045,
+      "serial": 15,
+      "cast": 1,
+      "effect": 5,
+      "before": 12,
+      "after": 24,
+      "chance": -1,
+      "roll": -1
+    },
+    {
+      "phase": "area-roll",
+      "owner": 1565,
+      "actor": 268511184,
+      "target": 268511196,
+      "spell": 6045,
+      "serial": 15,
+      "cast": 1,
+      "effect": 5,
+      "before": 0,
+      "after": 0,
+      "chance": 900,
+      "roll": 8560
+    },
+    {
+      "phase": "tongling",
+      "owner": 1565,
+      "actor": 268511184,
+      "target": 268511198,
+      "spell": 6045,
+      "serial": 24,
+      "cast": 1,
+      "effect": 5,
+      "before": 41,
+      "after": 59,
+      "chance": -1,
+      "roll": -1
+    },
+    {
+      "phase": "area-roll",
+      "owner": 1565,
+      "actor": 268511184,
+      "target": 268511198,
+      "spell": 6045,
+      "serial": 24,
+      "cast": 1,
+      "effect": 5,
+      "before": 0,
+      "after": 0,
+      "chance": 900,
+      "roll": 8995
+    },
+    {
+      "phase": "tongling",
+      "owner": 1565,
+      "actor": 268511184,
+      "target": 268511201,
+      "spell": 6045,
+      "serial": 29,
+      "cast": 1,
+      "effect": 5,
+      "before": 8,
+      "after": 19,
+      "chance": -1,
+      "roll": -1
+    },
+    {
+      "phase": "area-roll",
+      "owner": 1565,
+      "actor": 268511184,
+      "target": 268511201,
+      "spell": 6045,
+      "serial": 29,
+      "cast": 1,
+      "effect": 5,
+      "before": 0,
+      "after": 0,
+      "chance": 900,
+      "roll": 4523
+    },
+    {
+      "phase": "tongling",
+      "owner": 1565,
+      "actor": 268511184,
+      "target": 268511205,
+      "spell": 6045,
+      "serial": 33,
+      "cast": 1,
+      "effect": 5,
+      "before": 32,
+      "after": 48,
+      "chance": -1,
+      "roll": -1
+    },
+    {
+      "phase": "area-roll",
+      "owner": 1565,
+      "actor": 268511184,
+      "target": 268511205,
+      "spell": 6045,
+      "serial": 33,
+      "cast": 1,
+      "effect": 5,
+      "before": 0,
+      "after": 0,
+      "chance": 900,
+      "roll": 7127
+    },
+    {
+      "phase": "tongling",
+      "owner": 1565,
+      "actor": 268511184,
+      "target": 268511207,
+      "spell": 6045,
+      "serial": 41,
+      "cast": 1,
+      "effect": 5,
+      "before": 56,
+      "after": 77,
+      "chance": -1,
+      "roll": -1
+    },
+    {
+      "phase": "area-roll",
+      "owner": 1565,
+      "actor": 268511184,
+      "target": 268511207,
+      "spell": 6045,
+      "serial": 41,
+      "cast": 1,
+      "effect": 5,
+      "before": 0,
+      "after": 0,
+      "chance": 900,
+      "roll": 525
+    },
+    {
+      "phase": "tongling",
+      "owner": 1565,
+      "actor": 268511184,
+      "target": 268511210,
+      "spell": 6045,
+      "serial": 45,
+      "cast": 1,
+      "effect": 5,
+      "before": 42,
+      "after": 60,
+      "chance": -1,
+      "roll": -1
+    },
+    {
+      "phase": "area-roll",
+      "owner": 1565,
+      "actor": 268511184,
+      "target": 268511210,
+      "spell": 6045,
+      "serial": 45,
+      "cast": 1,
+      "effect": 5,
+      "before": 0,
+      "after": 0,
+      "chance": 900,
+      "roll": 9956
+    }
+  ]
+}

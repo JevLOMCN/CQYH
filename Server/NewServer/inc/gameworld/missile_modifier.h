@@ -28,6 +28,7 @@ enum MISSILE_MODIFIER_INDEX
 	mmi_020,	//	mmi_RemoveSameMissile,
 	mmi_021,	//	mmi_RemoveSameMissile,
 	mmi_022,	//	mmi_RemoveSameMissile,
+	mmi_023, // Apply an aura to the missile's normally filtered scan targets.
 
 	mmiCount
 };

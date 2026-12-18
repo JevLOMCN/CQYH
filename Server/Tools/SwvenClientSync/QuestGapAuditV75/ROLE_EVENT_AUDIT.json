@@ -1,0 +1,1791 @@
+{
+  "variables": [
+    {
+      "role_index": 258,
+      "quests": [
+        {
+          "id": 499,
+          "name": "迷林妖树(七)",
+          "installed": true,
+          "required": "5"
+        }
+      ],
+      "direct_numeric_write_sites": [],
+      "producer_status": "no direct numeric producer in current source/runtime Lua; named/data-driven writers require explicit tracing"
+    },
+    {
+      "role_index": 329,
+      "quests": [
+        {
+          "id": 10000143,
+          "name": "武师的修行",
+          "installed": false,
+          "required": "9"
+        }
+      ],
+      "direct_numeric_write_sites": [],
+      "producer_status": "no direct numeric producer in current source/runtime Lua; named/data-driven writers require explicit tracing"
+    },
+    {
+      "role_index": 345,
+      "quests": [
+        {
+          "id": 10000340,
+          "name": "紧急任务",
+          "installed": false,
+          "required": "10"
+        },
+        {
+          "id": 10000341,
+          "name": "紧急任务",
+          "installed": false,
+          "required": "15"
+        },
+        {
+          "id": 10000345,
+          "name": "紧急任务",
+          "installed": false,
+          "required": "1"
+        },
+        {
+          "id": 10000358,
+          "name": "紧急任务",
+          "installed": false,
+          "required": "3"
+        },
+        {
+          "id": 10000364,
+          "name": "紧急任务",
+          "installed": false,
+          "required": "6"
+        }
+      ],
+      "direct_numeric_write_sites": [],
+      "producer_status": "no direct numeric producer in current source/runtime Lua; named/data-driven writers require explicit tracing"
+    },
+    {
+      "role_index": 369,
+      "quests": [
+        {
+          "id": 10000346,
+          "name": "猎魔任务",
+          "installed": false,
+          "required": "2"
+        },
+        {
+          "id": 10000347,
+          "name": "猎魔任务",
+          "installed": false,
+          "required": "5"
+        },
+        {
+          "id": 10000348,
+          "name": "猎魔任务",
+          "installed": false,
+          "required": "10"
+        },
+        {
+          "id": 10000349,
+          "name": "猎魔任务",
+          "installed": false,
+          "required": "15"
+        }
+      ],
+      "direct_numeric_write_sites": [],
+      "producer_status": "no direct numeric producer in current source/runtime Lua; named/data-driven writers require explicit tracing"
+    },
+    {
+      "role_index": 370,
+      "quests": [
+        {
+          "id": 10000350,
+          "name": "史诗任务",
+          "installed": false,
+          "required": "3"
+        }
+      ],
+      "direct_numeric_write_sites": [],
+      "producer_status": "no direct numeric producer in current source/runtime Lua; named/data-driven writers require explicit tracing"
+    },
+    {
+      "role_index": 371,
+      "quests": [
+        {
+          "id": 10000351,
+          "name": "挑战幽冥海",
+          "installed": false,
+          "required": "2"
+        }
+      ],
+      "direct_numeric_write_sites": [],
+      "producer_status": "no direct numeric producer in current source/runtime Lua; named/data-driven writers require explicit tracing"
+    },
+    {
+      "role_index": 372,
+      "quests": [
+        {
+          "id": 10000352,
+          "name": "挑战经验武斗场",
+          "installed": false,
+          "required": "1"
+        }
+      ],
+      "direct_numeric_write_sites": [],
+      "producer_status": "no direct numeric producer in current source/runtime Lua; named/data-driven writers require explicit tracing"
+    },
+    {
+      "role_index": 373,
+      "quests": [
+        {
+          "id": 10000353,
+          "name": "挑战屠魔大厅",
+          "installed": false,
+          "required": "2"
+        },
+        {
+          "id": 10000377,
+          "name": "挑战屠魔大厅",
+          "installed": false,
+          "required": "1"
+        }
+      ],
+      "direct_numeric_write_sites": [],
+      "producer_status": "no direct numeric producer in current source/runtime Lua; named/data-driven writers require explicit tracing"
+    },
+    {
+      "role_index": 374,
+      "quests": [
+        {
+          "id": 10000359,
+          "name": "挑战蜘蛛长廊",
+          "installed": false,
+          "required": "1"
+        },
+        {
+          "id": 10000354,
+          "name": "挑战蜘蛛长廊",
+          "installed": false,
+          "required": "2"
+        },
+        {
+          "id": 10000365,
+          "name": "挑战蜘蛛长廊",
+          "installed": false,
+          "required": "3"
+        }
+      ],
+      "direct_numeric_write_sites": [],
+      "producer_status": "no direct numeric producer in current source/runtime Lua; named/data-driven writers require explicit tracing"
+    },
+    {
+      "role_index": 376,
+      "quests": [
+        {
+          "id": 10000356,
+          "name": "挑战妖塔",
+          "installed": false,
+          "required": "1"
+        },
+        {
+          "id": 10000357,
+          "name": "挑战妖塔",
+          "installed": false,
+          "required": "2"
+        }
+      ],
+      "direct_numeric_write_sites": [],
+      "producer_status": "no direct numeric producer in current source/runtime Lua; named/data-driven writers require explicit tracing"
+    },
+    {
+      "role_index": 379,
+      "quests": [
+        {
+          "id": 10000196,
+          "name": "无相圣果（日常）",
+          "installed": false,
+          "required": "1"
+        },
+        {
+          "id": 10000187,
+          "name": "勇闯无相（日常）",
+          "installed": false,
+          "required": "1"
+        },
+        {
+          "id": 10000150,
+          "name": "武师的修炼",
+          "installed": false,
+          "required": "1"
+        }
+      ],
+      "direct_numeric_write_sites": [],
+      "producer_status": "no direct numeric producer in current source/runtime Lua; named/data-driven writers require explicit tracing"
+    },
+    {
+      "role_index": 380,
+      "quests": [
+        {
+          "id": 10000355,
+          "name": "挑战无相秘境",
+          "installed": false,
+          "required": "2"
+        },
+        {
+          "id": 10000318,
+          "name": "挑战副本",
+          "installed": false,
+          "required": "1"
+        },
+        {
+          "id": 10000319,
+          "name": "挑战副本",
+          "installed": false,
+          "required": "2"
+        },
+        {
+          "id": 10000320,
+          "name": "挑战副本",
+          "installed": false,
+          "required": "3"
+        }
+      ],
+      "direct_numeric_write_sites": [],
+      "producer_status": "no direct numeric producer in current source/runtime Lua; named/data-driven writers require explicit tracing"
+    },
+    {
+      "role_index": 409,
+      "quests": [
+        {
+          "id": 10000373,
+          "name": "挑战吉光幻境",
+          "installed": false,
+          "required": "1"
+        }
+      ],
+      "direct_numeric_write_sites": [],
+      "producer_status": "no direct numeric producer in current source/runtime Lua; named/data-driven writers require explicit tracing"
+    },
+    {
+      "role_index": 411,
+      "quests": [
+        {
+          "id": 10000144,
+          "name": "武师的修行",
+          "installed": false,
+          "required": "9"
+        }
+      ],
+      "direct_numeric_write_sites": [],
+      "producer_status": "no direct numeric producer in current source/runtime Lua; named/data-driven writers require explicit tracing"
+    },
+    {
+      "role_index": 431,
+      "quests": [
+        {
+          "id": 10000371,
+          "name": "领取鸿运",
+          "installed": false,
+          "required": "1"
+        },
+        {
+          "id": 10000372,
+          "name": "领取鸿运",
+          "installed": false,
+          "required": "3"
+        }
+      ],
+      "direct_numeric_write_sites": [],
+      "producer_status": "no direct numeric producer in current source/runtime Lua; named/data-driven writers require explicit tracing"
+    },
+    {
+      "role_index": 442,
+      "quests": [
+        {
+          "id": 10000335,
+          "name": "组队挑战",
+          "installed": false,
+          "required": "1"
+        },
+        {
+          "id": 10000336,
+          "name": "组队挑战",
+          "installed": false,
+          "required": "2"
+        },
+        {
+          "id": 10000337,
+          "name": "组队挑战",
+          "installed": false,
+          "required": "3"
+        },
+        {
+          "id": 10000338,
+          "name": "组队挑战",
+          "installed": false,
+          "required": "4"
+        }
+      ],
+      "direct_numeric_write_sites": [],
+      "producer_status": "no direct numeric producer in current source/runtime Lua; named/data-driven writers require explicit tracing"
+    },
+    {
+      "role_index": 443,
+      "quests": [
+        {
+          "id": 10000331,
+          "name": "妖塔",
+          "installed": false,
+          "required": "1"
+        },
+        {
+          "id": 10000332,
+          "name": "妖塔",
+          "installed": false,
+          "required": "2"
+        },
+        {
+          "id": 10000333,
+          "name": "妖塔",
+          "installed": false,
+          "required": "3"
+        },
+        {
+          "id": 10000334,
+          "name": "妖塔",
+          "installed": false,
+          "required": "4"
+        }
+      ],
+      "direct_numeric_write_sites": [],
+      "producer_status": "no direct numeric producer in current source/runtime Lua; named/data-driven writers require explicit tracing"
+    },
+    {
+      "role_index": 532,
+      "quests": [
+        {
+          "id": 10000250,
+          "name": "武尊的考验",
+          "installed": false,
+          "required": "1"
+        }
+      ],
+      "direct_numeric_write_sites": [],
+      "producer_status": "no direct numeric producer in current source/runtime Lua; named/data-driven writers require explicit tracing"
+    },
+    {
+      "role_index": 553,
+      "quests": [
+        {
+          "id": 10000381,
+          "name": "公会祈祷(周常)",
+          "installed": false,
+          "required": "1"
+        }
+      ],
+      "direct_numeric_write_sites": [],
+      "producer_status": "no direct numeric producer in current source/runtime Lua; named/data-driven writers require explicit tracing"
+    },
+    {
+      "role_index": 554,
+      "quests": [
+        {
+          "id": 10000382,
+          "name": "公会温泉(周常)",
+          "installed": false,
+          "required": "1"
+        }
+      ],
+      "direct_numeric_write_sites": [],
+      "producer_status": "no direct numeric producer in current source/runtime Lua; named/data-driven writers require explicit tracing"
+    },
+    {
+      "role_index": 559,
+      "quests": [
+        {
+          "id": 10000388,
+          "name": "公会铭文(周常)",
+          "installed": false,
+          "required": "1"
+        }
+      ],
+      "direct_numeric_write_sites": [],
+      "producer_status": "no direct numeric producer in current source/runtime Lua; named/data-driven writers require explicit tracing"
+    },
+    {
+      "role_index": 597,
+      "quests": [
+        {
+          "id": 10000206,
+          "name": "开端",
+          "installed": false,
+          "required": "1"
+        },
+        {
+          "id": 10000211,
+          "name": "等级提升",
+          "installed": false,
+          "required": "2"
+        },
+        {
+          "id": 10000321,
+          "name": "生活技能（一）",
+          "installed": false,
+          "required": "1"
+        },
+        {
+          "id": 10000322,
+          "name": "生活技能（二）",
+          "installed": false,
+          "required": "2"
+        }
+      ],
+      "direct_numeric_write_sites": [],
+      "producer_status": "no direct numeric producer in current source/runtime Lua; named/data-driven writers require explicit tracing"
+    },
+    {
+      "role_index": 612,
+      "quests": [
+        {
+          "id": 10000367,
+          "name": "挑战蜘蛛长廊",
+          "installed": false,
+          "required": "1"
+        },
+        {
+          "id": 10000368,
+          "name": "挑战蜘蛛长廊",
+          "installed": false,
+          "required": "2"
+        },
+        {
+          "id": 10000369,
+          "name": "挑战蜘蛛长廊",
+          "installed": false,
+          "required": "3"
+        }
+      ],
+      "direct_numeric_write_sites": [],
+      "producer_status": "no direct numeric producer in current source/runtime Lua; named/data-driven writers require explicit tracing"
+    },
+    {
+      "role_index": 615,
+      "quests": [
+        {
+          "id": 10000366,
+          "name": "紧急任务",
+          "installed": false,
+          "required": "5"
+        }
+      ],
+      "direct_numeric_write_sites": [],
+      "producer_status": "no direct numeric producer in current source/runtime Lua; named/data-driven writers require explicit tracing"
+    },
+    {
+      "role_index": 618,
+      "quests": [
+        {
+          "id": 10000251,
+          "name": "传奇之证(跨服)",
+          "installed": false,
+          "required": "1"
+        }
+      ],
+      "direct_numeric_write_sites": [],
+      "producer_status": "no direct numeric producer in current source/runtime Lua; named/data-driven writers require explicit tracing"
+    },
+    {
+      "role_index": 619,
+      "quests": [
+        {
+          "id": 10000252,
+          "name": "传奇之证(跨服)",
+          "installed": false,
+          "required": "1"
+        }
+      ],
+      "direct_numeric_write_sites": [],
+      "producer_status": "no direct numeric producer in current source/runtime Lua; named/data-driven writers require explicit tracing"
+    },
+    {
+      "role_index": 620,
+      "quests": [
+        {
+          "id": 10000253,
+          "name": "传奇之证(跨服)",
+          "installed": false,
+          "required": "1"
+        }
+      ],
+      "direct_numeric_write_sites": [],
+      "producer_status": "no direct numeric producer in current source/runtime Lua; named/data-driven writers require explicit tracing"
+    },
+    {
+      "role_index": 621,
+      "quests": [
+        {
+          "id": 10000254,
+          "name": "传奇之证(跨服)",
+          "installed": false,
+          "required": "1"
+        }
+      ],
+      "direct_numeric_write_sites": [],
+      "producer_status": "no direct numeric producer in current source/runtime Lua; named/data-driven writers require explicit tracing"
+    },
+    {
+      "role_index": 640,
+      "quests": [
+        {
+          "id": 10000220,
+          "name": "重在参与",
+          "installed": false,
+          "required": "1"
+        },
+        {
+          "id": 10000225,
+          "name": "积习成俗",
+          "installed": false,
+          "required": "3"
+        }
+      ],
+      "direct_numeric_write_sites": [],
+      "producer_status": "no direct numeric producer in current source/runtime Lua; named/data-driven writers require explicit tracing"
+    },
+    {
+      "role_index": 641,
+      "quests": [
+        {
+          "id": 10000221,
+          "name": "轻车熟路",
+          "installed": false,
+          "required": "350"
+        },
+        {
+          "id": 10000222,
+          "name": "驾轻就熟",
+          "installed": false,
+          "required": "480"
+        },
+        {
+          "id": 10000223,
+          "name": "小有成就",
+          "installed": false,
+          "required": "580"
+        },
+        {
+          "id": 10000224,
+          "name": "全数歼灭",
+          "installed": false,
+          "required": "630"
+        }
+      ],
+      "direct_numeric_write_sites": [],
+      "producer_status": "no direct numeric producer in current source/runtime Lua; named/data-driven writers require explicit tracing"
+    },
+    {
+      "role_index": 648,
+      "quests": [
+        {
+          "id": 10000342,
+          "name": "悬赏任务",
+          "installed": false,
+          "required": "2"
+        },
+        {
+          "id": 10000343,
+          "name": "悬赏任务",
+          "installed": false,
+          "required": "4"
+        },
+        {
+          "id": 10000344,
+          "name": "悬赏任务",
+          "installed": false,
+          "required": "6"
+        },
+        {
+          "id": 10000360,
+          "name": "悬赏任务",
+          "installed": false,
+          "required": "10"
+        }
+      ],
+      "direct_numeric_write_sites": [],
+      "producer_status": "no direct numeric producer in current source/runtime Lua; named/data-driven writers require explicit tracing"
+    },
+    {
+      "role_index": 658,
+      "quests": [
+        {
+          "id": 10000339,
+          "name": "冰火寺庙",
+          "installed": false,
+          "required": "1"
+        },
+        {
+          "id": 10000361,
+          "name": "冰火寺庙",
+          "installed": false,
+          "required": "3"
+        }
+      ],
+      "direct_numeric_write_sites": [],
+      "producer_status": "no direct numeric producer in current source/runtime Lua; named/data-driven writers require explicit tracing"
+    },
+    {
+      "role_index": 664,
+      "quests": [
+        {
+          "id": 1571,
+          "name": "领取鸿运",
+          "installed": false,
+          "required": "1"
+        }
+      ],
+      "direct_numeric_write_sites": [],
+      "producer_status": "no direct numeric producer in current source/runtime Lua; named/data-driven writers require explicit tracing"
+    },
+    {
+      "role_index": 698,
+      "quests": [
+        {
+          "id": 10000255,
+          "name": "传奇之证(秘境)",
+          "installed": false,
+          "required": "9000"
+        },
+        {
+          "id": 10000256,
+          "name": "传奇之证(秘境)",
+          "installed": false,
+          "required": "9600"
+        },
+        {
+          "id": 10000257,
+          "name": "传奇之证(秘境)",
+          "installed": false,
+          "required": "10200"
+        },
+        {
+          "id": 10000258,
+          "name": "传奇之证(秘境)",
+          "installed": false,
+          "required": "10800"
+        },
+        {
+          "id": 10000259,
+          "name": "传奇之证(秘境)",
+          "installed": false,
+          "required": "11400"
+        },
+        {
+          "id": 10000260,
+          "name": "传奇之证(秘境)",
+          "installed": false,
+          "required": "11600"
+        },
+        {
+          "id": 10000261,
+          "name": "传奇之证(秘境)",
+          "installed": false,
+          "required": "11800"
+        },
+        {
+          "id": 10000262,
+          "name": "传奇之证(秘境)",
+          "installed": false,
+          "required": "12000"
+        },
+        {
+          "id": 10000263,
+          "name": "传奇之证(秘境)",
+          "installed": false,
+          "required": "12600"
+        },
+        {
+          "id": 10000264,
+          "name": "传奇之证(秘境)",
+          "installed": false,
+          "required": "13200"
+        },
+        {
+          "id": 10000265,
+          "name": "传奇之证(秘境)",
+          "installed": false,
+          "required": "13800"
+        },
+        {
+          "id": 10000266,
+          "name": "传奇之证(秘境)",
+          "installed": false,
+          "required": "14400"
+        },
+        {
+          "id": 10000267,
+          "name": "传奇之证(秘境)",
+          "installed": false,
+          "required": "15000"
+        },
+        {
+          "id": 10000268,
+          "name": "传奇之证(秘境)",
+          "installed": false,
+          "required": "15600"
+        },
+        {
+          "id": 10000269,
+          "name": "传奇之证(秘境)",
+          "installed": false,
+          "required": "16200"
+        },
+        {
+          "id": 10000270,
+          "name": "传奇之证(秘境)",
+          "installed": false,
+          "required": "16800"
+        },
+        {
+          "id": 10000271,
+          "name": "传奇之证(秘境)",
+          "installed": false,
+          "required": "17400"
+        },
+        {
+          "id": 10000272,
+          "name": "传奇之证(秘境)",
+          "installed": false,
+          "required": "18000"
+        },
+        {
+          "id": 10000273,
+          "name": "传奇之证(秘境)",
+          "installed": false,
+          "required": "18600"
+        },
+        {
+          "id": 10000274,
+          "name": "传奇之证(秘境)",
+          "installed": false,
+          "required": "19200"
+        }
+      ],
+      "direct_numeric_write_sites": [],
+      "producer_status": "no direct numeric producer in current source/runtime Lua; named/data-driven writers require explicit tracing"
+    },
+    {
+      "role_index": 706,
+      "quests": [
+        {
+          "id": 500,
+          "name": "迷林妖树(八)",
+          "installed": true,
+          "required": "1"
+        }
+      ],
+      "direct_numeric_write_sites": [],
+      "producer_status": "no direct numeric producer in current source/runtime Lua; named/data-driven writers require explicit tracing"
+    },
+    {
+      "role_index": 710,
+      "quests": [
+        {
+          "id": 10000227,
+          "name": "染血之锋(日常)",
+          "installed": false,
+          "required": "100"
+        },
+        {
+          "id": 10000228,
+          "name": "神树守护(日常)",
+          "installed": false,
+          "required": "100"
+        }
+      ],
+      "direct_numeric_write_sites": [],
+      "producer_status": "no direct numeric producer in current source/runtime Lua; named/data-driven writers require explicit tracing"
+    },
+    {
+      "role_index": 841,
+      "quests": [
+        {
+          "id": 10000145,
+          "name": "武师的修行",
+          "installed": false,
+          "required": "10"
+        }
+      ],
+      "direct_numeric_write_sites": [],
+      "producer_status": "no direct numeric producer in current source/runtime Lua; named/data-driven writers require explicit tracing"
+    },
+    {
+      "role_index": 865,
+      "quests": [
+        {
+          "id": 459,
+          "name": "远山踏雪(九)",
+          "installed": true,
+          "required": "500"
+        },
+        {
+          "id": 473,
+          "name": "地脉镇灵(三)",
+          "installed": true,
+          "required": "2500"
+        },
+        {
+          "id": 485,
+          "name": "决战火龙(序)",
+          "installed": true,
+          "required": "2500"
+        }
+      ],
+      "direct_numeric_write_sites": [],
+      "producer_status": "no direct numeric producer in current source/runtime Lua; named/data-driven writers require explicit tracing"
+    },
+    {
+      "role_index": 967,
+      "quests": [
+        {
+          "id": 10000362,
+          "name": "地脉奔行",
+          "installed": false,
+          "required": "1"
+        },
+        {
+          "id": 10000363,
+          "name": "地脉奔行",
+          "installed": false,
+          "required": "2"
+        }
+      ],
+      "direct_numeric_write_sites": [],
+      "producer_status": "no direct numeric producer in current source/runtime Lua; named/data-driven writers require explicit tracing"
+    },
+    {
+      "role_index": 992,
+      "quests": [
+        {
+          "id": 10000229,
+          "name": "先发斥候",
+          "installed": false,
+          "required": "1"
+        }
+      ],
+      "direct_numeric_write_sites": [],
+      "producer_status": "no direct numeric producer in current source/runtime Lua; named/data-driven writers require explicit tracing"
+    },
+    {
+      "role_index": 993,
+      "quests": [
+        {
+          "id": 10000230,
+          "name": "冲出重围",
+          "installed": false,
+          "required": "1"
+        },
+        {
+          "id": 10000231,
+          "name": "势均力敌",
+          "installed": false,
+          "required": "5000"
+        },
+        {
+          "id": 10000232,
+          "name": "略逊一筹",
+          "installed": false,
+          "required": "9000"
+        },
+        {
+          "id": 10000233,
+          "name": "毫发无伤",
+          "installed": false,
+          "required": "10000"
+        }
+      ],
+      "direct_numeric_write_sites": [],
+      "producer_status": "no direct numeric producer in current source/runtime Lua; named/data-driven writers require explicit tracing"
+    },
+    {
+      "role_index": 1067,
+      "quests": [
+        {
+          "id": 2035,
+          "name": "兄弟之谊（一）",
+          "installed": false,
+          "required": "500"
+        },
+        {
+          "id": 2036,
+          "name": "兄弟之谊（二）",
+          "installed": false,
+          "required": "3000"
+        },
+        {
+          "id": 2037,
+          "name": "兄弟之谊（三）",
+          "installed": false,
+          "required": "6000"
+        }
+      ],
+      "direct_numeric_write_sites": [],
+      "producer_status": "no direct numeric producer in current source/runtime Lua; named/data-driven writers require explicit tracing"
+    },
+    {
+      "role_index": 1072,
+      "quests": [
+        {
+          "id": 10000389,
+          "name": "捐献资材(周常)",
+          "installed": false,
+          "required": "10"
+        }
+      ],
+      "direct_numeric_write_sites": [],
+      "producer_status": "no direct numeric producer in current source/runtime Lua; named/data-driven writers require explicit tracing"
+    },
+    {
+      "role_index": 1077,
+      "quests": [
+        {
+          "id": 10000374,
+          "name": "决胜演武场",
+          "installed": false,
+          "required": "5"
+        },
+        {
+          "id": 10000375,
+          "name": "决胜演武场",
+          "installed": false,
+          "required": "10"
+        }
+      ],
+      "direct_numeric_write_sites": [],
+      "producer_status": "no direct numeric producer in current source/runtime Lua; named/data-driven writers require explicit tracing"
+    },
+    {
+      "role_index": 1078,
+      "quests": [
+        {
+          "id": 10000376,
+          "name": "进入皇室宝库或武斗场",
+          "installed": false,
+          "required": "1"
+        }
+      ],
+      "direct_numeric_write_sites": [],
+      "producer_status": "no direct numeric producer in current source/runtime Lua; named/data-driven writers require explicit tracing"
+    },
+    {
+      "role_index": 1079,
+      "quests": [
+        {
+          "id": 10000159,
+          "name": "武师的修行",
+          "installed": false,
+          "required": "1"
+        },
+        {
+          "id": 1577,
+          "name": "组队挑战（二）",
+          "installed": false,
+          "required": "1"
+        }
+      ],
+      "direct_numeric_write_sites": [],
+      "producer_status": "no direct numeric producer in current source/runtime Lua; named/data-driven writers require explicit tracing"
+    },
+    {
+      "role_index": 1156,
+      "quests": [
+        {
+          "id": 10000282,
+          "name": "无相秘境（三）",
+          "installed": false,
+          "required": "1"
+        }
+      ],
+      "direct_numeric_write_sites": [],
+      "producer_status": "no direct numeric producer in current source/runtime Lua; named/data-driven writers require explicit tracing"
+    },
+    {
+      "role_index": 1157,
+      "quests": [
+        {
+          "id": 10000283,
+          "name": "挑战秘境(35级)",
+          "installed": false,
+          "required": "1"
+        }
+      ],
+      "direct_numeric_write_sites": [],
+      "producer_status": "no direct numeric producer in current source/runtime Lua; named/data-driven writers require explicit tracing"
+    },
+    {
+      "role_index": 1158,
+      "quests": [
+        {
+          "id": 10000284,
+          "name": "挑战秘境(40级)",
+          "installed": false,
+          "required": "1"
+        }
+      ],
+      "direct_numeric_write_sites": [],
+      "producer_status": "no direct numeric producer in current source/runtime Lua; named/data-driven writers require explicit tracing"
+    },
+    {
+      "role_index": 1159,
+      "quests": [
+        {
+          "id": 10000285,
+          "name": "挑战秘境(50级)",
+          "installed": false,
+          "required": "1"
+        }
+      ],
+      "direct_numeric_write_sites": [],
+      "producer_status": "no direct numeric producer in current source/runtime Lua; named/data-driven writers require explicit tracing"
+    },
+    {
+      "role_index": 1191,
+      "quests": [
+        {
+          "id": 10000100,
+          "name": "紧急除魔(日常)",
+          "installed": false,
+          "required": "2"
+        }
+      ],
+      "direct_numeric_write_sites": [],
+      "producer_status": "no direct numeric producer in current source/runtime Lua; named/data-driven writers require explicit tracing"
+    },
+    {
+      "role_index": 1217,
+      "quests": [
+        {
+          "id": 1573,
+          "name": "魔气之旅",
+          "installed": false,
+          "required": "10"
+        }
+      ],
+      "direct_numeric_write_sites": [],
+      "producer_status": "no direct numeric producer in current source/runtime Lua; named/data-driven writers require explicit tracing"
+    },
+    {
+      "role_index": 1218,
+      "quests": [
+        {
+          "id": 1574,
+          "name": "装备回收",
+          "installed": false,
+          "required": "1"
+        }
+      ],
+      "direct_numeric_write_sites": [],
+      "producer_status": "no direct numeric producer in current source/runtime Lua; named/data-driven writers require explicit tracing"
+    },
+    {
+      "role_index": 1219,
+      "quests": [
+        {
+          "id": 1575,
+          "name": "绑元商店",
+          "installed": false,
+          "required": "1"
+        }
+      ],
+      "direct_numeric_write_sites": [],
+      "producer_status": "no direct numeric producer in current source/runtime Lua; named/data-driven writers require explicit tracing"
+    },
+    {
+      "role_index": 1247,
+      "quests": [
+        {
+          "id": 1569,
+          "name": "领取双倍经验",
+          "installed": false,
+          "required": "1"
+        }
+      ],
+      "direct_numeric_write_sites": [],
+      "producer_status": "no direct numeric producer in current source/runtime Lua; named/data-driven writers require explicit tracing"
+    }
+  ],
+  "unresolved_dynamic_writer_count": 112,
+  "dynamic_writer_sites": [
+    {
+      "path": "D:\\1.05\\1.05CQYH\\CQYH\\Server\\NewServer\\src\\gameworld\\achievement\\achievement_list.cpp",
+      "line": 119,
+      "argument": "INT32 nIndex",
+      "code": "void CAchievementsList::SetVariable(INT32 nIndex, INT32 nValue)"
+    },
+    {
+      "path": "D:\\1.05\\1.05CQYH\\CQYH\\Server\\NewServer\\src\\gameworld\\achievement\\achievement_list.cpp",
+      "line": 141,
+      "argument": "INT32 nIndex",
+      "code": "void CAchievementsList::AddVariable(INT32 nIndex, INT32 nCount)"
+    },
+    {
+      "path": "D:\\1.05\\1.05CQYH\\CQYH\\Server\\NewServer\\src\\gameworld\\adventure\\adventure.cpp",
+      "line": 225,
+      "argument": "nVarIndex",
+      "code": "poRole->SetVariable(nVarIndex, nVarValue);"
+    },
+    {
+      "path": "D:\\1.05\\1.05CQYH\\CQYH\\Server\\NewServer\\src\\gameworld\\ai\\bt_action.cpp",
+      "line": 501,
+      "argument": "nAIVarIndex",
+      "code": "pCtx->poChar->GetAIProcessor()->SetVariable(nAIVarIndex, pChar->GetHp());"
+    },
+    {
+      "path": "D:\\1.05\\1.05CQYH\\CQYH\\Server\\NewServer\\src\\gameworld\\ai\\bt_action.cpp",
+      "line": 506,
+      "argument": "nAIVarIndex",
+      "code": "pCtx->poChar->GetAIProcessor()->SetVariable(nAIVarIndex, pChar->GetHp());"
+    },
+    {
+      "path": "D:\\1.05\\1.05CQYH\\CQYH\\Server\\NewServer\\src\\gameworld\\ai\\bt_action.cpp",
+      "line": 510,
+      "argument": "nAIVarIndex",
+      "code": "pCtx->poChar->GetAIProcessor()->SetVariable(nAIVarIndex, pChar->GetHp());"
+    },
+    {
+      "path": "D:\\1.05\\1.05CQYH\\CQYH\\Server\\NewServer\\src\\gameworld\\ai\\bt_action.cpp",
+      "line": 671,
+      "argument": "PET_AIV_MAGE_PET_SPELL_ID",
+      "code": "ai->SetVariable(PET_AIV_MAGE_PET_SPELL_ID,nSpellID);"
+    },
+    {
+      "path": "D:\\1.05\\1.05CQYH\\CQYH\\Server\\NewServer\\src\\gameworld\\ai\\bt_action.cpp",
+      "line": 672,
+      "argument": "PET_AI_MAGE_CHASE_THRESHOLD",
+      "code": "ai->SetVariable(PET_AI_MAGE_CHASE_THRESHOLD,CONVERT_LENGTH(original->nChaseThreshold));"
+    },
+    {
+      "path": "D:\\1.05\\1.05CQYH\\CQYH\\Server\\NewServer\\src\\gameworld\\ai\\bt_action.cpp",
+      "line": 673,
+      "argument": "PET_AI_MAGE_PREFER_DISTANCE",
+      "code": "ai->SetVariable(PET_AI_MAGE_PREFER_DISTANCE,CONVERT_LENGTH(original->nPreferDistance));"
+    },
+    {
+      "path": "D:\\1.05\\1.05CQYH\\CQYH\\Server\\NewServer\\src\\gameworld\\ai\\bt_action.cpp",
+      "line": 3582,
+      "argument": "nParam[0]",
+      "code": "poScene->SetVariable(nParam[0], nParam[1]);"
+    },
+    {
+      "path": "D:\\1.05\\1.05CQYH\\CQYH\\Server\\NewServer\\src\\gameworld\\ai\\bt_action.cpp",
+      "line": 3584,
+      "argument": "nParam[0]",
+      "code": "poScene->SetVariable(nParam[0], poScene->GetVariable(nParam[0]) + nParam[2]);"
+    },
+    {
+      "path": "D:\\1.05\\1.05CQYH\\CQYH\\Server\\NewServer\\src\\gameworld\\ai\\bt_action.cpp",
+      "line": 3621,
+      "argument": "nParam[0]",
+      "code": "poRole->SetVariable(nParam[0], nParam[1]);"
+    },
+    {
+      "path": "D:\\1.05\\1.05CQYH\\CQYH\\Server\\NewServer\\src\\gameworld\\ai\\bt_action.cpp",
+      "line": 3623,
+      "argument": "nParam[0]",
+      "code": "poRole->SetVariable(nParam[0], poRole->GetVariable(nParam[0]) + nParam[2]);"
+    },
+    {
+      "path": "D:\\1.05\\1.05CQYH\\CQYH\\Server\\NewServer\\src\\gameworld\\ai\\bt_action.cpp",
+      "line": 3659,
+      "argument": "pcAcceptedQuest",
+      "code": "poRole->GetQuestList().SetVariable(pcAcceptedQuest, nParam[1], nParam[2]);"
+    },
+    {
+      "path": "D:\\1.05\\1.05CQYH\\CQYH\\Server\\NewServer\\src\\gameworld\\ai\\bt_action.cpp",
+      "line": 3663,
+      "argument": "pcAcceptedQuest",
+      "code": "poRole->GetQuestList().SetVariable(pcAcceptedQuest, nParam[1],"
+    },
+    {
+      "path": "D:\\1.05\\1.05CQYH\\CQYH\\Server\\NewServer\\src\\gameworld\\ai\\bt_action.cpp",
+      "line": 5249,
+      "argument": "nParam[0]",
+      "code": "pCtx->poChar->GetAIProcessor()->SetVariable(nParam[0], nParam[1]);"
+    },
+    {
+      "path": "D:\\1.05\\1.05CQYH\\CQYH\\Server\\NewServer\\src\\gameworld\\ai\\bt_action.cpp",
+      "line": 5251,
+      "argument": "nParam[0]",
+      "code": "pCtx->poChar->GetAIProcessor()->SetVariable(nParam[0], pCtx->poChar->GetAIProcessor()->GetVariable(nParam[0]) + nParam[2]);"
+    },
+    {
+      "path": "D:\\1.05\\1.05CQYH\\CQYH\\Server\\NewServer\\src\\gameworld\\ai\\bt_action.cpp",
+      "line": 5587,
+      "argument": "nParam[0]",
+      "code": "poRole->SetVariable(nParam[0], CGameWorld::GetInstance().GetGameTime());"
+    },
+    {
+      "path": "D:\\1.05\\1.05CQYH\\CQYH\\Server\\NewServer\\src\\gameworld\\ai\\bt_action.cpp",
+      "line": 5598,
+      "argument": "nParam[0]",
+      "code": "poRole->SetVariable(nParam[0], dwCurrentWeek * 86400 * 7 - 4 * 86400 - CGameWorld::GetInstance().GetTimeZone() + 43200);"
+    },
+    {
+      "path": "D:\\1.05\\1.05CQYH\\CQYH\\Server\\NewServer\\src\\gameworld\\ai\\bt_action.cpp",
+      "line": 5604,
+      "argument": "nParam[0]",
+      "code": "poRole->SetVariable(nParam[0], dwVarValue + 86400);"
+    },
+    {
+      "path": "D:\\1.05\\1.05CQYH\\CQYH\\Server\\NewServer\\src\\gameworld\\guild\\gs_guild.cpp",
+      "line": 647,
+      "argument": "INT32 nIndex",
+      "code": "BOOL CGSGuild::SetVariable(INT32 nIndex, INT32 nValue)"
+    },
+    {
+      "path": "D:\\1.05\\1.05CQYH\\CQYH\\Server\\NewServer\\src\\gameworld\\message\\move_handler.cpp",
+      "line": 2327,
+      "argument": "cqyh::mount::SelectedRoleVariable",
+      "code": "poRole->SetVariable(cqyh::mount::SelectedRoleVariable, 0);"
+    },
+    {
+      "path": "D:\\1.05\\1.05CQYH\\CQYH\\Server\\NewServer\\src\\gameworld\\message\\quest_handler.cpp",
+      "line": 361,
+      "argument": "pAcceptedQuest",
+      "code": "poRole->GetQuestList().SetVariable(pAcceptedQuest, pQuestData->nTalkVarID, 1);"
+    },
+    {
+      "path": "D:\\1.05\\1.05CQYH\\CQYH\\Server\\NewServer\\src\\gameworld\\message\\quest_handler.cpp",
+      "line": 401,
+      "argument": "pAcceptedQuest",
+      "code": "poRole->GetQuestList().SetVariable(pAcceptedQuest, pQuestData->nExploreVarID, 1);"
+    },
+    {
+      "path": "D:\\1.05\\1.05CQYH\\CQYH\\Server\\NewServer\\src\\gameworld\\message\\quest_handler.cpp",
+      "line": 663,
+      "argument": "pRecycleData->nVarIndex",
+      "code": "poRole->SetVariable(pRecycleData->nVarIndex, 1);"
+    },
+    {
+      "path": "D:\\1.05\\1.05CQYH\\CQYH\\Server\\NewServer\\src\\gameworld\\message\\robot_message_handler.cpp",
+      "line": 3098,
+      "argument": "pMsg->wIndex",
+      "code": "pRole->SetVariable(pMsg->wIndex, pMsg->nValue);"
+    },
+    {
+      "path": "D:\\1.05\\1.05CQYH\\CQYH\\Server\\NewServer\\src\\gameworld\\message\\score_handler.cpp",
+      "line": 271,
+      "argument": "eVarReward",
+      "code": "pRole->SetVariable(eVarReward, stRewardContent.m_money.moneytype);"
+    },
+    {
+      "path": "D:\\1.05\\1.05CQYH\\CQYH\\Server\\NewServer\\src\\gameworld\\message\\score_handler.cpp",
+      "line": 279,
+      "argument": "eVarReward",
+      "code": "pRole->SetVariable(eVarReward, stRewardContent.m_item->m_iteminfo.m_nTemplateID);"
+    },
+    {
+      "path": "D:\\1.05\\1.05CQYH\\CQYH\\Server\\NewServer\\src\\gameworld\\object\\npc.cpp",
+      "line": 1232,
+      "argument": "PET_AI_CONTROL",
+      "code": "m_poAIProcessor->SetVariable(PET_AI_CONTROL, psIdle);"
+    },
+    {
+      "path": "D:\\1.05\\1.05CQYH\\CQYH\\Server\\NewServer\\src\\gameworld\\object\\npc.cpp",
+      "line": 1240,
+      "argument": "PET_AI_CONTROL",
+      "code": "m_poAIProcessor->SetVariable(PET_AI_CONTROL, psFight);"
+    },
+    {
+      "path": "D:\\1.05\\1.05CQYH\\CQYH\\Server\\NewServer\\src\\gameworld\\object\\npc.cpp",
+      "line": 1241,
+      "argument": "PET_AI_IS_EXTRA_WALK",
+      "code": "m_poAIProcessor->SetVariable(PET_AI_IS_EXTRA_WALK, 1);"
+    },
+    {
+      "path": "D:\\1.05\\1.05CQYH\\CQYH\\Server\\NewServer\\src\\gameworld\\object\\role.cpp",
+      "line": 1506,
+      "argument": "INT32 nIndex",
+      "code": "void CRole::SetVariable(INT32 nIndex, INT32 nValue)"
+    },
+    {
+      "path": "D:\\1.05\\1.05CQYH\\CQYH\\Server\\NewServer\\src\\gameworld\\object\\role.cpp",
+      "line": 1522,
+      "argument": "INT32 nIndex",
+      "code": "void CRole::AddVariable(INT32 nIndex, INT32 nCount)"
+    },
+    {
+      "path": "D:\\1.05\\1.05CQYH\\CQYH\\Server\\NewServer\\src\\gameworld\\object\\ws_appearance_runtime.cpp",
+      "line": 60,
+      "argument": "Selection",
+      "code": "void Select(CRole* r,int slot,int id){unsigned v=Packed(r);v=(v&~(31u<<(slot*5)))|(unsigned(id)<<(slot*5));r->SetVariable(Selection,int(v));}"
+    },
+    {
+      "path": "D:\\1.05\\1.05CQYH\\CQYH\\Server\\NewServer\\src\\gameworld\\object\\ws_appearance_runtime.cpp",
+      "line": 71,
+      "argument": "ROLE_VAR_WING_MASK",
+      "code": "role->SetVariable(ROLE_VAR_WING_MASK, static_cast<INT32>(earned));"
+    },
+    {
+      "path": "D:\\1.05\\1.05CQYH\\CQYH\\Server\\NewServer\\src\\gameworld\\object\\ws_appearance_runtime.cpp",
+      "line": 80,
+      "argument": "ROLE_VAR_WING_LEVEL",
+      "code": "r->SetVariable(ROLE_VAR_WING_LEVEL,1);r->ApplyWingLevelAttr(0,1);"
+    },
+    {
+      "path": "D:\\1.05\\1.05CQYH\\CQYH\\Server\\NewServer\\src\\gameworld\\object\\ws_appearance_runtime.cpp",
+      "line": 103,
+      "argument": "ROLE_VAR_WING_LEVEL",
+      "code": "r->SetVariable(ROLE_VAR_WING_LEVEL, level);"
+    },
+    {
+      "path": "D:\\1.05\\1.05CQYH\\CQYH\\Server\\NewServer\\src\\gameworld\\object\\ws_appearance_runtime.cpp",
+      "line": 196,
+      "argument": "FirstExpiry+i",
+      "code": "bool expired=false;for(unsigned i=0;i<std::size(data::Coutures);++i){const int expiry=r->GetVariable(FirstExpiry+i);if(expiry>0&&unsigned(expiry)<=now){r->SetVariable(FirstExpiry+i,0);expired=true;}}"
+    },
+    {
+      "path": "D:\\1.05\\1.05CQYH\\CQYH\\Server\\NewServer\\src\\gameworld\\object\\ws_appearance_runtime.cpp",
+      "line": 257,
+      "argument": "FirstExpiry+index",
+      "code": "r->SetVariable(FirstExpiry+index,a->seconds?int(expiry):-1);auto* c=Find(a->couture);Select(r,c->slot,c->id);"
+    },
+    {
+      "path": "D:\\1.05\\1.05CQYH\\CQYH\\Server\\NewServer\\src\\gameworld\\object\\ws_appearance_runtime.cpp",
+      "line": 272,
+      "argument": "Selection",
+      "code": "r->SetVariable(Selection,int(next));BroadcastWing(r,false);CCliMessageHandler::GetInstance().DoSaveRole(r,FALSE);"
+    },
+    {
+      "path": "D:\\1.05\\1.05CQYH\\CQYH\\Server\\NewServer\\src\\gameworld\\object\\ws_appearance_runtime.cpp",
+      "line": 278,
+      "argument": "Selection",
+      "code": "r->SetVariable(Selection,int(next));Broadcast(r);CCliMessageHandler::GetInstance().DoSaveRole(r,FALSE);"
+    },
+    {
+      "path": "D:\\1.05\\1.05CQYH\\CQYH\\Server\\NewServer\\src\\gameworld\\object\\ws_appearance_runtime.cpp",
+      "line": 288,
+      "argument": "FirstWingSlot+i",
+      "code": "if(slot==-1){bool removed=false;for(int i=0;i<3;++i)if(r->GetVariable(FirstWingSlot+i)==id){r->SetVariable(FirstWingSlot+i,0);removed=true;}if(!removed)return errItemCannotUse;}"
+    },
+    {
+      "path": "D:\\1.05\\1.05CQYH\\CQYH\\Server\\NewServer\\src\\gameworld\\object\\ws_appearance_runtime.cpp",
+      "line": 289,
+      "argument": "FirstWingSlot+slot",
+      "code": "else {if(!SlotReady(r,slot)){Say(r,reinterpret_cast<const char*>(u8\"幻翼等级或化形之力不足，尚未解锁该技能槽。\"));return errItemCannotUse;}for(int i=0;i<3;++i)if(i!=slot&&r->GetVariable(FirstWingSlot+i)==id){Say(r,reinterpret_cast<const char*>(u8\"同一幻翼不能同时放入多个技能槽。\"));return errItemCannotUse;}r->SetVariable(FirstWingSlot+slot,id);}"
+    },
+    {
+      "path": "D:\\1.05\\1.05CQYH\\CQYH\\Server\\NewServer\\src\\gameworld\\object\\ws_luck_runtime.cpp",
+      "line": 87,
+      "argument": "ClosedVariable",
+      "code": "role->SetVariable(ClosedVariable, open ? 0 : 1);"
+    },
+    {
+      "path": "D:\\1.05\\1.05CQYH\\CQYH\\Server\\NewServer\\src\\gameworld\\object\\ws_luck_runtime.cpp",
+      "line": 124,
+      "argument": "LastClaimVariable",
+      "code": "role->SetVariable(LastClaimVariable, now);"
+    },
+    {
+      "path": "D:\\1.05\\1.05CQYH\\CQYH\\Server\\NewServer\\src\\gameworld\\object\\ws_luck_runtime.cpp",
+      "line": 125,
+      "argument": "ValueVariable",
+      "code": "role->SetVariable(ValueVariable, Value(before + DailyValue(privilege.Active(now) ? privilege.Current() : 0)));"
+    },
+    {
+      "path": "D:\\1.05\\1.05CQYH\\CQYH\\Server\\NewServer\\src\\gameworld\\object\\ws_luck_runtime.cpp",
+      "line": 126,
+      "argument": "ClaimCountVariable",
+      "code": "role->AddVariable(ClaimCountVariable, 1);"
+    },
+    {
+      "path": "D:\\1.05\\1.05CQYH\\CQYH\\Server\\NewServer\\src\\gameworld\\object\\ws_luck_runtime.cpp",
+      "line": 159,
+      "argument": "ValueVariable",
+      "code": "role->SetVariable(ValueVariable, value - 1);"
+    },
+    {
+      "path": "D:\\1.05\\1.05CQYH\\CQYH\\Server\\NewServer\\src\\gameworld\\quest\\quest_list.cpp",
+      "line": 1000,
+      "argument": "cqyh::quests::FirstWingCompletionVariable",
+      "code": "m_pOwner->SetVariable(cqyh::quests::FirstWingCompletionVariable, 1);"
+    },
+    {
+      "path": "D:\\1.05\\1.05CQYH\\CQYH\\Server\\NewServer\\src\\gameworld\\quest\\quest_list.cpp",
+      "line": 1470,
+      "argument": "const ACCEPTED_QUEST* pAcceptedQuest",
+      "code": "void CQuestList::SetVariable(const ACCEPTED_QUEST* pAcceptedQuest, INT32 nIndex, INT32 nValue)"
+    },
+    {
+      "path": "D:\\1.05\\1.05CQYH\\CQYH\\Server\\NewServer\\src\\gameworld\\scene\\scene.cpp",
+      "line": 1208,
+      "argument": "i",
+      "code": "poRole->SetVariable(i, 0);"
+    },
+    {
+      "path": "D:\\1.05\\1.05CQYH\\CQYH\\Server\\NewServer\\src\\gameworld\\scene\\scene.cpp",
+      "line": 2724,
+      "argument": "INT32 nIndex",
+      "code": "void CScene::SetVariable(INT32 nIndex, INT32 nValue)"
+    },
+    {
+      "path": "D:\\1.05\\1.05CQYH\\CQYH\\Server\\NewServer\\src\\gameworld\\script\\sol_achievement_list.cpp",
+      "line": 17,
+      "argument": "nIndex",
+      "code": "type1.set_function(\"SetVariable\", [](CAchievementsList* self, signed int nIndex, signed int nValue) -> decltype(auto) { self->SetVariable(nIndex,nValue); });"
+    },
+    {
+      "path": "D:\\1.05\\1.05CQYH\\CQYH\\Server\\NewServer\\src\\gameworld\\script\\sol_achievement_list.cpp",
+      "line": 18,
+      "argument": "nIndex",
+      "code": "type1.set_function(\"AddVariable\", [](CAchievementsList* self, signed int nIndex, signed int nCount) -> decltype(auto) { self->AddVariable(nIndex,nCount); });"
+    },
+    {
+      "path": "D:\\1.05\\1.05CQYH\\CQYH\\Server\\NewServer\\src\\gameworld\\script\\sol_ai.cpp",
+      "line": 401,
+      "argument": "nIndex",
+      "code": "type3.set_function(\"SetVariable\", [](CAIProcessor* self, signed int nIndex, signed int nValue) -> decltype(auto) { self->SetVariable(nIndex,nValue); });"
+    },
+    {
+      "path": "D:\\1.05\\1.05CQYH\\CQYH\\Server\\NewServer\\src\\gameworld\\script\\sol_quest_list.cpp",
+      "line": 17,
+      "argument": "pAcceptedQuest",
+      "code": "type2.set_function(\"SetVariable\", [](CQuestList* self, const ACCEPTED_QUEST* pAcceptedQuest, signed int nIndex, signed int nValue) -> decltype(auto) { self->SetVariable(pAcceptedQuest,nIndex,nValue); });"
+    },
+    {
+      "path": "D:\\1.05\\1.05CQYH\\CQYH\\Server\\NewServer\\src\\gameworld\\script\\sol_role.cpp",
+      "line": 351,
+      "argument": "nIndex",
+      "code": "type9.set_function(\"SetVariable\", [](CRole* self, signed int nIndex, signed int nValue) -> decltype(auto) { self->SetVariable(nIndex,nValue); });"
+    },
+    {
+      "path": "D:\\1.05\\1.05CQYH\\CQYH\\Server\\NewServer\\src\\gameworld\\script\\sol_scene.cpp",
+      "line": 183,
+      "argument": "nIndex",
+      "code": "type5.set_function(\"SetVariable\", [](CScene* self, signed int nIndex, signed int nValue) -> decltype(auto) { self->SetVariable(nIndex,nValue); });"
+    },
+    {
+      "path": "D:\\1.05\\1.05CQYH\\CQYH\\Server\\NewServer\\src\\gameworld\\script\\sol_trade.cpp",
+      "line": 343,
+      "argument": "nIndex",
+      "code": "type9.set_function(\"SetVariable\", [](CRole* self, signed int nIndex, signed int nValue) -> decltype(auto) { self->SetVariable(nIndex,nValue); });"
+    },
+    {
+      "path": "D:\\1.05\\1.05CQYH\\CQYH\\Server\\NewServer\\src\\gameworld\\statistic\\statistic.cpp",
+      "line": 91,
+      "argument": "poNpc->GetNpcData",
+      "code": "poRole->AddVariable(poNpc->GetNpcData()->nBeKilledVarIndex, 1);"
+    },
+    {
+      "path": "D:\\1.05\\1.05CQYH\\CQYH\\Server\\NewServer\\src\\gameworld\\statistic\\statistic.cpp",
+      "line": 291,
+      "argument": "pItem->m_pTemplate->m_nVarIndex",
+      "code": "poRole->AddVariable(pItem->m_pTemplate->m_nVarIndex, 1);"
+    },
+    {
+      "path": "D:\\1.05\\1.05CQYH\\CQYH\\Server\\NewServer\\src\\gameworld\\statistic\\statistic.cpp",
+      "line": 331,
+      "argument": "poNpc->GetNpcData",
+      "code": "poRole->AddVariable(poNpc->GetNpcData()->nKillPlayerVarIndex, 1);"
+    },
+    {
+      "path": "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime\\bin\\commonconfig\\script\\gs_gm\\main.lua",
+      "line": 1332,
+      "argument": "oQuest",
+      "code": "oQuestList:SetVariable(oQuest, VarIndex, Value);"
+    },
+    {
+      "path": "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime\\bin\\commonconfig\\script\\guild\\main.lua",
+      "line": 306,
+      "argument": "GUILD_V_WAR_MONEY",
+      "code": "poDefender:SetVariable(GUILD_V_WAR_MONEY, poDefender:GetMoney() * nReducePercent / 100 * g_GuildConfig.nGuildWarMoneyPlunderPercent / 10000);"
+    },
+    {
+      "path": "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime\\bin\\commonconfig\\script\\guild\\main.lua",
+      "line": 307,
+      "argument": "GUILD_V_WAR_HERB",
+      "code": "poDefender:SetVariable(GUILD_V_WAR_HERB, poDefender:GetHerb() * nReducePercent / 100 * g_GuildConfig.nGuildWarResPlunderPercent / 10000);"
+    },
+    {
+      "path": "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime\\bin\\commonconfig\\script\\guild\\main.lua",
+      "line": 308,
+      "argument": "GUILD_V_WAR_WOOD",
+      "code": "poDefender:SetVariable(GUILD_V_WAR_WOOD, poDefender:GetWood() * nReducePercent / 100 * g_GuildConfig.nGuildWarResPlunderPercent / 10000);"
+    },
+    {
+      "path": "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime\\bin\\commonconfig\\script\\guild\\main.lua",
+      "line": 309,
+      "argument": "GUILD_V_WAR_CRYSTAL",
+      "code": "poDefender:SetVariable(GUILD_V_WAR_CRYSTAL, poDefender:GetCryStal() * nReducePercent / 100 * g_GuildConfig.nGuildWarResPlunderPercent / 10000);"
+    },
+    {
+      "path": "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime\\bin\\commonconfig\\script\\guild\\main.lua",
+      "line": 310,
+      "argument": "GUILD_V_WAR_SILVER",
+      "code": "poDefender:SetVariable(GUILD_V_WAR_SILVER, poDefender:GetSilver() * nReducePercent / 100 * g_GuildConfig.nGuildWarResPlunderPercent / 10000);"
+    },
+    {
+      "path": "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime\\bin\\commonconfig\\script\\item\\main.lua",
+      "line": 3103,
+      "argument": "bao_di_checkvariable",
+      "code": "pRole:SetVariable(bao_di_checkvariable, 0);  -- Reset guarantee count"
+    },
+    {
+      "path": "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime\\bin\\commonconfig\\script\\item\\main.lua",
+      "line": 3114,
+      "argument": "bao_di_checkvariable",
+      "code": "pRole:SetVariable(bao_di_checkvariable, check_var);"
+    },
+    {
+      "path": "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime\\bin\\commonconfig\\script\\item\\package - 副本.lua",
+      "line": 2969,
+      "argument": "quest",
+      "code": "pRole:GetQuestList():SetVariable(quest, v.varid, v.varvalue);"
+    },
+    {
+      "path": "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime\\bin\\commonconfig\\script\\item\\package - 副本.lua",
+      "line": 3035,
+      "argument": "p.opentimesvariable",
+      "code": "pRole:SetVariable(p.opentimesvariable, open_times+1);"
+    },
+    {
+      "path": "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime\\bin\\commonconfig\\script\\item\\package.lua",
+      "line": 4699,
+      "argument": "quest",
+      "code": "pRole:GetQuestList():SetVariable(quest, v.varid, v.varvalue);"
+    },
+    {
+      "path": "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime\\bin\\commonconfig\\script\\item\\package.lua",
+      "line": 4799,
+      "argument": "p.opentimesvariable",
+      "code": "pRole:SetVariable(p.opentimesvariable, open_times+1);"
+    },
+    {
+      "path": "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime\\bin\\commonconfig\\script\\quest\\main.lua",
+      "line": 50,
+      "argument": "oacceptedquest",
+      "code": "cRole:GetQuestList():SetVariable(oacceptedquest, 3, oNpc:GetObjID());"
+    },
+    {
+      "path": "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime\\bin\\commonconfig\\script\\quest\\main.lua",
+      "line": 519,
+      "argument": "VAR_ROLE_ESCORT_CAR_TEMP_ID",
+      "code": "cRole:SetVariable(VAR_ROLE_ESCORT_CAR_TEMP_ID, car_info.id);"
+    },
+    {
+      "path": "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime\\bin\\commonconfig\\script\\quest\\main.lua",
+      "line": 520,
+      "argument": "VAR_ROLE_ESCORT_BUSINESS_LEVEL",
+      "code": "cRole:SetVariable(VAR_ROLE_ESCORT_BUSINESS_LEVEL, guildBusinessLevel);"
+    },
+    {
+      "path": "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime\\bin\\commonconfig\\script\\quest\\main.lua",
+      "line": 554,
+      "argument": "VAR_AI_ESCORT_BUSINESS_LEVEL",
+      "code": "escort_car:GetAIProcessor():SetVariable(VAR_AI_ESCORT_BUSINESS_LEVEL, guildBusinessLevel);"
+    },
+    {
+      "path": "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime\\bin\\commonconfig\\script\\quest\\main.lua",
+      "line": 562,
+      "argument": "VAR_ROLE_LAST_ESCORT_TIME",
+      "code": "cRole:SetVariable(VAR_ROLE_LAST_ESCORT_TIME, CGameWorld:GetInstance():GetGameTime());"
+    },
+    {
+      "path": "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime\\bin\\commonconfig\\script\\quest\\main.lua",
+      "line": 563,
+      "argument": "VAR_ROLE_ESCORT_CAR_ID",
+      "code": "cRole:SetVariable(VAR_ROLE_ESCORT_CAR_ID, escort_car:GetObjID());"
+    },
+    {
+      "path": "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime\\bin\\commonconfig\\script\\newai\\5216_ImmolithBOSS02\\main.lua",
+      "line": 105,
+      "argument": "need_fire_index[i]",
+      "code": "processor:SetVariable( need_fire_index[i], current_frame );"
+    },
+    {
+      "path": "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime\\bin\\commonconfig\\script\\newai\\6161_DaHuiLangDuiJiang\\main.lua",
+      "line": 40,
+      "argument": "ROLE_VAR_ID",
+      "code": "role:SetVariable(ROLE_VAR_ID, new_count);"
+    },
+    {
+      "path": "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime\\bin\\commonconfig\\script\\newai\\6798\\main.lua",
+      "line": 127,
+      "argument": "WS_PAID_EXP_VAR",
+      "code": "role:SetVariable(WS_PAID_EXP_VAR, g_oGameWorld:GetGameTime())"
+    },
+    {
+      "path": "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime\\bin\\commonconfig\\script\\newai\\sub_tree\\pet_sub_tree.lua",
+      "line": 455,
+      "argument": "PET_AI_IS_EXTRA_WALK",
+      "code": "ai_processor:SetVariable(PET_AI_IS_EXTRA_WALK, 0);"
+    },
+    {
+      "path": "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime\\bin\\commonconfig\\script\\newai\\sub_tree\\pet_sub_tree.lua",
+      "line": 456,
+      "argument": "PET_AIV_MAGE_PET_SPELL_ID",
+      "code": "ai_processor:SetVariable(PET_AIV_MAGE_PET_SPELL_ID, original_ai_data.nSpellID[nastNormalSpell1]);"
+    },
+    {
+      "path": "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime\\bin\\commonconfig\\script\\newai\\sub_tree\\pet_sub_tree.lua",
+      "line": 457,
+      "argument": "PET_AI_MAGE_CHASE_THRESHOLD",
+      "code": "ai_processor:SetVariable(PET_AI_MAGE_CHASE_THRESHOLD, original_ai_data.nChaseThreshold * POINT_PER_CM);"
+    },
+    {
+      "path": "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime\\bin\\commonconfig\\script\\newai\\sub_tree\\pet_sub_tree.lua",
+      "line": 458,
+      "argument": "PET_AI_MAGE_PREFER_DISTANCE",
+      "code": "ai_processor:SetVariable(PET_AI_MAGE_PREFER_DISTANCE, original_ai_data.nPreferDistance * POINT_PER_CM);"
+    },
+    {
+      "path": "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime\\bin\\commonconfig\\script\\scene\\MirDg17_1\\main.lua",
+      "line": 423,
+      "argument": "AMVI_JJC_POTION_STAT_1",
+      "code": "scene:SetVariable(AMVI_JJC_POTION_STAT_1, scene:GetVariable(AMVI_JJC_POTION_STAT_1) + 1);"
+    },
+    {
+      "path": "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime\\bin\\commonconfig\\script\\scene\\MirDg17_1\\main.lua",
+      "line": 425,
+      "argument": "AMVI_JJC_POTION_STAT_2",
+      "code": "scene:SetVariable(AMVI_JJC_POTION_STAT_2, scene:GetVariable(AMVI_JJC_POTION_STAT_2) + 1);"
+    },
+    {
+      "path": "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime\\bin\\commonconfig\\script\\score\\proisland\\calculate_score.lua",
+      "line": 9,
+      "argument": "ervtFinishTimeScore",
+      "code": "oRole:SetVariable(ervtFinishTimeScore, edsSSS);"
+    },
+    {
+      "path": "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime\\bin\\commonconfig\\script\\score\\proisland\\calculate_score.lua",
+      "line": 10,
+      "argument": "ervtFinishTimeScore",
+      "code": "oRole:SetVariable(ervtFinishTimeScore, edsSSS);"
+    },
+    {
+      "path": "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime\\bin\\commonconfig\\script\\score\\proisland\\calculate_score.lua",
+      "line": 11,
+      "argument": "ervtKillAndAttackScore",
+      "code": "oRole:SetVariable(ervtKillAndAttackScore, edsSSS);"
+    },
+    {
+      "path": "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime\\bin\\commonconfig\\script\\score\\proisland\\calculate_score.lua",
+      "line": 12,
+      "argument": "ervtAchievementScore",
+      "code": "oRole:SetVariable(ervtAchievementScore, edsSSS);"
+    },
+    {
+      "path": "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime\\bin\\commonconfig\\script\\score\\proisland\\calculate_score.lua",
+      "line": 13,
+      "argument": "ervtTotalScore",
+      "code": "oRole:SetVariable(ervtTotalScore, edsSSS);"
+    },
+    {
+      "path": "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime\\bin\\commonconfig\\script\\score\\proisland\\calculate_score.lua",
+      "line": 14,
+      "argument": "ervtTotalExp",
+      "code": "oRole:SetVariable(ervtTotalExp, 0);"
+    },
+    {
+      "path": "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime\\bin\\commonconfig\\script\\score\\proisland\\calculate_score.lua",
+      "line": 15,
+      "argument": "ervtExpOfActivity",
+      "code": "oRole:SetVariable(ervtExpOfActivity, 0);"
+    },
+    {
+      "path": "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime\\bin\\commonconfig\\script\\score\\proisland\\calculate_score.lua",
+      "line": 16,
+      "argument": "ervtExpOfFirst",
+      "code": "oRole:SetVariable(ervtExpOfFirst, 0);"
+    },
+    {
+      "path": "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime\\bin\\commonconfig\\script\\score\\proisland\\calculate_score.lua",
+      "line": 17,
+      "argument": "ervtExpOfGuild",
+      "code": "oRole:SetVariable(ervtExpOfGuild, 0);"
+    },
+    {
+      "path": "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime\\bin\\commonconfig\\script\\score\\proisland\\calculate_score.lua",
+      "line": 18,
+      "argument": "ervtExpOfTeam",
+      "code": "oRole:SetVariable(ervtExpOfTeam, 0);"
+    },
+    {
+      "path": "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime\\bin\\commonconfig\\script\\score\\proisland\\calculate_score.lua",
+      "line": 19,
+      "argument": "ervtExpOfVip",
+      "code": "oRole:SetVariable(ervtExpOfVip, 0);"
+    },
+    {
+      "path": "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime\\bin\\commonconfig\\script\\score\\proisland\\calculate_score.lua",
+      "line": 20,
+      "argument": "ervtMoneyType",
+      "code": "oRole:SetVariable(ervtMoneyType, 1);"
+    },
+    {
+      "path": "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime\\bin\\commonconfig\\script\\score\\proisland\\calculate_score.lua",
+      "line": 21,
+      "argument": "ervtMoneyCount",
+      "code": "oRole:SetVariable(ervtMoneyCount, 0);"
+    },
+    {
+      "path": "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime\\bin\\commonconfig\\script\\test_case\\coverage\\quest.lua",
+      "line": 455,
+      "argument": "\"..nVariableIndex..\"",
+      "code": "ret = user:GMCommand(\"SelfRole:SetVariable(\"..nVariableIndex..\",\"..questdata.nLimitVarValue1..\");\");"
+    },
+    {
+      "path": "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime\\bin\\commonconfig\\script\\test_case\\coverage\\quest.lua",
+      "line": 458,
+      "argument": "\"..nVariableIndex..\"",
+      "code": "ret = user:GMCommand(\"local oScene = SelfRole:GetScene();oScene::SetVariable(\"..nVariableIndex..\",\"..quest_data.nLimitVarValue1..\");\");"
+    },
+    {
+      "path": "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime\\bin\\commonconfig\\script\\test_case\\coverage\\quest.lua",
+      "line": 477,
+      "argument": "\"..nVariableIndex..\"",
+      "code": "ret = user:GMCommand(\"SelfRole:SetVariable(\"..nVariableIndex..\",\"..questdata.nLimitVarValue2..\");\");"
+    },
+    {
+      "path": "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime\\bin\\commonconfig\\script\\test_case\\coverage\\quest.lua",
+      "line": 480,
+      "argument": "\"..nVariableIndex..\"",
+      "code": "ret = user:GMCommand(\"local oScene = SelfRole:GetScene();oScene::SetVariable(\"..nVariableIndex..\",\"..questdata.nLimitVarValue2..\");\");"
+    },
+    {
+      "path": "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime\\bin\\commonconfig\\script\\test_case\\coverage\\quest.lua",
+      "line": 646,
+      "argument": "\"..nVariableIndex..\"",
+      "code": "ret = user:GMCommand(\"SelfRole:SetVariable(\"..nVariableIndex..\",\"..quest_data.nCheckVarValue1..\");\");"
+    },
+    {
+      "path": "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime\\bin\\commonconfig\\script\\test_case\\coverage\\quest.lua",
+      "line": 649,
+      "argument": "\"..nVariableIndex..\"",
+      "code": "ret = user:GMCommand(\"local oScene = SelfRole:GetScene();oScene::SetVariable(\"..nVariableIndex..\",\"..quest_data.nCheckVarValue1..\");\");"
+    },
+    {
+      "path": "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime\\bin\\commonconfig\\script\\test_case\\coverage\\quest.lua",
+      "line": 652,
+      "argument": "\"..oQuest..\"",
+      "code": "ret = user:GMCommand(\"local oQuestList = SelfRole:GetQuestList();local oQuest = oQuestList:GetAcceptedQuest(\"..quest_data.nQuestID..\");oQuestList:SetVariable(\"..oQuest..\",\"..nVariableIndex..\",\"..quest_data.nCheckVarValue1..\")\");"
+    },
+    {
+      "path": "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime\\bin\\commonconfig\\script\\test_case\\coverage\\quest.lua",
+      "line": 668,
+      "argument": "\"..nVariableIndex..\"",
+      "code": "ret = user:GMCommand(\"SelfRole:SetVariable(\"..nVariableIndex..\",\"..quest_data.nCheckVarValue2..\");\");"
+    },
+    {
+      "path": "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime\\bin\\commonconfig\\script\\test_case\\coverage\\quest.lua",
+      "line": 671,
+      "argument": "\"..nVariableIndex..\"",
+      "code": "ret = user:GMCommand(\"local oScene = SelfRole:GetScene();oScene::SetVariable(\"..nVariableIndex..\",\"..quest_data.nCheckVarValue2..\");\");"
+    },
+    {
+      "path": "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime\\bin\\commonconfig\\script\\test_case\\coverage\\quest.lua",
+      "line": 674,
+      "argument": "\"..oQuest..\"",
+      "code": "ret = user:GMCommand(\"local oQuestList = SelfRole:GetQuestList();local oQuest = oQuestList:GetAcceptedQuest(\"..nQuestID..\");oQuestList:SetVariable(\"..oQuest..\",\"..nVariableIndex..\",\"..quest_data.nCheckVarValue2..\")\");"
+    }
+  ],
+  "note": "Source includes in-flight candidates; runtime Lua and installed quest hash are frozen separately. No absence claim relies solely on numeric search."
+}

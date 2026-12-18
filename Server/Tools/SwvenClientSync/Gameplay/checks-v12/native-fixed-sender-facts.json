@@ -1,0 +1,2744 @@
+[
+  {
+    "opcode": 257,
+    "size": 6,
+    "call_rva": "0xca531d",
+    "start_rva": "0xca5300"
+  },
+  {
+    "opcode": 374,
+    "size": 6,
+    "call_rva": "0xca5354",
+    "start_rva": "0xca5330"
+  },
+  {
+    "opcode": 342,
+    "size": 10,
+    "call_rva": "0xca53d6",
+    "start_rva": "0xca5360"
+  },
+  {
+    "opcode": 515,
+    "size": 10,
+    "call_rva": "0xca5942",
+    "start_rva": "0xca5920"
+  },
+  {
+    "opcode": 41,
+    "size": 6,
+    "call_rva": "0xca596b",
+    "start_rva": "0xca5950"
+  },
+  {
+    "opcode": 40,
+    "size": 4,
+    "call_rva": "0xca59a0",
+    "start_rva": "0xca5980"
+  },
+  {
+    "opcode": 14,
+    "size": 10,
+    "call_rva": "0xca5b1f",
+    "start_rva": "0xca5a70"
+  },
+  {
+    "opcode": 16,
+    "size": 8,
+    "call_rva": "0xca5b73",
+    "start_rva": "0xca5b30"
+  },
+  {
+    "opcode": 37,
+    "size": 8,
+    "call_rva": "0xca5c2f",
+    "start_rva": "0xca5b80"
+  },
+  {
+    "opcode": 30,
+    "size": 6,
+    "call_rva": "0xca5cd7",
+    "start_rva": "0xca5c40"
+  },
+  {
+    "opcode": 1007,
+    "size": 6,
+    "call_rva": "0xca5def",
+    "start_rva": "0xca5d90"
+  },
+  {
+    "opcode": 23,
+    "size": 6,
+    "call_rva": "0xca5e69",
+    "start_rva": "0xca5e00"
+  },
+  {
+    "opcode": 607,
+    "size": 6,
+    "call_rva": "0xca5f2d",
+    "start_rva": "0xca5f10"
+  },
+  {
+    "opcode": 230,
+    "size": 6,
+    "call_rva": "0xca603d",
+    "start_rva": "0xca6020"
+  },
+  {
+    "opcode": 202,
+    "size": 6,
+    "call_rva": "0xca606d",
+    "start_rva": "0xca6050"
+  },
+  {
+    "opcode": 49,
+    "size": 12,
+    "call_rva": "0xca61eb",
+    "start_rva": "0xca6080"
+  },
+  {
+    "opcode": 26,
+    "size": 6,
+    "call_rva": "0xca6382",
+    "start_rva": "0xca6360"
+  },
+  {
+    "opcode": 29,
+    "size": 6,
+    "call_rva": "0xca65cb",
+    "start_rva": "0xca65b0"
+  },
+  {
+    "opcode": 221,
+    "size": 5,
+    "call_rva": "0xca6813",
+    "start_rva": "0xca67f0"
+  },
+  {
+    "opcode": 189,
+    "size": 9,
+    "call_rva": "0xca95d8",
+    "start_rva": "0xca94d0"
+  },
+  {
+    "opcode": 18,
+    "size": 6,
+    "call_rva": "0xca9774",
+    "start_rva": "0xca9650"
+  },
+  {
+    "opcode": 606,
+    "size": 34,
+    "call_rva": "0xcaadb2",
+    "start_rva": "0xcaad60"
+  },
+  {
+    "opcode": 22,
+    "size": 6,
+    "call_rva": "0xcb9ee8",
+    "start_rva": "0xcb9db0"
+  },
+  {
+    "opcode": 157,
+    "size": 6,
+    "call_rva": "0xcc93ad",
+    "start_rva": "0xcc9390"
+  },
+  {
+    "opcode": 158,
+    "size": 6,
+    "call_rva": "0xcc93dd",
+    "start_rva": "0xcc93c0"
+  },
+  {
+    "opcode": 159,
+    "size": 6,
+    "call_rva": "0xcc940d",
+    "start_rva": "0xcc93f0"
+  },
+  {
+    "opcode": 131,
+    "size": 5,
+    "call_rva": "0xcc9441",
+    "start_rva": "0xcc9420"
+  },
+  {
+    "opcode": 580,
+    "size": 2,
+    "call_rva": "0xcc9469",
+    "start_rva": "0xcc9450"
+  },
+  {
+    "opcode": 177,
+    "size": 6,
+    "call_rva": "0xcc949d",
+    "start_rva": "0xcc9480"
+  },
+  {
+    "opcode": 184,
+    "size": 6,
+    "call_rva": "0xcc9a1d",
+    "start_rva": "0xcc9a00"
+  },
+  {
+    "opcode": 369,
+    "size": 2,
+    "call_rva": "0xcc9a49",
+    "start_rva": "0xcc9a30"
+  },
+  {
+    "opcode": 370,
+    "size": 2,
+    "call_rva": "0xcc9a79",
+    "start_rva": "0xcc9a60"
+  },
+  {
+    "opcode": 375,
+    "size": 2,
+    "call_rva": "0xcc9aa9",
+    "start_rva": "0xcc9a90"
+  },
+  {
+    "opcode": 236,
+    "size": 2,
+    "call_rva": "0xcc9ad9",
+    "start_rva": "0xcc9ac0"
+  },
+  {
+    "opcode": 237,
+    "size": 10,
+    "call_rva": "0xcc9b12",
+    "start_rva": "0xcc9af0"
+  },
+  {
+    "opcode": 612,
+    "size": 2,
+    "call_rva": "0xcca3b9",
+    "start_rva": "0xcca3a0"
+  },
+  {
+    "opcode": 181,
+    "size": 2,
+    "call_rva": "0xcca3e9",
+    "start_rva": "0xcca3d0"
+  },
+  {
+    "opcode": 250,
+    "size": 2,
+    "call_rva": "0xcca419",
+    "start_rva": "0xcca400"
+  },
+  {
+    "opcode": 247,
+    "size": 2,
+    "call_rva": "0xcca449",
+    "start_rva": "0xcca430"
+  },
+  {
+    "opcode": 249,
+    "size": 10,
+    "call_rva": "0xcca47e",
+    "start_rva": "0xcca460"
+  },
+  {
+    "opcode": 305,
+    "size": 10,
+    "call_rva": "0xcca4ae",
+    "start_rva": "0xcca490"
+  },
+  {
+    "opcode": 248,
+    "size": 2,
+    "call_rva": "0xcca4d9",
+    "start_rva": "0xcca4c0"
+  },
+  {
+    "opcode": 251,
+    "size": 6,
+    "call_rva": "0xcca50d",
+    "start_rva": "0xcca4f0"
+  },
+  {
+    "opcode": 634,
+    "size": 2,
+    "call_rva": "0xcca539",
+    "start_rva": "0xcca520"
+  },
+  {
+    "opcode": 635,
+    "size": 2,
+    "call_rva": "0xcca569",
+    "start_rva": "0xcca550"
+  },
+  {
+    "opcode": 636,
+    "size": 6,
+    "call_rva": "0xcca59d",
+    "start_rva": "0xcca580"
+  },
+  {
+    "opcode": 592,
+    "size": 14,
+    "call_rva": "0xccaa8e",
+    "start_rva": "0xccaa70"
+  },
+  {
+    "opcode": 594,
+    "size": 14,
+    "call_rva": "0xccaade",
+    "start_rva": "0xccaac0"
+  },
+  {
+    "opcode": 595,
+    "size": 22,
+    "call_rva": "0xccab13",
+    "start_rva": "0xccaaf0"
+  },
+  {
+    "opcode": 596,
+    "size": 2,
+    "call_rva": "0xccab39",
+    "start_rva": "0xccab20"
+  },
+  {
+    "opcode": 597,
+    "size": 2,
+    "call_rva": "0xccab69",
+    "start_rva": "0xccab50"
+  },
+  {
+    "opcode": 590,
+    "size": 6,
+    "call_rva": "0xccabb0",
+    "start_rva": "0xccab80"
+  },
+  {
+    "opcode": 598,
+    "size": 14,
+    "call_rva": "0xccabde",
+    "start_rva": "0xccabc0"
+  },
+  {
+    "opcode": 271,
+    "size": 6,
+    "call_rva": "0xccaf5d",
+    "start_rva": "0xccaf40"
+  },
+  {
+    "opcode": 341,
+    "size": 2,
+    "call_rva": "0xcce529",
+    "start_rva": "0xcce510"
+  },
+  {
+    "opcode": 33,
+    "size": 4,
+    "call_rva": "0xcce562",
+    "start_rva": "0xcce540"
+  },
+  {
+    "opcode": 31,
+    "size": 6,
+    "call_rva": "0xcce58b",
+    "start_rva": "0xcce570"
+  },
+  {
+    "opcode": 39,
+    "size": 5,
+    "call_rva": "0xcce5c1",
+    "start_rva": "0xcce5a0"
+  },
+  {
+    "opcode": 24,
+    "size": 3,
+    "call_rva": "0xcce5eb",
+    "start_rva": "0xcce5d0"
+  },
+  {
+    "opcode": 228,
+    "size": 3,
+    "call_rva": "0xcce69d",
+    "start_rva": "0xcce680"
+  },
+  {
+    "opcode": 229,
+    "size": 4,
+    "call_rva": "0xcce6ce",
+    "start_rva": "0xcce6b0"
+  },
+  {
+    "opcode": 253,
+    "size": 7,
+    "call_rva": "0xcce702",
+    "start_rva": "0xcce6e0"
+  },
+  {
+    "opcode": 352,
+    "size": 2,
+    "call_rva": "0xcce729",
+    "start_rva": "0xcce710"
+  },
+  {
+    "opcode": 371,
+    "size": 6,
+    "call_rva": "0xcce75d",
+    "start_rva": "0xcce740"
+  },
+  {
+    "opcode": 373,
+    "size": 6,
+    "call_rva": "0xcce78d",
+    "start_rva": "0xcce770"
+  },
+  {
+    "opcode": 306,
+    "size": 10,
+    "call_rva": "0xcd3ee5",
+    "start_rva": "0xcd3ec0"
+  },
+  {
+    "opcode": 307,
+    "size": 6,
+    "call_rva": "0xcd3f0d",
+    "start_rva": "0xcd3ec0"
+  },
+  {
+    "opcode": 308,
+    "size": 10,
+    "call_rva": "0xcd3f42",
+    "start_rva": "0xcd3f20"
+  },
+  {
+    "opcode": 309,
+    "size": 6,
+    "call_rva": "0xcd3f6d",
+    "start_rva": "0xcd3f50"
+  },
+  {
+    "opcode": 310,
+    "size": 10,
+    "call_rva": "0xcd3fa2",
+    "start_rva": "0xcd3f80"
+  },
+  {
+    "opcode": 614,
+    "size": 6,
+    "call_rva": "0xcd48bd",
+    "start_rva": "0xcd48a0"
+  },
+  {
+    "opcode": 615,
+    "size": 6,
+    "call_rva": "0xcd48ed",
+    "start_rva": "0xcd48d0"
+  },
+  {
+    "opcode": 617,
+    "size": 9,
+    "call_rva": "0xcd4930",
+    "start_rva": "0xcd4900"
+  },
+  {
+    "opcode": 618,
+    "size": 10,
+    "call_rva": "0xcd495e",
+    "start_rva": "0xcd4940"
+  },
+  {
+    "opcode": 619,
+    "size": 14,
+    "call_rva": "0xcd4993",
+    "start_rva": "0xcd4970"
+  },
+  {
+    "opcode": 621,
+    "size": 2,
+    "call_rva": "0xcd49b9",
+    "start_rva": "0xcd49a0"
+  },
+  {
+    "opcode": 620,
+    "size": 2,
+    "call_rva": "0xcd49e9",
+    "start_rva": "0xcd49d0"
+  },
+  {
+    "opcode": 117,
+    "size": 6,
+    "call_rva": "0xcd4aeb",
+    "start_rva": "0xcd4ad0"
+  },
+  {
+    "opcode": 48,
+    "size": 7,
+    "call_rva": "0xcd5706",
+    "start_rva": "0xcd5680"
+  },
+  {
+    "opcode": 354,
+    "size": 22,
+    "call_rva": "0xcd62b0",
+    "start_rva": "0xcd6260"
+  },
+  {
+    "opcode": 611,
+    "size": 9,
+    "call_rva": "0xcd6312",
+    "start_rva": "0xcd62c0"
+  },
+  {
+    "opcode": 87,
+    "size": 9,
+    "call_rva": "0xcd6405",
+    "start_rva": "0xcd63e0"
+  },
+  {
+    "opcode": 88,
+    "size": 10,
+    "call_rva": "0xcd6430",
+    "start_rva": "0xcd63e0"
+  },
+  {
+    "opcode": 89,
+    "size": 20,
+    "call_rva": "0xcd64e8",
+    "start_rva": "0xcd6440"
+  },
+  {
+    "opcode": 90,
+    "size": 22,
+    "call_rva": "0xcd65bb",
+    "start_rva": "0xcd6440"
+  },
+  {
+    "opcode": 233,
+    "size": 9,
+    "call_rva": "0xcd6688",
+    "start_rva": "0xcd6660"
+  },
+  {
+    "opcode": 200,
+    "size": 10,
+    "call_rva": "0xcd6ae2",
+    "start_rva": "0xcd6ac0"
+  },
+  {
+    "opcode": 198,
+    "size": 2,
+    "call_rva": "0xcd6b09",
+    "start_rva": "0xcd6af0"
+  },
+  {
+    "opcode": 199,
+    "size": 6,
+    "call_rva": "0xcd6b41",
+    "start_rva": "0xcd6b20"
+  },
+  {
+    "opcode": 301,
+    "size": 3,
+    "call_rva": "0xcd6d9d",
+    "start_rva": "0xcd6d80"
+  },
+  {
+    "opcode": 302,
+    "size": 3,
+    "call_rva": "0xcd6dcd",
+    "start_rva": "0xcd6db0"
+  },
+  {
+    "opcode": 303,
+    "size": 3,
+    "call_rva": "0xcd6dfd",
+    "start_rva": "0xcd6de0"
+  },
+  {
+    "opcode": 357,
+    "size": 7,
+    "call_rva": "0xcd6e32",
+    "start_rva": "0xcd6e10"
+  },
+  {
+    "opcode": 363,
+    "size": 3,
+    "call_rva": "0xcd6e5d",
+    "start_rva": "0xcd6e40"
+  },
+  {
+    "opcode": 364,
+    "size": 11,
+    "call_rva": "0xcd6e97",
+    "start_rva": "0xcd6e70"
+  },
+  {
+    "opcode": 365,
+    "size": 7,
+    "call_rva": "0xcd6ed2",
+    "start_rva": "0xcd6eb0"
+  },
+  {
+    "opcode": 366,
+    "size": 4,
+    "call_rva": "0xcd6f02",
+    "start_rva": "0xcd6ee0"
+  },
+  {
+    "opcode": 367,
+    "size": 3,
+    "call_rva": "0xcd6f2d",
+    "start_rva": "0xcd6f10"
+  },
+  {
+    "opcode": 368,
+    "size": 3,
+    "call_rva": "0xcd6f5d",
+    "start_rva": "0xcd6f40"
+  },
+  {
+    "opcode": 338,
+    "size": 6,
+    "call_rva": "0xcd79bd",
+    "start_rva": "0xcd79a0"
+  },
+  {
+    "opcode": 339,
+    "size": 10,
+    "call_rva": "0xcd79f9",
+    "start_rva": "0xcd79d0"
+  },
+  {
+    "opcode": 340,
+    "size": 2,
+    "call_rva": "0xcd7a29",
+    "start_rva": "0xcd7a10"
+  },
+  {
+    "opcode": 523,
+    "size": 6,
+    "call_rva": "0xcd7d0d",
+    "start_rva": "0xcd7cf0"
+  },
+  {
+    "opcode": 524,
+    "size": 7,
+    "call_rva": "0xcd7d42",
+    "start_rva": "0xcd7d20"
+  },
+  {
+    "opcode": 686,
+    "size": 6,
+    "call_rva": "0xcd7d6d",
+    "start_rva": "0xcd7d50"
+  },
+  {
+    "opcode": 687,
+    "size": 6,
+    "call_rva": "0xcd7d9d",
+    "start_rva": "0xcd7d80"
+  },
+  {
+    "opcode": 183,
+    "size": 6,
+    "call_rva": "0xcd7dcd",
+    "start_rva": "0xcd7db0"
+  },
+  {
+    "opcode": 528,
+    "size": 6,
+    "call_rva": "0xcd7dfd",
+    "start_rva": "0xcd7de0"
+  },
+  {
+    "opcode": 522,
+    "size": 38,
+    "call_rva": "0xcd80b0",
+    "start_rva": "0xcd8040"
+  },
+  {
+    "opcode": 525,
+    "size": 40,
+    "call_rva": "0xcd815d",
+    "start_rva": "0xcd80f0"
+  },
+  {
+    "opcode": 663,
+    "size": 28,
+    "call_rva": "0xcd8240",
+    "start_rva": "0xcd8190"
+  },
+  {
+    "opcode": 589,
+    "size": 38,
+    "call_rva": "0xcd872a",
+    "start_rva": "0xcd8500"
+  },
+  {
+    "opcode": 527,
+    "size": 6,
+    "call_rva": "0xcd88d1",
+    "start_rva": "0xcd8770"
+  },
+  {
+    "opcode": 281,
+    "size": 2,
+    "call_rva": "0xcdc2e9",
+    "start_rva": "0xcdc2d0"
+  },
+  {
+    "opcode": 280,
+    "size": 22,
+    "call_rva": "0xcdc36f",
+    "start_rva": "0xcdc300"
+  },
+  {
+    "opcode": 682,
+    "size": 10,
+    "call_rva": "0xcdca4e",
+    "start_rva": "0xcdca30"
+  },
+  {
+    "opcode": 683,
+    "size": 2,
+    "call_rva": "0xcdca79",
+    "start_rva": "0xcdca60"
+  },
+  {
+    "opcode": 684,
+    "size": 2,
+    "call_rva": "0xcdcaa9",
+    "start_rva": "0xcdca90"
+  },
+  {
+    "opcode": 685,
+    "size": 2,
+    "call_rva": "0xcdcad9",
+    "start_rva": "0xcdcac0"
+  },
+  {
+    "opcode": 681,
+    "size": 15,
+    "call_rva": "0xcdcdfc",
+    "start_rva": "0xcdcd80"
+  },
+  {
+    "opcode": 553,
+    "size": 7,
+    "call_rva": "0xcdce82",
+    "start_rva": "0xcdce60"
+  },
+  {
+    "opcode": 557,
+    "size": 2,
+    "call_rva": "0xcdcea9",
+    "start_rva": "0xcdce90"
+  },
+  {
+    "opcode": 558,
+    "size": 7,
+    "call_rva": "0xcdcee2",
+    "start_rva": "0xcdcec0"
+  },
+  {
+    "opcode": 560,
+    "size": 7,
+    "call_rva": "0xcdcf12",
+    "start_rva": "0xcdcef0"
+  },
+  {
+    "opcode": 561,
+    "size": 2,
+    "call_rva": "0xcdcf39",
+    "start_rva": "0xcdcf20"
+  },
+  {
+    "opcode": 574,
+    "size": 2,
+    "call_rva": "0xcdcf69",
+    "start_rva": "0xcdcf50"
+  },
+  {
+    "opcode": 564,
+    "size": 7,
+    "call_rva": "0xcdcfa2",
+    "start_rva": "0xcdcf80"
+  },
+  {
+    "opcode": 565,
+    "size": 7,
+    "call_rva": "0xcdcfd2",
+    "start_rva": "0xcdcfb0"
+  },
+  {
+    "opcode": 179,
+    "size": 2,
+    "call_rva": "0xcdcff9",
+    "start_rva": "0xcdcfe0"
+  },
+  {
+    "opcode": 566,
+    "size": 6,
+    "call_rva": "0xcdd02d",
+    "start_rva": "0xcdd010"
+  },
+  {
+    "opcode": 567,
+    "size": 6,
+    "call_rva": "0xcdd05d",
+    "start_rva": "0xcdd040"
+  },
+  {
+    "opcode": 165,
+    "size": 6,
+    "call_rva": "0xcdd08e",
+    "start_rva": "0xcdd070"
+  },
+  {
+    "opcode": 164,
+    "size": 2,
+    "call_rva": "0xcdd0b9",
+    "start_rva": "0xcdd0a0"
+  },
+  {
+    "opcode": 569,
+    "size": 2,
+    "call_rva": "0xcdd0e9",
+    "start_rva": "0xcdd0d0"
+  },
+  {
+    "opcode": 570,
+    "size": 7,
+    "call_rva": "0xcdd122",
+    "start_rva": "0xcdd100"
+  },
+  {
+    "opcode": 571,
+    "size": 6,
+    "call_rva": "0xcdd14d",
+    "start_rva": "0xcdd130"
+  },
+  {
+    "opcode": 582,
+    "size": 6,
+    "call_rva": "0xcdd17d",
+    "start_rva": "0xcdd160"
+  },
+  {
+    "opcode": 583,
+    "size": 7,
+    "call_rva": "0xcdd1b2",
+    "start_rva": "0xcdd190"
+  },
+  {
+    "opcode": 572,
+    "size": 5,
+    "call_rva": "0xcdd1e3",
+    "start_rva": "0xcdd1c0"
+  },
+  {
+    "opcode": 166,
+    "size": 3,
+    "call_rva": "0xcdd20d",
+    "start_rva": "0xcdd1f0"
+  },
+  {
+    "opcode": 167,
+    "size": 8,
+    "call_rva": "0xcdd258",
+    "start_rva": "0xcdd220"
+  },
+  {
+    "opcode": 168,
+    "size": 8,
+    "call_rva": "0xcdd2a5",
+    "start_rva": "0xcdd270"
+  },
+  {
+    "opcode": 573,
+    "size": 6,
+    "call_rva": "0xcdd2e0",
+    "start_rva": "0xcdd270"
+  },
+  {
+    "opcode": 576,
+    "size": 3,
+    "call_rva": "0xcdd30d",
+    "start_rva": "0xcdd2f0"
+  },
+  {
+    "opcode": 577,
+    "size": 3,
+    "call_rva": "0xcdd33d",
+    "start_rva": "0xcdd320"
+  },
+  {
+    "opcode": 169,
+    "size": 7,
+    "call_rva": "0xcdd372",
+    "start_rva": "0xcdd350"
+  },
+  {
+    "opcode": 170,
+    "size": 12,
+    "call_rva": "0xcdd3a7",
+    "start_rva": "0xcdd380"
+  },
+  {
+    "opcode": 171,
+    "size": 11,
+    "call_rva": "0xcdd3e2",
+    "start_rva": "0xcdd3c0"
+  },
+  {
+    "opcode": 578,
+    "size": 11,
+    "call_rva": "0xcdd412",
+    "start_rva": "0xcdd3f0"
+  },
+  {
+    "opcode": 172,
+    "size": 3,
+    "call_rva": "0xcdd43d",
+    "start_rva": "0xcdd420"
+  },
+  {
+    "opcode": 174,
+    "size": 7,
+    "call_rva": "0xcdd472",
+    "start_rva": "0xcdd450"
+  },
+  {
+    "opcode": 173,
+    "size": 4,
+    "call_rva": "0xcdd4a2",
+    "start_rva": "0xcdd480"
+  },
+  {
+    "opcode": 175,
+    "size": 10,
+    "call_rva": "0xcdd4d2",
+    "start_rva": "0xcdd4b0"
+  },
+  {
+    "opcode": 176,
+    "size": 6,
+    "call_rva": "0xcdd4fd",
+    "start_rva": "0xcdd4e0"
+  },
+  {
+    "opcode": 554,
+    "size": 2,
+    "call_rva": "0xcdd529",
+    "start_rva": "0xcdd510"
+  },
+  {
+    "opcode": 581,
+    "size": 6,
+    "call_rva": "0xcdd55d",
+    "start_rva": "0xcdd540"
+  },
+  {
+    "opcode": 180,
+    "size": 3,
+    "call_rva": "0xcdd58d",
+    "start_rva": "0xcdd570"
+  },
+  {
+    "opcode": 586,
+    "size": 4,
+    "call_rva": "0xcdd5be",
+    "start_rva": "0xcdd5a0"
+  },
+  {
+    "opcode": 214,
+    "size": 2,
+    "call_rva": "0xcdd709",
+    "start_rva": "0xcdd6f0"
+  },
+  {
+    "opcode": 613,
+    "size": 2,
+    "call_rva": "0xcdd739",
+    "start_rva": "0xcdd720"
+  },
+  {
+    "opcode": 215,
+    "size": 10,
+    "call_rva": "0xcdd772",
+    "start_rva": "0xcdd750"
+  },
+  {
+    "opcode": 216,
+    "size": 6,
+    "call_rva": "0xcdd79d",
+    "start_rva": "0xcdd780"
+  },
+  {
+    "opcode": 217,
+    "size": 6,
+    "call_rva": "0xcdd7cd",
+    "start_rva": "0xcdd7b0"
+  },
+  {
+    "opcode": 555,
+    "size": 31,
+    "call_rva": "0xcdd8c7",
+    "start_rva": "0xcdd870"
+  },
+  {
+    "opcode": 556,
+    "size": 31,
+    "call_rva": "0xcdd937",
+    "start_rva": "0xcdd870"
+  },
+  {
+    "opcode": 559,
+    "size": 34,
+    "call_rva": "0xcdd9a2",
+    "start_rva": "0xcdd870"
+  },
+  {
+    "opcode": 568,
+    "size": 29,
+    "call_rva": "0xcdda1c",
+    "start_rva": "0xcdd9c0"
+  },
+  {
+    "opcode": 579,
+    "size": 27,
+    "call_rva": "0xcdda92",
+    "start_rva": "0xcdda40"
+  },
+  {
+    "opcode": 213,
+    "size": 50,
+    "call_rva": "0xcddb6e",
+    "start_rva": "0xcddab0"
+  },
+  {
+    "opcode": 584,
+    "size": 28,
+    "call_rva": "0xcddbe7",
+    "start_rva": "0xcddb90"
+  },
+  {
+    "opcode": 569,
+    "size": 2,
+    "call_rva": "0xcde485",
+    "start_rva": "0xcde430"
+  },
+  {
+    "opcode": 585,
+    "size": 27,
+    "call_rva": "0xcdfd4b",
+    "start_rva": "0xcdfce0"
+  },
+  {
+    "opcode": 569,
+    "size": 2,
+    "call_rva": "0xce0b9c",
+    "start_rva": "0xce09a0"
+  },
+  {
+    "opcode": 57,
+    "size": 4,
+    "call_rva": "0xce19b0",
+    "start_rva": "0xce1990"
+  },
+  {
+    "opcode": 98,
+    "size": 5,
+    "call_rva": "0xce19f5",
+    "start_rva": "0xce19d0"
+  },
+  {
+    "opcode": 98,
+    "size": 5,
+    "call_rva": "0xce1a25",
+    "start_rva": "0xce19d0"
+  },
+  {
+    "opcode": 99,
+    "size": 3,
+    "call_rva": "0xce1a4b",
+    "start_rva": "0xce19d0"
+  },
+  {
+    "opcode": 58,
+    "size": 3,
+    "call_rva": "0xce1a7b",
+    "start_rva": "0xce1a60"
+  },
+  {
+    "opcode": 243,
+    "size": 6,
+    "call_rva": "0xce1ac0",
+    "start_rva": "0xce1aa0"
+  },
+  {
+    "opcode": 246,
+    "size": 6,
+    "call_rva": "0xce1af0",
+    "start_rva": "0xce1ad0"
+  },
+  {
+    "opcode": 80,
+    "size": 14,
+    "call_rva": "0xce1be1",
+    "start_rva": "0xce1b00"
+  },
+  {
+    "opcode": 81,
+    "size": 2,
+    "call_rva": "0xce1c27",
+    "start_rva": "0xce1c10"
+  },
+  {
+    "opcode": 84,
+    "size": 2,
+    "call_rva": "0xce1c57",
+    "start_rva": "0xce1c40"
+  },
+  {
+    "opcode": 93,
+    "size": 2,
+    "call_rva": "0xce1c87",
+    "start_rva": "0xce1c70"
+  },
+  {
+    "opcode": 82,
+    "size": 14,
+    "call_rva": "0xce1d91",
+    "start_rva": "0xce1cb0"
+  },
+  {
+    "opcode": 83,
+    "size": 2,
+    "call_rva": "0xce1dd7",
+    "start_rva": "0xce1dc0"
+  },
+  {
+    "opcode": 85,
+    "size": 2,
+    "call_rva": "0xce1e07",
+    "start_rva": "0xce1df0"
+  },
+  {
+    "opcode": 92,
+    "size": 4,
+    "call_rva": "0xce1e40",
+    "start_rva": "0xce1e20"
+  },
+  {
+    "opcode": 282,
+    "size": 6,
+    "call_rva": "0xce1e6e",
+    "start_rva": "0xce1e50"
+  },
+  {
+    "opcode": 283,
+    "size": 4,
+    "call_rva": "0xce1ea2",
+    "start_rva": "0xce1e80"
+  },
+  {
+    "opcode": 284,
+    "size": 8,
+    "call_rva": "0xce1ee2",
+    "start_rva": "0xce1eb0"
+  },
+  {
+    "opcode": 285,
+    "size": 4,
+    "call_rva": "0xce1f12",
+    "start_rva": "0xce1ef0"
+  },
+  {
+    "opcode": 287,
+    "size": 6,
+    "call_rva": "0xce1f59",
+    "start_rva": "0xce1f20"
+  },
+  {
+    "opcode": 286,
+    "size": 6,
+    "call_rva": "0xce1f94",
+    "start_rva": "0xce1f20"
+  },
+  {
+    "opcode": 328,
+    "size": 4,
+    "call_rva": "0xce1fc7",
+    "start_rva": "0xce1fa0"
+  },
+  {
+    "opcode": 343,
+    "size": 11,
+    "call_rva": "0xce2007",
+    "start_rva": "0xce1fe0"
+  },
+  {
+    "opcode": 304,
+    "size": 3,
+    "call_rva": "0xce203d",
+    "start_rva": "0xce2020"
+  },
+  {
+    "opcode": 86,
+    "size": 6,
+    "call_rva": "0xce2080",
+    "start_rva": "0xce2050"
+  },
+  {
+    "opcode": 101,
+    "size": 2,
+    "call_rva": "0xce20a7",
+    "start_rva": "0xce2090"
+  },
+  {
+    "opcode": 289,
+    "size": 2,
+    "call_rva": "0xce20d9",
+    "start_rva": "0xce20c0"
+  },
+  {
+    "opcode": 290,
+    "size": 4,
+    "call_rva": "0xce211a",
+    "start_rva": "0xce20f0"
+  },
+  {
+    "opcode": 291,
+    "size": 4,
+    "call_rva": "0xce215a",
+    "start_rva": "0xce2130"
+  },
+  {
+    "opcode": 102,
+    "size": 3,
+    "call_rva": "0xce218c",
+    "start_rva": "0xce2170"
+  },
+  {
+    "opcode": 102,
+    "size": 3,
+    "call_rva": "0xce21bc",
+    "start_rva": "0xce21a0"
+  },
+  {
+    "opcode": 242,
+    "size": 4,
+    "call_rva": "0xce21f2",
+    "start_rva": "0xce21d0"
+  },
+  {
+    "opcode": 91,
+    "size": 3,
+    "call_rva": "0xce221c",
+    "start_rva": "0xce2200"
+  },
+  {
+    "opcode": 231,
+    "size": 2,
+    "call_rva": "0xce2269",
+    "start_rva": "0xce2250"
+  },
+  {
+    "opcode": 71,
+    "size": 8,
+    "call_rva": "0xce22a5",
+    "start_rva": "0xce2280"
+  },
+  {
+    "opcode": 73,
+    "size": 8,
+    "call_rva": "0xce22d5",
+    "start_rva": "0xce2280"
+  },
+  {
+    "opcode": 77,
+    "size": 8,
+    "call_rva": "0xce2305",
+    "start_rva": "0xce2280"
+  },
+  {
+    "opcode": 75,
+    "size": 5,
+    "call_rva": "0xce2335",
+    "start_rva": "0xce2280"
+  },
+  {
+    "opcode": 76,
+    "size": 5,
+    "call_rva": "0xce2365",
+    "start_rva": "0xce2280"
+  },
+  {
+    "opcode": 103,
+    "size": 12,
+    "call_rva": "0xce239f",
+    "start_rva": "0xce2280"
+  },
+  {
+    "opcode": 245,
+    "size": 7,
+    "call_rva": "0xce23d2",
+    "start_rva": "0xce23b0"
+  },
+  {
+    "opcode": 95,
+    "size": 2,
+    "call_rva": "0xce23f7",
+    "start_rva": "0xce23e0"
+  },
+  {
+    "opcode": 79,
+    "size": 11,
+    "call_rva": "0xce2427",
+    "start_rva": "0xce2410"
+  },
+  {
+    "opcode": 74,
+    "size": 4,
+    "call_rva": "0xce2460",
+    "start_rva": "0xce2440"
+  },
+  {
+    "opcode": 78,
+    "size": 4,
+    "call_rva": "0xce2490",
+    "start_rva": "0xce2470"
+  },
+  {
+    "opcode": 72,
+    "size": 6,
+    "call_rva": "0xce24d0",
+    "start_rva": "0xce24a0"
+  },
+  {
+    "opcode": 239,
+    "size": 3,
+    "call_rva": "0xce24fd",
+    "start_rva": "0xce24e0"
+  },
+  {
+    "opcode": 262,
+    "size": 22,
+    "call_rva": "0xce2558",
+    "start_rva": "0xce2510"
+  },
+  {
+    "opcode": 264,
+    "size": 4,
+    "call_rva": "0xce2592",
+    "start_rva": "0xce2510"
+  },
+  {
+    "opcode": 265,
+    "size": 4,
+    "call_rva": "0xce25c2",
+    "start_rva": "0xce25a0"
+  },
+  {
+    "opcode": 272,
+    "size": 16,
+    "call_rva": "0xce266f",
+    "start_rva": "0xce25d0"
+  },
+  {
+    "opcode": 334,
+    "size": 2,
+    "call_rva": "0xce26a9",
+    "start_rva": "0xce2690"
+  },
+  {
+    "opcode": 335,
+    "size": 7,
+    "call_rva": "0xce26e2",
+    "start_rva": "0xce26c0"
+  },
+  {
+    "opcode": 336,
+    "size": 2,
+    "call_rva": "0xce2709",
+    "start_rva": "0xce26f0"
+  },
+  {
+    "opcode": 337,
+    "size": 3,
+    "call_rva": "0xce273d",
+    "start_rva": "0xce2720"
+  },
+  {
+    "opcode": 347,
+    "size": 7,
+    "call_rva": "0xce276d",
+    "start_rva": "0xce2750"
+  },
+  {
+    "opcode": 47,
+    "size": 6,
+    "call_rva": "0xce30e1",
+    "start_rva": "0xce3050"
+  },
+  {
+    "opcode": 50,
+    "size": 6,
+    "call_rva": "0xce63a2",
+    "start_rva": "0xce5fa0"
+  },
+  {
+    "opcode": 46,
+    "size": 8,
+    "call_rva": "0xce6613",
+    "start_rva": "0xce6460"
+  },
+  {
+    "opcode": 44,
+    "size": 6,
+    "call_rva": "0xce6cf4",
+    "start_rva": "0xce6b40"
+  },
+  {
+    "opcode": 45,
+    "size": 4,
+    "call_rva": "0xce708b",
+    "start_rva": "0xce6db0"
+  },
+  {
+    "opcode": 335,
+    "size": 7,
+    "call_rva": "0xce79a5",
+    "start_rva": "0xce7840"
+  },
+  {
+    "opcode": 210,
+    "size": 3,
+    "call_rva": "0xce953d",
+    "start_rva": "0xce9520"
+  },
+  {
+    "opcode": 350,
+    "size": 4,
+    "call_rva": "0xce98de",
+    "start_rva": "0xce98c0"
+  },
+  {
+    "opcode": 351,
+    "size": 4,
+    "call_rva": "0xce990e",
+    "start_rva": "0xce98f0"
+  },
+  {
+    "opcode": 638,
+    "size": 2,
+    "call_rva": "0xcea479",
+    "start_rva": "0xcea460"
+  },
+  {
+    "opcode": 641,
+    "size": 10,
+    "call_rva": "0xcea4b2",
+    "start_rva": "0xcea490"
+  },
+  {
+    "opcode": 642,
+    "size": 2,
+    "call_rva": "0xcea4d9",
+    "start_rva": "0xcea4c0"
+  },
+  {
+    "opcode": 643,
+    "size": 6,
+    "call_rva": "0xcea50d",
+    "start_rva": "0xcea4f0"
+  },
+  {
+    "opcode": 644,
+    "size": 2,
+    "call_rva": "0xcea539",
+    "start_rva": "0xcea520"
+  },
+  {
+    "opcode": 645,
+    "size": 2,
+    "call_rva": "0xcea569",
+    "start_rva": "0xcea550"
+  },
+  {
+    "opcode": 646,
+    "size": 2,
+    "call_rva": "0xcea599",
+    "start_rva": "0xcea580"
+  },
+  {
+    "opcode": 647,
+    "size": 6,
+    "call_rva": "0xcea5cd",
+    "start_rva": "0xcea5b0"
+  },
+  {
+    "opcode": 648,
+    "size": 10,
+    "call_rva": "0xcea602",
+    "start_rva": "0xcea5e0"
+  },
+  {
+    "opcode": 649,
+    "size": 2,
+    "call_rva": "0xcea629",
+    "start_rva": "0xcea610"
+  },
+  {
+    "opcode": 650,
+    "size": 6,
+    "call_rva": "0xcea65d",
+    "start_rva": "0xcea640"
+  },
+  {
+    "opcode": 652,
+    "size": 10,
+    "call_rva": "0xcea692",
+    "start_rva": "0xcea670"
+  },
+  {
+    "opcode": 653,
+    "size": 2,
+    "call_rva": "0xcea6b9",
+    "start_rva": "0xcea6a0"
+  },
+  {
+    "opcode": 655,
+    "size": 6,
+    "call_rva": "0xcea6ed",
+    "start_rva": "0xcea6d0"
+  },
+  {
+    "opcode": 656,
+    "size": 10,
+    "call_rva": "0xcea722",
+    "start_rva": "0xcea700"
+  },
+  {
+    "opcode": 657,
+    "size": 6,
+    "call_rva": "0xcea74d",
+    "start_rva": "0xcea730"
+  },
+  {
+    "opcode": 658,
+    "size": 6,
+    "call_rva": "0xcea77d",
+    "start_rva": "0xcea760"
+  },
+  {
+    "opcode": 258,
+    "size": 18,
+    "call_rva": "0xcea7e2",
+    "start_rva": "0xcea790"
+  },
+  {
+    "opcode": 639,
+    "size": 22,
+    "call_rva": "0xcea857",
+    "start_rva": "0xcea800"
+  },
+  {
+    "opcode": 640,
+    "size": 18,
+    "call_rva": "0xcea8c2",
+    "start_rva": "0xcea800"
+  },
+  {
+    "opcode": 270,
+    "size": 128,
+    "call_rva": "0xcea95c",
+    "start_rva": "0xcea8e0"
+  },
+  {
+    "opcode": 651,
+    "size": 2,
+    "call_rva": "0xcea9e0",
+    "start_rva": "0xcea980"
+  },
+  {
+    "opcode": 654,
+    "size": 103,
+    "call_rva": "0xceaa48",
+    "start_rva": "0xcea9f0"
+  },
+  {
+    "opcode": 651,
+    "size": 2,
+    "call_rva": "0xceb076",
+    "start_rva": "0xceb010"
+  },
+  {
+    "opcode": 1003,
+    "size": 6,
+    "call_rva": "0xceb3ad",
+    "start_rva": "0xceb240"
+  },
+  {
+    "opcode": 1005,
+    "size": 6,
+    "call_rva": "0xceb45d",
+    "start_rva": "0xceb3d0"
+  },
+  {
+    "opcode": 1002,
+    "size": 40,
+    "call_rva": "0xceb56f",
+    "start_rva": "0xceb470"
+  },
+  {
+    "opcode": 1004,
+    "size": 6,
+    "call_rva": "0xceb5d0",
+    "start_rva": "0xceb590"
+  },
+  {
+    "opcode": 1006,
+    "size": 6,
+    "call_rva": "0xceb999",
+    "start_rva": "0xceb880"
+  },
+  {
+    "opcode": 355,
+    "size": 4,
+    "call_rva": "0xceee3e",
+    "start_rva": "0xceee20"
+  },
+  {
+    "opcode": 356,
+    "size": 2,
+    "call_rva": "0xceee69",
+    "start_rva": "0xceee50"
+  },
+  {
+    "opcode": 548,
+    "size": 2,
+    "call_rva": "0xceefe9",
+    "start_rva": "0xceefd0"
+  },
+  {
+    "opcode": 549,
+    "size": 14,
+    "call_rva": "0xcef01e",
+    "start_rva": "0xcef000"
+  },
+  {
+    "opcode": 550,
+    "size": 14,
+    "call_rva": "0xcef04e",
+    "start_rva": "0xcef030"
+  },
+  {
+    "opcode": 551,
+    "size": 14,
+    "call_rva": "0xcef07e",
+    "start_rva": "0xcef060"
+  },
+  {
+    "opcode": 601,
+    "size": 42,
+    "call_rva": "0xcf0125",
+    "start_rva": "0xcf00e0"
+  },
+  {
+    "opcode": 344,
+    "size": 14,
+    "call_rva": "0xcf0167",
+    "start_rva": "0xcf0140"
+  },
+  {
+    "opcode": 602,
+    "size": 2,
+    "call_rva": "0xcf0199",
+    "start_rva": "0xcf0180"
+  },
+  {
+    "opcode": 603,
+    "size": 2,
+    "call_rva": "0xcf01c9",
+    "start_rva": "0xcf01b0"
+  },
+  {
+    "opcode": 599,
+    "size": 2,
+    "call_rva": "0xcf023f",
+    "start_rva": "0xcf01e0"
+  },
+  {
+    "opcode": 212,
+    "size": 10,
+    "call_rva": "0xcf02d4",
+    "start_rva": "0xcf0250"
+  },
+  {
+    "opcode": 601,
+    "size": 42,
+    "call_rva": "0xcf036e",
+    "start_rva": "0xcf0300"
+  },
+  {
+    "opcode": 380,
+    "size": 2,
+    "call_rva": "0xcf0be9",
+    "start_rva": "0xcf0bd0"
+  },
+  {
+    "opcode": 376,
+    "size": 10,
+    "call_rva": "0xcf0c29",
+    "start_rva": "0xcf0c00"
+  },
+  {
+    "opcode": 383,
+    "size": 10,
+    "call_rva": "0xcf0c62",
+    "start_rva": "0xcf0c40"
+  },
+  {
+    "opcode": 377,
+    "size": 4,
+    "call_rva": "0xcf0c93",
+    "start_rva": "0xcf0c70"
+  },
+  {
+    "opcode": 378,
+    "size": 3,
+    "call_rva": "0xcf0cc0",
+    "start_rva": "0xcf0ca0"
+  },
+  {
+    "opcode": 379,
+    "size": 2,
+    "call_rva": "0xcf0ce9",
+    "start_rva": "0xcf0cd0"
+  },
+  {
+    "opcode": 381,
+    "size": 10,
+    "call_rva": "0xcf0d29",
+    "start_rva": "0xcf0d00"
+  },
+  {
+    "opcode": 382,
+    "size": 6,
+    "call_rva": "0xcf0d5d",
+    "start_rva": "0xcf0d40"
+  },
+  {
+    "opcode": 384,
+    "size": 4,
+    "call_rva": "0xcf0d92",
+    "start_rva": "0xcf0d70"
+  },
+  {
+    "opcode": 691,
+    "size": 34,
+    "call_rva": "0xcf0e0b",
+    "start_rva": "0xcf0da0"
+  },
+  {
+    "opcode": 692,
+    "size": 34,
+    "call_rva": "0xcf0ebb",
+    "start_rva": "0xcf0e50"
+  },
+  {
+    "opcode": 693,
+    "size": 34,
+    "call_rva": "0xcf0f6b",
+    "start_rva": "0xcf0f00"
+  },
+  {
+    "opcode": 311,
+    "size": 3,
+    "call_rva": "0xcf168d",
+    "start_rva": "0xcf1670"
+  },
+  {
+    "opcode": 313,
+    "size": 3,
+    "call_rva": "0xcf16bd",
+    "start_rva": "0xcf16a0"
+  },
+  {
+    "opcode": 314,
+    "size": 5,
+    "call_rva": "0xcf16f7",
+    "start_rva": "0xcf16d0"
+  },
+  {
+    "opcode": 315,
+    "size": 4,
+    "call_rva": "0xcf1732",
+    "start_rva": "0xcf1710"
+  },
+  {
+    "opcode": 316,
+    "size": 3,
+    "call_rva": "0xcf175d",
+    "start_rva": "0xcf1740"
+  },
+  {
+    "opcode": 317,
+    "size": 4,
+    "call_rva": "0xcf1792",
+    "start_rva": "0xcf1770"
+  },
+  {
+    "opcode": 318,
+    "size": 3,
+    "call_rva": "0xcf17bd",
+    "start_rva": "0xcf17a0"
+  },
+  {
+    "opcode": 319,
+    "size": 8,
+    "call_rva": "0xcf17f7",
+    "start_rva": "0xcf17d0"
+  },
+  {
+    "opcode": 320,
+    "size": 3,
+    "call_rva": "0xcf182d",
+    "start_rva": "0xcf1810"
+  },
+  {
+    "opcode": 323,
+    "size": 3,
+    "call_rva": "0xcf185d",
+    "start_rva": "0xcf1840"
+  },
+  {
+    "opcode": 324,
+    "size": 3,
+    "call_rva": "0xcf188d",
+    "start_rva": "0xcf1870"
+  },
+  {
+    "opcode": 321,
+    "size": 19,
+    "call_rva": "0xcf19aa",
+    "start_rva": "0xcf1950"
+  },
+  {
+    "opcode": 322,
+    "size": 47,
+    "call_rva": "0xcf1a56",
+    "start_rva": "0xcf19d0"
+  },
+  {
+    "opcode": 532,
+    "size": 2,
+    "call_rva": "0xcf22c9",
+    "start_rva": "0xcf22b0"
+  },
+  {
+    "opcode": 533,
+    "size": 2,
+    "call_rva": "0xcf22f9",
+    "start_rva": "0xcf22e0"
+  },
+  {
+    "opcode": 535,
+    "size": 6,
+    "call_rva": "0xcf232d",
+    "start_rva": "0xcf2310"
+  },
+  {
+    "opcode": 536,
+    "size": 6,
+    "call_rva": "0xcf235d",
+    "start_rva": "0xcf2340"
+  },
+  {
+    "opcode": 537,
+    "size": 6,
+    "call_rva": "0xcf238d",
+    "start_rva": "0xcf2370"
+  },
+  {
+    "opcode": 538,
+    "size": 7,
+    "call_rva": "0xcf23c2",
+    "start_rva": "0xcf23a0"
+  },
+  {
+    "opcode": 539,
+    "size": 6,
+    "call_rva": "0xcf23ed",
+    "start_rva": "0xcf23d0"
+  },
+  {
+    "opcode": 540,
+    "size": 6,
+    "call_rva": "0xcf241d",
+    "start_rva": "0xcf2400"
+  },
+  {
+    "opcode": 541,
+    "size": 6,
+    "call_rva": "0xcf244d",
+    "start_rva": "0xcf2430"
+  },
+  {
+    "opcode": 543,
+    "size": 6,
+    "call_rva": "0xcf247d",
+    "start_rva": "0xcf2460"
+  },
+  {
+    "opcode": 544,
+    "size": 2,
+    "call_rva": "0xcf24a9",
+    "start_rva": "0xcf2490"
+  },
+  {
+    "opcode": 531,
+    "size": 6,
+    "call_rva": "0xcf24dd",
+    "start_rva": "0xcf24c0"
+  },
+  {
+    "opcode": 160,
+    "size": 3,
+    "call_rva": "0xcf250d",
+    "start_rva": "0xcf24f0"
+  },
+  {
+    "opcode": 162,
+    "size": 2,
+    "call_rva": "0xcf2539",
+    "start_rva": "0xcf2520"
+  },
+  {
+    "opcode": 161,
+    "size": 6,
+    "call_rva": "0xcf256d",
+    "start_rva": "0xcf2550"
+  },
+  {
+    "opcode": 534,
+    "size": 6,
+    "call_rva": "0xcf25a6",
+    "start_rva": "0xcf2580"
+  },
+  {
+    "opcode": 542,
+    "size": 2,
+    "call_rva": "0xcf2660",
+    "start_rva": "0xcf2600"
+  },
+  {
+    "opcode": 546,
+    "size": 2,
+    "call_rva": "0xcf26d0",
+    "start_rva": "0xcf2670"
+  },
+  {
+    "opcode": 275,
+    "size": 2,
+    "call_rva": "0xcf3529",
+    "start_rva": "0xcf3510"
+  },
+  {
+    "opcode": 276,
+    "size": 6,
+    "call_rva": "0xcf355d",
+    "start_rva": "0xcf3540"
+  },
+  {
+    "opcode": 277,
+    "size": 6,
+    "call_rva": "0xcf358d",
+    "start_rva": "0xcf3570"
+  },
+  {
+    "opcode": 278,
+    "size": 2,
+    "call_rva": "0xcf35b9",
+    "start_rva": "0xcf35a0"
+  },
+  {
+    "opcode": 279,
+    "size": 6,
+    "call_rva": "0xcf35ed",
+    "start_rva": "0xcf35d0"
+  },
+  {
+    "opcode": 361,
+    "size": 2,
+    "call_rva": "0xcf3ac9",
+    "start_rva": "0xcf3ab0"
+  },
+  {
+    "opcode": 359,
+    "size": 6,
+    "call_rva": "0xcf3afd",
+    "start_rva": "0xcf3ae0"
+  },
+  {
+    "opcode": 360,
+    "size": 2,
+    "call_rva": "0xcf3b29",
+    "start_rva": "0xcf3b10"
+  },
+  {
+    "opcode": 211,
+    "size": 6,
+    "call_rva": "0xcf4150",
+    "start_rva": "0xcf4120"
+  },
+  {
+    "opcode": 659,
+    "size": 10,
+    "call_rva": "0xcf4182",
+    "start_rva": "0xcf4160"
+  },
+  {
+    "opcode": 118,
+    "size": 6,
+    "call_rva": "0xcf41ab",
+    "start_rva": "0xcf4190"
+  },
+  {
+    "opcode": 120,
+    "size": 6,
+    "call_rva": "0xcf41db",
+    "start_rva": "0xcf41c0"
+  },
+  {
+    "opcode": 299,
+    "size": 2,
+    "call_rva": "0xcf6659",
+    "start_rva": "0xcf6640"
+  },
+  {
+    "opcode": 300,
+    "size": 6,
+    "call_rva": "0xcf668d",
+    "start_rva": "0xcf6670"
+  },
+  {
+    "opcode": 222,
+    "size": 10,
+    "call_rva": "0xcf6941",
+    "start_rva": "0xcf6910"
+  },
+  {
+    "opcode": 223,
+    "size": 11,
+    "call_rva": "0xcf6996",
+    "start_rva": "0xcf6960"
+  },
+  {
+    "opcode": 224,
+    "size": 4,
+    "call_rva": "0xcf69d2",
+    "start_rva": "0xcf69b0"
+  },
+  {
+    "opcode": 225,
+    "size": 4,
+    "call_rva": "0xcf6a02",
+    "start_rva": "0xcf69e0"
+  },
+  {
+    "opcode": 241,
+    "size": 4,
+    "call_rva": "0xcf6a32",
+    "start_rva": "0xcf6a10"
+  },
+  {
+    "opcode": 227,
+    "size": 2,
+    "call_rva": "0xcf6a59",
+    "start_rva": "0xcf6a40"
+  },
+  {
+    "opcode": 235,
+    "size": 19,
+    "call_rva": "0xcf6ac7",
+    "start_rva": "0xcf6a70"
+  },
+  {
+    "opcode": 21,
+    "size": 6,
+    "call_rva": "0xcf72cb",
+    "start_rva": "0xcf72b0"
+  },
+  {
+    "opcode": 345,
+    "size": 2,
+    "call_rva": "0xcf72f9",
+    "start_rva": "0xcf72e0"
+  },
+  {
+    "opcode": 193,
+    "size": 2,
+    "call_rva": "0xcf7329",
+    "start_rva": "0xcf7310"
+  },
+  {
+    "opcode": 266,
+    "size": 2,
+    "call_rva": "0xcf7359",
+    "start_rva": "0xcf7340"
+  },
+  {
+    "opcode": 622,
+    "size": 4,
+    "call_rva": "0xcf7392",
+    "start_rva": "0xcf7370"
+  },
+  {
+    "opcode": 219,
+    "size": 3,
+    "call_rva": "0xcf73bd",
+    "start_rva": "0xcf73a0"
+  },
+  {
+    "opcode": 288,
+    "size": 6,
+    "call_rva": "0xcf73ed",
+    "start_rva": "0xcf73d0"
+  },
+  {
+    "opcode": 218,
+    "size": 4,
+    "call_rva": "0xcf7426",
+    "start_rva": "0xcf7400"
+  },
+  {
+    "opcode": 226,
+    "size": 6,
+    "call_rva": "0xcf744d",
+    "start_rva": "0xcf7400"
+  },
+  {
+    "opcode": 234,
+    "size": 6,
+    "call_rva": "0xcf747d",
+    "start_rva": "0xcf7460"
+  },
+  {
+    "opcode": 273,
+    "size": 2,
+    "call_rva": "0xcf74a9",
+    "start_rva": "0xcf7490"
+  },
+  {
+    "opcode": 274,
+    "size": 2,
+    "call_rva": "0xcf74d9",
+    "start_rva": "0xcf74c0"
+  },
+  {
+    "opcode": 20,
+    "size": 22,
+    "call_rva": "0xcf7562",
+    "start_rva": "0xcf7520"
+  },
+  {
+    "opcode": 114,
+    "size": 14,
+    "call_rva": "0xcf8645",
+    "start_rva": "0xcf8620"
+  },
+  {
+    "opcode": 116,
+    "size": 6,
+    "call_rva": "0xcf866b",
+    "start_rva": "0xcf8620"
+  },
+  {
+    "opcode": 115,
+    "size": 10,
+    "call_rva": "0xcf86a0",
+    "start_rva": "0xcf8680"
+  },
+  {
+    "opcode": 121,
+    "size": 10,
+    "call_rva": "0xcf86d3",
+    "start_rva": "0xcf86b0"
+  },
+  {
+    "opcode": 123,
+    "size": 10,
+    "call_rva": "0xcf8700",
+    "start_rva": "0xcf86e0"
+  },
+  {
+    "opcode": 124,
+    "size": 2,
+    "call_rva": "0xcf8727",
+    "start_rva": "0xcf8710"
+  },
+  {
+    "opcode": 238,
+    "size": 10,
+    "call_rva": "0xcf8762",
+    "start_rva": "0xcf8740"
+  },
+  {
+    "opcode": 129,
+    "size": 6,
+    "call_rva": "0xcf878b",
+    "start_rva": "0xcf8770"
+  },
+  {
+    "opcode": 130,
+    "size": 18,
+    "call_rva": "0xcf87cf",
+    "start_rva": "0xcf87a0"
+  },
+  {
+    "opcode": 292,
+    "size": 3,
+    "call_rva": "0xcf87fd",
+    "start_rva": "0xcf87e0"
+  },
+  {
+    "opcode": 254,
+    "size": 3,
+    "call_rva": "0xcf882d",
+    "start_rva": "0xcf8810"
+  },
+  {
+    "opcode": 255,
+    "size": 7,
+    "call_rva": "0xcf8862",
+    "start_rva": "0xcf8840"
+  },
+  {
+    "opcode": 256,
+    "size": 3,
+    "call_rva": "0xcf888d",
+    "start_rva": "0xcf8870"
+  },
+  {
+    "opcode": 605,
+    "size": 10,
+    "call_rva": "0xcf8efe",
+    "start_rva": "0xcf8ed0"
+  },
+  {
+    "opcode": 633,
+    "size": 6,
+    "call_rva": "0xcf8f38",
+    "start_rva": "0xcf8f10"
+  },
+  {
+    "opcode": 637,
+    "size": 10,
+    "call_rva": "0xcf8f7e",
+    "start_rva": "0xcf8f50"
+  },
+  {
+    "opcode": 678,
+    "size": 6,
+    "call_rva": "0xcf8fb8",
+    "start_rva": "0xcf8f90"
+  },
+  {
+    "opcode": 688,
+    "size": 2,
+    "call_rva": "0xcf8fe9",
+    "start_rva": "0xcf8fd0"
+  },
+  {
+    "opcode": 530,
+    "size": 2,
+    "call_rva": "0xcf9f99",
+    "start_rva": "0xcf9f80"
+  },
+  {
+    "opcode": 135,
+    "size": 3,
+    "call_rva": "0xcf9fcd",
+    "start_rva": "0xcf9fb0"
+  },
+  {
+    "opcode": 25,
+    "size": 2,
+    "call_rva": "0xcf9ff7",
+    "start_rva": "0xcf9fe0"
+  },
+  {
+    "opcode": 204,
+    "size": 6,
+    "call_rva": "0xcfa02d",
+    "start_rva": "0xcfa010"
+  },
+  {
+    "opcode": 207,
+    "size": 10,
+    "call_rva": "0xcfa062",
+    "start_rva": "0xcfa040"
+  },
+  {
+    "opcode": 208,
+    "size": 10,
+    "call_rva": "0xcfa092",
+    "start_rva": "0xcfa070"
+  },
+  {
+    "opcode": 206,
+    "size": 2,
+    "call_rva": "0xcfa0b9",
+    "start_rva": "0xcfa0a0"
+  },
+  {
+    "opcode": 205,
+    "size": 2,
+    "call_rva": "0xcfa0e9",
+    "start_rva": "0xcfa0d0"
+  },
+  {
+    "opcode": 209,
+    "size": 2,
+    "call_rva": "0xcfa119",
+    "start_rva": "0xcfa100"
+  },
+  {
+    "opcode": 665,
+    "size": 2,
+    "call_rva": "0xcfa149",
+    "start_rva": "0xcfa130"
+  },
+  {
+    "opcode": 349,
+    "size": 6,
+    "call_rva": "0xcfa17d",
+    "start_rva": "0xcfa160"
+  },
+  {
+    "opcode": 348,
+    "size": 47,
+    "call_rva": "0xcfbabc",
+    "start_rva": "0xcfba30"
+  },
+  {
+    "opcode": 51,
+    "size": 2,
+    "call_rva": "0xcfda37",
+    "start_rva": "0xcfda20"
+  },
+  {
+    "opcode": 52,
+    "size": 3,
+    "call_rva": "0xcfda70",
+    "start_rva": "0xcfda50"
+  },
+  {
+    "opcode": 65,
+    "size": 6,
+    "call_rva": "0xcfdabb",
+    "start_rva": "0xcfdaa0"
+  },
+  {
+    "opcode": 194,
+    "size": 2,
+    "call_rva": "0xcfdae9",
+    "start_rva": "0xcfdad0"
+  },
+  {
+    "opcode": 195,
+    "size": 2,
+    "call_rva": "0xcfdb19",
+    "start_rva": "0xcfdb00"
+  },
+  {
+    "opcode": 196,
+    "size": 6,
+    "call_rva": "0xcfdb4d",
+    "start_rva": "0xcfdb30"
+  },
+  {
+    "opcode": 67,
+    "size": 2,
+    "call_rva": "0xcfdb77",
+    "start_rva": "0xcfdb60"
+  },
+  {
+    "opcode": 70,
+    "size": 5,
+    "call_rva": "0xcfe4af",
+    "start_rva": "0xcfe480"
+  },
+  {
+    "opcode": 68,
+    "size": 10,
+    "call_rva": "0xcfe4e0",
+    "start_rva": "0xcfe4c0"
+  },
+  {
+    "opcode": 69,
+    "size": 7,
+    "call_rva": "0xcfe538",
+    "start_rva": "0xcfe4f0"
+  },
+  {
+    "opcode": 96,
+    "size": 4,
+    "call_rva": "0xcfe576",
+    "start_rva": "0xcfe550"
+  },
+  {
+    "opcode": 97,
+    "size": 12,
+    "call_rva": "0xcfe5ba",
+    "start_rva": "0xcfe550"
+  },
+  {
+    "opcode": 100,
+    "size": 6,
+    "call_rva": "0xcfe60e",
+    "start_rva": "0xcfe5d0"
+  },
+  {
+    "opcode": 298,
+    "size": 3,
+    "call_rva": "0xcfe648",
+    "start_rva": "0xcfe620"
+  },
+  {
+    "opcode": 104,
+    "size": 2,
+    "call_rva": "0xcfe7f7",
+    "start_rva": "0xcfe7e0"
+  },
+  {
+    "opcode": 105,
+    "size": 2,
+    "call_rva": "0xcfe827",
+    "start_rva": "0xcfe810"
+  },
+  {
+    "opcode": 106,
+    "size": 2,
+    "call_rva": "0xcfe857",
+    "start_rva": "0xcfe840"
+  },
+  {
+    "opcode": 107,
+    "size": 2,
+    "call_rva": "0xcfe887",
+    "start_rva": "0xcfe870"
+  },
+  {
+    "opcode": 108,
+    "size": 11,
+    "call_rva": "0xcfe8d9",
+    "start_rva": "0xcfe8a0"
+  },
+  {
+    "opcode": 109,
+    "size": 3,
+    "call_rva": "0xcfe90b",
+    "start_rva": "0xcfe8f0"
+  },
+  {
+    "opcode": 110,
+    "size": 35,
+    "call_rva": "0xcfe95e",
+    "start_rva": "0xcfe920"
+  },
+  {
+    "opcode": 112,
+    "size": 6,
+    "call_rva": "0xcfe99b",
+    "start_rva": "0xcfe980"
+  },
+  {
+    "opcode": 113,
+    "size": 17,
+    "call_rva": "0xcfe9e2",
+    "start_rva": "0xcfe9b0"
+  },
+  {
+    "opcode": 111,
+    "size": 3,
+    "call_rva": "0xcfea0b",
+    "start_rva": "0xcfe9f0"
+  },
+  {
+    "opcode": 669,
+    "size": 2,
+    "call_rva": "0xcff3d9",
+    "start_rva": "0xcff3c0"
+  },
+  {
+    "opcode": 675,
+    "size": 6,
+    "call_rva": "0xcff40d",
+    "start_rva": "0xcff3f0"
+  },
+  {
+    "opcode": 676,
+    "size": 7,
+    "call_rva": "0xcff442",
+    "start_rva": "0xcff420"
+  },
+  {
+    "opcode": 670,
+    "size": 6,
+    "call_rva": "0xcff46d",
+    "start_rva": "0xcff450"
+  },
+  {
+    "opcode": 671,
+    "size": 2,
+    "call_rva": "0xcff499",
+    "start_rva": "0xcff480"
+  },
+  {
+    "opcode": 672,
+    "size": 2,
+    "call_rva": "0xcff4c9",
+    "start_rva": "0xcff4b0"
+  },
+  {
+    "opcode": 673,
+    "size": 6,
+    "call_rva": "0xcff4fd",
+    "start_rva": "0xcff4e0"
+  },
+  {
+    "opcode": 674,
+    "size": 10,
+    "call_rva": "0xcff52e",
+    "start_rva": "0xcff510"
+  },
+  {
+    "opcode": 333,
+    "size": 2,
+    "call_rva": "0xcff559",
+    "start_rva": "0xcff540"
+  },
+  {
+    "opcode": 332,
+    "size": 4,
+    "call_rva": "0xcff58e",
+    "start_rva": "0xcff570"
+  },
+  {
+    "opcode": 669,
+    "size": 2,
+    "call_rva": "0xcff61e",
+    "start_rva": "0xcff5a0"
+  },
+  {
+    "opcode": 326,
+    "size": 2,
+    "call_rva": "0xcff65e",
+    "start_rva": "0xcff640"
+  },
+  {
+    "opcode": 329,
+    "size": 14,
+    "call_rva": "0xcff75b",
+    "start_rva": "0xcff700"
+  },
+  {
+    "opcode": 330,
+    "size": 14,
+    "call_rva": "0xcff7db",
+    "start_rva": "0xcff780"
+  },
+  {
+    "opcode": 327,
+    "size": 27,
+    "call_rva": "0xcff86b",
+    "start_rva": "0xcff800"
+  },
+  {
+    "opcode": 680,
+    "size": 27,
+    "call_rva": "0xcff91b",
+    "start_rva": "0xcff8b0"
+  },
+  {
+    "opcode": 331,
+    "size": 14,
+    "call_rva": "0xcffc20",
+    "start_rva": "0xcff9f0"
+  },
+  {
+    "opcode": 259,
+    "size": 10,
+    "call_rva": "0xd00772",
+    "start_rva": "0xd00750"
+  },
+  {
+    "opcode": 260,
+    "size": 6,
+    "call_rva": "0xd0079d",
+    "start_rva": "0xd00780"
+  },
+  {
+    "opcode": 261,
+    "size": 10,
+    "call_rva": "0xd007d2",
+    "start_rva": "0xd007b0"
+  },
+  {
+    "opcode": 141,
+    "size": 2,
+    "call_rva": "0xd008e9",
+    "start_rva": "0xd008d0"
+  },
+  {
+    "opcode": 516,
+    "size": 6,
+    "call_rva": "0xd0091d",
+    "start_rva": "0xd00900"
+  },
+  {
+    "opcode": 521,
+    "size": 7,
+    "call_rva": "0xd00952",
+    "start_rva": "0xd00930"
+  },
+  {
+    "opcode": 240,
+    "size": 8,
+    "call_rva": "0xd0098a",
+    "start_rva": "0xd00960"
+  },
+  {
+    "opcode": 520,
+    "size": 6,
+    "call_rva": "0xd009bd",
+    "start_rva": "0xd009a0"
+  },
+  {
+    "opcode": 517,
+    "size": 6,
+    "call_rva": "0xd00a42",
+    "start_rva": "0xd009d0"
+  },
+  {
+    "opcode": 519,
+    "size": 44,
+    "call_rva": "0xd01375",
+    "start_rva": "0xd012f0"
+  },
+  {
+    "opcode": 142,
+    "size": 10,
+    "call_rva": "0xd03613",
+    "start_rva": "0xd03070"
+  },
+  {
+    "opcode": 143,
+    "size": 6,
+    "call_rva": "0xd0363e",
+    "start_rva": "0xd03620"
+  },
+  {
+    "opcode": 148,
+    "size": 6,
+    "call_rva": "0xd039ed",
+    "start_rva": "0xd039d0"
+  },
+  {
+    "opcode": 149,
+    "size": 6,
+    "call_rva": "0xd03a1d",
+    "start_rva": "0xd03a00"
+  },
+  {
+    "opcode": 151,
+    "size": 6,
+    "call_rva": "0xd03a60",
+    "start_rva": "0xd03a30"
+  },
+  {
+    "opcode": 150,
+    "size": 6,
+    "call_rva": "0xd03a8d",
+    "start_rva": "0xd03a70"
+  },
+  {
+    "opcode": 152,
+    "size": 2,
+    "call_rva": "0xd03ab9",
+    "start_rva": "0xd03aa0"
+  },
+  {
+    "opcode": 154,
+    "size": 2,
+    "call_rva": "0xd03ae9",
+    "start_rva": "0xd03ad0"
+  },
+  {
+    "opcode": 153,
+    "size": 2,
+    "call_rva": "0xd03b19",
+    "start_rva": "0xd03b00"
+  },
+  {
+    "opcode": 155,
+    "size": 2,
+    "call_rva": "0xd03b49",
+    "start_rva": "0xd03b30"
+  },
+  {
+    "opcode": 156,
+    "size": 6,
+    "call_rva": "0xd03b7d",
+    "start_rva": "0xd03b60"
+  },
+  {
+    "opcode": 293,
+    "size": 2,
+    "call_rva": "0xd04479",
+    "start_rva": "0xd04460"
+  },
+  {
+    "opcode": 294,
+    "size": 10,
+    "call_rva": "0xd044b2",
+    "start_rva": "0xd04490"
+  },
+  {
+    "opcode": 295,
+    "size": 6,
+    "call_rva": "0xd044dd",
+    "start_rva": "0xd044c0"
+  },
+  {
+    "opcode": 296,
+    "size": 2,
+    "call_rva": "0xd04509",
+    "start_rva": "0xd044f0"
+  },
+  {
+    "opcode": 297,
+    "size": 6,
+    "call_rva": "0xd04544",
+    "start_rva": "0xd04520"
+  },
+  {
+    "opcode": 296,
+    "size": 2,
+    "call_rva": "0xd04c21",
+    "start_rva": "0xd04ba6"
+  },
+  {
+    "opcode": 60,
+    "size": 4,
+    "call_rva": "0xd04c60",
+    "start_rva": "0xd04c40"
+  },
+  {
+    "opcode": 61,
+    "size": 2,
+    "call_rva": "0xd04c87",
+    "start_rva": "0xd04c70"
+  }
+]

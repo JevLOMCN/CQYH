@@ -1270,7 +1270,6 @@ void FShaderCompilingThreadManager::FinishCompiling(TArray<TRefCountPtr<FShaderC
 					// Index 0 is the main thread, it does not need a runnable thread
 					if (ThreadIndex > 0)
 					{
-						warnf( NAME_Error, TEXT("*********************************************************************************************"));
 						ThreadRunnable->Thread = GThreadFactory->CreateThread(ThreadRunnable, *ThreadName, 0, 0, 0, TPri_Normal);
 					}
 				}

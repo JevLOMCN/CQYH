@@ -1,0 +1,266 @@
+{
+  "success": true,
+  "rune": 3,
+  "owned_roles_only": true,
+  "gui_verified": false,
+  "invincible": false,
+  "owner": 1284,
+  "ally": 1285,
+  "normal_book_learning": {
+    "book": 33020,
+    "skill": 3027,
+    "before": 1,
+    "after": 0,
+    "acknowledged_level": 0
+  },
+  "rank": {
+    "rune": 3,
+    "level": 0
+  },
+  "geometry": {
+    "owner": [
+      32592,
+      3536
+    ],
+    "ally": [
+      32592,
+      3568
+    ],
+    "center": [
+      32592,
+      3536
+    ],
+    "enemies": {
+      "268511160": [
+        32592,
+        3600
+      ],
+      "268511161": [
+        32528,
+        3536
+      ]
+    }
+  },
+  "baseline_incoming": [
+    {
+      "caster": 268511160,
+      "spell": 3664,
+      "target": 1285,
+      "delta": -17
+    },
+    {
+      "caster": 268511161,
+      "spell": 3664,
+      "target": 1284,
+      "delta": -11
+    },
+    {
+      "caster": 268511160,
+      "spell": 3664,
+      "target": 1285,
+      "delta": -10
+    },
+    {
+      "caster": 268511161,
+      "spell": 3664,
+      "target": 1284,
+      "delta": -20
+    }
+  ],
+  "damage_hits": [
+    {
+      "caster": 1284,
+      "spell": 3027,
+      "target": 268511161,
+      "delta": -62
+    },
+    {
+      "caster": 1284,
+      "spell": 3027,
+      "target": 268511160,
+      "delta": -62
+    }
+  ],
+  "self_states": [
+    {
+      "aura": 30270,
+      "instance": 2,
+      "caster": 1284,
+      "duration": 3062
+    }
+  ],
+  "ally_states": [
+    {
+      "aura": 30270,
+      "instance": 2,
+      "caster": 1284,
+      "duration": 3062
+    }
+  ],
+  "resources": {
+    "mp_before": 1003,
+    "mp_updates": [
+      953
+    ],
+    "runes_before": 600,
+    "runes_after": 599
+  },
+  "holy_state": [
+    {
+      "aura": 30274,
+      "instance": 3,
+      "caster": 1284,
+      "duration": 10062
+    }
+  ],
+  "holy_before": 0,
+  "holy_after": 0,
+  "holy_fire_hits": [
+    {
+      "caster": 1284,
+      "spell": 30280,
+      "target": 268511160,
+      "delta": -35
+    },
+    {
+      "caster": 1284,
+      "spell": 30280,
+      "target": 268511160,
+      "delta": -49
+    },
+    {
+      "caster": 1284,
+      "spell": 30280,
+      "target": 268511160,
+      "delta": -49
+    }
+  ],
+  "cooldown_errors": [
+    "Game returned error 1306"
+  ],
+  "protected_incoming": [
+    {
+      "caster": 268511160,
+      "spell": 3664,
+      "target": 1285,
+      "delta": 0
+    },
+    {
+      "caster": 268511161,
+      "spell": 3664,
+      "target": 1284,
+      "delta": 0
+    },
+    {
+      "caster": 268511160,
+      "spell": 3695,
+      "target": 1285,
+      "delta": 0
+    }
+  ],
+  "holy_trace": [
+    {
+      "role": 1284,
+      "target": 268511161,
+      "spell": 3027,
+      "maximum": 7,
+      "roll": 0,
+      "added": 0,
+      "before": 62,
+      "after": 62
+    },
+    {
+      "role": 1284,
+      "target": 268511160,
+      "spell": 3027,
+      "maximum": 7,
+      "roll": 2,
+      "added": 0,
+      "before": 62,
+      "after": 62
+    },
+    {
+      "role": 1284,
+      "target": 268511160,
+      "spell": 30280,
+      "maximum": 7,
+      "roll": 4,
+      "added": 4,
+      "before": 31,
+      "after": 35
+    },
+    {
+      "role": 1284,
+      "target": 268511160,
+      "spell": 30280,
+      "maximum": 7,
+      "roll": 6,
+      "added": 6,
+      "before": 43,
+      "after": 49
+    },
+    {
+      "role": 1284,
+      "target": 268511160,
+      "spell": 30280,
+      "maximum": 7,
+      "roll": 7,
+      "added": 7,
+      "before": 42,
+      "after": 49
+    }
+  ],
+  "holy_trace_after_expiry": [
+    {
+      "role": 1284,
+      "target": 268511161,
+      "spell": 3027,
+      "maximum": 7,
+      "roll": 0,
+      "added": 0,
+      "before": 62,
+      "after": 62
+    },
+    {
+      "role": 1284,
+      "target": 268511160,
+      "spell": 3027,
+      "maximum": 7,
+      "roll": 2,
+      "added": 0,
+      "before": 62,
+      "after": 62
+    },
+    {
+      "role": 1284,
+      "target": 268511160,
+      "spell": 30280,
+      "maximum": 7,
+      "roll": 4,
+      "added": 4,
+      "before": 31,
+      "after": 35
+    },
+    {
+      "role": 1284,
+      "target": 268511160,
+      "spell": 30280,
+      "maximum": 7,
+      "roll": 6,
+      "added": 6,
+      "before": 43,
+      "after": 49
+    },
+    {
+      "role": 1284,
+      "target": 268511160,
+      "spell": 30280,
+      "maximum": 7,
+      "roll": 7,
+      "added": 7,
+      "before": 42,
+      "after": 49
+    }
+  ],
+  "errors": []
+}

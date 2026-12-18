@@ -1,0 +1,1838 @@
+[
+  {
+    "level": "0",
+    "sub_level": "0",
+    "exp_required": "0",
+    "exp_param": "0",
+    "consumption_item_id": "0",
+    "consumption_item_count": "0",
+    "upgrade_item": "0"
+  },
+  {
+    "level": "30",
+    "sub_level": "1",
+    "exp_required": "20 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140001",
+    "consumption_item_count": "2",
+    "upgrade_item": ""
+  },
+  {
+    "level": "30",
+    "sub_level": "2",
+    "exp_required": "20 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140001",
+    "consumption_item_count": "3",
+    "upgrade_item": ""
+  },
+  {
+    "level": "30",
+    "sub_level": "3",
+    "exp_required": "20 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140001",
+    "consumption_item_count": "4",
+    "upgrade_item": ""
+  },
+  {
+    "level": "30",
+    "sub_level": "4",
+    "exp_required": "20 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140001",
+    "consumption_item_count": "5",
+    "upgrade_item": ""
+  },
+  {
+    "level": "30",
+    "sub_level": "5",
+    "exp_required": "20 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140001",
+    "consumption_item_count": "6",
+    "upgrade_item": ""
+  },
+  {
+    "level": "30",
+    "sub_level": "6",
+    "exp_required": "20 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140001",
+    "consumption_item_count": "7",
+    "upgrade_item": ""
+  },
+  {
+    "level": "30",
+    "sub_level": "7",
+    "exp_required": "20 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140001",
+    "consumption_item_count": "8",
+    "upgrade_item": ""
+  },
+  {
+    "level": "30",
+    "sub_level": "8",
+    "exp_required": "20 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140001",
+    "consumption_item_count": "9",
+    "upgrade_item": ""
+  },
+  {
+    "level": "30",
+    "sub_level": "9",
+    "exp_required": "20 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140001",
+    "consumption_item_count": "10",
+    "upgrade_item": "140005:5"
+  },
+  {
+    "level": "30",
+    "sub_level": "10",
+    "exp_required": "60 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140002",
+    "consumption_item_count": "1",
+    "upgrade_item": ""
+  },
+  {
+    "level": "30",
+    "sub_level": "11",
+    "exp_required": "60 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140002",
+    "consumption_item_count": "1",
+    "upgrade_item": ""
+  },
+  {
+    "level": "30",
+    "sub_level": "12",
+    "exp_required": "60 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140002",
+    "consumption_item_count": "2",
+    "upgrade_item": ""
+  },
+  {
+    "level": "30",
+    "sub_level": "13",
+    "exp_required": "60 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140002",
+    "consumption_item_count": "2",
+    "upgrade_item": ""
+  },
+  {
+    "level": "30",
+    "sub_level": "14",
+    "exp_required": "60 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140002",
+    "consumption_item_count": "3",
+    "upgrade_item": ""
+  },
+  {
+    "level": "30",
+    "sub_level": "15",
+    "exp_required": "60 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140002",
+    "consumption_item_count": "3",
+    "upgrade_item": ""
+  },
+  {
+    "level": "30",
+    "sub_level": "16",
+    "exp_required": "60 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140002",
+    "consumption_item_count": "4",
+    "upgrade_item": ""
+  },
+  {
+    "level": "30",
+    "sub_level": "17",
+    "exp_required": "60 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140002",
+    "consumption_item_count": "4",
+    "upgrade_item": ""
+  },
+  {
+    "level": "30",
+    "sub_level": "18",
+    "exp_required": "60 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140002",
+    "consumption_item_count": "5",
+    "upgrade_item": ""
+  },
+  {
+    "level": "30",
+    "sub_level": "19",
+    "exp_required": "60 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140002",
+    "consumption_item_count": "5",
+    "upgrade_item": "140005:15"
+  },
+  {
+    "level": "30",
+    "sub_level": "20",
+    "exp_required": "120 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140003",
+    "consumption_item_count": "1",
+    "upgrade_item": ""
+  },
+  {
+    "level": "30",
+    "sub_level": "21",
+    "exp_required": "120 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140003",
+    "consumption_item_count": "1",
+    "upgrade_item": ""
+  },
+  {
+    "level": "30",
+    "sub_level": "22",
+    "exp_required": "120 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140003",
+    "consumption_item_count": "1",
+    "upgrade_item": ""
+  },
+  {
+    "level": "30",
+    "sub_level": "23",
+    "exp_required": "120 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140003",
+    "consumption_item_count": "1",
+    "upgrade_item": ""
+  },
+  {
+    "level": "30",
+    "sub_level": "24",
+    "exp_required": "120 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140003",
+    "consumption_item_count": "1",
+    "upgrade_item": ""
+  },
+  {
+    "level": "30",
+    "sub_level": "25",
+    "exp_required": "120 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140003",
+    "consumption_item_count": "2",
+    "upgrade_item": ""
+  },
+  {
+    "level": "30",
+    "sub_level": "26",
+    "exp_required": "120 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140003",
+    "consumption_item_count": "2",
+    "upgrade_item": ""
+  },
+  {
+    "level": "30",
+    "sub_level": "27",
+    "exp_required": "120 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140003",
+    "consumption_item_count": "2",
+    "upgrade_item": ""
+  },
+  {
+    "level": "30",
+    "sub_level": "28",
+    "exp_required": "120 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140003",
+    "consumption_item_count": "2",
+    "upgrade_item": ""
+  },
+  {
+    "level": "30",
+    "sub_level": "29",
+    "exp_required": "120 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140003",
+    "consumption_item_count": "2",
+    "upgrade_item": "140005:30"
+  },
+  {
+    "level": "35",
+    "sub_level": "1",
+    "exp_required": "30 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140001",
+    "consumption_item_count": "3",
+    "upgrade_item": ""
+  },
+  {
+    "level": "35",
+    "sub_level": "2",
+    "exp_required": "30 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140001",
+    "consumption_item_count": "6",
+    "upgrade_item": ""
+  },
+  {
+    "level": "35",
+    "sub_level": "3",
+    "exp_required": "30 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140001",
+    "consumption_item_count": "8",
+    "upgrade_item": ""
+  },
+  {
+    "level": "35",
+    "sub_level": "4",
+    "exp_required": "30 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140001",
+    "consumption_item_count": "10",
+    "upgrade_item": ""
+  },
+  {
+    "level": "35",
+    "sub_level": "5",
+    "exp_required": "30 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140001",
+    "consumption_item_count": "12",
+    "upgrade_item": ""
+  },
+  {
+    "level": "35",
+    "sub_level": "6",
+    "exp_required": "30 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140001",
+    "consumption_item_count": "14",
+    "upgrade_item": ""
+  },
+  {
+    "level": "35",
+    "sub_level": "7",
+    "exp_required": "30 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140001",
+    "consumption_item_count": "16",
+    "upgrade_item": ""
+  },
+  {
+    "level": "35",
+    "sub_level": "8",
+    "exp_required": "30 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140001",
+    "consumption_item_count": "18",
+    "upgrade_item": ""
+  },
+  {
+    "level": "35",
+    "sub_level": "9",
+    "exp_required": "30 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140001",
+    "consumption_item_count": "20",
+    "upgrade_item": "140005:10"
+  },
+  {
+    "level": "35",
+    "sub_level": "10",
+    "exp_required": "90 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140002",
+    "consumption_item_count": "1",
+    "upgrade_item": ""
+  },
+  {
+    "level": "35",
+    "sub_level": "11",
+    "exp_required": "90 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140002",
+    "consumption_item_count": "2",
+    "upgrade_item": ""
+  },
+  {
+    "level": "35",
+    "sub_level": "12",
+    "exp_required": "90 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140002",
+    "consumption_item_count": "3",
+    "upgrade_item": ""
+  },
+  {
+    "level": "35",
+    "sub_level": "13",
+    "exp_required": "90 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140002",
+    "consumption_item_count": "4",
+    "upgrade_item": ""
+  },
+  {
+    "level": "35",
+    "sub_level": "14",
+    "exp_required": "90 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140002",
+    "consumption_item_count": "5",
+    "upgrade_item": ""
+  },
+  {
+    "level": "35",
+    "sub_level": "15",
+    "exp_required": "90 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140002",
+    "consumption_item_count": "6",
+    "upgrade_item": ""
+  },
+  {
+    "level": "35",
+    "sub_level": "16",
+    "exp_required": "90 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140002",
+    "consumption_item_count": "7",
+    "upgrade_item": ""
+  },
+  {
+    "level": "35",
+    "sub_level": "17",
+    "exp_required": "90 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140002",
+    "consumption_item_count": "8",
+    "upgrade_item": ""
+  },
+  {
+    "level": "35",
+    "sub_level": "18",
+    "exp_required": "90 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140002",
+    "consumption_item_count": "9",
+    "upgrade_item": ""
+  },
+  {
+    "level": "35",
+    "sub_level": "19",
+    "exp_required": "90 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140002",
+    "consumption_item_count": "10",
+    "upgrade_item": "140005:30"
+  },
+  {
+    "level": "35",
+    "sub_level": "20",
+    "exp_required": "180 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140003",
+    "consumption_item_count": "1",
+    "upgrade_item": ""
+  },
+  {
+    "level": "35",
+    "sub_level": "21",
+    "exp_required": "180 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140003",
+    "consumption_item_count": "2",
+    "upgrade_item": ""
+  },
+  {
+    "level": "35",
+    "sub_level": "22",
+    "exp_required": "180 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140003",
+    "consumption_item_count": "3",
+    "upgrade_item": ""
+  },
+  {
+    "level": "35",
+    "sub_level": "23",
+    "exp_required": "180 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140003",
+    "consumption_item_count": "4",
+    "upgrade_item": ""
+  },
+  {
+    "level": "35",
+    "sub_level": "24",
+    "exp_required": "180 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140003",
+    "consumption_item_count": "5",
+    "upgrade_item": ""
+  },
+  {
+    "level": "35",
+    "sub_level": "25",
+    "exp_required": "180 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140003",
+    "consumption_item_count": "6",
+    "upgrade_item": ""
+  },
+  {
+    "level": "35",
+    "sub_level": "26",
+    "exp_required": "180 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140003",
+    "consumption_item_count": "7",
+    "upgrade_item": ""
+  },
+  {
+    "level": "35",
+    "sub_level": "27",
+    "exp_required": "180 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140003",
+    "consumption_item_count": "8",
+    "upgrade_item": ""
+  },
+  {
+    "level": "35",
+    "sub_level": "28",
+    "exp_required": "180 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140003",
+    "consumption_item_count": "9",
+    "upgrade_item": ""
+  },
+  {
+    "level": "35",
+    "sub_level": "29",
+    "exp_required": "180 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140003",
+    "consumption_item_count": "10",
+    "upgrade_item": "140005:60"
+  },
+  {
+    "level": "40",
+    "sub_level": "1",
+    "exp_required": "30 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140001",
+    "consumption_item_count": "3",
+    "upgrade_item": ""
+  },
+  {
+    "level": "40",
+    "sub_level": "2",
+    "exp_required": "30 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140001",
+    "consumption_item_count": "6",
+    "upgrade_item": ""
+  },
+  {
+    "level": "40",
+    "sub_level": "3",
+    "exp_required": "30 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140001",
+    "consumption_item_count": "8",
+    "upgrade_item": ""
+  },
+  {
+    "level": "40",
+    "sub_level": "4",
+    "exp_required": "30 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140001",
+    "consumption_item_count": "10",
+    "upgrade_item": ""
+  },
+  {
+    "level": "40",
+    "sub_level": "5",
+    "exp_required": "30 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140001",
+    "consumption_item_count": "12",
+    "upgrade_item": ""
+  },
+  {
+    "level": "40",
+    "sub_level": "6",
+    "exp_required": "30 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140001",
+    "consumption_item_count": "14",
+    "upgrade_item": ""
+  },
+  {
+    "level": "40",
+    "sub_level": "7",
+    "exp_required": "30 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140001",
+    "consumption_item_count": "16",
+    "upgrade_item": ""
+  },
+  {
+    "level": "40",
+    "sub_level": "8",
+    "exp_required": "30 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140001",
+    "consumption_item_count": "18",
+    "upgrade_item": ""
+  },
+  {
+    "level": "40",
+    "sub_level": "9",
+    "exp_required": "30 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140001",
+    "consumption_item_count": "20",
+    "upgrade_item": "140005:20"
+  },
+  {
+    "level": "40",
+    "sub_level": "10",
+    "exp_required": "90 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140002",
+    "consumption_item_count": "1",
+    "upgrade_item": ""
+  },
+  {
+    "level": "40",
+    "sub_level": "11",
+    "exp_required": "90 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140002",
+    "consumption_item_count": "2",
+    "upgrade_item": ""
+  },
+  {
+    "level": "40",
+    "sub_level": "12",
+    "exp_required": "90 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140002",
+    "consumption_item_count": "3",
+    "upgrade_item": ""
+  },
+  {
+    "level": "40",
+    "sub_level": "13",
+    "exp_required": "90 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140002",
+    "consumption_item_count": "4",
+    "upgrade_item": ""
+  },
+  {
+    "level": "40",
+    "sub_level": "14",
+    "exp_required": "90 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140002",
+    "consumption_item_count": "5",
+    "upgrade_item": ""
+  },
+  {
+    "level": "40",
+    "sub_level": "15",
+    "exp_required": "90 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140002",
+    "consumption_item_count": "6",
+    "upgrade_item": ""
+  },
+  {
+    "level": "40",
+    "sub_level": "16",
+    "exp_required": "90 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140002",
+    "consumption_item_count": "7",
+    "upgrade_item": ""
+  },
+  {
+    "level": "40",
+    "sub_level": "17",
+    "exp_required": "90 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140002",
+    "consumption_item_count": "8",
+    "upgrade_item": ""
+  },
+  {
+    "level": "40",
+    "sub_level": "18",
+    "exp_required": "90 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140002",
+    "consumption_item_count": "9",
+    "upgrade_item": ""
+  },
+  {
+    "level": "40",
+    "sub_level": "19",
+    "exp_required": "90 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140002",
+    "consumption_item_count": "10",
+    "upgrade_item": "140005:60"
+  },
+  {
+    "level": "40",
+    "sub_level": "20",
+    "exp_required": "180 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140003",
+    "consumption_item_count": "1",
+    "upgrade_item": ""
+  },
+  {
+    "level": "40",
+    "sub_level": "21",
+    "exp_required": "180 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140003",
+    "consumption_item_count": "2",
+    "upgrade_item": ""
+  },
+  {
+    "level": "40",
+    "sub_level": "22",
+    "exp_required": "180 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140003",
+    "consumption_item_count": "3",
+    "upgrade_item": ""
+  },
+  {
+    "level": "40",
+    "sub_level": "23",
+    "exp_required": "180 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140003",
+    "consumption_item_count": "4",
+    "upgrade_item": ""
+  },
+  {
+    "level": "40",
+    "sub_level": "24",
+    "exp_required": "180 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140003",
+    "consumption_item_count": "5",
+    "upgrade_item": ""
+  },
+  {
+    "level": "40",
+    "sub_level": "25",
+    "exp_required": "180 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140003",
+    "consumption_item_count": "6",
+    "upgrade_item": ""
+  },
+  {
+    "level": "40",
+    "sub_level": "26",
+    "exp_required": "180 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140003",
+    "consumption_item_count": "7",
+    "upgrade_item": ""
+  },
+  {
+    "level": "40",
+    "sub_level": "27",
+    "exp_required": "180 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140003",
+    "consumption_item_count": "8",
+    "upgrade_item": ""
+  },
+  {
+    "level": "40",
+    "sub_level": "28",
+    "exp_required": "180 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140003",
+    "consumption_item_count": "9",
+    "upgrade_item": ""
+  },
+  {
+    "level": "40",
+    "sub_level": "29",
+    "exp_required": "180 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140003",
+    "consumption_item_count": "10",
+    "upgrade_item": "140005:120"
+  },
+  {
+    "level": "45",
+    "sub_level": "1",
+    "exp_required": "40 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140002",
+    "consumption_item_count": "4",
+    "upgrade_item": ""
+  },
+  {
+    "level": "45",
+    "sub_level": "2",
+    "exp_required": "40 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140002",
+    "consumption_item_count": "5",
+    "upgrade_item": ""
+  },
+  {
+    "level": "45",
+    "sub_level": "3",
+    "exp_required": "40 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140002",
+    "consumption_item_count": "6",
+    "upgrade_item": ""
+  },
+  {
+    "level": "45",
+    "sub_level": "4",
+    "exp_required": "40 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140002",
+    "consumption_item_count": "7",
+    "upgrade_item": ""
+  },
+  {
+    "level": "45",
+    "sub_level": "5",
+    "exp_required": "40 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140002",
+    "consumption_item_count": "8",
+    "upgrade_item": ""
+  },
+  {
+    "level": "45",
+    "sub_level": "6",
+    "exp_required": "40 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140002",
+    "consumption_item_count": "9",
+    "upgrade_item": ""
+  },
+  {
+    "level": "45",
+    "sub_level": "7",
+    "exp_required": "40 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140002",
+    "consumption_item_count": "10",
+    "upgrade_item": ""
+  },
+  {
+    "level": "45",
+    "sub_level": "8",
+    "exp_required": "40 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140002",
+    "consumption_item_count": "11",
+    "upgrade_item": ""
+  },
+  {
+    "level": "45",
+    "sub_level": "9",
+    "exp_required": "40 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140002",
+    "consumption_item_count": "12",
+    "upgrade_item": "140005:30"
+  },
+  {
+    "level": "45",
+    "sub_level": "10",
+    "exp_required": "120 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140002",
+    "consumption_item_count": "11",
+    "upgrade_item": ""
+  },
+  {
+    "level": "45",
+    "sub_level": "11",
+    "exp_required": "120 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140002",
+    "consumption_item_count": "12",
+    "upgrade_item": ""
+  },
+  {
+    "level": "45",
+    "sub_level": "12",
+    "exp_required": "120 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140002",
+    "consumption_item_count": "13",
+    "upgrade_item": ""
+  },
+  {
+    "level": "45",
+    "sub_level": "13",
+    "exp_required": "120 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140002",
+    "consumption_item_count": "14",
+    "upgrade_item": ""
+  },
+  {
+    "level": "45",
+    "sub_level": "14",
+    "exp_required": "120 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140002",
+    "consumption_item_count": "15",
+    "upgrade_item": ""
+  },
+  {
+    "level": "45",
+    "sub_level": "15",
+    "exp_required": "120 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140002",
+    "consumption_item_count": "16",
+    "upgrade_item": ""
+  },
+  {
+    "level": "45",
+    "sub_level": "16",
+    "exp_required": "120 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140002",
+    "consumption_item_count": "17",
+    "upgrade_item": ""
+  },
+  {
+    "level": "45",
+    "sub_level": "17",
+    "exp_required": "120 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140002",
+    "consumption_item_count": "18",
+    "upgrade_item": ""
+  },
+  {
+    "level": "45",
+    "sub_level": "18",
+    "exp_required": "120 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140002",
+    "consumption_item_count": "19",
+    "upgrade_item": ""
+  },
+  {
+    "level": "45",
+    "sub_level": "19",
+    "exp_required": "120 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140002",
+    "consumption_item_count": "20",
+    "upgrade_item": "140005:90"
+  },
+  {
+    "level": "45",
+    "sub_level": "20",
+    "exp_required": "240 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140003",
+    "consumption_item_count": "3",
+    "upgrade_item": ""
+  },
+  {
+    "level": "45",
+    "sub_level": "21",
+    "exp_required": "240 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140003",
+    "consumption_item_count": "5",
+    "upgrade_item": ""
+  },
+  {
+    "level": "45",
+    "sub_level": "22",
+    "exp_required": "240 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140003",
+    "consumption_item_count": "7",
+    "upgrade_item": ""
+  },
+  {
+    "level": "45",
+    "sub_level": "23",
+    "exp_required": "240 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140003",
+    "consumption_item_count": "9",
+    "upgrade_item": ""
+  },
+  {
+    "level": "45",
+    "sub_level": "24",
+    "exp_required": "240 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140003",
+    "consumption_item_count": "10",
+    "upgrade_item": ""
+  },
+  {
+    "level": "45",
+    "sub_level": "25",
+    "exp_required": "240 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140003",
+    "consumption_item_count": "11",
+    "upgrade_item": ""
+  },
+  {
+    "level": "45",
+    "sub_level": "26",
+    "exp_required": "240 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140003",
+    "consumption_item_count": "12",
+    "upgrade_item": ""
+  },
+  {
+    "level": "45",
+    "sub_level": "27",
+    "exp_required": "240 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140003",
+    "consumption_item_count": "13",
+    "upgrade_item": ""
+  },
+  {
+    "level": "45",
+    "sub_level": "28",
+    "exp_required": "240 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140003",
+    "consumption_item_count": "14",
+    "upgrade_item": ""
+  },
+  {
+    "level": "45",
+    "sub_level": "29",
+    "exp_required": "240 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140003",
+    "consumption_item_count": "15",
+    "upgrade_item": "140005:180"
+  },
+  {
+    "level": "46",
+    "sub_level": "1",
+    "exp_required": "50 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140002",
+    "consumption_item_count": "6",
+    "upgrade_item": ""
+  },
+  {
+    "level": "46",
+    "sub_level": "2",
+    "exp_required": "50 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140002",
+    "consumption_item_count": "8",
+    "upgrade_item": ""
+  },
+  {
+    "level": "46",
+    "sub_level": "3",
+    "exp_required": "50 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140002",
+    "consumption_item_count": "10",
+    "upgrade_item": ""
+  },
+  {
+    "level": "46",
+    "sub_level": "4",
+    "exp_required": "50 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140002",
+    "consumption_item_count": "12",
+    "upgrade_item": ""
+  },
+  {
+    "level": "46",
+    "sub_level": "5",
+    "exp_required": "50 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140002",
+    "consumption_item_count": "14",
+    "upgrade_item": ""
+  },
+  {
+    "level": "46",
+    "sub_level": "6",
+    "exp_required": "50 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140002",
+    "consumption_item_count": "16",
+    "upgrade_item": ""
+  },
+  {
+    "level": "46",
+    "sub_level": "7",
+    "exp_required": "50 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140002",
+    "consumption_item_count": "18",
+    "upgrade_item": ""
+  },
+  {
+    "level": "46",
+    "sub_level": "8",
+    "exp_required": "50 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140002",
+    "consumption_item_count": "20",
+    "upgrade_item": ""
+  },
+  {
+    "level": "46",
+    "sub_level": "9",
+    "exp_required": "50 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140002",
+    "consumption_item_count": "22",
+    "upgrade_item": "140005:60"
+  },
+  {
+    "level": "46",
+    "sub_level": "10",
+    "exp_required": "150 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140002",
+    "consumption_item_count": "18",
+    "upgrade_item": ""
+  },
+  {
+    "level": "46",
+    "sub_level": "11",
+    "exp_required": "150 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140002",
+    "consumption_item_count": "20",
+    "upgrade_item": ""
+  },
+  {
+    "level": "46",
+    "sub_level": "12",
+    "exp_required": "150 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140002",
+    "consumption_item_count": "22",
+    "upgrade_item": ""
+  },
+  {
+    "level": "46",
+    "sub_level": "13",
+    "exp_required": "150 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140002",
+    "consumption_item_count": "24",
+    "upgrade_item": ""
+  },
+  {
+    "level": "46",
+    "sub_level": "14",
+    "exp_required": "150 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140002",
+    "consumption_item_count": "26",
+    "upgrade_item": ""
+  },
+  {
+    "level": "46",
+    "sub_level": "15",
+    "exp_required": "150 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140002",
+    "consumption_item_count": "28",
+    "upgrade_item": ""
+  },
+  {
+    "level": "46",
+    "sub_level": "16",
+    "exp_required": "150 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140002",
+    "consumption_item_count": "30",
+    "upgrade_item": ""
+  },
+  {
+    "level": "46",
+    "sub_level": "17",
+    "exp_required": "150 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140002",
+    "consumption_item_count": "32",
+    "upgrade_item": ""
+  },
+  {
+    "level": "46",
+    "sub_level": "18",
+    "exp_required": "150 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140002",
+    "consumption_item_count": "34",
+    "upgrade_item": ""
+  },
+  {
+    "level": "46",
+    "sub_level": "19",
+    "exp_required": "150 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140002",
+    "consumption_item_count": "36",
+    "upgrade_item": "140005:150"
+  },
+  {
+    "level": "46",
+    "sub_level": "20",
+    "exp_required": "300 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140003",
+    "consumption_item_count": "5",
+    "upgrade_item": ""
+  },
+  {
+    "level": "46",
+    "sub_level": "21",
+    "exp_required": "300 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140003",
+    "consumption_item_count": "6",
+    "upgrade_item": ""
+  },
+  {
+    "level": "46",
+    "sub_level": "22",
+    "exp_required": "300 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140003",
+    "consumption_item_count": "8",
+    "upgrade_item": ""
+  },
+  {
+    "level": "46",
+    "sub_level": "23",
+    "exp_required": "300 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140003",
+    "consumption_item_count": "10",
+    "upgrade_item": ""
+  },
+  {
+    "level": "46",
+    "sub_level": "24",
+    "exp_required": "300 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140003",
+    "consumption_item_count": "12",
+    "upgrade_item": ""
+  },
+  {
+    "level": "46",
+    "sub_level": "25",
+    "exp_required": "300 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140003",
+    "consumption_item_count": "14",
+    "upgrade_item": ""
+  },
+  {
+    "level": "46",
+    "sub_level": "26",
+    "exp_required": "300 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140003",
+    "consumption_item_count": "16",
+    "upgrade_item": ""
+  },
+  {
+    "level": "46",
+    "sub_level": "27",
+    "exp_required": "300 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140003",
+    "consumption_item_count": "18",
+    "upgrade_item": ""
+  },
+  {
+    "level": "46",
+    "sub_level": "28",
+    "exp_required": "300 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140003",
+    "consumption_item_count": "20",
+    "upgrade_item": ""
+  },
+  {
+    "level": "46",
+    "sub_level": "29",
+    "exp_required": "300 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140003",
+    "consumption_item_count": "22",
+    "upgrade_item": "140005:240"
+  },
+  {
+    "level": "50",
+    "sub_level": "1",
+    "exp_required": "50 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140002",
+    "consumption_item_count": "6",
+    "upgrade_item": ""
+  },
+  {
+    "level": "50",
+    "sub_level": "2",
+    "exp_required": "50 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140002",
+    "consumption_item_count": "8",
+    "upgrade_item": ""
+  },
+  {
+    "level": "50",
+    "sub_level": "3",
+    "exp_required": "50 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140002",
+    "consumption_item_count": "10",
+    "upgrade_item": ""
+  },
+  {
+    "level": "50",
+    "sub_level": "4",
+    "exp_required": "50 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140002",
+    "consumption_item_count": "12",
+    "upgrade_item": ""
+  },
+  {
+    "level": "50",
+    "sub_level": "5",
+    "exp_required": "50 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140002",
+    "consumption_item_count": "14",
+    "upgrade_item": ""
+  },
+  {
+    "level": "50",
+    "sub_level": "6",
+    "exp_required": "50 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140002",
+    "consumption_item_count": "16",
+    "upgrade_item": ""
+  },
+  {
+    "level": "50",
+    "sub_level": "7",
+    "exp_required": "50 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140002",
+    "consumption_item_count": "18",
+    "upgrade_item": ""
+  },
+  {
+    "level": "50",
+    "sub_level": "8",
+    "exp_required": "50 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140002",
+    "consumption_item_count": "20",
+    "upgrade_item": ""
+  },
+  {
+    "level": "50",
+    "sub_level": "9",
+    "exp_required": "50 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140002",
+    "consumption_item_count": "22",
+    "upgrade_item": "140005:60"
+  },
+  {
+    "level": "50",
+    "sub_level": "10",
+    "exp_required": "150 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140002",
+    "consumption_item_count": "18",
+    "upgrade_item": ""
+  },
+  {
+    "level": "50",
+    "sub_level": "11",
+    "exp_required": "150 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140002",
+    "consumption_item_count": "20",
+    "upgrade_item": ""
+  },
+  {
+    "level": "50",
+    "sub_level": "12",
+    "exp_required": "150 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140002",
+    "consumption_item_count": "22",
+    "upgrade_item": ""
+  },
+  {
+    "level": "50",
+    "sub_level": "13",
+    "exp_required": "150 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140002",
+    "consumption_item_count": "24",
+    "upgrade_item": ""
+  },
+  {
+    "level": "50",
+    "sub_level": "14",
+    "exp_required": "150 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140002",
+    "consumption_item_count": "26",
+    "upgrade_item": ""
+  },
+  {
+    "level": "50",
+    "sub_level": "15",
+    "exp_required": "150 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140002",
+    "consumption_item_count": "28",
+    "upgrade_item": ""
+  },
+  {
+    "level": "50",
+    "sub_level": "16",
+    "exp_required": "150 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140002",
+    "consumption_item_count": "30",
+    "upgrade_item": ""
+  },
+  {
+    "level": "50",
+    "sub_level": "17",
+    "exp_required": "150 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140002",
+    "consumption_item_count": "32",
+    "upgrade_item": ""
+  },
+  {
+    "level": "50",
+    "sub_level": "18",
+    "exp_required": "150 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140002",
+    "consumption_item_count": "34",
+    "upgrade_item": ""
+  },
+  {
+    "level": "50",
+    "sub_level": "19",
+    "exp_required": "150 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140002",
+    "consumption_item_count": "36",
+    "upgrade_item": "140005:150"
+  },
+  {
+    "level": "50",
+    "sub_level": "20",
+    "exp_required": "300 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140003",
+    "consumption_item_count": "6",
+    "upgrade_item": ""
+  },
+  {
+    "level": "50",
+    "sub_level": "21",
+    "exp_required": "300 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140003",
+    "consumption_item_count": "8",
+    "upgrade_item": ""
+  },
+  {
+    "level": "50",
+    "sub_level": "22",
+    "exp_required": "300 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140003",
+    "consumption_item_count": "10",
+    "upgrade_item": ""
+  },
+  {
+    "level": "50",
+    "sub_level": "23",
+    "exp_required": "300 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140003",
+    "consumption_item_count": "12",
+    "upgrade_item": ""
+  },
+  {
+    "level": "50",
+    "sub_level": "24",
+    "exp_required": "300 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140003",
+    "consumption_item_count": "14",
+    "upgrade_item": ""
+  },
+  {
+    "level": "50",
+    "sub_level": "25",
+    "exp_required": "300 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140003",
+    "consumption_item_count": "16",
+    "upgrade_item": ""
+  },
+  {
+    "level": "50",
+    "sub_level": "26",
+    "exp_required": "300 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140003",
+    "consumption_item_count": "18",
+    "upgrade_item": ""
+  },
+  {
+    "level": "50",
+    "sub_level": "27",
+    "exp_required": "300 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140003",
+    "consumption_item_count": "20",
+    "upgrade_item": ""
+  },
+  {
+    "level": "50",
+    "sub_level": "28",
+    "exp_required": "300 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140003",
+    "consumption_item_count": "22",
+    "upgrade_item": ""
+  },
+  {
+    "level": "50",
+    "sub_level": "29",
+    "exp_required": "300 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140003",
+    "consumption_item_count": "24",
+    "upgrade_item": "140005:240"
+  },
+  {
+    "level": "55",
+    "sub_level": "1",
+    "exp_required": "60 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140002",
+    "consumption_item_count": "8 ",
+    "upgrade_item": ""
+  },
+  {
+    "level": "55",
+    "sub_level": "2",
+    "exp_required": "60 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140002",
+    "consumption_item_count": "10 ",
+    "upgrade_item": ""
+  },
+  {
+    "level": "55",
+    "sub_level": "3",
+    "exp_required": "60 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140002",
+    "consumption_item_count": "12 ",
+    "upgrade_item": ""
+  },
+  {
+    "level": "55",
+    "sub_level": "4",
+    "exp_required": "60 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140002",
+    "consumption_item_count": "14 ",
+    "upgrade_item": ""
+  },
+  {
+    "level": "55",
+    "sub_level": "5",
+    "exp_required": "60 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140002",
+    "consumption_item_count": "16 ",
+    "upgrade_item": ""
+  },
+  {
+    "level": "55",
+    "sub_level": "6",
+    "exp_required": "60 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140002",
+    "consumption_item_count": "18 ",
+    "upgrade_item": ""
+  },
+  {
+    "level": "55",
+    "sub_level": "7",
+    "exp_required": "60 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140002",
+    "consumption_item_count": "20 ",
+    "upgrade_item": ""
+  },
+  {
+    "level": "55",
+    "sub_level": "8",
+    "exp_required": "60 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140002",
+    "consumption_item_count": "22 ",
+    "upgrade_item": ""
+  },
+  {
+    "level": "55",
+    "sub_level": "9",
+    "exp_required": "60 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140002",
+    "consumption_item_count": "24 ",
+    "upgrade_item": "140005:90"
+  },
+  {
+    "level": "55",
+    "sub_level": "10",
+    "exp_required": "180 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140002",
+    "consumption_item_count": "22 ",
+    "upgrade_item": ""
+  },
+  {
+    "level": "55",
+    "sub_level": "11",
+    "exp_required": "180 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140002",
+    "consumption_item_count": "24 ",
+    "upgrade_item": ""
+  },
+  {
+    "level": "55",
+    "sub_level": "12",
+    "exp_required": "180 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140002",
+    "consumption_item_count": "26 ",
+    "upgrade_item": ""
+  },
+  {
+    "level": "55",
+    "sub_level": "13",
+    "exp_required": "180 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140002",
+    "consumption_item_count": "28 ",
+    "upgrade_item": ""
+  },
+  {
+    "level": "55",
+    "sub_level": "14",
+    "exp_required": "180 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140002",
+    "consumption_item_count": "30 ",
+    "upgrade_item": ""
+  },
+  {
+    "level": "55",
+    "sub_level": "15",
+    "exp_required": "180 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140002",
+    "consumption_item_count": "32 ",
+    "upgrade_item": ""
+  },
+  {
+    "level": "55",
+    "sub_level": "16",
+    "exp_required": "180 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140002",
+    "consumption_item_count": "34 ",
+    "upgrade_item": ""
+  },
+  {
+    "level": "55",
+    "sub_level": "17",
+    "exp_required": "180 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140002",
+    "consumption_item_count": "36 ",
+    "upgrade_item": ""
+  },
+  {
+    "level": "55",
+    "sub_level": "18",
+    "exp_required": "180 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140002",
+    "consumption_item_count": "38 ",
+    "upgrade_item": ""
+  },
+  {
+    "level": "55",
+    "sub_level": "19",
+    "exp_required": "180 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140002",
+    "consumption_item_count": "40 ",
+    "upgrade_item": "140005:210"
+  },
+  {
+    "level": "55",
+    "sub_level": "20",
+    "exp_required": "360 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140003",
+    "consumption_item_count": "8 ",
+    "upgrade_item": ""
+  },
+  {
+    "level": "55",
+    "sub_level": "21",
+    "exp_required": "360 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140003",
+    "consumption_item_count": "10 ",
+    "upgrade_item": ""
+  },
+  {
+    "level": "55",
+    "sub_level": "22",
+    "exp_required": "360 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140003",
+    "consumption_item_count": "12 ",
+    "upgrade_item": ""
+  },
+  {
+    "level": "55",
+    "sub_level": "23",
+    "exp_required": "360 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140003",
+    "consumption_item_count": "14 ",
+    "upgrade_item": ""
+  },
+  {
+    "level": "55",
+    "sub_level": "24",
+    "exp_required": "360 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140003",
+    "consumption_item_count": "16 ",
+    "upgrade_item": ""
+  },
+  {
+    "level": "55",
+    "sub_level": "25",
+    "exp_required": "360 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140003",
+    "consumption_item_count": "18 ",
+    "upgrade_item": ""
+  },
+  {
+    "level": "55",
+    "sub_level": "26",
+    "exp_required": "360 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140003",
+    "consumption_item_count": "20 ",
+    "upgrade_item": ""
+  },
+  {
+    "level": "55",
+    "sub_level": "27",
+    "exp_required": "360 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140003",
+    "consumption_item_count": "22 ",
+    "upgrade_item": ""
+  },
+  {
+    "level": "55",
+    "sub_level": "28",
+    "exp_required": "360 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140003",
+    "consumption_item_count": "24 ",
+    "upgrade_item": ""
+  },
+  {
+    "level": "55",
+    "sub_level": "29",
+    "exp_required": "360 ",
+    "exp_param": "2:10;4:80;8:10",
+    "consumption_item_id": "140003",
+    "consumption_item_count": "26 ",
+    "upgrade_item": "140005:300"
+  }
+]

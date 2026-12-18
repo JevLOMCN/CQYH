@@ -1,4 +1,4 @@
-﻿
+
 PACKAGE_TABLE = {
 --	{
 --		func = 'sampel_func',
@@ -193,7 +193,7 @@ PACKAGE_TABLE = {
 				{ itemid = 2800005, itemcount = 1, weight = 833 },		--Chiyue unlock voucher		3000
 
 			},
-			announce_expensive = ' {role_name} got an item from the March Chest: [item_name]',
+			announce_expensive = ' {role_name} 从三月宝箱里获得了道具:[item_name]',
 		},
 	},
 ------------------------Weapon chest
@@ -233,7 +233,7 @@ PACKAGE_TABLE = {
 				{ itemid = 99900028, itemcount = 1, weight = 100 }, --Bone Jade
 
 			},
-			announce_expensive = ' {role_name} got an item from the Equipment Chest: [item_name]',
+			announce_expensive = ' {role_name} 从装备宝箱里获得了道具:[item_name]',
 		},
 	},
 
@@ -248,7 +248,7 @@ PACKAGE_TABLE = {
 				{ itemid = 99900025, itemcount = 1, weight = 1 }, --Staff of Judgment
 				{ itemid = 99900025, itemcount = 1, weight = 1 }, --Staff of Judgment
 			},
-			announce_expensive = ' {role_name} got an item from the Equipment Chest: [item_name]',
+			announce_expensive = ' {role_name} 从装备宝箱里获得了道具:[item_name]',
 		},
 	},
 --*********************May treasure chest
@@ -285,7 +285,7 @@ PACKAGE_TABLE = {
 				{ itemid = 1800019, itemcount = 1, weight = 833 },		--5,000,000 experience pill
 
 			},
-			announce_expensive = ' {role_name} got an item from the May Chest: [item_name]',
+			announce_expensive = ' {role_name} 从五月宝箱里获得了道具:[item_name]',
 		},
 	},
 	--*********************Unknown Omen
@@ -1875,7 +1875,7 @@ PACKAGE_TABLE = {
 				{ itemid = 33008, 	itemcount = 1, weight = 23006}, --Summon Divine Beast
 
 			},
-			announce_expensive = ' {role_name} got an item from the Dragon Boat Zongzi Gift Pack: [item_name]',
+			announce_expensive = ' {role_name} 从端午节粽子礼包里获得了道具:[item_name]',
 		},
 	},
 
@@ -2648,14 +2648,6 @@ PACKAGE_TABLE = {
 
 	},
 	{
-		func = 'QianDaoMingWen',
-		maxitemcount = 2,
-		{ itemid = 21001, itemcount = 5, class = clsWarrior, bind = true },
-		{ itemid = 21002, itemcount = 5, class = clsMage, bind = true },
-		{ itemid = 21003, itemcount = 5, class = clsTaoist, bind = true },
-
-	},
-	{
 		func = 'QianDaoHeiTie',
 		maxitemcount = 6,
 		{ itemid = 114015, itemcount = 1, bind = true },
@@ -2934,7 +2926,7 @@ PACKAGE_TABLE = {
 
 			},
 
-			announce_expensive = ' {role_name} got an item from the Royal Chest: [item_name]',
+			announce_expensive = ' {role_name} 从皇室宝箱里获得了道具:[item_name]',
 		},
 		{itemid = 2800166, itemcount = 5},
 	},
@@ -3056,7 +3048,7 @@ PACKAGE_TABLE = {
 		func = 'FireWorksCake',
 		maxitemcount = 0,
 		{ doodadid = 3479},
-		{ announce = '{role_name} lavishly set off cake fireworks to send everyone blessings!'},
+		{ announce = '{role_name}豪掷蛋糕烟花为大家送上祝福！'},
 	},
 
 		{
@@ -3988,7 +3980,7 @@ PACKAGE_TABLE = {
 				{ itemid = 703, itemcount = 1, weight =63818, },------Spirit potion
 				{ itemid = 705, itemcount = 1, weight =63818, },------Stamina potion
 			},
-			announce_expensive = ' {role_name} got an item from the Points Lottery: [item_name]',	
+			announce_expensive = ' {role_name} 从积分抽奖中获得了道具:[item_name]',	
 		},
 		{itemid = 2800161, itemcount = 1},
 	},
@@ -4099,7 +4091,7 @@ PACKAGE_TABLE = {
 				{ itemid = 1500056, itemcount = 1, weight =100 }, --Woma jewelry box
 				{ itemid = 2800207, itemcount = 1, weight =200 },
 			},
-		announce_expensive = ' {role_name} got an item from the Divine Artifact Chest: [item_name]',		
+		announce_expensive = ' {role_name} 从神物行宝箱中获得了道具:[item_name]',		
 		},	
 	},
 	
@@ -4484,13 +4476,6 @@ PACKAGE_TABLE = {
 	},
 
 -- 2000041 - check-in inscription gift pack (10)
-	{
-		func = 'QianDaoMingWen_10',
-		maxitemcount = 2,
-		{ itemid = 21001, itemcount = 10, class = clsWarrior, bind = true },
-		{ itemid = 21002, itemcount = 10, class = clsMage,    bind = true },
-		{ itemid = 21003, itemcount = 10, class = clsTaoist,  bind = true },
-	},
 
 -- 2000042 - check-in black iron gift pack
 	{
@@ -4514,6 +4499,101 @@ PACKAGE_TABLE = {
 	},
 
 
+
+--==== Mount treasure-mall gift packs
+
+	{
+		func = 'MountGiftQiCheng',
+		maxitemcount = 10,
+		opentimesvariable = 246,
+		maxopentimes = 1,
+		bagfullmsg = '包裹空间不足，请清理包裹后再开启礼包。',
+		{ itemid = 39102, itemcount = 1 }, -- 追风
+		{ itemid = 39109, itemcount = 1 }, -- 踏风隼
+		{ itemid = 39113, itemcount = 1 }, -- 长牙
+		{ itemid = 39115, itemcount = 1 }, -- 机关木鼠
+		{ itemid = 39120, itemcount = 1 }, -- 三尾
+		{ itemid = 39122, itemcount = 1 }, -- 踏云
+		{ itemid = 39125, itemcount = 1 }, -- 利爪
+		{ itemid = 39133, itemcount = 1 }, -- 苍狼
+		{ itemid = 39137, itemcount = 1 }, -- 丰禄
+		{ itemid = 39154, itemcount = 1 }, -- 彤云踏雪
+	},
+
+	{
+		func = 'MountGiftZhenShou',
+		maxitemcount = 18,
+		opentimesvariable = 247,
+		maxopentimes = 1,
+		bagfullmsg = '包裹空间不足，请清理包裹后再开启礼包。',
+		{ itemid = 39103, itemcount = 1 }, -- 玛法之魂
+		{ itemid = 39104, itemcount = 1 }, -- 驯鹿
+		{ itemid = 39105, itemcount = 1 }, -- 琉璃鹿
+		{ itemid = 39112, itemcount = 1 }, -- 覆甲獠牙
+		{ itemid = 39119, itemcount = 1 }, -- 血牙
+		{ itemid = 39124, itemcount = 1 }, -- 军机魔蝎
+		{ itemid = 39127, itemcount = 1 }, -- 军机戎车
+		{ itemid = 39128, itemcount = 1 }, -- 军机冰鳞
+		{ itemid = 39129, itemcount = 1 }, -- 军机苍鹿
+		{ itemid = 39110, itemcount = 1 }, -- 青尾
+		{ itemid = 39131, itemcount = 1 }, -- 军机铠马
+		{ itemid = 3920101, itemcount = 1 }, -- 啸月霜狼
+		{ itemid = 39167, itemcount = 1 }, -- 风火轮
+		{ itemid = 39170, itemcount = 1 }, -- 军机三首蛟
+		{ itemid = 39146, itemcount = 1 }, -- 蛮牛
+		{ itemid = 39150, itemcount = 1 }, -- 驼驼
+		{ itemid = 39151, itemcount = 1 }, -- 飞天魔毯
+		{ itemid = 39153, itemcount = 1 }, -- 闻古剑
+	},
+
+	{
+		func = 'MountGiftZhengZhan',
+		maxitemcount = 10,
+		opentimesvariable = 248,
+		maxopentimes = 1,
+		bagfullmsg = '包裹空间不足，请清理包裹后再开启礼包。',
+		{ itemid = 39101, itemcount = 1 }, -- 白泽·幼
+		{ itemid = 39106, itemcount = 1 }, -- 剑齿虎
+		{ itemid = 39107, itemcount = 1 }, -- 奔雷兽
+		{ itemid = 39111, itemcount = 1 }, -- 龙髯
+		{ itemid = 39114, itemcount = 1 }, -- 偃甲灵鼠
+		{ itemid = 39116, itemcount = 1 }, -- 熔火龙蜥
+		{ itemid = 39117, itemcount = 1 }, -- 牛魔
+		{ itemid = 39121, itemcount = 1 }, -- 玄虎
+		{ itemid = 39123, itemcount = 1 }, -- 灵兔
+		{ itemid = 39169, itemcount = 1 }, -- 王者战狼
+	},
+
+	{
+		func = 'MountGiftHongHuang',
+		maxitemcount = 11,
+		opentimesvariable = 249,
+		maxopentimes = 1,
+		bagfullmsg = '包裹空间不足，请清理包裹后再开启礼包。',
+		{ itemid = 39126, itemcount = 1 }, -- 巅峰战熊
+		{ itemid = 39130, itemcount = 1 }, -- 苍龙
+		{ itemid = 39134, itemcount = 1 }, -- 熔锋
+		{ itemid = 39135, itemcount = 1 }, -- 炎息
+		{ itemid = 39171, itemcount = 1 }, -- 腾蛇
+		{ itemid = 39136, itemcount = 1 }, -- 龙裔霸主
+		{ itemid = 39144, itemcount = 1 }, -- 金蛇云辇
+		{ itemid = 39145, itemcount = 1 }, -- 破魔战车
+		{ itemid = 39147, itemcount = 1 }, -- 玄螭
+		{ itemid = 39148, itemcount = 1 }, -- 紫晶蝎
+		{ itemid = 39152, itemcount = 1 }, -- 天马
+	},
+
+	{
+		func = 'MountGiftZhiZun',
+		maxitemcount = 4,
+		opentimesvariable = 250,
+		maxopentimes = 1,
+		bagfullmsg = '包裹空间不足，请清理包裹后再开启礼包。',
+		{ itemid = 39108, itemcount = 1 }, -- 白泽
+		{ itemid = 39168, itemcount = 1 }, -- 上古青龙
+		{ itemid = 39149, itemcount = 1 }, -- 上古朱雀
+		{ itemid = 39155, itemcount = 1 }, -- 上古白虎
+	},
 
 ------------------------Custom gift packs end
 	
@@ -4688,6 +4768,10 @@ for _,p in ipairs(PACKAGE_TABLE) do
 		--------CQT2 additional survey end
 
 		if (free_slot_count < p.maxitemcount) then
+			if p.bagfullmsg then
+				pRole:Say(pRole:GetObjID(), cltNormal, p.bagfullmsg);
+				return errItemNoConsumeUse;
+			end
 			return errItemBagFull;
 		end
 
@@ -4697,12 +4781,11 @@ for _,p in ipairs(PACKAGE_TABLE) do
 			end
 		end
 
+		local open_times = 0;
 		if (p.opentimesvariable and p.maxopentimes) then
-			local open_times = pRole:GetVariable(p.opentimesvariable);
+			open_times = pRole:GetVariable(p.opentimesvariable);
 			if (open_times >= p.maxopentimes) then
 				return errItemOpenPackageTooMany;
-			else
-				pRole:SetVariable(p.opentimesvariable, open_times+1);
 			end
 		end
 		
@@ -4712,7 +4795,56 @@ for _,p in ipairs(PACKAGE_TABLE) do
 			end
 		end
 
+		if (p.opentimesvariable and p.maxopentimes) then
+			pRole:SetVariable(p.opentimesvariable, open_times+1);
+		end
+
 		return errSuccess;
 
 	end
 end
+
+-- Daily check-in bags grant only the current class stones. Keep the bag if
+-- delivery fails so a full inventory cannot consume the reward.
+local dailyCheckInStones = {
+    [clsWarrior]=21001, [clsMage]=21002, [clsTaoist]=21003,
+    [clsRogue]=21004, [clsArcher]=21005, [clsSpear]=21006, [clsSorcerer]=21007,
+}
+local function GiveDailyCheckInStones(pItem, pRole, sourceID, count)
+    if pItem.m_pTemplate.m_nTemplateID ~= sourceID then return errItemCannotUse end
+    local id = dailyCheckInStones[pRole:GetClass()]
+    if id == nil then return errItemCannotUse end
+    return pRole:GetItemBag():AddItem(id, count, ITEMLOG_PACKAGE, sourceID, true)
+end
+function QianDaoMingWen(pItem, pRole)
+    return GiveDailyCheckInStones(pItem, pRole, 1500012, 5)
+end
+function QianDaoMingWen_10(pItem, pRole)
+    return GiveDailyCheckInStones(pItem, pRole, 2000041, 10)
+end
+
+-- Plain inscription lucky bag1500066: one stone for every player class.
+-- Propagate AddItem failure so UseItem never consumes a bag without delivery.
+function QianDao22(pItem, pRole)
+    if pItem.m_pTemplate.m_nTemplateID ~= 1500066 then return errItemCannotUse end
+    local stones = {
+        [clsWarrior]=21001, [clsMage]=21002, [clsTaoist]=21003,
+        [clsRogue]=21004, [clsArcher]=21005, [clsSpear]=21006, [clsSorcerer]=21007,
+    }
+    local id = stones[pRole:GetClass()]
+    if id == nil then return errItemCannotUse end
+    return pRole:GetItemBag():AddItem(id, 1, ITEMLOG_PACKAGE, 1500066, true)
+end
+
+
+-- Exact blessing-oil bags: propagate delivery failure; UseItem alone consumes success.
+local function GiveConfiguredBlessingOil(pItem, pRole, sourceID, oilID, count, bound)
+    if pItem.m_pTemplate.m_nTemplateID ~= sourceID then return errItemCannotUse end
+    return pRole:GetItemBag():AddItem(oilID, count, ITEMLOG_PACKAGE, sourceID, bound)
+end
+function MWXL4(pItem,pRole) return GiveConfiguredBlessingOil(pItem,pRole,1500076,80003,10,false) end
+function QianDaoZFY(pItem,pRole) return GiveConfiguredBlessingOil(pItem,pRole,1500020,80003,3,true) end
+function luckoil11(pItem,pRole) return GiveConfiguredBlessingOil(pItem,pRole,1500095,80003,11,false) end
+function bindluck(pItem,pRole) return GiveConfiguredBlessingOil(pItem,pRole,1500907,80003,1,true) end
+function bindluck3(pItem,pRole) return GiveConfiguredBlessingOil(pItem,pRole,1500914,80003,3,true) end
+function bindluck4(pItem,pRole) return GiveConfiguredBlessingOil(pItem,pRole,1500929,80021,10,false) end

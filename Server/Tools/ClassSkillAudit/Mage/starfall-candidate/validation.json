@@ -1,0 +1,8 @@
+{
+  "success": true,
+  "candidate": "Server\\Tools\\ClassSkillAudit\\Mage\\starfall-candidate",
+  "nodes": 18578,
+  "references_checked": 5358,
+  "errors": [],
+  "unchanged_baseline_warnings": []
+}

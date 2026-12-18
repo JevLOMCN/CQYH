@@ -1,0 +1,21 @@
+{
+  "checks": 62,
+  "shipping_text_sha256": "c0c1e4921f7f7a2e5bfcc83c10d2749717bdc6126433cd9ef3061a2dd98b84c5",
+  "listing_parser": "B40920 / metadata MOV B40A87..B40ABD",
+  "retired_history_parser": "B40D20 / metadata MOV B40E58..B40E7E",
+  "node_header_bytes": 16,
+  "formatter_unit_offset": "0x1e0",
+  "formatter_expiry_offset": "0x1dc",
+  "unit_raw": 300,
+  "quantity": 3,
+  "scale": 0.01,
+  "unit_display": 3.0,
+  "total_display": 9.0,
+  "expiry_absolute": 1100,
+  "remaining_at_native_clock1000": 100,
+  "history_model_slots_seen_by_selling": [
+    0,
+    0
+  ],
+  "actual_native_game_executed": false
+}

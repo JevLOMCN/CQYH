@@ -1,0 +1,25 @@
+    if(giftId==1410104){
+        if(!GetTitleTemplate(cqyh::privilege::kSupremeTitle))return errItemCannotUse;
+        const auto now=CGameWorld::GetInstance().GetGameTime();
+        auto& titles=m_pOwner->GetTitle();
+        const auto& state=m_pOwner->GetWsPrivilege().State();
+        bool alreadyActive=state.Active(now)&&state.Current()==cqyh::privilege::kSupremeType;
+        for(TITLE* title=titles.First();title;title=titles.Next()){
+            if(title->m_nTemplateID==cqyh::privilege::kSupremeTitle&&
+                (static_cast<UINT32>(title->m_nExpireTime)==NA_TITLE_EXPIRE_TIME||
+                 static_cast<UINT32>(title->m_nExpireTime)>now)){alreadyActive=true;break;}
+        }
+        if(alreadyActive){
+            const char* message=reinterpret_cast<const char*>(u8"已拥有有效的玛法至尊称号或特权，本次未消耗道具。请在称号面板查看或佩戴。");
+            CCliMessageHandler::GetInstance().DoSyncTitle(m_pOwner);
+            CCliMessageHandler::GetInstance().DoChatMessage(m_pOwner->GetSessionID(),"",0,m_pOwner->GetObjID(),cltTvShow,message,static_cast<INT32>(std::strlen(message)+1));
+            return errItemCannotUse;
+        }
+        if(!titles.SetTitleExpiry(cqyh::privilege::kSupremeTitle,now+7u*86400u))return errItemCannotUse;
+        _OnUseItemSuccess(conslot,itemslot,item);
+        CCliMessageHandler::GetInstance().DoSyncTitle(m_pOwner);
+        CCliMessageHandler::GetInstance().DoSaveRole(m_pOwner,FALSE);
+        const char* message=reinterpret_cast<const char*>(u8"玛法至尊称号已激活，有效期7天。可在称号面板查看或佩戴。");
+        CCliMessageHandler::GetInstance().DoChatMessage(m_pOwner->GetSessionID(),"",0,m_pOwner->GetObjID(),cltTvShow,message,static_cast<INT32>(std::strlen(message)+1));
+        return errSuccess;
+    }

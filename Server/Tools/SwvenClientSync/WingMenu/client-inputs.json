@@ -1,0 +1,40 @@
+{
+  "files": [
+    {
+      "candidate": "D:\\1.05\\compat-audit-20261212\\wing-menu\\Native\\OwnedWingStateBridge.h",
+      "target": "D:\\login-dotnet8\\SwvenAdapter\\Native\\OwnedWingStateBridge.h",
+      "old_sha256": null,
+      "sha256": "F3FAF573F455CD525D342796A1EA10E5E015E2D7183B128BCC109BB508327800"
+    },
+    {
+      "candidate": "D:\\1.05\\compat-audit-20261212\\wing-menu\\Native\\RoleDispatchTrace.cpp",
+      "target": "D:\\login-dotnet8\\SwvenAdapter\\Native\\RoleDispatchTrace.cpp",
+      "old_sha256": "6E010EC0C29EB80933AE23947456832DC8DC01376FCCD5FC27A08F6F4D63BF32",
+      "sha256": "E2196D8FDA1FDDCE2EC6342EC2B328B6BC80BA2EFE79EB7F6C5C045C140260D0"
+    },
+    {
+      "candidate": "D:\\1.05\\compat-audit-20261212\\wing-menu\\Managed\\CanonicalWingEnvelope.cs",
+      "target": "D:\\login-dotnet8\\SwvenAdapter\\Runtime\\CanonicalWingEnvelope.cs",
+      "old_sha256": null,
+      "sha256": "AF41AEE65F376D9A9035B21BF1D3A94261D215A93A5E36992CD646C6A01B8E2E"
+    },
+    {
+      "candidate": "D:\\1.05\\compat-audit-20261212\\wing-menu\\Managed\\OwnedLoginBridge.cs",
+      "target": "D:\\login-dotnet8\\SwvenAdapter\\Runtime\\OwnedLoginBridge.cs",
+      "old_sha256": "793EE25255376005148BE39DD047F7A8BA07E41508A0C362B25383C2748EDCFD",
+      "sha256": "2557CD423385D0459A209FB4CBD7D44E2B3ACA91DC2782A0BF83312FDDDCA317"
+    },
+    {
+      "candidate": "D:\\1.05\\compat-audit-20261212\\wing-menu\\Managed\\SwvenAppearanceCodec.cs",
+      "target": "D:\\login-dotnet8\\SwvenAdapter\\Runtime\\SwvenAppearanceCodec.cs",
+      "old_sha256": "0B9D08503211E8E0B9E3BB403EE5F7A4EB9D55F1305C77411E4C5E815ACA6A56",
+      "sha256": "38632F85E6C6F71320080E7636618523308A571D702ACF0C91171A79CFB32BB3"
+    },
+    {
+      "candidate": "D:\\1.05\\compat-audit-20261212\\wing-menu\\Managed\\SwvenBridgeFrames.cs",
+      "target": "D:\\login-dotnet8\\SwvenAdapter\\Runtime\\SwvenBridgeFrames.cs",
+      "old_sha256": "D4D39E60F8BD7F581AB10514F153519C5E9E120E002C56799AE33DC611533744",
+      "sha256": "5F743B3554526A248475EE1720E814FAE4BA7701DC61E1775A40E425459417E5"
+    }
+  ]
+}

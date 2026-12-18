@@ -1,0 +1,15 @@
+547 types 6053 matching offsets 0 different offsets 5 not matched 0 larger than native
+over []
+equipmesh 308 308 34 0
+armorresourcedata 200 200 12 0
+mmouimanager 4608 4608 495 0
+mmouibase 248 248 29 0
+mmouiloginpanel 280 280 2 0
+mmouiselectrolepanel 368 368 10 0
+mmoplayercontroller 2696 2696 135 0
+mmoactor 3088 3088 201 0
+mmoplayer 3560 3568 61 0
+actorattribute 648 648 49 0
+mmouibag 796 796 35 0
+mmouibagresource 1272 1272 23 0
+mmouiwarehouse 368 368 18 0

@@ -1,0 +1,452 @@
+[
+  {
+    "id": 3001,
+    "rune": 4,
+    "native_type": "0",
+    "ws_type": "0",
+    "variable_rows": 4,
+    "descriptions": [
+      {
+        "Level": "0",
+        "DetailDescription": "By communing with spiritual power, increases Accuracy in combat and increases the damage of normal attacks against monsters",
+        "RuneDescription": "Condenses spiritual power into a divine talisman that is bestowed on your pets, increasing Skeleton Attack and Divine Beast Defense"
+      }
+    ],
+    "review_only": true
+  },
+  {
+    "id": 3005,
+    "rune": 5,
+    "native_type": "1",
+    "ws_type": "1",
+    "variable_rows": 4,
+    "descriptions": [
+      {
+        "Level": "0",
+        "DetailDescription": "",
+        "RuneDescription": ""
+      }
+    ],
+    "review_only": true
+  },
+  {
+    "id": 3010,
+    "rune": 3,
+    "native_type": "1",
+    "ws_type": "1",
+    "variable_rows": 4,
+    "descriptions": [
+      {
+        "Level": "0",
+        "DetailDescription": "Drives an Amulet to damage the enemy. On hit, it drains the target's life to restore your HP, and the attack can ignore some terrain obstacles<Br>(Tip: After attacking, you automatically aim at the target until it leaves range or you switch targets)",
+        "RuneDescription": "After hitting the target, inflicts a stackable bleeding state. When the target is a player, the power of Blood Devouring Art is increased and the target enters an 8-second 'Soul Loss' state. Any unit that attacks a target with the 'Soul Loss' state restores some of its own HP"
+      }
+    ],
+    "review_only": true
+  },
+  {
+    "id": 3010,
+    "rune": 4,
+    "native_type": "1",
+    "ws_type": "1",
+    "variable_rows": 4,
+    "descriptions": [
+      {
+        "Level": "0",
+        "DetailDescription": "Drives an Amulet to damage the enemy. On hit, it drains the target's life to restore your HP, and the attack can ignore some terrain obstacles<Br>(Tip: After attacking, you automatically aim at the target until it leaves range or you switch targets)",
+        "RuneDescription": "Greatly increases the damage dealt by Blood Devouring Art, and briefly raises your Max HP after dealing damage"
+      }
+    ],
+    "review_only": true
+  },
+  {
+    "id": 3012,
+    "rune": 2,
+    "native_type": "1",
+    "ws_type": "1",
+    "variable_rows": 4,
+    "descriptions": [
+      {
+        "Level": "0",
+        "DetailDescription": "Restores the HP of yourself and all players around you",
+        "RuneDescription": "With the Inscription equipped, when your pet kills a monster, the pet recovers some HP and gains increased Attack for a short time"
+      }
+    ],
+    "review_only": true
+  },
+  {
+    "id": 3015,
+    "rune": 2,
+    "native_type": "0",
+    "ws_type": "5",
+    "variable_rows": 4,
+    "descriptions": [
+      {
+        "Level": "0",
+        "DetailDescription": "Uses natural true qi to awaken your inner potential, instantly raising your Max Taoism and greatly raising your Magic Accuracy",
+        "RuneDescription": "Wuji True Qi has no casting animation, connects more smoothly with other skills, and lasts longer"
+      }
+    ],
+    "review_only": true
+  },
+  {
+    "id": 3019,
+    "rune": 0,
+    "native_type": "1",
+    "ws_type": "1",
+    "variable_rows": 2,
+    "descriptions": [
+      {
+        "Level": "0",
+        "DetailDescription": "Uses Amulets to summon a powerful divine beast as your follower<Br>Basic Summon Divine Beast can only be raised to Level one. After learning the Summon Divine Beast skill, the level cap opens up to Level three<Br>Basic Summon Divine Beast cannot carry the effects of Summon Divine Beast Inscriptions",
+        "RuneDescription": ""
+      }
+    ],
+    "review_only": true
+  },
+  {
+    "id": 3020,
+    "rune": 0,
+    "native_type": "1",
+    "ws_type": "1",
+    "variable_rows": 1,
+    "descriptions": [
+      {
+        "Level": "0",
+        "DetailDescription": "With boundless Taoist power, unleashes a sword array that damages all enemies over a wide area. Can be used once every 5 minutes",
+        "RuneDescription": ""
+      }
+    ],
+    "review_only": true
+  },
+  {
+    "id": 3021,
+    "rune": 0,
+    "native_type": "1",
+    "ws_type": "1",
+    "variable_rows": 1,
+    "descriptions": [
+      {
+        "Level": "0",
+        "DetailDescription": "Releases a spirit talisman that damages all enemies over a wide area. Can be used once every 5 minutes",
+        "RuneDescription": ""
+      }
+    ],
+    "review_only": true
+  },
+  {
+    "id": 3022,
+    "rune": 0,
+    "native_type": "0",
+    "ws_type": "0",
+    "variable_rows": 4,
+    "descriptions": [
+      {
+        "Level": "0",
+        "DetailDescription": "Strengthens the link with the Divine Beast and Skeleton, raising their attributes, and allows you to summon the Divine Beast and Skeleton at the same time",
+        "RuneDescription": ""
+      }
+    ],
+    "review_only": true
+  },
+  {
+    "id": 3022,
+    "rune": 1,
+    "native_type": "0",
+    "ws_type": "0",
+    "variable_rows": 4,
+    "descriptions": [
+      {
+        "Level": "0",
+        "DetailDescription": "Strengthens the link with the Divine Beast and Skeleton, raising their attributes, and allows you to summon the Divine Beast and Skeleton at the same time",
+        "RuneDescription": "Can summon a spirit-linked Divine Beast Skeleton. Its attacks deal increased damage to poisoned normal monsters and have a chance to release area damage"
+      }
+    ],
+    "review_only": true
+  },
+  {
+    "id": 3022,
+    "rune": 2,
+    "native_type": "0",
+    "ws_type": "0",
+    "variable_rows": 4,
+    "descriptions": [
+      {
+        "Level": "0",
+        "DetailDescription": "Strengthens the link with the Divine Beast and Skeleton, raising their attributes, and allows you to summon the Divine Beast and Skeleton at the same time",
+        "RuneDescription": "While you have a Divine Beast or Skeleton, damage dealt by Soul Fire Talisman and Blood Devouring Art is increased"
+      }
+    ],
+    "review_only": true
+  },
+  {
+    "id": 3023,
+    "rune": 0,
+    "native_type": "1",
+    "ws_type": "1",
+    "variable_rows": 1,
+    "descriptions": [
+      {
+        "Level": "0",
+        "DetailDescription": "",
+        "RuneDescription": ""
+      }
+    ],
+    "review_only": true
+  },
+  {
+    "id": 3024,
+    "rune": 0,
+    "native_type": "1",
+    "ws_type": "1",
+    "variable_rows": 4,
+    "descriptions": [
+      {
+        "Level": "0",
+        "DetailDescription": "Uses spiritual power to commune with the bright moon and summon a Moon Spirit to aid in battle. The Moon Spirit's attacks cannot be dodged, but it can only survive for a limited time. When the Moon Spirit is not fighting, it becomes a soul form that guards its master and reduces the damage the master takes.<Br>The Moon Spirit's attributes and lifespan improve with the character's Taoism",
+        "RuneDescription": ""
+      }
+    ],
+    "review_only": true
+  },
+  {
+    "id": 3024,
+    "rune": 1,
+    "native_type": "1",
+    "ws_type": "1",
+    "variable_rows": 4,
+    "descriptions": [
+      {
+        "Level": "0",
+        "DetailDescription": "Uses spiritual power to commune with the bright moon and summon a Moon Spirit to aid in battle. The Moon Spirit's attacks cannot be dodged, but it can only survive for a limited time. When the Moon Spirit is not fighting, it becomes a soul form that guards its master and reduces the damage the master takes.<Br>The Moon Spirit's attributes and lifespan improve with the character's Taoism",
+        "RuneDescription": "While the Moon Spirit is alive, using the skill again swaps places with it"
+      }
+    ],
+    "review_only": true
+  },
+  {
+    "id": 3024,
+    "rune": 2,
+    "native_type": "1",
+    "ws_type": "1",
+    "variable_rows": 4,
+    "descriptions": [
+      {
+        "Level": "0",
+        "DetailDescription": "Uses spiritual power to commune with the bright moon and summon a Moon Spirit to aid in battle. The Moon Spirit's attacks cannot be dodged, but it can only survive for a limited time. When the Moon Spirit is not fighting, it becomes a soul form that guards its master and reduces the damage the master takes.<Br>The Moon Spirit's attributes and lifespan improve with the character's Taoism",
+        "RuneDescription": "The Moon Spirit turns demonic and its fury erupts. The Moon Demon's attacks reduce the target's physical damage and have a chance to deal area damage"
+      }
+    ],
+    "review_only": true
+  },
+  {
+    "id": 3024,
+    "rune": 3,
+    "native_type": "1",
+    "ws_type": "1",
+    "variable_rows": 4,
+    "descriptions": [
+      {
+        "Level": "0",
+        "DetailDescription": "Uses spiritual power to commune with the bright moon and summon a Moon Spirit to aid in battle. The Moon Spirit's attacks cannot be dodged, but it can only survive for a limited time. When the Moon Spirit is not fighting, it becomes a soul form that guards its master and reduces the damage the master takes.<Br>The Moon Spirit's attributes and lifespan improve with the character's Taoism",
+        "RuneDescription": "The Moon Spirit's divine might is awe-inspiring. Its HP is greatly increased and its attacks add true damage"
+      }
+    ],
+    "review_only": true
+  },
+  {
+    "id": 3025,
+    "rune": 1,
+    "native_type": "0",
+    "ws_type": "5",
+    "variable_rows": 4,
+    "descriptions": [
+      {
+        "Level": "0",
+        "DetailDescription": "Stirs up Yin-Yang Dao qi, converting the mysterious power of your summons to protect yourself. Your summons' attacks are reduced during this time",
+        "RuneDescription": "Increases the duration of the Yin-Yang Dao Shield"
+      }
+    ],
+    "review_only": true
+  },
+  {
+    "id": 3025,
+    "rune": 0,
+    "native_type": "0",
+    "ws_type": "5",
+    "variable_rows": 4,
+    "descriptions": [
+      {
+        "Level": "0",
+        "DetailDescription": "Stirs up Yin-Yang Dao qi, converting the mysterious power of your summons to protect yourself. Your summons' attacks are reduced during this time",
+        "RuneDescription": ""
+      }
+    ],
+    "review_only": true
+  },
+  {
+    "id": 3025,
+    "rune": 2,
+    "native_type": "0",
+    "ws_type": "5",
+    "variable_rows": 4,
+    "descriptions": [
+      {
+        "Level": "0",
+        "DetailDescription": "Stirs up Yin-Yang Dao qi, converting the mysterious power of your summons to protect yourself. Your summons' attacks are reduced during this time",
+        "RuneDescription": "While the Yin-Yang Dao Shield exists, the damage you deal is increased"
+      }
+    ],
+    "review_only": true
+  },
+  {
+    "id": 3025,
+    "rune": 3,
+    "native_type": "0",
+    "ws_type": "5",
+    "variable_rows": 4,
+    "descriptions": [
+      {
+        "Level": "0",
+        "DetailDescription": "Stirs up Yin-Yang Dao qi, converting the mysterious power of your summons to protect yourself. Your summons' attacks are reduced during this time",
+        "RuneDescription": "Increases the shield value of the Yin-Yang Dao Shield"
+      }
+    ],
+    "review_only": true
+  },
+  {
+    "id": 3026,
+    "rune": 0,
+    "native_type": "1",
+    "ws_type": "1",
+    "variable_rows": 1,
+    "descriptions": [
+      {
+        "Level": "0",
+        "DetailDescription": "",
+        "RuneDescription": ""
+      }
+    ],
+    "review_only": true
+  },
+  {
+    "id": 3027,
+    "rune": 0,
+    "native_type": "1",
+    "ws_type": "1",
+    "variable_rows": 4,
+    "descriptions": [
+      {
+        "Level": "0",
+        "DetailDescription": "Strikes a target area with rune energy, damaging enemies and giving allies a damage-absorbing shield. <Br>The shield prioritizes player targets.",
+        "RuneDescription": ""
+      }
+    ],
+    "review_only": true
+  },
+  {
+    "id": 3027,
+    "rune": 1,
+    "native_type": "1",
+    "ws_type": "1",
+    "variable_rows": 4,
+    "descriptions": [
+      {
+        "Level": "0",
+        "DetailDescription": "Strikes a target area with rune energy, damaging enemies and giving allies a damage-absorbing shield. <Br>The shield prioritizes player targets.",
+        "RuneDescription": "After using the skill you always gain a shield, even if you are outside the blast range. Your own shield absorbs more damage and lasts longer."
+      }
+    ],
+    "review_only": true
+  },
+  {
+    "id": 3027,
+    "rune": 2,
+    "native_type": "1",
+    "ws_type": "1",
+    "variable_rows": 4,
+    "descriptions": [
+      {
+        "Level": "0",
+        "DetailDescription": "Strikes a target area with rune energy, damaging enemies and giving allies a damage-absorbing shield. <Br>The shield prioritizes player targets.",
+        "RuneDescription": "When the shield is applied to your own summons, it briefly increases their Attack and Defense."
+      }
+    ],
+    "review_only": true
+  },
+  {
+    "id": 3027,
+    "rune": 3,
+    "native_type": "1",
+    "ws_type": "1",
+    "variable_rows": 4,
+    "descriptions": [
+      {
+        "Level": "0",
+        "DetailDescription": "Strikes a target area with rune energy, damaging enemies and giving allies a damage-absorbing shield. <Br>The shield prioritizes player targets.",
+        "RuneDescription": "Increases the damage dealt by the skill, and briefly increases your Holy damage after use."
+      }
+    ],
+    "review_only": true
+  },
+  {
+    "id": 3028,
+    "rune": 0,
+    "native_type": "1",
+    "ws_type": "1",
+    "variable_rows": 2,
+    "descriptions": [
+      {
+        "Level": "0",
+        "DetailDescription": "Attaches spiritual power to an Amulet to attack the target from a distance<Br>(Tip: After attacking, you automatically aim at the target until it leaves range or you switch targets)<Br>Basic Soul Fire Talisman can only be raised to Level one. After learning the Soul Fire Talisman skill, the level cap opens up to Level three<Br>Basic Soul Fire Talisman cannot carry the effects of Soul Fire Talisman Inscriptions",
+        "RuneDescription": ""
+      }
+    ],
+    "review_only": true
+  },
+  {
+    "id": 3101,
+    "rune": 0,
+    "native_type": "0",
+    "ws_type": "0",
+    "variable_rows": 4,
+    "descriptions": [
+      {
+        "Level": "0",
+        "DetailDescription": "When casting a skill by channeling spiritual power, there is a chance to increase the attributes of yourself and your pets.<Br>Normal slash attacks cannot trigger this",
+        "RuneDescription": ""
+      }
+    ],
+    "review_only": true
+  },
+  {
+    "id": 31040,
+    "rune": 0,
+    "native_type": "2",
+    "ws_type": "2",
+    "variable_rows": 4,
+    "descriptions": [
+      {
+        "Level": "0",
+        "DetailDescription": "When killing a poisoned target, the remaining poison on the target explodes, damaging enemies around it.<Br>Cannot trigger consecutively within a short time",
+        "RuneDescription": ""
+      }
+    ],
+    "review_only": true
+  },
+  {
+    "id": 3104,
+    "rune": 0,
+    "native_type": "0",
+    "ws_type": "0",
+    "variable_rows": 4,
+    "descriptions": [
+      {
+        "Level": "0",
+        "DetailDescription": "When killing a poisoned target, the remaining poison on the target explodes, damaging enemies around it.<Br>Cannot trigger consecutively within a short time",
+        "RuneDescription": ""
+      }
+    ],
+    "review_only": true
+  }
+]

@@ -1,0 +1,5 @@
+--- a/Server/NewServer/src/gameworld/attribute/char_modifier.cpp
++++ b/Server/NewServer/src/gameworld/attribute/char_modifier.cpp
+@@ -9894,1 +9894,1 @@
+-    if (family == 3019 || family == 3025 || family == 3024)return cqyh::taoist::OnCast(caster,family,phase);
++    if (family == 3019 || family == 3025 || family == 3024 || family == 3027)return cqyh::taoist::OnCast(caster,family,phase);

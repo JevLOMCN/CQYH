@@ -1,0 +1,20 @@
+--- a/Server/NewServer/src/gameworld/item/item_bag.cpp
++++ b/Server/NewServer/src/gameworld/item/item_bag.cpp
+@@ -6130,7 +6130,7 @@ INT32 CItemBag::GambleAdvance(INT32 nGambleType, INT32 nGambleLevel)
+     LOG_PROCESS_ERROR(tmpGambleType != ITEMSUBTYPE_INVALID);
+ 
+     data = CDataManager<GAMBLE_DATA>::GetInstance().GetData(nGambleType << 16 | nGambleLevel);
+-    LOG_PROCESS_ERROR(data);
++    LOG_PROCESS_ERROR_RET_CODE(data, errItemCannotUse);
+ 
+     npc = CGameWorld::GetInstance().FindNpc(m_pOwner->GetInteractNpc());
+     PROCESS_ERROR_RET_CODE(npc, errNpcNotFound);
+@@ -6150,7 +6150,7 @@ INT32 CItemBag::GambleAdvance(INT32 nGambleType, INT32 nGambleLevel)
+     PROCESS_ERROR_RET_CODE(GetItemCount(data->nCostItemID) >= data->nCostItemCount, errItemNotEnough);
+ 
+     drop_group_data = CDropManager::GetInstance().GetData(data->NormalDrop.nDropGroupID);
+-    LOG_PROCESS_ERROR(drop_group_data);
++    LOG_PROCESS_ERROR_RET_CODE(drop_group_data, errItemCannotUse);
+ 
+     nResult = DeleteItemId(data->nCostItemID, data->nCostItemCount, ITEMLOG_GAMBLE, FALSE, 0);
+     PROCESS_ERROR(nResult == errSuccess);

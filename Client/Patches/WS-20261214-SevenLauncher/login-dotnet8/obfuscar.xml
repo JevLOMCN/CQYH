@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Obfuscator>
+  <Var name="InPath" value="./publish-temp" />
+  <Var name="OutPath" value="./publish-obf" />
+  <Var name="KeepPublicApi" value="false" />
+  <Var name="HidePrivateApi" value="true" />
+  <Var name="RenameProperties" value="true" />
+  <Var name="RenameEvents" value="true" />
+  <Var name="RenameFields" value="true" />
+  <Var name="UseUnicodeNames" value="true" />
+  <Var name="HideStrings" value="true" />
+  <Var name="OptimizeMethods" value="true" />
+  <Module file="$(InPath)/JinlinLauncher.dll">
+    <SkipType name="Wushuang.Launcher.Program" />
+  </Module>
+  <Module file="$(InPath)/Wushuang.Launcher.Core.dll" />
+</Obfuscator>

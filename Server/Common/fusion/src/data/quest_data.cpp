@@ -1,7 +1,9 @@
 #include "stdafx.h"
 #include "quest_data.h"
+#include "ws_quest_kill_compat.h"
 #include "id_def.h"
 #include "script_mgr.h"
+#include "variable_def.h"
 
 BOOL QUEST_DATA::ReadLine(INT32& rnID, const char*& rpcszName, QUEST_DATA* pData, CTabFile* pTabConfig, INT32 nRow)
 {
@@ -50,7 +52,7 @@ BOOL QUEST_DATA::ReadLine(INT32& rnID, const char*& rpcszName, QUEST_DATA* pData
     if (pData->nQuestID >= 0 && pData->nQuestID < MAX_NORMAL_QUEST_COUNT)
         LOG_PROCESS_ERROR(pData->nMaxCompletedCount == 0 || pData->nMaxCompletedCount == 1);
     else if (pData->nQuestID >= REPEAT_QUEST_START_ID && pData->nQuestID < REPEAT_QUEST_START_ID + MAX_REPEAT_QUEST_COUNT)
-        LOG_PROCESS_ERROR(pData->nMaxCompletedCount > 1 && pData->nMaxCompletedCount < MAX_REPEAT_QUEST_CYCLE);
+        LOG_PROCESS_ERROR(pData->nMaxCompletedCount >= 1 && pData->nMaxCompletedCount < MAX_REPEAT_QUEST_CYCLE);
     READ_INT("ClassLimit", nClassLimit);
     READ_INT("SexLimit", nSexLimit);
     READ_INT("RelationLimit", nRelationLimit);
@@ -124,6 +126,8 @@ BOOL QUEST_DATA::ReadLine(INT32& rnID, const char*& rpcszName, QUEST_DATA* pData
 	READ_INT("TalkNpcID", nTalkNpcID);
 	READ_INT("TalkVarID", nTalkVarID);
 	READ_INT("ExplorVarID", nExploreVarID);
+	LOG_PROCESS_ERROR(pData->nTalkVarID >= INVALID_VARIABLE_ID && pData->nTalkVarID < MAX_VARIABLE_PER_QUEST);
+	LOG_PROCESS_ERROR(pData->nExploreVarID >= INVALID_VARIABLE_ID && pData->nExploreVarID < MAX_VARIABLE_PER_QUEST);
 
     READ_INT("FinishNpcNew", nFinishNpc);
     READ_INT("FinishItem", nFinishItemID);
@@ -255,6 +259,10 @@ BOOL QUEST_DATA::ReadLine(INT32& rnID, const char*& rpcszName, QUEST_DATA* pData
 
     READ_STR("AbandonScriptName", szAbandonScriptName);
 
+#ifdef CQYH_WS_QUEST_COMPAT
+    static_assert(MAX_CONDITION_PER_QUEST == 4);
+    ws_quest_kills::Apply(*pData);
+#endif
 	READ_END(nQuestID);
 }
 

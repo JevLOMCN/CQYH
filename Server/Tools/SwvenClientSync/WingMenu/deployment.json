@@ -1,0 +1,84 @@
+{
+  "version": "v37-wing-full-state-menu-activation",
+  "local_time": "2026-12-12 02:03:02",
+  "backup": "D:\\1.05\\compat-audit-20261212\\wing-menu\\backup-20261212-020213",
+  "files": [
+    {
+      "name": "gameserver64.exe",
+      "target": "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime\\bin\\gameserver\\gameserver64.exe",
+      "candidate": "D:\\1.05\\compat-audit-20261212\\wing-menu\\Server\\gameserver64.exe",
+      "old_sha256": "128B3258A77AE0B1CD64AC1772D58C53A84B4DCEAC0A1BA728A91A90CC57CDEB",
+      "sha256": "253E9E09A2549AC02E450001755C80F443584D9564E458DE549464601BA5E425"
+    },
+    {
+      "name": "gateserver64.exe",
+      "target": "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime\\bin\\gateserver\\gateserver64.exe",
+      "candidate": "D:\\1.05\\compat-audit-20261212\\wing-menu\\Gate\\gateserver64.exe",
+      "old_sha256": "F8EC875608E23732C7F91650837CC1E82A9F23A65C1C408554D7D6C5D93FDD82",
+      "sha256": "701681F350A5074A170F8016A12AB3F19E26A94057E39C0D78BE8CB82D266147"
+    },
+    {
+      "name": "JinlinLauncher.exe",
+      "target": "C:\\CQYH\\swvenClassis\\JinlinLauncher.exe",
+      "candidate": "D:\\1.05\\releases\\Swven-SingleLauncher-20261212-v37-wing-state\\JinlinLauncher.exe",
+      "old_sha256": "58CAE073BAEA11F234DC03DE9078750EFF30A61D9CF757E697EF64A354DBB2EE",
+      "sha256": "5F211E49F89CBD3DD31BFF659AA545B3BFB01ADACD6863B9C7A088E0EEE1BCE0"
+    }
+  ],
+  "ready": true,
+  "client_source": {
+    "source_backup": "D:\\1.05\\compat-audit-20261212\\wing-menu\\source-backup-20261212-020105",
+    "files": [
+      {
+        "candidate": "D:\\1.05\\compat-audit-20261212\\wing-menu\\Native\\OwnedWingStateBridge.h",
+        "target": "D:\\login-dotnet8\\SwvenAdapter\\Native\\OwnedWingStateBridge.h",
+        "old_sha256": null,
+        "sha256": "F3FAF573F455CD525D342796A1EA10E5E015E2D7183B128BCC109BB508327800"
+      },
+      {
+        "candidate": "D:\\1.05\\compat-audit-20261212\\wing-menu\\Native\\RoleDispatchTrace.cpp",
+        "target": "D:\\login-dotnet8\\SwvenAdapter\\Native\\RoleDispatchTrace.cpp",
+        "old_sha256": "6E010EC0C29EB80933AE23947456832DC8DC01376FCCD5FC27A08F6F4D63BF32",
+        "sha256": "E2196D8FDA1FDDCE2EC6342EC2B328B6BC80BA2EFE79EB7F6C5C045C140260D0"
+      },
+      {
+        "candidate": "D:\\1.05\\compat-audit-20261212\\wing-menu\\Managed\\CanonicalWingEnvelope.cs",
+        "target": "D:\\login-dotnet8\\SwvenAdapter\\Runtime\\CanonicalWingEnvelope.cs",
+        "old_sha256": null,
+        "sha256": "AF41AEE65F376D9A9035B21BF1D3A94261D215A93A5E36992CD646C6A01B8E2E"
+      },
+      {
+        "candidate": "D:\\1.05\\compat-audit-20261212\\wing-menu\\Managed\\OwnedLoginBridge.cs",
+        "target": "D:\\login-dotnet8\\SwvenAdapter\\Runtime\\OwnedLoginBridge.cs",
+        "old_sha256": "793EE25255376005148BE39DD047F7A8BA07E41508A0C362B25383C2748EDCFD",
+        "sha256": "2557CD423385D0459A209FB4CBD7D44E2B3ACA91DC2782A0BF83312FDDDCA317"
+      },
+      {
+        "candidate": "D:\\1.05\\compat-audit-20261212\\wing-menu\\Managed\\SwvenAppearanceCodec.cs",
+        "target": "D:\\login-dotnet8\\SwvenAdapter\\Runtime\\SwvenAppearanceCodec.cs",
+        "old_sha256": "0B9D08503211E8E0B9E3BB403EE5F7A4EB9D55F1305C77411E4C5E815ACA6A56",
+        "sha256": "38632F85E6C6F71320080E7636618523308A571D702ACF0C91171A79CFB32BB3"
+      },
+      {
+        "candidate": "D:\\1.05\\compat-audit-20261212\\wing-menu\\Managed\\SwvenBridgeFrames.cs",
+        "target": "D:\\login-dotnet8\\SwvenAdapter\\Runtime\\SwvenBridgeFrames.cs",
+        "old_sha256": "D4D39E60F8BD7F581AB10514F153519C5E9E120E002C56799AE33DC611533744",
+        "sha256": "5F743B3554526A248475EE1720E814FAE4BA7701DC61E1775A40E425459417E5"
+      }
+    ],
+    "native": "1B141D3E19BDF31164F0FD8E2A3709B768457744A6166F566C594B9AA96F57DB",
+    "helper": "46940FD0DCF9283F89CB249F28EAC483A89FC598CBB91DC040C5582565FB0FA1",
+    "launcher": "5F211E49F89CBD3DD31BFF659AA545B3BFB01ADACD6863B9C7A088E0EEE1BCE0",
+    "client_installed": false
+  },
+  "checks": {
+    "gate_appearance": 44,
+    "managed": 64,
+    "server_init": 7,
+    "native": 95
+  },
+  "pak_changed": false,
+  "gui_verified": false,
+  "remote_touched": false,
+  "player_items_or_db_directly_edited": false
+}

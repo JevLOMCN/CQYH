@@ -1,0 +1,178 @@
+{
+  "ready_for_review": false,
+  "installed": false,
+  "frozen_source_unchanged": true,
+  "original_frozen_sha256": {
+    "D:/1.05/1.05CQYH/CQYH/Server/NewServer/inc/gameworld/mage_skills.h": "5840a90be55ba82813bf24a33b18c708651315d9bc2f37a2f15c8d8a32f922f8",
+    "D:/1.05/1.05CQYH/CQYH/Server/NewServer/src/gameworld/object/mage_skills.cpp": "bcfc7b25b22c68f07350f9d77d79a0477fd13e9813aa26a235531608e6ac7f6e",
+    "D:/1.05/1.05CQYH/CQYH/Server/Tools/ClassSkillAudit/Mage/PUBLIC_INTEGRATION.patch": "3382f2f0ee19189fbf465e3d548087342afac07157a013469fbb9e12d8fddd4f"
+  },
+  "module_cpp": "D:\\1.05\\1.05CQYH\\CQYH\\Server\\Tools\\ClassSkillAudit\\Mage\\runes-version\\mage_skills.cpp",
+  "module_header": "D:\\1.05\\1.05CQYH\\CQYH\\Server\\Tools\\ClassSkillAudit\\Mage\\runes-version\\mage_skills.h",
+  "full_review_patch": "D:\\1.05\\1.05CQYH\\CQYH\\Server\\Tools\\ClassSkillAudit\\Mage\\runes-version\\INTEGRATION_REVIEW.patch",
+  "replacement_sha256": {
+    "mage_skills.cpp": "4e5a4058724250d5e5767bc2b08152b9007ee5e165da60c4e1ce740236e9c0b7",
+    "mage_skills.h": "aa7fd54e5016b9f3491b2612607d5c3f541931322637d5dbebd464547b5efa43",
+    "INTEGRATION_REVIEW.patch": "da004b090ba6473b50c7b1f834a64a8d167b6fe8a14eaae1494f6acd0303a36d"
+  },
+  "review_shared_source_drift": [],
+  "current_rebase": {
+    "success": true,
+    "runtime_written": false,
+    "baseline_hashes": {
+      "spell.txt": "653a923c1ea62fef57d5da7e6f5a1abcf1ec43a830365e8e14f2ec0071dec36d",
+      "spell_var.txt": "887f126b974be0dc9ceddb2e358b27e5572b49bd09e667295a9f805d014e5d20",
+      "aura.txt": "d3c59272b4544b69c1d3150b23c0b2bef6d869acfbed140b5c26f868158e9d71",
+      "missile.txt": "b26897782a5ff79445ff6397a734cd9cb0190872100573114829c8b1f01cf2e0",
+      "modifier_tree.mdf": "a0f9921c65629c1d49a6daa30c5106627d8b26791da099f5370190e30ce06bd7"
+    },
+    "generators": {
+      "stage_mage_awakened.py": "9ca87618c9300ae91909dc6a7a596f80bd4a6e81b52e2342672746a3e12817fa",
+      "stage_mage_basic_fireball.py": "3319d623a61b9effd66c8b3c0150ab80bbb6fd50ac805236e0237e7c7ceeb2e9",
+      "stage_mage_support.py": "b54d52741a9935c6954998571aea2dfd8866c06796578ea12235e27ed922cc2c",
+      "stage_mage_arcana.py": "bd32083908d361dc9eed7d48e8d3b1a6592b26d70416c467fbbc3208b70e55df",
+      "stage_mage_elements.py": "9b8f6ef0f1b642959a180e73bb974b882c3313c3a082f733ddce6dcb48d8f8b7",
+      "stage_mage_starfall.py": "6e51102e8e196ca3d08edcb457c1db547e1610b205444a345bed08339be65184",
+      "stage_mage_void.py": "539c8b1f8c57b88e7ee5620acebfcb191ccdece505fcac89ed984d9af5fd011a",
+      "stage_mage_element_runes.py": "983c0b96385bb523c2266ae71ab83e77265704307da157d5ab6c283be9df8bfa"
+    },
+    "final_candidate": "D:\\1.05\\1.05CQYH\\CQYH\\Server\\Tools\\ClassSkillAudit\\Mage\\rebased-20261130-194826\\element-runes-candidate",
+    "source_requires_integration": "D:\\1.05\\1.05CQYH\\CQYH\\Server\\Tools\\ClassSkillAudit\\Mage\\runes-version",
+    "requires_freeze_release": true,
+    "ws_verified": false,
+    "gui_verified": false,
+    "note": "Preserves current deployed Taoist/Warrior/Archer rows and old MDF nodes. Requires corrected lifecycle-version module and its reviewed integration; old frozen player formula remains blocked. Regenerate again if runtime hashes change before deployment."
+  },
+  "native_lifecycle_test": {
+    "success": true,
+    "lifecycle_checks": 25,
+    "kind": "isolated actual map methods",
+    "ws_verified": false
+  },
+  "native_player_formula_test": {
+    "success": true,
+    "native_formula_cases": 98328,
+    "old_zero_random_failures": 98289,
+    "ws_verified": false
+  },
+  "requires_explicit_coordinated_window": true,
+  "requires_freeze_release": true,
+  "ws_verified": false,
+  "gui_verified": false,
+  "remaining": [
+    "2557magicaccuracy lacks authoritative numeric data",
+    "2559 enhanced linkage remains outstanding",
+    "2555/2556 authoritative gameplay pending",
+    "Real WS rune damage/timer/expiry/rollback/ownership acceptance outstanding; ice188ms is reconstructed"
+  ],
+  "runtime_baseline_drift": [],
+  "integration_idempotence": {
+    "success": true,
+    "second_application_changes": 0,
+    "shared_source_written": false,
+    "ws_verified": false
+  },
+  "native_element_routes_test": {
+    "success": true,
+    "element_route_checks": 561,
+    "ws_verified": false
+  },
+  "reference_element_routes_audit": {
+    "success": true,
+    "reference_files_sha256": {
+      "D:\\TLCY\\\u5929\u9f99\u4f20\u6c38\\\u6e38\u620f\u6570\u636e\\Database\\System\\\u6280\u80fd\u6570\u636e\\\u6280\u80fd\u6570\u636e\\2558-0-\u6cd5\u5e08-\u5143\u7d20\u661f\u8fb0-0-\u5168\u94ed\u6587-\u706b\u7cfb-\u89e6\u53d1\u5224\u5b9a.txt": "31bc817d5be1d4e91f082c0d7e8b85258efe4c49a13af1f596c390957f491e7f",
+      "D:\\TLCY\\\u5929\u9f99\u4f20\u6c38\\\u6e38\u620f\u6570\u636e\\Database\\System\\\u6280\u80fd\u6570\u636e\\\u6280\u80fd\u6570\u636e\\2558-0-\u6cd5\u5e08-\u5143\u7d20\u661f\u8fb0-0-\u5168\u94ed\u6587-\u51b0\u7cfb-\u89e6\u53d1\u5224\u5b9a.txt": "d0e3412ac346d3cacd47d223654e779f5465653a5abb7dcfcc7556cd7a58b584",
+      "D:\\TLCY\\\u5929\u9f99\u4f20\u6c38\\\u6e38\u620f\u6570\u636e\\Database\\System\\\u6280\u80fd\u6570\u636e\\\u6280\u80fd\u6570\u636e\\2558-0-\u6cd5\u5e08-\u5143\u7d20\u661f\u8fb0-0-\u5168\u94ed\u6587-\u96f7\u7cfb-\u89e6\u53d1\u5224\u5b9a.txt": "d453db42139ca1aae911b10265f8fb29135b145969951da280121a5b46851aaa"
+    },
+    "routing_matrix": [
+      {
+        "element": 0,
+        "rune": 0,
+        "ordinary": true,
+        "reference_child": "\u6cd5\u5e08-\u5143\u7d20\u661f\u8fb0-0-\u65e0\u94ed\u6587-\u706b\u7cfb-\u89e6\u53d1\u5224\u5b9a"
+      },
+      {
+        "element": 0,
+        "rune": 1,
+        "ordinary": false,
+        "reference_child": "\u6cd5\u5e08-\u5143\u7d20\u661f\u8fb0-1-\u711a\u85aa\u5370-\u706b\u7cfb-\u89e6\u53d1\u5224\u5b9a"
+      },
+      {
+        "element": 0,
+        "rune": 2,
+        "ordinary": true,
+        "reference_child": "\u6cd5\u5e08-\u5143\u7d20\u661f\u8fb0-0-\u65e0\u94ed\u6587-\u706b\u7cfb-\u89e6\u53d1\u5224\u5b9a"
+      },
+      {
+        "element": 0,
+        "rune": 3,
+        "ordinary": true,
+        "reference_child": "\u6cd5\u5e08-\u5143\u7d20\u661f\u8fb0-0-\u65e0\u94ed\u6587-\u706b\u7cfb-\u89e6\u53d1\u5224\u5b9a"
+      },
+      {
+        "element": 1,
+        "rune": 0,
+        "ordinary": true,
+        "reference_child": "\u6cd5\u5e08-\u5143\u7d20\u661f\u8fb0-0-\u65e0\u94ed\u6587-\u51b0\u7cfb-\u89e6\u53d1\u5224\u5b9a"
+      },
+      {
+        "element": 1,
+        "rune": 1,
+        "ordinary": true,
+        "reference_child": "\u6cd5\u5e08-\u5143\u7d20\u661f\u8fb0-0-\u65e0\u94ed\u6587-\u51b0\u7cfb-\u89e6\u53d1\u5224\u5b9a"
+      },
+      {
+        "element": 1,
+        "rune": 2,
+        "ordinary": true,
+        "reference_child": "\u6cd5\u5e08-\u5143\u7d20\u661f\u8fb0-0-\u65e0\u94ed\u6587-\u51b0\u7cfb-\u89e6\u53d1\u5224\u5b9a"
+      },
+      {
+        "element": 1,
+        "rune": 3,
+        "ordinary": false,
+        "reference_child": "\u6cd5\u5e08-\u5143\u7d20\u661f\u8fb0-3-\u971c\u6078\u5370-\u51b0\u7cfb-\u89e6\u53d1\u5224\u5b9a"
+      },
+      {
+        "element": 2,
+        "rune": 0,
+        "ordinary": true,
+        "reference_child": "\u6cd5\u5e08-\u5143\u7d20\u661f\u8fb0-0-\u65e0\u94ed\u6587-\u96f7\u7cfb-\u89e6\u53d1\u5224\u5b9a"
+      },
+      {
+        "element": 2,
+        "rune": 1,
+        "ordinary": true,
+        "reference_child": "\u6cd5\u5e08-\u5143\u7d20\u661f\u8fb0-0-\u65e0\u94ed\u6587-\u96f7\u7cfb-\u89e6\u53d1\u5224\u5b9a"
+      },
+      {
+        "element": 2,
+        "rune": 2,
+        "ordinary": false,
+        "reference_child": "\u6cd5\u5e08-\u5143\u7d20\u661f\u8fb0-2-\u96f7\u52ab\u5370-\u96f7\u7cfb-\u89e6\u53d1\u5224\u5b9a"
+      },
+      {
+        "element": 2,
+        "rune": 3,
+        "ordinary": true,
+        "reference_child": "\u6cd5\u5e08-\u5143\u7d20\u661f\u8fb0-0-\u65e0\u94ed\u6587-\u96f7\u7cfb-\u89e6\u53d1\u5224\u5b9a"
+      }
+    ],
+    "native_parameter_sha256": "887f126b974be0dc9ceddb2e358b27e5572b49bd09e667295a9f805d014e5d20",
+    "native_coefficients_equal_across_runes": true,
+    "parameter_checks": 16,
+    "matching_rune_special_effects_restored": false,
+    "ws_verified": false
+  },
+  "native_element_runes_test": {
+    "success": true,
+    "rune_checks": 924,
+    "ws_verified": false
+  },
+  "live_precheck_block": "RUNE_LIVE_PRECHECK_BLOCK.json",
+  "replacement_cpp": "live-amendment/mage_skills.cpp",
+  "note": "Prior frozen review package is historical; coordinator deployed learned-passive and ExCast timing/lifetime repairs. Three effects passed real WS on this GS. Do not blindly install the old package.",
+  "archived_prior_bundle": true,
+  "superseded_by_actual_deployment_gs_sha256": "de14af6e7909a00024180f554590ab39d6d5aaf022a935d0ef3343cf8d0bdbea",
+  "actual_ws_acceptance": "THREE_RUNE_WS_VERIFICATION.json"
+}

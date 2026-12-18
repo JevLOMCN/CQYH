@@ -1,0 +1,10 @@
+from pathlib import Path
+import re
+b=Path(r'D:\1.05\1.05CQYH\CQYH\Server\build\release-publish-20261201-v2');a=Path(r'D:\1.05\compat-audit-20261211\privilege-align');stage=a/'stage';stage.mkdir(exist_ok=True);wd=b/'NewServer/src/gameworld'
+steps=['@echo off','call "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Auxiliary\\Build\\vcvars64.bat" -vcvars_ver=14.43 >nul','if errorlevel 1 exit /b 1',f'cd /d "{wd}"'];lines=(wd/'gameworld.dir/Release/gameworld.tlog/CL.command.1.tlog').read_text('utf16').splitlines()
+for name in ['item_bag','aura_instance']:
+ cmds=[lines[i+1] for i,x in enumerate(lines[:-1]) if x.startswith('^') and x.endswith('\\'+name.upper()+'.CPP')];assert len(cmds)==1;cmd=re.sub(r'/Yu"[^"]+"','/Y-',cmds[0]);cmd=re.sub(r'/Fo"[^"]+"',lambda m:'/Fo"'+str(stage/(name+'.obj')).replace('\\','/')+'"',cmd);cmd=re.sub(r'/Fd"[^"]+"',lambda m:'/Fd"'+str(stage/(name+'.pdb')).replace('\\','/')+'"',cmd);rsp=stage/(name+'.rsp');rsp.write_text(cmd,encoding='utf8');steps += [f'cl @"{rsp}"','if errorlevel 1 exit /b 1']
+cmd=Path(r'D:\1.05\compat-audit-20261211\f12-basic\stage\world-lib.rsp').read_text('utf8');cmd=re.sub(r'/OUT:"[^"]+"',lambda m:'/OUT:"'+str(stage/'gameworld.lib').replace('\\','/')+'"',cmd,flags=re.I)
+for name in ['item_bag','aura_instance']:cmd=re.sub(r'GAMEWORLD.DIR\\RELEASE\\'+name.upper()+r'\.OBJ',lambda m:'"'+str(stage/(name+'.obj')).replace('\\','/')+'"',cmd,flags=re.I)
+(stage/'world-lib.rsp').write_text(cmd,encoding='utf8');steps += [f'lib @"{stage/"world-lib.rsp"}"','if errorlevel 1 exit /b 1']
+old=Path(r'D:\1.05\compat-audit-20261211\f12-basic\stage');cmd=(old/'gameserver-link.rsp').read_text('utf8').replace(str(old/'gameworld.lib').replace('\\','/'),str(stage/'gameworld.lib').replace('\\','/')).replace(str(old/'gameserver64.').replace('\\','/'),str(stage/'gameserver64.').replace('\\','/'));(stage/'gameserver-link.rsp').write_text(cmd,encoding='utf8');steps += [f'cd /d "{b/"NewServer/src/gameserver"}"',f'link @"{stage/"gameserver-link.rsp"}"','if errorlevel 1 exit /b 1'];(stage/'build.cmd').write_text('\n'.join(steps)+'\n',encoding='ascii')

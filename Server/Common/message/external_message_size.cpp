@@ -1,4 +1,4 @@
-#include "stdafx.h"
+﻿#include "stdafx.h"
 
 //**** gen result begin ****//
 // unmatched message id : m2c_sync_friend_intimacy_list(667)
@@ -36,7 +36,7 @@ INT32 g_nS2CMessageSize[] = {
        28,    //  16 G2C_SYNC_REFINE
        -1,    //  17 G2C_SYNC_ITEM_BAG
        -1,    //  18 G2C_SYNC_SPELL_BOOK
-       70,    //  19 G2C_SYNC_SPELL_SLOT
+      118,    //  19 G2C_SYNC_SPELL_SLOT: 29 native slots, including second active row
        -1,    //  20 G2C_SYNC_QUEST_LIST
       770,    //  21 G2C_SYNC_KILL_NPC_QUEST
       338,    //  22 G2C_SYNC_REPUTATION
@@ -161,7 +161,7 @@ INT32 g_nS2CMessageSize[] = {
         6,    // 141 G2C_ACTIVATE_MOUNT
         7,    // 142 G2C_CHAR_ON_MOUNT
         6,    // 143 G2C_CHAR_OFF_MOUNT
-      675,    // 144 G2C_SYNC_MONEY
+      963,    // 144 G2C_SYNC_MONEY
        30,    // 145 G2C_MONEY_CHANGE
        24,    // 146 G2C_GENERATE_DROP_FROM_OBJECT
        -1,    // 147 G2C_SYNC_DROP_LIST
@@ -312,6 +312,7 @@ INT32 g_nS2CMessageSize[] = {
         8,    // 292 G2C_CHAR_WING
        13,    // 293 G2C_WING_INFO
         10,    // 294 G2C_MOUNT_SOUL_INFO
+        9,    // 295 G2C_SYNC_SPELL_CHARGES
         0,
         0,
         0,
@@ -526,8 +527,7 @@ INT32 g_nS2CMessageSize[] = {
         0,
         0,
         0,
-        0,
-        0,
+        -1,
         0,
         0,
        59,    // 513 M2C_SYNC_ROLE_INFO
@@ -867,7 +867,7 @@ INT32 g_nS2CMessageSize[] = {
         0,
         0,
         0,
-        0,
+        -1, //850 WS_COMMERCE_MESSAGE
         0,
         0,
         0,
@@ -1554,7 +1554,7 @@ INT32 g_nC2SMessageSize[] = {
         0,
         0,
         0,
-        0,
+        -1,
         0,
         0,
         0,
@@ -1894,7 +1894,7 @@ INT32 g_nC2SMessageSize[] = {
         0,
         0,
         0,
-        0,
+        -1, //850 WS_COMMERCE_MESSAGE
         0,
         0,
         0,
@@ -2367,7 +2367,7 @@ const char* g_szS2CMessageName[] = {
     "g2c_char_wing",
     "g2c_wing_info",
     "g2c_mount_soul_info",
-    "undefined s2c message",
+    "g2c_sync_spell_charges",
     "undefined s2c message",
     "undefined s2c message",
     "undefined s2c message",

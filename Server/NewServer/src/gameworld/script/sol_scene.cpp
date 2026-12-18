@@ -191,6 +191,11 @@ int sol_scene_open(lua_State* L)
     type5.set_function("Say", [](CScene* self, unsigned int dwTargetID, unsigned int dwLocation, const char* pcszMessage) -> decltype(auto) { return static_cast<bool>(self->Say(dwTargetID,dwLocation,pcszMessage)); });
     auto type6 = cqyh::lua::usertype<CSceneStaticData>(L, globals, "CSceneStaticData", "CSceneStaticData");
     type6.set_function("FindTeleportPoint", [](CSceneStaticData* self, signed int nPointID) -> decltype(auto) { return self->FindTeleportPoint(nPointID); });
+    type6.set_function("HasSingleNpc", [](CSceneStaticData* self, int id) {
+        if (id < 0 || id >= self->GetSingleNpcCount()) return false;
+        const auto* point = self->GetSingleNpc(id);
+        return point && point->bAutoSpawn;
+    });
     type6.set_function("GetSingleNpcCount", [](CSceneStaticData* self) -> decltype(auto) { return self->GetSingleNpcCount(); });
     type6.set_function("GetSingleNpc", [](CSceneStaticData* self, const char* pcszName) -> decltype(auto) { return self->GetSingleNpc(pcszName); });
     type6.set_function("GetSingleNpcByName", [](CSceneStaticData* self, NAMEID qwNameID) -> decltype(auto) { return self->GetSingleNpcByName(qwNameID); });

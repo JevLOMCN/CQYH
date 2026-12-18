@@ -1,0 +1,5 @@
+Rank	PoisonFlat	PoisonRate	AreaChancePerPetLevel	AreaFlat	AreaRate	AreaBeforeEffect
+0	3	2000	300	3	2000	18680
+1	5	2000	300	5	2000	18680
+2	7	2000	300	7	2000	18680
+3	10	2000	300	10	2000	18680

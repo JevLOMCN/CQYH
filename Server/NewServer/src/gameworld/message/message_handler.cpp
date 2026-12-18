@@ -1,6 +1,13 @@
 #include "stdafx.h"
+#include "ws_appearance_runtime.h"
+#include "ws_user_feedback.h"
+#include "ws_elite_runtime.h"
+#include "ws_dragon_runtime.h"
+#include "ws_awakening.h"
+#include "level_skills.h"
 #include "sol_bindings.h"
 #include "message_handler.h"
+#include "ws_starter_weapon.h"
 
 #include "imessage_notifier.h"
 #include "g2c_message.h"
@@ -14,6 +21,7 @@
 #include "scene.h"
 #include "region.h"
 #include "role.h"
+#include "ws_cut_pill.h"
 #include "hero.h"
 #include "spell_config.h"
 #include "script_mgr.h"
@@ -21,6 +29,10 @@
 #include "level_data.h"
 #include "rsa_sign.h"
 #include "guild_mgr.h"
+#include "sabac_mgr.h"
+#include "../item/ws_equipped_skill.inc"
+#include "item.h"
+#include "item_bag.h"
 #include "gs_guild.h"
 #include "server_config.h"
 #include "anti_cheat.h"
@@ -70,6 +82,9 @@ BOOL CCliMessageHandler::Init(IMessageNotifier* poNotifier, IPacketAllocator* po
 
 	memset(m_MessageInfo, 0, sizeof(m_MessageInfo));
 
+    REGISTER_MESSAGE(509, &CCliMessageHandler::OnWsDragon, TRUE);
+    REGISTER_MESSAGE(510, &CCliMessageHandler::OnWsTalent, TRUE);
+    REGISTER_MESSAGE(511, &CCliMessageHandler::OnWsPrivilege, TRUE);
 	REGISTER_MESSAGE(c2g_loadfinish,                	&CCliMessageHandler::OnLoadFinish,          FALSE);
 	REGISTER_MESSAGE(c2g_gpk_auth_data,                	&CCliMessageHandler::OnGpkAuthData,         FALSE);
 
@@ -167,7 +182,7 @@ BOOL CCliMessageHandler::Init(IMessageNotifier* poNotifier, IPacketAllocator* po
 //	REGISTER_MESSAGE(c2g_confirm_publish_quest,			&CCliMessageHandler::OnConfirmPublishQuest, TRUE);
 	REGISTER_MESSAGE(c2g_talk_to_npc,					&CCliMessageHandler::OnTalkToNpc,	        TRUE);
 	REGISTER_MESSAGE(c2g_explore_zone,					&CCliMessageHandler::OnExploreZone,	        TRUE);
-//	REGISTER_MESSAGE(c2g_fly_to_quest_zone,				&CCliMessageHandler::OnFlyToQuestZone,      TRUE);
+	REGISTER_MESSAGE(c2g_fly_to_quest_zone,				&CCliMessageHandler::OnFlyToQuestZone,      TRUE);
 //	REGISTER_MESSAGE(c2g_generate_circle_quest,			&CCliMessageHandler::OnGenerateCircleQuest,	TRUE);
 //	REGISTER_MESSAGE(c2g_buy_daily_quest_complete_time,	&CCliMessageHandler::OnBuyDailyQuestCompleteTime, TRUE);
 //	REGISTER_MESSAGE(c2g_daily_quest_complete_shot_cut,	&CCliMessageHandler::OnDailyQuestCompleteShotCut, TRUE);
@@ -382,6 +397,12 @@ void CCliMessageHandler::OnLoadFinish(CRole* poRole, const char* pData)
 	CScene* poScene = NULL;
 	UINT32 dwClientSessionID = 0;
 
+	// WS clients can acknowledge with642 and then legacy12 again after the
+	// enter-scene response. Never AddRole twice or kick an already playing role
+	// for a duplicate successful readiness notification.
+	if (pMsg->nErrCode == errSuccess && poRole->GetState() == rsPlaying && poRole->GetScene() != NULL)
+		return;
+
 	LOG_PROCESS_ERROR(rsWaitClientLoad == poRole->GetState() || rsJumpInGSWaitClientLoad == poRole->GetState());
 	LOG_PROCESS_ERROR(pMsg->nErrCode == errSuccess);
 	LOG_PROCESS_ERROR(poRole->GetScene() == NULL);
@@ -395,9 +416,6 @@ void CCliMessageHandler::OnLoadFinish(CRole* poRole, const char* pData)
 
 	nRetCode = poScene->AddRole(poRole, soatLogin);
 	LOG_PROCESS_ERROR(nRetCode);
-
-	// the role does not get its own appear data: tell the client which wing is worn (login, scene change, jump)
-	poRole->SyncWingInfo(FALSE);
 
 	{
 		CAura* pAura = NULL;
@@ -423,13 +441,65 @@ void CCliMessageHandler::OnLoadFinish(CRole* poRole, const char* pData)
     }
 
     poRole->ClearInJump();
-    poRole->ClearInLogin();
+    if(poRole->IsInLogin()) {
+        const int left=poRole->GetVariable(cqyh::cut_pill::Slot);
+        if(left>0)cqyh::cut_pill::Notify(poRole,left);
+        poRole->GetQuestList().ResumeMainStory(false);
+        const UINT32 owner=CSabacMgr::GetInstance().GetOccupyGuildID(poRole->GetServerGroup());
+        auto* guild=owner ? CGuildMgr::GetInstance().FindGuild(owner) : nullptr;
+        if(guild && owner==poRole->GetGuildID() && guild->GetLeaderID()==poRole->GetObjID()) {
+            char welcome[256]={};
+            const int n=snprintf(welcome,sizeof(welcome),reinterpret_cast<const char*>(u8"欢迎沙巴克城主【%s】上线！"),poRole->GetName());
+            if(n>0 && n<sizeof(welcome)) {
+                const BOOL sent=CCliMessageHandler::GetInstance().DoMSChatMessage(CHAT_SYSTEM_ID,"",cctGroup,cltGMTrumpet,
+                    poRole->GetServerGroup(),FALSE,welcome,n+1);
+                INF("SabacWelcome role=%u owner=%u queued=%d",poRole->GetObjID(),owner,sent);
+            }
+        }
+    }
+    {
+        const bool replayWeapon=poRole->IsInLogin();
+        poRole->ClearInLogin();
+        if(replayWeapon) {
+        if(auto mainHand=poRole->GetItemBag()->GetItem(CONSLOT_EQUIPPED,NES_MAIN_HAND)) {
+            const int equipped=WsEquippedSkill(mainHand->m_iteminfo.m_nTemplateID);
+            if(equipped) DoLearnItemSpell(poRole,equipped,0,NES_MAIN_HAND);
+        }
+        }
+    }
 
 	nRetCode = CCliMessageHandler::GetInstance().DoSyncDoorState(poRole, poScene);
 	LOG_CHECK_ERROR(nRetCode);
 
 	nRetCode = CCliMessageHandler::GetInstance().DoSyncSceneVariables(poRole, poScene);
 	LOG_CHECK_ERROR(nRetCode);
+
+	// The actor/HUD can be recreated during map loading. Replay real state only
+	// after AddRole and scene setup; constructor-time dirty notifications are not
+	// a substitute for a snapshot at this readiness boundary. The WS codec also
+	// emits the verified per-attribute events used by its HUD subscribers.
+	cqyh::level_skills::Sync(poRole);
+    // Authoritative scene entry snapshot, after equipment, level skills and auras.
+    // Do not resend the bag or spell book already sent during login.
+    cqyh::appearance::Refresh(poRole);
+	LOG_CHECK_ERROR(DoSyncAttrList(poRole));
+	LOG_CHECK_ERROR(DoTalentAttributes(poRole));
+    LOG_CHECK_ERROR(DoSyncRolePow(poRole,poRole));
+	LOG_CHECK_ERROR(DoSyncHp(poRole));
+	LOG_CHECK_ERROR(DoSyncMp(poRole));
+	LOG_CHECK_ERROR(DoSyncClientVariables(poRole));
+	// A saved corpse needs the same death-panel data after every scene load.
+	if (poRole->IsDead()) LOG_CHECK_ERROR(DoReviveInfo(poRole));
+	// The owner receives no normal self-appear packet. Restore its authoritative
+	// worn wing only after attributes/options/aura and scene setup have finished;
+	// their native actor updates can rebuild the model and discard an earlier
+	// attachment. Once per accepted readiness boundary, never a periodic refresh.
+	poRole->SyncWingInfo(FALSE);
+	cqyh::elite_panel::SendSnapshot(poRole);
+	INF("Scene-ready snapshot role=%u scene=%d hp=%d/%d mp=%d/%d walk=%d run=%d",
+		poRole->GetObjID(), poRole->GetSceneTempID(), poRole->GetHp(),
+		poRole->GetAttr(catMaxHp), poRole->GetMp(), poRole->GetAttr(catMaxMp),
+		poRole->GetAttr(catWalkSpeed), poRole->GetAttr(catRunSpeed));
 
 	GS_SYS_LOG_SUCCESS(poRole);
 	return;
@@ -470,6 +540,8 @@ void CCliMessageHandler::OnUpdateClientVaraible(CRole* poRole, const char* pData
 	C2G_UPDATE_CLIENT_VARIABLE* pMsg = (C2G_UPDATE_CLIENT_VARIABLE*)pData;
 
 	nRetCode = poRole->SetClientVariable(pMsg->byVarIndex, pMsg->nVarValue);
+    if (nRetCode && pMsg->byVarIndex == cqyh::starter_weapon::Index)
+        cqyh::starter_weapon::Refresh(poRole, true);
 	LOG_PROCESS_ERROR(nRetCode);
 
 	return;
@@ -836,6 +908,10 @@ BOOL CCliMessageHandler::DoErrorCodeNotify(CRole* poRole, INT32 nErrCode, INT32 
 	G2C_ERROR_NOTIFY* pMsg = NULL;
 
 	LOG_PROCESS_ERROR(poRole);
+    // Already-explained failures must not become an unrelated WS error.
+    if(nErrCode==errItemNoConsumeUse)return TRUE;
+    if(nErrCode==errItemNotReady)return TRUE; // Cooldown rejection is intentionally silent.
+    if(nErrCode==errRoleLowLevel){poRole->Say(poRole->GetObjID(),cltNormal,cqyh::user_feedback::LowLevel());return TRUE;}
 
 	pMsg = (G2C_ERROR_NOTIFY*)m_poPacketAllocator->Alloc(sizeof(G2C_ERROR_NOTIFY));
 	LOG_PROCESS_ERROR(pMsg);
@@ -988,6 +1064,9 @@ Exit0:
 
 BOOL CCliMessageHandler::DoSyncGameDataEnd(CRole* poRole)
 {
+    DoTalentData(poRole,TRUE,0);
+    cqyh::dragon::Sync(poRole);
+    cqyh::awakening::Sync(poRole);
 	INT32 nRetCode = 0;
 	G2C_SYNC_GAME_DATA_END* pMsg = NULL;
 
@@ -1073,6 +1152,7 @@ BOOL CCliMessageHandler::DoDLRoleLogout(CRole* poRole, BOOL bInJump)
 	pMsg->dwSessionID = poRole->GetSessionID();
 	pMsg->bInJump = bInJump;
 
+	pMsg->dwSize = MAX_MESSAGE_SIZE - sizeof(InternalMessage::G2O_ROLE_LOGOUT);
 	nRetCode = poRole->Save(pMsg->szData, pMsg->dwSize);
 	LOG_PROCESS_ERROR(nRetCode);
 
@@ -2311,45 +2391,37 @@ Exit0:
 
 void CCliMessageHandler::OnPetChangeState(CRole *poRole, const char *pData)
 {
-    INT32       nRetCode = 0;
-    INT32       nResult = errUnknownError;
-    UINT32      dwNpcID = 0;
-    INT32       nNewPetState = 0;
-    CNpc        *poNpc = NULL;
-    C2G_CHANGE_PET_STATE *pMsg = (C2G_CHANGE_PET_STATE*)pData;
+    if (!poRole || !pData) return;
+    const auto* request = reinterpret_cast<const C2G_CHANGE_PET_STATE*>(pData);
+    const INT32 current = poRole->GetPetState();
+    const INT32 state = request->byState == psInvalid
+        ? (current == psIdle ? psFight : psIdle) : request->byState;
+    if (state <= psInvalid || state >= psTotal) return;
 
-    if (pMsg->byState == psInvalid)
+    // Ctrl+A toggles (0). The pet bar may also resend an explicit state.
+    // Never pass the BOOL result of ChangePetAI as an error number (0 = unknown).
+    const INT32 count = poRole->GetPetCount();
+    if (state == current)
     {
-        LOG_PROCESS_ERROR(poRole->GetPetState() != psInvalid);
-        nNewPetState = (poRole->GetPetState() == psIdle ? psFight : psIdle);
-        poRole->SetPetState(nNewPetState);
-    }
-    else
-    {
-        PROCESS_ERROR_RET_CODE(pMsg->byState != poRole->GetPetState(), errPetStateSame);
-        LOG_PROCESS_ERROR(pMsg->byState > psInvalid && pMsg->byState < psTotal);
-        poRole->SetPetState(pMsg->byState);
+        if (count > 0) poRole->ErrorCodeNotify(errPetStateSame, 0, 0);
+        return;
     }
 
-    PROCESS_SUCCESS(0 == poRole->GetPetCount());
-
-    for (INT32 nIndex = 0; nIndex < poRole->GetPetCount(); ++nIndex)
+    poRole->SetPetState(state);
+    if (count <= 0) return; // Keep the preference for the next summon.
+    bool hasPet = false;
+    for (INT32 index = 0; index < count && index < poRole->GetMaxPetCount(); ++index)
     {
-        dwNpcID = poRole->GetPetNpcID(nIndex);
-        poNpc = CGameWorld::GetInstance().FindNpc(dwNpcID);
-        LOG_PROCESS_ERROR(poNpc);
-
-        nRetCode = poNpc->ChangePetAI(poRole->GetPetState());
-        LOG_CHECK_ERROR(nRetCode);
+        CNpc* pet = CGameWorld::GetInstance().FindNpc(poRole->GetPetNpcID(index));
+        // A pet can expire between the key press and the server frame.
+        if (!pet || pet->IsDead() || pet->GetHostID() != poRole->GetObjID()) continue;
+        hasPet = true;
+        // Script-driven summons also read the owner's state directly.
+        const BOOL changed = pet->ChangePetAI(state);
+        LOG_CHECK_ERROR(changed);
     }
-
-	poRole->ErrorCodeNotify(errPetChangeStateSuccess, poRole->GetPetState(), 0);
-    return;
-Exit1:
-    return;
-Exit0:
-	poRole->ErrorCodeNotify(nRetCode, nResult, 0);
-    return;
+    // State 0 clears the UI when the last summon has just disappeared.
+    poRole->ErrorCodeNotify(errPetChangeStateSuccess, hasPet ? state : psInvalid, 0);
 }
 
 BOOL CCliMessageHandler::DoMSCallLuaFunction(const char* pcszScriptName, const char* pcszFuncName, INT32 nValue1, INT32 nValue2, INT32 nValue3)

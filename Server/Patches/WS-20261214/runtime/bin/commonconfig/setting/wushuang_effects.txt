@@ -1,0 +1,15 @@
+Key	Value
+MeteorWaveIntervalMs	1000
+ShieldDodgeBasisPoints	9000
+ShieldDispelIntervalMs	1000
+DragonSoulHighHitBasisPoints	2000
+DragonSoulHealBasisPoints	100
+DragonSoulHolyBasisPoints	10
+AreaExtraDamageBasisPoints	2500
+StrideSpeedBasisPoints	1000
+MarkDurationMs	10000
+SupremePeriodMs	30000
+SupremeHolyDurationMs	10000
+GoldenArmorDurationMs	5000
+SweetRainCooldownMs	30000
+MeteorDamageScaleBasisPoints	10000

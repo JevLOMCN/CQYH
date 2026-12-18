@@ -1,0 +1,55 @@
+{
+  "success": true,
+  "candidates": [
+    {
+      "candidate": "core",
+      "success": true,
+      "preserved": {
+        "spell.txt": 3883,
+        "spell_var.txt": 7455
+      },
+      "preserved_mdf_nodes": 18553
+    },
+    {
+      "candidate": "shield",
+      "success": true,
+      "preserved": {
+        "spell.txt": 3884,
+        "aura.txt": 1959
+      },
+      "preserved_mdf_nodes": 18553
+    },
+    {
+      "candidate": "moon",
+      "success": true,
+      "preserved": {
+        "spell.txt": 3880,
+        "spell_var.txt": 7453,
+        "npc.txt": 2584,
+        "pet.txt": 74,
+        "new_ai.txt": 1260,
+        "aura.txt": 1959
+      },
+      "preserved_mdf_nodes": 18553
+    },
+    {
+      "candidate": "strengthen",
+      "success": true,
+      "preserved": {
+        "spell.txt": 3887,
+        "aura.txt": 1959
+      },
+      "preserved_mdf_nodes": 18553
+    },
+    {
+      "candidate": "basic-variants",
+      "success": true,
+      "preserved": {
+        "spell.txt": 3885
+      }
+    }
+  ],
+  "live_writes": false,
+  "ws_verified": false,
+  "gui_verified": false
+}

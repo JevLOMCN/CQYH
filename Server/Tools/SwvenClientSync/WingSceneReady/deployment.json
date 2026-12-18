@@ -1,0 +1,21 @@
+{
+  "version": "v39-wing-scene-ready-order",
+  "local_time": "2026-12-12 02:26:10",
+  "backup": "D:\\1.05\\compat-audit-20261212\\wing-entry\\backup-20261212-022528",
+  "files": [
+    {
+      "target": "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime\\bin\\gameserver\\gameserver64.exe",
+      "sha256": "BD3F4822F4FF2D128CEB5E9D3BEF01B91D5B4BB73B24DBDC22FD07F6913C089C",
+      "old_sha256": "761AB8F0FAAEFBC74FC578A461267C4F2824A249ADD604A3D98243E8031D4D2F",
+      "candidate": "D:\\1.05\\compat-audit-20261212\\wing-entry\\gameserver64.exe"
+    }
+  ],
+  "ready": true,
+  "client_changed": false,
+  "gate_changed": false,
+  "pak_changed": false,
+  "validation": "necessary one-object GS compile and link; GUI by user",
+  "gui_verified": false,
+  "remote_touched": false,
+  "player_items_or_db_directly_edited": false
+}

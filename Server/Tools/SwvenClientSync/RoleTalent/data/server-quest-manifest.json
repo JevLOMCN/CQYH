@@ -1,0 +1,11 @@
+{
+  "quest": 2047,
+  "preQuest": 2044,
+  "roleLevel": 46,
+  "sourceSha": "2F4B2917F34A3F18370B6CDCDD315083912EA6454F9BA54A8E0109F34CB51A9E",
+  "candidateSha": "A04D3AB23C60FEEC1A9B6A9455B9CEB48F6B0BC471234ACD04690C4BE3F7A713",
+  "rowsAdded": 1,
+  "oldBytesPreserved": true,
+  "questRewardExp": 250000,
+  "runtimeModified": false
+}

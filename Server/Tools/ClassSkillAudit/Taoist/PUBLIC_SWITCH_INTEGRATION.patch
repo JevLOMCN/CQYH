@@ -1,0 +1,19 @@
+--- a/Server/NewServer/src/gameworld/message/spell_handler.cpp
++++ b/Server/NewServer/src/gameworld/message/spell_handler.cpp
+@@ -215,6 +215,16 @@
+ 	// A stale client action or an unsupported imported cast type is a spell
+ 	// rejection, not a corrupt connection. Actual switch behavior still goes
+ 	// through CastInstantSpell and its resource/cooldown/condition checks.
++	// WS type5 Taoist timed self casts must use the normal role path:
++	// this preserves MP, bag-rune durability, CC and authored cooldowns.
++	if(poRole->GetClass()==clsTaoist && poSpell->GetAttr(satCastType)==spctActive
++		&& (poSpell->GetID()==3025 || (poSpell->GetID()==3015 && poSpell->GetRuneSlot()==2)))
++	{
++		PROCESS_ERROR_RET_CODE(!poRole->IsFreeMode(), errFreeMode);
++		nResult=poRole->CastSpell(poSpell,poRole,poRole->GetX(),poRole->GetY(),poRole->GetZ());
++		LOG_PROCESS_ERROR_RET_CODE(nResult==errSuccess,nResult);
++		return;
++	}
+ 	LOG_PROCESS_ERROR_RET_CODE(poSpell->GetAttr(satCastType) == spctSwitch, errSpellUnknown);
+ 	if (poSpell->GetID() == 3215)
+ 	{

@@ -1,0 +1,115 @@
+{
+  "success": false,
+  "rune": 3,
+  "owned_roles_only": true,
+  "gui_verified": false,
+  "invincible": false,
+  "owner": 1279,
+  "ally": 1280,
+  "normal_book_learning": {
+    "book": 33020,
+    "skill": 3027,
+    "before": 1,
+    "after": 0,
+    "acknowledged_level": 0
+  },
+  "rank": {
+    "rune": 3,
+    "level": 0
+  },
+  "geometry": {
+    "owner": [
+      32560,
+      3504
+    ],
+    "ally": [
+      32560,
+      3536
+    ],
+    "center": [
+      32560,
+      3504
+    ],
+    "enemies": {
+      "268511145": [
+        32560,
+        3568
+      ],
+      "268511146": [
+        32624,
+        3568
+      ]
+    }
+  },
+  "baseline_incoming": [
+    {
+      "caster": 268511146,
+      "spell": 3664,
+      "target": 1280,
+      "delta": -14
+    },
+    {
+      "caster": 268511145,
+      "spell": 3664,
+      "target": 1280,
+      "delta": -7
+    },
+    {
+      "caster": 268511146,
+      "spell": 3664,
+      "target": 1280,
+      "delta": -4
+    }
+  ],
+  "damage_hits": [
+    {
+      "caster": 1279,
+      "spell": 3027,
+      "target": 268511146,
+      "delta": -71
+    },
+    {
+      "caster": 1279,
+      "spell": 3027,
+      "target": 268511145,
+      "delta": -75
+    }
+  ],
+  "self_states": [
+    {
+      "aura": 30270,
+      "instance": 2,
+      "caster": 1279,
+      "duration": 3062
+    }
+  ],
+  "ally_states": [
+    {
+      "aura": 30270,
+      "instance": 2,
+      "caster": 1279,
+      "duration": 3062
+    }
+  ],
+  "resources": {
+    "mp_before": 1003,
+    "mp_updates": [
+      953
+    ],
+    "runes_before": 600,
+    "runes_after": 599
+  },
+  "holy_state": [
+    {
+      "aura": 30274,
+      "instance": 3,
+      "caster": 1279,
+      "duration": 10062
+    }
+  ],
+  "holy_before": 0,
+  "holy_after": 0,
+  "error": "Actual native Holy damage stat did not gain7",
+  "traceback": "Traceback (most recent call last):\n  File \"D:\\1.05\\1.05CQYH\\CQYH\\Server\\Tools\\ClassSkillAudit\\Taoist\\probe_four.py\", line 55, in main\n    assert len(holy)==1 and abs(holy[0]['duration']-10100)<=63 and r['holy_after']-r['holy_before']==7,'Actual native Holy damage stat did not gain7'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Actual native Holy damage stat did not gain7\n",
+  "errors": []
+}

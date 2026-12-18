@@ -25,6 +25,7 @@ public:
     BOOL MainLoop(void);
     BOOL Close(void);
 
+	bool IsWsAcceptor(ISocketAcceptor* p) const { return p && p == m_pWsAcceptor; }
 	INet* GetExternalNet(void)                  { return m_pExternalNet; }
 	INet* GetInternalNet(void)                  { return m_pInternalNet; }
 	IPacketAllocator* GetPacketAllocator(void)  { return &m_PacketAllocator; }
@@ -39,6 +40,9 @@ public:
 private:
     static CGateServer      ms_Instance;
 
+    INet* m_pWsExternalNet = nullptr;
+    ISocketAcceptor* m_pWsAcceptor = nullptr;
+    INT32 m_wsSizes[ExternalMessage::max_message_count]{};
     INet*                   m_pExternalNet;
     INet*                   m_pInternalNet;
     ISocketAcceptor*        m_pGSSocketAcceptor;

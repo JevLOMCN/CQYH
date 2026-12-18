@@ -1,5 +1,16 @@
 #include "stdafx.h"
+#include "ws_rift_service.h"
+#include "ws_chapter_mechanics.h"
 #include "character.h"
+#include "npc.h"
+#include "hero.h"
+#include "ws_dragon_effects.h"
+#include "mount_effects.h"
+#include "role.h"
+#include "rogue_stealth_policy.h"
+#include "rogue_kill.h"
+#include "rogue_hunt.h"
+#include "spear_skills.h"
 
 #include "grid_def.h"
 #include "scene_def.h"
@@ -327,6 +338,9 @@ INT32 CCharacter::ChangeHp(INT32 nValue, INT32 nReason)
 
     PROCESS_ERROR(nValue != 0);
 
+    if(nValue<0&&GetObjType()==otNpc&&GetScene()&&GetScene()->GetSceneTempID()==110&&GetFirstAura(38960))return 0;
+    nValue=cqyh::mount::BeforeHpLoss(this,nValue);
+
     nMaxHp = m_AttrList.GetAttr(catMaxHp);
     m_nCurrentHp += nValue;
 
@@ -364,6 +378,7 @@ void CCharacter::_On1SecMainLoop(void)
     INT64 llFrm = CGameWorld::GetInstance().GetGameFrame();
 
 #ifndef _ROBOT
+    cqyh::spear::SyncThrust(this);
     if (!IsDead())
     {
         m_ThreatList.MainLoop();
@@ -407,7 +422,11 @@ BOOL CCharacter::MainLoop(void)
 
     if (!IsDead())
     {
-        if (m_poAIProcessor && (llFrm % (GAME_FPS / 4)) == (m_dwObjID % (GAME_FPS / 4)))
+        if (m_poAIProcessor && (llFrm % (GAME_FPS / 4)) == (m_dwObjID % (GAME_FPS / 4))
+#ifndef _ROBOT
+            && !cqyh::chapter_mechanics::PauseAI(this)
+#endif
+        )
         {
             nRetCode = m_poAIProcessor->MainLoop();
             LOG_PROCESS_ERROR(nRetCode);
@@ -488,7 +507,7 @@ BOOL CCharacter::MainLoop(void)
             m_nTotalSpellCureHp = m_nTotalSpellCureHp >= 0 ? m_nTotalSpellCureHp : 0;
 
             nDrugCureHp = m_nTotalDrugCureHp > nStdDrugCureHp ? nStdDrugCureHp : m_nTotalDrugCureHp;
-            ChangeHp(nDrugCureHp, cdrRecovery);
+            ChangeHp(cqyh::rogue_kill::DrugRecovery(this,nDrugCureHp,false), cdrRecovery);
             m_nTotalDrugCureHp -= nStdDrugCureHp;
             m_nTotalDrugCureHp = m_nTotalDrugCureHp >= 0 ? m_nTotalDrugCureHp : 0;
 
@@ -497,7 +516,7 @@ BOOL CCharacter::MainLoop(void)
                 DBG("drug hp cure: %d", nDrugCureHp);
 #endif
             nDrugCureMp = m_nTotalDrugCureMp > nStdDrugCureMp ? nStdDrugCureMp : m_nTotalDrugCureMp;
-            ChangeMp(nDrugCureMp);
+            ChangeMp(cqyh::rogue_kill::DrugRecovery(this,nDrugCureMp,true));
             m_nTotalDrugCureMp -= nStdDrugCureMp;
             m_nTotalDrugCureMp = m_nTotalDrugCureMp >= 0 ? m_nTotalDrugCureMp : 0;
         }
@@ -726,6 +745,7 @@ BOOL CCharacter::RunTo(INT64 llDestX, INT64 llDestY)
     m_nMoveSpeed = m_AttrList.GetAttr(catRunSpeed);
     m_eMoveState = CMS_RUN;
 
+    cqyh::rogue::BreakStealth(this);
     _OnRun();
 
     return TRUE;
@@ -752,11 +772,17 @@ Exit0:
     return FALSE;
 }
 
+#include "ws_gather.inc"
 BOOL CCharacter::Mine(INT64 llDestX, INT64 llDestY)
 {
     INT32 nRetCode = 0;
     INT32 nMineInterval = 0;
 
+#ifndef _ROBOT
+    if(m_eMoveState==CMS_MINE)return TRUE; // Never reset the pending timer.
+    PROCESS_ERROR(GetObjType()==otRole);
+    PROCESS_ERROR(GatherTier(static_cast<CRole*>(this),m_poScene,llDestX,llDestY,m_llZ)>0);
+#endif
     PROCESS_ERROR(CanActiveMove());
 
     LOG_PROCESS_ERROR(abs(llDestX - m_llX) <= GRID_WIDTH && abs(llDestY - m_llY) <= GRID_WIDTH);
@@ -782,6 +808,38 @@ Exit0:
     return FALSE;
 }
 
+BOOL CCharacter::BlinkTo(INT64 llDestX, INT64 llDestY)
+{
+    const ZONE_DATA* zone = NULL;
+    const GRID_DATA* grid = NULL;
+    if (!_CanPassiveMove() || IsDead() || !m_poScene || m_oCCFlag.CheckFlag(cclStun))
+        return FALSE;
+
+    llDestX = llDestX / GRID_WIDTH * GRID_WIDTH + GRID_WIDTH / 2;
+    llDestY = llDestY / GRID_WIDTH * GRID_WIDTH + GRID_WIDTH / 2;
+    if (llDestX == m_llX && llDestY == m_llY)
+        return FALSE;
+    if (!m_poScene->GetLowerGrid(llDestX, llDestY, m_llZ + GRID_WIDTH, zone, grid)
+        || !grid || grid->bOutOfPoly || grid->uVolume != 0)
+        return FALSE;
+
+    // Validate the landing cell and update native grid/region ownership. Do
+    // not remove/re-add a role while its casting instance is executing.
+    // Intermediate cells are deliberately not walked for a blink.
+    if (!_GridMove(llDestX, llDestY))
+        return FALSE;
+    m_llDestX = m_llDestY = 0;
+    m_eMoveState = CMS_STAND;
+    m_nMoveTimer = 0;
+#ifndef _ROBOT
+    if (GetObjType() == otRole)
+        CCliMessageHandler::GetInstance().DoSyncRolePos(static_cast<CRole*>(this));
+    else
+        CCliMessageHandler::GetInstance().DoCharStop(this, TRUE);
+#endif
+    return TRUE;
+}
+
 BOOL CCharacter::Dash(INT32 nDuration, INT64 llDestX, INT64 llDestY)
 {
     BOOL bBroken = FALSE;
@@ -792,6 +850,7 @@ BOOL CCharacter::Dash(INT32 nDuration, INT64 llDestX, INT64 llDestY)
     m_llDestY = llDestY / GRID_WIDTH * GRID_WIDTH + GRID_WIDTH / 2;
     m_nMoveSpeed = nDuration;
     m_eMoveState = CMS_DASH;
+    cqyh::dragon::DashStarted(this);
 
     _OnDash(bBroken);
     PROCESS_ERROR(!bBroken);
@@ -819,6 +878,15 @@ BOOL CCharacter::KnockBack(INT32 nDuration, INT64 llDestX, INT64 llDestY)
     if (m_llDestX != 0 && m_llDestY != 0)
     {
         INT32 nDestDirection8 = ConvertToDir8(g_GetDirection(m_llX, m_llY, m_llDestX, m_llDestY));
+
+        if (GetObjType() == otRole && nDuration > 0 && nDuration <= 16)
+        {
+            static int remaining = 16;
+            if (remaining-- > 0)
+                INF("passive_move direction target=%u x=%lld y=%lld destx=%lld desty=%lld dir8=%d adjx=%d adjy=%d frames=%d",
+                    GetObjID(), m_llX, m_llY, m_llDestX, m_llDestY, nDestDirection8,
+                    g_nAdjacentX[nDestDirection8], g_nAdjacentY[nDestDirection8], nDuration);
+        }
         SetFaceDirection((nDestDirection8 + 4) * (MAX_DIRECTION_COUNT / DT_DIRECTION_8_COUNT) % MAX_DIRECTION_COUNT);
 
         nTotalStep = g_Max(g_Abs(m_llDestX - m_llX), g_Abs(m_llDestY - m_llY)) / GRID_WIDTH;
@@ -941,6 +1009,7 @@ BOOL CCharacter::Die(INT32 nParam)
     nRetCode = CCliMessageHandler::GetInstance().DoCharDie(this, nParam);
     LOG_CHECK_ERROR(nRetCode);
 
+    cqyh::rogue_hunt::TargetDied(this);
     _ClearAfterDie();
 #endif  // _ROBOT
 
@@ -983,6 +1052,12 @@ void CCharacter::IncMoveDelay(INT32 nDelayFrame)
 
 BOOL CCharacter::CanActiveMove(void)
 {
+    // The guild bounty board is a stationary interactable, even on patrol AI.
+    if(GetObjType()==otNpc){
+        auto* data=static_cast<CNpc*>(this)->GetNpcData();
+        #include "ws_bairi_stationary.inc"
+        if(data&&data->nTemplateID==6307)return FALSE;
+    }
     LOG_PROCESS_ERROR(m_pcGrid);
     PROCESS_ERROR(!m_bInCutScene);
     PROCESS_ERROR(m_eMoveState >= CMS_ACTIVE_MOVE && m_eMoveState < CMS_PASSIVE_MOVE);
@@ -1288,27 +1363,20 @@ void CCharacter::_OnMine(void)
         pcSceneData = m_poScene->GetSceneData();
         LOG_PROCESS_ERROR(pcSceneData);
 
-        // Deduct pickaxe durability
-        if (pcSceneData->nMineItemID1 > 0)
-        {
-            // 99900007 - pickaxe
-            nRetCode = poRole->GetItemBag()->LoseMineDur(pcSceneData->nMineItemID1);
-            if (!nRetCode)
-            {
-                PROCESS_ERROR(pcSceneData->nMineItemID2 > 0);
-
-                // 99900041 - dark iron pickaxe
-                nRetCode = poRole->GetItemBag()->LoseMineDur(pcSceneData->nMineItemID2);
-                PROCESS_ERROR(nRetCode);
-            }
+        const int tier=GatherTier(poRole,m_poScene,m_llDestX,m_llDestY,m_llZ);
+        PROCESS_ERROR(tier>0);
+        if(poRole->GetItemBag()->GetFreeSlots(CONSLOT_DEFAULT)<=0){
+            poRole->ErrorCodeNotify(errItemBagFull,0,0);goto Exit0;
         }
+        auto* tool=poRole->GetItemBag()->GetItem(CONSLOT_EQUIPPED,NES_MAIN_HAND);
+        PROCESS_ERROR(tool&&poRole->GetItemBag()->LoseMineDur(tool->m_pTemplate->m_nTemplateID));
 
         // Get data for the current coordinates
         nRetCode = m_poScene->GetLowerGrid(m_llDestX, m_llDestY, m_llZ, pcZoneData, pcGridData);
         LOG_PROCESS_ERROR(nRetCode);
 
         // Check whether the current coordinates are a mining point
-        if (pcGridData && pcGridData->bMine)
+        if (pcGridData && tier)
         {
             // Check whether this gathering point matches the previous one
             INT32 nMinePos = ((m_llX / GRID_WIDTH) << 16) | (m_llY / GRID_WIDTH);
@@ -1326,11 +1394,12 @@ void CCharacter::_OnMine(void)
 
                 for (INT32 nIndex = 0; nIndex < MAX_MINE_DROP_GROUP; nIndex++)
                 {
-                    // Roll to determine whether something was mined
+                    const auto* chance=pcSceneData->MineDrop[tier]+nIndex;
+                    if(chance->nDropChance<=0||chance->nDropGroupID<=0)continue;
                     DropContent content = { 0 };
                     nRetCode = CDropGenerator::GetInstance().GenerateDropContentFromDropChanceData(
                         //poRole->GetServerGroup(), pcSceneData->MineDrop + nIndex, content, nRate);
-                        poRole->GetServerGroup(), pcSceneData->MineDrop[1] + nIndex, content, nRate);    // For now, always use index [1]
+                        poRole->GetServerGroup(), chance, content, nRate);
                     if (!nRetCode)
                         continue;
 
@@ -1374,10 +1443,10 @@ void CCharacter::_OnMine(void)
             }
 
             //if (g_Random(RATE_MAX) < pcSceneData->nMineDoodadChance)
-            if (g_Random(RATE_MAX) < pcSceneData->nMineDoodadChance[1])    // For now, always use index [1]
+            if (g_Random(RATE_MAX) < pcSceneData->nMineDoodadChance[tier])    // For now, always use index [1]
             {
                 //CDoodad* poDoodad = m_poScene->SpawnDoodad(pcSceneData->nMineDoodadID, m_llX, m_llY, m_llZ, m_nFaceDirection, NULL);
-                CDoodad* poDoodad = m_poScene->SpawnDoodad(pcSceneData->nMineDoodadID[1], m_llX, m_llY, m_llZ, m_nFaceDirection, NULL);    // For now, always use index [1]
+                CDoodad* poDoodad = m_poScene->SpawnDoodad(pcSceneData->nMineDoodadID[tier], m_llX, m_llY, m_llZ, m_nFaceDirection, NULL);    // For now, always use index [1]
                 LOG_CHECK_ERROR(poDoodad);
             }
         }
@@ -1558,6 +1627,9 @@ void CCharacter::SetInCutScene(BOOL bInCutScene, INT32 nDurationFrm)
     }
 
     m_bInCutScene = bInCutScene;
+    if (GetObjType() == otRole)
+        INF("WS cinematic state role=%u active=%d durationFrames=%d endFrame=%d",
+            GetObjID(), bInCutScene, nDurationFrm, m_nCutSceneEndFrm);
 
 Exit0:
     return;
@@ -1711,6 +1783,18 @@ BOOL CCharacter::CanAttack(CCharacter* poChar)
     if (GetObjType() == otRole)
     {
         CRole* poRole = (CRole*)this;
+        // Temporary war souls and phantoms cannot be dismissed by attacking
+        // them. Leave native pet and PvP handling for other actors intact.
+        if (poChar->GetHostID()==m_dwObjID) {
+            if (poChar->GetObjType()==otHero && static_cast<CHero*>(poChar)->IsPhantom())
+                return FALSE;
+            if (poChar->GetObjType()==otNpc) {
+                auto* npc=static_cast<CNpc*>(poChar);
+                const auto* tpl=npc->GetNpcData();
+                if (npc->IsSummoned() && tpl && tpl->nTemplateID>=2486 && tpl->nTemplateID<=2489)
+                    return FALSE;
+            }
+        }
         if (poRole->GetPkMode() == rpmSlayer && poChar->GetHostID() == m_dwObjID)
             return TRUE;
     }
@@ -1758,6 +1842,8 @@ BOOL CCharacter::CanAttack(CCharacter* poChar)
             BOOL bSameGuild = FALSE;
             INT32 nFactionType;
 
+            if (poAttackChar->GetScene() && poAttackChar->GetScene()->GetSceneTempID()==94)
+                return cqyh::rift::TournamentOpponents(poAttackRole,poDefendRole);
             // level
             if (poAttackChar->GetScene() && poAttackChar->GetScene()->GetSceneTempID() == 142)
                 PROCESS_ERROR(poAttackRole->GetLevel() > g_GWConfig.nPkProtectLevel &&
@@ -1802,6 +1888,9 @@ BOOL CCharacter::CanAttack(CCharacter* poChar)
                     return FALSE;
                 else
                     return TRUE;
+            case rpmEnemy:
+                return poAttackRole->GetGuildID()!=0 && poDefendRole->GetGuildID()!=0 &&
+                    CGuildMgr::GetInstance().IsHostile(poAttackRole->GetGuildID(),poDefendRole->GetGuildID());
             default:
                 LOG_PROCESS_ERROR(FALSE);
             }

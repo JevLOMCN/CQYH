@@ -1,0 +1,191 @@
+{
+  "scope": "Read-only static investigation of v37 wing visibility echo and appearance rebuild; no remote or player changes.",
+  "date": "2026-12-12",
+  "status": "handoff; parent applying server-only Wing visibility observer isolation",
+  "retained_passes": [
+    "v37 wing submenu present and opens",
+    "native OwnWingStateBridge frozen source retained"
+  ],
+  "frozen_native_header_sha256": "F3FAF573F455CD525D342796A1EA10E5E015E2D7183B128BCC109BB508327800",
+  "exact_client": {
+    "image_base": "0x140000000",
+    "text_sha256": "C0C1E4921F7F7A2E5BFCC83C10D2749717BDC6126433CD9EF3061A2DD98B84C5",
+    "rdata_sha256": "F0698F4215430CD929EF52A76768DF74AF64E46DC388AFC6B5649C555E901FDA",
+    "source": "D:/1.05/compat-audit-20261210/swven-login/run7"
+  },
+  "corrections": [
+    {
+      "old": "F04C82 writes manager+160",
+      "correct": "F04C82 writes manager+15C = 30C7FA0, UI showType enum. C947E0 writes +160 = 30C7FA4, effective bool. +164 is separate open flag."
+    },
+    {
+      "old": "enum3 outgoing true implies hidden",
+      "correct": "Not proved and contradicted by static renderer and attach/clear chain; do not reverse server297 solely from enum number."
+    },
+    {
+      "old": "C948E0 is wing visibility sender",
+      "correct": "C948E0 jumps C94760 preview/screenshot delay; relevant sender C947E0."
+    }
+  ],
+  "protocol": {
+    "393": {
+      "clear_body_bytes": 8,
+      "fields": [
+        "role32",
+        "wingID32"
+      ],
+      "decoder_native_prefix_bytes": 4,
+      "native_handler": "D049D0",
+      "same_self_manager_current": "manager+10",
+      "native_self_event": "1AB"
+    },
+    "297": {
+      "sender": "D04520",
+      "ui_call": "F04CCA",
+      "ui_value": "showType == 3",
+      "server_polarity": "retained true=show; no unproved inversion"
+    }
+  },
+  "proofs": [
+    {
+      "id": "manager-fields",
+      "addresses": [
+        "F04C82",
+        "C947F1",
+        "F05220"
+      ],
+      "fact": "UI showType+15C and effective bool+160 are distinct; F05220 publishes showType as GFx settingType.",
+      "evidence": [
+        "type-switch.asm.txt",
+        "manager-functions.asm.txt"
+      ]
+    },
+    {
+      "id": "297-source",
+      "addresses": [
+        "C947E0",
+        "C947E6",
+        "C947ED",
+        "C947F1",
+        "C94801"
+      ],
+      "fact": "C947E0 returns if showType>0; otherwise writes input bool to +160 and sends297. It does not independently suppress same input bool.",
+      "evidence": [
+        "manager-functions.asm.txt"
+      ]
+    },
+    {
+      "id": "actor-source",
+      "addresses": [
+        "126ABA0",
+        "126AC6F",
+        "126AC7A",
+        "126AC8B",
+        "126AC9B"
+      ],
+      "fact": "When actor kind==2, world mode==4, showType<=0, and incoming bool differs from+160, actor visibility path calls C947E0.",
+      "evidence": [
+        "actor-visibility-full.asm.txt"
+      ]
+    },
+    {
+      "id": "positive-attach-feedback",
+      "addresses": [
+        "126F1D0",
+        "126F40A",
+        "126ABA0"
+      ],
+      "fact": "Native positive wing393 attaches actual Wing and calls actor vtable+F50 with EDX=1,R8D=0. Seven recovered actor vtables map F50 to126ABA0.",
+      "evidence": [
+        "set-wing.asm.txt",
+        "actor-visibility-full.asm.txt"
+      ]
+    },
+    {
+      "id": "clear-feedback",
+      "addresses": [
+        "1266840",
+        "1266905",
+        "126ABA0"
+      ],
+      "fact": "Native zero wing393 clears Wing and calls actor vtable+F50 with EDX=0,R8D=0.",
+      "evidence": [
+        "clear-wing.asm.txt",
+        "actor-visibility-full.asm.txt"
+      ]
+    },
+    {
+      "id": "bool-render-adapter",
+      "addresses": [
+        "12644C0",
+        "126F460",
+        "126FA90",
+        "126FC9C"
+      ],
+      "fact": "F40 bool false maps enum2, true maps enum3. Enum2 calls Wing mesh+4E0(1) and particle bool(1); enum3 calls mesh+4E0(0) and particle bool(0).",
+      "evidence": [
+        "wing-showbool.asm.txt",
+        "wing-enum.asm.txt",
+        "wing-enum-case3.asm.txt"
+      ]
+    },
+    {
+      "id": "particle-name-limit",
+      "addresses": [
+        "1264D60",
+        "32EF750"
+      ],
+      "fact": "1264D60 invokes a script bool method from cached global32EF750. Wing.uc contains HideAllParticleSystem(bool bHide), making false=show strongly supported; live cached function identity was not read because client exited. Do not present mesh virtual name as independently confirmed.",
+      "evidence": [
+        "D:/1.05/compat-audit-20261211/new-features/appearance/Wing.uc",
+        "wing-enum-case3.asm.txt"
+      ]
+    },
+    {
+      "id": "420-rebuild",
+      "addresses": [
+        "CD7C30",
+        "126C200"
+      ],
+      "fact": "Full appearance420 always copies three couture IDs and refreshes item/armor/head through126C200; it is unrelated to pure wing visibility. Repeated297 Broadcast must not rebuild420 on every change.",
+      "evidence": [
+        "couture-apply.asm.txt"
+      ]
+    },
+    {
+      "id": "options-echo",
+      "addresses": [
+        "FDB850",
+        "FDBB86",
+        "FDC434",
+        "FDC471"
+      ],
+      "fact": "C947E0 actor callback also saves global option masks throughFDB850. Native options pack +160 into second mask bit5; incoming option mask bit5 calls C947E0. This accounts for observed100 with297; not itself evidence of reverse polarity.",
+      "evidence": [
+        "global-visibility-reapply.asm.txt",
+        "visibility-callers.asm.txt"
+      ]
+    }
+  ],
+  "parent_runtime_observation": {
+    "launch": "swven-20261212-020416-924975c0",
+    "pid": 10656,
+    "reported": [
+      "297 alternates head29010100 and29010000 per frame",
+      "real393 RSA output8 repeats",
+      "OWNWING snapshots mostly duplicate=1 menuRefreshed=1, so fullstate reapply loop ruled out"
+    ]
+  },
+  "chosen_parent_fix": {
+    "polarity": "unchanged",
+    "pure297": "BroadcastWing(subject,false), observers only; no self393 and no420",
+    "self_sync": "send actual equippedID even if local hidden flag so native authoritative equip state does not oscillate",
+    "observer_sync": "hidden remains wing0; visible actual equippedID",
+    "native_client_gate": "unchanged v37"
+  },
+  "limits": [
+    "Black/white model corruption may result from repeated appearance rebuild but has not been independently proven resolved.",
+    "User will verify local candidate; no new GUI or runtime verification by this child.",
+    "Actual current player vtable and cached32EF750 function object were unavailable after user exit."
+  ]
+}

@@ -107,6 +107,7 @@ enum ERolePkMode
 	rpmSlayer,
 	rpmJustice,
 	rpmMaster,
+	rpmEnemy, // WS enemy guild mode6; keep original0..5 meanings.
 
 	rpmTotal
 };

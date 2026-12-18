@@ -1,0 +1,59 @@
+{
+  "scope": "Private native full-wing state candidate and static/parser tests; no actual client/server writes, no live UI invocation",
+  "candidate": "D:\\1.05\\compat-audit-20261212\\wing-state-wire\\OwnedWingStateBridge.h",
+  "candidate_sha256": "F3FAF573F455CD525D342796A1EA10E5E015E2D7183B128BCC109BB508327800",
+  "shipping_text_sha256": "C0C1E4921F7F7A2E5BFCC83C10D2749717BDC6126433CD9EF3061A2DD98B84C5",
+  "checks": 95,
+  "materialized_handle_compile_exit": 0,
+  "native_array_copy": {
+    "rva": "6D900",
+    "element_bytes": 4,
+    "descriptor_offsets": {
+      "data": 0,
+      "count": 8,
+      "capacity": 12
+    },
+    "allocator": "82190 (native realloc)"
+  },
+  "wing_manager": {
+    "getter": "B31FE0",
+    "derived_manager_rva": "30C7E44",
+    "current_offset": "10",
+    "level_offset": "14",
+    "slot_array_offset": "20",
+    "owned_array_offset": "30",
+    "open_offset": "164"
+  },
+  "menu_system": {
+    "getter": "C0C800",
+    "derived_manager_rva": "30CAB48",
+    "setter": "12E4240",
+    "reader": "12E2890",
+    "only_system_id": 12,
+    "value_source": "Actual backend WingEnabled, never a fabricated 32-system mask",
+    "native_menu_init": "FE8FE0, real UI vtable+470, queues19F"
+  },
+  "native_wing_ui_event": {
+    "vtable_rva": "1DF47E0",
+    "actual_vtable_first_function_rva": "0xb9b390",
+    "event_id": "1AA",
+    "delay": 0.1,
+    "size": 16,
+    "allocator": "82150(16,16)",
+    "queue": "1104C20"
+  },
+  "packet_findings": {
+    "392": "Protected MirG interface slot3, full state not reflected in own client manager before fix",
+    "393": "Shipping D049D0; RSA clear body8 (role32,wing32), native decoder adds4-byte native header; schema not12",
+    "394": "Actual current dispatch NULL; do not send",
+    "395": "Shipping D04AF0; RSA clear wingID32, C94B60 adds owned, clamps native level to1, queues1AA",
+    "396": "CF78D0 detail reply, not needed for fullstate"
+  },
+  "limits": [
+    "No complete native MirG devirtualization claimed",
+    "Model material issue not independently observed fixed",
+    "Client-owned real manager current39506 but open0/level0/owned0 recorded by parent read-only helper",
+    "Server level0 to1 repair belongs to backend normal activation/load, candidate never invents progression",
+    "Full feature eligibility includes normal level and realm filters; only system12 source is projected"
+  ]
+}

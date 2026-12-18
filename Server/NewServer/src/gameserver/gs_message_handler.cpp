@@ -1,6 +1,8 @@
-﻿#include "stdafx.h"
+#include "ws_mount_gift_ids.h"
+#include "stdafx.h"
 #include "sol_bindings.h"
 #include "gs_message_handler.h"
+#include "world_boss_policy.h"
 
 #include "time_ex.h"
 #include "dir.h"
@@ -1108,6 +1110,7 @@ BOOL CGSMessageHandler::DoDBSaveRoleData(CRole* poRole, BOOL bSaveToFile)
 	pMsg->dwClientSessionID = poRole->GetSessionID();
 	pMsg->dwRoleID = poRole->GetObjID();
 
+	pMsg->dwDataSize = MAX_MESSAGE_SIZE - sizeof(G2D_SAVE_ROLE_DATA);
 	nRetCode = poRole->Save(pMsg->RoleData, pMsg->dwDataSize);
 	LOG_PROCESS_ERROR(nRetCode);
 
@@ -2503,10 +2506,35 @@ void CGSMessageHandler::OnMSMailGetSimpleAttach(PACKET_BUFFER* pPacketBuffer, UI
 	CRole* poRole = CGameWorld::GetInstance().FindRole(pMsg->dwRoleID);
 	LOG_PROCESS_ERROR(poRole);
 
-    if (pMsg->nItemID >= 99)
+    if (pMsg->nItemID >= MONEYTYPE_COUNT)
 	    nResult = poRole->GetItemBag()->AddItem(pMsg->nItemID, pMsg->nItemCount, ITEMLOG_GET_MAIL_ATTACH, 0, FALSE);
-    else
-        nResult = poRole->GetItemBag()->AddMoney(pMsg->nItemID, pMsg->nItemCount, MONEYLOG_GET_MAIL_ATTACH, 0);
+    else {
+        INT64 money[MONEYTYPE_COUNT], limit[MONEYTYPE_COUNT]; INT32 other[8][MONEYTYPE_COUNT];
+        poRole->GetItemBag()->GetMoneyAllInfo(money,limit,other[0],other[1],other[2],other[3],other[4],other[5],other[6],other[7]);
+        if(std::strncmp(poRole->GetUserName(),"wsflow_",7)==0&&pMsg->nItemID>=0&&pMsg->nItemID<MONEYTYPE_COUNT)INF("WS commerce mail role=%u mail=%u currency=%d count=%d balance=%lld limit=%lld",poRole->GetObjID(),pMsg->dwMailID,pMsg->nItemID,pMsg->nItemCount,money[pMsg->nItemID],limit[pMsg->nItemID]);
+        if (pMsg->nItemID < 0 || pMsg->nItemID >= MONEYTYPE_COUNT || pMsg->nItemCount <= 0) nResult=errMailUnknown;
+        else if (money[pMsg->nItemID] + pMsg->nItemCount > limit[pMsg->nItemID]) nResult=errItemTotalMoneyExceeded;
+        else if (pMsg->nItemID == MONEYTYPE_04) {
+            // The attachment already contains the net proceeds. Never consume it
+            // when AddMoney would silently skip or reduce the credit.
+            const int id = MONEYTYPE_04;
+            const INT64 amount = pMsg->nItemCount;
+            if (poRole->GetFcmState() == fcmsNone || poRole->GetFcmState() == fcmsHalf)
+                nResult = errMailUnknown;
+            else if (other[1][id] > 0 && other[0][id] + amount > other[1][id])
+                nResult = errItemDailyMoneyExceeded;
+            else if (other[5][id] > 0 && other[4][id] + amount > other[5][id])
+                nResult = errItemWeekMoneyExceeded;
+            else {
+                nResult = poRole->GetItemBag()->AddMoney(id, pMsg->nItemCount, MONEYLOG_GET_MAIL_ATTACH, 0);
+                if (nResult == errSuccess) {
+                    const UINT32 balance = UINT32(poRole->GetItemBag()->GetMoneyInfo(id));
+                    CCliMessageHandler::GetInstance().DoCommerceNotify(poRole, 657, &balance, sizeof(balance));
+                }
+            }
+        }
+        else nResult = poRole->GetItemBag()->AddMoney(pMsg->nItemID, pMsg->nItemCount, MONEYLOG_GET_MAIL_ATTACH, 0);
+    }
 
 	if (nResult == errSuccess)
 		poRole->GetProMails()->AddProcessMail(pMsg->dwMailID);
@@ -4176,6 +4204,7 @@ void CGSMessageHandler::OnMSRealMoneyBuySuccess(PACKET_BUFFER *pPacketBuffer, UI
     CRole* poRole = CGameWorld::GetInstance().FindValidRole(pMsg->dwRoleID);
 	CRole* poBuyer = NULL;
     INT32 nAddResult = errUnknownError;
+    bool wsFulfilled = true;
 
     char mail_subject[MAIL_SUBJECT_LEN];
     char mail_content[MAIL_CONTENT_LEN];
@@ -4242,7 +4271,11 @@ void CGSMessageHandler::OnMSRealMoneyBuySuccess(PACKET_BUFFER *pPacketBuffer, UI
     {
         if (poRole)
 		{
-            nAddResult = poRole->GetItemBag()->AddMoney(pMsg->nItemID, pMsg->nStackCount * pMsg->nItemCount, MONEYLOG_REAL_MONEY_SHOP, 0);
+            INT64 money[MONEYTYPE_COUNT], limit[MONEYTYPE_COUNT]; INT32 other[8][MONEYTYPE_COUNT];
+            poRole->GetItemBag()->GetMoneyAllInfo(money,limit,other[0],other[1],other[2],other[3],other[4],other[5],other[6],other[7]);
+            const INT64 amount=INT64(pMsg->nStackCount)*pMsg->nItemCount;
+            if (pMsg->nItemID>=0 && amount>0 && amount<=ONE_TIME_MAX_MONEY && money[pMsg->nItemID]+amount<=limit[pMsg->nItemID])
+                nAddResult = poRole->GetItemBag()->AddMoney(pMsg->nItemID, INT32(amount), MONEYLOG_REAL_MONEY_SHOP, 0);
 		}
 
         if (poRole == NULL || nAddResult != errSuccess)
@@ -4250,6 +4283,7 @@ void CGSMessageHandler::OnMSRealMoneyBuySuccess(PACKET_BUFFER *pPacketBuffer, UI
             BOOL bRes = CCliMessageHandler::GetInstance().DoMSSendSystemMailWithSimpleAttach(pMsg->dwRoleID, mail_subject, mail_content, pMsg->nItemID, pMsg->nStackCount * pMsg->nItemCount);
             if (!bRes)
             {
+                wsFulfilled = false;
                 WRN("Send Real Money Shop Mail Error: RoleID:%u, ItemID:%d, ItemCount: %d", pMsg->dwRoleID, pMsg->nItemID, pMsg->nStackCount * pMsg->nItemCount);
             }
         }
@@ -4265,12 +4299,17 @@ void CGSMessageHandler::OnMSRealMoneyBuySuccess(PACKET_BUFFER *pPacketBuffer, UI
                 BOOL bRes = CCliMessageHandler::GetInstance().DoMSSendSystemMailWithSimpleAttach(pMsg->dwRoleID, mail_subject, mail_content, pMsg->nItemID, pMsg->nStackCount);
                 if (!bRes)
                 {
+                    wsFulfilled = false;
                     WRN("Send Real Money Shop Mail Error: RoleID:%u, ItemID:%d, ItemCount: %d", pMsg->dwRoleID, pMsg->nItemID, pMsg->nStackCount);
                 }
             }
         }
     }
 
+    if (poRole && !giving) {
+        if (wsFulfilled) { INT32 ack[2]={pMsg->nItemID,pMsg->nItemCount}; CCliMessageHandler::GetInstance().DoCommerceNotify(poRole,659,ack,sizeof(ack)); }
+        else poRole->ErrorCodeNotify(errBillingSystemError,0,0);
+    }
 	if (poRole)
 	{
 		CStatistic::GetInstance().OnRealShopMoney(poRole, pMsg->nItemID, pMsg->nStackCount, pMsg->nItemCount, pMsg->nOriginalPrice);
@@ -4325,6 +4364,40 @@ void CGSMessageHandler::OnMSAward(PACKET_BUFFER *pPacketBuffer, UINT32 dwSize, I
     }
 }
 
+// These two leaders use map-wide random wilderness positions, not town
+// arrival points or a random map in the dragon family. No safe-zone fallback.
+static bool RandomBossWildernessPoint(CScene* scene, INT32 pos[1][3])
+{
+    auto* data = scene->GetStaticData();
+    const int width = g_Min<int>(data->GetMaxZoneX()+1, int(MAX_ZONE_PER_SCENE))*int(GRID_PER_ZONE);
+    const int height = g_Min<int>(data->GetMaxZoneY()+1, int(MAX_ZONE_PER_SCENE))*int(GRID_PER_ZONE);
+    if (width<=0 || height<=0) return false;
+    for (int attempt=0; attempt<1024; ++attempt) {
+        const int gx=g_Random(width), gy=g_Random(height);
+        const ZONE_DATA* zone=data->GetZoneData(gx/GRID_PER_ZONE,gy/GRID_PER_ZONE);
+        if (!zone || !zone->GroundGrid[gx%GRID_PER_ZONE][gy%GRID_PER_ZONE]) continue;
+        const INT64 x=INT64(gx)*GRID_WIDTH+GRID_WIDTH/2;
+        const INT64 y=INT64(gy)*GRID_WIDTH+GRID_WIDTH/2;
+        const GRID_DATA* grid=data->GetGroundGrid(x,y);
+        if (!grid || grid->bBlockMove || grid->bOutOfPoly || grid->uPkType==gptSafe
+            || grid->bTeleportPoint || grid->uDoor || grid->uStallLevel) continue;
+        const INT64 z=INT64(grid->uHighLayer)*GRID_LAYER_HEIGHT;
+        if (!data->GetNearestAvailablePos(INT32(x),INT32(y),INT32(z),1,1,pos)) continue;
+        bool wilderness=true;
+        // Recheck the final landing and footprint after ground/occupancy
+        // projection; a nearby safe grid must never be the fallback landing.
+        for (int dx=-1;dx<=1&&wilderness;++dx) for(int dy=-1;dy<=1;++dy) {
+            const ZONE_DATA* zdata=nullptr;const GRID_DATA* g=nullptr;
+            if (!scene->GetLowerGrid(INT64(pos[0][0])+dx*GRID_WIDTH,
+                INT64(pos[0][1])+dy*GRID_WIDTH,INT64(pos[0][2])+GRID_WIDTH,zdata,g)
+                || !g || g->bBlockMove || g->bOutOfPoly || g->uPkType==gptSafe
+                || g->bTeleportPoint || g->uDoor || g->uStallLevel) {wilderness=false;break;}
+        }
+        if (wilderness) return true;
+    }
+    return false;
+}
+
 struct CTraveseSceneSpawnNpc
 {
 	INT32 m_nSceneTempID;
@@ -4343,6 +4416,30 @@ struct CTraveseSceneSpawnNpc
 
 		if (nSceneTempID == m_nSceneTempID)
 		{
+            if ((m_nNpcTemplateID==5148 && nSceneTempID!=231)
+                || (m_nNpcTemplateID==5283 && nSceneTempID!=244)) {
+                WRN("[WorldBoss] rejected scheduled leader in wrong map template=%d map=%d",
+                    m_nNpcTemplateID,nSceneTempID);
+                return TRUE;
+            }
+            const NPC_DATA* data = CDataManager<NPC_DATA>::GetInstance().GetData(m_nNpcTemplateID);
+            const bool persistentBoss = cqyh::world_boss::Persistent(data);
+            if (persistentBoss) {
+                bool alive = false;
+                auto find = [&](INT32, CNpc* npc)->BOOL {
+                    if (npc && npc->GetScene() == poScene && npc->GetNpcData()
+                        && npc->GetNpcData()->nTemplateID == m_nNpcTemplateID
+                        && !npc->IsDead() && npc->GetHp() > 0 && !npc->IsDeleteSelf()
+                        && !npc->GetHostID() && !npc->IsSummoned()) alive = true;
+                    return TRUE;
+                };
+                CGameWorld::GetInstance().TraverseNpc(find);
+                if (alive) {
+                    INF("[WorldBoss] skip scheduled spawn: alive template=%d scene=%d instance=%d",
+                        m_nNpcTemplateID, nSceneTempID, poScene->GetSceneID());
+                    return TRUE;
+                }
+            }
 			for (INT32 nIndex = 0; nIndex < m_nNpcCount; nIndex++)
 			{
 				INT32 nPos[1][3];
@@ -4350,12 +4447,21 @@ struct CTraveseSceneSpawnNpc
 				nCenterX = m_nX + g_Random(m_nRange * 2) - m_nRange;
 				nCenterY = m_nY + g_Random(m_nRange * 2) - m_nRange;
 
-				nRetCode = poScene->GetStaticData()->GetNearestAvailablePos(nCenterX, nCenterY, m_nZ, 16, 1, nPos);
+                const bool randomWilderness = m_nNpcTemplateID==5148 || m_nNpcTemplateID==5283;
+				nRetCode = randomWilderness ? RandomBossWildernessPoint(poScene,nPos)
+                    : poScene->GetStaticData()->GetNearestAvailablePos(nCenterX, nCenterY, m_nZ, 16, 1, nPos);
+				if (!nRetCode && randomWilderness)
+                    WRN("[WorldBoss] no non-safe random landing template=%d map=%d",m_nNpcTemplateID,nSceneTempID);
 				if (nRetCode)
 				{
 					CNpc* poNpc = poScene->SpawnNpc(m_nNpcTemplateID, nPos[0][0], nPos[0][1], nPos[0][2], 0, 0, NULL);
 					if (poNpc)
 					{
+                        if (persistentBoss) {
+                            INF("[WorldBoss] spawned persistent template=%d scene=%d instance=%d npc=%u",
+                                m_nNpcTemplateID, nSceneTempID, poScene->GetSceneID(), poNpc->GetObjID());
+                            break; // one living scheduled leader per template/scene
+                        }
 						poScene->AddNpcLiveTimer(poNpc->GetObjID(), m_dwSuicideTime);
 					}
 				}
@@ -4485,6 +4591,12 @@ void CGSMessageHandler::OnMSAddExerciseTime(PACKET_BUFFER *pPacketBuffer, UINT32
     }
 }
 
+// Per-character once-only purchase flags for treasure-mall mount gift packs.
+static INT32 FindMountGiftBuyVariable(INT32 nItemID)
+{
+    return cqyh::mount_gift::BuyVariable(nItemID);
+}
+
 // Player purchases a cash-shop item
 void CGSMessageHandler::OnMSRoleRealMoneyShopBuyItemReq(PACKET_BUFFER* pPacketBuffer, UINT32 dwSize, ISocketSession* pSocketSession)
 {
@@ -4497,9 +4609,19 @@ void CGSMessageHandler::OnMSRoleRealMoneyShopBuyItemReq(PACKET_BUFFER* pPacketBu
 		// TODO: before charging, check available slots for all cases; e.g. 100 inscription stones at 20 per stack require 5 slots
 		//...
 
+		const INT32 nBuyVar = FindMountGiftBuyVariable(pMsg->nItemID);
+		if (nBuyVar > 0 && poRole->GetVariable(nBuyVar) > 0)
+		{
+			poRole->ErrorCodeNotify(errItemOpenPackageTooMany, 0, 0);
+			DoMSRoleRealMoneyShopBuyItemAck(pMsg->dwCliSessionID, errItemOpenPackageTooMany, pMsg->dwRoleID, pMsg->nItemID, pMsg->nItemCount, pMsg->szRoleName);
+			return;
+		}
+
 		nResult = poRole->GetItemBag()->SubMoney(MONEYTYPE_04, pMsg->nTotalCost, MONEYLOG_REAL_MONEY_SHOP, 0);
 		if (nResult == errSuccess)
 		{
+			if (nBuyVar > 0)
+				poRole->SetVariable(nBuyVar, 1);
 			// On successful ingot deduction, grant items and synchronize the balance
 			DoMSRoleRealMoneyShopBuyItemAck(pMsg->dwCliSessionID, 0, pMsg->dwRoleID, pMsg->nItemID, pMsg->nItemCount, pMsg->szRoleName);
 			DoMSQueryRealMoneyRole(pMsg->dwCliSessionID, pMsg->dwRoleID, poRole->GetItemBag()->GetMoney(MONEYTYPE_04));

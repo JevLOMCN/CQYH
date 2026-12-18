@@ -1,0 +1,69 @@
+{
+  "version": "v34-consign-manager-base",
+  "local_time": "2026-12-12 01:16:51",
+  "backup": "D:\\1.05\\compat-audit-20261212\\consign-manager-base\\backup-20261212-011627",
+  "files": [
+    {
+      "name": "JinlinLauncher.exe",
+      "target": "C:\\CQYH\\swvenClassis\\JinlinLauncher.exe",
+      "candidate": "D:\\1.05\\releases\\Swven-SingleLauncher-20261212-v34-consign-display\\JinlinLauncher.exe",
+      "old": "ABD05048FF50DF866439BBF2135388009A6E66AEBF4789E9788129781B54CDA5",
+      "sha256": "789AF23D4A62F5AAB6FE9C2431232414F442A58736722091AD98D4CCA154F6B9"
+    }
+  ],
+  "native": [
+    {
+      "candidate": "D:\\1.05\\compat-audit-20261212\\consign-manager-base\\Native\\OwnedConsignSellingBridge.h",
+      "target": "D:\\login-dotnet8\\SwvenAdapter\\Native\\OwnedConsignSellingBridge.h",
+      "old_sha256": "86092475976091D4C84A2E00C2DC754746DB6567871C9D51D828D63233846002",
+      "sha256": "FB28D7913DFF0E50FD196BCC09899586CC569E782BBF56E79EAF2020D5C2356F"
+    },
+    {
+      "candidate": "D:\\1.05\\compat-audit-20261212\\consign-manager-base\\Native\\SwvenRoleDispatchTrace.dll",
+      "target": "D:\\login-dotnet8\\SwvenAdapter\\payload\\SwvenRoleDispatchTrace.dll",
+      "old_sha256": "75083CFFE08B3D1BB95343467C1FED4BE32C6530E7A400CC4A3205BC4095F549",
+      "sha256": "5053ADE00BA7A6A4671FEBD0F2972CE64919F8C3774C70B76B2275BF7A404BEF"
+    }
+  ],
+  "unchanged": [
+    {
+      "path": "D:\\login-dotnet8\\SwvenAdapter\\payload\\Launcher.exe",
+      "sha256": "5C54D9E983DDF34FC44E04B41AA231924B68F3EA0E79532BDCC37E54399C0443"
+    },
+    {
+      "path": "D:\\login-dotnet8\\ClientPatch\\MMOGame\\Config\\00000.pak",
+      "sha256": "B0663CAA182341C2128A7A687B9C069DCFCFA47EEC4D0ABDA185362808CBDBFE"
+    },
+    {
+      "path": "D:\\login-dotnet8\\SwvenAdapter\\Native\\RoleDispatchTrace.cpp",
+      "sha256": "6E010EC0C29EB80933AE23947456832DC8DC01376FCCD5FC27A08F6F4D63BF32"
+    }
+  ],
+  "server_processes": {
+    "gameserver": {
+      "pid": 1620,
+      "process": "gameserver64",
+      "running": true
+    },
+    "gateserver": {
+      "pid": 5672,
+      "process": "gateserver64",
+      "running": true
+    },
+    "dbserver": {
+      "pid": 18796,
+      "process": "dbserver64",
+      "running": true
+    },
+    "manageserver": {
+      "pid": 17852,
+      "process": "manageserver64",
+      "running": true
+    }
+  },
+  "server_restarted": false,
+  "server_files_changed": false,
+  "orders_or_player_items_changed": false,
+  "gui_verified": false,
+  "remote_touched": false
+}

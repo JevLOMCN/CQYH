@@ -1,0 +1,23 @@
+{
+  "shared_sources_written": false,
+  "runtime_written": false,
+  "installed": false,
+  "shared_input_sha256": {
+    "Server/NewServer/src/gameworld/CMakeLists.txt": "ede4885c501bb06f3b63baf1ac9ccefc8a063ced323c795b79bb046ad699ba8d",
+    "Server/NewServer/src/gameworld/attribute/bullet_modifier.cpp": "f555e0c58a0f5cd98c30973e728f06e32a056fe555a1c89911c07242a7dd7f1d",
+    "Server/NewServer/src/gameworld/object/char_spell.cpp": "fb020836fe4e63c22b9c60342806ad3570bb097649018b4c9143c9950ddd5e48",
+    "Server/NewServer/src/gameworld/object/character.cpp": "eda745f07a651e0b0a94fcc8bd04c5bce9cce347bd4fc6f82f0b2dab95a3b765"
+  },
+  "review_patch_sha256": "e3fcd6843664c9659b10b16baeae72f52eba1bda947c14dc9c38a248eb82aa60",
+  "new_files": {
+    "archer_double_shot.h": "Server/NewServer/inc/gameworld/archer_double_shot.h",
+    "double_shot_policy.h": "Server/NewServer/inc/gameworld/double_shot_policy.h",
+    "archer_double_shot.cpp": "Server/NewServer/src/gameworld/object/archer_double_shot.cpp"
+  },
+  "full_patch_sha256": "59a37ad79acedee6a74d82bc115ba9c9967b915174bf1536950b820ecd87e5c6",
+  "requested_delay_ms": 50,
+  "native_delay_frames": 1,
+  "native_frame_duration_ms": 62.5,
+  "ws_verified": false,
+  "gui_verified": false
+}

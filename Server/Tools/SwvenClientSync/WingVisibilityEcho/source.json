@@ -1,0 +1,8 @@
+{
+  "path": "D:\\1.05\\1.05CQYH\\CQYH\\Server\\NewServer\\src\\gameworld\\object\\ws_appearance_runtime.cpp",
+  "sha256": "9E336120CB095D09345069AA06B649BF81189E5645489E3F331A41E4DF4398CB",
+  "baseline": "D:\\1.05\\compat-audit-20261212\\wing-menu\\Server\\link.rsp",
+  "changed_object": "ws_appearance_runtime.obj",
+  "client_changed": false,
+  "gate_changed": false
+}

@@ -1,0 +1,15 @@
+{
+  "files": [
+    {
+      "path": "MMOGame/Config/item.txt",
+      "sha256": "fff3f0281ae2c5fb7a5d3b39f6452ba79b91ca47ca68108481f7d9969561dfe3"
+    },
+    {
+      "path": "MMOGame/Config/item_fast.txt",
+      "sha256": "b53c6d4d8cc036d166ee7a93612bd51cf8999b6f50a4d27e27d3f112a5ea0db0"
+    }
+  ],
+  "scope": "four instant potions stack cap1 and shared/self1000ms cooldown",
+  "remote_touched": false,
+  "gui_verified": false
+}

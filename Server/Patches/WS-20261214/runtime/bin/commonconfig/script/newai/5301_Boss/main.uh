@@ -1,0 +1,28 @@
+on_init = 
+{ batSequencer ,
+	{ batSetCDTimer, param = { COOLDOWN_AI, 20, d.nParam[0] } },  --Cooldown index 20 configures boss idle suicide using param0; in-combat suicide uses livetime
+	{ batSetAlwaysRun , param = { true } },
+	{ batAddAura, param = { tarSelf , 35510 } },
+};
+
+
+on_wander = 
+	{ batSequencer, 
+		{ batCheckHost, param = { tarSelf } },
+		{ batCheckCDTimer, param = { COOLDOWN_AI, 20 } },
+		{ batSay, param = { cctScreen, 50568, cltNormal } },
+		{ batSuicide, param = { false, false } },
+	};
+
+
+on_enter_fight = 
+{ batSequencer, 
+    { batPlayAction , param = { 1 } },
+    { batRemoveAura , param = { tarSelf , 35510 } },
+};	
+		
+on_live_timer = 
+{ batSequencer, 
+  { batSay, param = { cctScreen, 50568, cltNormal } },
+  { batReturnFail },
+};

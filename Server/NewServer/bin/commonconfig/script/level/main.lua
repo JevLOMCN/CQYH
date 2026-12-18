@@ -1,4 +1,14 @@
-﻿LoadPackage("role.pkg");
+﻿local function AutoLearnNewSkillsEnabled()
+    for _,path in ipairs({"auto-learn-skills.flag","../auto-learn-skills.flag"}) do
+        local file=io.open(path,"r")
+        if file then
+            local value=file:read("*a");file:close()
+            return value and value:match("^%s*1%s*$")~=nil
+        end
+    end
+    return false
+end
+LoadPackage("role.pkg");
 LoadPackage("char_def.pkg");
 LoadPackage("spell_book.pkg");
 LoadPackage("spell.pkg");
@@ -247,7 +257,7 @@ end
 --! Level-up logic
 function main(oRole, old_level, new_level)
 
-	LearnBackportSkills(oRole, new_level);
+	if AutoLearnNewSkillsEnabled() then LearnBackportSkills(oRole, new_level); end
 
 	--print("oldlevel: "..old_level..", newlevel: "..new_level);
 
@@ -266,6 +276,7 @@ function main(oRole, old_level, new_level)
 
 		-- Level-up functionality
 		for next_level = old_level + 1, new_level do
+            if AutoLearnNewSkillsEnabled() then
 
 			-- Acquire spell
 			if SkillTable[classinskill][next_level] ~= nil then
@@ -311,6 +322,7 @@ function main(oRole, old_level, new_level)
 				end
 			end
 
+            end -- acquisition/auto-equip switch; learned ranks are handled natively
 		end
 	end
 

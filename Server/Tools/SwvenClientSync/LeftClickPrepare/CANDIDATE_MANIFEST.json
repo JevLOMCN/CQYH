@@ -1,0 +1,243 @@
+{
+  "candidate": "v63 seven-class leftclick prepare",
+  "files": [
+    {
+      "path": "D:\\1.05\\compat-audit-20261213\\seven-class-leftclick-audit\\production\\warrior_skills.obj",
+      "bytes": 125732,
+      "sha256": "259DA836801FE1BE479F6D520BA77EB7E7DE770C1C462219F6E924A03C151170"
+    },
+    {
+      "path": "D:\\1.05\\compat-audit-20261213\\seven-class-leftclick-audit\\production\\spear_skills.obj",
+      "bytes": 184673,
+      "sha256": "BAC0AA2E1207ECAB07D34F5CD746B9B45AA6B5271B9EC0C0C00F31BB86031301"
+    },
+    {
+      "path": "D:\\1.05\\compat-audit-20261213\\seven-class-leftclick-audit\\production\\role.obj",
+      "bytes": 980506,
+      "sha256": "E2FB7CDB2274E5BEC76D4882B1AC4BD8428F0703CAD74C0440EFFE0795399D89"
+    },
+    {
+      "path": "D:\\1.05\\compat-audit-20261213\\seven-class-leftclick-audit\\production\\char_spell.obj",
+      "bytes": 276607,
+      "sha256": "7E39D3946CD672F107F0AD44CBA9EDC3FB1F0A01DFDC753262F90A9E10DF4711"
+    },
+    {
+      "path": "D:\\1.05\\1.05CQYH\\CQYH\\Server\\NewServer\\src\\gameworld\\object\\warrior_skills.cpp",
+      "bytes": 21299,
+      "sha256": "79A0E04E5798E69547E9B08E8984C4E0CC1E83EC77E36C0931D427C1DE5CCC3B"
+    },
+    {
+      "path": "D:\\1.05\\1.05CQYH\\CQYH\\Server\\NewServer\\src\\gameworld\\object\\spear_skills.cpp",
+      "bytes": 33898,
+      "sha256": "16128BB7D04C14373CF95B1421CE1F676B9F420D426E3151D70BB16496F5D389"
+    },
+    {
+      "path": "D:\\1.05\\1.05CQYH\\CQYH\\Server\\Common\\define\\ws_physical_cadence_policy.h",
+      "bytes": 1415,
+      "sha256": "26FFB2C7E8B8E889F7C8C892F831F26D0D72C0D6479FF554E3E1BF0F44F3BC2E"
+    },
+    {
+      "path": "D:\\1.05\\1.05CQYH\\CQYH\\Server\\NewServer\\src\\gameworld\\object\\role.cpp",
+      "bytes": 187664,
+      "sha256": "56D3598B717500F60C776136D14F8C059C92568ECC1CC48A037810B1AC7ED2DD"
+    },
+    {
+      "path": "D:\\1.05\\1.05CQYH\\CQYH\\Server\\NewServer\\src\\gameworld\\object\\char_spell.cpp",
+      "bytes": 84205,
+      "sha256": "69654B72525D555C6EC32FDE3A9ECA46537A3FE3A4B99DAF9F33424B04AF770D"
+    }
+  ],
+  "all_player_packages": 372,
+  "all_ability_templates": 2589,
+  "resource_parse_errors": 0,
+  "actual_selector_checks": 31884,
+  "actual_enum_cadence_checks": 214,
+  "production_objects_compiled": true,
+  "classes": [
+    {
+      "class": 0,
+      "name": "战士",
+      "basic": 1030,
+      "basic_explicit_clientFirst": "01",
+      "selector": "0x11c8af0",
+      "native_known_attack_ids": [
+        1030,
+        1430,
+        1431,
+        1432,
+        1433,
+        1434,
+        1435,
+        1436,
+        1437,
+        1450,
+        1451
+      ],
+      "left_assignable_variants": 0
+    },
+    {
+      "class": 1,
+      "name": "法师",
+      "basic": 2530,
+      "basic_explicit_clientFirst": "01",
+      "selector": "0x11c6200",
+      "native_known_attack_ids": [
+        2530
+      ],
+      "left_assignable_variants": 0
+    },
+    {
+      "class": 2,
+      "name": "刺客",
+      "basic": 1530,
+      "basic_explicit_clientFirst": "01",
+      "selector": "0x11ca970",
+      "native_known_attack_ids": [
+        1530
+      ],
+      "left_assignable_variants": 0
+    },
+    {
+      "class": 3,
+      "name": "弓手",
+      "basic": 2040,
+      "basic_explicit_clientFirst": "01",
+      "selector": "0x11c6c80",
+      "native_known_attack_ids": [
+        2040,
+        2041
+      ],
+      "left_assignable_variants": 0
+    },
+    {
+      "class": 4,
+      "name": "道士",
+      "basic": 3000,
+      "basic_explicit_clientFirst": "01",
+      "selector": "0x11c6200",
+      "native_known_attack_ids": [
+        3000
+      ],
+      "left_assignable_variants": 0
+    },
+    {
+      "class": 5,
+      "name": "龙枪",
+      "basic": 1200,
+      "basic_explicit_clientFirst": null,
+      "selector": "0x11cad30",
+      "native_known_attack_ids": [
+        1200,
+        1600,
+        1601,
+        1602,
+        1603,
+        1604,
+        1607
+      ],
+      "left_assignable_variants": 0
+    },
+    {
+      "class": 6,
+      "name": "妖师",
+      "basic": 3200,
+      "basic_explicit_clientFirst": "01",
+      "selector": "0x11c6200",
+      "native_known_attack_ids": [
+        3200
+      ],
+      "left_assignable_variants": 0
+    }
+  ],
+  "animation_reference_checks": [
+    {
+      "member": "MMOContent\\02_Characters\\Encode\\YS\\YS_F_Animation_Encode.upk",
+      "pose": "UM",
+      "animation": "Cast_DemonBall_New_1",
+      "resolved": true
+    },
+    {
+      "member": "MMOContent\\02_Characters\\Encode\\YS\\YS_F_Animation_Encode.upk",
+      "pose": "UM",
+      "animation": "Cast_DemonBall_New_2",
+      "resolved": true
+    },
+    {
+      "member": "MMOContent\\02_Characters\\Encode\\YS\\YS_F_Animation_Encode.upk",
+      "pose": "WP_Up",
+      "animation": "Cast_DemonBall_New_1",
+      "resolved": true
+    },
+    {
+      "member": "MMOContent\\02_Characters\\Encode\\YS\\YS_F_Animation_Encode.upk",
+      "pose": "WP_Up",
+      "animation": "Cast_DemonBall_New_2",
+      "resolved": true
+    },
+    {
+      "member": "MMOContent\\02_Characters\\Encode\\YS\\YS_M_Animation_Encode.upk",
+      "pose": "UM",
+      "animation": "Cast_DemonBall_New_1",
+      "resolved": true
+    },
+    {
+      "member": "MMOContent\\02_Characters\\Encode\\YS\\YS_M_Animation_Encode.upk",
+      "pose": "UM",
+      "animation": "Cast_DemonBall_New_2",
+      "resolved": true
+    },
+    {
+      "member": "MMOContent\\02_Characters\\Encode\\YS\\YS_M_Animation_Encode.upk",
+      "pose": "WP_Up",
+      "animation": "Cast_DemonBall_New_1",
+      "resolved": true
+    },
+    {
+      "member": "MMOContent\\02_Characters\\Encode\\YS\\YS_M_Animation_Encode.upk",
+      "pose": "WP_Up",
+      "animation": "Cast_DemonBall_New_2",
+      "resolved": true
+    }
+  ],
+  "log": {
+    "path": "C:\\CQYH\\swvenClassis\\Logs\\swven-20261213-073855-c67d59f0\\role-dispatch-23280.log",
+    "bytes": 34595,
+    "sha256": "2D7384CA99AF81CB2AAABF928D078ED3330C4843473668719BDF50ABE2A8D5FC"
+  },
+  "log_rows": 37,
+  "log_groups": [
+    {
+      "rune": 0,
+      "before_state": 0,
+      "after_state": 0,
+      "weapon": 13,
+      "attitude": 0,
+      "model": 12,
+      "count": 36
+    },
+    {
+      "rune": 1,
+      "before_state": 0,
+      "after_state": 1,
+      "weapon": 13,
+      "attitude": 0,
+      "model": 12,
+      "count": 1
+    }
+  ],
+  "client_first_unknown_in_runtime_log": true,
+  "runtime_serial_same_count": 37,
+  "sorcerer_manifests": [
+    "D:\\1.05\\compat-audit-20261213\\v63-sorcerer\\SORCERER_CANDIDATE_MANIFEST.json",
+    "D:\\1.05\\compat-audit-20261213\\v63-sorcerer-3217\\SORCERER_CANDIDATE_MANIFEST.json"
+  ],
+  "shared_runtime_additional_finding": "ws_privilege_runtime::MainSpell auto-assist prioritizes3217 over3201, opposite to manual left-click. Reported to root; not changed by this subtask.",
+  "source_changed_functions": [
+    "cqyh::warrior::SelectAttack",
+    "cqyh::spear::SelectAttack"
+  ],
+  "rendered_gui_verified": false,
+  "existing_player_mutation": false,
+  "remote_used": false,
+  "deployed_by_this_agent": false
+}

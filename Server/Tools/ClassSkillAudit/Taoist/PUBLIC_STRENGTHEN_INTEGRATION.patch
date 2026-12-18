@@ -1,0 +1,44 @@
+--- a/Server/NewServer/src/gameworld/spell/spell_instance.cpp
++++ b/Server/NewServer/src/gameworld/spell/spell_instance.cpp
+@@ -10,6 +10,7 @@
+ #include "sorcerer_clone.h"
+ #include "rogue_dart.h"
+ #include "spear_skills.h"
++#include "taoist_skills.h"
+ #include "region.h"
+ #include "game_world.h"
+ #include "modifier_tree.h"
+@@ -216,6 +217,7 @@
+ 	poCaster->ChangeMp(-nResCost);
+ 
+ 	chargedThrust=cqyh::spear::ConsumeThrust(poCaster,this);
++	cqyh::taoist::AfterCast(poCaster,this);
+ 	if(GetAttr(satCoolDownTriggerType) == spcdtOnCast && !cqyh::rogue_dart::IsRecall(this) && !chargedThrust)
+ 	{
+ 		INT32 nCoolDownFrm = GetSelfCoolDownFrm();
+--- a/Server/NewServer/src/gameworld/spell/spell_bullet.cpp
++++ b/Server/NewServer/src/gameworld/spell/spell_bullet.cpp
+@@ -25,6 +25,7 @@
+ #include "rogue_strengthen.h"
+ #include "spear_skills.h"
+ #include "warrior_skills.h"
++#include "taoist_skills.h"
+ #include "spell_data.h"
+ #include "character.h"
+ #include "game_world.h"
+@@ -518,6 +519,7 @@
+ 	if(!m_oEffectFlag.CheckFlag(sfbMiss))
+ 	{
+ 		poTarget->TrigBulletEvent(meoBeforeApplyDamageAsTarget, this);
++		cqyh::taoist::BeforeApplyDamage(this);
+ 		const INT32 hpBeforeDamage = poTarget->GetHp();
+ 		poTarget->ChangeHp(m_nTargetHpChangeValue, cdrSpell);
+ 		if(m_eBulletType==betDamage)
+@@ -531,6 +533,7 @@
+ 			cqyh::sorcerer_summon::OnDamage(this, poTarget);
+ 	}
+ 
++	cqyh::taoist::AfterDamage(this);
+ 	cqyh::warrior::Resolved(this);
+ 	if(poTarget->GetMoveState() != CMS_DIE)
+ 		m_oEffectFlag.ClearFlag(sfbDead);

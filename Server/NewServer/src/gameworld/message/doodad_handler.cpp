@@ -11,6 +11,26 @@
 #include "doodad_data.h"
 #include "doodad.h"
 #include "region.h"
+#include "role.h"
+#include <cstdlib>
+#include <cstring>
+
+namespace {
+bool TraceOwnedDoodadRole(CRole* role) {
+    if (!role) return false;
+    const char* selected = std::getenv("CQYH_DOODAD_TRACE_ROLE");
+    if (!selected || !*selected) selected = std::getenv("CQYH_WALLET_TRACE_ROLE");
+    if (!selected || !*selected) return false;
+    if (std::strcmp(selected, "owned-tests") == 0) {
+        const char* user = role->GetUserName();
+        return user && (std::strncmp(user,"wsflow_",7)==0 || std::strncmp(user,"wschain_",8)==0);
+    }
+    char* end = NULL;
+    const unsigned long id = std::strtoul(selected,&end,10);
+    return end && *end == 0 && id == role->GetObjID();
+}
+}
+
 
 using namespace ExternalMessage;
 
@@ -20,6 +40,8 @@ void CCliMessageHandler::OnOperateDoodad(CRole* pRole, const char* pData)
     INT32 nRetCode = 0;
     C2G_OPERATE_DOODAD* pMsg = (C2G_OPERATE_DOODAD*)pData;
 
+    if (TraceOwnedDoodadRole(pRole))
+        INF("doodad_trace operate role=%u object=%u objectType=%u", pRole->GetObjID(), pMsg->dwDoodadID, pMsg->dwDoodadID >> 28);
     nRetCode = pRole->OperateDoodad(pMsg->dwDoodadID);
     PROCESS_ERROR_RET_CODE(nRetCode == errSuccess, nRetCode);
 
@@ -85,6 +107,20 @@ BOOL CCliMessageHandler::DoSyncDoodadList(CRole* poRole, CRegion* poRegion)
     if (TraverseDoodad.nCount > 0)
     {
         pMsg->wSize = sizeof(G2C_SYNC_DOODAD_LIST) + sizeof(DOODAD_APPEAR_DATA) * TraverseDoodad.nCount;
+        if (TraceOwnedDoodadRole(poRole)) {
+            INF("doodad_trace native149 role=%u scene=%d count=%d size=%u", poRole->GetObjID(),
+                poRole->GetSceneTempID(), TraverseDoodad.nCount, static_cast<unsigned>(pMsg->wSize));
+            const char hexDigits[] = "0123456789abcdef";
+            for (INT32 n=0; n<TraverseDoodad.nCount; ++n) {
+                const DOODAD_APPEAR_DATA& row = pMsg->astAppearData[n];
+                const unsigned char* raw = reinterpret_cast<const unsigned char*>(&row);
+                char rowHex[sizeof(DOODAD_APPEAR_DATA)*2+1];
+                for (std::size_t j=0; j<sizeof(row); ++j) { rowHex[j*2]=hexDigits[raw[j]>>4]; rowHex[j*2+1]=hexDigits[raw[j]&15]; }
+                rowHex[sizeof(row)*2]=0;
+                INF("doodad_trace native149-row role=%u row=%d object=%u objectType=%u template=%d raw=%s",
+                    poRole->GetObjID(), n, row.dwDoodadID, row.dwDoodadID >> 28, row.nTemplateID, rowHex);
+            }
+        }
         nRetCode = m_poNotifier->SendToUser(poRole->GetSessionID(), (PACKET_BUFFER*)pMsg, pMsg->wSize);
         LOG_CHECK_ERROR(nRetCode);
     }

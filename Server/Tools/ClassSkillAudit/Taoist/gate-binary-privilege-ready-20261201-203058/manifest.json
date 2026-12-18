@@ -1,0 +1,9 @@
+{
+  "success": true,
+  "exit_code": 0,
+  "output": "D:\\1.05\\1.05CQYH\\CQYH\\Server\\Tools\\ClassSkillAudit\\Taoist\\gate-binary-privilege-ready-20261201-203058\\gateserver64_d.exe",
+  "output_sha256": "c6c21c90732ab4fc6acf1c51f52955c46c2918ee19b098acf9c547c8fb9ce18e",
+  "size": 54321152,
+  "objs": 27,
+  "note": "encode g2c_sync_equip_title -> WS83; full 27-obj gate link"
+}

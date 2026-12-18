@@ -1,0 +1,2949 @@
+{
+  "counts": {
+    "preserved_inactive_or_conditional": 17,
+    "candidate_added": 31,
+    "conditional_scene_object": 2,
+    "terrain_mismatch": 6,
+    "dynamic_scene": 6,
+    "missing_native_map": 5,
+    "conditional_service_missing_native_logic": 1,
+    "version_gated": 27,
+    "existing_function_alias": 2,
+    "hidden_system_actor": 5,
+    "preserved_user_hidden": 1
+  },
+  "entries": [
+    {
+      "map": 185,
+      "template": 6105,
+      "display": "富贵兽",
+      "name": "NPCServerInstance_0",
+      "position": [
+        17559.13,
+        14210.018,
+        4634.143
+      ],
+      "function": 0,
+      "inactive_point_ids": [
+        2
+      ],
+      "status": "preserved_inactive_or_conditional",
+      "reason": "Authored SCN already contains this template with autoSpawn=0; do not bypass scene/quest activation"
+    },
+    {
+      "map": 223,
+      "template": 6804,
+      "display": "老吉",
+      "name": "NPCServerInstance_2",
+      "position": [
+        21461.57,
+        33307.445,
+        18554.482
+      ],
+      "function": 4,
+      "ai_source": "existing native template AI",
+      "native_cm": [
+        122688,
+        38720,
+        18448
+      ],
+      "client_authored_cm": [
+        21461.57,
+        33307.445,
+        18554.482
+      ],
+      "height_difference_cm": -106.482,
+      "position_source": "GMI old-world cm -> native O2N -> exact PHX grid center and ground",
+      "new_template": false,
+      "business_scope": "existing native NPC scripts/menus retained",
+      "status": "candidate_added",
+      "reason": "Unconditional visible authored service NPC; no active or inactive template already on map",
+      "point_id": 12,
+      "native_ai": 6718,
+      "facing": "reconstructed0; GMI summary contains no rotation"
+    },
+    {
+      "map": 224,
+      "template": 6804,
+      "display": "老吉",
+      "name": "NPCServerInstance_6",
+      "position": [
+        41898.633,
+        34030.57,
+        38161.996
+      ],
+      "function": 4,
+      "ai_source": "existing native template AI",
+      "native_cm": [
+        136640,
+        53696,
+        38080
+      ],
+      "client_authored_cm": [
+        41898.633,
+        34030.57,
+        38161.996
+      ],
+      "height_difference_cm": -81.996,
+      "position_source": "GMI old-world cm -> native O2N -> exact PHX grid center and ground",
+      "new_template": false,
+      "business_scope": "existing native NPC scripts/menus retained",
+      "status": "candidate_added",
+      "reason": "Unconditional visible authored service NPC; no active or inactive template already on map",
+      "point_id": 11,
+      "native_ai": 6718,
+      "facing": "reconstructed0; GMI summary contains no rotation"
+    },
+    {
+      "map": 225,
+      "template": 6804,
+      "display": "老吉",
+      "name": "NPCServerInstance_0",
+      "position": [
+        38923.363,
+        60725.957,
+        22011.998
+      ],
+      "function": 4,
+      "ai_source": "existing native template AI",
+      "native_cm": [
+        115648,
+        70464,
+        21920
+      ],
+      "client_authored_cm": [
+        38923.363,
+        60725.957,
+        22011.998
+      ],
+      "height_difference_cm": -91.998,
+      "position_source": "GMI old-world cm -> native O2N -> exact PHX grid center and ground",
+      "new_template": false,
+      "business_scope": "existing native NPC scripts/menus retained",
+      "status": "candidate_added",
+      "reason": "Unconditional visible authored service NPC; no active or inactive template already on map",
+      "point_id": 7,
+      "native_ai": 6718,
+      "facing": "reconstructed0; GMI summary contains no rotation"
+    },
+    {
+      "map": 226,
+      "template": 6099,
+      "display": "冥海裂隙",
+      "name": "NPCServerInstance_3",
+      "position": [
+        45339.535,
+        26242.988,
+        4185.937
+      ],
+      "function": 0,
+      "status": "conditional_scene_object",
+      "reason": "Client zero-body non-service object (door/trophy) has no native lifecycle; do not turn it into a permanent NPC"
+    },
+    {
+      "map": 226,
+      "template": 6804,
+      "display": "老吉",
+      "name": "NPCServerInstance_11",
+      "position": [
+        33937.594,
+        11769.831,
+        3865.417
+      ],
+      "function": 4,
+      "ai_source": "existing native template AI",
+      "native_cm": [
+        146752,
+        32320,
+        3776
+      ],
+      "client_authored_cm": [
+        33937.594,
+        11769.831,
+        3865.417
+      ],
+      "height_difference_cm": -89.417,
+      "position_source": "GMI old-world cm -> native O2N -> exact PHX grid center and ground",
+      "new_template": false,
+      "business_scope": "existing native NPC scripts/menus retained",
+      "status": "candidate_added",
+      "reason": "Unconditional visible authored service NPC; no active or inactive template already on map",
+      "point_id": 10,
+      "native_ai": 6718,
+      "facing": "reconstructed0; GMI summary contains no rotation"
+    },
+    {
+      "map": 226,
+      "template": 6100,
+      "display": "霓涟",
+      "name": "NPCServerInstance_3",
+      "position": [
+        12953.27,
+        25703.922,
+        0.0
+      ],
+      "function": 16,
+      "ai_source": "existing native template AI",
+      "native_cm": [
+        122048,
+        27328,
+        3776
+      ],
+      "client_authored_cm": [
+        12953.27,
+        25703.922,
+        0.0
+      ],
+      "height_difference_cm": 3776.0,
+      "position_source": "GMI old-world cm -> native O2N -> exact PHX grid center and ground",
+      "status": "terrain_mismatch",
+      "reason": "Authored GMI height differs from current native PHX by more than1024cm"
+    },
+    {
+      "map": 72,
+      "template": 6804,
+      "display": "老吉",
+      "name": "NPCServerInstance_0",
+      "position": [
+        45615.69,
+        23988.652,
+        5454.0
+      ],
+      "function": 4,
+      "status": "dynamic_scene",
+      "reason": "Scene type 2 / InitLineCount=1 requires its own event/instance lifecycle"
+    },
+    {
+      "map": 78,
+      "template": 6923,
+      "display": "沙城旗帜传送",
+      "name": "NPCServerInstance_2",
+      "position": [
+        56648.754,
+        50777.98,
+        6697.715
+      ],
+      "function": 0,
+      "status": "dynamic_scene",
+      "reason": "Scene type 2 / InitLineCount=0 requires its own event/instance lifecycle"
+    },
+    {
+      "map": 84,
+      "template": 6295,
+      "display": "至法尊殿",
+      "name": "NPCServerInstance_1",
+      "position": [
+        10133.026,
+        10948.251,
+        7754.944
+      ],
+      "function": 0,
+      "inactive_point_ids": [
+        1
+      ],
+      "status": "preserved_inactive_or_conditional",
+      "reason": "Authored SCN already contains this template with autoSpawn=0; do not bypass scene/quest activation"
+    },
+    {
+      "map": 84,
+      "template": 6296,
+      "display": "至道祖殿",
+      "name": "NPCServerInstance_2",
+      "position": [
+        10133.816,
+        46296.887,
+        7754.944
+      ],
+      "function": 0,
+      "inactive_point_ids": [
+        2
+      ],
+      "status": "preserved_inactive_or_conditional",
+      "reason": "Authored SCN already contains this template with autoSpawn=0; do not bypass scene/quest activation"
+    },
+    {
+      "map": 84,
+      "template": 6297,
+      "display": "传送",
+      "name": "NPCServerInstance_4",
+      "position": [
+        10127.301,
+        80789.02,
+        7686.228
+      ],
+      "function": 0,
+      "inactive_point_ids": [
+        5
+      ],
+      "status": "preserved_inactive_or_conditional",
+      "reason": "Authored SCN already contains this template with autoSpawn=0; do not bypass scene/quest activation"
+    },
+    {
+      "map": 79,
+      "template": 2331,
+      "display": "安全区",
+      "name": "NPCServerInstance_0",
+      "position": [
+        36467.324,
+        87731.66,
+        8689.927
+      ],
+      "function": 0,
+      "inactive_point_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129,
+        130,
+        131,
+        132,
+        133,
+        134,
+        135,
+        136,
+        137,
+        138,
+        139,
+        140,
+        141,
+        142,
+        143,
+        144,
+        145,
+        146,
+        147,
+        148,
+        149,
+        150,
+        151,
+        152,
+        153,
+        154,
+        155,
+        156,
+        157,
+        158,
+        159,
+        160,
+        161,
+        162,
+        163,
+        164,
+        165,
+        166,
+        167,
+        168,
+        169,
+        170,
+        171,
+        172,
+        173,
+        174,
+        175,
+        176,
+        177,
+        178,
+        179,
+        180,
+        181,
+        182,
+        183,
+        184,
+        185,
+        186,
+        187,
+        188,
+        189,
+        190,
+        191,
+        192,
+        193,
+        194,
+        195,
+        196,
+        197,
+        198,
+        199,
+        200,
+        201,
+        202,
+        203,
+        204,
+        205,
+        206,
+        207,
+        208,
+        209,
+        210,
+        211,
+        212,
+        213,
+        214,
+        215,
+        216,
+        217,
+        218,
+        219,
+        220,
+        221,
+        222,
+        223,
+        224,
+        225,
+        226,
+        227,
+        228,
+        229,
+        230,
+        231,
+        232,
+        233,
+        234,
+        235,
+        236,
+        237,
+        238,
+        239,
+        240,
+        241,
+        242,
+        243,
+        244,
+        245,
+        246,
+        247,
+        248,
+        249,
+        250,
+        251,
+        252,
+        253,
+        254,
+        255,
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266,
+        267,
+        268,
+        269,
+        270,
+        271,
+        272,
+        273,
+        274,
+        275,
+        276,
+        277,
+        278,
+        279,
+        280,
+        281,
+        282,
+        283,
+        284,
+        285,
+        286,
+        287,
+        288,
+        289,
+        290,
+        291,
+        292,
+        293,
+        294,
+        295,
+        296,
+        297,
+        298,
+        299,
+        300,
+        301,
+        302,
+        303,
+        304,
+        305,
+        306,
+        307,
+        308,
+        309,
+        310,
+        311,
+        312,
+        313,
+        314,
+        315,
+        316,
+        317,
+        318,
+        319,
+        320,
+        321,
+        322,
+        323,
+        324,
+        325,
+        326,
+        327,
+        328,
+        329,
+        330,
+        331,
+        332,
+        333,
+        334,
+        335,
+        336,
+        337,
+        338,
+        339,
+        340,
+        341,
+        342,
+        343,
+        344,
+        345,
+        346,
+        347,
+        348,
+        349,
+        350,
+        351,
+        352,
+        353,
+        354,
+        355,
+        356,
+        357,
+        358,
+        359,
+        360,
+        361,
+        362,
+        363,
+        364,
+        365,
+        366,
+        367,
+        368,
+        369,
+        370,
+        371,
+        372,
+        373,
+        374,
+        375,
+        376,
+        377,
+        378,
+        379,
+        380,
+        381,
+        382,
+        383,
+        384,
+        385,
+        386,
+        387,
+        388,
+        389,
+        390,
+        391,
+        392,
+        393,
+        394,
+        395,
+        396,
+        397,
+        398,
+        399,
+        400,
+        401,
+        402,
+        403,
+        404,
+        405,
+        406,
+        407,
+        408,
+        409,
+        410,
+        411,
+        412,
+        413,
+        414,
+        415,
+        416,
+        417,
+        418,
+        419,
+        420,
+        421,
+        422,
+        423,
+        424,
+        425,
+        426,
+        427,
+        428,
+        429,
+        430,
+        431,
+        432,
+        433,
+        434,
+        435,
+        436,
+        437,
+        438,
+        439,
+        440,
+        441,
+        442,
+        443,
+        444,
+        445,
+        446,
+        447,
+        448,
+        449,
+        450,
+        451,
+        452,
+        453,
+        454,
+        455,
+        456,
+        457,
+        458,
+        459,
+        460,
+        461,
+        462,
+        463,
+        464,
+        465,
+        466,
+        467,
+        468,
+        469,
+        470,
+        471,
+        472,
+        473,
+        474,
+        475,
+        476,
+        477,
+        478,
+        479,
+        480,
+        481,
+        482,
+        483,
+        484,
+        485,
+        486,
+        487,
+        488,
+        489,
+        490,
+        491,
+        492,
+        493,
+        494,
+        495,
+        496,
+        497,
+        498,
+        499,
+        500,
+        501,
+        502,
+        503,
+        504,
+        505,
+        506,
+        507,
+        508,
+        509,
+        510,
+        511,
+        512,
+        513,
+        514,
+        515,
+        516,
+        517,
+        518,
+        519,
+        520,
+        521,
+        522,
+        523,
+        524,
+        525,
+        526,
+        527,
+        528,
+        529,
+        530,
+        531,
+        532,
+        533,
+        534,
+        535,
+        536,
+        537,
+        538,
+        539,
+        540,
+        541,
+        542,
+        543,
+        544,
+        545,
+        546,
+        547,
+        548,
+        549,
+        550,
+        551,
+        552,
+        553,
+        554,
+        555,
+        556,
+        557,
+        558,
+        559,
+        560,
+        561,
+        562,
+        563,
+        564,
+        565,
+        566,
+        567,
+        568,
+        569,
+        570,
+        571,
+        572,
+        573,
+        574,
+        575,
+        576,
+        577,
+        578,
+        579,
+        580,
+        581,
+        582,
+        583,
+        584,
+        585,
+        586,
+        587,
+        588,
+        589,
+        590,
+        591,
+        592,
+        593,
+        594,
+        595,
+        596,
+        597,
+        598,
+        599,
+        600,
+        601,
+        602,
+        603,
+        604,
+        605,
+        606,
+        607,
+        608,
+        609,
+        610,
+        611,
+        612,
+        613,
+        614,
+        615,
+        616,
+        617,
+        618,
+        619,
+        620,
+        621,
+        622,
+        623,
+        624,
+        625,
+        626,
+        627,
+        628,
+        629,
+        630,
+        631,
+        632,
+        633,
+        634,
+        635,
+        636,
+        637,
+        638,
+        639,
+        640,
+        641,
+        642,
+        643,
+        644,
+        645,
+        646,
+        647,
+        648,
+        649,
+        650,
+        651,
+        652,
+        653,
+        654,
+        655,
+        656,
+        657,
+        658,
+        659,
+        660,
+        661,
+        662,
+        663,
+        664,
+        665,
+        666,
+        667,
+        668,
+        669,
+        670,
+        671,
+        672,
+        673,
+        674,
+        675,
+        676,
+        677,
+        678,
+        679,
+        680,
+        681,
+        682,
+        683,
+        684,
+        685,
+        686,
+        687,
+        688,
+        689,
+        690,
+        691,
+        692,
+        693,
+        694,
+        695,
+        696,
+        697,
+        698,
+        699,
+        700,
+        701
+      ],
+      "status": "preserved_inactive_or_conditional",
+      "reason": "Authored SCN already contains this template with autoSpawn=0; do not bypass scene/quest activation"
+    },
+    {
+      "map": 87,
+      "template": 6364,
+      "display": "天眼",
+      "name": "NPCServerInstance_10",
+      "position": [
+        19008.012,
+        36670.81,
+        14440.893
+      ],
+      "function": 0,
+      "inactive_point_ids": [
+        10,
+        11,
+        12
+      ],
+      "status": "preserved_inactive_or_conditional",
+      "reason": "Authored SCN already contains this template with autoSpawn=0; do not bypass scene/quest activation"
+    },
+    {
+      "map": 87,
+      "template": 6804,
+      "display": "老吉",
+      "name": "NPCServerInstance_4",
+      "position": [
+        50247.344,
+        17381.523,
+        17287.346
+      ],
+      "function": 4,
+      "status": "dynamic_scene",
+      "reason": "Scene type 1 / InitLineCount=0 requires its own event/instance lifecycle"
+    },
+    {
+      "map": 89,
+      "template": 6721,
+      "display": "容剑",
+      "name": "NPCServerInstance_8",
+      "position": [
+        20467.88,
+        22657.39,
+        3392.0
+      ],
+      "function": 4,
+      "status": "missing_native_map",
+      "reason": "No native scene template exists; map migration required"
+    },
+    {
+      "map": 89,
+      "template": 6720,
+      "display": "影笑",
+      "name": "NPCServerInstance_7",
+      "position": [
+        19904.0,
+        23232.0,
+        3392.0
+      ],
+      "function": 4,
+      "status": "missing_native_map",
+      "reason": "No native scene template exists; map migration required"
+    },
+    {
+      "map": 89,
+      "template": 6719,
+      "display": "红芸",
+      "name": "NPCServerInstance_5",
+      "position": [
+        20160.0,
+        22976.0,
+        3392.0
+      ],
+      "function": 4,
+      "status": "missing_native_map",
+      "reason": "No native scene template exists; map migration required"
+    },
+    {
+      "map": 89,
+      "template": 6792,
+      "display": "史万千",
+      "name": "NPCServerInstance_10",
+      "position": [
+        19584.0,
+        23552.0,
+        3392.0
+      ],
+      "function": 4,
+      "status": "missing_native_map",
+      "reason": "No native scene template exists; map migration required"
+    },
+    {
+      "map": 89,
+      "template": 6718,
+      "display": "百师",
+      "name": "NPCServerInstance_0",
+      "position": [
+        20715.703,
+        22381.299,
+        3392.0
+      ],
+      "function": 4,
+      "status": "missing_native_map",
+      "reason": "No native scene template exists; map migration required"
+    },
+    {
+      "map": 254,
+      "template": 9647,
+      "display": "传送使者",
+      "name": "NPCServerInstance_6",
+      "position": [
+        92655.914,
+        48427.984,
+        6197.846
+      ],
+      "function": 16,
+      "inactive_point_ids": [
+        23
+      ],
+      "status": "preserved_inactive_or_conditional",
+      "reason": "Authored SCN already contains this template with autoSpawn=0; do not bypass scene/quest activation"
+    },
+    {
+      "map": 151,
+      "template": 6064,
+      "display": "皇室宝库刷BOSS",
+      "name": "NPCServerInstance_4",
+      "position": [
+        41806.637,
+        52441.883,
+        7702.556
+      ],
+      "function": 0,
+      "inactive_point_ids": [
+        5
+      ],
+      "status": "preserved_inactive_or_conditional",
+      "reason": "Authored SCN already contains this template with autoSpawn=0; do not bypass scene/quest activation"
+    },
+    {
+      "map": 152,
+      "template": 6923,
+      "display": "沙城旗帜传送",
+      "name": "NPCServerInstance_0",
+      "position": [
+        56581.234,
+        50859.133,
+        6697.715
+      ],
+      "function": 0,
+      "status": "conditional_service_missing_native_logic",
+      "reason": "Flag battlefield teleport has no native template/war activation logic; an idle NPC would misrepresent the service"
+    },
+    {
+      "map": 152,
+      "template": 8612,
+      "display": "沙巴克弓箭手",
+      "name": "NPCServerInstance_15",
+      "position": [
+        45616.87,
+        49055.867,
+        6969.244
+      ],
+      "function": 0,
+      "inactive_point_ids": [
+        10,
+        11,
+        12,
+        14,
+        16,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "status": "preserved_inactive_or_conditional",
+      "reason": "Authored SCN already contains this template with autoSpawn=0; do not bypass scene/quest activation"
+    },
+    {
+      "map": 152,
+      "template": 8613,
+      "display": "透明计数怪",
+      "name": "NPCServerInstance_27",
+      "position": [
+        53038.664,
+        46159.93,
+        6426.187
+      ],
+      "function": 0,
+      "inactive_point_ids": [
+        28
+      ],
+      "status": "preserved_inactive_or_conditional",
+      "reason": "Authored SCN already contains this template with autoSpawn=0; do not bypass scene/quest activation"
+    },
+    {
+      "map": 152,
+      "template": 8617,
+      "display": "沙巴克公告牌",
+      "name": "NPCServerInstance_30",
+      "position": [
+        45021.973,
+        47004.742,
+        6427.098
+      ],
+      "function": 0,
+      "ai_source": "new native template with explicit stationary AI",
+      "native_cm": [
+        129728,
+        65088,
+        6144
+      ],
+      "client_authored_cm": [
+        45021.973,
+        47004.742,
+        6427.098
+      ],
+      "height_difference_cm": -283.098,
+      "position_source": "GMI old-world cm -> native O2N -> exact PHX grid center and ground",
+      "new_template": true,
+      "business_scope": "client NPC identity and existing native generic menus only; new bespoke quest/activity scripts are not claimed implemented",
+      "status": "candidate_added",
+      "reason": "Unconditional visible authored service NPC; no active or inactive template already on map",
+      "point_id": 30,
+      "native_ai": 9700,
+      "facing": "reconstructed0; GMI summary contains no rotation"
+    },
+    {
+      "map": 152,
+      "template": 6200,
+      "display": "李药师",
+      "name": "NPCServerInstance_31",
+      "position": [
+        45953.523,
+        137786.17,
+        4864.507
+      ],
+      "function": 0,
+      "ai_source": "existing native template AI",
+      "native_cm": [
+        66112,
+        129984,
+        4768
+      ],
+      "client_authored_cm": [
+        45953.523,
+        137786.17,
+        4864.507
+      ],
+      "height_difference_cm": -96.507,
+      "position_source": "GMI old-world cm -> native O2N -> exact PHX grid center and ground",
+      "new_template": false,
+      "business_scope": "existing native NPC scripts/menus retained",
+      "status": "candidate_added",
+      "reason": "Unconditional visible authored service NPC; no active or inactive template already on map",
+      "point_id": 31,
+      "native_ai": 6135,
+      "facing": "reconstructed0; GMI summary contains no rotation"
+    },
+    {
+      "map": 152,
+      "template": 6266,
+      "display": "裁判",
+      "name": "NPCServerInstance_33",
+      "position": [
+        57831.066,
+        37665.395,
+        6425.657
+      ],
+      "function": 16,
+      "status": "version_gated",
+      "reason": "HideInVersion=8; actual running version has not been verified"
+    },
+    {
+      "map": 152,
+      "template": 6919,
+      "display": "沙城老兵",
+      "name": "NPCServerInstance_8",
+      "position": [
+        92855.914,
+        48603.387,
+        6335.677
+      ],
+      "function": 16,
+      "inactive_point_ids": [
+        9
+      ],
+      "status": "preserved_inactive_or_conditional",
+      "reason": "Authored SCN already contains this template with autoSpawn=0; do not bypass scene/quest activation"
+    },
+    {
+      "map": 148,
+      "template": 7178,
+      "display": "虾老大",
+      "name": "NPCServerInstance_8",
+      "position": [
+        63261.79,
+        31644.328,
+        27819.998
+      ],
+      "function": 0,
+      "existing_alias_templates": [
+        6801
+      ],
+      "status": "existing_function_alias",
+      "reason": "Same displayed NPC already active under an existing server template; preserve its business and avoid a duplicate"
+    },
+    {
+      "map": 201,
+      "template": 7178,
+      "display": "虾老大",
+      "name": "NPCServerInstance_8",
+      "position": [
+        41623.29,
+        66657.73,
+        27791.996
+      ],
+      "function": 0,
+      "existing_alias_templates": [
+        6803
+      ],
+      "status": "existing_function_alias",
+      "reason": "Same displayed NPC already active under an existing server template; preserve its business and avoid a duplicate"
+    },
+    {
+      "map": 171,
+      "template": 6150,
+      "display": "无为",
+      "name": "NPCServerInstance_1",
+      "position": [
+        15669.425,
+        32969.27,
+        4422.563
+      ],
+      "function": 0,
+      "inactive_point_ids": [
+        2
+      ],
+      "status": "preserved_inactive_or_conditional",
+      "reason": "Authored SCN already contains this template with autoSpawn=0; do not bypass scene/quest activation"
+    },
+    {
+      "map": 187,
+      "template": 7122,
+      "display": "赤月通驿",
+      "name": "NPCServerInstance_1",
+      "position": [
+        25400.0,
+        68600.0,
+        13751.428
+      ],
+      "function": 16,
+      "ai_source": "new native template with explicit stationary AI",
+      "native_cm": [
+        100544,
+        66496,
+        8688
+      ],
+      "client_authored_cm": [
+        25400.0,
+        68600.0,
+        13751.428
+      ],
+      "height_difference_cm": -5063.428,
+      "position_source": "GMI old-world cm -> native O2N -> exact PHX grid center and ground",
+      "status": "terrain_mismatch",
+      "reason": "Authored GMI height differs from current native PHX by more than1024cm"
+    },
+    {
+      "map": 195,
+      "template": 6175,
+      "display": "白十一",
+      "name": "NPCServerInstance_5",
+      "position": [
+        20365.262,
+        24075.453,
+        4745.722
+      ],
+      "function": 4,
+      "ai_source": "new native template with explicit stationary AI",
+      "native_cm": [
+        128448,
+        31424,
+        4656
+      ],
+      "client_authored_cm": [
+        20365.262,
+        24075.453,
+        4745.722
+      ],
+      "height_difference_cm": -89.722,
+      "position_source": "GMI old-world cm -> native O2N -> exact PHX grid center and ground",
+      "new_template": true,
+      "business_scope": "client NPC identity and existing native generic menus only; new bespoke quest/activity scripts are not claimed implemented",
+      "status": "candidate_added",
+      "reason": "Unconditional visible authored service NPC; no active or inactive template already on map",
+      "point_id": 8,
+      "native_ai": 9700,
+      "facing": "reconstructed0; GMI summary contains no rotation"
+    },
+    {
+      "map": 195,
+      "template": 6176,
+      "display": "幽妹",
+      "name": "NPCServerInstance_3",
+      "position": [
+        20456.164,
+        24528.334,
+        4746.86
+      ],
+      "function": 4,
+      "ai_source": "new native template with explicit stationary AI",
+      "native_cm": [
+        128192,
+        31808,
+        4640
+      ],
+      "client_authored_cm": [
+        20456.164,
+        24528.334,
+        4746.86
+      ],
+      "height_difference_cm": -106.86,
+      "position_source": "GMI old-world cm -> native O2N -> exact PHX grid center and ground",
+      "new_template": true,
+      "business_scope": "client NPC identity and existing native generic menus only; new bespoke quest/activity scripts are not claimed implemented",
+      "status": "candidate_added",
+      "reason": "Unconditional visible authored service NPC; no active or inactive template already on map",
+      "point_id": 9,
+      "native_ai": 9700,
+      "facing": "reconstructed0; GMI summary contains no rotation"
+    },
+    {
+      "map": 197,
+      "template": 7121,
+      "display": "香菇",
+      "name": "NPCServerInstance_1",
+      "position": [
+        31500.0,
+        17500.0,
+        4689.824
+      ],
+      "function": 4,
+      "ai_source": "existing native template AI",
+      "native_cm": [
+        140992,
+        34624,
+        4528
+      ],
+      "client_authored_cm": [
+        31500.0,
+        17500.0,
+        4689.824
+      ],
+      "height_difference_cm": -161.824,
+      "position_source": "GMI old-world cm -> native O2N -> exact PHX grid center and ground",
+      "new_template": false,
+      "business_scope": "existing native NPC scripts/menus retained",
+      "status": "candidate_added",
+      "reason": "Unconditional visible authored service NPC; no active or inactive template already on map",
+      "point_id": 4,
+      "native_ai": 7121,
+      "facing": "reconstructed0; GMI summary contains no rotation"
+    },
+    {
+      "map": 232,
+      "template": 7123,
+      "display": "魔龙通驿",
+      "name": "NPCServerInstance_1",
+      "position": [
+        60700.0,
+        43200.0,
+        13751.428
+      ],
+      "function": 16,
+      "ai_source": "new native template with explicit stationary AI",
+      "native_cm": [
+        143424,
+        73408,
+        9280
+      ],
+      "client_authored_cm": [
+        60700.0,
+        43200.0,
+        13751.428
+      ],
+      "height_difference_cm": -4471.428,
+      "position_source": "GMI old-world cm -> native O2N -> exact PHX grid center and ground",
+      "status": "terrain_mismatch",
+      "reason": "Authored GMI height differs from current native PHX by more than1024cm"
+    },
+    {
+      "map": 244,
+      "template": 7121,
+      "display": "香菇",
+      "name": "NPCServerInstance_1",
+      "position": [
+        21400.0,
+        43000.0,
+        9737.414
+      ],
+      "function": 4,
+      "ai_source": "existing native template AI",
+      "native_cm": [
+        115776,
+        45504,
+        9328
+      ],
+      "client_authored_cm": [
+        21400.0,
+        43000.0,
+        9737.414
+      ],
+      "height_difference_cm": -409.414,
+      "position_source": "GMI old-world cm -> native O2N -> exact PHX grid center and ground",
+      "new_template": false,
+      "business_scope": "existing native NPC scripts/menus retained",
+      "status": "candidate_added",
+      "reason": "Unconditional visible authored service NPC; no active or inactive template already on map",
+      "point_id": 6,
+      "native_ai": 7121,
+      "facing": "reconstructed0; GMI summary contains no rotation"
+    },
+    {
+      "map": 233,
+      "template": 7123,
+      "display": "魔龙通驿",
+      "name": "NPCServerInstance_1",
+      "position": [
+        69500.0,
+        33300.0,
+        13751.428
+      ],
+      "function": 16,
+      "ai_source": "new native template with explicit stationary AI",
+      "native_cm": [
+        156608,
+        72640,
+        9360
+      ],
+      "client_authored_cm": [
+        69500.0,
+        33300.0,
+        13751.428
+      ],
+      "height_difference_cm": -4391.428,
+      "position_source": "GMI old-world cm -> native O2N -> exact PHX grid center and ground",
+      "status": "terrain_mismatch",
+      "reason": "Authored GMI height differs from current native PHX by more than1024cm"
+    },
+    {
+      "map": 238,
+      "template": 9326,
+      "display": "魔龙殿传送门",
+      "name": "NPCServerInstance_0",
+      "position": [
+        39740.484,
+        44346.516,
+        16620.867
+      ],
+      "function": 0,
+      "inactive_point_ids": [
+        4
+      ],
+      "status": "preserved_inactive_or_conditional",
+      "reason": "Authored SCN already contains this template with autoSpawn=0; do not bypass scene/quest activation"
+    },
+    {
+      "map": 93,
+      "template": 6931,
+      "display": "船老大",
+      "name": "NPCServerInstance_21",
+      "position": [
+        14304.777,
+        36112.86,
+        7541.115
+      ],
+      "function": 16,
+      "ai_source": "new native template with explicit stationary AI",
+      "native_cm": [
+        115648,
+        35648,
+        7408
+      ],
+      "client_authored_cm": [
+        14304.777,
+        36112.86,
+        7541.115
+      ],
+      "height_difference_cm": -133.115,
+      "position_source": "GMI old-world cm -> native O2N -> exact PHX grid center and ground",
+      "new_template": true,
+      "business_scope": "client NPC identity and existing native generic menus only; new bespoke quest/activity scripts are not claimed implemented",
+      "status": "candidate_added",
+      "reason": "Unconditional visible authored service NPC; no active or inactive template already on map",
+      "point_id": 7,
+      "native_ai": 9700,
+      "facing": "reconstructed0; GMI summary contains no rotation"
+    },
+    {
+      "map": 93,
+      "template": 6591,
+      "display": "船夫",
+      "name": "NPCServerInstance_27",
+      "position": [
+        13898.431,
+        32076.771,
+        7342.561
+      ],
+      "function": 16,
+      "ai_source": "new native template with explicit stationary AI",
+      "native_cm": [
+        118208,
+        32448,
+        7104
+      ],
+      "client_authored_cm": [
+        13898.431,
+        32076.771,
+        7342.561
+      ],
+      "height_difference_cm": -238.561,
+      "position_source": "GMI old-world cm -> native O2N -> exact PHX grid center and ground",
+      "new_template": true,
+      "business_scope": "client NPC identity and existing native generic menus only; new bespoke quest/activity scripts are not claimed implemented",
+      "status": "candidate_added",
+      "reason": "Unconditional visible authored service NPC; no active or inactive template already on map",
+      "point_id": 8,
+      "native_ai": 9700,
+      "facing": "reconstructed0; GMI summary contains no rotation"
+    },
+    {
+      "map": 127,
+      "template": 6864,
+      "display": "沙万",
+      "name": "NPCServerInstance_27",
+      "position": [
+        39381.445,
+        51046.26,
+        7733.243
+      ],
+      "function": 16,
+      "status": "version_gated",
+      "reason": "HideInVersion=8; actual running version has not been verified"
+    },
+    {
+      "map": 127,
+      "template": 6909,
+      "display": "龙漠",
+      "name": "NPCServerInstance_31",
+      "position": [
+        41994.46,
+        49508.055,
+        7731.187
+      ],
+      "function": 16,
+      "status": "dynamic_scene",
+      "reason": "Scene type 7 / InitLineCount=1 requires its own event/instance lifecycle"
+    },
+    {
+      "map": 127,
+      "template": 6894,
+      "display": "福伯",
+      "name": "NPCServerInstance_3",
+      "position": [
+        37391.207,
+        50353.44,
+        7360.0
+      ],
+      "function": 16,
+      "status": "dynamic_scene",
+      "reason": "Scene type 7 / InitLineCount=1 requires its own event/instance lifecycle"
+    },
+    {
+      "map": 127,
+      "template": 6728,
+      "display": "麦家铺子",
+      "name": "NPCServerInstance_31",
+      "position": [
+        35925.137,
+        49061.734,
+        7379.894
+      ],
+      "function": 8,
+      "status": "dynamic_scene",
+      "reason": "Scene type 7 / InitLineCount=1 requires its own event/instance lifecycle"
+    },
+    {
+      "map": 127,
+      "template": 6063,
+      "display": "公会妖兽刷怪",
+      "name": "NPCServerInstance_37",
+      "position": [
+        42835.938,
+        61865.867,
+        8815.066
+      ],
+      "function": 0,
+      "status": "hidden_system_actor",
+      "reason": "Client HideHUDName is enabled; not a visible service NPC"
+    },
+    {
+      "map": 228,
+      "template": 6062,
+      "display": "温泉刷怪",
+      "name": "NPCServerInstance_1",
+      "position": [
+        46974.03,
+        39993.934,
+        9153.972
+      ],
+      "function": 0,
+      "status": "hidden_system_actor",
+      "reason": "Client HideHUDName is enabled; not a visible service NPC"
+    },
+    {
+      "map": 147,
+      "template": 7119,
+      "display": "玛法通驿",
+      "name": "NPCServerInstance_0",
+      "position": [
+        37652.28,
+        53849.625,
+        6471.414
+      ],
+      "function": 16,
+      "status": "preserved_user_hidden",
+      "reason": "User explicitly hid this Mongchon actor; never recreate it"
+    },
+    {
+      "map": 147,
+      "template": 6575,
+      "display": "曹叔",
+      "name": "NPCServerInstance_10",
+      "position": [
+        38195.723,
+        48790.457,
+        6476.0
+      ],
+      "function": 16,
+      "status": "version_gated",
+      "reason": "HideInVersion=8; actual running version has not been verified"
+    },
+    {
+      "map": 147,
+      "template": 8491,
+      "display": "白泽",
+      "name": "NPCServerInstance_11",
+      "position": [
+        37736.71,
+        58119.42,
+        6600.0
+      ],
+      "function": 0,
+      "status": "hidden_system_actor",
+      "reason": "Client HideHUDName is enabled; not a visible service NPC"
+    },
+    {
+      "map": 147,
+      "template": 8490,
+      "display": "紫晶蝎",
+      "name": "NPCServerInstance_12",
+      "position": [
+        37483.707,
+        58369.805,
+        6600.0
+      ],
+      "function": 0,
+      "status": "hidden_system_actor",
+      "reason": "Client HideHUDName is enabled; not a visible service NPC"
+    },
+    {
+      "map": 147,
+      "template": 7001,
+      "display": "雕爷",
+      "name": "NPCServerInstance_181",
+      "position": [
+        42267.0,
+        55753.0,
+        7107.728
+      ],
+      "function": 16,
+      "status": "version_gated",
+      "reason": "HideInVersion=8; actual running version has not been verified"
+    },
+    {
+      "map": 147,
+      "template": 9658,
+      "display": "神秘学者",
+      "name": "NPCServerInstance_2",
+      "position": [
+        38460.066,
+        57016.152,
+        6600.0
+      ],
+      "function": 0,
+      "status": "version_gated",
+      "reason": "HideInVersion=8; actual running version has not been verified"
+    },
+    {
+      "map": 147,
+      "template": 6574,
+      "display": "史娘",
+      "name": "NPCServerInstance_3",
+      "position": [
+        37466.77,
+        48781.566,
+        6476.0
+      ],
+      "function": 16,
+      "status": "version_gated",
+      "reason": "HideInVersion=8; actual running version has not been verified"
+    },
+    {
+      "map": 147,
+      "template": 8489,
+      "display": "追风",
+      "name": "NPCServerInstance_4",
+      "position": [
+        37930.008,
+        57935.22,
+        6600.0
+      ],
+      "function": 0,
+      "status": "hidden_system_actor",
+      "reason": "Client HideHUDName is enabled; not a visible service NPC"
+    },
+    {
+      "map": 147,
+      "template": 6441,
+      "display": "游叔",
+      "name": "NPCServerInstance_5",
+      "position": [
+        39019.168,
+        59492.215,
+        6604.001
+      ],
+      "function": 16,
+      "status": "version_gated",
+      "reason": "HideInVersion=8; actual running version has not been verified"
+    },
+    {
+      "map": 147,
+      "template": 4811,
+      "display": "兄弟结义官",
+      "name": "NPCServerInstance_7",
+      "position": [
+        36928.15,
+        49146.582,
+        6476.0
+      ],
+      "function": 0,
+      "status": "version_gated",
+      "reason": "HideInVersion=8; actual running version has not been verified"
+    },
+    {
+      "map": 147,
+      "template": 9677,
+      "display": "吾宝多",
+      "name": "NPCServerInstance_8",
+      "position": [
+        38465.383,
+        57742.72,
+        6600.0
+      ],
+      "function": 20,
+      "ai_source": "new native template with explicit stationary AI",
+      "native_cm": [
+        117440,
+        68032,
+        6512
+      ],
+      "client_authored_cm": [
+        38465.383,
+        57742.72,
+        6600.0
+      ],
+      "height_difference_cm": -88.0,
+      "position_source": "GMI old-world cm -> native O2N -> exact PHX grid center and ground",
+      "new_template": true,
+      "business_scope": "client NPC identity and existing native generic menus only; new bespoke quest/activity scripts are not claimed implemented",
+      "status": "candidate_added",
+      "reason": "Unconditional visible authored service NPC; no active or inactive template already on map",
+      "point_id": 211,
+      "native_ai": 9700,
+      "facing": "reconstructed0; GMI summary contains no rotation"
+    },
+    {
+      "map": 147,
+      "template": 8488,
+      "display": "荀守仁",
+      "name": "NPCServerInstance_9",
+      "position": [
+        38102.355,
+        58291.395,
+        6600.0
+      ],
+      "function": 4,
+      "ai_source": "new native template with explicit stationary AI",
+      "native_cm": [
+        116800,
+        68160,
+        6512
+      ],
+      "client_authored_cm": [
+        38102.355,
+        58291.395,
+        6600.0
+      ],
+      "height_difference_cm": -88.0,
+      "position_source": "GMI old-world cm -> native O2N -> exact PHX grid center and ground",
+      "new_template": true,
+      "business_scope": "client NPC identity and existing native generic menus only; new bespoke quest/activity scripts are not claimed implemented",
+      "status": "candidate_added",
+      "reason": "Unconditional visible authored service NPC; no active or inactive template already on map",
+      "point_id": 212,
+      "native_ai": 9700,
+      "facing": "reconstructed0; GMI summary contains no rotation"
+    },
+    {
+      "map": 147,
+      "template": 6162,
+      "display": "姬妙手",
+      "name": "NPCServerInstance_0",
+      "position": [
+        42991.0,
+        55753.0,
+        7110.935
+      ],
+      "function": 0,
+      "ai_source": "existing native template AI",
+      "native_cm": [
+        122048,
+        69824,
+        6512
+      ],
+      "client_authored_cm": [
+        42991.0,
+        55753.0,
+        7110.935
+      ],
+      "height_difference_cm": -598.935,
+      "position_source": "GMI old-world cm -> native O2N -> exact PHX grid center and ground",
+      "new_template": false,
+      "business_scope": "existing native NPC scripts/menus retained",
+      "status": "candidate_added",
+      "reason": "Unconditional visible authored service NPC; no active or inactive template already on map",
+      "point_id": 213,
+      "native_ai": 6162,
+      "facing": "reconstructed0; GMI summary contains no rotation"
+    },
+    {
+      "map": 147,
+      "template": 6242,
+      "display": "哨探",
+      "name": "NPCServerInstance_185",
+      "position": [
+        34033.926,
+        59467.934,
+        6628.0
+      ],
+      "function": 16,
+      "status": "version_gated",
+      "reason": "HideInVersion=8; actual running version has not been verified"
+    },
+    {
+      "map": 147,
+      "template": 6252,
+      "display": "游吟诗人",
+      "name": "NPCServerInstance_200",
+      "position": [
+        34393.934,
+        59463.902,
+        6628.0
+      ],
+      "function": 16,
+      "status": "version_gated",
+      "reason": "HideInVersion=8; actual running version has not been verified"
+    },
+    {
+      "map": 147,
+      "template": 6307,
+      "display": "公会通缉",
+      "name": "NPCServerInstance_201",
+      "position": [
+        41181.9,
+        53762.742,
+        6607.206
+      ],
+      "function": 16,
+      "ai_source": "existing native template AI",
+      "native_cm": [
+        122176,
+        67136,
+        6496
+      ],
+      "client_authored_cm": [
+        41181.9,
+        53762.742,
+        6607.206
+      ],
+      "height_difference_cm": -111.206,
+      "position_source": "GMI old-world cm -> native O2N -> exact PHX grid center and ground",
+      "new_template": false,
+      "business_scope": "existing native NPC scripts/menus retained",
+      "status": "candidate_added",
+      "reason": "Unconditional visible authored service NPC; no active or inactive template already on map",
+      "point_id": 214,
+      "native_ai": 6307,
+      "facing": "reconstructed0; GMI summary contains no rotation"
+    },
+    {
+      "map": 147,
+      "template": 6192,
+      "display": "碧橙",
+      "name": "NPCServerInstance_206",
+      "position": [
+        41996.33,
+        57653.906,
+        6584.578
+      ],
+      "function": 16,
+      "status": "version_gated",
+      "reason": "HideInVersion=8; actual running version has not been verified"
+    },
+    {
+      "map": 147,
+      "template": 6988,
+      "display": "玛法祭司",
+      "name": "NPCServerInstance_21",
+      "position": [
+        40205.977,
+        54398.266,
+        6690.0
+      ],
+      "function": 0,
+      "status": "version_gated",
+      "reason": "HideInVersion=16; actual running version has not been verified"
+    },
+    {
+      "map": 147,
+      "template": 6311,
+      "display": "活动大使",
+      "name": "NPCServerInstance_364",
+      "position": [
+        38102.883,
+        55213.793,
+        6651.232
+      ],
+      "function": 0,
+      "ai_source": "new native template with explicit stationary AI",
+      "native_cm": [
+        118976,
+        65984,
+        6208
+      ],
+      "client_authored_cm": [
+        38102.883,
+        55213.793,
+        6651.232
+      ],
+      "height_difference_cm": -443.232,
+      "position_source": "GMI old-world cm -> native O2N -> exact PHX grid center and ground",
+      "new_template": true,
+      "business_scope": "client NPC identity and existing native generic menus only; new bespoke quest/activity scripts are not claimed implemented",
+      "status": "candidate_added",
+      "reason": "Unconditional visible authored service NPC; no active or inactive template already on map",
+      "point_id": 215,
+      "native_ai": 9700,
+      "facing": "reconstructed0; GMI summary contains no rotation"
+    },
+    {
+      "map": 50,
+      "template": 8228,
+      "display": "武尊",
+      "name": "NPCServerInstance_5",
+      "position": [
+        56101.74,
+        24886.045,
+        4173.728
+      ],
+      "function": 16,
+      "ai_source": "new native template with explicit stationary AI",
+      "native_cm": [
+        153152,
+        57280,
+        3760
+      ],
+      "client_authored_cm": [
+        56101.74,
+        24886.045,
+        4173.728
+      ],
+      "height_difference_cm": -413.728,
+      "position_source": "GMI old-world cm -> native O2N -> exact PHX grid center and ground",
+      "new_template": true,
+      "business_scope": "client NPC identity and existing native generic menus only; new bespoke quest/activity scripts are not claimed implemented",
+      "status": "candidate_added",
+      "reason": "Unconditional visible authored service NPC; no active or inactive template already on map",
+      "point_id": 15,
+      "native_ai": 9700,
+      "facing": "reconstructed0; GMI summary contains no rotation"
+    },
+    {
+      "map": 102,
+      "template": 6596,
+      "display": "船夫",
+      "name": "NPCServerInstance_0",
+      "position": [
+        44203.26,
+        29361.92,
+        6999.044
+      ],
+      "function": 16,
+      "ai_source": "new native template with explicit stationary AI",
+      "native_cm": [
+        141504,
+        52032,
+        6896
+      ],
+      "client_authored_cm": [
+        44203.26,
+        29361.92,
+        6999.044
+      ],
+      "height_difference_cm": -103.044,
+      "position_source": "GMI old-world cm -> native O2N -> exact PHX grid center and ground",
+      "new_template": true,
+      "business_scope": "client NPC identity and existing native generic menus only; new bespoke quest/activity scripts are not claimed implemented",
+      "status": "candidate_added",
+      "reason": "Unconditional visible authored service NPC; no active or inactive template already on map",
+      "point_id": 49,
+      "native_ai": 9700,
+      "facing": "reconstructed0; GMI summary contains no rotation"
+    },
+    {
+      "map": 102,
+      "template": 9658,
+      "display": "神秘学者",
+      "name": "NPCServerInstance_2",
+      "position": [
+        36121.547,
+        46349.496,
+        7118.532
+      ],
+      "function": 0,
+      "status": "version_gated",
+      "reason": "HideInVersion=8; actual running version has not been verified"
+    },
+    {
+      "map": 102,
+      "template": 7001,
+      "display": "雕爷",
+      "name": "NPCServerInstance_25",
+      "position": [
+        31856.836,
+        45353.13,
+        7032.5
+      ],
+      "function": 16,
+      "status": "version_gated",
+      "reason": "HideInVersion=8; actual running version has not been verified"
+    },
+    {
+      "map": 102,
+      "template": 6621,
+      "display": "鹫尔",
+      "name": "NPCServerInstance_27",
+      "position": [
+        35565.098,
+        46343.22,
+        7118.532
+      ],
+      "function": 20,
+      "ai_source": "existing native template AI",
+      "native_cm": [
+        123456,
+        57920,
+        6704
+      ],
+      "client_authored_cm": [
+        35565.098,
+        46343.22,
+        7118.532
+      ],
+      "height_difference_cm": -414.532,
+      "position_source": "GMI old-world cm -> native O2N -> exact PHX grid center and ground",
+      "new_template": false,
+      "business_scope": "existing native NPC scripts/menus retained",
+      "status": "candidate_added",
+      "reason": "Unconditional visible authored service NPC; no active or inactive template already on map",
+      "point_id": 50,
+      "native_ai": 6135,
+      "facing": "reconstructed0; GMI summary contains no rotation"
+    },
+    {
+      "map": 102,
+      "template": 6783,
+      "display": "老沙",
+      "name": "NPCServerInstance_32",
+      "position": [
+        37010.52,
+        54127.027,
+        7118.532
+      ],
+      "function": 16,
+      "ai_source": "existing native template AI",
+      "native_cm": [
+        118976,
+        64448,
+        6944
+      ],
+      "client_authored_cm": [
+        37010.52,
+        54127.027,
+        7118.532
+      ],
+      "height_difference_cm": -174.532,
+      "position_source": "GMI old-world cm -> native O2N -> exact PHX grid center and ground",
+      "new_template": false,
+      "business_scope": "existing native NPC scripts/menus retained",
+      "status": "candidate_added",
+      "reason": "Unconditional visible authored service NPC; no active or inactive template already on map",
+      "point_id": 51,
+      "native_ai": 6783,
+      "facing": "reconstructed0; GMI summary contains no rotation"
+    },
+    {
+      "map": 102,
+      "template": 8231,
+      "display": "女武师",
+      "name": "NPCServerInstance_10",
+      "position": [
+        35842.73,
+        50052.8,
+        7048.272
+      ],
+      "function": 16,
+      "inactive_point_ids": [
+        44
+      ],
+      "status": "preserved_inactive_or_conditional",
+      "reason": "Authored SCN already contains this template with autoSpawn=0; do not bypass scene/quest activation"
+    },
+    {
+      "map": 102,
+      "template": 6930,
+      "display": "参事",
+      "name": "NPCServerInstance_20",
+      "position": [
+        31859.402,
+        53498.215,
+        7059.754
+      ],
+      "function": 16,
+      "ai_source": "new native template with explicit stationary AI",
+      "native_cm": [
+        115776,
+        60352,
+        6944
+      ],
+      "client_authored_cm": [
+        31859.402,
+        53498.215,
+        7059.754
+      ],
+      "height_difference_cm": -115.754,
+      "position_source": "GMI old-world cm -> native O2N -> exact PHX grid center and ground",
+      "new_template": true,
+      "business_scope": "client NPC identity and existing native generic menus only; new bespoke quest/activity scripts are not claimed implemented",
+      "status": "candidate_added",
+      "reason": "Unconditional visible authored service NPC; no active or inactive template already on map",
+      "point_id": 52,
+      "native_ai": 9700,
+      "facing": "reconstructed0; GMI summary contains no rotation"
+    },
+    {
+      "map": 102,
+      "template": 6441,
+      "display": "游叔",
+      "name": "NPCServerInstance_26",
+      "position": [
+        31859.23,
+        45702.27,
+        7032.5
+      ],
+      "function": 16,
+      "status": "version_gated",
+      "reason": "HideInVersion=8; actual running version has not been verified"
+    },
+    {
+      "map": 102,
+      "template": 6650,
+      "display": "炼狱看守",
+      "name": "NPCServerInstance_7",
+      "position": [
+        36125.59,
+        49051.367,
+        7118.532
+      ],
+      "function": 16,
+      "ai_source": "existing native template AI",
+      "native_cm": [
+        121920,
+        60224,
+        6704
+      ],
+      "client_authored_cm": [
+        36125.59,
+        49051.367,
+        7118.532
+      ],
+      "height_difference_cm": -414.532,
+      "position_source": "GMI old-world cm -> native O2N -> exact PHX grid center and ground",
+      "new_template": false,
+      "business_scope": "existing native NPC scripts/menus retained",
+      "status": "candidate_added",
+      "reason": "Unconditional visible authored service NPC; no active or inactive template already on map",
+      "point_id": 53,
+      "native_ai": 6135,
+      "facing": "reconstructed0; GMI summary contains no rotation"
+    },
+    {
+      "map": 102,
+      "template": 6988,
+      "display": "玛法祭司",
+      "name": "NPCServerInstance_11",
+      "position": [
+        36121.594,
+        47600.695,
+        7118.532
+      ],
+      "function": 0,
+      "status": "version_gated",
+      "reason": "HideInVersion=16; actual running version has not been verified"
+    },
+    {
+      "map": 144,
+      "template": 8470,
+      "display": "流浪武士",
+      "name": "NPCServerInstance_27",
+      "position": [
+        45568.0,
+        10816.0,
+        50777.96
+      ],
+      "function": 0,
+      "inactive_point_ids": [
+        32
+      ],
+      "status": "preserved_inactive_or_conditional",
+      "reason": "Authored SCN already contains this template with autoSpawn=0; do not bypass scene/quest activation"
+    },
+    {
+      "map": 156,
+      "template": 6407,
+      "display": "天外奇石",
+      "name": "NPCServerInstance_0",
+      "position": [
+        16756.426,
+        39293.81,
+        28567.19
+      ],
+      "function": 0,
+      "ai_source": "new native template with explicit stationary AI",
+      "status": "terrain_mismatch",
+      "reason": "authored PHX cell is blocked"
+    },
+    {
+      "map": 143,
+      "template": 6575,
+      "display": "曹叔",
+      "name": "NPCServerInstance_9",
+      "position": [
+        69783.55,
+        44346.824,
+        43780.46
+      ],
+      "function": 16,
+      "status": "version_gated",
+      "reason": "HideInVersion=8; actual running version has not been verified"
+    },
+    {
+      "map": 143,
+      "template": 6574,
+      "display": "史娘",
+      "name": "NPCServerInstance_8",
+      "position": [
+        70421.6,
+        44069.188,
+        43779.0
+      ],
+      "function": 16,
+      "status": "version_gated",
+      "reason": "HideInVersion=8; actual running version has not been verified"
+    },
+    {
+      "map": 143,
+      "template": 4825,
+      "display": "阿良",
+      "name": "NPCServerInstance_7",
+      "position": [
+        66709.13,
+        56842.863,
+        43786.684
+      ],
+      "function": 0,
+      "ai_source": "new native template with explicit stationary AI",
+      "native_cm": [
+        138048,
+        87360,
+        43696
+      ],
+      "client_authored_cm": [
+        66709.13,
+        56842.863,
+        43786.684
+      ],
+      "height_difference_cm": -90.684,
+      "position_source": "GMI old-world cm -> native O2N -> exact PHX grid center and ground",
+      "new_template": true,
+      "business_scope": "client NPC identity and existing native generic menus only; new bespoke quest/activity scripts are not claimed implemented",
+      "status": "candidate_added",
+      "reason": "Unconditional visible authored service NPC; no active or inactive template already on map",
+      "point_id": 376,
+      "native_ai": 9700,
+      "facing": "reconstructed0; GMI summary contains no rotation"
+    },
+    {
+      "map": 143,
+      "template": 6441,
+      "display": "游叔",
+      "name": "NPCServerInstance_5",
+      "position": [
+        56900.0,
+        44300.0,
+        43790.0
+      ],
+      "function": 16,
+      "status": "version_gated",
+      "reason": "HideInVersion=8; actual running version has not been verified"
+    },
+    {
+      "map": 143,
+      "template": 4826,
+      "display": "阿彩",
+      "name": "NPCServerInstance_42",
+      "position": [
+        66156.7,
+        56846.164,
+        43786.684
+      ],
+      "function": 0,
+      "ai_source": "new native template with explicit stationary AI",
+      "native_cm": [
+        137664,
+        86976,
+        43696
+      ],
+      "client_authored_cm": [
+        66156.7,
+        56846.164,
+        43786.684
+      ],
+      "height_difference_cm": -90.684,
+      "position_source": "GMI old-world cm -> native O2N -> exact PHX grid center and ground",
+      "new_template": true,
+      "business_scope": "client NPC identity and existing native generic menus only; new bespoke quest/activity scripts are not claimed implemented",
+      "status": "candidate_added",
+      "reason": "Unconditional visible authored service NPC; no active or inactive template already on map",
+      "point_id": 377,
+      "native_ai": 9700,
+      "facing": "reconstructed0; GMI summary contains no rotation"
+    },
+    {
+      "map": 143,
+      "template": 9658,
+      "display": "神秘学者",
+      "name": "NPCServerInstance_4",
+      "position": [
+        60468.125,
+        49140.47,
+        43802.066
+      ],
+      "function": 0,
+      "status": "version_gated",
+      "reason": "HideInVersion=8; actual running version has not been verified"
+    },
+    {
+      "map": 143,
+      "template": 7167,
+      "display": "地脉使者",
+      "name": "NPCServerInstance_357",
+      "position": [
+        56031.72,
+        42898.676,
+        43790.0
+      ],
+      "function": 16,
+      "status": "version_gated",
+      "reason": "HideInVersion=24; actual running version has not been verified"
+    },
+    {
+      "map": 143,
+      "template": 7001,
+      "display": "雕爷",
+      "name": "NPCServerInstance_352",
+      "position": [
+        64439.484,
+        41500.0,
+        43790.0
+      ],
+      "function": 16,
+      "status": "version_gated",
+      "reason": "HideInVersion=8; actual running version has not been verified"
+    },
+    {
+      "map": 143,
+      "template": 6535,
+      "display": "屠龙之证",
+      "name": "NPCServerInstance_199",
+      "position": [
+        62722.0,
+        49055.0,
+        43786.31
+      ],
+      "function": 0,
+      "status": "conditional_scene_object",
+      "reason": "Client zero-body non-service object (door/trophy) has no native lifecycle; do not turn it into a permanent NPC"
+    },
+    {
+      "map": 143,
+      "template": 4818,
+      "display": "月老",
+      "name": "NPCServerInstance_1",
+      "position": [
+        66433.734,
+        56758.785,
+        43786.684
+      ],
+      "function": 16,
+      "ai_source": "existing native template AI",
+      "native_cm": [
+        137920,
+        87104,
+        43696
+      ],
+      "client_authored_cm": [
+        66433.734,
+        56758.785,
+        43786.684
+      ],
+      "height_difference_cm": -90.684,
+      "position_source": "GMI old-world cm -> native O2N -> exact PHX grid center and ground",
+      "new_template": false,
+      "business_scope": "existing native NPC scripts/menus retained",
+      "status": "candidate_added",
+      "reason": "Unconditional visible authored service NPC; no active or inactive template already on map",
+      "point_id": 378,
+      "native_ai": 6135,
+      "facing": "reconstructed0; GMI summary contains no rotation"
+    },
+    {
+      "map": 143,
+      "template": 6307,
+      "display": "公会通缉",
+      "name": "NPCServerInstance_15",
+      "position": [
+        64171.35,
+        50323.375,
+        43806.68
+      ],
+      "function": 16,
+      "ai_source": "existing native template AI",
+      "native_cm": [
+        140864,
+        80960,
+        43664
+      ],
+      "client_authored_cm": [
+        64171.35,
+        50323.375,
+        43806.68
+      ],
+      "height_difference_cm": -142.68,
+      "position_source": "GMI old-world cm -> native O2N -> exact PHX grid center and ground",
+      "new_template": false,
+      "business_scope": "existing native NPC scripts/menus retained",
+      "status": "candidate_added",
+      "reason": "Unconditional visible authored service NPC; no active or inactive template already on map",
+      "point_id": 379,
+      "native_ai": 6307,
+      "facing": "reconstructed0; GMI summary contains no rotation"
+    },
+    {
+      "map": 143,
+      "template": 6162,
+      "display": "姬妙手",
+      "name": "NPCServerInstance_152",
+      "position": [
+        64171.35,
+        42721.844,
+        43806.68
+      ],
+      "function": 0,
+      "ai_source": "existing native template AI",
+      "native_cm": [
+        146240,
+        75584,
+        43168
+      ],
+      "client_authored_cm": [
+        64171.35,
+        42721.844,
+        43806.68
+      ],
+      "height_difference_cm": -638.68,
+      "position_source": "GMI old-world cm -> native O2N -> exact PHX grid center and ground",
+      "new_template": false,
+      "business_scope": "existing native NPC scripts/menus retained",
+      "status": "candidate_added",
+      "reason": "Unconditional visible authored service NPC; no active or inactive template already on map",
+      "point_id": 380,
+      "native_ai": 6162,
+      "facing": "reconstructed0; GMI summary contains no rotation"
+    },
+    {
+      "map": 143,
+      "template": 6245,
+      "display": "紫伊",
+      "name": "NPCServerInstance_161",
+      "position": [
+        63175.746,
+        62723.2,
+        43897.188
+      ],
+      "function": 0,
+      "ai_source": "new native template with explicit stationary AI",
+      "native_cm": [
+        131392,
+        89024,
+        43632
+      ],
+      "client_authored_cm": [
+        63175.746,
+        62723.2,
+        43897.188
+      ],
+      "height_difference_cm": -265.188,
+      "position_source": "GMI old-world cm -> native O2N -> exact PHX grid center and ground",
+      "new_template": true,
+      "business_scope": "client NPC identity and existing native generic menus only; new bespoke quest/activity scripts are not claimed implemented",
+      "status": "candidate_added",
+      "reason": "Unconditional visible authored service NPC; no active or inactive template already on map",
+      "point_id": 381,
+      "native_ai": 9700,
+      "facing": "reconstructed0; GMI summary contains no rotation"
+    },
+    {
+      "map": 143,
+      "template": 6988,
+      "display": "玛法祭司",
+      "name": "NPCServerInstance_21",
+      "position": [
+        63721.42,
+        47153.773,
+        43911.0
+      ],
+      "function": 0,
+      "status": "version_gated",
+      "reason": "HideInVersion=16; actual running version has not been verified"
+    },
+    {
+      "map": 143,
+      "template": 6708,
+      "display": "比奇挑夫",
+      "name": "NPCServerInstance_243",
+      "position": [
+        60447.023,
+        57469.598,
+        43769.387
+      ],
+      "function": 0,
+      "inactive_point_ids": [
+        274
+      ],
+      "status": "preserved_inactive_or_conditional",
+      "reason": "Authored SCN already contains this template with autoSpawn=0; do not bypass scene/quest activation"
+    },
+    {
+      "map": 143,
+      "template": 6711,
+      "display": "信差",
+      "name": "NPCServerInstance_247",
+      "position": [
+        62894.51,
+        33476.38,
+        43795.492
+      ],
+      "function": 0,
+      "inactive_point_ids": [
+        247
+      ],
+      "status": "preserved_inactive_or_conditional",
+      "reason": "Authored SCN already contains this template with autoSpawn=0; do not bypass scene/quest activation"
+    },
+    {
+      "map": 143,
+      "template": 6660,
+      "display": "比奇杂货商",
+      "name": "NPCServerInstance_300",
+      "position": [
+        69168.34,
+        43908.47,
+        43779.004
+      ],
+      "function": 4,
+      "ai_source": "existing native template AI",
+      "status": "terrain_mismatch",
+      "reason": "authored PHX cell is blocked"
+    },
+    {
+      "map": 143,
+      "template": 6192,
+      "display": "碧橙",
+      "name": "NPCServerInstance_352",
+      "position": [
+        55208.53,
+        44074.79,
+        43790.0
+      ],
+      "function": 16,
+      "status": "version_gated",
+      "reason": "HideInVersion=8; actual running version has not been verified"
+    },
+    {
+      "map": 143,
+      "template": 6324,
+      "display": "智瑗",
+      "name": "NPCServerInstance_353",
+      "position": [
+        9956.063,
+        20183.656,
+        39824.254
+      ],
+      "function": 16,
+      "ai_source": "new native template with explicit stationary AI",
+      "native_cm": [
+        123840,
+        21312,
+        39712
+      ],
+      "client_authored_cm": [
+        9956.063,
+        20183.656,
+        39824.254
+      ],
+      "height_difference_cm": -112.254,
+      "position_source": "GMI old-world cm -> native O2N -> exact PHX grid center and ground",
+      "new_template": true,
+      "business_scope": "client NPC identity and existing native generic menus only; new bespoke quest/activity scripts are not claimed implemented",
+      "status": "candidate_added",
+      "reason": "Unconditional visible authored service NPC; no active or inactive template already on map",
+      "point_id": 382,
+      "native_ai": 9700,
+      "facing": "reconstructed0; GMI summary contains no rotation"
+    },
+    {
+      "map": 143,
+      "template": 6252,
+      "display": "游吟诗人",
+      "name": "NPCServerInstance_355",
+      "position": [
+        57210.09,
+        42991.137,
+        43790.0
+      ],
+      "function": 16,
+      "status": "version_gated",
+      "reason": "HideInVersion=8; actual running version has not been verified"
+    },
+    {
+      "map": 143,
+      "template": 6242,
+      "display": "哨探",
+      "name": "NPCServerInstance_357",
+      "position": [
+        56751.37,
+        42898.676,
+        43790.0
+      ],
+      "function": 16,
+      "status": "version_gated",
+      "reason": "HideInVersion=8; actual running version has not been verified"
+    },
+    {
+      "map": 143,
+      "template": 6311,
+      "display": "活动大使",
+      "name": "NPCServerInstance_363",
+      "position": [
+        61369.375,
+        47521.17,
+        43911.0
+      ],
+      "function": 0,
+      "ai_source": "new native template with explicit stationary AI",
+      "native_cm": [
+        140864,
+        76992,
+        43696
+      ],
+      "client_authored_cm": [
+        61369.375,
+        47521.17,
+        43911.0
+      ],
+      "height_difference_cm": -215.0,
+      "position_source": "GMI old-world cm -> native O2N -> exact PHX grid center and ground",
+      "new_template": true,
+      "business_scope": "client NPC identity and existing native generic menus only; new bespoke quest/activity scripts are not claimed implemented",
+      "status": "candidate_added",
+      "reason": "Unconditional visible authored service NPC; no active or inactive template already on map",
+      "point_id": 383,
+      "native_ai": 9700,
+      "facing": "reconstructed0; GMI summary contains no rotation"
+    },
+    {
+      "map": 143,
+      "template": 4811,
+      "display": "兄弟结义官",
+      "name": "NPCServerInstance_7",
+      "position": [
+        68602.516,
+        43897.04,
+        43779.004
+      ],
+      "function": 0,
+      "status": "version_gated",
+      "reason": "HideInVersion=8; actual running version has not been verified"
+    }
+  ],
+  "files": [
+    {
+      "relative": "commonconfig/setting/npc.txt",
+      "source_path": "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime\\bin\\commonconfig\\setting\\npc.txt",
+      "target": "D:\\1.05\\compat-audit-20261211\\new-features\\world\\npc-candidate-v2\\commonconfig\\setting\\npc.txt",
+      "before_sha256": "FA3248FDB12905DD3F9AF2385DB5348E484507309DC228B5BCBAE4FA6E38F3BB",
+      "after_sha256": "D74E3CAFAF57AA93C1276DFE621CB0BECAC0826B93DB1922D1AC0BD3A45ACB24"
+    },
+    {
+      "relative": "commonconfig/setting/new_ai.txt",
+      "source_path": "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime\\bin\\commonconfig\\setting\\new_ai.txt",
+      "target": "D:\\1.05\\compat-audit-20261211\\new-features\\world\\npc-candidate-v2\\commonconfig\\setting\\new_ai.txt",
+      "before_sha256": "06F7460A1C8B25A94B3C5D3341833D6CB3728B5BA6DCF18463A998713E5436BD",
+      "after_sha256": "E988345F772842F398D763C60C7B75C02BD67CCC056FF720C8FCDE31B4DD5044"
+    },
+    {
+      "relative": "commonconfig/scene/MirAct05_1/MirAct05_1.scn",
+      "source_path": "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime\\bin\\commonconfig\\scene\\MirAct05_1\\MirAct05_1.scn",
+      "target": "D:\\1.05\\compat-audit-20261211\\new-features\\world\\npc-candidate-v2\\commonconfig\\scene\\MirAct05_1\\MirAct05_1.scn",
+      "before_sha256": "272FB9079A3248269CF9C8EEB2945521D17488B618551AC5269C0D5AA127469D",
+      "after_sha256": "D2E61E63232BDE5C4B1E758E26D4CAD0451DAFA06ECFD1A13DE7C40FAE9A06D1"
+    },
+    {
+      "relative": "commonconfig/scene/MirAct05_2/MirAct05_2.scn",
+      "source_path": "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime\\bin\\commonconfig\\scene\\MirAct05_2\\MirAct05_2.scn",
+      "target": "D:\\1.05\\compat-audit-20261211\\new-features\\world\\npc-candidate-v2\\commonconfig\\scene\\MirAct05_2\\MirAct05_2.scn",
+      "before_sha256": "EDC12C13BFA74A2BF7386396A0324ECEFC2DE3F00A359C3077656F95CC0274F0",
+      "after_sha256": "42E2545902007479DCAA31EB2F4B1E0DD2EAA41A7D64609BA372FE5B55415CE0"
+    },
+    {
+      "relative": "commonconfig/scene/MirAct05_3/MirAct05_3.scn",
+      "source_path": "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime\\bin\\commonconfig\\scene\\MirAct05_3\\MirAct05_3.scn",
+      "target": "D:\\1.05\\compat-audit-20261211\\new-features\\world\\npc-candidate-v2\\commonconfig\\scene\\MirAct05_3\\MirAct05_3.scn",
+      "before_sha256": "CD3433F353AC982B6288FDE94C1467847C4679BDA91B3A77F349072C9A16EB59",
+      "after_sha256": "26213F658C68104C829B14DA2DD158EEBB92063AE5A8E6E8A352E58DD83ED313"
+    },
+    {
+      "relative": "commonconfig/scene/MirAct05_4/MirAct05_4.scn",
+      "source_path": "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime\\bin\\commonconfig\\scene\\MirAct05_4\\MirAct05_4.scn",
+      "target": "D:\\1.05\\compat-audit-20261211\\new-features\\world\\npc-candidate-v2\\commonconfig\\scene\\MirAct05_4\\MirAct05_4.scn",
+      "before_sha256": "058F270CFE973C8768C55F6524476AC47E492A3675ADCBE8826390AC5A027EF0",
+      "after_sha256": "F4AB7318967EA1D0F04FC26EF532B512574A7C437D8FCF566B2DB0F0B86B4F00"
+    },
+    {
+      "relative": "commonconfig/scene/MirCt01/MirCt01.scn",
+      "source_path": "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime\\bin\\commonconfig\\scene\\MirCt01\\MirCt01.scn",
+      "target": "D:\\1.05\\compat-audit-20261211\\new-features\\world\\npc-candidate-v2\\commonconfig\\scene\\MirCt01\\MirCt01.scn",
+      "before_sha256": "D1E751944B64797DB238EFA4734287CDBA8909D385EBECEFFC33FF4DAA80D62E",
+      "after_sha256": "76AAE5801BA8E15CEE15ED8632AB943EB4A72F38CEC69EC2081EB50B0F3EA28B"
+    },
+    {
+      "relative": "commonconfig/scene/MirDg11_7/MirDg11_7.scn",
+      "source_path": "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime\\bin\\commonconfig\\scene\\MirDg11_7\\MirDg11_7.scn",
+      "target": "D:\\1.05\\compat-audit-20261211\\new-features\\world\\npc-candidate-v2\\commonconfig\\scene\\MirDg11_7\\MirDg11_7.scn",
+      "before_sha256": "525B6CFB0CD66F701461FDCD42ED46B6AAA2821943B9F5DEA35F4EC1D719FCAD",
+      "after_sha256": "71AF40D5FE6D9FFEFCAD086817952B414C30F89EC1E9DAEF38595AC3DA35343B"
+    },
+    {
+      "relative": "commonconfig/scene/MirDg11_9/MirDg11_9.scn",
+      "source_path": "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime\\bin\\commonconfig\\scene\\MirDg11_9\\MirDg11_9.scn",
+      "target": "D:\\1.05\\compat-audit-20261211\\new-features\\world\\npc-candidate-v2\\commonconfig\\scene\\MirDg11_9\\MirDg11_9.scn",
+      "before_sha256": "68F2C61902EA4297B36E626C8883555EA3DB422CDF74AF1D36252F82AC954BC0",
+      "after_sha256": "8D322E888120CD37502DCA9999BBD9FC36E30C5F62752BFAF6EF814A955EE7BD"
+    },
+    {
+      "relative": "commonconfig/scene/MirDg12_13/MirDg12_13.scn",
+      "source_path": "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime\\bin\\commonconfig\\scene\\MirDg12_13\\MirDg12_13.scn",
+      "target": "D:\\1.05\\compat-audit-20261211\\new-features\\world\\npc-candidate-v2\\commonconfig\\scene\\MirDg12_13\\MirDg12_13.scn",
+      "before_sha256": "17C09A66FF981D5C2458B86B8973F658DFFEF5DA76132C42D3C00D013C26C5E0",
+      "after_sha256": "7F80AB2CEBB486C135103B1F92D5013AB728451DEE123E56D7B03013E264E905"
+    },
+    {
+      "relative": "commonconfig/scene/MirDg19/MirDg19.scn",
+      "source_path": "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime\\bin\\commonconfig\\scene\\MirDg19\\MirDg19.scn",
+      "target": "D:\\1.05\\compat-audit-20261211\\new-features\\world\\npc-candidate-v2\\commonconfig\\scene\\MirDg19\\MirDg19.scn",
+      "before_sha256": "3FD88CCC9F7CF339E5EDF931C32F42D6C3C41E1ED1D8DAC8EC050BEE843EB6EA",
+      "after_sha256": "0348B939B97153F5A862C6477159E213DA548BD3156C125EE1D985AF22CDF2EC"
+    },
+    {
+      "relative": "commonconfig/scene/MirPb01/MirPb01.scn",
+      "source_path": "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime\\bin\\commonconfig\\scene\\MirPb01\\MirPb01.scn",
+      "target": "D:\\1.05\\compat-audit-20261211\\new-features\\world\\npc-candidate-v2\\commonconfig\\scene\\MirPb01\\MirPb01.scn",
+      "before_sha256": "8D94454089D90DAF12B53DA476B19E0ED9563107E99F7583A824A6A00CF3BF41",
+      "after_sha256": "7F702A93FCDE14530987B8FA8560FA9CFCE257E5B03A49A337147DE6CEB9DC56"
+    },
+    {
+      "relative": "commonconfig/scene/MirPb04/MirPb04.scn",
+      "source_path": "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime\\bin\\commonconfig\\scene\\MirPb04\\MirPb04.scn",
+      "target": "D:\\1.05\\compat-audit-20261211\\new-features\\world\\npc-candidate-v2\\commonconfig\\scene\\MirPb04\\MirPb04.scn",
+      "before_sha256": "18873A322FE6F7497CE12C925F90BD2FA05E08C6F1BB2CB841057EB77F2D8FC9",
+      "after_sha256": "FFED7083CBE458BCE4212DE72A63A3CA136714922A440ED6FB8F38ED3D86477E"
+    },
+    {
+      "relative": "commonconfig/scene/MirPb05/MirPb05.scn",
+      "source_path": "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime\\bin\\commonconfig\\scene\\MirPb05\\MirPb05.scn",
+      "target": "D:\\1.05\\compat-audit-20261211\\new-features\\world\\npc-candidate-v2\\commonconfig\\scene\\MirPb05\\MirPb05.scn",
+      "before_sha256": "84019B8622A87E9789A7736A3BC068EF904C02B426703117DC50A8CF1E366FD2",
+      "after_sha256": "3C84F02C9E4FC8EBD4F1F577EBED361508F0159E11C6D8745C59B772A43911FE"
+    },
+    {
+      "relative": "commonconfig/scene/Mir_Pb02/Mir_Pb02.scn",
+      "source_path": "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime\\bin\\commonconfig\\scene\\Mir_Pb02\\Mir_Pb02.scn",
+      "target": "D:\\1.05\\compat-audit-20261211\\new-features\\world\\npc-candidate-v2\\commonconfig\\scene\\Mir_Pb02\\Mir_Pb02.scn",
+      "before_sha256": "1B7F07E4BF3FEC85C301DBFEF32C60D17206D2CB01783E50D81593BD82A10F91",
+      "after_sha256": "7A760668AC748BB413EBB35CA2845FF600C89801FD4DFDA5B6C179B7DFB8F766"
+    }
+  ],
+  "deployed": false
+}

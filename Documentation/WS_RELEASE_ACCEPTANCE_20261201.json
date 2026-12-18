@@ -1,0 +1,121 @@
+{
+  "date": "2026-12-01",
+  "configuration": "Release",
+  "source_baseline_head": "14b5d3b4b17f36d225cacae2b3f23e19ababe244",
+  "branch": "codex/ws-sync-105",
+  "release_directory": "D:\\1.05\\releases\\ws-release-20261201",
+  "lifecycle": {
+    "original_restored": true,
+    "release_stop_exit": 0,
+    "release_ready": true,
+    "original_restore_exit": 0,
+    "gui_verified": false,
+    "database_copy": true,
+    "reused_database_copy": true,
+    "smoke_passed": true
+  },
+  "smoke": {
+    "success": true,
+    "gui_verified": false,
+    "owned_disposable_role_only": true,
+    "runtime": "D:\\1.05\\releases\\ws-release-20261201\\runtime",
+    "class_id": 0,
+    "database_copy": true,
+    "port_owners": {
+      "33360": {
+        "listener_pid": 9952,
+        "launcher_pid": 12784
+      },
+      "18701": {
+        "listener_pid": 8080,
+        "launcher_pid": 8080
+      }
+    },
+    "role": 1569,
+    "scene": 142,
+    "initial_position": [
+      27312,
+      14640
+    ],
+    "manage_route_reply": true,
+    "normal_save_reentry": true,
+    "normal_cleanup": true
+  },
+  "protocol_tests": {
+    "passed": 3,
+    "failed": 0,
+    "names": [
+      "ws_protocol",
+      "ws_ui_protocol",
+      "ws_inventory_protocol"
+    ]
+  },
+  "account_self_test": true,
+  "binaries": {
+    "gameserver": {
+      "file": "runtime/bin/gameserver/gameserver64.exe",
+      "bytes": 97716736,
+      "sha256": "aabf335c290f7408b0b0b818c007ab8eeb0abded92584cfb6db765eee6e7f678"
+    },
+    "gateserver": {
+      "file": "runtime/bin/gateserver/gateserver64.exe",
+      "bytes": 52656128,
+      "sha256": "b3b0cd60134f16dc1a1db3f775307f57850c0a1698ca0d84173689d8f7df98a5"
+    },
+    "manageserver": {
+      "file": "runtime/bin/manageserver/manageserver64.exe",
+      "bytes": 64019456,
+      "sha256": "2900fb9e6499cc7840386482b620a7786af9bd52b880e4d9cd1e5fca8e7ab74e"
+    },
+    "dbserver": {
+      "file": "runtime/bin/dbserver/dbserver64.exe",
+      "bytes": 52125184,
+      "sha256": "49a600decdf65b4bb3d78096e94bc0341d46e511ca3e6d5ebb598cfe96f04d61"
+    },
+    "balanceserver": {
+      "file": "runtime/bin/balanceserver/balanceserver64.exe",
+      "bytes": 51899904,
+      "sha256": "edae81cbb7e1297e3929fb8be8b91bba87b0180bde58bc221d0ab065aeb136d9"
+    },
+    "loginserver": {
+      "file": "runtime/bin/loginserver/loginserver64.exe",
+      "bytes": 51851776,
+      "sha256": "fc8fe54b69266afe19d600eb46234a1f444cfe1565c30e66fb83c9179987e074"
+    },
+    "nameserver": {
+      "file": "runtime/bin/nameserver/nameserver64.exe",
+      "bytes": 51826176,
+      "sha256": "03f6fe2863f9e28569c236ad262400d9571645382403490167dffa7e8bc3dae4"
+    }
+  },
+  "helper_components": "existing certserver/Guard; not rebuilt as Release",
+  "mdf": {
+    "nodes": 18681,
+    "sha256": "ec84ed49cb578bf75ab75eeea25ae5992c65fbf3ffdc579990b6dbc6ec9a21d7"
+  },
+  "compiled_working_changes": {
+    "Server/NewServer/src/gameworld/object/mage_skills.cpp": "174f8e4d6b1d5f434222cda75a2fae326cbba60371055f3f6cdca310d639bcbc",
+    "Server/NewServer/src/gameworld/object/taoist_skills.cpp": "f9fe75bbe291e95d0c2cb509398e954c40029034a4bd674772f0637f41559c14"
+  },
+  "restored_runtime": "D:/1.05/server-runtime-ws",
+  "restored_ready": true,
+  "evidence_sha256": {
+    "build-release.log": "d40092603f44b05702a7a328fb3d6553b7e120d86494f0826b240197f3ac4bbd",
+    "build-cursor-followup.log": "f761e6dcb9652e34deccc95a03d6a83465416309680896d0367836bc13f0e23e",
+    "ctest-release.log": "8562aee4226722e85e3a67bf26ee0e56042b74045064bf7426d0bb7505b5160b",
+    "account-self-test.log": "2cdb68841eb857d04ebc5fbbd7481883ddf63258a22fcd3515b2983d1adfa269",
+    "release-start.log": "aafb6e5c2b140e7a948c212c0ab30167c39e07584d5a7cd723e3c0d9842ace19",
+    "release-status.json": "dacc76ee7ccd48b722f0ce946c6313d1c5302fdb5c16120aa9cfb5eb8c83704e",
+    "release-smoke.json": "f6a17d45d4776270101aab5f7ba99c7df76e61b2ba27e7a75602a22dc09a2ca1",
+    "release-stop.log": "1979a387cba075639788feca9922351fe23362a6e60ee842056d3260b31e86b3",
+    "original-status-after.json": "d741aea3f4a7c9fdc4f4086addef1b16427f9ba4ed12f9424e94ba226dd91447",
+    "lifecycle-result.json": "0ea88bddf8d3f51ebbc6da22fa63c3820ccd5f5e9e08ed6b268c0722c318db30",
+    "source-inputs-final.json": "86c91f394c0b3505f6812d8d8b440a78ef932dff0ebbd1d9ec0055516ed7ef6e"
+  },
+  "boundaries": [
+    "GUI not tested",
+    "local host acceptance, not clean Windows Server/NAT acceptance",
+    "Cursor Taoist feature coverage is separate from Release smoke",
+    "runtime contains private configuration; database is an acceptance copy only"
+  ]
+}

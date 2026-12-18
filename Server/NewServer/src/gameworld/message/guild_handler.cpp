@@ -20,10 +20,26 @@
 #include "scene_file_mgr.h"
 #include "sabac_mgr.h"
 #include "role.h"
+#include <chrono>
+#include <deque>
 
 using namespace ExternalMessage;
 
 #ifndef _ROBOT
+
+namespace {
+using DonationClock = std::chrono::steady_clock;
+struct RecentDonation
+{
+    UINT32 role;
+    UINT32 session;
+    INT32 amount;
+    DonationClock::time_point time;
+};
+// Client commands for a world run on the same game thread. This only rejects
+// repeated confirmations from the same session inside a short click window.
+std::deque<RecentDonation> recentDonations;
+}
 
 // Guild
 void CCliMessageHandler::OnGuildCreate(CRole *poRole, const char *pData)
@@ -88,51 +104,75 @@ Exit0:
 
 void CCliMessageHandler::OnGuildContribute(CRole *poRole, const char *pData)
 {
-    INT32       nRetCode = 0;
-    INT32       nResult = errUnknownError;
-    INT32       nFinalMoney = 0;
-    INT32       nGuildMoney = 0;
-    CGSGuild    *poGuild = NULL;
-    GS_GUILD_MEMBER *poMember = NULL;
-    C2G_GUILD_CONTRIBUTE_FUND *pMsg = (C2G_GUILD_CONTRIBUTE_FUND*)pData;
-    LOG_PROCESS_ERROR(pMsg);
-    // decrement money
-    LOG_PROCESS_ERROR(poRole);
-    
-    poGuild = CGuildMgr::GetInstance().FindGuild(poRole->GetGuildID());
-    LOG_PROCESS_ERROR(poGuild);
+    if (!poRole || !pData)
+        return;
 
-    poMember = poGuild->GetMember(poRole->GetObjID());
-    LOG_PROCESS_ERROR(poMember);
+    const INT32 amount = reinterpret_cast<const C2G_GUILD_CONTRIBUTE_FUND*>(pData)->nMoney;
+    const UINT32 role = poRole->GetObjID();
+    const UINT32 session = poRole->GetSessionID();
+    auto* guild = CGuildMgr::GetInstance().FindGuild(poRole->GetGuildID());
+    auto* member = guild ? guild->GetMember(role) : nullptr;
+    if (!member)
+    {
+        poRole->ErrorCodeNotify(errGuildNoGuild, 0, 0);
+        return;
+    }
 
-    PROCESS_ERROR_RET_CODE(pMsg->nMoney > 0 && pMsg->nMoney <= poRole->GetItemBag()->GetMoney(MONEYTYPE_02), errItemNotEnoughMoneytype02);
+    const auto now = DonationClock::now();
+    while (!recentDonations.empty() && now - recentDonations.front().time >= std::chrono::seconds(1))
+        recentDonations.pop_front();
+    for (const auto& recent : recentDonations)
+        if (recent.role == role && recent.session == session && recent.amount == amount)
+        {
+            poRole->Say(role, cltTvShow, reinterpret_cast<const char*>(u8"捐献请求已提交，请勿重复操作。"));
+            return;
+        }
 
-    nFinalMoney = poRole->GetRoleGuildData().CalculateFundLimit(poMember->nPosition, pMsg->nMoney);
-    PROCESS_ERROR_RET_CODE(nFinalMoney != 0, errGuildDonateLimit);
+    auto* bag = poRole->GetItemBag();
+    if (!bag || amount <= 0 || bag->GetMoney(MONEYTYPE_02) < amount)
+    {
+        poRole->ErrorCodeNotify(errItemNotEnoughMoneytype02, 0, 0);
+        return;
+    }
+    auto& donation = poRole->GetRoleGuildData();
+    if (donation.GetFundDonationAllowance(member->nPosition) < amount)
+    {
+        poRole->ErrorCodeNotify(errGuildDonateLimit, 0, 0);
+        return;
+    }
 
-    poRole->GetItemBag()->SubMoney(MONEYTYPE_02, nFinalMoney, MONEYLOG_GUILD_CONTRIBUTE, 0);
-    nGuildMoney = nFinalMoney / 10;
-    poRole->GetItemBag()->AddMoney(MONEYTYPE_GUILD, nGuildMoney, MONEYLOG_INVALID, 0);
-
-    nRetCode = DoGuildContributeAck(poRole, nFinalMoney, nFinalMoney);
-    LOG_PROCESS_ERROR_RET_CODE(nRetCode, errGuildMsgError);
-
-    // send to ms
-    nRetCode = DoMSGuildContribute(poRole->GetObjID(), GUILD_ATTR_MONEY, nFinalMoney);
-    LOG_PROCESS_ERROR_RET_CODE(nRetCode, errGuildMsgError);
-
-    return;
-Exit0:
-    if (nResult == errUnknownError)
-        KICK_ROLE(poRole, ktLogged);
-    else
-		poRole->ErrorCodeNotify(nResult, 0, 0);
-
-    return;
+    // Submit before the checked local debit so a failed enqueue cannot charge
+    // the player. The world thread does not yield between these operations.
+    if (!DoMSGuildContribute(role, GUILD_ATTR_MONEY, amount))
+    {
+        poRole->ErrorCodeNotify(errGuildMsgError, 0, 0);
+        return;
+    }
+    const INT32 debit = bag->SubMoney(MONEYTYPE_02, amount, MONEYLOG_GUILD_CONTRIBUTE, 0);
+    if (debit != errSuccess)
+    {
+        LOG_CHECK_ERROR(debit == errSuccess);
+        poRole->ErrorCodeNotify(debit, 0, 0);
+        return;
+    }
+    recentDonations.push_back({role, session, amount, now});
+    const INT32 spentAllowance = donation.CalculateFundLimit(member->nPosition, amount);
+    LOG_CHECK_ERROR(spentAllowance == amount);
+    const INT32 contribution = amount / 10;
+    if (contribution > 0)
+    {
+        const INT32 grant = bag->AddMoney(MONEYTYPE_GUILD, contribution, MONEYLOG_INVALID, 0);
+        LOG_CHECK_ERROR(grant == errSuccess);
+    }
+    const BOOL acknowledged = DoGuildContributeAck(poRole, amount, amount);
+    LOG_CHECK_ERROR(acknowledged);
 }
 
 void CCliMessageHandler::OnGuildViewStorage(CRole *poRole, const char *pData)
 {
+    if(!poRole)return;
+    if(!poRole->GetGuildID()){poRole->ErrorCodeNotify(6668,0,0);return;}
+    if(poRole->GetLevel()<30){poRole->ErrorCodeNotify(6699,0,0);return;}
     INT32       nResult = errUnknownError;
     INT32       nRetCode = 0;
     CNpc* pNpc = NULL;
@@ -163,6 +203,9 @@ Exit0:
 
 void CCliMessageHandler::OnGuildPushItem(CRole *poRole, const char *pData)
 {
+    if(!poRole)return;
+    if(!poRole->GetGuildID()){poRole->ErrorCodeNotify(6668,0,0);return;}
+    if(poRole->GetLevel()<30){poRole->ErrorCodeNotify(6699,0,0);return;}
     INT32       nResult = errUnknownError;
     INT32       nRetCode = 0;
     CNpc* pNpc = NULL;
@@ -180,7 +223,7 @@ void CCliMessageHandler::OnGuildPushItem(CRole *poRole, const char *pData)
 
     pItem = poRole->GetItemBag()->GetItem(pMsg->wItemConSlot, pMsg->wItemSlot);
     LOG_PROCESS_ERROR_RET_CODE(pItem, errItemNotFound);
-    PROCESS_ERROR_RET_CODE(pItem->m_iteminfo.m_byBindType != BINDTYPE_BINDED, errItemBinded);
+    if(pItem->m_iteminfo.m_byBindType==BINDTYPE_BINDED){poRole->ErrorCodeNotify(1580,0,0);return;}
 
     LOG_PROCESS_ERROR_RET_CODE(poRole->GetGuildID() != 0, errGuildNoGuild);
     LOG_PROCESS_ERROR_RET_CODE(CONSLOT_DEFAULT == pMsg->wItemConSlot, errItemInvalidPos);
@@ -199,10 +242,18 @@ Exit0:
 
 void CCliMessageHandler::OnGuildPopItem(CRole *poRole, const char *pData)
 {
+    if(!poRole)return;
+    if(!poRole->GetGuildID()){poRole->ErrorCodeNotify(6668,0,0);return;}
+    if(poRole->GetLevel()<30){poRole->ErrorCodeNotify(6699,0,0);return;}
     INT32       nResult = errUnknownError;
     INT32       nRetCode = 0;
     CNpc* pNpc = NULL;
     C2G_GUILD_POP_ITEM *pMsg = (C2G_GUILD_POP_ITEM*)pData;
+    UINT8 sizes[CONSLOT_COUNT]{};
+    poRole->GetItemBag()->GetContainerSizes(sizes);
+    if(!pMsg||pMsg->wItemConSlot!=CONSLOT_DEFAULT||pMsg->wItemSlot>=sizes[CONSLOT_DEFAULT]){
+        poRole->ErrorCodeNotify(1570,0,0);return;
+    }
     LOG_PROCESS_ERROR(pMsg);
     // decrement money
     LOG_PROCESS_ERROR(poRole);
@@ -566,6 +617,13 @@ void CCliMessageHandler::OnGuildEnterMap(CRole *poRole, const char *pData)
     C2G_GUILD_ENTER_MAP *pMsg = (C2G_GUILD_ENTER_MAP *)pData;
 
     LOG_PROCESS_ERROR_RET_CODE(0 != poRole->GetGuildID(), errGuildNoGuild);
+    PROCESS_ERROR_RET_CODE(pMsg->byMapType == GUILD_ENTER_OWNER || pMsg->byMapType == GUILD_ENTER_ALLIANCE, errGuildFailed);
+    PROCESS_ERROR_RET_CODE(!poRole->IsDead(), errJumpDead);
+    PROCESS_ERROR_RET_CODE(!poRole->IsCasting(), errJumpCasting);
+    // Own-territory menu can omit its ID; resolve it from authenticated role
+    // membership. Never accept a caller-selected unrelated guild as owner.
+    if (pMsg->byMapType == GUILD_ENTER_OWNER && pMsg->dwSceneID == 0)
+        pMsg->dwSceneID = poRole->GetGuildID();
 
     pSceneData = CDataManager<SCENE_DATA>::GetInstance().GetData(g_GuildConfig.dwSceneTemplateID);
     LOG_PROCESS_ERROR_RET_CODE(pSceneData, errGuildFailed);
@@ -575,7 +633,7 @@ void CCliMessageHandler::OnGuildEnterMap(CRole *poRole, const char *pData)
 
     if (pMsg->byMapType == GUILD_ENTER_OWNER)
     {
-        LOG_PROCESS_ERROR(pMsg->dwSceneID == poRole->GetGuildID());
+        PROCESS_ERROR_RET_CODE(pMsg->dwSceneID == poRole->GetGuildID(), errGuildNotFind);
 
     }
     else if (pMsg->byMapType == GUILD_ENTER_ALLIANCE)

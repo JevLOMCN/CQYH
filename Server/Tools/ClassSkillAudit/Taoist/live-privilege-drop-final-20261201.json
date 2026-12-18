@@ -1,0 +1,19 @@
+{
+  "success": true,
+  "gui_verified": false,
+  "bonus_basis_points": 3500,
+  "role": 1680,
+  "yuanbao": 312,
+  "spawned": 268511164,
+  "post_kill_ids": [
+    46,
+    55,
+    75,
+    117,
+    178,
+    541
+  ],
+  "drop_related_ids": [],
+  "saw_drop_or_item": false,
+  "rate_ab_tested": false
+}

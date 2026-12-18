@@ -1,0 +1,177 @@
+--- a/Server/NewServer/src/gameworld/CMakeLists.txt
++++ b/Server/NewServer/src/gameworld/CMakeLists.txt
+@@ -2,6 +2,7 @@
+ # The source list is explicit on purpose; add new files here.
+ 
+ add_library(gameworld STATIC
++    object/archer_double_shot.cpp
+     object/ws_talent_runtime.cpp
+     message/ws_talent_handler.cpp
+     achievement/achievement_list.cpp
+--- a/Server/NewServer/src/gameworld/attribute/bullet_modifier.cpp
++++ b/Server/NewServer/src/gameworld/attribute/bullet_modifier.cpp
+@@ -1,4 +1,5 @@
+ ﻿#include "stdafx.h"
++#include "archer_double_shot.h"
+ #include "attribute/ws_class_attack_policy.h"
+ #include "spell_bullet.h"
+ #include "bullet_modifier.h"
+@@ -430,6 +431,7 @@
+     poSpell = CSpellConfig::GetInstance().FindTriggeredSpellTemplate(nSubSpellID, rootLevel, 0);
+     LOG_PROCESS_ERROR(poSpell);
+ 
++    if(cqyh::archer_double_shot::TryQueue(poBullet,poSpell))return mrcTrue;
+     nRetCode = caster->CastInstantSpell(caster, poSpell, target, target->GetX(), target->GetY(), target->GetZ());
+     PROCESS_SUCCESS(nRetCode != errSuccess);
+ 
+--- a/Server/NewServer/src/gameworld/object/char_spell.cpp
++++ b/Server/NewServer/src/gameworld/object/char_spell.cpp
+@@ -1,4 +1,5 @@
+ #include "stdafx.h"
++#include "archer_double_shot.h"
+ #include "mage_skills.h"
+ #include "role.h"
+ #include "character.h"
+@@ -706,6 +707,7 @@
+ 
+ void CCharacter::_UpdateSpell(void)
+ {
++    cqyh::archer_double_shot::Tick(this);
+ 	INT32 nFrm = CGameWorld::GetInstance().GetGameFrame();
+ 	LOG_PROCESS_ERROR(m_eSpellState > cspsInvalid && m_eSpellState < cspsTotal);
+ 
+--- a/Server/NewServer/src/gameworld/object/character.cpp
++++ b/Server/NewServer/src/gameworld/object/character.cpp
+@@ -1,4 +1,5 @@
+ #include "stdafx.h"
++#include "archer_double_shot.h"
+ #include "character.h"
+ #include "role.h"
+ #include "rogue_stealth_policy.h"
+@@ -264,6 +265,7 @@
+ 
+ BOOL CCharacter::UnInit(void)
+ {
++    cqyh::archer_double_shot::Cancel(this);
+     INT32 nRetCode = 0;
+ 
+     m_eMoveState = CMS_INVALID;
+--- /dev/null
++++ b/Server/NewServer/inc/gameworld/archer_double_shot.h
+@@ -0,0 +1,12 @@
++#pragma once
++
++class CBullet;
++class CSpell;
++class CCharacter;
++
++namespace cqyh { namespace archer_double_shot {
++// True means this exact passive child was handled instead of cast inline.
++bool TryQueue(CBullet* source, CSpell* child);
++void Tick(CCharacter* owner);
++void Cancel(CCharacter* owner);
++}}
+--- /dev/null
++++ b/Server/NewServer/inc/gameworld/double_shot_policy.h
+@@ -0,0 +1,13 @@
++#pragma once
++#include <cstdint>
++
++namespace cqyh { namespace archer_double_shot {
++constexpr std::uint32_t DelayMilliseconds=50;
++// Native world actions run at16FPS. Round up, never schedule a second arrow
++// in the same frame or call game objects from a background timer thread.
++constexpr std::uint32_t DelayFrames=(DelayMilliseconds*16+999)/1000;
++constexpr bool IsSecondArrow(int parent,int child)
++{return parent==2041 && child>=20430 && child<=20433;}
++constexpr bool Ready(std::uint32_t now,std::uint32_t due)
++{return static_cast<std::int32_t>(now-due)>=0;}
++}}
+--- /dev/null
++++ b/Server/NewServer/src/gameworld/object/archer_double_shot.cpp
+@@ -0,0 +1,85 @@
++#include "stdafx.h"
++#include "archer_double_shot.h"
++#include "double_shot_policy.h"
++#include "character.h"
++#include "role.h"
++#include "spell_bullet.h"
++#include "spell_instance.h"
++#include "spell_config.h"
++#include "game_world.h"
++#include <map>
++#include <vector>
++
++namespace cqyh { namespace archer_double_shot {
++#ifndef _ROBOT
++namespace {
++struct Shot
++{
++    UINT32 target;
++    UINT32 due;
++    const void* scene;
++    int skill;
++    int rank;
++};
++using Queue=std::map<UINT32,std::vector<Shot>>;
++Queue& Pending(){static Queue pending;return pending;}
++bool Archer(CCharacter* owner)
++{
++    return owner && owner->GetObjType()==otRole
++        && static_cast<CRole*>(owner)->GetClass()==clsArcher;
++}
++}
++
++bool TryQueue(CBullet* source,CSpell* child)
++{
++    if(!source || !child || !IsSecondArrow(source->GetSpellID(),child->GetID()))return false;
++    CCharacter* owner=CGameWorld::GetInstance().FindValidCharacter(source->GetCasterID());
++    if(!Archer(owner))return false; // Preserve every unrelated native subspell.
++    CCharacter* target=source->GetTarget();
++    if(owner->IsDead() || !target || target->IsDead() || !owner->GetScene()
++        || owner->GetScene()!=target->GetScene())return true;
++    Pending()[owner->GetObjID()].push_back({target->GetObjID(),
++        static_cast<UINT32>(CGameWorld::GetInstance().GetGameFrame())+DelayFrames,owner->GetScene(),
++        child->GetID(),child->GetLevel()});
++    return true;
++}
++
++void Tick(CCharacter* owner)
++{
++    if(!Archer(owner))return;
++    auto it=Pending().find(owner->GetObjID());
++    if(it==Pending().end())return;
++    const UINT32 now=static_cast<UINT32>(CGameWorld::GetInstance().GetGameFrame());
++    std::vector<Shot> due;
++    auto& shots=it->second;
++    for(auto shot=shots.begin();shot!=shots.end();)
++    {
++        if(owner->IsDead() || owner->GetScene()!=shot->scene)
++            shot=shots.erase(shot);
++        else if(Ready(now,shot->due))
++        {due.push_back(*shot);shot=shots.erase(shot);}
++        else ++shot;
++    }
++    if(shots.empty())Pending().erase(it);
++    // Remove jobs before dispatch: reentrant native events cannot duplicate a shot.
++    for(const Shot& shot:due)
++    {
++        CCharacter* target=CGameWorld::GetInstance().FindValidCharacter(shot.target);
++        if(owner->IsDead() || !target || target->IsDead() || owner->GetScene()!=shot.scene
++            || target->GetScene()!=owner->GetScene())continue;
++        CSpell* spell=CSpellConfig::GetInstance().FindTriggeredSpellTemplate(shot.skill,shot.rank,0);
++        if(!spell)continue;
++        // Native preparation + Cast notification + target-bearing real bullet.
++        // Never add HP changes, fabricate a second hit, or replace an active cast.
++        owner->CastInstantSpell(owner,spell,target,target->GetX(),target->GetY(),target->GetZ());
++    }
++}
++
++void Cancel(CCharacter* owner)
++{if(owner)Pending().erase(owner->GetObjID());}
++#else
++bool TryQueue(CBullet*,CSpell*){return false;}
++void Tick(CCharacter*){}
++void Cancel(CCharacter*){}
++#endif
++}}

@@ -1,0 +1,34 @@
+{
+  "success": false,
+  "skill": 3008,
+  "rune": 3,
+  "owned_roles_only": true,
+  "gui_verified": false,
+  "god_for_outgoing_only": true,
+  "owner": 1334,
+  "observer": 1335,
+  "expected_template": 9299,
+  "normal_book_learning": {
+    "book": 33008,
+    "skill": 3008,
+    "before": 1,
+    "after": 0,
+    "acknowledged_level": 0
+  },
+  "natural_attempts": [
+    {
+      "attempt": 1,
+      "actual_templates": [
+        9291
+      ],
+      "paid_runes": 5,
+      "actual_book": {
+        "rune": 3,
+        "level": 1
+      }
+    }
+  ],
+  "error": "Summon rune did not persist on normal relog",
+  "traceback": "Traceback (most recent call last):\n  File \"D:\\1.05\\1.05CQYH\\CQYH\\Server\\Tools\\ClassSkillAudit\\Taoist\\probe_saved_summon.py\", line 39, in main\n    assert c.book.get(a.skill,{}).get('rune')==a.rune,'Summon rune did not persist on normal relog'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Summon rune did not persist on normal relog\n",
+  "errors": []
+}

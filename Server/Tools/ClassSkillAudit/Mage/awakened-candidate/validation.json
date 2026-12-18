@@ -1,0 +1,8 @@
+{
+  "success": true,
+  "candidate": "Server\\Tools\\ClassSkillAudit\\Mage\\awakened-candidate",
+  "nodes": 18555,
+  "references_checked": 5317,
+  "errors": [],
+  "unchanged_baseline_warnings": []
+}

@@ -1,0 +1,55 @@
+{
+  "success": true,
+  "gui_verified": false,
+  "owned_disposable_roles_only": true,
+  "role_untouched": 192,
+  "gs_sha256": "a7aface283387ade767c0ebc6e24ea544074708ab622ff735a0bdec9296259d6",
+  "gate_sha256": "c6c21c90732ab4fc6acf1c51f52955c46c2918ee19b098acf9c547c8fb9ce18e",
+  "deployments": [
+    "deployment-privilege-ready-20261201-202354",
+    "deployment-gate-privilege-ready-20261201-203211"
+  ],
+  "root_causes_fixed": [
+    "GetTitleTemplate(INT8) truncated title 147 to -109; changed to INT32 in fusion title_data",
+    "privilege misc Load used LOG_PROCESS_ERROR and could abort select-role; now soft-fail Reset",
+    "privilege Tick deferred until rsPlaying to avoid early SendToUser stall",
+    "isolated GS link without /DEBUG+/OPT:NOREF produced ~62MB stripped EXE that exited on startup; relinked incremental Debug ~101MB",
+    "Gate suppressed native g2c_sync_equip_title(83); added WS83 outbound codec"
+  ],
+  "privilege": {
+    "buy_renew": {
+      "verified": true,
+      "evidence": "live-privilege-title-final-20261201.json",
+      "cost_yuanbao": 188,
+      "days": 7,
+      "type": 7,
+      "buy_delta": 188,
+      "renew_delta": 188,
+      "sync322": true
+    },
+    "drop_bonus": {
+      "implemented": true,
+      "bonus_basis_points": 3500,
+      "formula": "final_rate * (RATE_MAX + 3500) / RATE_MAX",
+      "live_rate_ab_tested": false,
+      "evidence": "drop_generator.cpp + active type=7 in 322; live-privilege-drop-final-20261201.json (GM summon kill no drop table)"
+    },
+    "title_147": {
+      "gifted": true,
+      "ws_add_title": 213,
+      "equip_hide_gate": "145/146 inbound",
+      "sync_equip_ws": 83,
+      "equip_title_byte": 147,
+      "hide_title_byte": 0,
+      "attr_side_effects": true,
+      "evidence": "live-privilege-title-final-20261201.json"
+    }
+  },
+  "boundaries": [
+    "gui_verified=false",
+    "no statistical A/B proof of exact +0.35 drop multiplier on live drops",
+    "title ValidTime for 147 remains 2592000s from title.txt (gift expire), privilege itself renews +7 days",
+    "role 192 not touched",
+    "mount gift-pack dirty files left untouched"
+  ]
+}

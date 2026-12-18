@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-01",
+  "branch": "codex/ws-sync-105",
+  "head": "3e2466547512f7e51dc7f89963606a58be16851b",
+  "candidate": "serial-remaining-20261201-v1",
+  "mdf_before": 18680,
+  "mdf_after": 18681,
+  "deployed": true,
+  "ws_verified": true,
+  "gui_verified": false,
+  "gs_sha256": "56EA78EE9CA2D707C5E37DEBB734A988EF623228600CA037C107AE8BDBAEBF9C",
+  "gate_sha256": "DA30592929E919B6201E547F74117ECC914002FEB3913798A36A52CBF1D4C4E0",
+  "ready": {"gameserver": 18824, "gateserver": 15780, "manageserver": 19796},
+  "probes": {
+    "tongling": "live-remaining-tongling-final-20261201.json",
+    "tongtian": "live-remaining-tongtian-final-20261201.json",
+    "strengthen3108": "live-remaining-3108-final-20261201.json"
+  },
+  "notes": [
+    "NpcQuality ordinary uses <6; elites/bosses >=6.",
+    "Area GridRect Param1=5 (native limit Param1/2=2) because summonnpc spacing is 2*GRID_WIDTH; Param1=3 cannot dual-hit those fixtures.",
+    "3108 flats 1/2/3/4 are user-authorized reconstruction, not official values.",
+    "30221/30222 acquisition weights remain 0."
+  ]
+}

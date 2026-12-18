@@ -1,0 +1,28 @@
+--- a/SwvenGameplayCodec.cs
++++ b/SwvenGameplayCodec.cs
+@@ -27,6 +27,8 @@
+         [256]=new(259,2,"weapon submitted"),
+         [257]=new(260,2,"weapon returned"),
+         [258]=new(261,3,"weapon upgrade result"),
++        [288]=new(291,5,"ordinary daily check-in state"),
++        [289]=new(292,3,"ordinary daily check-in success"),
+         [279]=new(282,4,"authoritative logout timer"),
+         [293]=new(296,14,"gamble result"),
+         [317]=new(320,3,"selected mount"),
+@@ -78,6 +80,8 @@
+             if(op==77&&!Shared(b[2])){reason="attribute semantics differ";return false;}
+             if(op==78)Require(U32(b,2)!=0&&U32(b,6)<=U32(b,10)&&U32(b,10)<=int.MaxValue,"HP fields");
+             if(op==79)Require(U32(b,2)<=int.MaxValue,"MP fields");
++            if(op==288)Require(b[2]<=28&&b[3]<=1&&b[4]<=1,"Ordinary daily check-in state");
++            if(op==289)Require(b[2]==1,"Ordinary daily check-in increment");
+             result=Remap(b,rule.Target);reason=rule.Meaning;return true;
+         }
+         switch(op){
+@@ -256,6 +260,7 @@
+         case 146:Require(clear.Length==3,"Title equip request");target=145;break;
+         //247 is a native2-byte query, not the legacy4-byte mount selection; unsupported.
+         case 192:Require(clear.Length==3&&clear[2]<=2,"Pet mode request");target=190;break;
++        case 193:Require(clear.Length==2,"Ordinary daily check-in request");target=191;break;
+         case 200:Require(clear.Length==10&&U32(clear,2)<=11&&U32(clear,6)<=2,"Equipment remake type/recipe");target=198;break;
+         case 218:
+             Require(clear.Length==4&&clear[2]>=1&&clear[2]<=2&&clear[3]<28,"Current/previous monthly privilege claim");target=216;break;

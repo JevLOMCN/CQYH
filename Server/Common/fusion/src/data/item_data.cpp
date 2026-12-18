@@ -1,4 +1,4 @@
-#include "stdafx.h"
+﻿#include "stdafx.h"
 #include "item_data.h"
 #include "script_mgr.h"
 #include "scene_def.h"
@@ -101,12 +101,17 @@ BOOL EQUIP_DATA::ReadLine(INT32& rnID, const char*& rpcszName, EQUIP_DATA* pData
 	LOG_PROCESS_ERROR(nRetCode);
 
 	LOG_PROCESS_ERROR(pData->m_byType == ITEMTYPE_EQUIP);
-	LOG_PROCESS_ERROR(pData->m_byDurType == DURTYPE_EQUIP);
-	pData->m_nDur *= EQUIP_DUR_MULTIPLIER;
+	LOG_PROCESS_ERROR(pData->m_byDurType == DURTYPE_EQUIP || pData->m_byDurType == DURTYPE_USE);
+	// Charge-based equipped stones retain a count. Only ordinary equipment
+	// durability is represented in the finer server durability unit.
+	if (pData->m_byDurType == DURTYPE_EQUIP)
+		pData->m_nDur *= EQUIP_DUR_MULTIPLIER;
 
     READ_INT("RequireMaxPhyAtk", m_nRequireMaxPhyAtk);
     READ_INT("RequireMaxMagAtk", m_nRequireMaxMagAtk);
     READ_INT("RequireMaxTaoAtk", m_nRequireMaxTaoAtk);
+    READ_INT("RequireMaxStabAtk", m_nRequireMaxStabAtk);
+    READ_INT("RequireMaxArcheryAtk", m_nRequireMaxArcheryAtk);
 	READ_INT_EXPR("SubSubType", m_byEquipType);
     READ_INT("EquipStrength", m_byEquipStrength);
 	READ_INT("Identified", m_byIdentified);
@@ -168,6 +173,10 @@ BOOL EQUIP_DATA::ReadLine(INT32& rnID, const char*& rpcszName, EQUIP_DATA* pData
     READ_INT("Agility", m_nFixAttr[13]);
     READ_INT("AtkSpeed", m_nFixAttr[14]);
     READ_INT("MagDodge", m_nFixAttr[15]);
+    READ_INT("StabAtk", m_nFixAttr[16]);
+    READ_INT("MaxStabAtk", m_nFixAttr[17]);
+    READ_INT("ArcheryAtk", m_nFixAttr[18]);
+    READ_INT("MaxArcheryAtk", m_nFixAttr[19]);
 
     READ_INT("WeatherAttrID", m_nWeatherAttrID);
     READ_INT("SpecialAttrID", m_nSpecialAttrID);

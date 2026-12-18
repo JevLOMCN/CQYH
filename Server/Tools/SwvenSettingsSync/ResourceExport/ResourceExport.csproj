@@ -1,0 +1,4 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net8.0-windows</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable></PropertyGroup>
+  <ItemGroup><Reference Include="Wushuang.Launcher.Core"><HintPath>D:\login-dotnet8\Wushuang.Launcher.Core\bin\Release\net8.0\Wushuang.Launcher.Core.dll</HintPath></Reference></ItemGroup>
+</Project>

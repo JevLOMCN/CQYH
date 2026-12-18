@@ -13,6 +13,8 @@
 
 #include "external_message_size.h"
 #include "net.h"
+#include "ws_protocol.h"
+#include "ws_connection.h"
 
 #include "gt_session_mgr.h"
 #include "ifile.h"
@@ -58,6 +60,8 @@ BOOL CGateServer::Init(INetEventHandler* poInterMessageHandler, INetEventHandler
     nRetCode = m_PacketAllocator.Init(g_ServerConfig.GT.Net.nSmallPacketCount, g_ServerConfig.GT.Net.nLargePacketCount);
     LOG_PROCESS_ERROR(nRetCode);
 
+    cqyh::ws::LoadConfiguration();
+
     // External network
     AsioInitParam.nMaxSessionCount = g_ServerConfig.GT.nMaxClientSessionCount;
     AsioInitParam.nThreadCount = g_ServerConfig.GT.nWorkThreadCount;
@@ -68,6 +72,20 @@ BOOL CGateServer::Init(INetEventHandler* poInterMessageHandler, INetEventHandler
     m_pExternalNet = g_CreateNetInterface(netAsio, &m_PacketAllocator, poExternalMessageHandler, &AsioInitParam);
     LOG_PROCESS_ERROR(m_pExternalNet);
 
+    if(cqyh::ws::Config().enabled) {
+        for(unsigned id=0;id<ExternalMessage::max_message_count;++id) {
+            const auto size=cqyh::ws::ClientPacketSize(static_cast<UINT16>(id));
+            m_wsSizes[id]=size ? (*size == 0 ? -1 : *size) : 0;
+        }
+        AsioInitParam.pnMessageSizeList = m_wsSizes;
+        m_pWsExternalNet = g_CreateNetInterface(netAsio, &m_PacketAllocator, poExternalMessageHandler, &AsioInitParam);
+        LOG_PROCESS_ERROR(m_pWsExternalNet);
+        m_pWsAcceptor = m_pWsExternalNet->CreateAcceptor();
+        LOG_PROCESS_ERROR(m_pWsAcceptor);
+        nRetCode = m_pWsAcceptor->Open(inet_addr(cqyh::ws::Config().address.c_str()), static_cast<UINT16>(cqyh::ws::Config().port));
+        LOG_PROCESS_ERROR(nRetCode);
+        INF("WS compatibility listener %s:%u; native listener retained", cqyh::ws::Config().address.c_str(), cqyh::ws::Config().port);
+    }
     // Internal network
 #if defined(WIN32)
     IntranetInitParam.nMaxAcceptor = g_ServerConfig.GT.Net.nMaxAcceptor;
@@ -170,6 +188,10 @@ BOOL CGateServer::UnInit(void)
         m_pGSSocketAcceptor = NULL;
     }
 
+    if(m_pWsAcceptor && m_pWsExternalNet) {
+        m_pWsAcceptor->Close(); m_pWsExternalNet->DestroyAcceptor(m_pWsAcceptor); m_pWsAcceptor=nullptr;
+    }
+    if(m_pWsExternalNet) { g_DestroyNetInterface(netAsio,m_pWsExternalNet); m_pWsExternalNet=nullptr; }
     if (m_pExternalNet)
     {
         nRetCode = g_DestroyNetInterface(netAsio, m_pExternalNet);
@@ -212,6 +234,11 @@ BOOL CGateServer::MainLoop(void)
     nRetCode = m_pInternalNet->MainLoop();    // Internal network
     LOG_PROCESS_ERROR(nRetCode);
 
+    if(m_pWsExternalNet) {
+        nRetCode=m_pWsExternalNet->MainLoop(); LOG_PROCESS_ERROR(nRetCode);
+        for(const auto& auth : cqyh::ws::PollAuthentication())
+            CExternalMessageHandler::GetInstance().OnWsAuthenticationComplete(auth.session,auth.accepted,auth.user.c_str());
+    }
     nRetCode = m_pExternalNet->MainLoop();    // External network
     LOG_PROCESS_ERROR(nRetCode);
 

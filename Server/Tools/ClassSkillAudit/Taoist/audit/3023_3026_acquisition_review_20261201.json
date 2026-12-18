@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-01",
+  "skills": [3023, 3026],
+  "conclusion": {
+    "is_real_learnable_skill": false,
+    "should_open_or_implement": false,
+    "reasons": [
+      "spell.txt handlers OnPrepare/OnCast/OnExCast all 0",
+      "spell_progress.txt has zero rows",
+      "item.txt has no SpellID=3023/3026 books",
+      "acquisition.json: auto_learning_eligible=false, native_books=[], client_books=[], entry_status not in auto/direct books",
+      "script hits for 3023/3026 are unrelated coordinates or item fragment IDs 113023/113026, not skill learn routes",
+      "client resource text alone does not authorize opening empty roots"
+    ]
+  },
+  "evidence": {
+    "acquisition": "audit/acquisition.json records for 3023/3026",
+    "empty_variants": "audit/empty_variants.json",
+    "runtime_spell_progress_rows": 0,
+    "runtime_item_books": 0
+  },
+  "gui_verified": false
+}

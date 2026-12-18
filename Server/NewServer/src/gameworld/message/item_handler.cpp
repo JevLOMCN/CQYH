@@ -1,14 +1,19 @@
-#include "stdafx.h"
+﻿#include "stdafx.h"
 
 #include "zlib.h"
 
 #include "message_handler.h"
 #include "imessage_notifier.h"
 #include "g2c_message.h"
+#include "ws_appearance_runtime.h"
+#include "ws_commerce_message.h"
 #include "g2m_message.h"
 #include "game_world.h"
 #include "role.h"
 #include "drop.h"
+#include "item.h"
+#include "ws_privilege_runtime.h"
+#include <cstring>
 #include "region.h"
 #include "rsa_sign.h"
 #include "statistic.h"
@@ -28,9 +33,27 @@ void CCliMessageHandler::OnUseItem(CRole* pRole, const char* pData)
 {
     C2G_USE_ITEM* pMsg = (C2G_USE_ITEM*)pData;
 
+    // Snapshot the intent before UseItem may consume/destroy the source item.
+    const Item* source=pRole->GetItemBag()->GetItem(pMsg->byConSlot,pMsg->byItemSlot);
+    const char* script=source&&source->m_pTemplate?source->m_pTemplate->m_szScript:"";
+    const bool randomItem=std::strcmp(script,"RandomJump")==0;
+    const bool returnItem=std::strncmp(script,"ReturnPos",9)==0;
     INT32 err = pRole->GetItemBag()->UseItem(pMsg->byConSlot, pMsg->byItemSlot);
-    if (err != errSuccess)
+    if(err==errSuccess&&randomItem)pRole->GetWsPrivilege().RelocateBattle(pRole);
+    if(err==errSuccess&&returnItem){
+        // Returning to town ends hunting; random scrolls keep it on at the new anchor.
+        const unsigned char stop[25]={9,1};
+        pRole->GetWsPrivilege().ConfigureBattle(pRole,stop,sizeof(stop));
+    }
+    // Native 0x701 collides with WS errItemRecycleGMNotExit. Translate only this use-item result.
+    if(err==errItemBagFull){pRole->ErrorCodeNotify(1752,0,0);return;}
+    // NoConsumeUse is an internal script outcome, not a WS message ID.
+    if (err != errSuccess && err != errItemNoConsumeUse)
     {
+        if (err == errItemTrading) {
+            pRole->Say(pRole->GetObjID(), cltTvShow, reinterpret_cast<const char*>(u8"交易中，请先完成或取消交易。"));
+            return;
+        }
         pRole->ErrorCodeNotify(err, 0, 0);
     }
 
@@ -44,6 +67,17 @@ void CCliMessageHandler::OnMoveItem(CRole* pRole, const char* pData)
     INT32 err = pRole->GetItemBag()->MoveItem(pMsg->bySrcConSlot, pMsg->bySrcItemSlot, pMsg->byDstConSlot, pMsg->byDstItemSlot);
     if (err != errSuccess)
     {
+        if (err==errItemUnsatisfied || err==errItemWeaponTooHeavy || err==errItemArmorTooHeavy) {
+            const char* msg=err==errItemWeaponTooHeavy ? reinterpret_cast<const char*>(u8"腕力不足，无法装备该武器。") :
+                err==errItemArmorTooHeavy ? reinterpret_cast<const char*>(u8"装备负重不足。") :
+                reinterpret_cast<const char*>(u8"未满足穿戴条件，请检查等级、职业与属性要求。");
+            pRole->Say(pRole->GetObjID(),cltTvShow,msg);
+            return;
+        }
+        if (err == errItemTrading) {
+            pRole->Say(pRole->GetObjID(), cltTvShow, reinterpret_cast<const char*>(u8"交易中，请先完成或取消交易。"));
+            return;
+        }
         pRole->ErrorCodeNotify(err, 0, 0);
     }
 
@@ -196,14 +230,49 @@ void CCliMessageHandler::OnRefine(CRole* pRole, const char* pData)
 void CCliMessageHandler::OnBuyContainerSlot(CRole* pRole, const char* pData)
 {
     C2G_BUY_CONTAINER_SLOT* pMsg = (C2G_BUY_CONTAINER_SLOT*)pData;
+    const UINT8 container = pMsg->byConSlot;
+    const bool isWarehouse = container == CONSLOT_BANK;
+    CItemBag* bag = pRole->GetItemBag();
+    const INT32 err = bag->BuySlots(container, pMsg->byCount);
+    if (err == errSuccess)
+        return;
 
-    INT32 err = pRole->GetItemBag()->BuySlots(pMsg->byConSlot, pMsg->byCount);
-    if (err != errSuccess)
+    UINT8 sizes[CONSLOT_COUNT] = {};
+    const bool purchasable = isWarehouse || container == CONSLOT_DEFAULT || container == CONSLOT_RESOURCE;
+    if (purchasable)
     {
-        pRole->ErrorCodeNotify(err, 0, 0);
+        bag->GetContainerSizes(sizes);
+        // The client locks inventory operations until the capacity reply.
+        // On rejection acknowledge with the actual, unchanged capacity.
+        DoSendContainerSizeChange(pRole, container, sizes[container]);
     }
 
-    return;
+    const char8_t* message = nullptr;
+    if (err == errItemNotEnoughMoneytype02)
+    {
+        if (isWarehouse)
+            message = u8"金币不足，无法开启仓库格子。";
+        else if (container == CONSLOT_DEFAULT)
+            message = u8"金币不足，无法开启背包格子。";
+        else if (container == CONSLOT_RESOURCE)
+            message = u8"金币不足，无法开启资源包格子。";
+    }
+    else if (err == errItemInvalidPos && purchasable && pMsg->byCount &&
+        static_cast<int>(sizes[container]) + pMsg->byCount > MAX_CONTAINER_SIZE[container])
+    {
+        if (isWarehouse)
+            message = u8"仓库格子最多可开到216格。";
+        else if (container == CONSLOT_RESOURCE)
+            message = u8"资源包格子最多可开到216格。";
+        else
+            message = u8"背包格子已达到上限。";
+    }
+    if (message)
+    {
+        pRole->Say(pRole->GetObjID(), cltTvShow, reinterpret_cast<const char*>(message));
+        return;
+    }
+    pRole->ErrorCodeNotify(err, 0, 0);
 }
 
 void CCliMessageHandler::OnOrganizeBag(CRole* pRole, const char* pData)
@@ -378,11 +447,15 @@ void CCliMessageHandler::OnRemoveSoul(CRole* poRole, const char* pData)
 }
 
 // Soul forging - normal inscription refinement
+namespace cqyh::rift::guild_week {void Rune(CRole*);}
 void CCliMessageHandler::OnRuneItem(CRole* poRole, const char* pData)
 {
     C2G_RUNE_ITEM* pMsg = (C2G_RUNE_ITEM*)pData;
 
     INT32 err = poRole->GetItemBag()->RuneItem(pMsg->byWeaponConSlot, pMsg->byWeaponItemSlot, pMsg->nRuneItemID);
+#ifndef _ROBOT
+    if(err==errSuccess)cqyh::rift::guild_week::Rune(poRole);
+#endif
     if (err != errSuccess)
     {
         poRole->ErrorCodeNotify(err, 0, 0);
@@ -523,6 +596,8 @@ void CCliMessageHandler::OnGambleAdvance(CRole* poRole, const char* pData)
     INT32 err = poRole->GetItemBag()->GambleAdvance(pMsg->nGambleType, pMsg->nGambleLevel);
     if (err != errSuccess)
     {
+        // Release the remake UI on every authoritative rejection as well.
+        DoGamble(poRole, 0, 0);
         poRole->ErrorCodeNotify(err, 0, 0);
     }
 }
@@ -777,10 +852,13 @@ Exit0:
 
 BOOL CCliMessageHandler::DoSyncItemBag(CRole* pRole)
 {
+    constexpr size_t maxItemRecordSize = sizeof(ItemInfo) + 128;
     INT32 nRetCode = 0;
     G2C_SYNC_ITEM_BAG* pMsg = NULL;
+    G2C_ITEM_CHANGE* pChange = NULL;
     const Item* item = NULL;
     char* itembuf = NULL;
+    char record[maxItemRecordSize];
     UINT32 itemlen = 0;
     CItemBag* bag = NULL;
 
@@ -791,15 +869,16 @@ BOOL CCliMessageHandler::DoSyncItemBag(CRole* pRole)
 
     pMsg->wMsg = g2c_sync_item_bag;
     pMsg->wSize = sizeof(G2C_SYNC_ITEM_BAG);
+    pMsg->byShowHat = 0;
     pMsg->byItemCount = 0;
     bag = pRole->GetItemBag();
 
     bag->Begin();
 
     itembuf = pMsg->acItems;
-    while ((item = bag->Next()) != NULL)
+    while (pMsg->byItemCount < 255 && pMsg->wSize + maxItemRecordSize <= MAX_MESSAGE_SIZE &&
+           (item = bag->Next()) != NULL)
     {
-        LOG_PROCESS_ERROR(itemlen < MAX_MESSAGE_SIZE - sizeof(G2C_SYNC_ITEM_BAG) - sizeof(ItemInfo) - 128);
         itemlen = item->m_iteminfo.Save(itembuf);
         itembuf += itemlen;
         pMsg->wSize += itemlen;
@@ -808,9 +887,29 @@ BOOL CCliMessageHandler::DoSyncItemBag(CRole* pRole)
 
     nRetCode = m_poNotifier->SendToUser(pRole->GetSessionID(), (PACKET_BUFFER*)pMsg, pMsg->wSize);
     LOG_PROCESS_ERROR(nRetCode);
+    pMsg = NULL;
+
+    // The first packet clears the client view and carries at most 255 records.
+    // Apply the remaining real records in order as ordinary item changes.
+    while ((item = bag->Next()) != NULL)
+    {
+        itemlen = item->m_iteminfo.Save(record);
+        LOG_PROCESS_ERROR(itemlen > 0 && itemlen <= sizeof(record));
+        const auto packetSize = static_cast<UINT16>(sizeof(G2C_ITEM_CHANGE) + itemlen);
+        pChange = (G2C_ITEM_CHANGE*)m_poPacketAllocator->Alloc(packetSize);
+        LOG_PROCESS_ERROR(pChange);
+        pChange->wMsg = g2c_item_change;
+        pChange->wSize = packetSize;
+        memcpy(pChange->acItem, record, itemlen);
+        nRetCode = m_poNotifier->SendToUser(pRole->GetSessionID(), (PACKET_BUFFER*)pChange, packetSize);
+        LOG_PROCESS_ERROR(nRetCode);
+        pChange = NULL;
+    }
 
     return TRUE;
 Exit0:
+    if (pChange)
+        m_poPacketAllocator->Free((PACKET_BUFFER*)pChange);
     if (pMsg)
         m_poPacketAllocator->Free((PACKET_BUFFER*)pMsg);
     return FALSE;
@@ -844,11 +943,16 @@ BOOL CCliMessageHandler::DoSyncRoleEquipData(CRole* poRole, CRole* poTargetRole,
     itembuf = pMsg->acItems;
     while ((item = bag->Next()) != NULL)
     {
-        if (item->m_iteminfo.m_byConSlot != CONSLOT_EQUIPPED)
+        if (item->m_iteminfo.m_byConSlot != CONSLOT_EQUIPPED &&
+            !(item->m_iteminfo.m_byConSlot == CONSLOT_RECOVER && item->m_iteminfo.m_byItemSlot == 0))
             continue;
 
         LOG_PROCESS_ERROR(itemlen < MAX_MESSAGE_SIZE - sizeof(G2C_SYNC_ROLE_EQUIP_DATA) - sizeof(ItemInfo) - 128);
-        itemlen = item->m_iteminfo.Save(itembuf);
+        // Native personal-signature metadata has no WS field. Strip it only
+        // from this read-only public snapshot, retaining inventory ownership.
+        ItemInfo snapshot=item->m_iteminfo;
+        snapshot.m_dwRoleID=0;
+        itemlen = snapshot.Save(itembuf);
         itembuf += itemlen;
         pMsg->wSize += itemlen;
         pMsg->byItemCount++;
@@ -856,7 +960,7 @@ BOOL CCliMessageHandler::DoSyncRoleEquipData(CRole* poRole, CRole* poTargetRole,
 
     dwNewCRC = crc32(0, (const Bytef*)pMsg, pMsg->wSize);
 
-    if (dwNewCRC != dwCRC)
+    if (dwCRC == 0 || dwNewCRC != dwCRC)
     {
         nRetCode = m_poNotifier->SendToUser(poRole->GetSessionID(), (PACKET_BUFFER*)pMsg, pMsg->wSize);
         LOG_PROCESS_ERROR(nRetCode);
@@ -1135,6 +1239,11 @@ BOOL CCliMessageHandler::DoSyncRoleAvatar(CRole* pRole, UINT8 conslot, UINT8 ite
     pMsg = (G2C_SYNC_ROLE_AVATAR*)m_poPacketAllocator->Alloc(sizeof(G2C_SYNC_ROLE_AVATAR));
     LOG_PROCESS_ERROR(pMsg);
 
+    // A real armor change must not displace a visible costume.
+    if (conslot == CONSLOT_EQUIPPED && itemslot == NES_BODY)
+        if (int display = cqyh::appearance::BodyOverride(pRole)) nItemTemplateID = display;
+    if (conslot == CONSLOT_EQUIPPED && itemslot == NES_HEAD)
+        if (int display = cqyh::appearance::HeadOverride(pRole)) nItemTemplateID = display;
     pMsg->wMsg = g2c_sync_role_avatar;
     pMsg->dwRoleID = pRole->GetObjID();
     pMsg->byConSlot = conslot;
@@ -1192,6 +1301,11 @@ BOOL CCliMessageHandler::DoSendTradeStateChange(CRole* poRole, UINT32 dwRoleID, 
     pMsg->wMsg = g2c_trade_state_change;
     pMsg->dwRoleID = dwRoleID;
     pMsg->byTradeState = byState;
+    {
+        // Each recipient needs the level of the actor whose state changed.
+        CRole* actor = CGameWorld::GetInstance().FindValidRole(dwRoleID);
+        pMsg->nRoleLevel = actor ? actor->GetLevel() : 0;
+    }
 
     nRetCode = m_poNotifier->SendToUser(poRole->GetSessionID(), (char*)pMsg, sizeof(G2C_TRADE_STATE_CHANGE));
     LOG_PROCESS_ERROR(nRetCode);
@@ -2187,3 +2301,14 @@ Exit0:
 }
 
 #endif  // _ROBOT
+
+BOOL CCliMessageHandler::DoCommerceNotify(CRole* role, UINT16 clientMessage, const void* data, UINT32 length)
+{
+    if (!role || length > MAX_MESSAGE_SIZE - sizeof(ExternalMessage::WS_COMMERCE_MESSAGE)) return FALSE;
+    UINT32 size = UINT32(sizeof(ExternalMessage::WS_COMMERCE_MESSAGE) + length);
+    auto* msg = reinterpret_cast<ExternalMessage::WS_COMMERCE_MESSAGE*>(m_poPacketAllocator->Alloc(size));
+    if (!msg) return FALSE;
+    msg->wMsg = ExternalMessage::ws_commerce_message; msg->wSize = UINT16(size); msg->wClientMessage = clientMessage;
+    if (length) memcpy(msg->acData, data, length);
+    return m_poNotifier->SendToUser(role->GetSessionID(), reinterpret_cast<PACKET_BUFFER*>(msg), size);
+}

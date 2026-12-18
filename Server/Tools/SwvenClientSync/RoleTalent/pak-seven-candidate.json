@@ -1,0 +1,14 @@
+{
+  "sourceSha": "ED626B5411FBDCFB53F4E24DB4D378536590D514B5AB8429D549AA521C7ED215",
+  "candidateSha": "AF7A2BA69A17DE180A792918D37132A09C815991F13EAFA87E9BF86E4089BF3D",
+  "members": 359,
+  "changedEntries": [
+    "quest.txt"
+  ],
+  "quest": 2047,
+  "field": "MinLevelLimit",
+  "oldLevel": 30,
+  "newLevel": 46,
+  "changedOffset": 1257592,
+  "liveFilesModified": false
+}

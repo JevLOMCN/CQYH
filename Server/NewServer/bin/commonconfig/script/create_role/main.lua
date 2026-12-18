@@ -1,4 +1,5 @@
-﻿LoadPackage("role.pkg");
+﻿Include("script/create_role/test_mode.lua");
+LoadPackage("role.pkg");
 LoadPackage("item_bag.pkg");
 LoadPackage("char_def.pkg");
 LoadPackage("spell_book.pkg");
@@ -76,6 +77,7 @@ function main(oRole)
 
 			-- Warrior active skills
 			oRole:LearnSpell(1030, 0, true);
+			oRole:LearnSpell(1031, 0, true); -- Class starter, independent of auto-acquisition switch
 			oRole:EquipSpell(qssNormalAtk, 1030);
 
 			-- Left-click replacement skills
@@ -113,6 +115,7 @@ function main(oRole)
 
 			--Mage active skills
 			oRole:LearnSpell(2530, 0, true);
+			oRole:LearnSpell(2531, 0, true); -- Class starter, independent of auto-acquisition switch
 			oRole:EquipSpell(qssNormalAtk, 2530);
 
 			oRole:GetItemBag():AddItem(89900001, 1, ITEMLOG_CREATE_ROLE, 0, false);
@@ -130,7 +133,8 @@ function main(oRole)
 			oRole:SetLevel(1);
 
 			-- Taoist active skills
-			oRole:LearnSpell(3000, 0, true); -- Normal attack
+			oRole:LearnSpell(3000, 0, true);
+			oRole:LearnSpell(3002, 0, true); -- Class starter, independent of auto-acquisition switch -- Normal attack
 			oRole:EquipSpell(qssNormalAtk, 3000);
 
 			-- Character equipment
@@ -154,7 +158,8 @@ function main(oRole)
 			oRole:SetLevel(1);
 
 			-- Assassin active skills
-			oRole:LearnSpell(1530, 0, true); -- Normal attack (1.05 id)
+			oRole:LearnSpell(1530, 0, true);
+			oRole:LearnSpell(1531, 0, true); -- Class starter, independent of auto-acquisition switch -- Normal attack (1.05 id)
 			oRole:EquipSpell(qssNormalAtk, 	1530);
 
 			oRole:GetItemBag():AddItem(89900002, 1, ITEMLOG_CREATE_ROLE, 0, false); -- Starter cleaver (Assassin only)
@@ -165,7 +170,8 @@ function main(oRole)
 			oRole:SetLevel(1);
 
 			-- Archer active skills
-			oRole:LearnSpell(2040, 0, true); -- Normal attack (1.05 id)
+			oRole:LearnSpell(2040, 0, true);
+			oRole:LearnSpell(2041, 0, true); -- Class starter, independent of auto-acquisition switch -- Normal attack (1.05 id)
 			oRole:EquipSpell(qssNormalAtk, 	2040);
 
 			oRole:GetItemBag():AddItem(40202, 1, ITEMLOG_CREATE_ROLE, 0, false); -- Starter large quiver (800 arrows, 1.05)
@@ -176,10 +182,11 @@ function main(oRole)
 
 			oRole:SetLevel(1);
 
-			oRole:LearnSpell(1200, 0, true); -- Normal attack
+			oRole:LearnSpell(1200, 0, true);
+			oRole:LearnSpell(1201, 0, true); -- Class starter, independent of auto-acquisition switch -- Normal attack
 			oRole:EquipSpell(qssNormalAtk, 	1200);
 
-			oRole:GetItemBag():AddItem(99900100, 1, ITEMLOG_CREATE_ROLE, 0, false); -- Starter wooden spear (Lancer only)
+			oRole:GetItemBag():AddItem(99900099, 1, ITEMLOG_CREATE_ROLE, 0, false); -- Starter wooden spear (Lancer only)
 
 		-- Sorcerer (Demon) configuration
 		elseif class == clsSorcerer then
@@ -187,6 +194,7 @@ function main(oRole)
 			oRole:SetLevel(1);
 
 			oRole:LearnSpell(3200, 0, true); -- Normal attack
+			oRole:LearnSpell(3201, 0, true); -- Full Demon Missile, class starter
 			oRole:EquipSpell(qssNormalAtk, 	3200);
 
 			oRole:GetItemBag():AddItem(99900199, 1, ITEMLOG_CREATE_ROLE, 0, false); -- Starter ebony stick (Sorcerer only)
@@ -194,4 +202,5 @@ function main(oRole)
 
 	end
 
+    ApplyNewRoleTestGift(oRole);
 end

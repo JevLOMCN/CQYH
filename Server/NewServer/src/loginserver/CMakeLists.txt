@@ -4,6 +4,7 @@
 add_executable(loginserver
     login_server.cpp
     ls_message_handler.cpp
+    ticket_auth.cpp
     ls_session_mgr.cpp
     oa_auth_mgr.cpp
     stdafx.cpp
@@ -26,6 +27,8 @@ target_compile_definitions(loginserver PRIVATE
     _CRT_SECURE_NO_DEPRECATE
 )
 target_link_libraries(loginserver PRIVATE
+    winhttp
+    bcrypt
     cqyh::net
     cqyh::lua
     cqyh::sol2

@@ -1,0 +1,65 @@
+{
+  "success": true,
+  "owned_roles_only": true,
+  "gui_verified": false,
+  "god_for_outgoing_only": true,
+  "owner": 1354,
+  "normal_book_learning": {
+    "book": 33005,
+    "skill": 3005,
+    "before": 1,
+    "after": 0,
+    "acknowledged_level": 0
+  },
+  "casting_book": {
+    "rune": 0,
+    "level": 0
+  },
+  "target_before": [
+    32560,
+    3568
+  ],
+  "owner_before": [
+    32560,
+    3504
+  ],
+  "first_hits": [
+    {
+      "caster": 1354,
+      "spell": 30052,
+      "target": 268511195,
+      "delta": -31
+    }
+  ],
+  "repeat_errors": [
+    "Game returned error 1281"
+  ],
+  "first_payment": {
+    "mp_before": 1003,
+    "mp_after": 1001,
+    "runes_before": 600,
+    "runes_after": 599
+  },
+  "projectile_cues": [
+    "600017004a05000064750000010101db27011020007d00"
+  ],
+  "casting_book_again": {
+    "rune": 0,
+    "level": 1
+  },
+  "ready_again_hits": [
+    {
+      "caster": 1354,
+      "spell": 30052,
+      "target": 268511195,
+      "delta": -22
+    }
+  ],
+  "ready_again_payment": {
+    "mp_before": 1001,
+    "mp_after": 998,
+    "expected_native_mp_cost": 3,
+    "runes_before": 599,
+    "runes_after": 598
+  }
+}

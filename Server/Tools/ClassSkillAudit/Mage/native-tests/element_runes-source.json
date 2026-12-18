@@ -1,0 +1,5 @@
+{
+  "module_sha256": "46cdd6cc4739acc84fe2270b90a2869734f478c0a274c3069cbc08d1fd9c9a46",
+  "scope": "Actual Committed/ResolveElementRune, native fixture; not WS, timer scheduling or attribute rollback",
+  "ws_verified": false
+}

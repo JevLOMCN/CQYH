@@ -1,0 +1,65 @@
+{
+  "success": false,
+  "owned_roles_only": true,
+  "gui_verified": false,
+  "god_for_outgoing_only": true,
+  "owner": 1353,
+  "normal_book_learning": {
+    "book": 33005,
+    "skill": 3005,
+    "before": 1,
+    "after": 0,
+    "acknowledged_level": 0
+  },
+  "casting_book": {
+    "rune": 0,
+    "level": 0
+  },
+  "target_before": [
+    32560,
+    3568
+  ],
+  "owner_before": [
+    32560,
+    3504
+  ],
+  "first_hits": [
+    {
+      "caster": 1353,
+      "spell": 30052,
+      "target": 268511194,
+      "delta": -24
+    }
+  ],
+  "repeat_errors": [
+    "Game returned error 1281"
+  ],
+  "first_payment": {
+    "mp_before": 1003,
+    "mp_after": 1001,
+    "runes_before": 600,
+    "runes_after": 599
+  },
+  "projectile_cues": [
+    "600017004905000064750000010101da27011020007d00"
+  ],
+  "ready_again_hits": [
+    {
+      "caster": 1353,
+      "spell": 30052,
+      "target": 268511194,
+      "delta": -31
+    }
+  ],
+  "ready_again_payment": {
+    "mp_before": 1001,
+    "mp_after": 998,
+    "runes_before": 599,
+    "runes_after": 598
+  },
+  "error": "Normal cast after recovery did not hit/pay once",
+  "traceback": "Traceback (most recent call last):\n  File \"D:\\1.05\\1.05CQYH\\CQYH\\Server\\Tools\\ClassSkillAudit\\Taoist\\probe_soul_fire.py\", line 32, in main\n    assert len(again)==1 and before_mp-mp(c.received)==2 and before_runes-material(c)==1,'Normal cast after recovery did not hit/pay once'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Normal cast after recovery did not hit/pay once\n",
+  "errors": [
+    "Game returned error 1281"
+  ]
+}

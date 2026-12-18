@@ -1,0 +1,43 @@
+{
+  "input_hashes": {
+    "spell.txt": "ae1f33ebe8932380f313b850baaf197c3c783b7d2eb417900b42880d0e2f3a65",
+    "spell_var.txt": "1684e495f75e4e5e6de53c94abdcf4c274ac4ae4306e1ce969d07723d6339af7",
+    "modifier_tree.mdf": "b0be952dcc0dae7c66397aaaa54fe1ff91bb404a53269788fb4b40507283c263",
+    "aura.txt": "aab76ccd629dbe9904bd545d7b2ceeaaa97042ccabf77bc233e55c7a7af456cc",
+    "npc.txt": "f899cb9eb658305f064422bdd33cf3f0b1300101f9b135507eeb6b6a7560217d",
+    "pet.txt": "39473624fb1b6eacb4c59a67c79c0d950ae093bc63946ff67e05c9c20602eebd",
+    "new_ai.txt": "069c891dfed6e4ddbda30831fb9484ab8ee84ea6a3b9d17140a39a1332208077",
+    "missile.txt": "b26897782a5ff79445ff6397a734cd9cb0190872100573114829c8b1f01cf2e0"
+  },
+  "profile": "native_cap",
+  "final_setting": "D:\\1.05\\1.05CQYH\\CQYH\\Server\\Tools\\ClassSkillAudit\\Taoist\\serial-native-cap-live\\1-native_cap",
+  "stages": [
+    {
+      "script": "stage_native_cap.py",
+      "input_hashes": {
+        "spell.txt": "ae1f33ebe8932380f313b850baaf197c3c783b7d2eb417900b42880d0e2f3a65",
+        "modifier_tree.mdf": "b0be952dcc0dae7c66397aaaa54fe1ff91bb404a53269788fb4b40507283c263"
+      },
+      "manifest": "D:\\1.05\\1.05CQYH\\CQYH\\Server\\Tools\\ClassSkillAudit\\Taoist\\serial-native-cap-live\\1-native_cap\\manifest.json"
+    }
+  ],
+  "preserved_rows": {
+    "spell.txt": 3880
+  },
+  "preserved_mdf_nodes": 18605,
+  "output_hashes": {
+    "spell.txt": "653a923c1ea62fef57d5da7e6f5a1abcf1ec43a830365e8e14f2ec0071dec36d",
+    "spell_var.txt": "1684e495f75e4e5e6de53c94abdcf4c274ac4ae4306e1ce969d07723d6339af7",
+    "modifier_tree.mdf": "20d08077aad8e49a6fd16301860d10ebb2325e2b53792b4cb6e41543ec06fdef",
+    "aura.txt": "aab76ccd629dbe9904bd545d7b2ceeaaa97042ccabf77bc233e55c7a7af456cc",
+    "npc.txt": "f899cb9eb658305f064422bdd33cf3f0b1300101f9b135507eeb6b6a7560217d",
+    "pet.txt": "39473624fb1b6eacb4c59a67c79c0d950ae093bc63946ff67e05c9c20602eebd",
+    "new_ai.txt": "069c891dfed6e4ddbda30831fb9484ab8ee84ea6a3b9d17140a39a1332208077",
+    "missile.txt": "b26897782a5ff79445ff6397a734cd9cb0190872100573114829c8b1f01cf2e0"
+  },
+  "requires_all_supplemental_hooks": false,
+  "experimental_remaining_boundaries": "See TAOIST.md; all-profile is not fully implemented/accepted",
+  "deployed": false,
+  "ws_verified": false,
+  "gui_verified": false
+}

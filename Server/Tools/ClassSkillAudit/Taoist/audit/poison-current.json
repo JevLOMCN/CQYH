@@ -1,0 +1,1806 @@
+{
+  "hashes": {
+    "spell.txt": "515b627dbec14bc5a47b5c4741814ef49367d0dcc7e1899897d69bea18079d13",
+    "modifier_tree.mdf": "6a8f912d29646d2d4e323e1b43060af9e61fef472eb81d009bf32f94dac6be5c",
+    "aura.txt": "378a9ae03dfed39eaedeb2492f2d3471ab68c3ef0bf3af63afb3b523e82a7b08"
+  },
+  "spells": [
+    {
+      "ID": "3004",
+      "RuneSlotID": "0",
+      "LockType": "5",
+      "TargetObjectType": "3",
+      "TargetRelationship": "4",
+      "OnLearn": "1179",
+      "OnCast": "0",
+      "OnExCast1": "1188",
+      "BeforeEffect": "0",
+      "ExCastTime1": "563",
+      "CasterCheckNode": "0",
+      "graphs": {
+        "OnLearn": [
+          {
+            "node": 1179,
+            "kind": 0,
+            "function": 20,
+            "params": [
+              "3400",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          }
+        ],
+        "OnExCast1": [
+          {
+            "node": 1188,
+            "kind": 0,
+            "function": 173,
+            "params": [
+              "0",
+              "0",
+              "0"
+            ],
+            "yes": 1189,
+            "no": 1191,
+            "next": 0
+          },
+          {
+            "node": 1191,
+            "kind": 0,
+            "function": 215,
+            "params": [
+              "0",
+              "0",
+              "0"
+            ],
+            "yes": 1192,
+            "no": 1190,
+            "next": 0
+          },
+          {
+            "node": 1190,
+            "kind": 0,
+            "function": 206,
+            "params": [
+              "34001",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          },
+          {
+            "node": 1192,
+            "kind": 0,
+            "function": 205,
+            "params": [
+              "34000",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          },
+          {
+            "node": 1189,
+            "kind": 0,
+            "function": 205,
+            "params": [
+              "34000",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          }
+        ]
+      }
+    },
+    {
+      "ID": "3400",
+      "RuneSlotID": "0",
+      "LockType": "5",
+      "TargetObjectType": "3",
+      "TargetRelationship": "4",
+      "OnLearn": "0",
+      "OnCast": "0",
+      "OnExCast1": "1795",
+      "BeforeEffect": "0",
+      "ExCastTime1": "563",
+      "CasterCheckNode": "0",
+      "graphs": {
+        "OnExCast1": [
+          {
+            "node": 1795,
+            "kind": 0,
+            "function": 173,
+            "params": [
+              "0",
+              "0",
+              "0"
+            ],
+            "yes": 1796,
+            "no": 1797,
+            "next": 0
+          },
+          {
+            "node": 1797,
+            "kind": 0,
+            "function": 206,
+            "params": [
+              "34003",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          },
+          {
+            "node": 1796,
+            "kind": 0,
+            "function": 205,
+            "params": [
+              "34002",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          }
+        ]
+      }
+    },
+    {
+      "ID": "3004",
+      "RuneSlotID": "1",
+      "LockType": "5",
+      "TargetObjectType": "3",
+      "TargetRelationship": "4",
+      "OnLearn": "0",
+      "OnCast": "0",
+      "OnExCast1": "1330",
+      "BeforeEffect": "0",
+      "ExCastTime1": "563",
+      "CasterCheckNode": "0",
+      "graphs": {
+        "OnExCast1": [
+          {
+            "node": 1330,
+            "kind": 0,
+            "function": 173,
+            "params": [
+              "0",
+              "0",
+              "0"
+            ],
+            "yes": 1331,
+            "no": 1334,
+            "next": 0
+          },
+          {
+            "node": 1334,
+            "kind": 0,
+            "function": 215,
+            "params": [
+              "0",
+              "0",
+              "0"
+            ],
+            "yes": 1335,
+            "no": 1332,
+            "next": 0
+          },
+          {
+            "node": 1332,
+            "kind": 0,
+            "function": 197,
+            "params": [
+              "30042",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 1333
+          },
+          {
+            "node": 1333,
+            "kind": 0,
+            "function": 206,
+            "params": [
+              "30043",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          },
+          {
+            "node": 1335,
+            "kind": 0,
+            "function": 205,
+            "params": [
+              "30042",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          },
+          {
+            "node": 1331,
+            "kind": 0,
+            "function": 205,
+            "params": [
+              "30042",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          }
+        ]
+      }
+    },
+    {
+      "ID": "3400",
+      "RuneSlotID": "1",
+      "LockType": "5",
+      "TargetObjectType": "3",
+      "TargetRelationship": "4",
+      "OnLearn": "0",
+      "OnCast": "0",
+      "OnExCast1": "1815",
+      "BeforeEffect": "0",
+      "ExCastTime1": "563",
+      "CasterCheckNode": "0",
+      "graphs": {
+        "OnExCast1": [
+          {
+            "node": 1815,
+            "kind": 0,
+            "function": 173,
+            "params": [
+              "0",
+              "0",
+              "0"
+            ],
+            "yes": 1816,
+            "no": 1819,
+            "next": 0
+          },
+          {
+            "node": 1819,
+            "kind": 0,
+            "function": 215,
+            "params": [
+              "0",
+              "0",
+              "0"
+            ],
+            "yes": 1820,
+            "no": 1817,
+            "next": 0
+          },
+          {
+            "node": 1817,
+            "kind": 0,
+            "function": 197,
+            "params": [
+              "30041",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 1818
+          },
+          {
+            "node": 1818,
+            "kind": 0,
+            "function": 206,
+            "params": [
+              "30045",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          },
+          {
+            "node": 1820,
+            "kind": 0,
+            "function": 205,
+            "params": [
+              "30044",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          },
+          {
+            "node": 1816,
+            "kind": 0,
+            "function": 205,
+            "params": [
+              "30044",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          }
+        ]
+      }
+    },
+    {
+      "ID": "3004",
+      "RuneSlotID": "2",
+      "LockType": "5",
+      "TargetObjectType": "3",
+      "TargetRelationship": "4",
+      "OnLearn": "0",
+      "OnCast": "0",
+      "OnExCast1": "1294",
+      "BeforeEffect": "0",
+      "ExCastTime1": "563",
+      "CasterCheckNode": "0",
+      "graphs": {
+        "OnExCast1": [
+          {
+            "node": 1294,
+            "kind": 0,
+            "function": 173,
+            "params": [
+              "0",
+              "0",
+              "0"
+            ],
+            "yes": 1295,
+            "no": 1296,
+            "next": 0
+          },
+          {
+            "node": 1296,
+            "kind": 0,
+            "function": 215,
+            "params": [
+              "0",
+              "0",
+              "0"
+            ],
+            "yes": 1297,
+            "no": 1298,
+            "next": 0
+          },
+          {
+            "node": 1298,
+            "kind": 0,
+            "function": 206,
+            "params": [
+              "34001",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 1302
+          },
+          {
+            "node": 1302,
+            "kind": 0,
+            "function": 39,
+            "params": [
+              "X3",
+              "0",
+              "0"
+            ],
+            "yes": 1304,
+            "no": 0,
+            "next": 0
+          },
+          {
+            "node": 1304,
+            "kind": 0,
+            "function": 162,
+            "params": [
+              "40101",
+              "1",
+              "0"
+            ],
+            "yes": 1315,
+            "no": 1316,
+            "next": 0
+          },
+          {
+            "node": 1316,
+            "kind": 0,
+            "function": 162,
+            "params": [
+              "40102",
+              "1",
+              "0"
+            ],
+            "yes": 1318,
+            "no": 1317,
+            "next": 0
+          },
+          {
+            "node": 1317,
+            "kind": 0,
+            "function": 162,
+            "params": [
+              "40103",
+              "1",
+              "0"
+            ],
+            "yes": 1319,
+            "no": 0,
+            "next": 0
+          },
+          {
+            "node": 1319,
+            "kind": 0,
+            "function": 206,
+            "params": [
+              "30049",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          },
+          {
+            "node": 1318,
+            "kind": 0,
+            "function": 206,
+            "params": [
+              "30049",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          },
+          {
+            "node": 1315,
+            "kind": 0,
+            "function": 206,
+            "params": [
+              "30049",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          },
+          {
+            "node": 1297,
+            "kind": 0,
+            "function": 205,
+            "params": [
+              "34000",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 1301
+          },
+          {
+            "node": 1301,
+            "kind": 0,
+            "function": 39,
+            "params": [
+              "X3",
+              "0",
+              "0"
+            ],
+            "yes": 1303,
+            "no": 0,
+            "next": 0
+          },
+          {
+            "node": 1303,
+            "kind": 0,
+            "function": 162,
+            "params": [
+              "40101",
+              "1",
+              "0"
+            ],
+            "yes": 1312,
+            "no": 1310,
+            "next": 0
+          },
+          {
+            "node": 1310,
+            "kind": 0,
+            "function": 162,
+            "params": [
+              "40102",
+              "1",
+              "0"
+            ],
+            "yes": 1313,
+            "no": 1311,
+            "next": 0
+          },
+          {
+            "node": 1311,
+            "kind": 0,
+            "function": 162,
+            "params": [
+              "40103",
+              "1",
+              "0"
+            ],
+            "yes": 1314,
+            "no": 0,
+            "next": 0
+          },
+          {
+            "node": 1314,
+            "kind": 0,
+            "function": 205,
+            "params": [
+              "30048",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          },
+          {
+            "node": 1313,
+            "kind": 0,
+            "function": 205,
+            "params": [
+              "30048",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          },
+          {
+            "node": 1312,
+            "kind": 0,
+            "function": 205,
+            "params": [
+              "30048",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          },
+          {
+            "node": 1295,
+            "kind": 0,
+            "function": 205,
+            "params": [
+              "34000",
+              "1",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 1299
+          },
+          {
+            "node": 1299,
+            "kind": 0,
+            "function": 39,
+            "params": [
+              "X3",
+              "0",
+              "0"
+            ],
+            "yes": 1300,
+            "no": 0,
+            "next": 0
+          },
+          {
+            "node": 1300,
+            "kind": 0,
+            "function": 162,
+            "params": [
+              "40101",
+              "1",
+              "0"
+            ],
+            "yes": 1307,
+            "no": 1305,
+            "next": 0
+          },
+          {
+            "node": 1305,
+            "kind": 0,
+            "function": 162,
+            "params": [
+              "40102",
+              "1",
+              "0"
+            ],
+            "yes": 1308,
+            "no": 1306,
+            "next": 0
+          },
+          {
+            "node": 1306,
+            "kind": 0,
+            "function": 162,
+            "params": [
+              "40103",
+              "1",
+              "0"
+            ],
+            "yes": 1309,
+            "no": 0,
+            "next": 0
+          },
+          {
+            "node": 1309,
+            "kind": 0,
+            "function": 205,
+            "params": [
+              "30048",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          },
+          {
+            "node": 1308,
+            "kind": 0,
+            "function": 205,
+            "params": [
+              "30048",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          },
+          {
+            "node": 1307,
+            "kind": 0,
+            "function": 205,
+            "params": [
+              "30048",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          }
+        ]
+      }
+    },
+    {
+      "ID": "3400",
+      "RuneSlotID": "2",
+      "LockType": "5",
+      "TargetObjectType": "3",
+      "TargetRelationship": "4",
+      "OnLearn": "0",
+      "OnCast": "0",
+      "OnExCast1": "1798",
+      "BeforeEffect": "0",
+      "ExCastTime1": "563",
+      "CasterCheckNode": "0",
+      "graphs": {
+        "OnExCast1": [
+          {
+            "node": 1798,
+            "kind": 0,
+            "function": 173,
+            "params": [
+              "0",
+              "0",
+              "0"
+            ],
+            "yes": 1799,
+            "no": 1800,
+            "next": 0
+          },
+          {
+            "node": 1800,
+            "kind": 0,
+            "function": 206,
+            "params": [
+              "34003",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 1803
+          },
+          {
+            "node": 1803,
+            "kind": 0,
+            "function": 39,
+            "params": [
+              "X3",
+              "0",
+              "0"
+            ],
+            "yes": 1804,
+            "no": 0,
+            "next": 0
+          },
+          {
+            "node": 1804,
+            "kind": 0,
+            "function": 162,
+            "params": [
+              "40101",
+              "1",
+              "0"
+            ],
+            "yes": 1812,
+            "no": 1810,
+            "next": 0
+          },
+          {
+            "node": 1810,
+            "kind": 0,
+            "function": 162,
+            "params": [
+              "40102",
+              "1",
+              "0"
+            ],
+            "yes": 1813,
+            "no": 1811,
+            "next": 0
+          },
+          {
+            "node": 1811,
+            "kind": 0,
+            "function": 162,
+            "params": [
+              "40103",
+              "1",
+              "0"
+            ],
+            "yes": 1814,
+            "no": 0,
+            "next": 0
+          },
+          {
+            "node": 1814,
+            "kind": 0,
+            "function": 206,
+            "params": [
+              "30049",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          },
+          {
+            "node": 1813,
+            "kind": 0,
+            "function": 206,
+            "params": [
+              "30049",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          },
+          {
+            "node": 1812,
+            "kind": 0,
+            "function": 206,
+            "params": [
+              "30049",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          },
+          {
+            "node": 1799,
+            "kind": 0,
+            "function": 205,
+            "params": [
+              "34002",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 1801
+          },
+          {
+            "node": 1801,
+            "kind": 0,
+            "function": 39,
+            "params": [
+              "X3",
+              "0",
+              "0"
+            ],
+            "yes": 1802,
+            "no": 0,
+            "next": 0
+          },
+          {
+            "node": 1802,
+            "kind": 0,
+            "function": 162,
+            "params": [
+              "40101",
+              "1",
+              "0"
+            ],
+            "yes": 1807,
+            "no": 1805,
+            "next": 0
+          },
+          {
+            "node": 1805,
+            "kind": 0,
+            "function": 162,
+            "params": [
+              "40102",
+              "1",
+              "0"
+            ],
+            "yes": 1808,
+            "no": 1806,
+            "next": 0
+          },
+          {
+            "node": 1806,
+            "kind": 0,
+            "function": 162,
+            "params": [
+              "40103",
+              "1",
+              "0"
+            ],
+            "yes": 1809,
+            "no": 0,
+            "next": 0
+          },
+          {
+            "node": 1809,
+            "kind": 0,
+            "function": 205,
+            "params": [
+              "30048",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          },
+          {
+            "node": 1808,
+            "kind": 0,
+            "function": 205,
+            "params": [
+              "30048",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          },
+          {
+            "node": 1807,
+            "kind": 0,
+            "function": 205,
+            "params": [
+              "30048",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          }
+        ]
+      }
+    },
+    {
+      "ID": "3004",
+      "RuneSlotID": "3",
+      "LockType": "5",
+      "TargetObjectType": "3",
+      "TargetRelationship": "4",
+      "OnLearn": "0",
+      "OnCast": "1320",
+      "OnExCast1": "51",
+      "BeforeEffect": "0",
+      "ExCastTime1": "563",
+      "CasterCheckNode": "0",
+      "graphs": {
+        "OnCast": [
+          {
+            "node": 1320,
+            "kind": 0,
+            "function": 79,
+            "params": [
+              "0",
+              "0",
+              "0"
+            ],
+            "yes": 1321,
+            "no": 0,
+            "next": 0
+          },
+          {
+            "node": 1321,
+            "kind": 0,
+            "function": 159,
+            "params": [
+              "0",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          }
+        ],
+        "OnExCast1": [
+          {
+            "node": 51,
+            "kind": 0,
+            "function": 79,
+            "params": [
+              "0",
+              "0",
+              "0"
+            ],
+            "yes": 52,
+            "no": 59,
+            "next": 0
+          },
+          {
+            "node": 59,
+            "kind": 0,
+            "function": 70,
+            "params": [
+              "0",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 60
+          },
+          {
+            "node": 60,
+            "kind": 0,
+            "function": 48,
+            "params": [
+              "0",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 61,
+            "next": 0
+          },
+          {
+            "node": 61,
+            "kind": 0,
+            "function": 222,
+            "params": [
+              "0",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 62
+          },
+          {
+            "node": 62,
+            "kind": 0,
+            "function": 91,
+            "params": [
+              "0",
+              "360",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 63
+          },
+          {
+            "node": 63,
+            "kind": 0,
+            "function": 225,
+            "params": [
+              "0",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          },
+          {
+            "node": 52,
+            "kind": 0,
+            "function": 173,
+            "params": [
+              "0",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 53,
+            "next": 0
+          },
+          {
+            "node": 53,
+            "kind": 0,
+            "function": 215,
+            "params": [
+              "0",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 54,
+            "next": 0
+          },
+          {
+            "node": 54,
+            "kind": 0,
+            "function": 99,
+            "params": [
+              "0",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 55
+          },
+          {
+            "node": 55,
+            "kind": 0,
+            "function": 48,
+            "params": [
+              "0",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 56,
+            "next": 0
+          },
+          {
+            "node": 56,
+            "kind": 0,
+            "function": 222,
+            "params": [
+              "0",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 57
+          },
+          {
+            "node": 57,
+            "kind": 0,
+            "function": 91,
+            "params": [
+              "0",
+              "360",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 58
+          },
+          {
+            "node": 58,
+            "kind": 0,
+            "function": 225,
+            "params": [
+              "0",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          }
+        ]
+      }
+    },
+    {
+      "ID": "3400",
+      "RuneSlotID": "3",
+      "LockType": "5",
+      "TargetObjectType": "3",
+      "TargetRelationship": "4",
+      "OnLearn": "0",
+      "OnCast": "1320",
+      "OnExCast1": "51",
+      "BeforeEffect": "0",
+      "ExCastTime1": "563",
+      "CasterCheckNode": "0",
+      "graphs": {
+        "OnCast": [
+          {
+            "node": 1320,
+            "kind": 0,
+            "function": 79,
+            "params": [
+              "0",
+              "0",
+              "0"
+            ],
+            "yes": 1321,
+            "no": 0,
+            "next": 0
+          },
+          {
+            "node": 1321,
+            "kind": 0,
+            "function": 159,
+            "params": [
+              "0",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          }
+        ],
+        "OnExCast1": [
+          {
+            "node": 51,
+            "kind": 0,
+            "function": 79,
+            "params": [
+              "0",
+              "0",
+              "0"
+            ],
+            "yes": 52,
+            "no": 59,
+            "next": 0
+          },
+          {
+            "node": 59,
+            "kind": 0,
+            "function": 70,
+            "params": [
+              "0",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 60
+          },
+          {
+            "node": 60,
+            "kind": 0,
+            "function": 48,
+            "params": [
+              "0",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 61,
+            "next": 0
+          },
+          {
+            "node": 61,
+            "kind": 0,
+            "function": 222,
+            "params": [
+              "0",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 62
+          },
+          {
+            "node": 62,
+            "kind": 0,
+            "function": 91,
+            "params": [
+              "0",
+              "360",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 63
+          },
+          {
+            "node": 63,
+            "kind": 0,
+            "function": 225,
+            "params": [
+              "0",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          },
+          {
+            "node": 52,
+            "kind": 0,
+            "function": 173,
+            "params": [
+              "0",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 53,
+            "next": 0
+          },
+          {
+            "node": 53,
+            "kind": 0,
+            "function": 215,
+            "params": [
+              "0",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 54,
+            "next": 0
+          },
+          {
+            "node": 54,
+            "kind": 0,
+            "function": 99,
+            "params": [
+              "0",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 55
+          },
+          {
+            "node": 55,
+            "kind": 0,
+            "function": 48,
+            "params": [
+              "0",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 56,
+            "next": 0
+          },
+          {
+            "node": 56,
+            "kind": 0,
+            "function": 222,
+            "params": [
+              "0",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 57
+          },
+          {
+            "node": 57,
+            "kind": 0,
+            "function": 91,
+            "params": [
+              "0",
+              "360",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 58
+          },
+          {
+            "node": 58,
+            "kind": 0,
+            "function": 225,
+            "params": [
+              "0",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          }
+        ]
+      }
+    },
+    {
+      "ID": "3004",
+      "RuneSlotID": "4",
+      "LockType": "5",
+      "TargetObjectType": "3",
+      "TargetRelationship": "4",
+      "OnLearn": "0",
+      "OnCast": "0",
+      "OnExCast1": "1322",
+      "BeforeEffect": "0",
+      "ExCastTime1": "563",
+      "CasterCheckNode": "0",
+      "graphs": {
+        "OnExCast1": [
+          {
+            "node": 1322,
+            "kind": 0,
+            "function": 173,
+            "params": [
+              "0",
+              "0",
+              "0"
+            ],
+            "yes": 1323,
+            "no": 1324,
+            "next": 0
+          },
+          {
+            "node": 1324,
+            "kind": 0,
+            "function": 215,
+            "params": [
+              "0",
+              "0",
+              "0"
+            ],
+            "yes": 1325,
+            "no": 1326,
+            "next": 0
+          },
+          {
+            "node": 1326,
+            "kind": 0,
+            "function": 206,
+            "params": [
+              "34005",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          },
+          {
+            "node": 1325,
+            "kind": 0,
+            "function": 205,
+            "params": [
+              "34004",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          },
+          {
+            "node": 1323,
+            "kind": 0,
+            "function": 205,
+            "params": [
+              "34004",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          }
+        ]
+      }
+    },
+    {
+      "ID": "3400",
+      "RuneSlotID": "4",
+      "LockType": "5",
+      "TargetObjectType": "3",
+      "TargetRelationship": "4",
+      "OnLearn": "0",
+      "OnCast": "0",
+      "OnExCast1": "1327",
+      "BeforeEffect": "0",
+      "ExCastTime1": "563",
+      "CasterCheckNode": "0",
+      "graphs": {
+        "OnExCast1": [
+          {
+            "node": 1327,
+            "kind": 0,
+            "function": 173,
+            "params": [
+              "0",
+              "0",
+              "0"
+            ],
+            "yes": 1328,
+            "no": 1329,
+            "next": 0
+          },
+          {
+            "node": 1329,
+            "kind": 0,
+            "function": 206,
+            "params": [
+              "34007",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          },
+          {
+            "node": 1328,
+            "kind": 0,
+            "function": 205,
+            "params": [
+              "34006",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          }
+        ]
+      }
+    },
+    {
+      "ID": "3004",
+      "RuneSlotID": "5",
+      "LockType": "5",
+      "TargetObjectType": "3",
+      "TargetRelationship": "4",
+      "OnLearn": "0",
+      "OnCast": "0",
+      "OnExCast1": "1188",
+      "BeforeEffect": "0",
+      "ExCastTime1": "563",
+      "CasterCheckNode": "0",
+      "graphs": {
+        "OnExCast1": [
+          {
+            "node": 1188,
+            "kind": 0,
+            "function": 173,
+            "params": [
+              "0",
+              "0",
+              "0"
+            ],
+            "yes": 1189,
+            "no": 1191,
+            "next": 0
+          },
+          {
+            "node": 1191,
+            "kind": 0,
+            "function": 215,
+            "params": [
+              "0",
+              "0",
+              "0"
+            ],
+            "yes": 1192,
+            "no": 1190,
+            "next": 0
+          },
+          {
+            "node": 1190,
+            "kind": 0,
+            "function": 206,
+            "params": [
+              "34001",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          },
+          {
+            "node": 1192,
+            "kind": 0,
+            "function": 205,
+            "params": [
+              "34000",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          },
+          {
+            "node": 1189,
+            "kind": 0,
+            "function": 205,
+            "params": [
+              "34000",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          }
+        ]
+      }
+    },
+    {
+      "ID": "3400",
+      "RuneSlotID": "5",
+      "LockType": "5",
+      "TargetObjectType": "3",
+      "TargetRelationship": "4",
+      "OnLearn": "0",
+      "OnCast": "0",
+      "OnExCast1": "1527",
+      "BeforeEffect": "0",
+      "ExCastTime1": "563",
+      "CasterCheckNode": "0",
+      "graphs": {
+        "OnExCast1": [
+          {
+            "node": 1527,
+            "kind": 0,
+            "function": 173,
+            "params": [
+              "0",
+              "0",
+              "0"
+            ],
+            "yes": 1528,
+            "no": 1530,
+            "next": 0
+          },
+          {
+            "node": 1530,
+            "kind": 0,
+            "function": 215,
+            "params": [
+              "0",
+              "0",
+              "0"
+            ],
+            "yes": 1531,
+            "no": 1529,
+            "next": 0
+          },
+          {
+            "node": 1529,
+            "kind": 0,
+            "function": 206,
+            "params": [
+              "34009",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          },
+          {
+            "node": 1531,
+            "kind": 0,
+            "function": 205,
+            "params": [
+              "34008",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          },
+          {
+            "node": 1528,
+            "kind": 0,
+            "function": 205,
+            "params": [
+              "34008",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          }
+        ]
+      }
+    },
+    {
+      "ID": "34000",
+      "RuneSlotID": "0",
+      "LockType": "1",
+      "TargetObjectType": "3",
+      "TargetRelationship": "4",
+      "OnLearn": "0",
+      "OnCast": "466",
+      "OnExCast1": "0",
+      "BeforeEffect": "0",
+      "ExCastTime1": "0",
+      "CasterCheckNode": "0",
+      "graphs": {
+        "OnCast": [
+          {
+            "node": 466,
+            "kind": 0,
+            "function": 159,
+            "params": [
+              "0",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          }
+        ]
+      }
+    },
+    {
+      "ID": "34001",
+      "RuneSlotID": "0",
+      "LockType": "3",
+      "TargetObjectType": "3",
+      "TargetRelationship": "4",
+      "OnLearn": "0",
+      "OnCast": "387",
+      "OnExCast1": "0",
+      "BeforeEffect": "0",
+      "ExCastTime1": "0",
+      "CasterCheckNode": "0",
+      "graphs": {
+        "OnCast": [
+          {
+            "node": 387,
+            "kind": 0,
+            "function": 70,
+            "params": [
+              "0",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 388
+          },
+          {
+            "node": 388,
+            "kind": 0,
+            "function": 170,
+            "params": [
+              "0",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          }
+        ]
+      }
+    },
+    {
+      "ID": "31040",
+      "RuneSlotID": "0",
+      "LockType": "3",
+      "TargetObjectType": "3",
+      "TargetRelationship": "4",
+      "OnLearn": "0",
+      "OnCast": "103",
+      "OnExCast1": "0",
+      "BeforeEffect": "18579",
+      "ExCastTime1": "0",
+      "CasterCheckNode": "0",
+      "graphs": {
+        "OnCast": [
+          {
+            "node": 103,
+            "kind": 0,
+            "function": 70,
+            "params": [
+              "0",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 104
+          },
+          {
+            "node": 104,
+            "kind": 0,
+            "function": 6,
+            "params": [
+              "0",
+              "0",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          }
+        ],
+        "BeforeEffect": [
+          {
+            "node": 18579,
+            "kind": 1,
+            "function": 1,
+            "params": [
+              "X1",
+              "X2",
+              "0"
+            ],
+            "yes": 0,
+            "no": 0,
+            "next": 0
+          }
+        ]
+      }
+    }
+  ]
+}

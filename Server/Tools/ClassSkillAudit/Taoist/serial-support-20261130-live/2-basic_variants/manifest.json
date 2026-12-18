@@ -1,0 +1,20 @@
+{
+  "input_hashes": {
+    "spell.txt": "83505269a2f395f4f4490062e98c37b53a240fb4e72dd3829ef02b8e8dc4da52"
+  },
+  "changes": [
+    {
+      "id": 3015,
+      "rune": 2,
+      "fields": {
+        "CastType": 1,
+        "OnCast": 1754,
+        "HardTime": 0,
+        "HardTimeAffectedByCharLevel": 0
+      }
+    }
+  ],
+  "basis": "ActualWS3015rune2type5, ownWSdescription says no casting animation and longer duration. Native incorrectlypassive0and no handlers. Reuse authored1754selfaura30150with ownX1=8000.. rather than ordinary6000; keepMP14.. and cooldowns. HardTime0is specificno-animationvariant, not a batchtype/timingfix. No newMDF, ABI, attributes or client edits. Base30150maxTaoX2and native rollback retained. Actual33activation/normalMP/expiry requireWSvalidation.",
+  "gui_verified": false,
+  "ws_verified": false
+}

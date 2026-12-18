@@ -8,11 +8,11 @@ SPAWN_NPC =
 	{ scene = 142, x = 26700, y = 56200, z = 5000, range = 0 },
 	}},
 	-- ***************** Gem Color Engraving NPC - 6192 Bicheng
-	{ closed = false, npc = { 6192 }, count = 1, time = '0', pos = {
+	{ closed = true, npc = { 6192 }, count = 1, time = '0', pos = {
 	{ scene = 147, x = 39800, y = 54700, z = 5000, range = 0 },
 	}},
 	-- ***************** Gem Socketing NPC - 6772 Mengrong
-	{ closed = false, npc = { 6772 }, count = 1, time = '0', pos = {
+	{ closed = true, npc = { 6772 }, count = 1, time = '0', pos = {
 	{ scene = 147, x = 39800, y = 54900, z = 5000, range = 0 },
 	}},
 	-- ***************** Secret Realm Merchant NPC - 6404
@@ -181,4 +181,54 @@ SPAWN_NPC =
 ]]--
 
 
+
+-- WS_BOSS_LIFECYCLE_20261207: slots; live leader skips; no lifespan.
+{ closed = false, npc = { 5273 }, count = 1, time = '2026-12-07 00:05:00 3600 36500', pos = {
+    { scene = 55, x = 13305, y = 20998, z = 8194, range = 512 },
+}},
+{ closed = false, npc = { 5657 }, count = 1, time = '2026-12-07 00:15:00 3600 36500', pos = {
+    { scene = 66, x = 11223, y = 13667, z = 2050, range = 512 },
+}},
+{ closed = false, npc = { 5283 }, count = 1, time = '2026-12-07 00:25:00 3600 36500', pos = {
+    { scene = 244, x = 42902, y = 43717, z = 9351, range = 0 },
+}},
+{ closed = false, npc = { 5751 }, count = 1, time = '2026-12-07 20:10:00 86400 36500', pos = {
+    { scene = 124, x = 28239, y = 11495, z = 9712, range = 0 },
+}},
+{ closed = false, npc = { 2708 }, count = 1, time = '2026-12-07 20:20:00 86400 36500', pos = {
+    { scene = 123, x = 11947, y = 6245, z = 11264, range = 0 },
+}},
+{ closed = false, npc = { 2520 }, count = 1, time = '2026-12-07 20:30:00 86400 36500', pos = {
+    { scene = 110, x = 5612, y = 6064, z = 5808, range = 0 },
+}},
+{ closed = false, npc = { 5148 }, count = 1, time = '2026-12-07 20:40:00 86400 36500', pos = {
+    { scene = 231, x = 19007, y = 47518, z = 8964, range = 0 },
+}},
+{ closed = false, npc = { 2753 }, count = 1, time = '2026-12-07 21:30:00 86400 36500',
+  notice_name = "元素之心", notice_map = "元素王座", pos = {
+    { scene = 119, x = 23171, y = 22899, z = 35504, range = 0 },
+}},
 };
+
+-- Dragon chapter encounters, timed by the same activity table as their notices.
+SPAWN_NPC[#SPAWN_NPC + 1] = { closed = false, npc = { 2542 }, count = 1, time = "2026-12-01 16:00:00 86400 3650",
+    notice_name = "龙裔霸主", notice_map = "龙栖峰", pos = { { scene = 115, x = 25614, y = 47971, z = 28416, range = 0 } } };
+SPAWN_NPC[#SPAWN_NPC + 1] = { closed = false, npc = { 2730 }, count = 1, time = "2026-12-01 21:00:00 86400 3650",
+    notice_name = "魔火龙", notice_map = "巨龙之巅", pos = { { scene = 126, x = 17921, y = 14934, z = 8224, range = 0 } } };
+
+SPAWN_NPC[#SPAWN_NPC + 1] = { closed = false, npc = { 2791 }, count = 1, time = "2026-12-01 18:00:00 86400 3650",
+    notice_name = "血腹蛛魔", notice_map = "暗潮秘岛", pos = { { scene = 108, x = 18451, y = 31175, z = 15552, range = 0 } } };
+SPAWN_NPC[#SPAWN_NPC + 1] = { closed = false, npc = { 5761 }, count = 1, time = "2026-12-01 12:00:00 86400 3650",
+    notice_name = "巨兽魔王", notice_map = "巨兽大厅", pos = { { scene = 133, x = 8327, y = 11495, z = 19856, range = 0 } } };
+SPAWN_NPC[#SPAWN_NPC + 1] = { closed = false, npc = { 5761 }, count = 1, time = "2026-12-01 22:00:00 86400 3650",
+    notice_name = "巨兽魔王", notice_map = "巨兽大厅", pos = { { scene = 133, x = 8327, y = 11495, z = 19856, range = 0 } } };
+SPAWN_NPC[#SPAWN_NPC + 1] = { closed = false, npc = { 5841 }, count = 1, time = "2026-12-01 19:10:00 86400 3650",
+    notice_name = "青甲大王", notice_map = "龙眠殿", pos = { { scene = 136, x = 46975, y = 40486, z = 8784, range = 0 } } };
+
+-- Green story boss picked up from the client main altar at map 230.
+SPAWN_NPC[#SPAWN_NPC + 1] = { closed = false, npc = { 5842 }, count = 1, time = "2026-12-01 20:50:00 86400 3650",
+    notice_name = "邪龙太子", notice_map = "龙眠祭祀场", pos = { { scene = 230, x = 32772, y = 33398, z = 7440, range = 0 } } };
+
+-- Green Crimson King, present-day realm. Local schedule default.
+SPAWN_NPC[#SPAWN_NPC + 1] = { closed = false, npc = { 2967 }, count = 1, time = "2026-12-01 21:10:00 86400 3650",
+    notice_name = "赤月魔尊", notice_map = "精神极境", pos = { { scene = 134, x = 31649, y = 7560, z = 5232, range = 0 } } };

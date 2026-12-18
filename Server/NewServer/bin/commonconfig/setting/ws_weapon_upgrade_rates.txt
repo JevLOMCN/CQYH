@@ -1,0 +1,9 @@
+# Sanye per-step success percent; disabled keeps original material-based probability.
+enabled=0
+step1=100
+step2=100
+step3=100
+step4=100
+step5=100
+step6=100
+step7=100

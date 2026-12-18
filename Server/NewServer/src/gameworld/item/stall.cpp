@@ -1,4 +1,4 @@
-#include "stdafx.h"
+﻿#include "stdafx.h"
 #include "item_bag.h"
 #include "stall.h"
 #include "role.h"
@@ -320,12 +320,19 @@ INT32 CStall::BuyGood(CRole* buyer, UINT8 slot, INT32 itemcount, INT64 modifyfra
     if (good.count < itemcount)
         return errStallNotEnoughItems;
 
-    INT32 total_cost = good.price * itemcount;
+    if (itemcount <= 0 || tax < 0 || tax > 10000) return errStallItemCountError;
+    const INT64 wide_cost = INT64(good.price) * itemcount;
+    if (wide_cost <= 0 || wide_cost > ONE_TIME_MAX_MONEY) return errStallMoneyExceeded;
+    const INT32 total_cost = INT32(wide_cost);
     if (buyer->GetItemBag()->GetMoney(MONEYTYPE_02) < total_cost)
         return errNotEnoughMoney;
 
-    INT32 total_tax = (total_cost * tax + 9999) / 10000;
+    const INT32 total_tax = INT32((wide_cost * tax + 9999) / 10000);
     INT32 cost_excluding_tax = total_cost - total_tax;
+    INT64 money[MONEYTYPE_COUNT], limit[MONEYTYPE_COUNT]; INT32 other[8][MONEYTYPE_COUNT];
+    m_pOwner->GetItemBag()->GetMoneyAllInfo(money,limit,other[0],other[1],other[2],other[3],other[4],other[5],other[6],other[7]);
+    if (money[MONEYTYPE_02] + cost_excluding_tax > limit[MONEYTYPE_02]) return errStallMoneyExceeded;
+
 
     nRetCode = m_pOwner->GetItemBag()->TransferItemTo(buyer->GetItemBag(), good.item, itemcount, ITEMLOG_PLAYER_STALL);
     if (nRetCode == errSuccess)

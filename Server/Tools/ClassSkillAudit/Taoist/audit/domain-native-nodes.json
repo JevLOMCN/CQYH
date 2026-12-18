@@ -1,0 +1,7 @@
+{
+  "path": "D:\\1.05\\server-runtime-ws\\bin\\commonconfig\\setting\\modifier_tree.mdf",
+  "sha256": "a0f9921c65629c1d49a6daa30c5106627d8b26791da099f5370190e30ce06bd7",
+  "count": 18609,
+  "selected": [],
+  "note": "Label/constant matches only, not proof of reachability.3022 common effect now has C++ hooks despite zero root handlers; do not diagnose it from OnEquip alone."
+}

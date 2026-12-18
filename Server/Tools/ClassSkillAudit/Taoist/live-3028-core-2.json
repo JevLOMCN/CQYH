@@ -1,0 +1,41 @@
+{
+  "success": true,
+  "skill": 3028,
+  "gui_verified": false,
+  "owned_roles_only": true,
+  "role": 1232,
+  "normal_book_learning": {
+    "book": 30103,
+    "skill": 3028,
+    "before": 1,
+    "after": 0,
+    "acknowledged_level": 0
+  },
+  "acknowledged_skill": {
+    "rune": 0,
+    "level": 0
+  },
+  "casting_skill": {
+    "rune": 0,
+    "level": 1
+  },
+  "hits": [
+    {
+      "caster": 1232,
+      "spell": 30280,
+      "target": 268511154,
+      "delta": -36
+    }
+  ],
+  "resource": {
+    "mp_before": 1003,
+    "mp_after": 1001,
+    "expected_mp_cost": 2,
+    "material_before": 600,
+    "material_after": 599
+  },
+  "projectile_notifications": [
+    "60001700d004000048760100010101b227011020007d00"
+  ],
+  "errors": []
+}

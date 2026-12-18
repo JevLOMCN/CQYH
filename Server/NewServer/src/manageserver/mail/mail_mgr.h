@@ -22,6 +22,11 @@ public:
     INT32 GetMailAttach(MS_ONLINE_ROLE_DATA* role, UINT32 dwMailID);
 
     MailInfo*   GetMailInfo(UINT32 dwMailID);
+    // Reserve in-memory delivery before an exchange transaction; publish only
+    // after the transaction has committed both order states and the mail rows.
+    MailInfo* PrepareExchangeMail(MS_ROLE_DATA* receiver, const char* subject,
+                                  const char* content, INT32 currency, INT32 amount);
+    void FinishExchangeMail(MailInfo* mail, BOOL committed);
 
     void OnMailCostCheck(INT32 nResult, UINT32 dwSenderRoleID, UINT32 dwReceiverRoleID, const char* subject, const char* content);
     void OnMailGetAttach(INT32 nResult, UINT32 dwMailID);

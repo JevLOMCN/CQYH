@@ -296,6 +296,7 @@ int sol_role_open(lua_State* L)
     type9.set_function("GetSceneTempID", [](CRole* self) -> decltype(auto) { return self->GetSceneTempID(); });
     type9.set_function("GetSceneID", [](CRole* self) -> decltype(auto) { return self->GetSceneID(); });
     type9.set_function("LearnSpell", [](CRole* self, signed int nSpellID, signed int nSpellLevel, bool bNeedSave) -> decltype(auto) { return static_cast<bool>(self->LearnSpell(nSpellID,nSpellLevel,bNeedSave)); });
+    type9.set_function("GmLearnSpell", [](CRole* self, int id, int level) { return self->LearnSpell(id, level, TRUE, TRUE); });
     type9.set_function("EquipSpell", [](CRole* self, signed int nSlotID, signed int nSpellID) -> decltype(auto) { return self->EquipSpell(nSlotID,nSpellID); });
     type9.set_function("UnlockSpellSlot", [](CRole* self, signed int nSlotID) -> decltype(auto) { return static_cast<bool>(self->UnlockSpellSlot(nSlotID)); });
     type9.set_function("GetSpellSlot", [](CRole* self, signed int nSlotID) -> decltype(auto) { return self->GetSpellSlot(nSlotID); });
@@ -322,6 +323,7 @@ int sol_role_open(lua_State* L)
     type9.set_function("GetAsimovRole", [](CRole* self) -> decltype(auto) { return self->GetAsimovRole(); });
     type9.set_function("GetFriend", [](CRole* self) -> decltype(auto) { return self->GetFriend(); });
     type9.set_function("GetShieldList", [](CRole* self) -> decltype(auto) { return self->GetShieldList(); });
+    type9.set_function("GetGamble", [](CRole* self) { return &self->GetGamble(); });
     type9.set_function("GetArena", [](CRole* self) -> decltype(auto) { return self->GetArena(); });
     type9.set_function("GetHero", [](CRole* self) -> decltype(auto) { return self->GetHero(); });
     type9.set_function("AddExp", [](CRole* self, signed int nExp, bool bByKillNpc, bool byDailyLimitExp) -> decltype(auto) { self->AddExp(nExp,bByKillNpc,byDailyLimitExp); });
@@ -406,6 +408,7 @@ int sol_role_open(lua_State* L)
     type9.set_function("GetGameTimeCard_UINT32", [](CRole* self) -> decltype(auto) { return self->GetGameTimeCard_UINT32(); });
     type9.set_function("AddGameTimeCard", [](CRole* self, unsigned int time) -> decltype(auto) { self->AddGameTimeCard(time); });
     type9.set_function("NotifyRole_GameTimeCard", [](CRole* self) -> decltype(auto) { self->NotifyRole_GameTimeCard(); });
+    type9.set_function("GetPow", [](CRole* self) -> decltype(auto) { return self->GetPow(); });
     type9.set_function("GetRuneRootCount", [](CRole* self, signed int nType, signed int cls) -> decltype(auto) { return self->GetRuneRootCount(nType,cls); });
     type9.set_function("IncRuneRootCount", [](CRole* self, signed int nType, signed int cls) -> decltype(auto) { self->IncRuneRootCount(nType,cls); });
     type9.set_function("NotifyRole_RuneRootCount", [](CRole* self, signed int nType, signed int cls) -> decltype(auto) { self->NotifyRole_RuneRootCount(nType,cls); });

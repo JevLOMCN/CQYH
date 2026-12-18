@@ -68,11 +68,13 @@ void CMessageHandler::OnLSLoginQueryReq(PACKET_BUFFER* pPacketBuffer, UINT32 dwS
 {
     BOOL bRet = FALSE;
     L2M_LOGIN_QUERY_REQ* pMsg = (L2M_LOGIN_QUERY_REQ*)pPacketBuffer;
+    INF("Login database query received, session <%08X>", pMsg->dwClientSessionID);
 
     // MS queries the database for matching account credentials
     bRet = CManageServer::GetInstance().GetSqlMgr().SyncExecSqlStmt(mysqlSelectLoginQuery, _LoginQuery, NULL, "ss", pMsg->szUserName, pMsg->szPassword);
 
     // Success = 1, failure = 0
+    INF("Login database query completed, session <%08X>, matched %d", pMsg->dwClientSessionID, bRet);
     if (bRet == TRUE)
     {
         DoLSLoginQueryAck(pMsg->dwClientSessionID, 1, pMsg->szUserName);

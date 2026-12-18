@@ -1,0 +1,14 @@
+{
+  "stage": "D:\\1.05\\compat-audit-20261213\\v69-privilege-ui",
+  "source_branch_sha256": "894C720B06B084B1E5F51ED73B92C734B784439F78150BEC95F5944BAF2DE5FE",
+  "checks": {
+    "actual_runtime": 2563,
+    "actual_branch_mock_engine": 385,
+    "upk_exports": 3,
+    "upk_properties": 30
+  },
+  "live_probe_role": 2244,
+  "normal_save_and_cleanup": true,
+  "gui_verified": false,
+  "deployed": false
+}

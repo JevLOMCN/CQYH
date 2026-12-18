@@ -1,0 +1,5036 @@
+{
+  "success": true,
+  "kind": "isolated MDF routing only",
+  "cases": 770,
+  "results": [
+    {
+      "skill": 2530,
+      "rank": 0,
+      "rune": 0,
+      "rolls": 1
+    },
+    {
+      "skill": 2530,
+      "rank": 0,
+      "rune": 1,
+      "rolls": 1
+    },
+    {
+      "skill": 2530,
+      "rank": 0,
+      "rune": 2,
+      "rolls": 1
+    },
+    {
+      "skill": 2530,
+      "rank": 0,
+      "rune": 3,
+      "rolls": 1
+    },
+    {
+      "skill": 2530,
+      "rank": 0,
+      "rune": 4,
+      "rolls": 1
+    },
+    {
+      "skill": 2530,
+      "rank": 0,
+      "rune": 5,
+      "rolls": 1
+    },
+    {
+      "skill": 2530,
+      "rank": 0,
+      "rune": 6,
+      "rolls": 1
+    },
+    {
+      "skill": 2530,
+      "rank": 1,
+      "rune": 0,
+      "rolls": 1
+    },
+    {
+      "skill": 2530,
+      "rank": 1,
+      "rune": 1,
+      "rolls": 1
+    },
+    {
+      "skill": 2530,
+      "rank": 1,
+      "rune": 2,
+      "rolls": 1
+    },
+    {
+      "skill": 2530,
+      "rank": 1,
+      "rune": 3,
+      "rolls": 1
+    },
+    {
+      "skill": 2530,
+      "rank": 1,
+      "rune": 4,
+      "rolls": 1
+    },
+    {
+      "skill": 2530,
+      "rank": 1,
+      "rune": 5,
+      "rolls": 1
+    },
+    {
+      "skill": 2530,
+      "rank": 1,
+      "rune": 6,
+      "rolls": 1
+    },
+    {
+      "skill": 2530,
+      "rank": 2,
+      "rune": 0,
+      "rolls": 1
+    },
+    {
+      "skill": 2530,
+      "rank": 2,
+      "rune": 1,
+      "rolls": 1
+    },
+    {
+      "skill": 2530,
+      "rank": 2,
+      "rune": 2,
+      "rolls": 1
+    },
+    {
+      "skill": 2530,
+      "rank": 2,
+      "rune": 3,
+      "rolls": 1
+    },
+    {
+      "skill": 2530,
+      "rank": 2,
+      "rune": 4,
+      "rolls": 1
+    },
+    {
+      "skill": 2530,
+      "rank": 2,
+      "rune": 5,
+      "rolls": 1
+    },
+    {
+      "skill": 2530,
+      "rank": 2,
+      "rune": 6,
+      "rolls": 1
+    },
+    {
+      "skill": 2530,
+      "rank": 3,
+      "rune": 0,
+      "rolls": 1
+    },
+    {
+      "skill": 2530,
+      "rank": 3,
+      "rune": 1,
+      "rolls": 1
+    },
+    {
+      "skill": 2530,
+      "rank": 3,
+      "rune": 2,
+      "rolls": 1
+    },
+    {
+      "skill": 2530,
+      "rank": 3,
+      "rune": 3,
+      "rolls": 1
+    },
+    {
+      "skill": 2530,
+      "rank": 3,
+      "rune": 4,
+      "rolls": 1
+    },
+    {
+      "skill": 2530,
+      "rank": 3,
+      "rune": 5,
+      "rolls": 1
+    },
+    {
+      "skill": 2530,
+      "rank": 3,
+      "rune": 6,
+      "rolls": 1
+    },
+    {
+      "skill": 2531,
+      "rank": 0,
+      "rune": 0,
+      "rolls": 1
+    },
+    {
+      "skill": 2531,
+      "rank": 0,
+      "rune": 1,
+      "rolls": 1
+    },
+    {
+      "skill": 2531,
+      "rank": 0,
+      "rune": 2,
+      "rolls": 1
+    },
+    {
+      "skill": 2531,
+      "rank": 0,
+      "rune": 3,
+      "rolls": 1
+    },
+    {
+      "skill": 2531,
+      "rank": 0,
+      "rune": 4,
+      "rolls": 1
+    },
+    {
+      "skill": 2531,
+      "rank": 0,
+      "rune": 5,
+      "rolls": 1
+    },
+    {
+      "skill": 2531,
+      "rank": 0,
+      "rune": 6,
+      "rolls": 1
+    },
+    {
+      "skill": 2531,
+      "rank": 1,
+      "rune": 0,
+      "rolls": 1
+    },
+    {
+      "skill": 2531,
+      "rank": 1,
+      "rune": 1,
+      "rolls": 1
+    },
+    {
+      "skill": 2531,
+      "rank": 1,
+      "rune": 2,
+      "rolls": 1
+    },
+    {
+      "skill": 2531,
+      "rank": 1,
+      "rune": 3,
+      "rolls": 1
+    },
+    {
+      "skill": 2531,
+      "rank": 1,
+      "rune": 4,
+      "rolls": 1
+    },
+    {
+      "skill": 2531,
+      "rank": 1,
+      "rune": 5,
+      "rolls": 1
+    },
+    {
+      "skill": 2531,
+      "rank": 1,
+      "rune": 6,
+      "rolls": 1
+    },
+    {
+      "skill": 2531,
+      "rank": 2,
+      "rune": 0,
+      "rolls": 1
+    },
+    {
+      "skill": 2531,
+      "rank": 2,
+      "rune": 1,
+      "rolls": 1
+    },
+    {
+      "skill": 2531,
+      "rank": 2,
+      "rune": 2,
+      "rolls": 1
+    },
+    {
+      "skill": 2531,
+      "rank": 2,
+      "rune": 3,
+      "rolls": 1
+    },
+    {
+      "skill": 2531,
+      "rank": 2,
+      "rune": 4,
+      "rolls": 1
+    },
+    {
+      "skill": 2531,
+      "rank": 2,
+      "rune": 5,
+      "rolls": 1
+    },
+    {
+      "skill": 2531,
+      "rank": 2,
+      "rune": 6,
+      "rolls": 1
+    },
+    {
+      "skill": 2531,
+      "rank": 3,
+      "rune": 0,
+      "rolls": 1
+    },
+    {
+      "skill": 2531,
+      "rank": 3,
+      "rune": 1,
+      "rolls": 1
+    },
+    {
+      "skill": 2531,
+      "rank": 3,
+      "rune": 2,
+      "rolls": 1
+    },
+    {
+      "skill": 2531,
+      "rank": 3,
+      "rune": 3,
+      "rolls": 1
+    },
+    {
+      "skill": 2531,
+      "rank": 3,
+      "rune": 4,
+      "rolls": 1
+    },
+    {
+      "skill": 2531,
+      "rank": 3,
+      "rune": 5,
+      "rolls": 1
+    },
+    {
+      "skill": 2531,
+      "rank": 3,
+      "rune": 6,
+      "rolls": 1
+    },
+    {
+      "skill": 2532,
+      "rank": 0,
+      "rune": 0,
+      "rolls": 1
+    },
+    {
+      "skill": 2532,
+      "rank": 0,
+      "rune": 1,
+      "rolls": 1
+    },
+    {
+      "skill": 2532,
+      "rank": 0,
+      "rune": 2,
+      "rolls": 1
+    },
+    {
+      "skill": 2532,
+      "rank": 0,
+      "rune": 3,
+      "rolls": 1
+    },
+    {
+      "skill": 2532,
+      "rank": 0,
+      "rune": 4,
+      "rolls": 1
+    },
+    {
+      "skill": 2532,
+      "rank": 0,
+      "rune": 5,
+      "rolls": 1
+    },
+    {
+      "skill": 2532,
+      "rank": 0,
+      "rune": 6,
+      "rolls": 1
+    },
+    {
+      "skill": 2532,
+      "rank": 1,
+      "rune": 0,
+      "rolls": 1
+    },
+    {
+      "skill": 2532,
+      "rank": 1,
+      "rune": 1,
+      "rolls": 1
+    },
+    {
+      "skill": 2532,
+      "rank": 1,
+      "rune": 2,
+      "rolls": 1
+    },
+    {
+      "skill": 2532,
+      "rank": 1,
+      "rune": 3,
+      "rolls": 1
+    },
+    {
+      "skill": 2532,
+      "rank": 1,
+      "rune": 4,
+      "rolls": 1
+    },
+    {
+      "skill": 2532,
+      "rank": 1,
+      "rune": 5,
+      "rolls": 1
+    },
+    {
+      "skill": 2532,
+      "rank": 1,
+      "rune": 6,
+      "rolls": 1
+    },
+    {
+      "skill": 2532,
+      "rank": 2,
+      "rune": 0,
+      "rolls": 1
+    },
+    {
+      "skill": 2532,
+      "rank": 2,
+      "rune": 1,
+      "rolls": 1
+    },
+    {
+      "skill": 2532,
+      "rank": 2,
+      "rune": 2,
+      "rolls": 1
+    },
+    {
+      "skill": 2532,
+      "rank": 2,
+      "rune": 3,
+      "rolls": 1
+    },
+    {
+      "skill": 2532,
+      "rank": 2,
+      "rune": 4,
+      "rolls": 1
+    },
+    {
+      "skill": 2532,
+      "rank": 2,
+      "rune": 5,
+      "rolls": 1
+    },
+    {
+      "skill": 2532,
+      "rank": 2,
+      "rune": 6,
+      "rolls": 1
+    },
+    {
+      "skill": 2532,
+      "rank": 3,
+      "rune": 0,
+      "rolls": 1
+    },
+    {
+      "skill": 2532,
+      "rank": 3,
+      "rune": 1,
+      "rolls": 1
+    },
+    {
+      "skill": 2532,
+      "rank": 3,
+      "rune": 2,
+      "rolls": 1
+    },
+    {
+      "skill": 2532,
+      "rank": 3,
+      "rune": 3,
+      "rolls": 1
+    },
+    {
+      "skill": 2532,
+      "rank": 3,
+      "rune": 4,
+      "rolls": 1
+    },
+    {
+      "skill": 2532,
+      "rank": 3,
+      "rune": 5,
+      "rolls": 1
+    },
+    {
+      "skill": 2532,
+      "rank": 3,
+      "rune": 6,
+      "rolls": 1
+    },
+    {
+      "skill": 2533,
+      "rank": 0,
+      "rune": 0,
+      "rolls": 1
+    },
+    {
+      "skill": 2533,
+      "rank": 0,
+      "rune": 1,
+      "rolls": 1
+    },
+    {
+      "skill": 2533,
+      "rank": 0,
+      "rune": 2,
+      "rolls": 1
+    },
+    {
+      "skill": 2533,
+      "rank": 0,
+      "rune": 3,
+      "rolls": 1
+    },
+    {
+      "skill": 2533,
+      "rank": 0,
+      "rune": 4,
+      "rolls": 1
+    },
+    {
+      "skill": 2533,
+      "rank": 0,
+      "rune": 5,
+      "rolls": 1
+    },
+    {
+      "skill": 2533,
+      "rank": 0,
+      "rune": 6,
+      "rolls": 1
+    },
+    {
+      "skill": 2533,
+      "rank": 1,
+      "rune": 0,
+      "rolls": 1
+    },
+    {
+      "skill": 2533,
+      "rank": 1,
+      "rune": 1,
+      "rolls": 1
+    },
+    {
+      "skill": 2533,
+      "rank": 1,
+      "rune": 2,
+      "rolls": 1
+    },
+    {
+      "skill": 2533,
+      "rank": 1,
+      "rune": 3,
+      "rolls": 1
+    },
+    {
+      "skill": 2533,
+      "rank": 1,
+      "rune": 4,
+      "rolls": 1
+    },
+    {
+      "skill": 2533,
+      "rank": 1,
+      "rune": 5,
+      "rolls": 1
+    },
+    {
+      "skill": 2533,
+      "rank": 1,
+      "rune": 6,
+      "rolls": 1
+    },
+    {
+      "skill": 2533,
+      "rank": 2,
+      "rune": 0,
+      "rolls": 1
+    },
+    {
+      "skill": 2533,
+      "rank": 2,
+      "rune": 1,
+      "rolls": 1
+    },
+    {
+      "skill": 2533,
+      "rank": 2,
+      "rune": 2,
+      "rolls": 1
+    },
+    {
+      "skill": 2533,
+      "rank": 2,
+      "rune": 3,
+      "rolls": 1
+    },
+    {
+      "skill": 2533,
+      "rank": 2,
+      "rune": 4,
+      "rolls": 1
+    },
+    {
+      "skill": 2533,
+      "rank": 2,
+      "rune": 5,
+      "rolls": 1
+    },
+    {
+      "skill": 2533,
+      "rank": 2,
+      "rune": 6,
+      "rolls": 1
+    },
+    {
+      "skill": 2533,
+      "rank": 3,
+      "rune": 0,
+      "rolls": 1
+    },
+    {
+      "skill": 2533,
+      "rank": 3,
+      "rune": 1,
+      "rolls": 1
+    },
+    {
+      "skill": 2533,
+      "rank": 3,
+      "rune": 2,
+      "rolls": 1
+    },
+    {
+      "skill": 2533,
+      "rank": 3,
+      "rune": 3,
+      "rolls": 1
+    },
+    {
+      "skill": 2533,
+      "rank": 3,
+      "rune": 4,
+      "rolls": 1
+    },
+    {
+      "skill": 2533,
+      "rank": 3,
+      "rune": 5,
+      "rolls": 1
+    },
+    {
+      "skill": 2533,
+      "rank": 3,
+      "rune": 6,
+      "rolls": 1
+    },
+    {
+      "skill": 2534,
+      "rank": 0,
+      "rune": 0,
+      "rolls": 1
+    },
+    {
+      "skill": 2534,
+      "rank": 0,
+      "rune": 1,
+      "rolls": 1
+    },
+    {
+      "skill": 2534,
+      "rank": 0,
+      "rune": 2,
+      "rolls": 1
+    },
+    {
+      "skill": 2534,
+      "rank": 0,
+      "rune": 3,
+      "rolls": 1
+    },
+    {
+      "skill": 2534,
+      "rank": 0,
+      "rune": 4,
+      "rolls": 1
+    },
+    {
+      "skill": 2534,
+      "rank": 0,
+      "rune": 5,
+      "rolls": 1
+    },
+    {
+      "skill": 2534,
+      "rank": 0,
+      "rune": 6,
+      "rolls": 1
+    },
+    {
+      "skill": 2534,
+      "rank": 1,
+      "rune": 0,
+      "rolls": 1
+    },
+    {
+      "skill": 2534,
+      "rank": 1,
+      "rune": 1,
+      "rolls": 1
+    },
+    {
+      "skill": 2534,
+      "rank": 1,
+      "rune": 2,
+      "rolls": 1
+    },
+    {
+      "skill": 2534,
+      "rank": 1,
+      "rune": 3,
+      "rolls": 1
+    },
+    {
+      "skill": 2534,
+      "rank": 1,
+      "rune": 4,
+      "rolls": 1
+    },
+    {
+      "skill": 2534,
+      "rank": 1,
+      "rune": 5,
+      "rolls": 1
+    },
+    {
+      "skill": 2534,
+      "rank": 1,
+      "rune": 6,
+      "rolls": 1
+    },
+    {
+      "skill": 2534,
+      "rank": 2,
+      "rune": 0,
+      "rolls": 1
+    },
+    {
+      "skill": 2534,
+      "rank": 2,
+      "rune": 1,
+      "rolls": 1
+    },
+    {
+      "skill": 2534,
+      "rank": 2,
+      "rune": 2,
+      "rolls": 1
+    },
+    {
+      "skill": 2534,
+      "rank": 2,
+      "rune": 3,
+      "rolls": 1
+    },
+    {
+      "skill": 2534,
+      "rank": 2,
+      "rune": 4,
+      "rolls": 1
+    },
+    {
+      "skill": 2534,
+      "rank": 2,
+      "rune": 5,
+      "rolls": 1
+    },
+    {
+      "skill": 2534,
+      "rank": 2,
+      "rune": 6,
+      "rolls": 1
+    },
+    {
+      "skill": 2534,
+      "rank": 3,
+      "rune": 0,
+      "rolls": 1
+    },
+    {
+      "skill": 2534,
+      "rank": 3,
+      "rune": 1,
+      "rolls": 1
+    },
+    {
+      "skill": 2534,
+      "rank": 3,
+      "rune": 2,
+      "rolls": 1
+    },
+    {
+      "skill": 2534,
+      "rank": 3,
+      "rune": 3,
+      "rolls": 1
+    },
+    {
+      "skill": 2534,
+      "rank": 3,
+      "rune": 4,
+      "rolls": 1
+    },
+    {
+      "skill": 2534,
+      "rank": 3,
+      "rune": 5,
+      "rolls": 1
+    },
+    {
+      "skill": 2534,
+      "rank": 3,
+      "rune": 6,
+      "rolls": 1
+    },
+    {
+      "skill": 2535,
+      "rank": 0,
+      "rune": 0,
+      "rolls": 1
+    },
+    {
+      "skill": 2535,
+      "rank": 0,
+      "rune": 1,
+      "rolls": 1
+    },
+    {
+      "skill": 2535,
+      "rank": 0,
+      "rune": 2,
+      "rolls": 1
+    },
+    {
+      "skill": 2535,
+      "rank": 0,
+      "rune": 3,
+      "rolls": 1
+    },
+    {
+      "skill": 2535,
+      "rank": 0,
+      "rune": 4,
+      "rolls": 1
+    },
+    {
+      "skill": 2535,
+      "rank": 0,
+      "rune": 5,
+      "rolls": 1
+    },
+    {
+      "skill": 2535,
+      "rank": 0,
+      "rune": 6,
+      "rolls": 1
+    },
+    {
+      "skill": 2535,
+      "rank": 1,
+      "rune": 0,
+      "rolls": 1
+    },
+    {
+      "skill": 2535,
+      "rank": 1,
+      "rune": 1,
+      "rolls": 1
+    },
+    {
+      "skill": 2535,
+      "rank": 1,
+      "rune": 2,
+      "rolls": 1
+    },
+    {
+      "skill": 2535,
+      "rank": 1,
+      "rune": 3,
+      "rolls": 1
+    },
+    {
+      "skill": 2535,
+      "rank": 1,
+      "rune": 4,
+      "rolls": 1
+    },
+    {
+      "skill": 2535,
+      "rank": 1,
+      "rune": 5,
+      "rolls": 1
+    },
+    {
+      "skill": 2535,
+      "rank": 1,
+      "rune": 6,
+      "rolls": 1
+    },
+    {
+      "skill": 2535,
+      "rank": 2,
+      "rune": 0,
+      "rolls": 1
+    },
+    {
+      "skill": 2535,
+      "rank": 2,
+      "rune": 1,
+      "rolls": 1
+    },
+    {
+      "skill": 2535,
+      "rank": 2,
+      "rune": 2,
+      "rolls": 1
+    },
+    {
+      "skill": 2535,
+      "rank": 2,
+      "rune": 3,
+      "rolls": 1
+    },
+    {
+      "skill": 2535,
+      "rank": 2,
+      "rune": 4,
+      "rolls": 1
+    },
+    {
+      "skill": 2535,
+      "rank": 2,
+      "rune": 5,
+      "rolls": 1
+    },
+    {
+      "skill": 2535,
+      "rank": 2,
+      "rune": 6,
+      "rolls": 1
+    },
+    {
+      "skill": 2535,
+      "rank": 3,
+      "rune": 0,
+      "rolls": 1
+    },
+    {
+      "skill": 2535,
+      "rank": 3,
+      "rune": 1,
+      "rolls": 1
+    },
+    {
+      "skill": 2535,
+      "rank": 3,
+      "rune": 2,
+      "rolls": 1
+    },
+    {
+      "skill": 2535,
+      "rank": 3,
+      "rune": 3,
+      "rolls": 1
+    },
+    {
+      "skill": 2535,
+      "rank": 3,
+      "rune": 4,
+      "rolls": 1
+    },
+    {
+      "skill": 2535,
+      "rank": 3,
+      "rune": 5,
+      "rolls": 1
+    },
+    {
+      "skill": 2535,
+      "rank": 3,
+      "rune": 6,
+      "rolls": 1
+    },
+    {
+      "skill": 2536,
+      "rank": 0,
+      "rune": 0,
+      "rolls": 1
+    },
+    {
+      "skill": 2536,
+      "rank": 0,
+      "rune": 1,
+      "rolls": 1
+    },
+    {
+      "skill": 2536,
+      "rank": 0,
+      "rune": 2,
+      "rolls": 1
+    },
+    {
+      "skill": 2536,
+      "rank": 0,
+      "rune": 3,
+      "rolls": 1
+    },
+    {
+      "skill": 2536,
+      "rank": 0,
+      "rune": 4,
+      "rolls": 1
+    },
+    {
+      "skill": 2536,
+      "rank": 0,
+      "rune": 5,
+      "rolls": 1
+    },
+    {
+      "skill": 2536,
+      "rank": 0,
+      "rune": 6,
+      "rolls": 1
+    },
+    {
+      "skill": 2536,
+      "rank": 1,
+      "rune": 0,
+      "rolls": 1
+    },
+    {
+      "skill": 2536,
+      "rank": 1,
+      "rune": 1,
+      "rolls": 1
+    },
+    {
+      "skill": 2536,
+      "rank": 1,
+      "rune": 2,
+      "rolls": 1
+    },
+    {
+      "skill": 2536,
+      "rank": 1,
+      "rune": 3,
+      "rolls": 1
+    },
+    {
+      "skill": 2536,
+      "rank": 1,
+      "rune": 4,
+      "rolls": 1
+    },
+    {
+      "skill": 2536,
+      "rank": 1,
+      "rune": 5,
+      "rolls": 1
+    },
+    {
+      "skill": 2536,
+      "rank": 1,
+      "rune": 6,
+      "rolls": 1
+    },
+    {
+      "skill": 2536,
+      "rank": 2,
+      "rune": 0,
+      "rolls": 1
+    },
+    {
+      "skill": 2536,
+      "rank": 2,
+      "rune": 1,
+      "rolls": 1
+    },
+    {
+      "skill": 2536,
+      "rank": 2,
+      "rune": 2,
+      "rolls": 1
+    },
+    {
+      "skill": 2536,
+      "rank": 2,
+      "rune": 3,
+      "rolls": 1
+    },
+    {
+      "skill": 2536,
+      "rank": 2,
+      "rune": 4,
+      "rolls": 1
+    },
+    {
+      "skill": 2536,
+      "rank": 2,
+      "rune": 5,
+      "rolls": 1
+    },
+    {
+      "skill": 2536,
+      "rank": 2,
+      "rune": 6,
+      "rolls": 1
+    },
+    {
+      "skill": 2536,
+      "rank": 3,
+      "rune": 0,
+      "rolls": 1
+    },
+    {
+      "skill": 2536,
+      "rank": 3,
+      "rune": 1,
+      "rolls": 1
+    },
+    {
+      "skill": 2536,
+      "rank": 3,
+      "rune": 2,
+      "rolls": 1
+    },
+    {
+      "skill": 2536,
+      "rank": 3,
+      "rune": 3,
+      "rolls": 1
+    },
+    {
+      "skill": 2536,
+      "rank": 3,
+      "rune": 4,
+      "rolls": 1
+    },
+    {
+      "skill": 2536,
+      "rank": 3,
+      "rune": 5,
+      "rolls": 1
+    },
+    {
+      "skill": 2536,
+      "rank": 3,
+      "rune": 6,
+      "rolls": 1
+    },
+    {
+      "skill": 2537,
+      "rank": 0,
+      "rune": 0,
+      "rolls": 1
+    },
+    {
+      "skill": 2537,
+      "rank": 0,
+      "rune": 1,
+      "rolls": 1
+    },
+    {
+      "skill": 2537,
+      "rank": 0,
+      "rune": 2,
+      "rolls": 1
+    },
+    {
+      "skill": 2537,
+      "rank": 0,
+      "rune": 3,
+      "rolls": 1
+    },
+    {
+      "skill": 2537,
+      "rank": 0,
+      "rune": 4,
+      "rolls": 1
+    },
+    {
+      "skill": 2537,
+      "rank": 0,
+      "rune": 5,
+      "rolls": 1
+    },
+    {
+      "skill": 2537,
+      "rank": 0,
+      "rune": 6,
+      "rolls": 1
+    },
+    {
+      "skill": 2537,
+      "rank": 1,
+      "rune": 0,
+      "rolls": 1
+    },
+    {
+      "skill": 2537,
+      "rank": 1,
+      "rune": 1,
+      "rolls": 1
+    },
+    {
+      "skill": 2537,
+      "rank": 1,
+      "rune": 2,
+      "rolls": 1
+    },
+    {
+      "skill": 2537,
+      "rank": 1,
+      "rune": 3,
+      "rolls": 1
+    },
+    {
+      "skill": 2537,
+      "rank": 1,
+      "rune": 4,
+      "rolls": 1
+    },
+    {
+      "skill": 2537,
+      "rank": 1,
+      "rune": 5,
+      "rolls": 1
+    },
+    {
+      "skill": 2537,
+      "rank": 1,
+      "rune": 6,
+      "rolls": 1
+    },
+    {
+      "skill": 2537,
+      "rank": 2,
+      "rune": 0,
+      "rolls": 1
+    },
+    {
+      "skill": 2537,
+      "rank": 2,
+      "rune": 1,
+      "rolls": 1
+    },
+    {
+      "skill": 2537,
+      "rank": 2,
+      "rune": 2,
+      "rolls": 1
+    },
+    {
+      "skill": 2537,
+      "rank": 2,
+      "rune": 3,
+      "rolls": 1
+    },
+    {
+      "skill": 2537,
+      "rank": 2,
+      "rune": 4,
+      "rolls": 1
+    },
+    {
+      "skill": 2537,
+      "rank": 2,
+      "rune": 5,
+      "rolls": 1
+    },
+    {
+      "skill": 2537,
+      "rank": 2,
+      "rune": 6,
+      "rolls": 1
+    },
+    {
+      "skill": 2537,
+      "rank": 3,
+      "rune": 0,
+      "rolls": 1
+    },
+    {
+      "skill": 2537,
+      "rank": 3,
+      "rune": 1,
+      "rolls": 1
+    },
+    {
+      "skill": 2537,
+      "rank": 3,
+      "rune": 2,
+      "rolls": 1
+    },
+    {
+      "skill": 2537,
+      "rank": 3,
+      "rune": 3,
+      "rolls": 1
+    },
+    {
+      "skill": 2537,
+      "rank": 3,
+      "rune": 4,
+      "rolls": 1
+    },
+    {
+      "skill": 2537,
+      "rank": 3,
+      "rune": 5,
+      "rolls": 1
+    },
+    {
+      "skill": 2537,
+      "rank": 3,
+      "rune": 6,
+      "rolls": 1
+    },
+    {
+      "skill": 2538,
+      "rank": 0,
+      "rune": 0,
+      "rolls": 1
+    },
+    {
+      "skill": 2538,
+      "rank": 0,
+      "rune": 1,
+      "rolls": 1
+    },
+    {
+      "skill": 2538,
+      "rank": 0,
+      "rune": 2,
+      "rolls": 1
+    },
+    {
+      "skill": 2538,
+      "rank": 0,
+      "rune": 3,
+      "rolls": 1
+    },
+    {
+      "skill": 2538,
+      "rank": 0,
+      "rune": 4,
+      "rolls": 1
+    },
+    {
+      "skill": 2538,
+      "rank": 0,
+      "rune": 5,
+      "rolls": 1
+    },
+    {
+      "skill": 2538,
+      "rank": 0,
+      "rune": 6,
+      "rolls": 1
+    },
+    {
+      "skill": 2538,
+      "rank": 1,
+      "rune": 0,
+      "rolls": 1
+    },
+    {
+      "skill": 2538,
+      "rank": 1,
+      "rune": 1,
+      "rolls": 1
+    },
+    {
+      "skill": 2538,
+      "rank": 1,
+      "rune": 2,
+      "rolls": 1
+    },
+    {
+      "skill": 2538,
+      "rank": 1,
+      "rune": 3,
+      "rolls": 1
+    },
+    {
+      "skill": 2538,
+      "rank": 1,
+      "rune": 4,
+      "rolls": 1
+    },
+    {
+      "skill": 2538,
+      "rank": 1,
+      "rune": 5,
+      "rolls": 1
+    },
+    {
+      "skill": 2538,
+      "rank": 1,
+      "rune": 6,
+      "rolls": 1
+    },
+    {
+      "skill": 2538,
+      "rank": 2,
+      "rune": 0,
+      "rolls": 1
+    },
+    {
+      "skill": 2538,
+      "rank": 2,
+      "rune": 1,
+      "rolls": 1
+    },
+    {
+      "skill": 2538,
+      "rank": 2,
+      "rune": 2,
+      "rolls": 1
+    },
+    {
+      "skill": 2538,
+      "rank": 2,
+      "rune": 3,
+      "rolls": 1
+    },
+    {
+      "skill": 2538,
+      "rank": 2,
+      "rune": 4,
+      "rolls": 1
+    },
+    {
+      "skill": 2538,
+      "rank": 2,
+      "rune": 5,
+      "rolls": 1
+    },
+    {
+      "skill": 2538,
+      "rank": 2,
+      "rune": 6,
+      "rolls": 1
+    },
+    {
+      "skill": 2538,
+      "rank": 3,
+      "rune": 0,
+      "rolls": 1
+    },
+    {
+      "skill": 2538,
+      "rank": 3,
+      "rune": 1,
+      "rolls": 1
+    },
+    {
+      "skill": 2538,
+      "rank": 3,
+      "rune": 2,
+      "rolls": 1
+    },
+    {
+      "skill": 2538,
+      "rank": 3,
+      "rune": 3,
+      "rolls": 1
+    },
+    {
+      "skill": 2538,
+      "rank": 3,
+      "rune": 4,
+      "rolls": 1
+    },
+    {
+      "skill": 2538,
+      "rank": 3,
+      "rune": 5,
+      "rolls": 1
+    },
+    {
+      "skill": 2538,
+      "rank": 3,
+      "rune": 6,
+      "rolls": 1
+    },
+    {
+      "skill": 2539,
+      "rank": 0,
+      "rune": 0,
+      "rolls": 1
+    },
+    {
+      "skill": 2539,
+      "rank": 0,
+      "rune": 1,
+      "rolls": 1
+    },
+    {
+      "skill": 2539,
+      "rank": 0,
+      "rune": 2,
+      "rolls": 1
+    },
+    {
+      "skill": 2539,
+      "rank": 0,
+      "rune": 3,
+      "rolls": 1
+    },
+    {
+      "skill": 2539,
+      "rank": 0,
+      "rune": 4,
+      "rolls": 1
+    },
+    {
+      "skill": 2539,
+      "rank": 0,
+      "rune": 5,
+      "rolls": 1
+    },
+    {
+      "skill": 2539,
+      "rank": 0,
+      "rune": 6,
+      "rolls": 1
+    },
+    {
+      "skill": 2539,
+      "rank": 1,
+      "rune": 0,
+      "rolls": 1
+    },
+    {
+      "skill": 2539,
+      "rank": 1,
+      "rune": 1,
+      "rolls": 1
+    },
+    {
+      "skill": 2539,
+      "rank": 1,
+      "rune": 2,
+      "rolls": 1
+    },
+    {
+      "skill": 2539,
+      "rank": 1,
+      "rune": 3,
+      "rolls": 1
+    },
+    {
+      "skill": 2539,
+      "rank": 1,
+      "rune": 4,
+      "rolls": 1
+    },
+    {
+      "skill": 2539,
+      "rank": 1,
+      "rune": 5,
+      "rolls": 1
+    },
+    {
+      "skill": 2539,
+      "rank": 1,
+      "rune": 6,
+      "rolls": 1
+    },
+    {
+      "skill": 2539,
+      "rank": 2,
+      "rune": 0,
+      "rolls": 1
+    },
+    {
+      "skill": 2539,
+      "rank": 2,
+      "rune": 1,
+      "rolls": 1
+    },
+    {
+      "skill": 2539,
+      "rank": 2,
+      "rune": 2,
+      "rolls": 1
+    },
+    {
+      "skill": 2539,
+      "rank": 2,
+      "rune": 3,
+      "rolls": 1
+    },
+    {
+      "skill": 2539,
+      "rank": 2,
+      "rune": 4,
+      "rolls": 1
+    },
+    {
+      "skill": 2539,
+      "rank": 2,
+      "rune": 5,
+      "rolls": 1
+    },
+    {
+      "skill": 2539,
+      "rank": 2,
+      "rune": 6,
+      "rolls": 1
+    },
+    {
+      "skill": 2539,
+      "rank": 3,
+      "rune": 0,
+      "rolls": 1
+    },
+    {
+      "skill": 2539,
+      "rank": 3,
+      "rune": 1,
+      "rolls": 1
+    },
+    {
+      "skill": 2539,
+      "rank": 3,
+      "rune": 2,
+      "rolls": 1
+    },
+    {
+      "skill": 2539,
+      "rank": 3,
+      "rune": 3,
+      "rolls": 1
+    },
+    {
+      "skill": 2539,
+      "rank": 3,
+      "rune": 4,
+      "rolls": 1
+    },
+    {
+      "skill": 2539,
+      "rank": 3,
+      "rune": 5,
+      "rolls": 1
+    },
+    {
+      "skill": 2539,
+      "rank": 3,
+      "rune": 6,
+      "rolls": 1
+    },
+    {
+      "skill": 2540,
+      "rank": 0,
+      "rune": 0,
+      "rolls": 1
+    },
+    {
+      "skill": 2540,
+      "rank": 0,
+      "rune": 1,
+      "rolls": 1
+    },
+    {
+      "skill": 2540,
+      "rank": 0,
+      "rune": 2,
+      "rolls": 1
+    },
+    {
+      "skill": 2540,
+      "rank": 0,
+      "rune": 3,
+      "rolls": 1
+    },
+    {
+      "skill": 2540,
+      "rank": 0,
+      "rune": 4,
+      "rolls": 1
+    },
+    {
+      "skill": 2540,
+      "rank": 0,
+      "rune": 5,
+      "rolls": 1
+    },
+    {
+      "skill": 2540,
+      "rank": 0,
+      "rune": 6,
+      "rolls": 1
+    },
+    {
+      "skill": 2540,
+      "rank": 1,
+      "rune": 0,
+      "rolls": 1
+    },
+    {
+      "skill": 2540,
+      "rank": 1,
+      "rune": 1,
+      "rolls": 1
+    },
+    {
+      "skill": 2540,
+      "rank": 1,
+      "rune": 2,
+      "rolls": 1
+    },
+    {
+      "skill": 2540,
+      "rank": 1,
+      "rune": 3,
+      "rolls": 1
+    },
+    {
+      "skill": 2540,
+      "rank": 1,
+      "rune": 4,
+      "rolls": 1
+    },
+    {
+      "skill": 2540,
+      "rank": 1,
+      "rune": 5,
+      "rolls": 1
+    },
+    {
+      "skill": 2540,
+      "rank": 1,
+      "rune": 6,
+      "rolls": 1
+    },
+    {
+      "skill": 2540,
+      "rank": 2,
+      "rune": 0,
+      "rolls": 1
+    },
+    {
+      "skill": 2540,
+      "rank": 2,
+      "rune": 1,
+      "rolls": 1
+    },
+    {
+      "skill": 2540,
+      "rank": 2,
+      "rune": 2,
+      "rolls": 1
+    },
+    {
+      "skill": 2540,
+      "rank": 2,
+      "rune": 3,
+      "rolls": 1
+    },
+    {
+      "skill": 2540,
+      "rank": 2,
+      "rune": 4,
+      "rolls": 1
+    },
+    {
+      "skill": 2540,
+      "rank": 2,
+      "rune": 5,
+      "rolls": 1
+    },
+    {
+      "skill": 2540,
+      "rank": 2,
+      "rune": 6,
+      "rolls": 1
+    },
+    {
+      "skill": 2540,
+      "rank": 3,
+      "rune": 0,
+      "rolls": 1
+    },
+    {
+      "skill": 2540,
+      "rank": 3,
+      "rune": 1,
+      "rolls": 1
+    },
+    {
+      "skill": 2540,
+      "rank": 3,
+      "rune": 2,
+      "rolls": 1
+    },
+    {
+      "skill": 2540,
+      "rank": 3,
+      "rune": 3,
+      "rolls": 1
+    },
+    {
+      "skill": 2540,
+      "rank": 3,
+      "rune": 4,
+      "rolls": 1
+    },
+    {
+      "skill": 2540,
+      "rank": 3,
+      "rune": 5,
+      "rolls": 1
+    },
+    {
+      "skill": 2540,
+      "rank": 3,
+      "rune": 6,
+      "rolls": 1
+    },
+    {
+      "skill": 2541,
+      "rank": 0,
+      "rune": 0,
+      "rolls": 1
+    },
+    {
+      "skill": 2541,
+      "rank": 0,
+      "rune": 1,
+      "rolls": 1
+    },
+    {
+      "skill": 2541,
+      "rank": 0,
+      "rune": 2,
+      "rolls": 1
+    },
+    {
+      "skill": 2541,
+      "rank": 0,
+      "rune": 3,
+      "rolls": 1
+    },
+    {
+      "skill": 2541,
+      "rank": 0,
+      "rune": 4,
+      "rolls": 1
+    },
+    {
+      "skill": 2541,
+      "rank": 0,
+      "rune": 5,
+      "rolls": 1
+    },
+    {
+      "skill": 2541,
+      "rank": 0,
+      "rune": 6,
+      "rolls": 1
+    },
+    {
+      "skill": 2541,
+      "rank": 1,
+      "rune": 0,
+      "rolls": 1
+    },
+    {
+      "skill": 2541,
+      "rank": 1,
+      "rune": 1,
+      "rolls": 1
+    },
+    {
+      "skill": 2541,
+      "rank": 1,
+      "rune": 2,
+      "rolls": 1
+    },
+    {
+      "skill": 2541,
+      "rank": 1,
+      "rune": 3,
+      "rolls": 1
+    },
+    {
+      "skill": 2541,
+      "rank": 1,
+      "rune": 4,
+      "rolls": 1
+    },
+    {
+      "skill": 2541,
+      "rank": 1,
+      "rune": 5,
+      "rolls": 1
+    },
+    {
+      "skill": 2541,
+      "rank": 1,
+      "rune": 6,
+      "rolls": 1
+    },
+    {
+      "skill": 2541,
+      "rank": 2,
+      "rune": 0,
+      "rolls": 1
+    },
+    {
+      "skill": 2541,
+      "rank": 2,
+      "rune": 1,
+      "rolls": 1
+    },
+    {
+      "skill": 2541,
+      "rank": 2,
+      "rune": 2,
+      "rolls": 1
+    },
+    {
+      "skill": 2541,
+      "rank": 2,
+      "rune": 3,
+      "rolls": 1
+    },
+    {
+      "skill": 2541,
+      "rank": 2,
+      "rune": 4,
+      "rolls": 1
+    },
+    {
+      "skill": 2541,
+      "rank": 2,
+      "rune": 5,
+      "rolls": 1
+    },
+    {
+      "skill": 2541,
+      "rank": 2,
+      "rune": 6,
+      "rolls": 1
+    },
+    {
+      "skill": 2541,
+      "rank": 3,
+      "rune": 0,
+      "rolls": 1
+    },
+    {
+      "skill": 2541,
+      "rank": 3,
+      "rune": 1,
+      "rolls": 1
+    },
+    {
+      "skill": 2541,
+      "rank": 3,
+      "rune": 2,
+      "rolls": 1
+    },
+    {
+      "skill": 2541,
+      "rank": 3,
+      "rune": 3,
+      "rolls": 1
+    },
+    {
+      "skill": 2541,
+      "rank": 3,
+      "rune": 4,
+      "rolls": 1
+    },
+    {
+      "skill": 2541,
+      "rank": 3,
+      "rune": 5,
+      "rolls": 1
+    },
+    {
+      "skill": 2541,
+      "rank": 3,
+      "rune": 6,
+      "rolls": 1
+    },
+    {
+      "skill": 2544,
+      "rank": 0,
+      "rune": 0,
+      "rolls": 1
+    },
+    {
+      "skill": 2544,
+      "rank": 0,
+      "rune": 1,
+      "rolls": 1
+    },
+    {
+      "skill": 2544,
+      "rank": 0,
+      "rune": 2,
+      "rolls": 1
+    },
+    {
+      "skill": 2544,
+      "rank": 0,
+      "rune": 3,
+      "rolls": 1
+    },
+    {
+      "skill": 2544,
+      "rank": 0,
+      "rune": 4,
+      "rolls": 1
+    },
+    {
+      "skill": 2544,
+      "rank": 0,
+      "rune": 5,
+      "rolls": 1
+    },
+    {
+      "skill": 2544,
+      "rank": 0,
+      "rune": 6,
+      "rolls": 1
+    },
+    {
+      "skill": 2544,
+      "rank": 1,
+      "rune": 0,
+      "rolls": 1
+    },
+    {
+      "skill": 2544,
+      "rank": 1,
+      "rune": 1,
+      "rolls": 1
+    },
+    {
+      "skill": 2544,
+      "rank": 1,
+      "rune": 2,
+      "rolls": 1
+    },
+    {
+      "skill": 2544,
+      "rank": 1,
+      "rune": 3,
+      "rolls": 1
+    },
+    {
+      "skill": 2544,
+      "rank": 1,
+      "rune": 4,
+      "rolls": 1
+    },
+    {
+      "skill": 2544,
+      "rank": 1,
+      "rune": 5,
+      "rolls": 1
+    },
+    {
+      "skill": 2544,
+      "rank": 1,
+      "rune": 6,
+      "rolls": 1
+    },
+    {
+      "skill": 2544,
+      "rank": 2,
+      "rune": 0,
+      "rolls": 1
+    },
+    {
+      "skill": 2544,
+      "rank": 2,
+      "rune": 1,
+      "rolls": 1
+    },
+    {
+      "skill": 2544,
+      "rank": 2,
+      "rune": 2,
+      "rolls": 1
+    },
+    {
+      "skill": 2544,
+      "rank": 2,
+      "rune": 3,
+      "rolls": 1
+    },
+    {
+      "skill": 2544,
+      "rank": 2,
+      "rune": 4,
+      "rolls": 1
+    },
+    {
+      "skill": 2544,
+      "rank": 2,
+      "rune": 5,
+      "rolls": 1
+    },
+    {
+      "skill": 2544,
+      "rank": 2,
+      "rune": 6,
+      "rolls": 1
+    },
+    {
+      "skill": 2544,
+      "rank": 3,
+      "rune": 0,
+      "rolls": 1
+    },
+    {
+      "skill": 2544,
+      "rank": 3,
+      "rune": 1,
+      "rolls": 1
+    },
+    {
+      "skill": 2544,
+      "rank": 3,
+      "rune": 2,
+      "rolls": 1
+    },
+    {
+      "skill": 2544,
+      "rank": 3,
+      "rune": 3,
+      "rolls": 1
+    },
+    {
+      "skill": 2544,
+      "rank": 3,
+      "rune": 4,
+      "rolls": 1
+    },
+    {
+      "skill": 2544,
+      "rank": 3,
+      "rune": 5,
+      "rolls": 1
+    },
+    {
+      "skill": 2544,
+      "rank": 3,
+      "rune": 6,
+      "rolls": 1
+    },
+    {
+      "skill": 2545,
+      "rank": 0,
+      "rune": 0,
+      "rolls": 1
+    },
+    {
+      "skill": 2545,
+      "rank": 0,
+      "rune": 1,
+      "rolls": 1
+    },
+    {
+      "skill": 2545,
+      "rank": 0,
+      "rune": 2,
+      "rolls": 1
+    },
+    {
+      "skill": 2545,
+      "rank": 0,
+      "rune": 3,
+      "rolls": 1
+    },
+    {
+      "skill": 2545,
+      "rank": 0,
+      "rune": 4,
+      "rolls": 1
+    },
+    {
+      "skill": 2545,
+      "rank": 0,
+      "rune": 5,
+      "rolls": 1
+    },
+    {
+      "skill": 2545,
+      "rank": 0,
+      "rune": 6,
+      "rolls": 1
+    },
+    {
+      "skill": 2545,
+      "rank": 1,
+      "rune": 0,
+      "rolls": 1
+    },
+    {
+      "skill": 2545,
+      "rank": 1,
+      "rune": 1,
+      "rolls": 1
+    },
+    {
+      "skill": 2545,
+      "rank": 1,
+      "rune": 2,
+      "rolls": 1
+    },
+    {
+      "skill": 2545,
+      "rank": 1,
+      "rune": 3,
+      "rolls": 1
+    },
+    {
+      "skill": 2545,
+      "rank": 1,
+      "rune": 4,
+      "rolls": 1
+    },
+    {
+      "skill": 2545,
+      "rank": 1,
+      "rune": 5,
+      "rolls": 1
+    },
+    {
+      "skill": 2545,
+      "rank": 1,
+      "rune": 6,
+      "rolls": 1
+    },
+    {
+      "skill": 2545,
+      "rank": 2,
+      "rune": 0,
+      "rolls": 1
+    },
+    {
+      "skill": 2545,
+      "rank": 2,
+      "rune": 1,
+      "rolls": 1
+    },
+    {
+      "skill": 2545,
+      "rank": 2,
+      "rune": 2,
+      "rolls": 1
+    },
+    {
+      "skill": 2545,
+      "rank": 2,
+      "rune": 3,
+      "rolls": 1
+    },
+    {
+      "skill": 2545,
+      "rank": 2,
+      "rune": 4,
+      "rolls": 1
+    },
+    {
+      "skill": 2545,
+      "rank": 2,
+      "rune": 5,
+      "rolls": 1
+    },
+    {
+      "skill": 2545,
+      "rank": 2,
+      "rune": 6,
+      "rolls": 1
+    },
+    {
+      "skill": 2545,
+      "rank": 3,
+      "rune": 0,
+      "rolls": 1
+    },
+    {
+      "skill": 2545,
+      "rank": 3,
+      "rune": 1,
+      "rolls": 1
+    },
+    {
+      "skill": 2545,
+      "rank": 3,
+      "rune": 2,
+      "rolls": 1
+    },
+    {
+      "skill": 2545,
+      "rank": 3,
+      "rune": 3,
+      "rolls": 1
+    },
+    {
+      "skill": 2545,
+      "rank": 3,
+      "rune": 4,
+      "rolls": 1
+    },
+    {
+      "skill": 2545,
+      "rank": 3,
+      "rune": 5,
+      "rolls": 1
+    },
+    {
+      "skill": 2545,
+      "rank": 3,
+      "rune": 6,
+      "rolls": 1
+    },
+    {
+      "skill": 2546,
+      "rank": 0,
+      "rune": 0,
+      "rolls": 1
+    },
+    {
+      "skill": 2546,
+      "rank": 0,
+      "rune": 1,
+      "rolls": 1
+    },
+    {
+      "skill": 2546,
+      "rank": 0,
+      "rune": 2,
+      "rolls": 1
+    },
+    {
+      "skill": 2546,
+      "rank": 0,
+      "rune": 3,
+      "rolls": 1
+    },
+    {
+      "skill": 2546,
+      "rank": 0,
+      "rune": 4,
+      "rolls": 1
+    },
+    {
+      "skill": 2546,
+      "rank": 0,
+      "rune": 5,
+      "rolls": 1
+    },
+    {
+      "skill": 2546,
+      "rank": 0,
+      "rune": 6,
+      "rolls": 1
+    },
+    {
+      "skill": 2546,
+      "rank": 1,
+      "rune": 0,
+      "rolls": 1
+    },
+    {
+      "skill": 2546,
+      "rank": 1,
+      "rune": 1,
+      "rolls": 1
+    },
+    {
+      "skill": 2546,
+      "rank": 1,
+      "rune": 2,
+      "rolls": 1
+    },
+    {
+      "skill": 2546,
+      "rank": 1,
+      "rune": 3,
+      "rolls": 1
+    },
+    {
+      "skill": 2546,
+      "rank": 1,
+      "rune": 4,
+      "rolls": 1
+    },
+    {
+      "skill": 2546,
+      "rank": 1,
+      "rune": 5,
+      "rolls": 1
+    },
+    {
+      "skill": 2546,
+      "rank": 1,
+      "rune": 6,
+      "rolls": 1
+    },
+    {
+      "skill": 2546,
+      "rank": 2,
+      "rune": 0,
+      "rolls": 1
+    },
+    {
+      "skill": 2546,
+      "rank": 2,
+      "rune": 1,
+      "rolls": 1
+    },
+    {
+      "skill": 2546,
+      "rank": 2,
+      "rune": 2,
+      "rolls": 1
+    },
+    {
+      "skill": 2546,
+      "rank": 2,
+      "rune": 3,
+      "rolls": 1
+    },
+    {
+      "skill": 2546,
+      "rank": 2,
+      "rune": 4,
+      "rolls": 1
+    },
+    {
+      "skill": 2546,
+      "rank": 2,
+      "rune": 5,
+      "rolls": 1
+    },
+    {
+      "skill": 2546,
+      "rank": 2,
+      "rune": 6,
+      "rolls": 1
+    },
+    {
+      "skill": 2546,
+      "rank": 3,
+      "rune": 0,
+      "rolls": 1
+    },
+    {
+      "skill": 2546,
+      "rank": 3,
+      "rune": 1,
+      "rolls": 1
+    },
+    {
+      "skill": 2546,
+      "rank": 3,
+      "rune": 2,
+      "rolls": 1
+    },
+    {
+      "skill": 2546,
+      "rank": 3,
+      "rune": 3,
+      "rolls": 1
+    },
+    {
+      "skill": 2546,
+      "rank": 3,
+      "rune": 4,
+      "rolls": 1
+    },
+    {
+      "skill": 2546,
+      "rank": 3,
+      "rune": 5,
+      "rolls": 1
+    },
+    {
+      "skill": 2546,
+      "rank": 3,
+      "rune": 6,
+      "rolls": 1
+    },
+    {
+      "skill": 2547,
+      "rank": 0,
+      "rune": 0,
+      "rolls": 1
+    },
+    {
+      "skill": 2547,
+      "rank": 0,
+      "rune": 1,
+      "rolls": 1
+    },
+    {
+      "skill": 2547,
+      "rank": 0,
+      "rune": 2,
+      "rolls": 1
+    },
+    {
+      "skill": 2547,
+      "rank": 0,
+      "rune": 3,
+      "rolls": 1
+    },
+    {
+      "skill": 2547,
+      "rank": 0,
+      "rune": 4,
+      "rolls": 1
+    },
+    {
+      "skill": 2547,
+      "rank": 0,
+      "rune": 5,
+      "rolls": 1
+    },
+    {
+      "skill": 2547,
+      "rank": 0,
+      "rune": 6,
+      "rolls": 1
+    },
+    {
+      "skill": 2547,
+      "rank": 1,
+      "rune": 0,
+      "rolls": 1
+    },
+    {
+      "skill": 2547,
+      "rank": 1,
+      "rune": 1,
+      "rolls": 1
+    },
+    {
+      "skill": 2547,
+      "rank": 1,
+      "rune": 2,
+      "rolls": 1
+    },
+    {
+      "skill": 2547,
+      "rank": 1,
+      "rune": 3,
+      "rolls": 1
+    },
+    {
+      "skill": 2547,
+      "rank": 1,
+      "rune": 4,
+      "rolls": 1
+    },
+    {
+      "skill": 2547,
+      "rank": 1,
+      "rune": 5,
+      "rolls": 1
+    },
+    {
+      "skill": 2547,
+      "rank": 1,
+      "rune": 6,
+      "rolls": 1
+    },
+    {
+      "skill": 2547,
+      "rank": 2,
+      "rune": 0,
+      "rolls": 1
+    },
+    {
+      "skill": 2547,
+      "rank": 2,
+      "rune": 1,
+      "rolls": 1
+    },
+    {
+      "skill": 2547,
+      "rank": 2,
+      "rune": 2,
+      "rolls": 1
+    },
+    {
+      "skill": 2547,
+      "rank": 2,
+      "rune": 3,
+      "rolls": 1
+    },
+    {
+      "skill": 2547,
+      "rank": 2,
+      "rune": 4,
+      "rolls": 1
+    },
+    {
+      "skill": 2547,
+      "rank": 2,
+      "rune": 5,
+      "rolls": 1
+    },
+    {
+      "skill": 2547,
+      "rank": 2,
+      "rune": 6,
+      "rolls": 1
+    },
+    {
+      "skill": 2547,
+      "rank": 3,
+      "rune": 0,
+      "rolls": 1
+    },
+    {
+      "skill": 2547,
+      "rank": 3,
+      "rune": 1,
+      "rolls": 1
+    },
+    {
+      "skill": 2547,
+      "rank": 3,
+      "rune": 2,
+      "rolls": 1
+    },
+    {
+      "skill": 2547,
+      "rank": 3,
+      "rune": 3,
+      "rolls": 1
+    },
+    {
+      "skill": 2547,
+      "rank": 3,
+      "rune": 4,
+      "rolls": 1
+    },
+    {
+      "skill": 2547,
+      "rank": 3,
+      "rune": 5,
+      "rolls": 1
+    },
+    {
+      "skill": 2547,
+      "rank": 3,
+      "rune": 6,
+      "rolls": 1
+    },
+    {
+      "skill": 2549,
+      "rank": 0,
+      "rune": 0,
+      "rolls": 1
+    },
+    {
+      "skill": 2549,
+      "rank": 0,
+      "rune": 1,
+      "rolls": 1
+    },
+    {
+      "skill": 2549,
+      "rank": 0,
+      "rune": 2,
+      "rolls": 1
+    },
+    {
+      "skill": 2549,
+      "rank": 0,
+      "rune": 3,
+      "rolls": 1
+    },
+    {
+      "skill": 2549,
+      "rank": 0,
+      "rune": 4,
+      "rolls": 1
+    },
+    {
+      "skill": 2549,
+      "rank": 0,
+      "rune": 5,
+      "rolls": 1
+    },
+    {
+      "skill": 2549,
+      "rank": 0,
+      "rune": 6,
+      "rolls": 1
+    },
+    {
+      "skill": 2549,
+      "rank": 1,
+      "rune": 0,
+      "rolls": 1
+    },
+    {
+      "skill": 2549,
+      "rank": 1,
+      "rune": 1,
+      "rolls": 1
+    },
+    {
+      "skill": 2549,
+      "rank": 1,
+      "rune": 2,
+      "rolls": 1
+    },
+    {
+      "skill": 2549,
+      "rank": 1,
+      "rune": 3,
+      "rolls": 1
+    },
+    {
+      "skill": 2549,
+      "rank": 1,
+      "rune": 4,
+      "rolls": 1
+    },
+    {
+      "skill": 2549,
+      "rank": 1,
+      "rune": 5,
+      "rolls": 1
+    },
+    {
+      "skill": 2549,
+      "rank": 1,
+      "rune": 6,
+      "rolls": 1
+    },
+    {
+      "skill": 2549,
+      "rank": 2,
+      "rune": 0,
+      "rolls": 1
+    },
+    {
+      "skill": 2549,
+      "rank": 2,
+      "rune": 1,
+      "rolls": 1
+    },
+    {
+      "skill": 2549,
+      "rank": 2,
+      "rune": 2,
+      "rolls": 1
+    },
+    {
+      "skill": 2549,
+      "rank": 2,
+      "rune": 3,
+      "rolls": 1
+    },
+    {
+      "skill": 2549,
+      "rank": 2,
+      "rune": 4,
+      "rolls": 1
+    },
+    {
+      "skill": 2549,
+      "rank": 2,
+      "rune": 5,
+      "rolls": 1
+    },
+    {
+      "skill": 2549,
+      "rank": 2,
+      "rune": 6,
+      "rolls": 1
+    },
+    {
+      "skill": 2549,
+      "rank": 3,
+      "rune": 0,
+      "rolls": 1
+    },
+    {
+      "skill": 2549,
+      "rank": 3,
+      "rune": 1,
+      "rolls": 1
+    },
+    {
+      "skill": 2549,
+      "rank": 3,
+      "rune": 2,
+      "rolls": 1
+    },
+    {
+      "skill": 2549,
+      "rank": 3,
+      "rune": 3,
+      "rolls": 1
+    },
+    {
+      "skill": 2549,
+      "rank": 3,
+      "rune": 4,
+      "rolls": 1
+    },
+    {
+      "skill": 2549,
+      "rank": 3,
+      "rune": 5,
+      "rolls": 1
+    },
+    {
+      "skill": 2549,
+      "rank": 3,
+      "rune": 6,
+      "rolls": 1
+    },
+    {
+      "skill": 2550,
+      "rank": 0,
+      "rune": 0,
+      "rolls": 1
+    },
+    {
+      "skill": 2550,
+      "rank": 0,
+      "rune": 1,
+      "rolls": 1
+    },
+    {
+      "skill": 2550,
+      "rank": 0,
+      "rune": 2,
+      "rolls": 1
+    },
+    {
+      "skill": 2550,
+      "rank": 0,
+      "rune": 3,
+      "rolls": 1
+    },
+    {
+      "skill": 2550,
+      "rank": 0,
+      "rune": 4,
+      "rolls": 1
+    },
+    {
+      "skill": 2550,
+      "rank": 0,
+      "rune": 5,
+      "rolls": 1
+    },
+    {
+      "skill": 2550,
+      "rank": 0,
+      "rune": 6,
+      "rolls": 1
+    },
+    {
+      "skill": 2550,
+      "rank": 1,
+      "rune": 0,
+      "rolls": 1
+    },
+    {
+      "skill": 2550,
+      "rank": 1,
+      "rune": 1,
+      "rolls": 1
+    },
+    {
+      "skill": 2550,
+      "rank": 1,
+      "rune": 2,
+      "rolls": 1
+    },
+    {
+      "skill": 2550,
+      "rank": 1,
+      "rune": 3,
+      "rolls": 1
+    },
+    {
+      "skill": 2550,
+      "rank": 1,
+      "rune": 4,
+      "rolls": 1
+    },
+    {
+      "skill": 2550,
+      "rank": 1,
+      "rune": 5,
+      "rolls": 1
+    },
+    {
+      "skill": 2550,
+      "rank": 1,
+      "rune": 6,
+      "rolls": 1
+    },
+    {
+      "skill": 2550,
+      "rank": 2,
+      "rune": 0,
+      "rolls": 1
+    },
+    {
+      "skill": 2550,
+      "rank": 2,
+      "rune": 1,
+      "rolls": 1
+    },
+    {
+      "skill": 2550,
+      "rank": 2,
+      "rune": 2,
+      "rolls": 1
+    },
+    {
+      "skill": 2550,
+      "rank": 2,
+      "rune": 3,
+      "rolls": 1
+    },
+    {
+      "skill": 2550,
+      "rank": 2,
+      "rune": 4,
+      "rolls": 1
+    },
+    {
+      "skill": 2550,
+      "rank": 2,
+      "rune": 5,
+      "rolls": 1
+    },
+    {
+      "skill": 2550,
+      "rank": 2,
+      "rune": 6,
+      "rolls": 1
+    },
+    {
+      "skill": 2550,
+      "rank": 3,
+      "rune": 0,
+      "rolls": 1
+    },
+    {
+      "skill": 2550,
+      "rank": 3,
+      "rune": 1,
+      "rolls": 1
+    },
+    {
+      "skill": 2550,
+      "rank": 3,
+      "rune": 2,
+      "rolls": 1
+    },
+    {
+      "skill": 2550,
+      "rank": 3,
+      "rune": 3,
+      "rolls": 1
+    },
+    {
+      "skill": 2550,
+      "rank": 3,
+      "rune": 4,
+      "rolls": 1
+    },
+    {
+      "skill": 2550,
+      "rank": 3,
+      "rune": 5,
+      "rolls": 1
+    },
+    {
+      "skill": 2550,
+      "rank": 3,
+      "rune": 6,
+      "rolls": 1
+    },
+    {
+      "skill": 2551,
+      "rank": 0,
+      "rune": 0,
+      "rolls": 1
+    },
+    {
+      "skill": 2551,
+      "rank": 0,
+      "rune": 1,
+      "rolls": 1
+    },
+    {
+      "skill": 2551,
+      "rank": 0,
+      "rune": 2,
+      "rolls": 1
+    },
+    {
+      "skill": 2551,
+      "rank": 0,
+      "rune": 3,
+      "rolls": 1
+    },
+    {
+      "skill": 2551,
+      "rank": 0,
+      "rune": 4,
+      "rolls": 1
+    },
+    {
+      "skill": 2551,
+      "rank": 0,
+      "rune": 5,
+      "rolls": 1
+    },
+    {
+      "skill": 2551,
+      "rank": 0,
+      "rune": 6,
+      "rolls": 1
+    },
+    {
+      "skill": 2551,
+      "rank": 1,
+      "rune": 0,
+      "rolls": 1
+    },
+    {
+      "skill": 2551,
+      "rank": 1,
+      "rune": 1,
+      "rolls": 1
+    },
+    {
+      "skill": 2551,
+      "rank": 1,
+      "rune": 2,
+      "rolls": 1
+    },
+    {
+      "skill": 2551,
+      "rank": 1,
+      "rune": 3,
+      "rolls": 1
+    },
+    {
+      "skill": 2551,
+      "rank": 1,
+      "rune": 4,
+      "rolls": 1
+    },
+    {
+      "skill": 2551,
+      "rank": 1,
+      "rune": 5,
+      "rolls": 1
+    },
+    {
+      "skill": 2551,
+      "rank": 1,
+      "rune": 6,
+      "rolls": 1
+    },
+    {
+      "skill": 2551,
+      "rank": 2,
+      "rune": 0,
+      "rolls": 1
+    },
+    {
+      "skill": 2551,
+      "rank": 2,
+      "rune": 1,
+      "rolls": 1
+    },
+    {
+      "skill": 2551,
+      "rank": 2,
+      "rune": 2,
+      "rolls": 1
+    },
+    {
+      "skill": 2551,
+      "rank": 2,
+      "rune": 3,
+      "rolls": 1
+    },
+    {
+      "skill": 2551,
+      "rank": 2,
+      "rune": 4,
+      "rolls": 1
+    },
+    {
+      "skill": 2551,
+      "rank": 2,
+      "rune": 5,
+      "rolls": 1
+    },
+    {
+      "skill": 2551,
+      "rank": 2,
+      "rune": 6,
+      "rolls": 1
+    },
+    {
+      "skill": 2551,
+      "rank": 3,
+      "rune": 0,
+      "rolls": 1
+    },
+    {
+      "skill": 2551,
+      "rank": 3,
+      "rune": 1,
+      "rolls": 1
+    },
+    {
+      "skill": 2551,
+      "rank": 3,
+      "rune": 2,
+      "rolls": 1
+    },
+    {
+      "skill": 2551,
+      "rank": 3,
+      "rune": 3,
+      "rolls": 1
+    },
+    {
+      "skill": 2551,
+      "rank": 3,
+      "rune": 4,
+      "rolls": 1
+    },
+    {
+      "skill": 2551,
+      "rank": 3,
+      "rune": 5,
+      "rolls": 1
+    },
+    {
+      "skill": 2551,
+      "rank": 3,
+      "rune": 6,
+      "rolls": 1
+    },
+    {
+      "skill": 2552,
+      "rank": 0,
+      "rune": 0,
+      "rolls": 1
+    },
+    {
+      "skill": 2552,
+      "rank": 0,
+      "rune": 1,
+      "rolls": 1
+    },
+    {
+      "skill": 2552,
+      "rank": 0,
+      "rune": 2,
+      "rolls": 1
+    },
+    {
+      "skill": 2552,
+      "rank": 0,
+      "rune": 3,
+      "rolls": 1
+    },
+    {
+      "skill": 2552,
+      "rank": 0,
+      "rune": 4,
+      "rolls": 1
+    },
+    {
+      "skill": 2552,
+      "rank": 0,
+      "rune": 5,
+      "rolls": 1
+    },
+    {
+      "skill": 2552,
+      "rank": 0,
+      "rune": 6,
+      "rolls": 1
+    },
+    {
+      "skill": 2552,
+      "rank": 1,
+      "rune": 0,
+      "rolls": 1
+    },
+    {
+      "skill": 2552,
+      "rank": 1,
+      "rune": 1,
+      "rolls": 1
+    },
+    {
+      "skill": 2552,
+      "rank": 1,
+      "rune": 2,
+      "rolls": 1
+    },
+    {
+      "skill": 2552,
+      "rank": 1,
+      "rune": 3,
+      "rolls": 1
+    },
+    {
+      "skill": 2552,
+      "rank": 1,
+      "rune": 4,
+      "rolls": 1
+    },
+    {
+      "skill": 2552,
+      "rank": 1,
+      "rune": 5,
+      "rolls": 1
+    },
+    {
+      "skill": 2552,
+      "rank": 1,
+      "rune": 6,
+      "rolls": 1
+    },
+    {
+      "skill": 2552,
+      "rank": 2,
+      "rune": 0,
+      "rolls": 1
+    },
+    {
+      "skill": 2552,
+      "rank": 2,
+      "rune": 1,
+      "rolls": 1
+    },
+    {
+      "skill": 2552,
+      "rank": 2,
+      "rune": 2,
+      "rolls": 1
+    },
+    {
+      "skill": 2552,
+      "rank": 2,
+      "rune": 3,
+      "rolls": 1
+    },
+    {
+      "skill": 2552,
+      "rank": 2,
+      "rune": 4,
+      "rolls": 1
+    },
+    {
+      "skill": 2552,
+      "rank": 2,
+      "rune": 5,
+      "rolls": 1
+    },
+    {
+      "skill": 2552,
+      "rank": 2,
+      "rune": 6,
+      "rolls": 1
+    },
+    {
+      "skill": 2552,
+      "rank": 3,
+      "rune": 0,
+      "rolls": 1
+    },
+    {
+      "skill": 2552,
+      "rank": 3,
+      "rune": 1,
+      "rolls": 1
+    },
+    {
+      "skill": 2552,
+      "rank": 3,
+      "rune": 2,
+      "rolls": 1
+    },
+    {
+      "skill": 2552,
+      "rank": 3,
+      "rune": 3,
+      "rolls": 1
+    },
+    {
+      "skill": 2552,
+      "rank": 3,
+      "rune": 4,
+      "rolls": 1
+    },
+    {
+      "skill": 2552,
+      "rank": 3,
+      "rune": 5,
+      "rolls": 1
+    },
+    {
+      "skill": 2552,
+      "rank": 3,
+      "rune": 6,
+      "rolls": 1
+    },
+    {
+      "skill": 2553,
+      "rank": 0,
+      "rune": 0,
+      "rolls": 1
+    },
+    {
+      "skill": 2553,
+      "rank": 0,
+      "rune": 1,
+      "rolls": 1
+    },
+    {
+      "skill": 2553,
+      "rank": 0,
+      "rune": 2,
+      "rolls": 1
+    },
+    {
+      "skill": 2553,
+      "rank": 0,
+      "rune": 3,
+      "rolls": 1
+    },
+    {
+      "skill": 2553,
+      "rank": 0,
+      "rune": 4,
+      "rolls": 1
+    },
+    {
+      "skill": 2553,
+      "rank": 0,
+      "rune": 5,
+      "rolls": 1
+    },
+    {
+      "skill": 2553,
+      "rank": 0,
+      "rune": 6,
+      "rolls": 1
+    },
+    {
+      "skill": 2553,
+      "rank": 1,
+      "rune": 0,
+      "rolls": 1
+    },
+    {
+      "skill": 2553,
+      "rank": 1,
+      "rune": 1,
+      "rolls": 1
+    },
+    {
+      "skill": 2553,
+      "rank": 1,
+      "rune": 2,
+      "rolls": 1
+    },
+    {
+      "skill": 2553,
+      "rank": 1,
+      "rune": 3,
+      "rolls": 1
+    },
+    {
+      "skill": 2553,
+      "rank": 1,
+      "rune": 4,
+      "rolls": 1
+    },
+    {
+      "skill": 2553,
+      "rank": 1,
+      "rune": 5,
+      "rolls": 1
+    },
+    {
+      "skill": 2553,
+      "rank": 1,
+      "rune": 6,
+      "rolls": 1
+    },
+    {
+      "skill": 2553,
+      "rank": 2,
+      "rune": 0,
+      "rolls": 1
+    },
+    {
+      "skill": 2553,
+      "rank": 2,
+      "rune": 1,
+      "rolls": 1
+    },
+    {
+      "skill": 2553,
+      "rank": 2,
+      "rune": 2,
+      "rolls": 1
+    },
+    {
+      "skill": 2553,
+      "rank": 2,
+      "rune": 3,
+      "rolls": 1
+    },
+    {
+      "skill": 2553,
+      "rank": 2,
+      "rune": 4,
+      "rolls": 1
+    },
+    {
+      "skill": 2553,
+      "rank": 2,
+      "rune": 5,
+      "rolls": 1
+    },
+    {
+      "skill": 2553,
+      "rank": 2,
+      "rune": 6,
+      "rolls": 1
+    },
+    {
+      "skill": 2553,
+      "rank": 3,
+      "rune": 0,
+      "rolls": 1
+    },
+    {
+      "skill": 2553,
+      "rank": 3,
+      "rune": 1,
+      "rolls": 1
+    },
+    {
+      "skill": 2553,
+      "rank": 3,
+      "rune": 2,
+      "rolls": 1
+    },
+    {
+      "skill": 2553,
+      "rank": 3,
+      "rune": 3,
+      "rolls": 1
+    },
+    {
+      "skill": 2553,
+      "rank": 3,
+      "rune": 4,
+      "rolls": 1
+    },
+    {
+      "skill": 2553,
+      "rank": 3,
+      "rune": 5,
+      "rolls": 1
+    },
+    {
+      "skill": 2553,
+      "rank": 3,
+      "rune": 6,
+      "rolls": 1
+    },
+    {
+      "skill": 2554,
+      "rank": 0,
+      "rune": 0,
+      "rolls": 1
+    },
+    {
+      "skill": 2554,
+      "rank": 0,
+      "rune": 1,
+      "rolls": 1
+    },
+    {
+      "skill": 2554,
+      "rank": 0,
+      "rune": 2,
+      "rolls": 1
+    },
+    {
+      "skill": 2554,
+      "rank": 0,
+      "rune": 3,
+      "rolls": 1
+    },
+    {
+      "skill": 2554,
+      "rank": 0,
+      "rune": 4,
+      "rolls": 1
+    },
+    {
+      "skill": 2554,
+      "rank": 0,
+      "rune": 5,
+      "rolls": 1
+    },
+    {
+      "skill": 2554,
+      "rank": 0,
+      "rune": 6,
+      "rolls": 1
+    },
+    {
+      "skill": 2554,
+      "rank": 1,
+      "rune": 0,
+      "rolls": 1
+    },
+    {
+      "skill": 2554,
+      "rank": 1,
+      "rune": 1,
+      "rolls": 1
+    },
+    {
+      "skill": 2554,
+      "rank": 1,
+      "rune": 2,
+      "rolls": 1
+    },
+    {
+      "skill": 2554,
+      "rank": 1,
+      "rune": 3,
+      "rolls": 1
+    },
+    {
+      "skill": 2554,
+      "rank": 1,
+      "rune": 4,
+      "rolls": 1
+    },
+    {
+      "skill": 2554,
+      "rank": 1,
+      "rune": 5,
+      "rolls": 1
+    },
+    {
+      "skill": 2554,
+      "rank": 1,
+      "rune": 6,
+      "rolls": 1
+    },
+    {
+      "skill": 2554,
+      "rank": 2,
+      "rune": 0,
+      "rolls": 1
+    },
+    {
+      "skill": 2554,
+      "rank": 2,
+      "rune": 1,
+      "rolls": 1
+    },
+    {
+      "skill": 2554,
+      "rank": 2,
+      "rune": 2,
+      "rolls": 1
+    },
+    {
+      "skill": 2554,
+      "rank": 2,
+      "rune": 3,
+      "rolls": 1
+    },
+    {
+      "skill": 2554,
+      "rank": 2,
+      "rune": 4,
+      "rolls": 1
+    },
+    {
+      "skill": 2554,
+      "rank": 2,
+      "rune": 5,
+      "rolls": 1
+    },
+    {
+      "skill": 2554,
+      "rank": 2,
+      "rune": 6,
+      "rolls": 1
+    },
+    {
+      "skill": 2554,
+      "rank": 3,
+      "rune": 0,
+      "rolls": 1
+    },
+    {
+      "skill": 2554,
+      "rank": 3,
+      "rune": 1,
+      "rolls": 1
+    },
+    {
+      "skill": 2554,
+      "rank": 3,
+      "rune": 2,
+      "rolls": 1
+    },
+    {
+      "skill": 2554,
+      "rank": 3,
+      "rune": 3,
+      "rolls": 1
+    },
+    {
+      "skill": 2554,
+      "rank": 3,
+      "rune": 4,
+      "rolls": 1
+    },
+    {
+      "skill": 2554,
+      "rank": 3,
+      "rune": 5,
+      "rolls": 1
+    },
+    {
+      "skill": 2554,
+      "rank": 3,
+      "rune": 6,
+      "rolls": 1
+    },
+    {
+      "skill": 2555,
+      "rank": 0,
+      "rune": 0,
+      "rolls": 1
+    },
+    {
+      "skill": 2555,
+      "rank": 0,
+      "rune": 1,
+      "rolls": 1
+    },
+    {
+      "skill": 2555,
+      "rank": 0,
+      "rune": 2,
+      "rolls": 1
+    },
+    {
+      "skill": 2555,
+      "rank": 0,
+      "rune": 3,
+      "rolls": 1
+    },
+    {
+      "skill": 2555,
+      "rank": 0,
+      "rune": 4,
+      "rolls": 1
+    },
+    {
+      "skill": 2555,
+      "rank": 0,
+      "rune": 5,
+      "rolls": 1
+    },
+    {
+      "skill": 2555,
+      "rank": 0,
+      "rune": 6,
+      "rolls": 1
+    },
+    {
+      "skill": 2555,
+      "rank": 1,
+      "rune": 0,
+      "rolls": 1
+    },
+    {
+      "skill": 2555,
+      "rank": 1,
+      "rune": 1,
+      "rolls": 1
+    },
+    {
+      "skill": 2555,
+      "rank": 1,
+      "rune": 2,
+      "rolls": 1
+    },
+    {
+      "skill": 2555,
+      "rank": 1,
+      "rune": 3,
+      "rolls": 1
+    },
+    {
+      "skill": 2555,
+      "rank": 1,
+      "rune": 4,
+      "rolls": 1
+    },
+    {
+      "skill": 2555,
+      "rank": 1,
+      "rune": 5,
+      "rolls": 1
+    },
+    {
+      "skill": 2555,
+      "rank": 1,
+      "rune": 6,
+      "rolls": 1
+    },
+    {
+      "skill": 2555,
+      "rank": 2,
+      "rune": 0,
+      "rolls": 1
+    },
+    {
+      "skill": 2555,
+      "rank": 2,
+      "rune": 1,
+      "rolls": 1
+    },
+    {
+      "skill": 2555,
+      "rank": 2,
+      "rune": 2,
+      "rolls": 1
+    },
+    {
+      "skill": 2555,
+      "rank": 2,
+      "rune": 3,
+      "rolls": 1
+    },
+    {
+      "skill": 2555,
+      "rank": 2,
+      "rune": 4,
+      "rolls": 1
+    },
+    {
+      "skill": 2555,
+      "rank": 2,
+      "rune": 5,
+      "rolls": 1
+    },
+    {
+      "skill": 2555,
+      "rank": 2,
+      "rune": 6,
+      "rolls": 1
+    },
+    {
+      "skill": 2555,
+      "rank": 3,
+      "rune": 0,
+      "rolls": 1
+    },
+    {
+      "skill": 2555,
+      "rank": 3,
+      "rune": 1,
+      "rolls": 1
+    },
+    {
+      "skill": 2555,
+      "rank": 3,
+      "rune": 2,
+      "rolls": 1
+    },
+    {
+      "skill": 2555,
+      "rank": 3,
+      "rune": 3,
+      "rolls": 1
+    },
+    {
+      "skill": 2555,
+      "rank": 3,
+      "rune": 4,
+      "rolls": 1
+    },
+    {
+      "skill": 2555,
+      "rank": 3,
+      "rune": 5,
+      "rolls": 1
+    },
+    {
+      "skill": 2555,
+      "rank": 3,
+      "rune": 6,
+      "rolls": 1
+    },
+    {
+      "skill": 2556,
+      "rank": 0,
+      "rune": 0,
+      "rolls": 1
+    },
+    {
+      "skill": 2556,
+      "rank": 0,
+      "rune": 1,
+      "rolls": 1
+    },
+    {
+      "skill": 2556,
+      "rank": 0,
+      "rune": 2,
+      "rolls": 1
+    },
+    {
+      "skill": 2556,
+      "rank": 0,
+      "rune": 3,
+      "rolls": 1
+    },
+    {
+      "skill": 2556,
+      "rank": 0,
+      "rune": 4,
+      "rolls": 1
+    },
+    {
+      "skill": 2556,
+      "rank": 0,
+      "rune": 5,
+      "rolls": 1
+    },
+    {
+      "skill": 2556,
+      "rank": 0,
+      "rune": 6,
+      "rolls": 1
+    },
+    {
+      "skill": 2556,
+      "rank": 1,
+      "rune": 0,
+      "rolls": 1
+    },
+    {
+      "skill": 2556,
+      "rank": 1,
+      "rune": 1,
+      "rolls": 1
+    },
+    {
+      "skill": 2556,
+      "rank": 1,
+      "rune": 2,
+      "rolls": 1
+    },
+    {
+      "skill": 2556,
+      "rank": 1,
+      "rune": 3,
+      "rolls": 1
+    },
+    {
+      "skill": 2556,
+      "rank": 1,
+      "rune": 4,
+      "rolls": 1
+    },
+    {
+      "skill": 2556,
+      "rank": 1,
+      "rune": 5,
+      "rolls": 1
+    },
+    {
+      "skill": 2556,
+      "rank": 1,
+      "rune": 6,
+      "rolls": 1
+    },
+    {
+      "skill": 2556,
+      "rank": 2,
+      "rune": 0,
+      "rolls": 1
+    },
+    {
+      "skill": 2556,
+      "rank": 2,
+      "rune": 1,
+      "rolls": 1
+    },
+    {
+      "skill": 2556,
+      "rank": 2,
+      "rune": 2,
+      "rolls": 1
+    },
+    {
+      "skill": 2556,
+      "rank": 2,
+      "rune": 3,
+      "rolls": 1
+    },
+    {
+      "skill": 2556,
+      "rank": 2,
+      "rune": 4,
+      "rolls": 1
+    },
+    {
+      "skill": 2556,
+      "rank": 2,
+      "rune": 5,
+      "rolls": 1
+    },
+    {
+      "skill": 2556,
+      "rank": 2,
+      "rune": 6,
+      "rolls": 1
+    },
+    {
+      "skill": 2556,
+      "rank": 3,
+      "rune": 0,
+      "rolls": 1
+    },
+    {
+      "skill": 2556,
+      "rank": 3,
+      "rune": 1,
+      "rolls": 1
+    },
+    {
+      "skill": 2556,
+      "rank": 3,
+      "rune": 2,
+      "rolls": 1
+    },
+    {
+      "skill": 2556,
+      "rank": 3,
+      "rune": 3,
+      "rolls": 1
+    },
+    {
+      "skill": 2556,
+      "rank": 3,
+      "rune": 4,
+      "rolls": 1
+    },
+    {
+      "skill": 2556,
+      "rank": 3,
+      "rune": 5,
+      "rolls": 1
+    },
+    {
+      "skill": 2556,
+      "rank": 3,
+      "rune": 6,
+      "rolls": 1
+    },
+    {
+      "skill": 2557,
+      "rank": 0,
+      "rune": 0,
+      "rolls": 1
+    },
+    {
+      "skill": 2557,
+      "rank": 0,
+      "rune": 1,
+      "rolls": 1
+    },
+    {
+      "skill": 2557,
+      "rank": 0,
+      "rune": 2,
+      "rolls": 1
+    },
+    {
+      "skill": 2557,
+      "rank": 0,
+      "rune": 3,
+      "rolls": 1
+    },
+    {
+      "skill": 2557,
+      "rank": 0,
+      "rune": 4,
+      "rolls": 1
+    },
+    {
+      "skill": 2557,
+      "rank": 0,
+      "rune": 5,
+      "rolls": 1
+    },
+    {
+      "skill": 2557,
+      "rank": 0,
+      "rune": 6,
+      "rolls": 1
+    },
+    {
+      "skill": 2557,
+      "rank": 1,
+      "rune": 0,
+      "rolls": 1
+    },
+    {
+      "skill": 2557,
+      "rank": 1,
+      "rune": 1,
+      "rolls": 1
+    },
+    {
+      "skill": 2557,
+      "rank": 1,
+      "rune": 2,
+      "rolls": 1
+    },
+    {
+      "skill": 2557,
+      "rank": 1,
+      "rune": 3,
+      "rolls": 1
+    },
+    {
+      "skill": 2557,
+      "rank": 1,
+      "rune": 4,
+      "rolls": 1
+    },
+    {
+      "skill": 2557,
+      "rank": 1,
+      "rune": 5,
+      "rolls": 1
+    },
+    {
+      "skill": 2557,
+      "rank": 1,
+      "rune": 6,
+      "rolls": 1
+    },
+    {
+      "skill": 2557,
+      "rank": 2,
+      "rune": 0,
+      "rolls": 1
+    },
+    {
+      "skill": 2557,
+      "rank": 2,
+      "rune": 1,
+      "rolls": 1
+    },
+    {
+      "skill": 2557,
+      "rank": 2,
+      "rune": 2,
+      "rolls": 1
+    },
+    {
+      "skill": 2557,
+      "rank": 2,
+      "rune": 3,
+      "rolls": 1
+    },
+    {
+      "skill": 2557,
+      "rank": 2,
+      "rune": 4,
+      "rolls": 1
+    },
+    {
+      "skill": 2557,
+      "rank": 2,
+      "rune": 5,
+      "rolls": 1
+    },
+    {
+      "skill": 2557,
+      "rank": 2,
+      "rune": 6,
+      "rolls": 1
+    },
+    {
+      "skill": 2557,
+      "rank": 3,
+      "rune": 0,
+      "rolls": 1
+    },
+    {
+      "skill": 2557,
+      "rank": 3,
+      "rune": 1,
+      "rolls": 1
+    },
+    {
+      "skill": 2557,
+      "rank": 3,
+      "rune": 2,
+      "rolls": 1
+    },
+    {
+      "skill": 2557,
+      "rank": 3,
+      "rune": 3,
+      "rolls": 1
+    },
+    {
+      "skill": 2557,
+      "rank": 3,
+      "rune": 4,
+      "rolls": 1
+    },
+    {
+      "skill": 2557,
+      "rank": 3,
+      "rune": 5,
+      "rolls": 1
+    },
+    {
+      "skill": 2557,
+      "rank": 3,
+      "rune": 6,
+      "rolls": 1
+    },
+    {
+      "skill": 2559,
+      "rank": 0,
+      "rune": 0,
+      "rolls": 1
+    },
+    {
+      "skill": 2559,
+      "rank": 0,
+      "rune": 1,
+      "rolls": 1
+    },
+    {
+      "skill": 2559,
+      "rank": 0,
+      "rune": 2,
+      "rolls": 1
+    },
+    {
+      "skill": 2559,
+      "rank": 0,
+      "rune": 3,
+      "rolls": 1
+    },
+    {
+      "skill": 2559,
+      "rank": 0,
+      "rune": 4,
+      "rolls": 1
+    },
+    {
+      "skill": 2559,
+      "rank": 0,
+      "rune": 5,
+      "rolls": 1
+    },
+    {
+      "skill": 2559,
+      "rank": 0,
+      "rune": 6,
+      "rolls": 1
+    },
+    {
+      "skill": 2559,
+      "rank": 1,
+      "rune": 0,
+      "rolls": 1
+    },
+    {
+      "skill": 2559,
+      "rank": 1,
+      "rune": 1,
+      "rolls": 1
+    },
+    {
+      "skill": 2559,
+      "rank": 1,
+      "rune": 2,
+      "rolls": 1
+    },
+    {
+      "skill": 2559,
+      "rank": 1,
+      "rune": 3,
+      "rolls": 1
+    },
+    {
+      "skill": 2559,
+      "rank": 1,
+      "rune": 4,
+      "rolls": 1
+    },
+    {
+      "skill": 2559,
+      "rank": 1,
+      "rune": 5,
+      "rolls": 1
+    },
+    {
+      "skill": 2559,
+      "rank": 1,
+      "rune": 6,
+      "rolls": 1
+    },
+    {
+      "skill": 2559,
+      "rank": 2,
+      "rune": 0,
+      "rolls": 1
+    },
+    {
+      "skill": 2559,
+      "rank": 2,
+      "rune": 1,
+      "rolls": 1
+    },
+    {
+      "skill": 2559,
+      "rank": 2,
+      "rune": 2,
+      "rolls": 1
+    },
+    {
+      "skill": 2559,
+      "rank": 2,
+      "rune": 3,
+      "rolls": 1
+    },
+    {
+      "skill": 2559,
+      "rank": 2,
+      "rune": 4,
+      "rolls": 1
+    },
+    {
+      "skill": 2559,
+      "rank": 2,
+      "rune": 5,
+      "rolls": 1
+    },
+    {
+      "skill": 2559,
+      "rank": 2,
+      "rune": 6,
+      "rolls": 1
+    },
+    {
+      "skill": 2559,
+      "rank": 3,
+      "rune": 0,
+      "rolls": 1
+    },
+    {
+      "skill": 2559,
+      "rank": 3,
+      "rune": 1,
+      "rolls": 1
+    },
+    {
+      "skill": 2559,
+      "rank": 3,
+      "rune": 2,
+      "rolls": 1
+    },
+    {
+      "skill": 2559,
+      "rank": 3,
+      "rune": 3,
+      "rolls": 1
+    },
+    {
+      "skill": 2559,
+      "rank": 3,
+      "rune": 4,
+      "rolls": 1
+    },
+    {
+      "skill": 2559,
+      "rank": 3,
+      "rune": 5,
+      "rolls": 1
+    },
+    {
+      "skill": 2559,
+      "rank": 3,
+      "rune": 6,
+      "rolls": 1
+    },
+    {
+      "skill": 2560,
+      "rank": 0,
+      "rune": 0,
+      "rolls": 1
+    },
+    {
+      "skill": 2560,
+      "rank": 0,
+      "rune": 1,
+      "rolls": 1
+    },
+    {
+      "skill": 2560,
+      "rank": 0,
+      "rune": 2,
+      "rolls": 1
+    },
+    {
+      "skill": 2560,
+      "rank": 0,
+      "rune": 3,
+      "rolls": 1
+    },
+    {
+      "skill": 2560,
+      "rank": 0,
+      "rune": 4,
+      "rolls": 1
+    },
+    {
+      "skill": 2560,
+      "rank": 0,
+      "rune": 5,
+      "rolls": 1
+    },
+    {
+      "skill": 2560,
+      "rank": 0,
+      "rune": 6,
+      "rolls": 1
+    },
+    {
+      "skill": 2560,
+      "rank": 1,
+      "rune": 0,
+      "rolls": 1
+    },
+    {
+      "skill": 2560,
+      "rank": 1,
+      "rune": 1,
+      "rolls": 1
+    },
+    {
+      "skill": 2560,
+      "rank": 1,
+      "rune": 2,
+      "rolls": 1
+    },
+    {
+      "skill": 2560,
+      "rank": 1,
+      "rune": 3,
+      "rolls": 1
+    },
+    {
+      "skill": 2560,
+      "rank": 1,
+      "rune": 4,
+      "rolls": 1
+    },
+    {
+      "skill": 2560,
+      "rank": 1,
+      "rune": 5,
+      "rolls": 1
+    },
+    {
+      "skill": 2560,
+      "rank": 1,
+      "rune": 6,
+      "rolls": 1
+    },
+    {
+      "skill": 2560,
+      "rank": 2,
+      "rune": 0,
+      "rolls": 1
+    },
+    {
+      "skill": 2560,
+      "rank": 2,
+      "rune": 1,
+      "rolls": 1
+    },
+    {
+      "skill": 2560,
+      "rank": 2,
+      "rune": 2,
+      "rolls": 1
+    },
+    {
+      "skill": 2560,
+      "rank": 2,
+      "rune": 3,
+      "rolls": 1
+    },
+    {
+      "skill": 2560,
+      "rank": 2,
+      "rune": 4,
+      "rolls": 1
+    },
+    {
+      "skill": 2560,
+      "rank": 2,
+      "rune": 5,
+      "rolls": 1
+    },
+    {
+      "skill": 2560,
+      "rank": 2,
+      "rune": 6,
+      "rolls": 1
+    },
+    {
+      "skill": 2560,
+      "rank": 3,
+      "rune": 0,
+      "rolls": 1
+    },
+    {
+      "skill": 2560,
+      "rank": 3,
+      "rune": 1,
+      "rolls": 1
+    },
+    {
+      "skill": 2560,
+      "rank": 3,
+      "rune": 2,
+      "rolls": 1
+    },
+    {
+      "skill": 2560,
+      "rank": 3,
+      "rune": 3,
+      "rolls": 1
+    },
+    {
+      "skill": 2560,
+      "rank": 3,
+      "rune": 4,
+      "rolls": 1
+    },
+    {
+      "skill": 2560,
+      "rank": 3,
+      "rune": 5,
+      "rolls": 1
+    },
+    {
+      "skill": 2560,
+      "rank": 3,
+      "rune": 6,
+      "rolls": 1
+    },
+    {
+      "skill": 25310,
+      "rank": 0,
+      "rune": 0,
+      "rolls": 0,
+      "trace": [
+        18606,
+        18605,
+        18604,
+        18603,
+        18602,
+        18601,
+        18600,
+        18599,
+        18598,
+        18597,
+        18596,
+        18595,
+        18594,
+        18593,
+        18592,
+        18591,
+        18590,
+        18589,
+        18588,
+        18587,
+        18586,
+        18585,
+        18584,
+        18583,
+        18582,
+        18581,
+        18580
+      ]
+    },
+    {
+      "skill": 25311,
+      "rank": 0,
+      "rune": 0,
+      "rolls": 0,
+      "trace": [
+        18606,
+        18605,
+        18604,
+        18603,
+        18602,
+        18601,
+        18600,
+        18599,
+        18598,
+        18597,
+        18596,
+        18595,
+        18594,
+        18593,
+        18592,
+        18591,
+        18590,
+        18589,
+        18588,
+        18587,
+        18586,
+        18585,
+        18584,
+        18583,
+        18582,
+        18581,
+        18580
+      ]
+    },
+    {
+      "skill": 25312,
+      "rank": 0,
+      "rune": 0,
+      "rolls": 0,
+      "trace": [
+        18606,
+        18605,
+        18604,
+        18603,
+        18602,
+        18601,
+        18600,
+        18599,
+        18598,
+        18597,
+        18596,
+        18595,
+        18594,
+        18593,
+        18592,
+        18591,
+        18590,
+        18589,
+        18588,
+        18587,
+        18586,
+        18585,
+        18584,
+        18583,
+        18582,
+        18581,
+        18580
+      ]
+    },
+    {
+      "skill": 25313,
+      "rank": 0,
+      "rune": 0,
+      "rolls": 0,
+      "trace": [
+        18606,
+        18605,
+        18604,
+        18603,
+        18602,
+        18601,
+        18600,
+        18599,
+        18598,
+        18597,
+        18596,
+        18595,
+        18594,
+        18593,
+        18592,
+        18591,
+        18590,
+        18589,
+        18588,
+        18587,
+        18586,
+        18585,
+        18584,
+        18583,
+        18582,
+        18581,
+        18580
+      ]
+    },
+    {
+      "skill": 25600,
+      "rank": 0,
+      "rune": 0,
+      "rolls": 0,
+      "trace": [
+        18606,
+        18605,
+        18604,
+        18603,
+        18602,
+        18601,
+        18600,
+        18599,
+        18598,
+        18597,
+        18596,
+        18595,
+        18594,
+        18593,
+        18592,
+        18591,
+        18590,
+        18589,
+        18588,
+        18587,
+        18586,
+        18585,
+        18584,
+        18583,
+        18582,
+        18581,
+        18580
+      ]
+    },
+    {
+      "skill": 25601,
+      "rank": 0,
+      "rune": 0,
+      "rolls": 0,
+      "trace": [
+        18606,
+        18605,
+        18604,
+        18603,
+        18602,
+        18601,
+        18600,
+        18599,
+        18598,
+        18597,
+        18596,
+        18595,
+        18594,
+        18593,
+        18592,
+        18591,
+        18590,
+        18589,
+        18588,
+        18587,
+        18586,
+        18585,
+        18584,
+        18583,
+        18582,
+        18581,
+        18580
+      ]
+    },
+    {
+      "skill": 25340,
+      "rank": 0,
+      "rune": 0,
+      "rolls": 0,
+      "trace": [
+        18606,
+        18605,
+        18604,
+        18603,
+        18602,
+        18601,
+        18600,
+        18599,
+        18598,
+        18597,
+        18596,
+        18595,
+        18594,
+        18593,
+        18592,
+        18591,
+        18590,
+        18589,
+        18588,
+        18587,
+        18586,
+        18585,
+        18584,
+        18583,
+        18582,
+        18581,
+        18580
+      ]
+    },
+    {
+      "skill": 25360,
+      "rank": 0,
+      "rune": 0,
+      "rolls": 0,
+      "trace": [
+        18606,
+        18605,
+        18604,
+        18603,
+        18602,
+        18601,
+        18600,
+        18599,
+        18598,
+        18597,
+        18596,
+        18595,
+        18594,
+        18593,
+        18592,
+        18591,
+        18590,
+        18589,
+        18588,
+        18587,
+        18586,
+        18585,
+        18584,
+        18583,
+        18582,
+        18581,
+        18580
+      ]
+    },
+    {
+      "skill": 25590,
+      "rank": 0,
+      "rune": 0,
+      "rolls": 0,
+      "trace": [
+        18606,
+        18605,
+        18604,
+        18603,
+        18602,
+        18601,
+        18600,
+        18599,
+        18598,
+        18597,
+        18596,
+        18595,
+        18594,
+        18593,
+        18592,
+        18591,
+        18590,
+        18589,
+        18588,
+        18587,
+        18586,
+        18585,
+        18584,
+        18583,
+        18582,
+        18581,
+        18580
+      ]
+    },
+    {
+      "skill": 25591,
+      "rank": 0,
+      "rune": 0,
+      "rolls": 0,
+      "trace": [
+        18606,
+        18605,
+        18604,
+        18603,
+        18602,
+        18601,
+        18600,
+        18599,
+        18598,
+        18597,
+        18596,
+        18595,
+        18594,
+        18593,
+        18592,
+        18591,
+        18590,
+        18589,
+        18588,
+        18587,
+        18586,
+        18585,
+        18584,
+        18583,
+        18582,
+        18581,
+        18580
+      ]
+    },
+    {
+      "skill": 25592,
+      "rank": 0,
+      "rune": 0,
+      "rolls": 0,
+      "trace": [
+        18606,
+        18605,
+        18604,
+        18603,
+        18602,
+        18601,
+        18600,
+        18599,
+        18598,
+        18597,
+        18596,
+        18595,
+        18594,
+        18593,
+        18592,
+        18591,
+        18590,
+        18589,
+        18588,
+        18587,
+        18586,
+        18585,
+        18584,
+        18583,
+        18582,
+        18581,
+        18580
+      ]
+    },
+    {
+      "skill": 2741,
+      "rank": 0,
+      "rune": 0,
+      "rolls": 0,
+      "trace": [
+        18606,
+        18605,
+        18604,
+        18603,
+        18602,
+        18601,
+        18600,
+        18599,
+        18598,
+        18597,
+        18596,
+        18595,
+        18594,
+        18593,
+        18592,
+        18591,
+        18590,
+        18589,
+        18588,
+        18587,
+        18586,
+        18585,
+        18584,
+        18583,
+        18582,
+        18581,
+        18580
+      ]
+    },
+    {
+      "skill": 2738,
+      "rank": 0,
+      "rune": 0,
+      "rolls": 0,
+      "trace": [
+        18606,
+        18605,
+        18604,
+        18603,
+        18602,
+        18601,
+        18600,
+        18599,
+        18598,
+        18597,
+        18596,
+        18595,
+        18594,
+        18593,
+        18592,
+        18591,
+        18590,
+        18589,
+        18588,
+        18587,
+        18586,
+        18585,
+        18584,
+        18583,
+        18582,
+        18581,
+        18580
+      ]
+    },
+    {
+      "skill": 9999,
+      "rank": 0,
+      "rune": 0,
+      "rolls": 0,
+      "trace": [
+        18606,
+        18605,
+        18604,
+        18603,
+        18602,
+        18601,
+        18600,
+        18599,
+        18598,
+        18597,
+        18596,
+        18595,
+        18594,
+        18593,
+        18592,
+        18591,
+        18590,
+        18589,
+        18588,
+        18587,
+        18586,
+        18585,
+        18584,
+        18583,
+        18582,
+        18581,
+        18580
+      ]
+    }
+  ],
+  "ws_verified": false,
+  "probability_quantified": false,
+  "gui_verified": false
+}

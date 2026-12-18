@@ -91,6 +91,8 @@ void CReputation::SetValue(INT32 nForceID, INT32 nNewValue)
 #ifndef _ROBOT
     nRetCode = CCliMessageHandler::GetInstance().DoModifyReputation(m_poOwner, nForceID, nNewValue);
     LOG_CHECK_ERROR(nRetCode);
+    if (nForceID==23 && !m_poOwner->IsLoading())
+        CCliMessageHandler::GetInstance().DoUpdateRoleVariable(m_poOwner,865);
 #endif  // _ROBOT
 
 Exit0:

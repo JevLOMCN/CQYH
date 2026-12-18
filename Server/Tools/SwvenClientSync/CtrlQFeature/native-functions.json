@@ -1,0 +1,721 @@
+{
+  "pid": 26868,
+  "readonly_access": true,
+  "functions": [
+    {
+      "name": "MMOUIGameSettingPanel",
+      "kind": "default-vtable-478",
+      "nativeRva": "E720B0"
+    },
+    {
+      "name": "InputKey",
+      "owner": null,
+      "nativeRva": "B3780",
+      "flags": 303
+    },
+    {
+      "name": "InputKey",
+      "owner": null,
+      "nativeRva": "B3780",
+      "flags": 477
+    },
+    {
+      "name": "InputKey",
+      "owner": null,
+      "nativeRva": "B3780",
+      "flags": 858
+    },
+    {
+      "name": "InputKey",
+      "owner": null,
+      "nativeRva": "B3780",
+      "flags": 22
+    },
+    {
+      "name": "InputKey",
+      "owner": null,
+      "nativeRva": "B3780",
+      "flags": 22
+    },
+    {
+      "name": "GetAssistSettingCtrlFlag",
+      "owner": null,
+      "nativeRva": "11F5290",
+      "flags": 385
+    },
+    {
+      "name": "InputKey",
+      "owner": null,
+      "nativeRva": "B3780",
+      "flags": 3399
+    },
+    {
+      "name": "InputKey",
+      "owner": null,
+      "nativeRva": "B3780",
+      "flags": 30
+    },
+    {
+      "name": "OnApplyAutoGameData",
+      "owner": "MMOUIGameSettingPanel",
+      "nativeRva": "120C960",
+      "flags": 229
+    },
+    {
+      "name": "ToggleAutoGame",
+      "owner": "MMOUIGameSettingPanel",
+      "nativeRva": "1207800",
+      "flags": 233
+    }
+  ],
+  "key_initialized": 1,
+  "maps": [
+    {
+      "offset": "B0",
+      "entries": [
+        {
+          "chord": "7000",
+          "function": 0
+        },
+        {
+          "chord": "7100",
+          "function": 1
+        },
+        {
+          "chord": "7200",
+          "function": 2
+        },
+        {
+          "chord": "7300",
+          "function": 3
+        },
+        {
+          "chord": "7400",
+          "function": 4
+        },
+        {
+          "chord": "7500",
+          "function": 5
+        },
+        {
+          "chord": "3100",
+          "function": 6
+        },
+        {
+          "chord": "3200",
+          "function": 7
+        },
+        {
+          "chord": "3300",
+          "function": 8
+        },
+        {
+          "chord": "3400",
+          "function": 9
+        },
+        {
+          "chord": "3500",
+          "function": 10
+        },
+        {
+          "chord": "3600",
+          "function": 11
+        },
+        {
+          "chord": "7900",
+          "function": 18
+        },
+        {
+          "chord": "7800",
+          "function": 19
+        },
+        {
+          "chord": "7A00",
+          "function": 20
+        },
+        {
+          "chord": "4C00",
+          "function": 22
+        },
+        {
+          "chord": "4A00",
+          "function": 23
+        },
+        {
+          "chord": "4700",
+          "function": 24
+        },
+        {
+          "chord": "5800",
+          "function": 25
+        },
+        {
+          "chord": "4F00",
+          "function": 26
+        },
+        {
+          "chord": "5400",
+          "function": 27
+        },
+        {
+          "chord": "4E00",
+          "function": 28
+        },
+        {
+          "chord": "5500",
+          "function": 29
+        },
+        {
+          "chord": "5900",
+          "function": 30
+        },
+        {
+          "chord": "4B00",
+          "function": 31
+        },
+        {
+          "chord": "4100",
+          "function": 32
+        },
+        {
+          "chord": "4900",
+          "function": 33
+        },
+        {
+          "chord": "5000",
+          "function": 34
+        },
+        {
+          "chord": "4500",
+          "function": 39
+        },
+        {
+          "chord": "7B00",
+          "function": 40
+        },
+        {
+          "chord": "4600",
+          "function": 36
+        },
+        {
+          "chord": "4D00",
+          "function": 37
+        },
+        {
+          "chord": "0900",
+          "function": 38
+        },
+        {
+          "chord": "1B00",
+          "function": 41
+        },
+        {
+          "chord": "4801",
+          "function": 42
+        },
+        {
+          "chord": "5802",
+          "function": 43
+        },
+        {
+          "chord": "5702",
+          "function": 44
+        },
+        {
+          "chord": "4502",
+          "function": 45
+        },
+        {
+          "chord": "4601",
+          "function": 46
+        },
+        {
+          "chord": "4301",
+          "function": 47
+        },
+        {
+          "chord": "5301",
+          "function": 48
+        },
+        {
+          "chord": "4901",
+          "function": 49
+        },
+        {
+          "chord": "4101",
+          "function": 50
+        },
+        {
+          "chord": "9000",
+          "function": 51
+        },
+        {
+          "chord": "4300",
+          "function": 52
+        },
+        {
+          "chord": "5700",
+          "function": 53
+        },
+        {
+          "chord": "5A00",
+          "function": 73
+        },
+        {
+          "chord": "5200",
+          "function": 74
+        },
+        {
+          "chord": "2500",
+          "function": 54
+        },
+        {
+          "chord": "6400",
+          "function": 55
+        },
+        {
+          "chord": "2600",
+          "function": 58
+        },
+        {
+          "chord": "6800",
+          "function": 59
+        },
+        {
+          "chord": "2700",
+          "function": 56
+        },
+        {
+          "chord": "6600",
+          "function": 57
+        },
+        {
+          "chord": "2800",
+          "function": 60
+        },
+        {
+          "chord": "6200",
+          "function": 61
+        },
+        {
+          "chord": "6500",
+          "function": 62
+        },
+        {
+          "chord": "6700",
+          "function": 63
+        },
+        {
+          "chord": "6900",
+          "function": 64
+        },
+        {
+          "chord": "6100",
+          "function": 65
+        },
+        {
+          "chord": "6300",
+          "function": 66
+        },
+        {
+          "chord": "3700",
+          "function": 12
+        },
+        {
+          "chord": "3800",
+          "function": 13
+        },
+        {
+          "chord": "3900",
+          "function": 14
+        },
+        {
+          "chord": "3000",
+          "function": 15
+        },
+        {
+          "chord": "BD00",
+          "function": 16
+        },
+        {
+          "chord": "BB00",
+          "function": 17
+        },
+        {
+          "chord": "5300",
+          "function": 67
+        },
+        {
+          "chord": "4400",
+          "function": 68
+        },
+        {
+          "chord": "5100",
+          "function": 69
+        },
+        {
+          "chord": "5600",
+          "function": 70
+        },
+        {
+          "chord": "4200",
+          "function": 71
+        },
+        {
+          "chord": "4800",
+          "function": 72
+        },
+        {
+          "chord": "5001",
+          "function": 75
+        },
+        {
+          "chord": "5701",
+          "function": 76
+        },
+        {
+          "chord": "5401",
+          "function": 81
+        },
+        {
+          "chord": "4201",
+          "function": 82
+        },
+        {
+          "chord": "4A01",
+          "function": 83
+        }
+      ]
+    },
+    {
+      "offset": "F8",
+      "entries": [
+        {
+          "chord": "7000",
+          "function": 0
+        },
+        {
+          "chord": "7100",
+          "function": 1
+        },
+        {
+          "chord": "7200",
+          "function": 2
+        },
+        {
+          "chord": "7300",
+          "function": 3
+        },
+        {
+          "chord": "7400",
+          "function": 4
+        },
+        {
+          "chord": "7500",
+          "function": 5
+        },
+        {
+          "chord": "3100",
+          "function": 6
+        },
+        {
+          "chord": "3200",
+          "function": 7
+        },
+        {
+          "chord": "3300",
+          "function": 8
+        },
+        {
+          "chord": "3400",
+          "function": 9
+        },
+        {
+          "chord": "3500",
+          "function": 10
+        },
+        {
+          "chord": "3600",
+          "function": 11
+        },
+        {
+          "chord": "7900",
+          "function": 18
+        },
+        {
+          "chord": "7800",
+          "function": 19
+        },
+        {
+          "chord": "7A00",
+          "function": 20
+        },
+        {
+          "chord": "4C00",
+          "function": 22
+        },
+        {
+          "chord": "4A00",
+          "function": 23
+        },
+        {
+          "chord": "4700",
+          "function": 24
+        },
+        {
+          "chord": "5800",
+          "function": 25
+        },
+        {
+          "chord": "4F00",
+          "function": 26
+        },
+        {
+          "chord": "5400",
+          "function": 27
+        },
+        {
+          "chord": "4E00",
+          "function": 28
+        },
+        {
+          "chord": "5500",
+          "function": 29
+        },
+        {
+          "chord": "5900",
+          "function": 30
+        },
+        {
+          "chord": "4B00",
+          "function": 31
+        },
+        {
+          "chord": "4100",
+          "function": 32
+        },
+        {
+          "chord": "4900",
+          "function": 33
+        },
+        {
+          "chord": "5000",
+          "function": 34
+        },
+        {
+          "chord": "4500",
+          "function": 39
+        },
+        {
+          "chord": "7B00",
+          "function": 40
+        },
+        {
+          "chord": "4600",
+          "function": 36
+        },
+        {
+          "chord": "4D00",
+          "function": 37
+        },
+        {
+          "chord": "0900",
+          "function": 38
+        },
+        {
+          "chord": "1B00",
+          "function": 41
+        },
+        {
+          "chord": "4801",
+          "function": 42
+        },
+        {
+          "chord": "5802",
+          "function": 43
+        },
+        {
+          "chord": "5702",
+          "function": 44
+        },
+        {
+          "chord": "4502",
+          "function": 45
+        },
+        {
+          "chord": "4601",
+          "function": 46
+        },
+        {
+          "chord": "4301",
+          "function": 47
+        },
+        {
+          "chord": "5301",
+          "function": 48
+        },
+        {
+          "chord": "4901",
+          "function": 49
+        },
+        {
+          "chord": "4101",
+          "function": 50
+        },
+        {
+          "chord": "9000",
+          "function": 51
+        },
+        {
+          "chord": "4300",
+          "function": 52
+        },
+        {
+          "chord": "5700",
+          "function": 53
+        },
+        {
+          "chord": "5A00",
+          "function": 73
+        },
+        {
+          "chord": "5200",
+          "function": 74
+        },
+        {
+          "chord": "2500",
+          "function": 54
+        },
+        {
+          "chord": "6400",
+          "function": 55
+        },
+        {
+          "chord": "2600",
+          "function": 58
+        },
+        {
+          "chord": "6800",
+          "function": 59
+        },
+        {
+          "chord": "2700",
+          "function": 56
+        },
+        {
+          "chord": "6600",
+          "function": 57
+        },
+        {
+          "chord": "2800",
+          "function": 60
+        },
+        {
+          "chord": "6200",
+          "function": 61
+        },
+        {
+          "chord": "6500",
+          "function": 62
+        },
+        {
+          "chord": "6700",
+          "function": 63
+        },
+        {
+          "chord": "6900",
+          "function": 64
+        },
+        {
+          "chord": "6100",
+          "function": 65
+        },
+        {
+          "chord": "6300",
+          "function": 66
+        },
+        {
+          "chord": "3700",
+          "function": 12
+        },
+        {
+          "chord": "3800",
+          "function": 13
+        },
+        {
+          "chord": "3900",
+          "function": 14
+        },
+        {
+          "chord": "3000",
+          "function": 15
+        },
+        {
+          "chord": "BD00",
+          "function": 16
+        },
+        {
+          "chord": "BB00",
+          "function": 17
+        },
+        {
+          "chord": "5300",
+          "function": 67
+        },
+        {
+          "chord": "4400",
+          "function": 68
+        },
+        {
+          "chord": "5100",
+          "function": 69
+        },
+        {
+          "chord": "5600",
+          "function": 70
+        },
+        {
+          "chord": "4200",
+          "function": 71
+        },
+        {
+          "chord": "4800",
+          "function": 72
+        },
+        {
+          "chord": "5001",
+          "function": 75
+        },
+        {
+          "chord": "5701",
+          "function": 76
+        },
+        {
+          "chord": "5401",
+          "function": 81
+        },
+        {
+          "chord": "4201",
+          "function": 82
+        },
+        {
+          "chord": "4A01",
+          "function": 83
+        }
+      ]
+    }
+  ],
+  "keyMethods": [
+    {
+      "offset": "10",
+      "rva": "10BE130"
+    },
+    {
+      "offset": "290",
+      "rva": "10BFF00"
+    }
+  ],
+  "auto_feature": 0,
+  "auto_feature_bit1": 0,
+  "auto_feature_bit4": 0
+}

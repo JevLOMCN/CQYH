@@ -10,7 +10,7 @@ level_define = {
 		type = 'number',
 		default = 1,
 		min = 1,
-		max=2100000000,
+		max=4294967295,
 	},
 	Pow = {
 		type = 'number',

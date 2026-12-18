@@ -1,0 +1,8 @@
+{
+  "success": true,
+  "exit_code": 0,
+  "source_sha256": "73431953c73ef0edeb65e2a079b0782c460ad0f03097cb4603a430107dfcc009",
+  "syntax_only": true,
+  "shared_build": false,
+  "ws_verified": false
+}

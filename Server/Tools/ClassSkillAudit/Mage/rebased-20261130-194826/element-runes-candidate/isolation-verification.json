@@ -1,0 +1,426 @@
+{
+  "success": true,
+  "runtime_unchanged": true,
+  "candidate": "D:\\1.05\\1.05CQYH\\CQYH\\Server\\Tools\\ClassSkillAudit\\Mage\\rebased-20261130-194826\\element-runes-candidate",
+  "new_nodes": 63,
+  "new_auras": [
+    25540,
+    25541,
+    25571,
+    25572,
+    25573,
+    25574,
+    25580,
+    25581,
+    25582,
+    25583,
+    25584,
+    25585,
+    25586,
+    25587,
+    25588,
+    25589,
+    25510,
+    25511,
+    25590,
+    25593,
+    25594,
+    25595,
+    27380,
+    25512,
+    25513,
+    25514,
+    25515,
+    25516,
+    25517,
+    25518,
+    25519,
+    25520,
+    25521,
+    25525,
+    25533
+  ],
+  "cost_rows": 16,
+  "missile_cells": 6,
+  "verified": "Only allowed mage cells, additive aura rows and appended Mage MDF nodes differ",
+  "deltas": [
+    {
+      "id": 2551,
+      "field": "OnExCast1",
+      "old": "0",
+      "new": "103"
+    },
+    {
+      "id": 2552,
+      "field": "HardTime",
+      "old": "750",
+      "new": "2000"
+    },
+    {
+      "id": 2552,
+      "field": "OnExCast1",
+      "old": "0",
+      "new": "103"
+    },
+    {
+      "id": 2552,
+      "field": "BeforeEffect",
+      "old": "0",
+      "new": "18609"
+    },
+    {
+      "id": 2553,
+      "field": "HardTime",
+      "old": "750",
+      "new": "2000"
+    },
+    {
+      "id": 2553,
+      "field": "OnExCast1",
+      "old": "0",
+      "new": "103"
+    },
+    {
+      "id": 2553,
+      "field": "OnExCast2",
+      "old": "0",
+      "new": "103"
+    },
+    {
+      "id": 2553,
+      "field": "OnExCast3",
+      "old": "0",
+      "new": "103"
+    },
+    {
+      "id": 2553,
+      "field": "BeforeEffect",
+      "old": "0",
+      "new": "18610"
+    },
+    {
+      "id": 2554,
+      "field": "MaxDistance",
+      "old": "0",
+      "new": "640"
+    },
+    {
+      "id": 2554,
+      "field": "MaxGrids",
+      "old": "10",
+      "new": "5"
+    },
+    {
+      "id": 2554,
+      "field": "OnExCast1",
+      "old": "0",
+      "new": "18614"
+    },
+    {
+      "id": 2554,
+      "field": "MaxDistance",
+      "old": "0",
+      "new": "640"
+    },
+    {
+      "id": 2554,
+      "field": "MaxGrids",
+      "old": "10",
+      "new": "5"
+    },
+    {
+      "id": 2554,
+      "field": "OnExCast1",
+      "old": "0",
+      "new": "18614"
+    },
+    {
+      "id": 2554,
+      "field": "MaxDistance",
+      "old": "0",
+      "new": "640"
+    },
+    {
+      "id": 2554,
+      "field": "MaxGrids",
+      "old": "10",
+      "new": "5"
+    },
+    {
+      "id": 2554,
+      "field": "OnExCast1",
+      "old": "0",
+      "new": "18614"
+    },
+    {
+      "id": 2555,
+      "field": "OnPrepare",
+      "old": "12800",
+      "new": "0"
+    },
+    {
+      "id": 2555,
+      "field": "BeforeEffect",
+      "old": "7430",
+      "new": "0"
+    },
+    {
+      "id": 2557,
+      "field": "CastType",
+      "old": "0",
+      "new": "1"
+    },
+    {
+      "id": 2557,
+      "field": "TargetObjectType",
+      "old": "3",
+      "new": "1"
+    },
+    {
+      "id": 2557,
+      "field": "HardTime",
+      "old": "0",
+      "new": "725"
+    },
+    {
+      "id": 2557,
+      "field": "ExCastTime1",
+      "old": "0",
+      "new": "250"
+    },
+    {
+      "id": 2557,
+      "field": "OnExCast1",
+      "old": "0",
+      "new": "18616"
+    },
+    {
+      "id": 2557,
+      "field": "CastType",
+      "old": "0",
+      "new": "1"
+    },
+    {
+      "id": 2557,
+      "field": "TargetObjectType",
+      "old": "3",
+      "new": "1"
+    },
+    {
+      "id": 2557,
+      "field": "HardTime",
+      "old": "0",
+      "new": "725"
+    },
+    {
+      "id": 2557,
+      "field": "ExCastTime1",
+      "old": "0",
+      "new": "250"
+    },
+    {
+      "id": 2557,
+      "field": "OnExCast1",
+      "old": "0",
+      "new": "18616"
+    },
+    {
+      "id": 2557,
+      "field": "CastType",
+      "old": "0",
+      "new": "1"
+    },
+    {
+      "id": 2557,
+      "field": "TargetObjectType",
+      "old": "3",
+      "new": "1"
+    },
+    {
+      "id": 2557,
+      "field": "HardTime",
+      "old": "0",
+      "new": "725"
+    },
+    {
+      "id": 2557,
+      "field": "ExCastTime1",
+      "old": "0",
+      "new": "250"
+    },
+    {
+      "id": 2557,
+      "field": "OnExCast1",
+      "old": "0",
+      "new": "18616"
+    },
+    {
+      "id": 2557,
+      "field": "CastType",
+      "old": "0",
+      "new": "1"
+    },
+    {
+      "id": 2557,
+      "field": "TargetObjectType",
+      "old": "3",
+      "new": "1"
+    },
+    {
+      "id": 2557,
+      "field": "HardTime",
+      "old": "0",
+      "new": "725"
+    },
+    {
+      "id": 2557,
+      "field": "ExCastTime1",
+      "old": "0",
+      "new": "250"
+    },
+    {
+      "id": 2557,
+      "field": "OnExCast1",
+      "old": "0",
+      "new": "18616"
+    },
+    {
+      "id": 2559,
+      "field": "OnExCast1",
+      "old": "0",
+      "new": "18625"
+    },
+    {
+      "id": 2559,
+      "field": "OnExCast1",
+      "old": "0",
+      "new": "18625"
+    },
+    {
+      "id": 2559,
+      "field": "OnExCast1",
+      "old": "0",
+      "new": "18625"
+    },
+    {
+      "id": 2559,
+      "field": "OnExCast1",
+      "old": "0",
+      "new": "18625"
+    },
+    {
+      "id": 25590,
+      "field": "TrigEvent",
+      "old": "1",
+      "new": "0"
+    },
+    {
+      "id": 25590,
+      "field": "ElementaryType",
+      "old": "0",
+      "new": "3"
+    },
+    {
+      "id": 25590,
+      "field": "MaxTargetCount",
+      "old": "1",
+      "new": "20"
+    },
+    {
+      "id": 25590,
+      "field": "BeforeEffect",
+      "old": "0",
+      "new": "18626"
+    },
+    {
+      "id": 25591,
+      "field": "TrigEvent",
+      "old": "1",
+      "new": "0"
+    },
+    {
+      "id": 25591,
+      "field": "ElementaryType",
+      "old": "0",
+      "new": "4"
+    },
+    {
+      "id": 25591,
+      "field": "MaxTargetCount",
+      "old": "1",
+      "new": "20"
+    },
+    {
+      "id": 25591,
+      "field": "BeforeEffect",
+      "old": "0",
+      "new": "18627"
+    },
+    {
+      "id": 25592,
+      "field": "TrigEvent",
+      "old": "1",
+      "new": "0"
+    },
+    {
+      "id": 25592,
+      "field": "ElementaryType",
+      "old": "0",
+      "new": "6"
+    },
+    {
+      "id": 25592,
+      "field": "MaxTargetCount",
+      "old": "1",
+      "new": "20"
+    },
+    {
+      "id": 25592,
+      "field": "BeforeEffect",
+      "old": "0",
+      "new": "18628"
+    },
+    {
+      "id": 2560,
+      "field": "OnExCast1",
+      "old": "0",
+      "new": "71"
+    },
+    {
+      "id": 2560,
+      "field": "OnPrepare",
+      "old": "0",
+      "new": "17"
+    },
+    {
+      "id": 2560,
+      "field": "OnCast",
+      "old": "0",
+      "new": "18611"
+    },
+    {
+      "id": 25600,
+      "field": "OnCast",
+      "old": "0",
+      "new": "105"
+    },
+    {
+      "id": 25601,
+      "field": "OnCast",
+      "old": "0",
+      "new": "103"
+    },
+    {
+      "id": 2738,
+      "field": "OnEquip",
+      "old": "0",
+      "new": "18663"
+    }
+  ],
+  "input_sha256": {
+    "spell.txt": "653a923c1ea62fef57d5da7e6f5a1abcf1ec43a830365e8e14f2ec0071dec36d",
+    "modifier_tree.mdf": "a0f9921c65629c1d49a6daa30c5106627d8b26791da099f5370190e30ce06bd7"
+  },
+  "gui_verified": false,
+  "ws_verified": false
+}

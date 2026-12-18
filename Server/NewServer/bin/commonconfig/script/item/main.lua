@@ -282,7 +282,7 @@ function OnUseIncreaseLuck(pItem, pRole)
 		-- Send a screen announcement
 		local new_luck = weapon.m_iteminfo.m_byLuck;
 		if new_luck >= 5 then
-			local msg_luck = string.format("Player [%s] weapon gained [Luck+%d]", pRole:GetName(), weapon.m_iteminfo.m_byLuck);
+			local msg_luck = string.format("玩家[%s]的武器获得幸运+%d", pRole:GetName(), weapon.m_iteminfo.m_byLuck);
 			-- print("msg_luck: "..msg_luck);
 			pRole:Say(cctServer, cltTvShow, msg_luck);
 		end
@@ -325,7 +325,7 @@ function OnUseIncreaseLuckAdvanced(pItem, pRole)
 	-- Send a screen announcement
 	local new_luck = weapon.m_iteminfo.m_byLuck;
 	if new_luck >= 5 then
-		local msg_luck = string.format("Player [%s] weapon gained [Luck+%d]", pRole:GetName(), weapon.m_iteminfo.m_byLuck);
+		local msg_luck = string.format("玩家[%s]的武器获得幸运+%d", pRole:GetName(), weapon.m_iteminfo.m_byLuck);
 		-- print("msg_luck: "..msg_luck);
 		pRole:Say(cctServer, cltTvShow, msg_luck);
 	end
@@ -366,7 +366,7 @@ function WeaponLevelUp(pItem, pRole)
 		pRole:GetScene():Say(pRole:GetObjID(), cltTvShow, "Equip a weapon before using this item.");
 		return errItemNoConsumeUse;
 	end
-	local cur_attr =  weapon.m_iteminfo.m_byLevelupPhyPoint + weapon.m_iteminfo.m_byLevelupMagPoint + weapon.m_iteminfo.m_byLevelupTaoPoint;
+	local cur_attr =  weapon.m_iteminfo.UpgradeTotal;
 	if cur_attr > 6 then
 		pRole:GetScene():Say(pRole:GetObjID(), cltTvShow, "Your weapon has reached the current maximum enhancement level and cannot be enhanced again!");
 		return errItemNoConsumeUse;
@@ -402,7 +402,7 @@ function WeaponLevelUp1(pItem, pRole)--Guaranteed upgrade from 5 to 6
 		pRole:GetScene():Say(pRole:GetObjID(), cltTvShow, "Equip a weapon before using this item.");
 		return errItemNoConsumeUse;
 	end
-	local cur_attr =  weapon.m_iteminfo.m_byLevelupPhyPoint + weapon.m_iteminfo.m_byLevelupMagPoint + weapon.m_iteminfo.m_byLevelupTaoPoint;
+	local cur_attr =  weapon.m_iteminfo.UpgradeTotal;
 	if cur_attr ~= 5 then
 		pRole:GetScene():Say(pRole:GetObjID(), cltTvShow, "You must wield a +5 weapon to use this item, or the weapon cannot withstand the power of the Divine Dragon Blood!");
 		return errItemNoConsumeUse;
@@ -417,7 +417,7 @@ function WeaponLevelUp2(pItem, pRole)--Guaranteed upgrade from 6 to 7
 		pRole:GetScene():Say(pRole:GetObjID(), cltTvShow, "Equip a weapon before using this item.");
 		return errItemNoConsumeUse;
 	end
-	local cur_attr =  weapon.m_iteminfo.m_byLevelupPhyPoint + weapon.m_iteminfo.m_byLevelupMagPoint + weapon.m_iteminfo.m_byLevelupTaoPoint;
+	local cur_attr =  weapon.m_iteminfo.UpgradeTotal;
 	if cur_attr ~= 6 then
 		pRole:GetScene():Say(pRole:GetObjID(), cltTvShow, "You must wield a +6 weapon to use this item, or the weapon cannot withstand the power of the Holy Dragon Blood!");
 		return errItemNoConsumeUse;
@@ -1490,7 +1490,7 @@ function zhuanyong3 (pItem, pRole)
 		pRole:GetScene():Say(pRole:GetObjID(), cltTvShow, "Equip a weapon before using this item.");
 		return errItemNoConsumeUse;
 	end
-	local cur_attr =  weapon.m_iteminfo.m_byLevelupPhyPoint + weapon.m_iteminfo.m_byLevelupMagPoint + weapon.m_iteminfo.m_byLevelupTaoPoint;
+	local cur_attr =  weapon.m_iteminfo.UpgradeTotal;
 	result = bag:WeaponLevelUp(200);
 	return result;
 end
@@ -1568,9 +1568,7 @@ function qianghua_boli(pItem, pRole)		--Extract enhancement level from the curre
 		return errItemNoConsumeUse;
 	end
 	
-	local qianghua = weapon.m_iteminfo.m_byLevelupPhyPoint + 
-	                weapon.m_iteminfo.m_byLevelupMagPoint + 
-	                weapon.m_iteminfo.m_byLevelupTaoPoint;
+	local qianghua = weapon.m_iteminfo.UpgradeTotal;
 	if qianghua < 7 then
 		pRole:GetScene():Say(pRole:GetObjID(), cltTvShow, "The equipped weapon is not fully enhanced, so the enhancement value cannot be stripped.");
 		return errItemNoConsumeUse;
@@ -3316,3 +3314,8 @@ Include("script/item/package.lua")
 Include("script/item/jump.lua")
 Include("script/item/quest.lua")
 Include("script/item/mount_wing.lua")
+Include("script/item/silver_packs.lua")
+
+Include("script/item/ws_double_exp.lua")
+
+Include("script/item/ws_destiny.lua")

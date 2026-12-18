@@ -1,0 +1,276 @@
+{
+  "release": "Final-After-5530527a-20261207-v4",
+  "branch": "codex/ws-sync-105",
+  "base_commit": "5530527ae7a6cc4189ae45a3dfdce588fa5d6e1a",
+  "server_required_files": 26,
+  "client_files": 3,
+  "client_changes_since_base": false,
+  "client_note": "same previous mount batch; unnecessary to replace again if already installed",
+  "no_install_script": true,
+  "remote_deployed": false,
+  "local_restart_for_packaging": false,
+  "gui_verified": false,
+  "new_ws_tests_for_packaging": false,
+  "new_gs_built_for_dragon_ice": true,
+  "dragon_ice_parameter_checks": 56,
+  "physical_cadence_checks": 1810,
+  "gs_sha256": "74b03fa12020abd671bea7549c8e2333214619a9a7a05051d6c705c12abe1a44",
+  "gate_sha256": "599331eead32dfc615e11c34394e21dce8550245f2fe6d9469d0d37094d73899",
+  "manage_sha256": "1868276c6a6cc8ea1e33dc2d3084e6bf075c79e474a57a6b5073fe0973c0876b",
+  "table_shape_checks": {
+    "aura.txt": {
+      "columns": 60,
+      "rows": 2203
+    },
+    "spell.txt": {
+      "columns": 181,
+      "rows": 3890
+    },
+    "missile.txt": {
+      "columns": 28,
+      "rows": 782
+    },
+    "npc.txt": {
+      "columns": 106,
+      "rows": 2591
+    },
+    "scene.txt": {
+      "columns": 242,
+      "rows": 247
+    },
+    "mail_template.txt": {
+      "columns": 5,
+      "rows": 213
+    }
+  },
+  "files": [
+    {
+      "path": "服务端/runtime/bin/gameserver/gameserver64.exe",
+      "kind": "server-required",
+      "size": 24693248,
+      "sha256": "74b03fa12020abd671bea7549c8e2333214619a9a7a05051d6c705c12abe1a44"
+    },
+    {
+      "path": "服务端/runtime/bin/gateserver/gateserver64.exe",
+      "kind": "server-required",
+      "size": 9991680,
+      "sha256": "599331eead32dfc615e11c34394e21dce8550245f2fe6d9469d0d37094d73899"
+    },
+    {
+      "path": "服务端/runtime/bin/manageserver/manageserver64.exe",
+      "kind": "server-required",
+      "size": 14398464,
+      "sha256": "1868276c6a6cc8ea1e33dc2d3084e6bf075c79e474a57a6b5073fe0973c0876b"
+    },
+    {
+      "path": "服务端/runtime/bin/commonconfig/setting/aura.txt",
+      "kind": "server-required",
+      "size": 807436,
+      "sha256": "779f462617a2707574670c1eba1ab28a5e0a250e567010161982c67711eb7675"
+    },
+    {
+      "path": "服务端/runtime/bin/commonconfig/setting/modifier_tree.mdf",
+      "kind": "server-required",
+      "size": 60904768,
+      "sha256": "abfc853573ef6f6c1d9f57bc97b3fc75838af7bdd8fd7cf38a1700366f7ed87b"
+    },
+    {
+      "path": "服务端/runtime/bin/commonconfig/setting/spell.txt",
+      "kind": "server-required",
+      "size": 4467442,
+      "sha256": "1c302a4fa2b417c6ebdd287e1472ca05f4740c61dceeb2adb006c740576b0d21"
+    },
+    {
+      "path": "服务端/runtime/bin/commonconfig/setting/missile.txt",
+      "kind": "server-required",
+      "size": 152950,
+      "sha256": "889c1d346a81093fb70d62d31e6eecd443bd030c434b94c97643a3e8019fa297"
+    },
+    {
+      "path": "服务端/runtime/bin/commonconfig/setting/ws_mount_defaults.txt",
+      "kind": "server-required",
+      "size": 686,
+      "sha256": "9ece82abb9b990c9ca7a879445fac270c9bcfb6fc66022ca3b8dd72aa6980f23"
+    },
+    {
+      "path": "服务端/runtime/bin/commonconfig/setting/ws_mount_effects.txt",
+      "kind": "server-required",
+      "size": 494,
+      "sha256": "9988eb0d1a44227e29bca54eaff3356465affb6b86e0252a9a7701cd5503553b"
+    },
+    {
+      "path": "服务端/runtime/bin/commonconfig/setting/ws_mount_bleed.txt",
+      "kind": "server-required",
+      "size": 204,
+      "sha256": "4043fb1d26f8f4c780cbf473c3997c1d014928969a4eaedb8fefdb4b45f7cb28"
+    },
+    {
+      "path": "服务端/runtime/bin/commonconfig/setting/ws_auto_battle_targets.txt",
+      "kind": "server-required",
+      "size": 436,
+      "sha256": "3e41b126cfdb2e9119b0bc66fb66cace2982cec31ae919d6a33c352e3e5e27df"
+    },
+    {
+      "path": "服务端/runtime/bin/commonconfig/setting/ws_auto_loot.txt",
+      "kind": "server-required",
+      "size": 31128,
+      "sha256": "9d106038ff01ecf14120ce1c2657bb88d5f6f96b5c78bc3d1e492f1b5ca07f23"
+    },
+    {
+      "path": "服务端/runtime/bin/commonconfig/setting/npc.txt",
+      "kind": "server-required",
+      "size": 2038450,
+      "sha256": "1980ac7d21a147f4ad008fa39d6f9203ec5ae923034172c451ffa61f464d1242"
+    },
+    {
+      "path": "服务端/runtime/bin/commonconfig/setting/scene.txt",
+      "kind": "server-required",
+      "size": 149468,
+      "sha256": "373fb785c90cd6f719f0a3402d55b15fbea25d72adeb8e1f44128e45538966a6"
+    },
+    {
+      "path": "服务端/runtime/bin/commonconfig/setting/mail_template.txt",
+      "kind": "server-required",
+      "size": 20390,
+      "sha256": "6928469dad3702881241d0d489597c5b9bc5986b30d9893fed4c320e2ff24762"
+    },
+    {
+      "path": "服务端/runtime/bin/commonconfig/script/item/main.lua",
+      "kind": "server-required",
+      "size": 131534,
+      "sha256": "40d79270e65397d50836ff14fafa60882b6b789695751384e8724382dc9b2984"
+    },
+    {
+      "path": "服务端/runtime/bin/commonconfig/script/item/ws_destiny.lua",
+      "kind": "server-required",
+      "size": 480,
+      "sha256": "6a947deeefe980ae196e069550b4bb0795dface15e3e3e617d41d9256e48a7e7"
+    },
+    {
+      "path": "服务端/runtime/bin/commonconfig/script/newai/6809/main.lua",
+      "kind": "server-required",
+      "size": 46231,
+      "sha256": "25b832565a2087ee25be3e7c53623fa867b588a6ea39d7bfd117af72daee6a8d"
+    },
+    {
+      "path": "服务端/runtime/bin/commonconfig/script/newai/6829/main.lua",
+      "kind": "server-required",
+      "size": 26557,
+      "sha256": "815a105ce2c8b65396795ca05250ab86d6b6035c7174769acfb198b434106daf"
+    },
+    {
+      "path": "服务端/runtime/bin/commonconfig/script/newai/6839/main.lua",
+      "kind": "server-required",
+      "size": 27879,
+      "sha256": "db81bd4110e7a061f0972085a7ea1b9b644e3219e7e9f690d1286f8ba22934b3"
+    },
+    {
+      "path": "服务端/runtime/bin/commonconfig/script/newai/6849/main.lua",
+      "kind": "server-required",
+      "size": 27929,
+      "sha256": "5e33b78d474ae5c97b81ba65b31f90bcb1b83f4cdd36c429c81509dc49a61ea9"
+    },
+    {
+      "path": "服务端/runtime/bin/commonconfig/script/newai/6528/main.uh",
+      "kind": "server-required",
+      "size": 4390,
+      "sha256": "c13c2fa5f12c3386ae7bee09ba2a9b1a1ea0d8c301767187fddf5eb001e7d64e"
+    },
+    {
+      "path": "服务端/runtime/bin/commonconfig/script/newai/6192/main.lua",
+      "kind": "server-required",
+      "size": 16377,
+      "sha256": "f99f3c50313dd9dfe84dcd416db7b34fb01c968c9be34868b47c0319dfd0ede1"
+    },
+    {
+      "path": "服务端/runtime/bin/commonconfig/script/newai/6192/main.uh",
+      "kind": "server-required",
+      "size": 28741,
+      "sha256": "decc654dafd3e3799b0fccdaf774198eac3fb7edf9ff5c0a1a737f76137eed4b"
+    },
+    {
+      "path": "服务端/runtime/bin/commonconfig/script/newai/6192/ws_exchange.lua",
+      "kind": "server-required",
+      "size": 1179,
+      "sha256": "ee5ebe173e52cd6e149ab2c253a66a290d3afbe9f35c1037d9105a53491c41a0"
+    },
+    {
+      "path": "服务端/runtime/bin/commonconfig/script/stringtable/stringtable.lh",
+      "kind": "server-required",
+      "size": 24907,
+      "sha256": "87383b055b17b7552b1de2bbac6e1f5530ac35c18ae74a7717da7dea8f692bbc"
+    },
+    {
+      "path": "客户端/Binaries/Win64/ws_105_visual_patch.dll",
+      "kind": "client-previous-mount-batch",
+      "size": 366592,
+      "sha256": "bae39cd64d77118c1a539bf8c72c87df52d53b4877c937de9944f41e31707451"
+    },
+    {
+      "path": "客户端/MMOGame/Config/spell.txt",
+      "kind": "client-previous-mount-batch",
+      "size": 3998308,
+      "sha256": "f2dc49ce56881f9e9b19eca030a70f7990a9bedf6141e1ff2986ad3c7fac04cf"
+    },
+    {
+      "path": "客户端/MMOGame/Config/missile.txt",
+      "kind": "client-previous-mount-batch",
+      "size": 155516,
+      "sha256": "a4f9e4ceb2e5d84fd9ac30d8d10dd304f59e1dab065ec060bd5dc0bd0c296333"
+    },
+    {
+      "path": "发布说明.md",
+      "kind": "notes",
+      "size": 8625,
+      "sha256": "c0c6c5a82e303f22f0578e447968a8cbe08904c3221fa38a0f06ee1ff030ef8b"
+    },
+    {
+      "path": "参考文档/FIVE_ATTRIBUTES_20261206.md",
+      "kind": "reference",
+      "size": 4403,
+      "sha256": "469aacee28ca9627c02e08546e65d7f5931f49b19e34e8a43f2d869aa837a9ea"
+    },
+    {
+      "path": "参考文档/BICHENG_SEVEN_20261206.md",
+      "kind": "reference",
+      "size": 3886,
+      "sha256": "08a226295525112781ef4592b309ce3d93965a546593ea17921bc564e7adbcb0"
+    },
+    {
+      "path": "参考文档/CITY_TALENT_20261206.md",
+      "kind": "reference",
+      "size": 2764,
+      "sha256": "39d2533123e034dc4c4ad09c66bbbd7a54d865c2183f0019ccd432f88d0d8862"
+    },
+    {
+      "path": "参考文档/LOCAL_ACCEPTANCE_20261206.md",
+      "kind": "reference",
+      "size": 8145,
+      "sha256": "3e6eb0545fcdf6b8ccd3ba5fe0cc2747cb76853b9b9a9e1b24214733efc4e089"
+    },
+    {
+      "path": "参考文档/MOUNT_CAST_20261206.md",
+      "kind": "reference",
+      "size": 2656,
+      "sha256": "e752518862e729035a2c099b8b269a0b1aeaa855600afd229b626e080fb00bef"
+    },
+    {
+      "path": "参考文档/DRAGON_ICE_20261207.md",
+      "kind": "reference",
+      "size": 2628,
+      "sha256": "82f5da0bd16e52ea49d7d2cca25b4e0328b7883f20e8e3e4caabee9651397dde"
+    },
+    {
+      "path": "参考文档/PHYSICAL_CADENCE_20261207.md",
+      "kind": "reference",
+      "size": 3754,
+      "sha256": "033261605471a20f28ecc441fc87cd332b77635b29636949ecbdb3802a21ef16"
+    },
+    {
+      "path": "参考文档/USER_FEEDBACK_20261207.md",
+      "kind": "reference",
+      "size": 2544,
+      "sha256": "d0204edb0bda67aa8e361d593cdbfea9c8a8ce0d332f627c294390586155abab"
+    }
+  ]
+}

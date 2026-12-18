@@ -1,0 +1,103 @@
+{
+  "input_hashes": {
+    "spell.txt": "a4d40861f03c41cd1d78a9bf79e55c3c39a5de59365e2f66d84c49e19454fdf0",
+    "aura.txt": "227644246dfcd741ef3df70038169cc4b0090b06ef86d9df80cbb65192cf6155",
+    "modifier_tree.mdf": "c8aa40bcb09c300eed54a84eb79ac25d2c5ba5f92396b3256eef058ca802bc99"
+  },
+  "nodes": [
+    {
+      "id": 18560,
+      "kind": 0,
+      "key": 268,
+      "params": [
+        3025,
+        0,
+        0
+      ],
+      "name": "Taoist_Shield"
+    },
+    {
+      "id": 18561,
+      "kind": 0,
+      "key": 268,
+      "params": [
+        3025,
+        0,
+        0
+      ],
+      "name": "Taoist_Shield"
+    },
+    {
+      "id": 18562,
+      "kind": 0,
+      "key": 268,
+      "params": [
+        3025,
+        0,
+        0
+      ],
+      "name": "Taoist_Shield"
+    },
+    {
+      "id": 18563,
+      "kind": 0,
+      "key": 268,
+      "params": [
+        3025,
+        0,
+        0
+      ],
+      "name": "Taoist_Shield"
+    }
+  ],
+  "changes": [
+    {
+      "id": 3025,
+      "rune": "1",
+      "fields": {
+        "CastType": 1,
+        "LockType": 0,
+        "TargetObjectType": 1,
+        "TargetRelationship": 1,
+        "OnCast": 18560
+      }
+    },
+    {
+      "id": 3025,
+      "rune": "0",
+      "fields": {
+        "CastType": 1,
+        "LockType": 0,
+        "TargetObjectType": 1,
+        "TargetRelationship": 1,
+        "OnCast": 18561
+      }
+    },
+    {
+      "id": 3025,
+      "rune": "2",
+      "fields": {
+        "CastType": 1,
+        "LockType": 0,
+        "TargetObjectType": 1,
+        "TargetRelationship": 1,
+        "OnCast": 18562
+      }
+    },
+    {
+      "id": 3025,
+      "rune": "3",
+      "fields": {
+        "CastType": 1,
+        "LockType": 0,
+        "TargetObjectType": 1,
+        "TargetRelationship": 1,
+        "OnCast": 18563
+      }
+    }
+  ],
+  "basis": "ActualWS3025type5hasMP/material-consuming timed shield, nativepassive0wrong. Active1normal34candidate; actual33switch path remains pending routing audit before acceptance. ActualWS30250/52/54/56visuals. PrivateperAuraeffectValue pool avoids sharedcatDmgAbsorb interactions. Reconstruction: nativeX1asfixedcapacity110..170/130..250, nativeX2*10msduration25..40s/40..70s; semantics inferred from nativevariation and WSrune description, not recovered coefficients. NativeX3asrune2outgoing6/9/12/15percent. Petdamagepenalty50/40/30/20percent per reference30251. No attribute/packet/saveABI changes. RootCD/MP/offhandcost unchanged. SharedIncominghook required. Not deployed/accepted.",
+  "gui_verified": false,
+  "ws_verified": false,
+  "needs_public_patch": "PUBLIC_SHIELD_INTEGRATION.patch"
+}

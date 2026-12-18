@@ -24,6 +24,7 @@
 //#define GUILD_MEMBER_SYS_LIMIT      (250)       // System limit on player count
 
 #define MAX_VIEW_GUILD_LIST_COUNT (12)      // Number of guilds sent per guild-list request
+constexpr UINT8 GUILD_VIEW_INCLUDE_TOTAL = 0x80; // WS adapter requests the current client's list extension.
 
 #define ROLE_MAX_APPLICATION     (10)       // Maximum simultaneous guild applications per character
 

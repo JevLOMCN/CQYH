@@ -168,7 +168,7 @@ BOOL LoadRole(CMD_ROLE_DATA_BASE *pRoleCmd, INT32 &nLength, char *pData)
     //pRoleSlot->wLength = sizeof(INT32) + sizeof(GM_ROLE_SLOT);
     //nLength += pRoleSlot->wLength;
 
-    for (INT32 i = MONEYTYPE_01; i < MONEYTYPE_COUNT; ++i)
+    for (INT32 i = MONEYTYPE_01; i < 14 /* legacy GM money field range */; ++i)
     {
         pRoleSlot = (GM_ROLE_SLOT *)(pData + nLength);
         pRoleSlot->wRoleType = GM_ROLE_BASE_DATA;

@@ -1,0 +1,64 @@
+{
+  "success": false,
+  "owned_roles_only": true,
+  "gui_verified": false,
+  "invincible": false,
+  "defender": 1241,
+  "attacker": 1242,
+  "baseline_hits": [
+    {
+      "caster": 1242,
+      "spell": 30280,
+      "target": 1241,
+      "delta": -14
+    }
+  ],
+  "shield": {
+    "aura": 30250,
+    "instance": 2,
+    "caster": 1241,
+    "duration": 25000
+  },
+  "shielded_hits": [
+    {
+      "caster": 1242,
+      "spell": 30280,
+      "target": 1241,
+      "delta": 0
+    },
+    {
+      "caster": 1242,
+      "spell": 30280,
+      "target": 1241,
+      "delta": 0
+    },
+    {
+      "caster": 1242,
+      "spell": 30280,
+      "target": 1241,
+      "delta": 0
+    },
+    {
+      "caster": 1242,
+      "spell": 30280,
+      "target": 1241,
+      "delta": 0
+    },
+    {
+      "caster": 1242,
+      "spell": 30280,
+      "target": 1241,
+      "delta": 0
+    },
+    {
+      "caster": 1242,
+      "spell": 30280,
+      "target": 1241,
+      "delta": 0
+    }
+  ],
+  "elapsed_seconds": 22.25,
+  "error": "No actual overflow damage after pool depletion",
+  "traceback": "Traceback (most recent call last):\n  File \"D:\\1.05\\1.05CQYH\\CQYH\\Server\\Tools\\ClassSkillAudit\\Taoist\\probe_shield_damage.py\", line 37, in main\n    assert any(h['delta']<0 for h in damage),'No actual overflow damage after pool depletion'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: No actual overflow damage after pool depletion\n",
+  "errors": []
+}

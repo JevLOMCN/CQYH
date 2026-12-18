@@ -1,4 +1,5 @@
 #include "stdafx.h"
+#include "ws_island_faction.h"
 #include "doodad.h"
 #include "data_manager.h"
 
@@ -14,6 +15,8 @@
 #include "doodad_def.h"
 #include "drop_group_data.h"
 #include "drop_generator.h"
+#include "ws_green_doodad_drop.h"
+#include "ws_story_scroll.h"
 
 CDoodad::CDoodad()
 {
@@ -136,6 +139,9 @@ BOOL CDoodad::CanOpen(CCharacter* poChar)
     if (poChar->GetObjType() == otRole)
     {
         CRole* poRole = (CRole*)poChar;
+#ifndef _ROBOT
+        PROCESS_ERROR(cqyh::island_faction::CanGather(poRole,m_pDoodadData->nTemplateID));
+#endif
         if (m_pDoodadData->nRequireItemID != INVALID_OBJECT_ID)
         {
             PROCESS_ERROR(poRole->GetItemBag()->GetItemCount(m_pDoodadData->nRequireItemID, FALSE) > 0);
@@ -207,11 +213,16 @@ void CDoodad::_OnOpen(CCharacter* poChar)
 	{
 		poRole = (CRole*)poChar;
 		LOG_PROCESS_ERROR(poRole);
+#ifndef _ROBOT
+        PROCESS_ERROR(cqyh::island_faction::CanGather(poRole,m_pDoodadData->nTemplateID));
+#endif
 
 		if (m_pDoodadData->nRequireItemID != INVALID_OBJECT_ID && m_pDoodadData->bCostItem)
 		{
 			nRetCode = poRole->GetItemBag()->DeleteItemId(m_pDoodadData->nRequireItemID, 1, ITEMLOG_OPEN_DOODAD, FALSE, 0);
-			LOG_PROCESS_ERROR(nRetCode);
+			// DeleteItemId returns error codes, including positive failures.
+			// Keep the object and its remaining uses when payment is rejected.
+			if (nRetCode != errSuccess) return;
 		}
 
 		switch (m_pDoodadData->nType)
@@ -231,19 +242,52 @@ void CDoodad::_OnOpen(CCharacter* poChar)
 		}
 	}
 
+#ifndef _ROBOT
+    if(poRole&&m_pDoodadData->nTemplateID==3501&&m_poScene&&m_poScene->GetSceneTempID()==142){
+        const int ret=poRole->GetItemBag()->AddItem(120001,1,ITEMLOG_LOOT,m_dwObjID,FALSE);
+        if(ret!=errSuccess){poRole->ErrorCodeNotify(ret,0,0);return;}
+    }else
+#endif
     pDropData = CDataManager<DOODAD_DROP_DATA>::GetInstance().GetData(m_pDoodadData->nTemplateID);
-	if (pDropData)
+	if (poRole && pDropData)
 	{
-		nRetCode = CDropGenerator::GetInstance().GenerateDrops(poRole->GetServerGroup(),
-            pDropData->DropChanceData, pDropData->nChanceCount,
-            m_poScene, m_llX, m_llY, m_llZ,
-            poChar->GetObjID(), m_dwObjID, MAX_ROLE_LEVEL, FALSE, FALSE);
-		LOG_PROCESS_ERROR(nRetCode);
+		DROP_CHANCE_DATA chances[MAX_DOODAD_DROP_CHANCE];
+		for (INT32 index = 0; index < pDropData->nChanceCount; ++index)
+		{
+			chances[index] = pDropData->DropChanceData[index];
+			chances[index].nDropGroupID = GreenDoodadDrop::ForProfession(chances[index].nDropGroupID, poRole->GetClass());
+		}
+#ifndef _ROBOT
+        const auto* group = pDropData->nChanceCount == 1 && GreenDoodadDrop::IsHarvestGroup(chances[0].nDropGroupID)
+            ? CDropManager::GetInstance().GetData(chances[0].nDropGroupID) : nullptr;
+        const int scroll = group ? cqyh::story_scroll::DirectItem(pDropData->nChanceCount, chances[0].nDropChance, group) : 0;
+        if (scroll && !m_pDoodadData->bCostItem)
+        {
+            // Only consume the open after the server inventory accepts the scroll.
+            nRetCode = poRole->GetItemBag()->AddItem(scroll, 1, ITEMLOG_LOOT, m_dwObjID, FALSE);
+            if (nRetCode != errSuccess)
+            {
+                poRole->ErrorCodeNotify(nRetCode, 0, 0);
+                return;
+            }
+            cqyh::story_scroll::OnAcquired(poRole->GetAchievementList(), scroll);
+        }
+        else
+#endif
+        {
+            nRetCode = CDropGenerator::GetInstance().GenerateDrops(poRole->GetServerGroup(),
+                chances, pDropData->nChanceCount,
+                m_poScene, m_llX, m_llY, m_llZ,
+                poChar->GetObjID(), m_dwObjID, MAX_ROLE_LEVEL, FALSE, FALSE);
+            LOG_PROCESS_ERROR(nRetCode);
+        }
 	}
 
     m_nOpenCount--;
 
 #ifndef _ROBOT
+    if (poRole && m_nOpenCount==0)
+        cqyh::island_faction::Gathered(poRole,m_pDoodadData->nTemplateID);
 	nRetCode = CCliMessageHandler::GetInstance().DoSyncOpenDoodadCount(this, poChar);
 	LOG_CHECK_ERROR(nRetCode);
 #endif	// _ROBOT

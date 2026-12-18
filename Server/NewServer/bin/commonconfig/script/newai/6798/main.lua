@@ -45,6 +45,18 @@ g_oGameWorld = CGameWorld:GetInstance();
 LevelDataManager = CDataManager_ROLE_LEVEL_DATA_:GetInstance();
 
 
+local WS_DOUBLE_EXP_GUIDE_VAR = 1247
+function ws_free_extra_claim(owner)
+    local role = g_oGameWorld:FindValidRole(get_ctx_role_id())
+    if not role then return brvFail end
+    local before = role:GetExtraExp()
+    local result = call_bt_action(batRoleAddDailyExtraExp)
+    if result and role:GetExtraExp() > before then
+        role:SetVariable(WS_DOUBLE_EXP_GUIDE_VAR, 1)
+    end
+    return result and brvSuccess or brvFail
+end
+
 function show_result(owner)
 	local roleid = get_ctx_role_id();
 	local role = g_oGameWorld:FindValidRole(roleid);
@@ -76,6 +88,59 @@ function show_result(owner)
 		end
 	end
 
+end
+
+
+-- Paid reserve: independent of the free reward, once per server calendar day.
+LoadPackage("item_bag.pkg")
+LoadPackage("error_def.pkg")
+LoadPackage("scene.pkg")
+local WS_PAID_EXP_VAR = 1947
+local WS_EXP_LIMIT = 2100000000
+local function paid_role()
+    return g_oGameWorld:FindValidRole(get_ctx_role_id())
+end
+local function paid_ready(role)
+    if not role then return false end
+    if role:GetLevel() < ROLE_LEVEL_LIMIT then
+        call_bt_action(batRoleOpenDialog, STR_LEVEL_LIMIT, 30000)
+        return false
+    end
+    local now = g_oGameWorld:GetGameTime()
+    local last = role:GetVariable(WS_PAID_EXP_VAR)
+    local tz = g_oGameWorld:GetTimeZone()
+    if last > 0 and math.floor((last + tz) / 86400) >= math.floor((now + tz) / 86400) then
+        role:GetScene():Say(role:GetObjID(), cltTvShow, "今天已经领取过金币双倍经验，请明天再来。")
+        return false
+    end
+    local reward = role:GetLevel() * 15000
+    local current = math.max(0, math.min(WS_EXP_LIMIT, role:GetExtraExp()))
+    if reward > WS_EXP_LIMIT - current then
+        role:GetScene():Say(role:GetObjID(), cltTvShow, "双倍经验储备空间不足，本次未扣金币。上限为21亿。")
+        return false
+    end
+    return true
+end
+function ws_paid_extra_offer(owner)
+    local role = paid_role()
+    if not paid_ready(role) then return brvFail end
+    call_bt_action(batRoleOpenDialog, 666597, 30000, role:GetLevel() * 15000, role:GetLevel() * 4500)
+    return brvRunning
+end
+function ws_paid_extra_claim(owner)
+    local role = paid_role()
+    if not paid_ready(role) then return brvFail end
+    local reward, cost = role:GetLevel() * 15000, role:GetLevel() * 4500
+    if role:GetItemBag():SubMoney(MONEYTYPE_02, cost, MONEYLOG_BT_04, 0) ~= errSuccess then
+        call_bt_action(batRoleOpenDialog, 666600, 30000, cost)
+        return brvFail
+    end
+    local before = role:GetExtraExp()
+    role:AddExtraExp(reward)
+    if role:GetExtraExp() > before then role:SetVariable(WS_DOUBLE_EXP_GUIDE_VAR, 1) end
+    role:SetVariable(WS_PAID_EXP_VAR, g_oGameWorld:GetGameTime())
+    call_bt_action(batRoleOpenDialog, 666599, 30000, reward, cost)
+    return brvSuccess
 end
 
 Include("script/newai/6798/main.uh")

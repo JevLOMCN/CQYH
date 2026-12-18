@@ -1,10 +1,48 @@
+﻿#include "ws_rune_weapon_support.h"
+#include "ws_rune_scope_policy.h"
+#include "ws_privilege_runtime.h"
+#include "title.h"
+#include "ws_weapon_upgrade_points.h"
+#include "modifier_file_def.h"
+#include "modifier_file_def.h"
+#include "modifier_file_def.h"
+#include "ws_portable_repair_policy.h"
+#include "ws_appearance_runtime.h"
+#include "ws_weapon_craft_policy.h"
+#include "ws_rune_presets.h"
 #include "stdafx.h"
+#include "team.h"
+#include "ws_brother.h"
+#include "ws_wushuang_runtime.h"
+#include "ws_strengthen_runtime.h"
+#include "ws_strengthen_policy.h"
+#include "ws_wushuang_materials.h"
+#include "ws_dragon_effects.h"
+#include "ws_user_feedback.h"
+#include "guild_mgr.h"
+#include "gs_guild.h"
+#include <set>
+#include "ws_weapon_upgrade_policy.h"
+#include "ws_weapon_upgrade_rates.h"
+#include "ws_bicheng_policy.h"
+#include "ws_wargear_policy.h"
+#include "ws_client_services_policy.h"
+#include <array>
+#include "ws_commerce_message.h"
+#include "mail_def.h"
 #include "item_bag.h"
+#include "ws_catalog_item_bundles.h"
+namespace cqyh::rift::guild_week {int Node();}
+#include "item_quantity_policy.h"
+#include "rogue_stealth_policy.h"
 
 #include "server_config.h"
 
 #include "item_mgr.h"
+#include "aura_instance.h"
 #include "message_handler.h"
+#include "ws_cut_pill.h"
+#include "ws_starter_weapon.h"
 #include "robot_message_handler.h"
 #include "role.h"
 #include "spell_config.h"
@@ -35,6 +73,51 @@
 #include "character.h"
 #include "black_market_data.h"
 #include "gamble_data.h"
+#include "ws_rune_material_policy.h"
+#include "ws_achievement_conditions.h"
+#include <cstdlib>
+#include <cstring>
+#include <unordered_map>
+
+namespace {
+struct WarehouseMoveBurst {
+    INT64 lastFrame;
+    bool needsRefresh;
+};
+// World-thread state only. No changes to CItemBag layout or saved role data.
+std::unordered_map<const CItemBag*, WarehouseMoveBurst>& WarehouseMoveBursts() {
+    static std::unordered_map<const CItemBag*, WarehouseMoveBurst> bursts;
+    return bursts;
+}
+constexpr INT64 WarehouseQuietFrames = 4;
+
+bool WsWeaponUpgradeSucceeds(const ItemInfo& info,UINT32 referenceFactor) {
+    cqyh::weapon_upgrade_rates::Settings settings;
+    if(FILE* file=fopen("commonconfig/setting/ws_weapon_upgrade_rates.txt","rb")) {
+        char text[4097];const size_t size=fread(text,1,sizeof(text),file);const bool failed=ferror(file)!=0;fclose(file);
+        if(failed||!cqyh::weapon_upgrade_rates::Parse(std::string_view(text,size),settings))
+            WRN("Invalid ws_weapon_upgrade_rates.txt; using reference weapon-upgrade chance");
+    }
+    const int points=cqyh::weapon_points::Total(info);
+    const int rate=cqyh::weapon_upgrade_rates::Percent(settings,points);
+    return rate>=0?cqyh::weapon_upgrade_rates::Wins(rate,g_Random(100)):g_Random(130)<referenceFactor;
+}
+bool IsGeneralBag(UINT8 container) { return container==CONSLOT_DEFAULT || container==CONSLOT_RESOURCE; }
+// Opt-in selection is limited to one role or explicitly owned probe accounts.
+bool TraceWalletRole(CRole* owner) {
+    if (!owner) return false;
+    const char* selected = std::getenv("CQYH_WALLET_TRACE_ROLE");
+    if (!selected || !*selected) return false;
+    if (std::strcmp(selected, "owned-tests") == 0) {
+        const char* user = owner->GetUserName();
+        return user && (std::strncmp(user, "wsflow_", 7) == 0 || std::strncmp(user, "wschain_", 8) == 0);
+    }
+    char* end = NULL;
+    const unsigned long parsed = std::strtoul(selected, &end, 10);
+    return end && *end == 0 && parsed == owner->GetObjID();
+}
+}
+
 
 //////////////////////////////////////////////////////////////////////////
 //public:
@@ -58,6 +141,11 @@ CItemBag::CItemBag()
 
 void CItemBag::Clear()
 {
+#ifndef _ROBOT
+    WarehouseMoveBursts().erase(this);
+#endif
+    WsClearRunePending();
+    WsClearExcellentRefine();
     memset(m_refine_levels, 0, sizeof(m_refine_levels));
 
     for (INT32 i = 0; i < CONSLOT_COUNT; i++)
@@ -146,89 +234,34 @@ BOOL CItemBag::MainLoop()
     BOOL check_mp = FALSE;
     BOOL item_change = FALSE;
 
-    // Get the off-hand equipment object pointer
-    Item* item = GetItem(CONSLOT_RECOVER, 0);
-    if (item)
-    {
-        LOG_PROCESS_ERROR(item->m_pTemplate->m_byType == ITEMTYPE_RECOVER);
-
-        if (item->m_pTemplate->m_bySubType == ITEMSUBTYPE_RECOVER_HP)
-        {
-            check_hp = TRUE;
-        }
-        else if (item->m_pTemplate->m_bySubType == ITEMSUBTYPE_RECOVER_MP)
-        {
-            check_mp = TRUE;
-        }
-        else if (item->m_pTemplate->m_bySubType == ITEMSUBTYPE_RECOVER_HPMP)
-        {
-            check_hp = TRUE;
-            check_mp = TRUE;
-        }
-        else
-            LOG_PROCESS_ERROR(FALSE);
-
-        if (check_hp)
-        {
-            INT32 maxhp = m_pOwner->GetAttr(catMaxHp);
-            INT32 curhp = m_pOwner->GetHp();
-
-            if (maxhp - curhp >= AUTO_RECOVER_HP_MIN_DIFF)
-            {
-                INT32 recover_point = AUTO_RECOVER_HP_POINT;
-                LOG_PROCESS_ERROR(item->m_iteminfo.m_nCurDur > 0);
-
-                if (recover_point > item->m_iteminfo.m_nCurDur)
-                    recover_point = item->m_iteminfo.m_nCurDur;
-
-                m_pOwner->ChangeHp(recover_point, 0);
-
-                item->m_iteminfo.m_nCurDur -= recover_point;
-                if (item->m_iteminfo.m_nCurDur > 0)
-                {
-                    item_change = TRUE;
-                }
-                else
-                {
-                    DeleteItemPos(CONSLOT_RECOVER, 0, 1, ITEMLOG_RECOVER_USED_UP, 0);
-                }
-            }
-        }
-
-        if (check_mp)
-        {
-            INT32 maxmp = m_pOwner->GetAttr(catMaxMp);
-            INT32 curmp = m_pOwner->GetMp();
-
-            if (maxmp - curmp >= AUTO_RECOVER_MP_MIN_DIFF)
-            {
-                INT32 recover_point = AUTO_RECOVER_MP_POINT;
-                LOG_PROCESS_ERROR(item->m_iteminfo.m_nCurDur > 0);
-
-                if (recover_point > item->m_iteminfo.m_nCurDur)
-                    recover_point = item->m_iteminfo.m_nCurDur;
-
-                m_pOwner->ChangeMp(recover_point);
-
-                item->m_iteminfo.m_nCurDur -= recover_point;
-                if (item->m_iteminfo.m_nCurDur > 0)
-                {
-                    item_change = TRUE;
-                }
-                else
-                {
-                    DeleteItemPos(CONSLOT_RECOVER, 0, 1, ITEMLOG_RECOVER_USED_UP, 0);
-                }
-            }
-        }
-
-        if (item_change)
-        {
 #ifndef _ROBOT
-            BOOL bRet = CCliMessageHandler::GetInstance().DoSendItemChange(m_pOwner, item);
-            LOG_CHECK_ERROR(bRet);
+    auto& bursts = WarehouseMoveBursts();
+    const auto burst = bursts.find(this);
+    if (burst != bursts.end() &&
+        CGameWorld::GetInstance().GetGameFrame() - burst->second.lastFrame >= WarehouseQuietFrames)
+    {
+        const bool refresh = burst->second.needsRefresh;
+        bursts.erase(burst);
+        if (refresh)
+            CCliMessageHandler::GetInstance().DoSyncItemBag(m_pOwner);
+    }
 #endif
+
+    // OnSecond invokes this once per second. One shared durability budget
+    // prevents HP and MP restoration from spending the same last point twice.
+    Item* item=GetWargear();
+    if(item){
+        auto effect=cqyh::wargear::Data(item->m_pTemplate->m_nTemplateID);
+        if(item->m_pTemplate->m_byType==ITEMTYPE_RECOVER){
+            const int sub=item->m_pTemplate->m_bySubType;
+            effect.hp=(sub==ITEMSUBTYPE_RECOVER_HP||sub==ITEMSUBTYPE_RECOVER_HPMP)?10:0;
+            effect.mp=(sub==ITEMSUBTYPE_RECOVER_MP||sub==ITEMSUBTYPE_RECOVER_HPMP)?10:0;
         }
+        const int hp=cqyh::wargear::Recovery(effect.hp,m_pOwner->GetAttr(catMaxHp)-m_pOwner->GetHp(),item->m_iteminfo.m_nCurDur);
+        const int mp=cqyh::wargear::Recovery(effect.mp,m_pOwner->GetAttr(catMaxMp)-m_pOwner->GetMp(),item->m_iteminfo.m_nCurDur-hp);
+        if(hp)m_pOwner->ChangeHp(hp,0);
+        if(mp)m_pOwner->ChangeMp(mp);
+        if(hp+mp)ConsumeWargearDur(hp+mp);
     }
 
     // Check whether a weapon upgrade is in progress
@@ -491,6 +524,20 @@ Exit0:
     return nResult;
 }
 
+#include "ws_holy_stone.h"
+#include "ws_holy_policy.h"
+namespace cqyh::holy_stone {
+static int WornLevel(CRole* r){
+    if(!r||!r->GetItemBag())return 0;
+    auto* weapon=r->GetItemBag()->GetItem(CONSLOT_EQUIPPED,NES_MAIN_HAND);
+    if(!weapon||!weapon->m_bAttrEffective)return 0;
+    const auto& info=weapon->m_iteminfo;
+    return Level(info.m_nTemplateID,info.m_dwSocketCombination);
+}
+int Min(CRole* r){return Stats[WornLevel(r)].low;}
+int Max(CRole* r){return Stats[WornLevel(r)].high;}
+}
+
 INT32 CItemBag::UseItem(UINT8 conslot, UINT8 itemslot)
 {
 #ifdef _ROBOT
@@ -503,9 +550,10 @@ INT32 CItemBag::UseItem(UINT8 conslot, UINT8 itemslot)
     ConIt it;
     Item* item = NULL;
 
-    LOG_PROCESS_ERROR(conslot == CONSLOT_DEFAULT);
+    LOG_PROCESS_ERROR(IsGeneralBag(conslot));
     LOG_PROCESS_ERROR_RET_CODE(m_pOwner->GetMoveState() != CMS_DIE, errItemRoleDead);
     LOG_PROCESS_ERROR_RET_CODE(m_pOwner->GetMoveState() != CMS_STALL, errItemStall);
+    m_pOwner->GetTrade()->CancelInvitation();
     LOG_PROCESS_ERROR_RET_CODE(!m_pOwner->GetTrade()->IsTrading(), errItemTrading);
     LOG_PROCESS_ERROR_RET_CODE(_CheckValidItemPos(conslot, itemslot), errItemInvalidPos);
     //LOG_PROCESS_ERROR_RET_CODE(!m_pOwner->IsFreeMode(), errFreeMode);    // Default code; check below
@@ -516,6 +564,17 @@ INT32 CItemBag::UseItem(UINT8 conslot, UINT8 itemslot)
 
     item = it->second;
 
+    if (m_pOwner->GetSceneTempID() == 129 && item && item->m_pTemplate)
+    {
+        switch (item->m_pTemplate->m_nTemplateID)
+        {
+        case 2326: case 2396: case 80001: case 80004: case 80005: case 80006:
+        case 80007: case 80008: case 80009: case 80012: case 80201: case 80202:
+        case 80203: case 80204: case 80205: case 80210: case 80211: case 111110:
+            return errItemCannotUse;
+        }
+    }
+
     // Additional code (temporarily disabled): when time cards are enabled, do not check m_bFreeMode when using a time card item
     //if (g_ServerConfig.MS.bCustomGameTimeCardEnable == TRUE &&
     //    m_pOwner->GetLevel() > g_ServerConfig.MS.nCustomFreeRoleLevel && 
@@ -524,8 +583,26 @@ INT32 CItemBag::UseItem(UINT8 conslot, UINT8 itemslot)
     //    LOG_PROCESS_ERROR_RET_CODE(!m_pOwner->IsFreeMode(), errFreeMode);
     //}
 
-    if (!_Satisfied(m_pOwner, item))
+    if (!_Satisfied(m_pOwner, item)){
+        if(item->m_iteminfo.m_nTemplateID>=39501 && item->m_iteminfo.m_nTemplateID<=39526 && m_pOwner->GetLevel()<30){
+            m_pOwner->Say(m_pOwner->GetObjID(),cltTvShow,reinterpret_cast<const char*>(u8"角色达到30级后才可激活幻翼。"));
+            return errItemNoConsumeUse;
+        }
         return errItemUnsatisfied;
+    }
+
+    // This consumable operates on the equipped weapon, not its own spell or
+    // the last NPC selection. Ineligible weapons must never consume it or
+    // acquire cooldown, including when a previous use is still cooling down.
+    if(item->m_pTemplate->m_nTemplateID==91208){
+        const Item* weapon=GetItem(CONSLOT_EQUIPPED,NES_MAIN_HAND);
+        if(!weapon||weapon->m_pTemplate->m_byType!=ITEMTYPE_EQUIP
+            ||weapon->m_pTemplate->m_bySubType!=ITEMSUBTYPE_EQUIP_WEAPON
+            ||!cqyh::rune_presets::Tagged(weapon->m_iteminfo.m_wRune[4]))
+            return errItemUnsatisfied;
+        const auto* equip=static_cast<const EQUIP_DATA*>(weapon->m_pTemplate);
+        if(!WsRuneWeaponSupport::Allows(weapon->m_iteminfo.m_nTemplateID,m_pOwner->GetClass(),equip->m_byRequireClass,equip->m_dwSecondRuneCostMax)||item->m_iteminfo.m_nCurDur<=0)return errItemUnsatisfied;
+    }
 
     if (item->m_pTemplate->m_nSelfCoolDown > 0 &&
         !m_pOwner->GetCoolDown().CheckReady(MakeCoolDownID(COOLDOWN_ITEM, item->m_pTemplate->m_nTemplateID)))
@@ -549,6 +626,177 @@ INT32 CItemBag::UseItem(UINT8 conslot, UINT8 itemslot)
         LOG_PROCESS_ERROR_RET_CODE(item->m_pTemplate->m_byUseInArena, errItemCannotUseInArena);
     }
 
+    if(item->m_pTemplate->m_nTemplateID==cqyh::cut_pill::ItemId){
+        const int left=cqyh::cut_pill::Extend(m_pOwner->GetVariable(cqyh::cut_pill::Slot));
+        if(!left || !IsGeneralBag(conslot) || item->m_pTemplate->m_byDurType!=DURTYPE_STACK ||
+           item->m_iteminfo.m_nCurDur<=0 || m_pOwner->GetState()!=rsPlaying || m_pOwner->IsLoading())
+            return errItemCannotUse;
+        _OnUseItemSuccess(conslot,itemslot,item);
+        m_pOwner->SetVariable(cqyh::cut_pill::Slot,left);
+        CCliMessageHandler::GetInstance().DoSaveRole(m_pOwner,FALSE);
+        cqyh::cut_pill::Notify(m_pOwner,left);
+        return errSuccess;
+    }
+    {
+#include "ws_isles_item.inc"
+#include "ws_brother_wine.inc"
+        int appearanceResult=errItemCannotUse;
+        bool consumed=false;
+        if(cqyh::appearance::UseCouture(m_pOwner,item->m_pTemplate->m_nTemplateID,conslot,itemslot,item->m_iteminfo.m_llGuid,appearanceResult,consumed)){
+            if(consumed){
+                if(item->m_pTemplate->m_byDurType==DURTYPE_NONE)
+                    DeleteItemPos(conslot,itemslot,1,ITEMLOG_USE_ITEM,0);
+                else _OnUseItemSuccess(conslot,itemslot,item);
+                CCliMessageHandler::GetInstance().DoSaveRole(m_pOwner,FALSE);
+            }
+            return appearanceResult;
+        }
+        if(cqyh::appearance::ActivateItem(m_pOwner,item->m_pTemplate->m_nTemplateID,appearanceResult)){
+            if(appearanceResult==errSuccess){
+                _OnUseItemSuccess(conslot,itemslot,item);
+                CCliMessageHandler::GetInstance().DoSaveRole(m_pOwner,FALSE);
+            }
+            return appearanceResult;
+        }
+    }
+
+    if(item->m_pTemplate->m_byType==ITEMTYPE_EQUIP&&item->m_pTemplate->m_bySubType==ITEMSUBTYPE_EQUIP_OFFHAND){
+        if(!IsGeneralBag(conslot))return errItemCannotUse;
+        return MoveItem(conslot,itemslot,CONSLOT_RECOVER,0);
+    }
+
+    if(item->m_pTemplate->m_nTemplateID==91208){
+        Item* weapon=GetItem(CONSLOT_EQUIPPED,NES_MAIN_HAND);
+        const int target=1-static_cast<int>(cqyh::rune_presets::Active(weapon->m_iteminfo.m_wRune[4]));
+        const int result=WsSwitchRunePreset(CONSLOT_EQUIPPED,NES_MAIN_HAND,target);
+        if(result!=errSuccess)return result;
+        _OnUseItemSuccess(conslot,itemslot,item);
+        return errSuccess;
+    }
+
+    // Client OnUseIncreaseHoly. Do not dispatch this consumable to the
+    // generic Lua fallback, whose native failure code is a different WS message.
+    if(item->m_iteminfo.m_nTemplateID==111114){
+        using namespace cqyh::holy_stone;
+        auto& h=CCliMessageHandler::GetInstance();
+        auto tell=[&](const char8_t* text){
+            const char* msg=reinterpret_cast<const char*>(text);
+            h.DoChatMessage(m_pOwner->GetSessionID(),"",0,m_pOwner->GetObjID(),cltTvShow,msg,static_cast<INT32>(std::strlen(msg)+1));
+            return errItemNoConsumeUse;
+        };
+        auto* weapon=GetItem(CONSLOT_EQUIPPED,NES_MAIN_HAND);
+        if(!weapon||!weapon->m_pTemplate||weapon->m_pTemplate->m_byType!=ITEMTYPE_EQUIP||
+           weapon->m_pTemplate->m_bySubType!=ITEMSUBTYPE_EQUIP_WEAPON)
+            return tell(u8"请装备武器后再使用神圣石。");
+        auto& info=weapon->m_iteminfo;
+        const int cap=Cap(info.m_nTemplateID);
+        if(!cap)return tell(u8"当前武器无法增加神圣伤害，未消耗神圣石。");
+        const int lv=cqyh::holy_stone::Level(info.m_nTemplateID,info.m_dwSocketCombination);
+        if(lv>=cap)return tell(u8"当前武器的神圣伤害已达上限，未消耗神圣石。");
+        if((!lv&&(info.m_dwSocketCombination&~Colors))||item->m_iteminfo.m_nCurDur<=0||
+           item->m_pTemplate->m_byDurType!=DURTYPE_STACK)
+            return tell(u8"当前物品状态异常，未消耗神圣石。");
+        const bool success=g_Random(100)<5;
+        if(success)info.m_dwSocketCombination=(info.m_dwSocketCombination&Colors)|((0x80u+lv+1u)<<24);
+        _OnUseItemSuccess(conslot,itemslot,item);
+        if(success){
+            h.DoSendItemChange(m_pOwner,weapon);
+            h.DoTalentAttributes(m_pOwner);
+            h.DoSyncRolePow(m_pOwner,m_pOwner);
+        }
+        h.DoSaveRole(m_pOwner,FALSE);
+        tell(success?u8"升级成功！当前武器的神圣伤害提升！":u8"使用神圣石，武器神圣伤害没有变化。");
+        return errSuccess;
+    }
+
+    // Native 46020 is a guild blessing. Keep the holy-water marker isolated;
+    // Gate translates its client presentation without changing guild effects.
+    if (item->m_pTemplate->m_nTemplateID == 720)
+    {
+        if (m_pOwner->GetClass() != clsMage) return errItemUnsatisfied;
+        if (m_pOwner->GetFirstAura(65020)) return errItemNotReady;
+        auto* aura = CSpellConfig::GetInstance().FindAuraTemplate(65020);
+        if (!aura) return errAuraConfigError;
+        if (!m_pOwner->AppendAura(aura, m_pOwner, m_pOwner->GetObjID(), nullptr,
+                                  CONVERT_TIME(1800000), 1, 4602, 0))
+            return errItemCannotUse;
+        _OnUseItemSuccess(conslot, itemslot, item);
+        return errSuccess;
+    }
+
+    // Exact privilege reward IDs: reserve empty slots and allocate all outputs
+    // before delivery. No merges; any delivery failure rolls back this box only.
+    {
+    const int giftId=item->m_pTemplate->m_nTemplateID;
+    if(giftId==1500716||giftId==1500893||giftId==1500894||giftId==1500895||giftId==1500896||giftId==1500897){
+        std::vector<std::pair<int,int>> specs;
+        if(giftId==1500716){static const int pool[]={1700015,701,702,703,704,705,706,707,708,721,722,723,724,725,801};specs.emplace_back(pool[g_Random(sizeof(pool)/sizeof(pool[0]))],1);}
+        if(giftId==1500893){for(int i=0;i<8;++i)specs.emplace_back(383,1);specs.emplace_back(91184,2);}
+        if(giftId==1500894){static const int stones[]={21001,21002,21004,21005,21003,21006,21007};const int cls=m_pOwner->GetClass();if(cls<0||cls>=7)return errItemCannotUse;specs.emplace_back(stones[cls],100);specs.emplace_back(91184,2);}
+        if(giftId==1500895){for(int id:{80201,80202,80206})specs.emplace_back(id,1);specs.emplace_back(91184,2);}
+        if(giftId==1500896){static const int pool[]={10820,10320,10110,10620,10720};for(int n=1+g_Random(2);n>0;--n)specs.emplace_back(pool[g_Random(5)],1);specs.emplace_back(91184,2);}
+        if(giftId==1500897){static const int pool[]={99920017,99920018,99920019,99920045,99930019,99930020,99930021,99930049,99940010,99940012,99940016,99940021,99940038,99920074,99920084,99920204,99930075,99930085,99930095,99940073,99940083,99940093};specs.emplace_back(pool[g_Random(sizeof(pool)/sizeof(pool[0]))],1);}
+        std::vector<UINT8> slots;for(int pos=0;pos<m_con_sizes[CONSLOT_DEFAULT]&&slots.size()<specs.size();++pos)if(!GetItem(CONSLOT_DEFAULT,static_cast<UINT8>(pos)))slots.push_back(static_cast<UINT8>(pos));
+        if(slots.size()!=specs.size())return errItemBagFull;
+        std::vector<Item*> outputs;for(const auto& spec:specs){Item* p=CItemMgr::GetInstance().GenerateItem(spec.first,spec.second);if(!p){for(auto* v:outputs)CItemMgr::GetInstance().DestroyItem(v);return errItemUnknown;}p->m_iteminfo.m_byBindType=BINDTYPE_BINDED;outputs.push_back(p);}
+        for(size_t i=0;i<outputs.size();++i){int result=AddItemToDefaultCon(outputs[i],CONSLOT_DEFAULT,slots[i],ITEMLOG_PACKAGE);if(result!=errSuccess){for(size_t j=0;j<i;++j)DeleteItemPos(CONSLOT_DEFAULT,slots[j],specs[j].second,ITEMLOG_PACKAGE,giftId);for(size_t j=i;j<outputs.size();++j)CItemMgr::GetInstance().DestroyItem(outputs[j]);return result;}}
+        _OnUseItemSuccess(conslot,itemslot,item);return errSuccess;
+    }
+    if(giftId==1500898){int result=AddMoney(MONEYTYPE_01,100000,MONEYLOG_PACKAGE,0);if(result!=errSuccess)return result;_OnUseItemSuccess(conslot,itemslot,item);return errSuccess;}
+    if(giftId==1600016){m_pOwner->AddExp(5000000,FALSE,FALSE);_OnUseItemSuccess(conslot,itemslot,item);return errSuccess;}
+    if(giftId==1410104){
+        if(!GetTitleTemplate(cqyh::privilege::kSupremeTitle))return errItemCannotUse;
+        const auto now=CGameWorld::GetInstance().GetGameTime();
+        auto& titles=m_pOwner->GetTitle();
+        const auto& state=m_pOwner->GetWsPrivilege().State();
+        bool alreadyActive=state.Active(now)&&state.Current()==cqyh::privilege::kSupremeType;
+        for(TITLE* title=titles.First();title;title=titles.Next()){
+            if(title->m_nTemplateID==cqyh::privilege::kSupremeTitle&&
+                (static_cast<UINT32>(title->m_nExpireTime)==NA_TITLE_EXPIRE_TIME||
+                 static_cast<UINT32>(title->m_nExpireTime)>now)){alreadyActive=true;break;}
+        }
+        if(alreadyActive){
+            const char* message=reinterpret_cast<const char*>(u8"已拥有有效的玛法至尊称号或特权，本次未消耗道具。请在称号面板查看或佩戴。");
+            CCliMessageHandler::GetInstance().DoSyncTitle(m_pOwner);
+            CCliMessageHandler::GetInstance().DoChatMessage(m_pOwner->GetSessionID(),"",0,m_pOwner->GetObjID(),cltTvShow,message,static_cast<INT32>(std::strlen(message)+1));
+            return errItemCannotUse;
+        }
+        if(!titles.SetTitleExpiry(cqyh::privilege::kSupremeTitle,now+7u*86400u))return errItemCannotUse;
+        _OnUseItemSuccess(conslot,itemslot,item);
+        CCliMessageHandler::GetInstance().DoSyncTitle(m_pOwner);
+        CCliMessageHandler::GetInstance().DoSaveRole(m_pOwner,FALSE);
+        const char* message=reinterpret_cast<const char*>(u8"玛法至尊称号已激活，有效期7天。可在称号面板查看或佩戴。");
+        CCliMessageHandler::GetInstance().DoChatMessage(m_pOwner->GetSessionID(),"",0,m_pOwner->GetObjID(),cltTvShow,message,static_cast<INT32>(std::strlen(message)+1));
+        return errSuccess;
+    }
+    }
+    if (item->m_pTemplate->m_nTemplateID == 91184 || item->m_pTemplate->m_nTemplateID == 91211)
+    {
+        const int auraId=item->m_pTemplate->m_nTemplateID==91211?2529:2527;
+        if (m_pOwner->GetFirstAura(auraId)) return errItemNotReady;
+        auto* aura = CSpellConfig::GetInstance().FindAuraTemplate(auraId);
+        if (!aura) return errAuraConfigError;
+        if (!m_pOwner->AppendAura(aura,m_pOwner,m_pOwner->GetObjID(),nullptr,0,0,0,0))
+            return errAuraAppendFailed;
+        _OnUseItemSuccess(conslot, itemslot, item);
+        return errSuccess;
+    }
+
+#include "ws_catalog_item_use.inc"
+    if(const auto* book=cqyh::strengthen::ByBook(item->m_pTemplate->m_nTemplateID)){
+        const int result=cqyh::strengthen::Learn(m_pOwner,book->book,item->m_pTemplate->m_nSpellID);
+        if(result==errSuccess){
+            _OnUseItemSuccess(conslot,itemslot,item);
+            CCliMessageHandler::GetInstance().DoSaveRole(m_pOwner,FALSE);
+        }
+        return result;
+    }
+    {int wpResult=errItemCannotUse;
+     if(cqyh::wushuang::LearnBook(m_pOwner,item->m_pTemplate->m_nTemplateID,wpResult)){
+      if(wpResult==errSuccess){_OnUseItemSuccess(conslot,itemslot,item);CCliMessageHandler::GetInstance().DoSaveRole(m_pOwner,FALSE);}
+      return wpResult;
+     }}
+
     // Script
     if ('\0' != item->m_pTemplate->m_szScript[0])
     {
@@ -569,6 +817,10 @@ INT32 CItemBag::UseItem(UINT8 conslot, UINT8 itemslot)
     // Check type
     switch (item->m_pTemplate->m_byType)
     {
+    case ITEMTYPE_RECOVER:
+        // WS wargear right-click equips the real recovery item; never consumes it.
+        if (!IsGeneralBag(conslot)) return errItemCannotUse;
+        return MoveItem(conslot, itemslot, CONSLOT_RECOVER, 0);
     case ITEMTYPE_USABLE:
     {
         // Custom code - handle new items
@@ -715,6 +967,7 @@ INT32 CItemBag::MoveItem(UINT8 srcconslot, UINT8 srcitemslot, UINT8 dstconslot, 
     INT32 nResult = errItemUnknown;
     Item* srcitem = NULL;
     Item* dstitem = NULL;
+    if(dstconslot==CONSLOT_EQUIPPED&&dstitemslot==NES_WARGEAR){dstconslot=CONSLOT_RECOVER;dstitemslot=0;}
 
     if ((srcconslot == CONSLOT_BANK || dstconslot == CONSLOT_BANK) && m_pOwner->GetVIPLevel() < vlLevel1)
     {
@@ -728,6 +981,7 @@ INT32 CItemBag::MoveItem(UINT8 srcconslot, UINT8 srcitemslot, UINT8 dstconslot, 
     }
 
     LOG_PROCESS_ERROR_RET_CODE(m_pOwner->GetMoveState() != CMS_STALL, errItemStall);
+    m_pOwner->GetTrade()->CancelInvitation();
     LOG_PROCESS_ERROR_RET_CODE(!m_pOwner->GetTrade()->IsTrading(), errItemTrading);
     LOG_PROCESS_ERROR_RET_CODE(_CheckValidItemPos(srcconslot, srcitemslot), errItemInvalidPos);
     LOG_PROCESS_ERROR_RET_CODE(_CheckValidItemPos(dstconslot, dstitemslot), errItemInvalidPos);
@@ -738,10 +992,20 @@ INT32 CItemBag::MoveItem(UINT8 srcconslot, UINT8 srcitemslot, UINT8 dstconslot, 
 
     // Check whether the source item is null
     if (srcitem == NULL)
+    {
+        // Auto-use may have consumed the last potion before this move arrived.
+        if (srcconslot != dstconslot && IsGeneralBag(srcconslot) && IsGeneralBag(dstconslot))
+        {
+            auto& client = CCliMessageHandler::GetInstance();
+            const BOOL cleared = client.DoSendItemDelete(m_pOwner, srcconslot, srcitemslot);
+            if (!cleared || (dstitem && !client.DoSendItemChange(m_pOwner, dstitem)))
+                LOG_CHECK_ERROR(client.DoSyncItemBag(m_pOwner));
+        }
         return errItemNotFound;
+    }
 
     // Check: source is main bag 1, destination is equipment slots 0
-    if (srcconslot == CONSLOT_DEFAULT && dstconslot == CONSLOT_EQUIPPED)
+    if (IsGeneralBag(srcconslot) && dstconslot == CONSLOT_EQUIPPED)
     {
         //Equip
         if (srcitem->m_pTemplate->m_byType != ITEMTYPE_EQUIP)
@@ -765,9 +1029,13 @@ INT32 CItemBag::MoveItem(UINT8 srcconslot, UINT8 srcitemslot, UINT8 dstconslot, 
         if (nResult == errSuccess)
         {
             if (dstitem && dstitem->m_iteminfo.m_nCurDur > 0)
-                dstitem->OnUnEquip(m_pOwner, m_refine_levels[dstitemslot], m_pOwner->GetClass(), dstitemslot);
+                dstitem->OnUnEquip(m_pOwner, EquipmentRefineLevel(dstitemslot), m_pOwner->GetClass(), dstitemslot);
             if (srcitem->m_iteminfo.m_nCurDur > 0)
-                srcitem->OnEquip(m_pOwner, m_refine_levels[dstitemslot], m_pOwner->GetClass(), dstitemslot);
+                srcitem->OnEquip(m_pOwner, EquipmentRefineLevel(dstitemslot), m_pOwner->GetClass(), dstitemslot);
+#ifndef _ROBOT
+            if (dstitemslot == NES_MAIN_HAND)
+                cqyh::starter_weapon::Refresh(m_pOwner, true);
+#endif
 
             if (srcitem->m_iteminfo.m_byBindType == BINDTYPE_BOE)
             {
@@ -780,7 +1048,7 @@ INT32 CItemBag::MoveItem(UINT8 srcconslot, UINT8 srcitemslot, UINT8 dstconslot, 
     }
 
     // Check: source is equipment slots 0, destination is main bag 1
-    if (srcconslot == CONSLOT_EQUIPPED && dstconslot == CONSLOT_DEFAULT)
+    if (srcconslot == CONSLOT_EQUIPPED && IsGeneralBag(dstconslot))
     {
         //UnEquip
         if (dstitem && dstitem->m_pTemplate->m_byType != ITEMTYPE_EQUIP)
@@ -804,9 +1072,13 @@ INT32 CItemBag::MoveItem(UINT8 srcconslot, UINT8 srcitemslot, UINT8 dstconslot, 
         if (nResult == errSuccess)
         {
             if (srcitem->m_iteminfo.m_nCurDur > 0)
-                srcitem->OnUnEquip(m_pOwner, m_refine_levels[srcitemslot], m_pOwner->GetClass(), srcitemslot);
+                srcitem->OnUnEquip(m_pOwner, EquipmentRefineLevel(srcitemslot), m_pOwner->GetClass(), srcitemslot);
             if (dstitem && dstitem->m_iteminfo.m_nCurDur > 0)
-                dstitem->OnEquip(m_pOwner, m_refine_levels[srcitemslot], m_pOwner->GetClass(), srcitemslot);
+                dstitem->OnEquip(m_pOwner, EquipmentRefineLevel(srcitemslot), m_pOwner->GetClass(), srcitemslot);
+#ifndef _ROBOT
+            if (srcitemslot == NES_MAIN_HAND)
+                cqyh::starter_weapon::Refresh(m_pOwner, true);
+#endif
 
             if (dstitem && dstitem->m_iteminfo.m_byBindType == BINDTYPE_BOE)
             {
@@ -818,28 +1090,8 @@ INT32 CItemBag::MoveItem(UINT8 srcconslot, UINT8 srcitemslot, UINT8 dstconslot, 
         return nResult;
     }
 
-    // Check: source is main bag 1, destination is resource bag 7
-    if (srcconslot == CONSLOT_DEFAULT && dstconslot == CONSLOT_RESOURCE)
-    {
-        // Only ore / recipe items may be placed here
-        if (srcitem->m_pTemplate->m_byType == ITEMTYPE_MATERIAL || srcitem->m_pTemplate->m_byType == ITEMTYPE_FORMULA)
-        {
-            return _MoveItem(srcconslot, srcitemslot, dstconslot, dstitemslot);
-        }
-    }
-
-    // Check: source is resource bag 7, destination is main bag 1
-    if (srcconslot == CONSLOT_RESOURCE && dstconslot == CONSLOT_DEFAULT)
-    {
-        // Only ore / recipe items may be removed
-        if (srcitem->m_pTemplate->m_byType == ITEMTYPE_MATERIAL || srcitem->m_pTemplate->m_byType == ITEMTYPE_FORMULA)
-        {
-            return _MoveItem(srcconslot, srcitemslot, dstconslot, dstitemslot);
-        }
-    }
-
     // Check: source is hero bag 4 or main bag 1, destination is hero equipment slots 3
-    if ((srcconslot == CONSLOT_HERO_EQUIPMENT || srcconslot == CONSLOT_DEFAULT) && dstconslot == CONSLOT_HERO_EQUIPPED)
+    if ((srcconslot == CONSLOT_HERO_EQUIPMENT || IsGeneralBag(srcconslot)) && dstconslot == CONSLOT_HERO_EQUIPPED)
     {
         CHero* poHero = m_pOwner->GetHero();
         LOG_PROCESS_ERROR_RET_CODE(poHero, errUnknownError);
@@ -873,7 +1125,7 @@ INT32 CItemBag::MoveItem(UINT8 srcconslot, UINT8 srcitemslot, UINT8 dstconslot, 
     }
 
     // Check: source is hero equipment slots 3, destination is hero bag 4 or main bag 1
-    if (srcconslot == CONSLOT_HERO_EQUIPPED && (dstconslot == CONSLOT_HERO_EQUIPMENT || dstconslot == CONSLOT_DEFAULT))
+    if (srcconslot == CONSLOT_HERO_EQUIPPED && (dstconslot == CONSLOT_HERO_EQUIPMENT || IsGeneralBag(dstconslot)))
     {
         CHero* poHero = m_pOwner->GetHero();
         LOG_PROCESS_ERROR_RET_CODE(poHero, errUnknownError);
@@ -920,7 +1172,7 @@ INT32 CItemBag::MoveItem(UINT8 srcconslot, UINT8 srcitemslot, UINT8 dstconslot, 
     }
 
     // Check: source is main bag 1, destination is stored-value slots 5
-    if (srcconslot == CONSLOT_DEFAULT && dstconslot == CONSLOT_DEPOSIT)
+    if (IsGeneralBag(srcconslot) && dstconslot == CONSLOT_DEPOSIT)
     {
         if (!_CorrectDepositSlot(srcitem, dstitemslot))
             return errItemTypeMismatch;
@@ -932,7 +1184,7 @@ INT32 CItemBag::MoveItem(UINT8 srcconslot, UINT8 srcitemslot, UINT8 dstconslot, 
     }
 
     // Check: source is stored-value slots 5, destination is main bag 1
-    if (srcconslot == CONSLOT_DEPOSIT && dstconslot == CONSLOT_DEFAULT)
+    if (srcconslot == CONSLOT_DEPOSIT && IsGeneralBag(dstconslot))
     {
         if (dstitem && !_CorrectDepositSlot(dstitem, srcitemslot))
             return errItemTypeMismatch;
@@ -943,33 +1195,35 @@ INT32 CItemBag::MoveItem(UINT8 srcconslot, UINT8 srcitemslot, UINT8 dstconslot, 
         return _MoveItem(srcconslot, srcitemslot, dstconslot, dstitemslot);
     }
 
-    // Check: source is main bag 1, destination is automatic recovery slots 6
-    if (srcconslot == CONSLOT_DEFAULT && dstconslot == CONSLOT_RECOVER)
-    {
-        if (srcitem->m_pTemplate->m_byType != ITEMTYPE_RECOVER)
-            return errItemTypeMismatch;
-
-        return _MoveItem(srcconslot, srcitemslot, dstconslot, dstitemslot);
-    }
-
-    // Check: source is automatic recovery slots 6, destination is main bag 1
-    if (srcconslot == CONSLOT_RECOVER && dstconslot == CONSLOT_DEFAULT)
-    {
-        if (dstitem && dstitem->m_pTemplate->m_byType != ITEMTYPE_RECOVER)
-            return errItemTypeMismatch;
-
-        return _MoveItem(srcconslot, srcitemslot, dstconslot, dstitemslot);
+    // Recovery stones and offhand equipment share one wargear slot.
+    if((IsGeneralBag(srcconslot)&&dstconslot==CONSLOT_RECOVER)||
+       (srcconslot==CONSLOT_RECOVER&&IsGeneralBag(dstconslot))){
+        Item* incoming=dstconslot==CONSLOT_RECOVER?srcitem:dstitem;
+        if(incoming){
+            const auto* data=incoming->m_pTemplate;
+            if(data->m_byType!=ITEMTYPE_RECOVER&&!(data->m_byType==ITEMTYPE_EQUIP&&data->m_bySubType==ITEMSUBTYPE_EQUIP_OFFHAND))return errItemTypeMismatch;
+            if(!_Satisfied(m_pOwner,incoming)||!cqyh::wargear::ClassAllowed(data->m_nTemplateID,m_pOwner->GetClass()))return errItemUnsatisfied;
+        }
+        Item* old=srcconslot==CONSLOT_RECOVER?srcitem:dstitem;
+        nResult=_MoveItem(srcconslot,srcitemslot,dstconslot,dstitemslot);
+        if(nResult==errSuccess){
+            if(old&&old->m_pTemplate->m_byType==ITEMTYPE_EQUIP&&old->m_iteminfo.m_nCurDur>0&&_Satisfied(m_pOwner,old)&&cqyh::wargear::ClassAllowed(old->m_pTemplate->m_nTemplateID,m_pOwner->GetClass()))old->OnUnEquip(m_pOwner,0,m_pOwner->GetClass(),NES_WARGEAR);
+            if(incoming&&incoming->m_pTemplate->m_byType==ITEMTYPE_EQUIP&&incoming->m_iteminfo.m_nCurDur>0)incoming->OnEquip(m_pOwner,0,m_pOwner->GetClass(),NES_WARGEAR);
+            if(incoming&&incoming->m_iteminfo.m_byBindType==BINDTYPE_BOE){incoming->m_iteminfo.m_byBindType=BINDTYPE_BINDED;CCliMessageHandler::GetInstance().DoSendItemChange(m_pOwner,incoming);}
+            CCliMessageHandler::GetInstance().DoSyncRoleEquipData(m_pOwner,m_pOwner,0);
+        }
+        return nResult;
     }
 
     // Check: source is storage 2, destination is main bag 1
-    if (srcconslot == CONSLOT_BANK && dstconslot == CONSLOT_DEFAULT)
+    if (srcconslot == CONSLOT_BANK && IsGeneralBag(dstconslot))
     {
         if (_GetBagWeight() + srcitem->GetWeight() - (dstitem ? dstitem->GetWeight() : 0) > m_pOwner->GetAttr(catBagWeightLmt))
             return errItemBagTooHeavy;
     }
 
     // Check: source is main bag 1, destination is storage 2
-    if (srcconslot == CONSLOT_DEFAULT && dstconslot == CONSLOT_BANK &&
+    if (IsGeneralBag(srcconslot) && dstconslot == CONSLOT_BANK &&
         dstitem &&
         !(srcitem->m_pTemplate == dstitem->m_pTemplate && srcitem->m_iteminfo.m_byBindType == dstitem->m_iteminfo.m_byBindType))
     {
@@ -978,14 +1232,25 @@ INT32 CItemBag::MoveItem(UINT8 srcconslot, UINT8 srcitemslot, UINT8 dstconslot, 
     }
 
     // Check: destination is neither storage 2 nor main bag 1
-    if (dstconslot != CONSLOT_BANK && dstconslot != CONSLOT_DEFAULT)
+    if (dstconslot != CONSLOT_BANK && !IsGeneralBag(dstconslot))
         return errItemTypeMismatch;
 
     // Check: source is neither storage 2 nor main bag 1
-    if (srcconslot != CONSLOT_BANK && srcconslot != CONSLOT_DEFAULT)
+    if (srcconslot != CONSLOT_BANK && !IsGeneralBag(srcconslot))
         return errItemTypeMismatch;
 
-    return _MoveItem(srcconslot, srcitemslot, dstconslot, dstitemslot);
+    nResult = _MoveItem(srcconslot, srcitemslot, dstconslot, dstitemslot);
+    if (nResult == errSuccess && (srcconslot == CONSLOT_BANK) != (dstconslot == CONSLOT_BANK))
+    {
+        const INT64 now = CGameWorld::GetInstance().GetGameFrame();
+        auto [burst, first] = WarehouseMoveBursts().try_emplace(this, WarehouseMoveBurst{now, false});
+        if (!first)
+        {
+            burst->second.needsRefresh |= now - burst->second.lastFrame < WarehouseQuietFrames;
+            burst->second.lastFrame = now;
+        }
+    }
+    return nResult;
 
 Exit0:
     return nResult;
@@ -1012,7 +1277,7 @@ INT32 CItemBag::SplitItem(UINT8 srcconslot, UINT8 srcitemslot, UINT8 dstconslot,
         LOG_PROCESS_ERROR_RET_CODE(!m_pOwner->GetTrade()->IsTradeItem(dstconslot, dstitemslot), errItemTrading);
     }
     LOG_PROCESS_ERROR_RET_CODE(_CheckValidItemPos(srcconslot, srcitemslot), errItemInvalidPos);
-    LOG_PROCESS_ERROR_RET_CODE(_CheckValidItemPos(srcconslot, srcitemslot), errItemInvalidPos);
+    LOG_PROCESS_ERROR_RET_CODE(_CheckValidItemPos(dstconslot, dstitemslot), errItemInvalidPos);
 
     srcitem = GetItem(srcconslot, srcitemslot);
     dstitem = GetItem(dstconslot, dstitemslot);
@@ -1025,7 +1290,7 @@ INT32 CItemBag::SplitItem(UINT8 srcconslot, UINT8 srcitemslot, UINT8 dstconslot,
         return errItemCannotSplit;
     }
 
-    if ((srcconslot != dstconslot) && (srcconslot != CONSLOT_BANK) && (dstconslot != CONSLOT_BANK))
+    if ((srcconslot != dstconslot) && (srcconslot != CONSLOT_BANK) && (dstconslot != CONSLOT_BANK) && !(IsGeneralBag(srcconslot) && IsGeneralBag(dstconslot)))
     {
         return errItemTypeMismatch;
     }
@@ -1137,6 +1402,9 @@ INT32 CItemBag::DeleteItem(UINT8 conslot, UINT8 itemslot, INT16 itemcount)
     Item* item = NULL;
     CDrop* drop = NULL;
     DropContent content = { 0 };
+    Item* splitItem = NULL;
+    BOOL partial = FALSE;
+    BOOL placed = FALSE;
 
     LOG_PROCESS_ERROR(m_pOwner->GetScene());
     LOG_PROCESS_ERROR(m_pOwner->GetGrid());
@@ -1153,12 +1421,27 @@ INT32 CItemBag::DeleteItem(UINT8 conslot, UINT8 itemslot, INT16 itemcount)
     item = GetItem(conslot, itemslot);
     LOG_PROCESS_ERROR_RET_CODE(item, errItemNotFound);
     PROCESS_ERROR_RET_CODE(item->m_pTemplate->m_byCanDelete, errItemCannotDestroy);
+    PROCESS_ERROR_RET_CODE(cqyh_item_quantity::Valid(item->m_pTemplate->m_byDurType == DURTYPE_STACK,
+        item->m_iteminfo.m_nCurDur, itemcount), errItemCannotSplit);
+    if (item->m_pTemplate->m_byDurType == DURTYPE_STACK)
+    {
+        partial = itemcount < item->m_iteminfo.m_nCurDur;
+    }
+
+    // A partial drop owns a fresh GUID; the original bag object stays in its
+    // slot until the scene has accepted the drop. Failure leaves it untouched.
+    if (partial)
+    {
+        splitItem = CItemMgr::GetInstance().CopyItem(item);
+        LOG_PROCESS_ERROR(splitItem);
+        splitItem->m_iteminfo.m_nCurDur = itemcount;
+    }
 
     drop = CGameWorld::GetInstance().NewDrop(0);
     LOG_PROCESS_ERROR(drop);
 
     content.m_type = DropContent::DROP_ITEM;
-    content.m_item = item;
+    content.m_item = partial ? splitItem : item;
 
     bRet = drop->Init(CGameWorld::GetInstance().GetDropID(drop), content, CDrop::DS_PLAYER);
     LOG_PROCESS_ERROR(bRet);
@@ -1171,31 +1454,39 @@ INT32 CItemBag::DeleteItem(UINT8 conslot, UINT8 itemslot, INT16 itemcount)
     bRet = m_pOwner->GetScene()->AddDrop(drop, m_pOwner->GetX(), m_pOwner->GetY(), m_pOwner->GetZ(), m_pOwner->GetObjID());
     if (bRet)
     {
-        nResult = RemoveItem(conslot, itemslot, ITEMLOG_USER_REQUEST);
+        placed = TRUE;
+        nResult = partial
+            ? DeleteItemPos(conslot, itemslot, itemcount, ITEMLOG_USER_REQUEST, splitItem->m_iteminfo.m_llGuid)
+            : RemoveItem(conslot, itemslot, ITEMLOG_USER_REQUEST);
         LOG_PROCESS_ERROR(nResult == errSuccess);
+        splitItem = NULL; // ownership transferred to the scene
+        drop = NULL;
     }
     else
     {
-        drop->m_content.m_type = DropContent::DROP_INVALID;
-
-        bRet = drop->UnInit();
-        LOG_CHECK_ERROR(bRet);
-
-        bRet = CGameWorld::GetInstance().DelDrop(drop);
-        LOG_CHECK_ERROR(bRet);
-
-        return errItemDropTooMany;
+        nResult = errItemDropTooMany;
+        goto Exit0;
     }
 
     return errSuccess;
 
 Exit0:
+    if (drop)
+    {
+        if (placed) m_pOwner->GetScene()->RemoveDrop(drop);
+        // Full drops still belong to the bag on failure; partial copies are
+        // disposed below. Do not let UnInit destroy either pointer twice.
+        drop->m_content.m_type = DropContent::DROP_INVALID;
+        drop->UnInit();
+        CGameWorld::GetInstance().DelDrop(drop);
+    }
+    if (splitItem) CItemMgr::GetInstance().DestroyItem(splitItem);
     return nResult;
 
 #endif // _ROBOT
 }
 
-INT32 CItemBag::SellItem(UINT8 conslot, UINT8 itemslot, INT32 shoptypesell)
+INT32 CItemBag::SellItem(UINT8 conslot, UINT8 itemslot, INT32 shoptypesell, INT16 itemcount)
 {
 #ifdef _ROBOT
     // TODO
@@ -1205,7 +1496,11 @@ INT32 CItemBag::SellItem(UINT8 conslot, UINT8 itemslot, INT32 shoptypesell)
     INT32 nRetCode = 0;
     INT32 nResult = errItemUnknown;
     Item* item = NULL;
+    Item* soldItem = NULL;
     INT32 sellprice = 0;
+    INT64 stackPrice = 0;
+    INT64 actualCredit = 0;
+    BOOL partial = FALSE;
 
     LOG_PROCESS_ERROR_RET_CODE(m_pOwner->GetMoveState() != CMS_STALL, errItemStall);
     LOG_PROCESS_ERROR_RET_CODE(!m_pOwner->GetTrade()->IsTrading(), errItemTrading);
@@ -1218,14 +1513,44 @@ INT32 CItemBag::SellItem(UINT8 conslot, UINT8 itemslot, INT32 shoptypesell)
 
     // Ignore shop type; items can be sold to any shop
     LOG_PROCESS_ERROR_RET_CODE(item->m_pTemplate->m_nShopTypeSell == 0 || shoptypesell == 0 || item->m_pTemplate->m_nShopTypeSell == shoptypesell, errShopTypeSell);
-
-    sellprice = _GetSellPrice(item);
+    PROCESS_ERROR_RET_CODE(cqyh_item_quantity::Valid(item->m_pTemplate->m_byDurType == DURTYPE_STACK,
+        item->m_iteminfo.m_nCurDur, itemcount), errItemCannotSplit);
+    if (item->m_pTemplate->m_byDurType == DURTYPE_STACK)
+    {
+        partial = itemcount < item->m_iteminfo.m_nCurDur;
+        stackPrice = cqyh_item_quantity::StackSalePrice(item->m_pTemplate->m_nSellPrice, itemcount);
+        PROCESS_ERROR_RET_CODE(stackPrice > 0 && stackPrice <= 0x7fffffff, errItemCannotSell);
+        sellprice = (INT32)stackPrice;
+    }
+    else
+    {
+        sellprice = _GetSellPrice(item);
+    }
     LOG_PROCESS_ERROR(sellprice > 0);
-
-    nResult = RemoveItem(conslot, itemslot, ITEMLOG_SELL);
+    // Retain native FCM reductions; reject a sale that would lose proceeds to
+    // a wallet cap before removing its item. AddMoney remains authoritative.
+    actualCredit = m_pOwner->GetFcmState() == fcmsNone ? 0 :
+        (m_pOwner->GetFcmState() == fcmsHalf ? sellprice / 2 : sellprice);
+    PROCESS_ERROR_RET_CODE(actualCredit <= m_moneys_limit[MONEYTYPE_02] - m_moneys[MONEYTYPE_02], errItemTotalMoneyExceeded);
+    PROCESS_ERROR_RET_CODE(m_moneys_daily_earned_limit[MONEYTYPE_02] <= 0 ||
+        actualCredit <= m_moneys_daily_earned_limit[MONEYTYPE_02] - m_moneys_daily_earned[MONEYTYPE_02], errItemDailyMoneyExceeded);
+    PROCESS_ERROR_RET_CODE(m_moneys_weekly_earned_limit[MONEYTYPE_02] <= 0 ||
+        actualCredit <= m_moneys_weekly_earned_limit[MONEYTYPE_02] - m_moneys_weekly_earned[MONEYTYPE_02], errItemWeekMoneyExceeded);
+    if (partial)
+    {
+        soldItem = CItemMgr::GetInstance().CopyItem(item);
+        LOG_PROCESS_ERROR(soldItem);
+        soldItem->m_iteminfo.m_nCurDur = itemcount;
+    }
+    else
+        soldItem = item;
+    nResult = partial
+        ? DeleteItemPos(conslot, itemslot, itemcount, ITEMLOG_SELL, soldItem->m_iteminfo.m_llGuid)
+        : RemoveItem(conslot, itemslot, ITEMLOG_SELL);
     LOG_PROCESS_ERROR(nResult == errSuccess);
 
-    _AddItemToSoldList(item);
+    _AddItemToSoldList(soldItem);
+    soldItem = NULL;
 
     AddMoney(MONEYTYPE_02, sellprice, MONEYLOG_SELL_ITEM, 0);
 
@@ -1234,6 +1559,7 @@ INT32 CItemBag::SellItem(UINT8 conslot, UINT8 itemslot, INT32 shoptypesell)
     return errSuccess;
 
 Exit0:
+    if (partial && soldItem) CItemMgr::GetInstance().DestroyItem(soldItem);
     return nResult;
 
 #endif // _ROBOT
@@ -1279,6 +1605,100 @@ INT32 CItemBag::BuyBackItem(UINT8 slot)
 
 Exit0:
     return nResult;
+}
+
+// WS93/94 portable repair: preflight all charges before changing any gear.
+INT32 CItemBag::UseDurabilityOil(UINT8 conslot, UINT8 itemslot, bool& failed)
+{
+    failed=true;
+#ifdef _ROBOT
+    return errItemCannotRepair;
+#else
+    if(m_pOwner->IsDead())return errItemRoleDead;
+    if(m_pOwner->GetMoveState()==CMS_STALL)return errItemStall;
+    if(m_pOwner->GetTrade()->IsTrading())return errItemTrading;
+    if(conslot!=CONSLOT_DEFAULT&&conslot!=CONSLOT_EQUIPPED)return errItemInvalidPos;
+    Item* item=GetItem(conslot,itemslot);if(!item)return errItemNotFound;
+    if(item->m_pTemplate->m_byType!=ITEMTYPE_EQUIP)return errItemCannotRepair;
+    const auto* equip=static_cast<const EQUIP_DATA*>(item->m_pTemplate);
+    if(!equip->m_nCanRepair||equip->m_nDur<=0||item->m_iteminfo.m_nMaxDur<=0)return errItemCannotRepair;
+    const INT64 cap=INT64(equip->m_nDur)*2;
+    if(item->m_iteminfo.m_nMaxDur>=cap||cap>2147483647)return errItemCannotRepair;
+    if(GetItemCount(110012)<1)return errItemNotEnough;
+    const INT32 result=DeleteItemId(110012,1,ITEMLOG_USE_ITEM,FALSE,0);
+    if(result!=errSuccess)return result;
+    const INT32 chance=static_cast<INT32>(RATE_MAX-INT64(item->m_iteminfo.m_nMaxDur)*RATE_MAX/cap);
+    if(g_Random(RATE_MAX)<chance){
+        const INT64 increased=INT64(item->m_iteminfo.m_nMaxDur)+1000;
+        item->m_iteminfo.m_nMaxDur=static_cast<INT32>(increased<cap?increased:cap);
+        CCliMessageHandler::GetInstance().DoSendItemChange(m_pOwner,item);
+        failed=false;
+    }
+    return errSuccess;
+#endif
+}
+
+INT32 CItemBag::PortableRepair(UINT8 conslot, UINT8 itemslot, INT32 oil, bool all)
+{
+#ifdef _ROBOT
+    return errItemCannotRepair;
+#else
+    if(m_pOwner->IsDead())return errItemRoleDead;
+    if(m_pOwner->GetMoveState()==CMS_STALL)return errItemStall;
+    if(m_pOwner->GetTrade()->IsTrading())return errItemTrading;
+    if(oil!=0&&oil!=80010&&oil!=80011)return errItemCannotUse;
+    if(all&&oil)return errItemCannotUse;
+    std::vector<Item*> selected;
+    if(all){
+        for(ConIt it=m_cons[CONSLOT_EQUIPPED].begin();it!=m_cons[CONSLOT_EQUIPPED].end();++it){
+            Item* item=it->second;
+            if(item->m_pTemplate->m_byType==ITEMTYPE_EQUIP&&
+               static_cast<const EQUIP_DATA*>(item->m_pTemplate)->m_nCanRepair&&
+               item->m_iteminfo.m_nCurDur<item->m_iteminfo.m_nMaxDur)selected.push_back(item);
+        }
+    }else{
+        if(conslot!=CONSLOT_DEFAULT&&conslot!=CONSLOT_EQUIPPED)return errItemInvalidPos;
+        Item* item=GetItem(conslot,itemslot);if(!item)return errItemNotFound;
+        if(item->m_pTemplate->m_byType!=ITEMTYPE_EQUIP)return errItemCannotRepair;
+        if(!static_cast<const EQUIP_DATA*>(item->m_pTemplate)->m_nCanRepair)return errItemCannotRepair;
+        if(item->m_iteminfo.m_nCurDur>=item->m_iteminfo.m_nMaxDur)return errItemNoNeedRepair;
+        selected.push_back(item);
+    }
+    if(selected.empty())return errItemNoNeedRepair;
+    INT64 total=0;INT32 oils=0;
+    for(Item* item:selected){
+        const auto* equip=static_cast<const EQUIP_DATA*>(item->m_pTemplate);
+        const int missing=item->m_iteminfo.m_nMaxDur-item->m_iteminfo.m_nCurDur;
+        if(item->m_iteminfo.m_nCurDur<0||missing<=0)return errItemCannotRepair;
+        if(oil){
+            if(oil==80010&&!cqyh::repair::BasicOilAllowed(item->m_iteminfo.m_nTemplateID))return errItemCannotRepair;
+            oils=cqyh::repair::OilCount(missing,equip->m_bySubType==ITEMSUBTYPE_EQUIP_WEAPON||equip->m_bySubType==ITEMSUBTYPE_EQUIP_CHEST_ARMOR);
+        }else{
+            const auto cost=cqyh::repair::Cost(missing,equip->m_nRepairCost,equip->m_nDur);
+            if(cost<0)return errItemCannotRepair;total+=cost;
+            if(total>2147483647)return errItemNotEnoughMoneytype02;
+        }
+    }
+    if(oil){
+        if(GetItemCount(oil)<oils)return errItemNotEnough;
+        const int result=DeleteItemId(oil,oils,ITEMLOG_USE_ITEM,FALSE,0);
+        if(result!=errSuccess)return result;
+    }else{
+        if(GetMoney(MONEYTYPE_02)<total)return errItemNotEnoughMoneytype02;
+        const int result=SubMoney(MONEYTYPE_02,static_cast<INT32>(total),MONEYLOG_REPAIR,0);
+        if(result!=errSuccess)return result;
+    }
+    for(Item* item:selected){
+        const bool broken=item->m_iteminfo.m_nCurDur==0;
+        item->m_iteminfo.m_nCurDur=item->m_iteminfo.m_nMaxDur;
+        if(broken&&item->m_iteminfo.m_byConSlot==CONSLOT_EQUIPPED)
+            item->OnEquip(m_pOwner,EquipmentRefineLevel(item->m_iteminfo.m_byItemSlot),m_pOwner->GetClass(),item->m_iteminfo.m_byItemSlot);
+        CCliMessageHandler::GetInstance().DoSendItemChange(m_pOwner,item);
+        m_pOwner->GetAchievementList().AddVariable(avdItemRepairCount,1);
+    }
+    CCliMessageHandler::GetInstance().DoSendRepairItem(m_pOwner);
+    return errSuccess;
+#endif
 }
 
 INT32 CItemBag::RepairItem(UINT8 conslot, UINT8 itemslot, BOOL bSpecial)
@@ -1336,7 +1756,7 @@ INT32 CItemBag::RepairItem(UINT8 conslot, UINT8 itemslot, BOOL bSpecial)
 
         if (conslot == CONSLOT_EQUIPPED && old_cur == 0 && item->m_iteminfo.m_nCurDur > 0)
         {
-            item->OnEquip(m_pOwner, m_refine_levels[itemslot], m_pOwner->GetClass(), itemslot);
+            item->OnEquip(m_pOwner, EquipmentRefineLevel(itemslot), m_pOwner->GetClass(), itemslot);
         }
     }
     else
@@ -1416,7 +1836,7 @@ INT32 CItemBag::RepairAllEquippedItem()
 
             if (old_cur == 0 && item->m_iteminfo.m_nCurDur > 0)
             {
-                item->OnEquip(m_pOwner, m_refine_levels[item->m_iteminfo.m_byItemSlot], m_pOwner->GetClass(), item->m_iteminfo.m_byItemSlot);
+                item->OnEquip(m_pOwner, EquipmentRefineLevel(item->m_iteminfo.m_byItemSlot), m_pOwner->GetClass(), item->m_iteminfo.m_byItemSlot);
             }
         }
     }
@@ -1673,6 +2093,7 @@ Exit0:
 
 void CItemBag::SetRefineLevel(UINT8 refineslot, UINT16 level)
 {
+    if (refineslot >= NES_TOTAL) return; // Extra equipment slots have no refinement storage.
     Item* equipped_item = GetItem(CONSLOT_EQUIPPED, refineslot);
     UINT16 old_min_level = MAX_REFINE_LEVEL;
     UINT16 cur_min_level = MAX_REFINE_LEVEL;
@@ -1792,6 +2213,8 @@ INT32 CItemBag::AuctionSell(UINT8 conslot, UINT8 itemslot, UINT8 byAuctionTimeTy
     UINT32 dwItemInfoSize = 0;
     char szItemInfo[256] = { 0 };
     Item* item = GetItem(conslot, itemslot);
+    const bool gmm = WsGmmContract::IsChannel(byOpen);
+    INT32 listingFee = 0;
 
     // Default code: check VIP level
     //if (m_pOwner->GetVIPLevel() < vlLevel3)
@@ -1811,13 +2234,24 @@ INT32 CItemBag::AuctionSell(UINT8 conslot, UINT8 itemslot, UINT8 byAuctionTimeTy
     LOG_PROCESS_ERROR_RET_CODE(item, errItemNotFound);
     LOG_PROCESS_ERROR_RET_CODE(item->m_pTemplate->m_bAuction, errItemCannotAuction);
     LOG_PROCESS_ERROR_RET_CODE(item->m_iteminfo.m_byBindType != BINDTYPE_BINDED, errItemBinded);
-    LOG_PROCESS_ERROR_RET_CODE(llprice >= item->m_pTemplate->m_nDefaultAuctionPrice, errAuctionSellingPriceLow);
+    LOG_PROCESS_ERROR_RET_CODE(gmm ? (llprice > 0 && llprice <= ONE_TIME_MAX_MONEY && llbuyoutPrice == llprice && llDepositePrice == llprice) : llprice >= item->m_pTemplate->m_nDefaultAuctionPrice, errAuctionSellingPriceLow);
     LOG_PROCESS_ERROR_RET_CODE(byAuctionTimeType < MAX_AUCTION_TIME_INTERVAL_TYPE, errAuctionUnknown);    // Invalid time type
+    if (gmm) {
+        LOG_PROCESS_ERROR_RET_CODE(conslot == CONSLOT_DEFAULT || conslot == CONSLOT_BANK || conslot == CONSLOT_RESOURCE, errItemInvalidPos);
+        LOG_PROCESS_ERROR_RET_CODE(item->m_iteminfo.m_dwRoleID == 0, errItemAlreadySigned);
+        dwItemInfoSize = item->m_iteminfo.Save(szItemInfo);
+        LOG_PROCESS_ERROR_RET_CODE(dwItemInfoSize <= BUFFER_ATTACH_LEN, errItemCannotAuction);
+    }
+    if(item->m_iteminfo.m_wFifthRandomAttrID){
+        dwItemInfoSize=item->m_iteminfo.Save(szItemInfo);
+        LOG_PROCESS_ERROR_RET_CODE(dwItemInfoSize<=BUFFER_ATTACH_LEN,errItemCannotAuction);
+    }
     LOG_PROCESS_ERROR(item->m_pTemplate->m_nAuctionFee);
-    LOG_PROCESS_ERROR_RET_CODE(GetMoney(MONEYTYPE_02) >= item->m_pTemplate->m_nAuctionFee[byAuctionTimeType], errItemNotEnoughMoneytype02);
+    listingFee = gmm ? WsGmmContract::ListingGoldFee * (byAuctionTimeType + 1) : item->m_pTemplate->m_nAuctionFee[byAuctionTimeType];
+    LOG_PROCESS_ERROR_RET_CODE(GetMoney(MONEYTYPE_02) >= listingFee, errItemNotEnoughMoneytype02);
 
     // Deduct the fee
-    nRetCode = SubMoney(MONEYTYPE_02, item->m_pTemplate->m_nAuctionFee[byAuctionTimeType], MONEYLOG_AUCTION_SELL_COST, 0);
+    nRetCode = SubMoney(MONEYTYPE_02, listingFee, MONEYLOG_AUCTION_SELL_COST, 0);
     LOG_PROCESS_ERROR(nRetCode == errSuccess);
 
     // Save item->m_iteminfo before deleting the item; DeleteItemPos destroys the pointed-to object
@@ -1851,6 +2285,10 @@ INT32 CItemBag::AuctionBuy(UINT32 auctionid, INT64 llBidPrice, INT64 llAuctionPr
 
     INT32 nRetCode = 0;
     INT32 nResult = errItemUnknown;
+    const bool gmm = (byBuyType & WsGmmContract::ChannelFlag) != 0;
+    const INT32 currency = gmm ? MONEYTYPE_04 : MONEYTYPE_02;
+    LOG_PROCESS_ERROR((byBuyType & ~(WsGmmContract::ChannelFlag | WsGmmContract::BuyTypeMask)) == 0);
+    byBuyType &= WsGmmContract::BuyTypeMask;
 
     // Default code: check VIP level
     //if (m_pOwner->GetVIPLevel() < vlLevel3)
@@ -1864,15 +2302,19 @@ INT32 CItemBag::AuctionBuy(UINT32 auctionid, INT64 llBidPrice, INT64 llAuctionPr
     //	LOG_PROCESS_ERROR_RET_CODE(npc->GetNpcData()->bInteractAuction, errNpcNoSuchFunction);
     //}
 
-    LOG_PROCESS_ERROR(byBuyType > EAuctionBuyType::eabInvalid);
+    LOG_PROCESS_ERROR(byBuyType == EAuctionBuyType::eabtBuyout || (!gmm && byBuyType == EAuctionBuyType::eabtBid));
+    LOG_PROCESS_ERROR_RET_CODE(llDepositPrice >= 0 && llDepositPrice <= ONE_TIME_MAX_MONEY && (!gmm || llDepositPrice > 0), errAuctionUnknown);
+    LOG_PROCESS_ERROR_RET_CODE(!gmm || llDepositPrice == llAuctionPrice, errAuctionUnknown);
     LOG_PROCESS_ERROR_RET_CODE(m_pOwner->GetMoveState() != CMS_STALL, errItemStall);
     LOG_PROCESS_ERROR_RET_CODE(!m_pOwner->GetTrade()->IsTrading(), errItemTrading);
 
     // For both buyout and bidding, deduct only the deposit
-    LOG_PROCESS_ERROR_RET_CODE(GetMoney(MONEYTYPE_02) >= llDepositPrice, errItemNotEnoughMoneytype02);
+    LOG_PROCESS_ERROR_RET_CODE(GetMoney(currency) >= llDepositPrice, errItemNotEnoughMoneytype02);
 
     // Deduct the deposit
-    SubMoney(MONEYTYPE_02, llDepositPrice, MONEYLOG_AUCTION_DEPOSIT_COST, 0);
+    nRetCode = llDepositPrice ? SubMoney(currency, llDepositPrice, MONEYLOG_AUCTION_DEPOSIT_COST, 0) : errSuccess;
+    LOG_PROCESS_ERROR_RET_CODE(nRetCode == errSuccess, nRetCode);
+    if (gmm) { UINT32 balance = UINT32(GetMoneyInfo(MONEYTYPE_04)); CCliMessageHandler::GetInstance().DoCommerceNotify(m_pOwner, 657, &balance, sizeof(balance)); }
 
     // The price field sent depends on bid type and directly affects the Auction object and client display
     if (byBuyType == EAuctionBuyType::eabtBuyout)
@@ -1930,31 +2372,30 @@ Exit0:
 #endif // _ROBOT
 }
 
-INT32 CItemBag::ExchangeAddOrder(INT32 nItemIDRequire, INT32 nItemCountRequire, UINT8 byOrderType, INT32 nPriceOrder, INT32 nCountOrder)
+INT32 CItemBag::ExchangeAddOrder(INT32 currency, INT32 amount, UINT8 type, INT32 price, INT32 count)
 {
 #ifdef _ROBOT
     return errItemUnknown;
 #else
-
-    INT32 nRetCode = 0;
-    INT32 nResult = errItemUnknown;
-
-    LOG_PROCESS_ERROR_RET_CODE(m_pOwner->GetMoveState() != CMS_STALL, errItemStall);
-    LOG_PROCESS_ERROR_RET_CODE(!m_pOwner->GetTrade()->IsTrading(), errItemTrading);
-    LOG_PROCESS_ERROR_RET_CODE(nItemIDRequire == MONEYTYPE_02, errItemUnknown);
-    LOG_PROCESS_ERROR_RET_CODE(GetMoney(nItemIDRequire) >= nItemCountRequire + EXCHANGE_FEE, errItemNotEnoughMoneytype02);
-
-    CCliMessageHandler::GetInstance().DoMSExchangeAddOrder(errSuccess, m_pOwner->GetObjID(), nItemIDRequire, nItemCountRequire, byOrderType, nPriceOrder, nCountOrder);
-
-    SubMoney(nItemIDRequire, nItemCountRequire, MONEYLOG_EXCHANGE, 0);
-    SubMoney(nItemIDRequire, EXCHANGE_FEE, MONEYLOG_EXCHANGE_FEE, 0);
-
+    if (m_pOwner->GetMoveState()==CMS_STALL) return errItemStall;
+    if (m_pOwner->GetTrade()->IsTrading()) return errItemTrading;
+    if ((type!=1 && type!=2) || price<=0 || count<=0 || INT64(count)*10000>2000000000 || INT64(price)*count>2000000000) return errItemCannotUse;
+    const auto expected=type==1 ? MONEYTYPE_04 : MONEYTYPE_02;
+    if (currency!=expected || amount!=(type==1 ? price*count : count*10000)) return errItemCannotUse;
+    if (GetMoney(MONEYTYPE_02,TRUE)<INT64(EXCHANGE_FEE)+(currency==MONEYTYPE_02 ? amount : 0)) return errItemNotEnoughMoneytype02;
+    if (currency==MONEYTYPE_04 && GetMoney(currency,TRUE)<amount) return errRealMoneyBuyNotEnoughMoney;
+    const auto debited=SubMoney(currency,amount,MONEYLOG_EXCHANGE,0);
+    if (debited!=errSuccess) return debited;
+    const auto fee=SubMoney(MONEYTYPE_02,EXCHANGE_FEE,MONEYLOG_EXCHANGE_FEE,0);
+    if (fee!=errSuccess) {AddMoney(currency,amount,MONEYLOG_EXCHANGE,0);return fee;}
+    // Success is sent only after the authoritative wallet has been debited.
+    if (!CCliMessageHandler::GetInstance().DoMSExchangeAddOrder(errSuccess,m_pOwner->GetObjID(),currency,amount,type,price,count)) {
+        AddMoney(currency,amount,MONEYLOG_EXCHANGE,0);
+        AddMoney(MONEYTYPE_02,EXCHANGE_FEE,MONEYLOG_EXCHANGE_FEE,0);
+        return errBillingSystemError;
+    }
     return errSuccess;
-
-Exit0:
-    return nResult;
-
-#endif // _ROBOT
+#endif
 }
 
 INT32 CItemBag::DeleteItemPos(UINT8 conslot, UINT8 itemslot, INT16 itemcount, EItemLog reason, UINT64 qwUserDefinedID)
@@ -2068,12 +2509,13 @@ INT32 CItemBag::DeleteItemPos(UINT8 conslot, UINT8 itemslot, INT16 itemcount, EI
                 0);
         }
 
+        cqyh::appearance::EquipmentVisualChanged(m_pOwner,conslot,itemslot);
         if (conslot == CONSLOT_EQUIPPED && itemslot < NES_VISIBLE_TOTAL)
             CCliMessageHandler::GetInstance().DoSyncRoleAvatar(m_pOwner, conslot, itemslot, 0, 0);
 #endif // _ROBOT
 
-        if (conslot == CONSLOT_EQUIPPED && item->m_iteminfo.m_nCurDur > 0)
-            item->OnUnEquip(m_pOwner, m_refine_levels[itemslot], m_pOwner->GetClass(), itemslot);
+        if ((conslot == CONSLOT_EQUIPPED || (conslot==CONSLOT_RECOVER && item->m_pTemplate->m_byType==ITEMTYPE_EQUIP)) && item->m_iteminfo.m_nCurDur > 0)
+            item->OnUnEquip(m_pOwner, conslot==CONSLOT_RECOVER?0:EquipmentRefineLevel(itemslot), m_pOwner->GetClass(), conslot==CONSLOT_RECOVER?NES_WARGEAR:itemslot);
         BOOL bItemRet = CItemMgr::GetInstance().DestroyItem(item);
         LOG_CHECK_ERROR(bItemRet);
         m_cons[conslot].erase(it);
@@ -2089,31 +2531,34 @@ Exit0:
 
 INT32 CItemBag::DeleteItemId(INT32 itemid, INT16 itemcount, EItemLog reason, BOOL includebank, UINT64 qwUserDefinedID)
 {
-    UINT16 search_end = CONSLOT_DEFAULT;
-    if (includebank)
-        search_end = CONSLOT_BANK;
-
     if (m_pOwner->GetMoveState() == CMS_STALL)
         return errItemStall;
 
-    for (INT32 i = CONSLOT_DEFAULT; i <= search_end; i++)
+    if (itemcount < 0) return errItemUnknown;
+    if (itemcount == 0) return errSuccess;
+    // Ordinary and resource bags are both carried inventory. Check the full
+    // quantity first so an insufficient request never consumes a partial set.
+    if (GetItemCount(itemid,includebank) < itemcount) return errItemNotEnough;
+    const UINT8 containers[] = {CONSLOT_DEFAULT, CONSLOT_RESOURCE, CONSLOT_BANK};
+    for (const UINT8 i : containers)
     {
+        if (i==CONSLOT_BANK && !includebank) continue;
         Container& con = m_cons[i];
         for (ConIt it = con.begin(); it != con.end();)
         {
             Item* item = it->second;
-            if (item->m_pTemplate->m_nTemplateID == itemid)
+            if (it->first < m_con_sizes[i] && item->m_pTemplate->m_nTemplateID == itemid)
             {
-                INT16 findcount = 1;
+                INT32 findcount = 1;
                 if (item->m_pTemplate->m_byDurType == DURTYPE_STACK)
                     findcount = item->m_iteminfo.m_nCurDur;
+                if (findcount <= 0) { ++it; continue; }
 
                 if (itemcount <= findcount)
                 {
                     INT32 nRetCode = DeleteItemPos(i, it->first, itemcount, reason, qwUserDefinedID);
                     LOG_CHECK_ERROR(nRetCode == errSuccess);
-
-                    return errSuccess;
+                    return nRetCode;
                 }
                 else
                 {
@@ -2121,7 +2566,7 @@ INT32 CItemBag::DeleteItemId(INT32 itemid, INT16 itemcount, EItemLog reason, BOO
                     ++it;
                     INT32 nRetCode = DeleteItemPos(i, itemslot, findcount, reason, qwUserDefinedID);
                     LOG_CHECK_ERROR(nRetCode == errSuccess);
-
+                    if (nRetCode != errSuccess) return nRetCode;
                     itemcount -= findcount;
 
                     continue;
@@ -2171,7 +2616,7 @@ INT32 CItemBag::RemoveItem(UINT8 conslot, UINT8 itemslot, EItemLog reason)
     m_cons[conslot].erase(itemslot);
 
     if (conslot == CONSLOT_EQUIPPED && item->m_iteminfo.m_nCurDur > 0)
-        item->OnUnEquip(m_pOwner, m_refine_levels[itemslot], m_pOwner->GetClass(), itemslot);
+        item->OnUnEquip(m_pOwner, conslot==CONSLOT_RECOVER?0:EquipmentRefineLevel(itemslot), m_pOwner->GetClass(), conslot==CONSLOT_RECOVER?NES_WARGEAR:itemslot);
 
     CheckWeight();
 
@@ -2183,28 +2628,28 @@ Exit0:
 
 INT16 CItemBag::GetItemCount(INT32 itemid, BOOL includebank/*=FALSE*/) const
 {
-    INT16 itemcount = 0;
-    UINT16 search_end = CONSLOT_DEFAULT;
-    if (includebank)
-        search_end = CONSLOT_BANK;
-
-    for (INT32 i = CONSLOT_DEFAULT; i <= search_end; i++)
+    INT32 itemcount = 0;
+    const UINT8 containers[] = {CONSLOT_DEFAULT, CONSLOT_RESOURCE, CONSLOT_BANK};
+    for (const UINT8 i : containers)
     {
+        if (i==CONSLOT_BANK && !includebank) continue;
         const Container& con = m_cons[i];
         for (Container::const_iterator it = con.begin(); it != con.end(); ++it)
         {
             const Item* item = it->second;
-            if (item->m_pTemplate->m_nTemplateID == itemid)
+            if (it->first < m_con_sizes[i] && item->m_pTemplate->m_nTemplateID == itemid)
             {
-                if (item->m_pTemplate->m_byDurType == DURTYPE_STACK)
-                    itemcount += item->m_iteminfo.m_nCurDur;
-                else
-                    itemcount++;
+                const INT32 count=item->m_pTemplate->m_byDurType==DURTYPE_STACK
+                    ? (std::max)(0,item->m_iteminfo.m_nCurDur) : 1;
+                // The public API accepts/returns INT16, while three resource
+                // pages can hold far more. Saturate instead of wrapping below0.
+                if (count >= 32767-itemcount) return 32767;
+                itemcount += count;
             }
         }
     }
 
-    return itemcount;
+    return static_cast<INT16>(itemcount);
 }
 
 UINT32 CItemBag::GetFreeSlots(UINT8 conslot)
@@ -2380,7 +2825,7 @@ void CItemBag::LoseItemOnDeath(BOOL is_player)
 
             if (drop_item->m_iteminfo.m_byConSlot == CONSLOT_EQUIPPED && drop_item->m_iteminfo.m_nCurDur > 0)
             {
-                drop_item->OnUnEquip(m_pOwner, m_refine_levels[drop_item->m_iteminfo.m_byItemSlot], m_pOwner->GetClass(), drop_item->m_iteminfo.m_byItemSlot);
+                drop_item->OnUnEquip(m_pOwner, EquipmentRefineLevel(drop_item->m_iteminfo.m_byItemSlot), m_pOwner->GetClass(), drop_item->m_iteminfo.m_byItemSlot);
             }
 
             //debug
@@ -2466,7 +2911,7 @@ void CItemBag::DestroyItemOnDeath()
 #endif // _ROBOT
 
             if (item->m_iteminfo.m_nCurDur > 0)
-                item->OnUnEquip(m_pOwner, m_refine_levels[item->m_iteminfo.m_byItemSlot], m_pOwner->GetClass(), item->m_iteminfo.m_byItemSlot);
+                item->OnUnEquip(m_pOwner, EquipmentRefineLevel(item->m_iteminfo.m_byItemSlot), m_pOwner->GetClass(), item->m_iteminfo.m_byItemSlot);
             BOOL bItemRet = CItemMgr::GetInstance().DestroyItem(item);
             LOG_CHECK_ERROR(bItemRet);
             m_cons[CONSLOT_EQUIPPED].erase(it++);
@@ -2610,7 +3055,8 @@ INT32 CItemBag::OrganizeBag(UINT8 conslot)
         itemslot++;
     }
 
-    CCliMessageHandler::GetInstance().DoSyncItemBag(m_pOwner);
+    if (CCliMessageHandler::GetInstance().DoSyncItemBag(m_pOwner))
+        WarehouseMoveBursts().erase(this);
 
     return errSuccess;
 
@@ -2635,6 +3081,7 @@ void CItemBag::SetWeaponLuck(INT8 v)
     LOG_PROCESS_ERROR(new_luck >= -9 && new_luck <= 9);
 
     CCliMessageHandler::GetInstance().DoSendLuckOilResult(m_pOwner, v);
+    {char text[192];cqyh::user_feedback::Luck(text,sizeof(text),current_luck,new_luck);m_pOwner->Say(m_pOwner->GetObjID(),cltNormal,text);}
 
     if (current_luck != new_luck)
     {
@@ -2673,6 +3120,7 @@ void CItemBag::IncreaseWeaponLuck(INT8 v)
     LOG_PROCESS_ERROR(new_luck >= -9 && new_luck <= 9);
 
     CCliMessageHandler::GetInstance().DoSendLuckOilResult(m_pOwner, v);
+    {char text[192];cqyh::user_feedback::Luck(text,sizeof(text),new_luck - v,new_luck);m_pOwner->Say(m_pOwner->GetObjID(),cltNormal,text);}
 
     weapon->m_iteminfo.m_byLuck = new_luck;
     if (v)
@@ -2851,6 +3299,8 @@ void CItemBag::LoseArmorDur(INT32 damage)
 {
     for (CConIt it = m_cons[CONSLOT_EQUIPPED].begin(); it != m_cons[CONSLOT_EQUIPPED].end(); ++it)
     {
+        if (it->second->m_pTemplate->m_byDurType != DURTYPE_EQUIP)
+            continue;
         if (it->first == NES_BODY || g_Random(8) == 0)
         {
             _LoseDur(it->second, damage, ITEMLOG_ATTACK);
@@ -3124,6 +3574,10 @@ void CItemBag::GetMoneyAllInfo(
     memcpy(anWeeklyEarnedLimit, m_moneys_weekly_earned_limit, sizeof(m_moneys_weekly_earned_limit));
     memcpy(anWeeklyUsed, m_moneys_weekly_used, sizeof(m_moneys_weekly_used));
     memcpy(anWeeklyUsedLimit, m_moneys_weekly_used_limit, sizeof(m_moneys_weekly_used_limit));
+    if (TraceWalletRole(m_pOwner))
+        INF("wallet_trace op=sync-wallet role=%u memory13=%lld native13=%lld loading=%d",
+            m_pOwner->GetObjID(), static_cast<long long>(m_moneys[13]), static_cast<long long>(allMoneys[13]),
+            static_cast<int>(m_pOwner->IsLoading()));
 }
 
 INT32 CItemBag::AddMoney(INT32 moneytype, INT32 nCount, EMoneyLog reason, UINT32 dwSourceID)
@@ -3189,6 +3643,10 @@ INT32 CItemBag::AddMoney(INT32 moneytype, INT32 nCount, EMoneyLog reason, UINT32
     }
     if (actual_add > 0)
     {
+        if (moneytype == MONEYTYPE_ACHIEVEMENTPTS && TraceWalletRole(m_pOwner))
+            INF("wallet_trace op=add role=%u type=%d before=%lld after=%lld requested=%d actual=%d reason=%d source=%u loading=%d",
+                m_pOwner->GetObjID(), moneytype, static_cast<long long>(m_moneys[moneytype]), static_cast<long long>(m_moneys[moneytype] + actual_add), nCount, actual_add,
+                static_cast<int>(reason), dwSourceID, static_cast<int>(m_pOwner->IsLoading()));
         m_moneys[moneytype] += actual_add;
 
         if (m_moneys_daily_earned_limit[moneytype] > 0)
@@ -3289,6 +3747,10 @@ INT32 CItemBag::SubMoney(INT32 moneytype, INT32 nCount, EMoneyLog reason, UINT32
     else
     {
         LOG_PROCESS_ERROR_RET_CODE(usable_money >= nCount, errItemNotEnoughMoney);
+        if (moneytype == MONEYTYPE_ACHIEVEMENTPTS && TraceWalletRole(m_pOwner))
+            INF("wallet_trace op=sub role=%u type=%d before=%lld requested=%d reason=%d target=%u loading=%d",
+                m_pOwner->GetObjID(), moneytype, static_cast<long long>(m_moneys[moneytype]), nCount,
+                static_cast<int>(reason), dwTargetID, static_cast<int>(m_pOwner->IsLoading()));
         m_moneys[moneytype] -= nCount;
 
         if (m_moneys_daily_used_limit[moneytype] > 0)
@@ -3317,6 +3779,10 @@ INT32 CItemBag::SetMoney(INT32 moneytype, INT32 nCount)
 {
     LOG_PROCESS_ERROR(moneytype > MONEYTYPE_INVALID && moneytype < MONEYTYPE_COUNT);
     LOG_PROCESS_ERROR(nCount >= 0 && nCount <= MAX_MONEY);
+    if (moneytype == MONEYTYPE_ACHIEVEMENTPTS && TraceWalletRole(m_pOwner))
+        INF("wallet_trace op=set role=%u type=%d before=%lld requested=%d loading=%d",
+            m_pOwner->GetObjID(), moneytype, static_cast<long long>(m_moneys[moneytype]), nCount,
+            static_cast<int>(m_pOwner->IsLoading()));
     m_moneys[moneytype] = nCount;
 
 #ifndef _ROBOT
@@ -3380,66 +3846,28 @@ INT32 CItemBag::GetChanceByGoldPool() const
 INT32 CItemBag::BuySlots(UINT8 conslot, UINT8 slotcount)
 {
 #ifdef _ROBOT
-    // TODO
     return errItemUnknown;
 #else
-
-    INT32 nRetCode = 0;
-    INT32 slot = 0;
-    INT32 require_money = 0;
-
-    LOG_PROCESS_ERROR(conslot == CONSLOT_DEFAULT || conslot == CONSLOT_BANK || conslot == CONSLOT_RESOURCE);
-    LOG_PROCESS_ERROR(slotcount > 0);
-    LOG_PROCESS_ERROR(m_con_sizes[conslot] + slotcount <= MAX_CONTAINER_SIZE[conslot]);
-
-    // Check bag type (default bag / storage / resource bag)
-    switch (conslot)
-    {
-    default:
-        return errItemUnknown;
-    case CONSLOT_DEFAULT:
-        for (UINT8 i = 0; i < slotcount; i++)
-        {
-            INT32 slot = m_con_sizes[CONSLOT_DEFAULT] - INIT_CONTAINER_SIZE[CONSLOT_DEFAULT] + i;
-            LOG_PROCESS_ERROR(slot < MAX_CONTAINER_SIZE[CONSLOT_DEFAULT] - INIT_CONTAINER_SIZE[CONSLOT_DEFAULT]);
-            require_money += g_GWConfig.nBagSlotCost[slot];
-        }
-        break;
-    case CONSLOT_BANK:
-        for (UINT8 i = 0; i < slotcount; i++)
-        {
-            INT32 slot = m_con_sizes[CONSLOT_BANK] - INIT_CONTAINER_SIZE[CONSLOT_BANK] + i;
-            LOG_PROCESS_ERROR(slot < MAX_CONTAINER_SIZE[CONSLOT_BANK] - INIT_CONTAINER_SIZE[CONSLOT_BANK]);
-            require_money += g_GWConfig.nBankSlotCost[slot];
-        }
-        break;
-    case CONSLOT_RESOURCE:
-        for (UINT8 i = 0; i < slotcount; i++)
-        {
-            INT32 slot = m_con_sizes[CONSLOT_RESOURCE] - INIT_CONTAINER_SIZE[CONSLOT_RESOURCE] + i;
-            LOG_PROCESS_ERROR(slot < MAX_CONTAINER_SIZE[CONSLOT_RESOURCE] - INIT_CONTAINER_SIZE[CONSLOT_RESOURCE]);
-            require_money += g_GWConfig.nResourceSlotCost[slot];
-        }
-        break;
-    }
-
-    if (GetMoney(MONEYTYPE_02) < require_money)
-        return errItemNotEnoughMoneytype02;
-
-    SubMoney(MONEYTYPE_02, require_money, MONEYLOG_BUY_SLOTS, 0);
-
-    m_con_sizes[conslot] += slotcount;
-
-    CCliMessageHandler::GetInstance().DoSendContainerSizeChange(m_pOwner, conslot, m_con_sizes[conslot]);
-
-    CCliMessageHandler::GetInstance().DoDLBuyConSlot(m_pOwner, conslot, m_con_sizes[conslot]);
-
+    if(m_pOwner->IsDead())return errItemRoleDead;
+    if(m_pOwner->GetMoveState()==CMS_STALL)return errItemStall;
+    if(m_pOwner->GetTrade()->IsTrading())return errItemTrading;
+    if(conslot!=CONSLOT_DEFAULT&&conslot!=CONSLOT_BANK&&conslot!=CONSLOT_RESOURCE)return errItemInvalidPos;
+    int require_money=0;
+    const auto current = m_con_sizes[conslot];
+    const auto initial = INIT_CONTAINER_SIZE[conslot];
+    const auto maximum = MAX_CONTAINER_SIZE[conslot];
+    const bool validCost = conslot == CONSLOT_BANK
+        ? cqyh::client_services::WarehouseExpansionCost(current, slotcount, initial, maximum, g_GWConfig.nBankSlotCost, require_money)
+        : cqyh::client_services::ExpansionCost(current, slotcount, initial, maximum,
+            conslot == CONSLOT_DEFAULT ? g_GWConfig.nBagSlotCost : g_GWConfig.nResourceSlotCost, require_money);
+    if (!validCost) return errItemInvalidPos;
+    if(GetMoney(MONEYTYPE_02)<require_money)return errItemNotEnoughMoneytype02;
+    if(require_money>0){int result=SubMoney(MONEYTYPE_02,require_money,MONEYLOG_BUY_SLOTS,0);if(result!=errSuccess)return result;}
+    m_con_sizes[conslot]+=slotcount;
+    CCliMessageHandler::GetInstance().DoSendContainerSizeChange(m_pOwner,conslot,m_con_sizes[conslot]);
+    CCliMessageHandler::GetInstance().DoDLBuyConSlot(m_pOwner,conslot,m_con_sizes[conslot]);
     return errSuccess;
-
-Exit0:
-    return errItemUnknown;
-
-#endif // _ROBOT
+#endif
 }
 
 INT32 CItemBag::UpgradeSoul(UINT8 targetconslot, UINT8 targetitemslot, UINT8 srccount, UINT8 srcconslot[], UINT8 srcitemslot[])
@@ -3599,7 +4027,7 @@ INT32 CItemBag::AddSoul(UINT8 equipconslot, UINT8 equipitemslot, UINT8 socketind
 
     soul_data = CDataManager<SOUL_DATA>::GetInstance().GetData(soul->m_iteminfo.m_nTemplateID);
     LOG_PROCESS_ERROR(soul_data);
-    if (target_socket_type != SOCKET_COLORFUL)
+    if (target_socket_type != SOCKET_COLORFUL || cqyh::weapon_craft::Find(target_equip->m_iteminfo.m_nTemplateID).tier)
     {
         //Colors must match unless the socket is multicolor
         LOG_PROCESS_ERROR_RET_CODE(target_socket_type == soul_data->m_nMatchSocket, errItemSocketNotMatch);
@@ -3663,7 +4091,7 @@ INT32 CItemBag::RemoveSoul(UINT8 conslot, UINT8 itemslot, UINT8 socketindex)
     LOG_PROCESS_ERROR_RET_CODE(conslot != CONSLOT_EQUIPPED && conslot != CONSLOT_HERO_EQUIPPED, errItemEquipped);
     LOG_PROCESS_ERROR(socketindex < MAX_SOCKET_COUNT);
     LOG_PROCESS_ERROR_RET_CODE(target_equip->m_pTemplate->m_byType == ITEMTYPE_EQUIP, errItemCannotAddSoul);
-    LOG_PROCESS_ERROR_RET_CODE(target_equip->m_iteminfo.m_dwSocketCombination > 0, errItemCannotAddSoul);
+    LOG_PROCESS_ERROR_RET_CODE((target_equip->m_iteminfo.m_dwSocketCombination & cqyh::holy_stone::Colors) > 0, errItemCannotAddSoul);
     LOG_PROCESS_ERROR(target_equip->m_iteminfo.GetSocketType(socketindex) != SOCKET_NONE);
     LOG_PROCESS_ERROR_RET_CODE(target_equip->m_iteminfo.m_nSoulID[socketindex] != 0, errItemNotSocketed);
 
@@ -3712,6 +4140,12 @@ INT32 CItemBag::RuneItem(UINT8 conslot, UINT8 itemslot, INT32 itemid)
     Item* weapon = GetItem(conslot, itemslot);
     INT32 runegroup = 1;
     INT32 nRuneRootCount = 0;
+    const INT32 stoneClass = WsRuneMaterialPolicy::StoneClass(itemid);
+    UINT32 previousProgress = 0;
+    const bool boundStone = WsRuneMaterialPolicy::IsBoundStone(itemid);
+    const bool tracksRoot = stoneClass >= 0;
+    CNpc* completePoolNpc = nullptr;
+    const INT32 silverCost = WsRuneMaterialPolicy::RefinementSilverCost(itemid, RUNE_ITEM_COST);
 
     if (m_pOwner->GetVIPLevel() < vlLevel2)
     {
@@ -3726,120 +4160,77 @@ INT32 CItemBag::RuneItem(UINT8 conslot, UINT8 itemslot, INT32 itemid)
         runegroup = npc->GetNpcData()->nRuneGroup;
     }
 
+    // VIP portable refinement keeps its old pool unless the role is really
+    // interacting with one of the requested complete-pool NPCs.
+    completePoolNpc=CGameWorld::GetInstance().FindNpc(m_pOwner->GetInteractNpc());
+    if(completePoolNpc&&completePoolNpc->GetNpcData()&&completePoolNpc->GetNpcData()->bInteractRune&&
+       WsRuneScope::IsCompleteNpc(completePoolNpc->GetNpcData()->nTemplateID)&&
+       m_pOwner->CanInteract(completePoolNpc)==errSuccess)
+        runegroup=WsRuneScope::CompletePoolGroup;
+
     LOG_PROCESS_ERROR_RET_CODE(m_pOwner->GetMoveState() != CMS_STALL, errItemStall);
     LOG_PROCESS_ERROR_RET_CODE(!m_pOwner->GetTrade()->IsTrading(), errItemTrading);
     LOG_PROCESS_ERROR_RET_CODE(_CheckValidItemPos(conslot, itemslot), errItemInvalidPos);
     LOG_PROCESS_ERROR_RET_CODE(weapon, errItemNotFound);
     LOG_PROCESS_ERROR_RET_CODE(weapon->m_pTemplate->m_byType == ITEMTYPE_EQUIP, errItemRuneError);
     LOG_PROCESS_ERROR_RET_CODE(weapon->m_pTemplate->m_bySubType == ITEMSUBTYPE_EQUIP_WEAPON, errItemRuneError);
-    LOG_PROCESS_ERROR_RET_CODE(GetMoney(MONEYTYPE_02) >= RUNE_ITEM_COST, errItemNotEnoughMoneytype02);
+    LOG_PROCESS_ERROR_RET_CODE(stoneClass >= 0, errItemTypeMismatch);
+    LOG_PROCESS_ERROR_RET_CODE(!boundStone || m_pOwner->GetClass() == stoneClass, errItemUnsatisfied);
+    LOG_PROCESS_ERROR_RET_CODE(GetMoney(MONEYTYPE_02) >= silverCost, errItemNotEnoughMoneytype02);
     LOG_PROCESS_ERROR_RET_CODE(GetItemCount(itemid) >= 1, errItemRuneNotEnoughMaterial);
+    // Refinement has no character-level requirement.
     if (m_pOwner->GetScene()->GetSceneID() == m_pOwner->GetGuildID())
     {
         LOG_PROCESS_ERROR_RET_CODE(GetMoney(MONEYTYPE_GUILD) >= GUILD_RUNE_COST, errGuildNotEnoughContribution);
     }
 
-    // Get node value
-    if (itemid == RUNE_ITEMID_WARRIOR_1)
-        nRuneRootCount = m_pOwner->GetRuneRootCount(rrrNormal, clsWarrior);
-    else if (itemid == RUNE_ITEMID_MAGE_1)
-        nRuneRootCount = m_pOwner->GetRuneRootCount(rrrNormal, clsMage);
-    else if (itemid == RUNE_ITEMID_TAOIST_1)
-        nRuneRootCount = m_pOwner->GetRuneRootCount(rrrNormal, clsTaoist);
+    if (tracksRoot)
+        nRuneRootCount = m_pOwner->GetRuneRootCount(rrrNormal, stoneClass);
 
-    // Reached node 2500
-    if (nRuneRootCount >= RUNE_ROOT_NORMAL)
+    previousProgress=weapon->m_iteminfo.m_dwCostMoney;
+    if (WsRuneMaterialPolicy::CountsTowardsSecondSlot(itemid))
+        weapon->m_iteminfo.m_dwCostMoney=static_cast<UINT32>(std::min<UINT64>(0xffffffffu,static_cast<UINT64>(previousProgress)+RUNE_ITEM_COST));
+    if (conslot == CONSLOT_EQUIPPED && itemslot == NES_MAIN_HAND && weapon->m_iteminfo.m_nCurDur > 0)
+        weapon->OnUnEquip(m_pOwner, m_refine_levels[NES_MAIN_HAND], m_pOwner->GetClass(), NES_MAIN_HAND);
+
+    if (tracksRoot && nRuneRootCount + 1 >= RUNE_ROOT_NORMAL)
     {
-        if (conslot == CONSLOT_EQUIPPED && itemslot == NES_MAIN_HAND && weapon->m_iteminfo.m_nCurDur > 0)
-            weapon->OnUnEquip(m_pOwner, m_refine_levels[NES_MAIN_HAND], m_pOwner->GetClass(), NES_MAIN_HAND);
+        const auto* equip=static_cast<const EQUIP_DATA*>(weapon->m_pTemplate);
+        const int slot=weapon->m_iteminfo.m_wRune[0] && equip->m_dwSecondRuneCostMax>0 && weapon->m_iteminfo.m_dwCostMoney>=equip->m_dwSecondRuneCostMax?1:0;
+        const auto* other=CDataManager<RUNE_DATA>::GetInstance().GetData(weapon->m_iteminfo.m_wRune[1-slot]);
+        int preferred=stoneClass==clsWarrior?RUNE_ROOT_NORMAL_Warrior:stoneClass==clsMage?RUNE_ROOT_NORMAL_Mage:stoneClass==clsTaoist?RUNE_ROOT_NORMAL_Taoist:0;
+        const RUNE_DATA* best=nullptr;
+        auto& manager=CDataManager<RUNE_DATA>::GetInstance();
+        for(const auto* data=manager.GetFirstData();data;data=manager.GetNextData()){
+            if(data->nClass!=stoneClass||data->nGroup>runegroup||(other&&data->nSpellID==other->nSpellID))continue;
+            if(WsRuneScope::IsCompleteGroup(runegroup)&&!WsRuneScope::IsLegal(data->nRuneID,data->nClass,data->nSpellID,data->nRuneSlot))continue;
+            if(data->nRuneID==preferred){best=data;break;}
+            if(!best||data->nRarity>best->nRarity||(data->nRarity==best->nRarity&&data->nPriority>best->nPriority))best=data;
+        }
+        if(best){nRuneID=best->nRuneID;weapon->m_iteminfo.m_wRune[slot]=nRuneID;}
 
-        if (itemid == RUNE_ITEMID_WARRIOR_1)
-        {
-            nRuneID = RUNE_ROOT_NORMAL_Warrior;  // Moon Slash inscription
-            m_pOwner->IncRuneRootCount(rrrNormal, clsWarrior);
-        }
-        else if (itemid == RUNE_ITEMID_MAGE_1)
-        {
-            nRuneID = RUNE_ROOT_NORMAL_Mage;  // Lightning Spell inscription
-            m_pOwner->IncRuneRootCount(rrrNormal, clsMage);
-        }
-        else if (itemid == RUNE_ITEMID_TAOIST_1)
-        {
-            nRuneID = RUNE_ROOT_NORMAL_Taoist;  // Sacred Beast inscription
-            m_pOwner->IncRuneRootCount(rrrNormal, clsTaoist);
-        }
-        else
-        {
-            LOG_PROCESS_ERROR(FALSE);
-        }
-
-        // Use slot 1
-        weapon->m_iteminfo.m_wRune[0] = nRuneID;
-
-        if (conslot == CONSLOT_EQUIPPED && itemslot == NES_MAIN_HAND && weapon->m_iteminfo.m_nCurDur > 0)
-            weapon->OnEquip(m_pOwner, m_refine_levels[NES_MAIN_HAND], m_pOwner->GetClass(), NES_MAIN_HAND);
     }
-    // Node threshold not reached
     else
-    {
-        // Normal refinement
-        if (itemid == RUNE_ITEMID_WARRIOR_1 || itemid == RUNE_ITEMID_MAGE_1 || itemid == RUNE_ITEMID_TAOIST_1)
-        {
-            // Unequip item
-            if (conslot == CONSLOT_EQUIPPED && itemslot == NES_MAIN_HAND && weapon->m_iteminfo.m_nCurDur > 0)
-                weapon->OnUnEquip(m_pOwner, m_refine_levels[NES_MAIN_HAND], m_pOwner->GetClass(), NES_MAIN_HAND);
+        nRuneID = CItemMgr::GetInstance().GenerateRandomRuneData(
+            m_pOwner->GetServerGroup(), weapon, stoneClass, m_pOwner->GetLevel(), runegroup);
 
-            // Inscriptions for three classes
-            if (itemid == RUNE_ITEMID_WARRIOR_1)
-            {
-                nRuneID = CItemMgr::GetInstance().GenerateRandomRuneData(m_pOwner->GetServerGroup(), weapon, clsWarrior, m_pOwner->GetLevel(), runegroup);
-                m_pOwner->IncRuneRootCount(rrrNormal, clsWarrior);
-            }
-            else if (itemid == RUNE_ITEMID_MAGE_1)
-            {
-                nRuneID = CItemMgr::GetInstance().GenerateRandomRuneData(m_pOwner->GetServerGroup(), weapon, clsMage, m_pOwner->GetLevel(), runegroup);
-                m_pOwner->IncRuneRootCount(rrrNormal, clsMage);
-            }
-            else if (itemid == RUNE_ITEMID_TAOIST_1)
-            {
-                nRuneID = CItemMgr::GetInstance().GenerateRandomRuneData(m_pOwner->GetServerGroup(), weapon, clsTaoist, m_pOwner->GetLevel(), runegroup);
-                m_pOwner->IncRuneRootCount(rrrNormal, clsTaoist);
-            }
-
-            // Equip item
-            if (conslot == CONSLOT_EQUIPPED && itemslot == NES_MAIN_HAND && weapon->m_iteminfo.m_nCurDur > 0)
-                weapon->OnEquip(m_pOwner, m_refine_levels[NES_MAIN_HAND], m_pOwner->GetClass(), NES_MAIN_HAND);
-        }
-        // New-player tutorial: fixed inscription
-        else if (itemid == RUNE_ITEMID_WARRIOR_2 || itemid == RUNE_ITEMID_MAGE_2 || itemid == RUNE_ITEMID_TAOIST_2)
-        {
-            if (conslot == CONSLOT_EQUIPPED && itemslot == NES_MAIN_HAND && weapon->m_iteminfo.m_nCurDur > 0)
-                weapon->OnUnEquip(m_pOwner, m_refine_levels[NES_MAIN_HAND], m_pOwner->GetClass(), NES_MAIN_HAND);
-
-            if (itemid == RUNE_ITEMID_WARRIOR_2)
-                nRuneID = 10314;
-            else if (itemid == RUNE_ITEMID_MAGE_2)
-                nRuneID = 25311;
-            else
-                nRuneID = 30011;
-
-            weapon->m_iteminfo.m_wRune[0] = nRuneID;
-
-            if (conslot == CONSLOT_EQUIPPED && itemslot == NES_MAIN_HAND && weapon->m_iteminfo.m_nCurDur > 0)
-                weapon->OnEquip(m_pOwner, m_refine_levels[NES_MAIN_HAND], m_pOwner->GetClass(), NES_MAIN_HAND);
-        }
-        else
-        {
-            LOG_PROCESS_ERROR(FALSE);
-        }
-    }
+    // Selection failure restores equipped effects and leaves money, materials,
+    // progression and success acknowledgement untouched.
+    if (conslot == CONSLOT_EQUIPPED && itemslot == NES_MAIN_HAND && weapon->m_iteminfo.m_nCurDur > 0)
+        weapon->OnEquip(m_pOwner, m_refine_levels[NES_MAIN_HAND], m_pOwner->GetClass(), NES_MAIN_HAND);
+    if(nRuneID<=0)weapon->m_iteminfo.m_dwCostMoney=previousProgress;
+    LOG_PROCESS_ERROR_RET_CODE(nRuneID > 0, errItemCannotUse);
+    if (tracksRoot)
+        m_pOwner->IncRuneRootCount(rrrNormal, stoneClass);
+    WsClearRunePending();
 
     // Delete item
     DeleteItemId(itemid, 1, ITEMLOG_RUNE, FALSE, 0);
 
     // Deduct money
-    SubMoney(MONEYTYPE_02, RUNE_ITEM_COST, MONEYLOG_RUNE, 0);
-    weapon->m_iteminfo.m_dwCostMoney += RUNE_ITEM_COST;
+    if (silverCost > 0)
+        SubMoney(MONEYTYPE_02, silverCost, MONEYLOG_RUNE, 0);
+
 
     // Check whether the current scene is a guild map
     if (m_pOwner->GetScene()->GetSceneID() == m_pOwner->GetGuildID())
@@ -3874,6 +4265,8 @@ INT32 CItemBag::RuneItem(UINT8 conslot, UINT8 itemslot, INT32 itemid)
             m_pOwner->GetAchievementList().ActivateHandbook(pcRuneData->nHandbookType, pcRuneData->nHandbookIndex);
     }
 
+    CCliMessageHandler::GetInstance().DoWsRuneNodes(m_pOwner);
+
     // Send packet to synchronize equipment data
     CCliMessageHandler::GetInstance().DoSendItemChange(m_pOwner, weapon);
 
@@ -3888,6 +4281,7 @@ INT32 CItemBag::RuneItem(UINT8 conslot, UINT8 itemslot, INT32 itemid)
     }
 
     // Send packet to synchronize refinement
+    cqyh::achievement::RecordCount(m_pOwner, cqyh::achievement::WeaponRuneRefinements);
     CCliMessageHandler::GetInstance().DoSendRuneItem(m_pOwner, errSuccess);
 
     // Log inscription item change
@@ -3900,20 +4294,7 @@ INT32 CItemBag::RuneItem(UINT8 conslot, UINT8 itemslot, INT32 itemid)
         nRuneID);
 
     // Notify the player of node information
-    {
-        if (itemid == RUNE_ITEMID_WARRIOR_1)
-        {
-            m_pOwner->NotifyRole_RuneRootCount(rrrNormal, clsWarrior);
-        }
-        else if (itemid == RUNE_ITEMID_MAGE_1)
-        {
-            m_pOwner->NotifyRole_RuneRootCount(rrrNormal, clsMage);
-        }
-        else if (itemid == RUNE_ITEMID_TAOIST_1)
-        {
-            m_pOwner->NotifyRole_RuneRootCount(rrrNormal, clsTaoist);
-        }
-    }
+    m_pOwner->NotifyRole_RuneRootCount(rrrNormal, stoneClass);
 
     return errSuccess;
 
@@ -4039,6 +4420,8 @@ INT32 CItemBag::RuneItemAdvance(UINT8 conslot, UINT8 itemslot, INT32 itemid)
     m_pOwner->SetRuneItemHighResult(nRuneID);
 
     // Send packet to synchronize advanced refinement result
+    if (nRuneID > 0)
+        cqyh::achievement::RecordCount(m_pOwner, cqyh::achievement::WeaponRuneRefinements);
     CCliMessageHandler::GetInstance().DoSendRuneItemAdvance(m_pOwner, errSuccess, weapon->m_iteminfo.m_wRune[0], nRuneID);
 
     // Write log
@@ -4129,6 +4512,42 @@ INT32 CItemBag::RuneItemConfirm(UINT8 conslot, UINT8 itemslot)
 
 Exit0:
     return nResult;
+}
+
+// Privileged GM command only. Unregister the original IDs before writing
+// either replacement. Normal crafting costs and preset switching stay separate.
+bool CItemBag::GmWeaponRunes(int first,int second)
+{
+    if(!m_pOwner || m_pOwner->IsDead() || m_pOwner->IsLoading() ||
+       m_pOwner->GetMoveState()==CMS_STALL || m_pOwner->GetTrade()->IsTrading())return false;
+    Item* weapon=GetItem(CONSLOT_EQUIPPED,NES_MAIN_HAND);
+    if(!weapon || !weapon->m_bAttrEffective || weapon->m_iteminfo.m_nCurDur<=0 ||
+       weapon->m_pTemplate->m_byType!=ITEMTYPE_EQUIP ||
+       weapon->m_pTemplate->m_bySubType!=ITEMSUBTYPE_EQUIP_WEAPON)return false;
+    const int cls=m_pOwner->GetClass();
+    int previous=0;
+    for(int id:{first,second}){
+        if(!id)continue;
+        if(id<0 || id>65535)return false;
+        const auto* rune=CDataManager<RUNE_DATA>::GetInstance().GetData(id);
+        if(!rune || previous==rune->nSpellID ||
+           !WsRuneScope::IsLegal(id,cls,rune->nSpellID,rune->nRuneSlot) ||
+           !CSpellConfig::GetInstance().FindSpellTemplate(rune->nSpellID,0,rune->nRuneSlot))return false;
+        previous=rune->nSpellID;
+    }
+    auto& ids=weapon->m_iteminfo.m_wRune;
+    if(ids[0]==first && ids[1]==second)return true;
+    const auto refine=EquipmentRefineLevel(NES_MAIN_HAND);
+    weapon->OnUnEquip(m_pOwner,refine,cls,NES_MAIN_HAND);
+    ids[0]=static_cast<UINT16>(first);
+    ids[1]=static_cast<UINT16>(second);
+    weapon->OnEquip(m_pOwner,refine,cls,NES_MAIN_HAND);
+    WsClearRunePending();
+    auto& handler=CCliMessageHandler::GetInstance();
+    handler.DoSendItemChange(m_pOwner,weapon);
+    handler.DoSyncSpellBook(m_pOwner);
+    handler.DoSaveRole(m_pOwner,FALSE);
+    return true;
 }
 
 // Test inscription - parameter: inscription ID (e.g. 10314)
@@ -4452,29 +4871,116 @@ INT32 CItemBag::GetSetSocketColorCost(int targetID, int CheckID)
 }
 
 // Obtain destiny weapon
+Item* CItemBag::GetWargear()
+{
+    Item* item=GetItem(CONSLOT_RECOVER,0);
+    if(!item||!item->m_pTemplate||item->m_iteminfo.m_nCurDur<=0||!_Satisfied(m_pOwner,item))return nullptr;
+    const int id=item->m_pTemplate->m_nTemplateID;
+    if(!cqyh::wargear::ClassAllowed(id,m_pOwner->GetClass()))return nullptr;
+    return item;
+}
+void CItemBag::ConsumeWargearDur(INT32 amount)
+{
+    Item* item=GetWargear();if(!item||amount<=0)return;
+    const int exhaustedID=item->m_pTemplate->m_nTemplateID;
+    item->m_iteminfo.m_nCurDur=(std::max)(0,item->m_iteminfo.m_nCurDur-amount);
+    if(item->m_iteminfo.m_nCurDur>0){
+#ifndef _ROBOT
+        CCliMessageHandler::GetInstance().DoSendItemChange(m_pOwner,item);
+#endif
+        return;
+    }
+    // Called only on a positive -> zero transition. Zero-energy, nonrepairable
+    // battle tools expire just like the recovery stones in this same slot.
+    if(item->m_pTemplate->m_byType==ITEMTYPE_EQUIP)item->OnUnEquip(m_pOwner,0,m_pOwner->GetClass(),NES_WARGEAR);
+    if(DeleteItemPos(CONSLOT_RECOVER,0,1,ITEMLOG_RECOVER_USED_UP,0)!=errSuccess)return;
+    bool replaced=false;
+    for(int priority=0;priority<2&&!replaced;++priority)for(int con:{CONSLOT_DEFAULT,CONSLOT_RESOURCE}){
+        for(const auto& entry:m_cons[con]){
+            Item* next=entry.second;if(!next||!next->m_pTemplate||next->m_iteminfo.m_nCurDur<=0)continue;
+            const int id=next->m_pTemplate->m_nTemplateID;
+            if(priority==0?id!=exhaustedID:(id!=421&&id!=99999118))continue;
+            if(!cqyh::wargear::ClassAllowed(id,m_pOwner->GetClass())||!_Satisfied(m_pOwner,next))continue;
+            const int result=MoveItem(static_cast<UINT8>(con),entry.first,CONSLOT_RECOVER,0);
+            if(result==errSuccess)replaced=true;
+            // MoveItem may erase this iterator; never use it after admission.
+            if(replaced)break;
+        }
+        if(replaced)break;
+    }
+#ifndef _ROBOT
+    CCliMessageHandler::GetInstance().DoSyncRoleEquipData(m_pOwner,m_pOwner,0);
+#endif
+}
+
+BOOL CItemBag::CanReplaceSpellItem(INT32 id,INT32 type,INT32 subtype,INT32 count)
+{
+    Item* item=GetWargear();if(!item||count<=0||item->m_iteminfo.m_nCurDur<count)return FALSE;
+    const auto effect=cqyh::wargear::Data(item->m_pTemplate->m_nTemplateID);
+    if(id){
+        if(id<MONEYTYPE_COUNT)return FALSE;
+        const ITEM_DATA* data=CDataManager<ITEM_DATA>::GetInstance().GetData(id);
+        if(!data)return FALSE;type=data->m_byType;subtype=data->m_bySubType;
+    }
+    if(type!=ITEMTYPE_USABLE)return FALSE;
+    return (effect.arrow&&subtype==ITEMSUBTYPE_USABLE_QUIVER)||
+        (effect.tao&&(subtype==ITEMSUBTYPE_USABLE_RUNE||subtype==ITEMSUBTYPE_USABLE_GREY_POWDER||subtype==ITEMSUBTYPE_USABLE_YELLOW_POWDER));
+}
+INT32 CItemBag::WargearHitBonus(){auto* w=GetWargear();return w?cqyh::wargear::Data(w->m_pTemplate->m_nTemplateID).hitBonus:0;}
+INT32 CItemBag::WargearFlatDamage(){auto* w=GetWargear();return w?cqyh::wargear::Data(w->m_pTemplate->m_nTemplateID).flat:0;}
+void CItemBag::WargearHitRecovery(){
+    auto* w=GetWargear();if(!w)return;
+    const int heal=cqyh::wargear::Data(w->m_pTemplate->m_nTemplateID).hitHeal;
+    const int missing=m_pOwner->GetAttr(catMaxHp)-m_pOwner->GetHp();
+    if(heal>0&&missing>0){m_pOwner->ChangeHp((std::min)(heal,missing),0);ConsumeWargearDur(1);}
+}
+
 INT32 CItemBag::AddDestinyWeapon(INT32 nItemID, INT32 nLevel)
 {
-    INT32 nResult = errItemUnknown;
-
-    Item* item = CItemMgr::GetInstance().GenerateItem(nItemID, 1);
-    LOG_PROCESS_ERROR(item);
-    LOG_PROCESS_ERROR(item->m_pTemplate);
-
-    nResult = AddItem(item, ITEMLOG_ADD_DESTINY_WEAPON, 2000024);
-    if (nResult != errSuccess)
-    {
-        BOOL bItemRet = CItemMgr::GetInstance().DestroyItem(item);
-        LOG_CHECK_ERROR(bItemRet);
+    if(nItemID!=cqyh::bicheng::Weapon(m_pOwner->GetClass())||nLevel<1||nLevel>7)return errItemCannotUse;
+    if(m_pOwner->IsDead())return errItemRoleDead;
+    if(m_pOwner->GetMoveState()==CMS_STALL)return errItemStall;
+    if(m_pOwner->GetTrade()->IsTrading())return errItemTrading;
+    if(GetFreeSlots(CONSLOT_DEFAULT)<1)return errItemBagFull;
+    Item* item=CItemMgr::GetInstance().GenerateItem(nItemID,1);
+    if(!item)return errItemUnknown;
+    if(!item->m_pTemplate||item->m_pTemplate->m_byType!=ITEMTYPE_EQUIP) {
+        CItemMgr::GetInstance().DestroyItem(item);return errItemUnknown;
     }
-
-    // Upgrade weapon
-    if (nLevel > 0)
-    {
-        nResult = EquipLevelUpToSpecifiedLevel(item, nLevel);
+    cqyh::bicheng::Initialize(item->m_iteminfo,nItemID,nLevel);
+    item->m_iteminfo.m_byIdentified=IDENTIFY_TYPE_YES;
+    const INT32 result=AddItem(item,ITEMLOG_ADD_DESTINY_WEAPON,1500069);
+    if(result!=errSuccess) {
+        const BOOL destroyed=CItemMgr::GetInstance().DestroyItem(item);LOG_CHECK_ERROR(destroyed);
     }
+    return result;
+}
 
-Exit0:
-    return nResult;
+INT32 CItemBag::ExchangeBichengItem(INT32 option)
+{
+    const auto recipe=cqyh::bicheng::Exchange(option);
+    if(!recipe.reward)return errItemCannotUse;
+    if(m_pOwner->IsDead())return errItemRoleDead;
+    if(m_pOwner->IsFreeMode())return errFreeMode;
+    if(m_pOwner->GetMoveState()==CMS_STALL)return errItemStall;
+    if(m_pOwner->GetTrade()->IsTrading())return errItemTrading;
+    auto* npc=CGameWorld::GetInstance().FindNpc(m_pOwner->GetInteractNpc());
+    if(!npc||!npc->GetNpcData()||npc->GetNpcData()->nTemplateID!=6192)return errNpcNotFound;
+    int result=m_pOwner->CanInteract(npc);if(result!=errSuccess)return result;
+    if(GetItemCount(recipe.material,FALSE)<100)return errItemNotEnough;
+    if(GetFreeSlots(CONSLOT_DEFAULT)<1)return errItemBagFull;
+    Item* reward=CItemMgr::GetInstance().GenerateItem(recipe.reward,1);
+    if(!reward)return errItemUnknown;
+    // Delivery can fail; do it before consuming any currency/material.
+    result=AddItem(reward,ITEMLOG_SCRIPT,6192);
+    if(result!=errSuccess){CItemMgr::GetInstance().DestroyItem(reward);return result;}
+    // Count was checked above and the world thread cannot interleave another request.
+    result=DeleteItemId(recipe.material,100,ITEMLOG_SCRIPT,FALSE,6192);
+    if(result!=errSuccess){
+        DeleteItemPos(reward->m_iteminfo.m_byConSlot,reward->m_iteminfo.m_byItemSlot,1,ITEMLOG_SCRIPT,6192);
+        return result;
+    }
+    return errSuccess;
 }
 
 // Upgrade equipment to the specified maximum level
@@ -4522,211 +5028,91 @@ Exit0:
 }
 
 // Upgrade weapon
-INT32 CItemBag::WeaponLevelUpPutIn()
+INT32 CItemBag::WeaponLevelUpPutIn() { return _WeaponLevelUpPutIn(nullptr,nullptr); }
+INT32 CItemBag::WeaponLevelUpPutInSelected(const UINT8 jewelry[6],const UINT8 ore[6]) {
+    if(!jewelry||!ore)return errItemInvalidPos;
+    return _WeaponLevelUpPutIn(jewelry,ore);
+}
+INT32 CItemBag::_WeaponLevelUpPutIn(const UINT8* jewelry,const UINT8* ore)
 {
 #ifdef _ROBOT
-    // TODO
     return errItemUnknown;
 #else
-
-    INT32 nResult = errItemUnknown;
-    INT32 dur_list[64];     //MAX_CONTAINER_SIZE[CONSLOT_DEFAULT]
-    INT32 nItemCount = 0;   //Total black iron count
-    INT32 CCount = 0;       //Effective black iron count
-    INT32 nDura = 0;        // Total black iron ore purity
-    INT32 nPhyMin = 0;
-    INT32 nPhyMax = 0;
-    INT32 nMagMin = 0;
-    INT32 nMagMax = 0;
-    INT32 nTaoMin = 0;
-    INT32 nTaoMax = 0;
-
-    Item* weapon = GetItem(CONSLOT_EQUIPPED, NES_MAIN_HAND);
-
-    CNpc* npc = CGameWorld::GetInstance().FindNpc(m_pOwner->GetInteractNpc());
-    PROCESS_ERROR_RET_CODE(npc, errNpcNotFound);  // NPC not found
-
-    nResult = m_pOwner->CanInteract(npc);
-    PROCESS_ERROR(nResult == errSuccess);
-
-    LOG_PROCESS_ERROR_RET_CODE(npc->GetNpcData()->bInteractWeaponLevelUpPutIn, errNpcNoSuchFunction);   // NPC does not provide this function
-    LOG_PROCESS_ERROR_RET_CODE(m_pOwner->GetMoveState() != CMS_STALL, errItemStall);                    // Operating a stall
-    LOG_PROCESS_ERROR_RET_CODE(!m_pOwner->GetTrade()->IsTrading(), errItemTrading);                     // Trading
-    LOG_PROCESS_ERROR_RET_CODE(weapon, errItemNotFound);                                                // Item does not exist
-    LOG_PROCESS_ERROR_RET_CODE(weapon->m_iteminfo.m_nMaxDur > 2 * EQUIP_DUR_MULTIPLIER, errItemDurLow); // Durability is too low
-    LOG_PROCESS_ERROR_RET_CODE(weapon->m_pTemplate->m_byType == ITEMTYPE_EQUIP &&                       // 
-        weapon->m_pTemplate->m_bySubType == ITEMSUBTYPE_EQUIP_WEAPON, errItemCannotLevelup);            // Cannot upgrade
-
-    LOG_PROCESS_ERROR_RET_CODE(m_WeaponItem == NULL, errItemLevelUpInProcess);  // Weapon upgrade in progress
-
-    // Unidentified
-    if (weapon->m_iteminfo.m_byIdentified == IDENTIFY_TYPE_NO)
-        nResult = errItemNotIdentified;
-
-    // Identified; awaiting weapon trial
-    if (weapon->m_iteminfo.m_byIdentified == IDENTIFY_TYPE_LEVEL_UP)
-        nResult = errItemWeaponNotTried;
-
-    // Identified
-    LOG_PROCESS_ERROR(weapon->m_iteminfo.m_byIdentified == IDENTIFY_TYPE_YES);
-
-    // Less than 10000 gold
-    LOG_PROCESS_ERROR_RET_CODE(GetMoney(MONEYTYPE_02) >= WEAPON_LEVEL_UP_COST, errItemNotEnoughMoneytype02);
-
-    // Missing black iron - at least one is required
-    LOG_PROCESS_ERROR_RET_CODE(
-        SearchDefaultContainer(ITEMTYPE_MATERIAL, ITEMSUBTYPE_MATERIAL_WEAPON_LEVELUP, 1) != INVALID_ITEM_SLOT, errItemNotEnoughBlackIron);
-
-    //Begin calculations translated from code provided by engineer Shu
-    for (ConIt it = m_cons[CONSLOT_DEFAULT].begin(); it != m_cons[CONSLOT_DEFAULT].end();)
-    {
-        Item* item = it->second;
-
-        //Black iron
-        if (item->m_pTemplate->m_byType == ITEMTYPE_MATERIAL &&
-            item->m_pTemplate->m_bySubType == ITEMSUBTYPE_MATERIAL_WEAPON_LEVELUP)
-        {
-            dur_list[nItemCount++] = item->m_pTemplate->m_nDur;
-
-            CCliMessageHandler::GetInstance().DoSendItemDelete(m_pOwner, CONSLOT_DEFAULT, it->first);
-
-            BOOL bItemRet = CItemMgr::GetInstance().DestroyItem(item);
-            LOG_CHECK_ERROR(bItemRet);
-
-            m_cons[CONSLOT_DEFAULT].erase(it++);
-        }
-        //Jewelry
-        else if (item->m_pTemplate->m_byType == ITEMTYPE_EQUIP)
-        {
-            if (item->m_pTemplate->m_bySubType == ITEMSUBTYPE_EQUIP_NECKLACE ||
-                item->m_pTemplate->m_bySubType == ITEMSUBTYPE_EQUIP_RING ||
-                item->m_pTemplate->m_bySubType == ITEMSUBTYPE_EQUIP_BRACELET)
-            {
-                const EQUIP_DATA* equip_data = (const EQUIP_DATA*)item->m_pTemplate;
-
-                INT32 phy = equip_data->m_nFixAttr[0] + equip_data->m_nFixAttr[1];
-                INT32 mag = equip_data->m_nFixAttr[2] + equip_data->m_nFixAttr[3];
-                INT32 tao = equip_data->m_nFixAttr[4] + equip_data->m_nFixAttr[5];
-
-                if (item->m_pTemplate->m_bySubType == ITEMSUBTYPE_EQUIP_BRACELET)
-                {
-                    ++phy;
-                    ++mag;
-                    ++tao;
+    if(m_pOwner->IsDead())return errItemRoleDead;
+    if(m_pOwner->IsFreeMode())return errFreeMode;
+    auto* npc=CGameWorld::GetInstance().FindNpc(m_pOwner->GetInteractNpc());
+    if(!npc)return errNpcNotFound;
+    int result=m_pOwner->CanInteract(npc);if(result!=errSuccess)return result;
+    if(!npc->GetNpcData()->bInteractWeaponLevelUpPutIn)return errNpcNoSuchFunction;
+    if(m_pOwner->GetMoveState()==CMS_STALL)return errItemStall;
+    if(m_pOwner->GetTrade()->IsTrading())return errItemTrading;
+    if(m_WeaponItem)return errItemLevelUpInProcess;
+    auto* weapon=GetItem(CONSLOT_EQUIPPED,NES_MAIN_HAND);
+    if(!weapon)return errItemNotFound;
+    if(weapon->m_pTemplate->m_byType!=ITEMTYPE_EQUIP||weapon->m_pTemplate->m_bySubType!=ITEMSUBTYPE_EQUIP_WEAPON)return errItemCannotLevelup;
+    if(weapon->m_iteminfo.m_nMaxDur<=2*EQUIP_DUR_MULTIPLIER)return errItemDurLow;
+    if(weapon->m_iteminfo.m_byIdentified==IDENTIFY_TYPE_LEVEL_UP)return errItemWeaponNotTried;
+    if(weapon->m_iteminfo.m_byIdentified!=IDENTIFY_TYPE_YES)return errItemNotIdentified;
+    if(cqyh::weapon_points::Total(weapon->m_iteminfo)>=7){m_pOwner->Say(m_pOwner->GetObjID(),cltNormal,cqyh::user_feedback::UpgradeCap());return errItemNoConsumeUse;}
+    if(GetMoney(MONEYTYPE_02)<WEAPON_LEVEL_UP_COST)return errItemNotEnoughMoneytype02;
+    std::array<bool,256> selected{};
+    const bool explicitSelection=jewelry&&ore;
+    if(explicitSelection&&!cqyh::weapon_upgrade::Selection(jewelry,ore,selected))return errItemInvalidPos;
+    auto isOre=[](const Item* item){return item&&item->m_pTemplate->m_byType==ITEMTYPE_MATERIAL&&item->m_pTemplate->m_bySubType==ITEMSUBTYPE_MATERIAL_WEAPON_LEVELUP;};
+    auto isJewelry=[](const Item* item){if(!item||item->m_pTemplate->m_byType!=ITEMTYPE_EQUIP)return false;const int t=item->m_pTemplate->m_bySubType;return t==ITEMSUBTYPE_EQUIP_NECKLACE||t==ITEMSUBTYPE_EQUIP_RING||t==ITEMSUBTYPE_EQUIP_BRACELET;};
+    // Missing, moved, duplicate or wrong-category inputs fail before any mutation.
+    if(explicitSelection)for(unsigned i=0;i<6;++i){
+        if(jewelry[i]!=255&&!isJewelry(GetItem(CONSLOT_DEFAULT,jewelry[i])))return errItemTypeMismatch;
+        if(ore[i]!=255&&!isOre(GetItem(CONSLOT_DEFAULT,ore[i])))return errItemTypeMismatch;
+    }
+    std::vector<UINT8> consume;std::vector<int> purity;int best[5]{},second[5]{};std::array<long long,5> totals{};
+    for(const auto& entry:m_cons[CONSLOT_DEFAULT]){
+        const Item* item=entry.second;if(explicitSelection&&!selected[entry.first])continue;
+        if(isOre(item)){
+            const int value=item->m_pTemplate->m_byDurType==DURTYPE_PURITY?item->m_iteminfo.m_nCurDur:item->m_pTemplate->m_nDur;
+            if(value<=0)return errItemNotEnoughBlackIron;
+            purity.push_back(value);consume.push_back(entry.first);
+        }else if(isJewelry(item)){
+            const auto* data=static_cast<const EQUIP_DATA*>(item->m_pTemplate);
+            for(int attr=0;attr<5;++attr){
+                const int index=attr<3?attr*2:attr==3?16:18;
+                int value=data->m_nFixAttr[index]+data->m_nFixAttr[index+1];
+                // Add explicit flat random-attribute bonuses; no character buffs,
+                // set bonuses, or percentage modifiers enter a consumed item score.
+                for(int r=0;r<MAX_RANDOM_ATTR_COUNT+1;++r)if(item->m_iteminfo.GetRandomAttribute(r)){
+                    const auto* extra=CDataManager<ATTRIBUTE_DATA>::GetInstance().GetData(item->m_iteminfo.GetRandomAttribute(r));
+                    if(extra&&extra->m_nKey==cmi_A&&(extra->m_nParam[0]==catPhyAtk+attr*2||extra->m_nParam[0]==catMaxPhyAtk+attr*2))
+                        value+=extra->m_nParam[1];
                 }
-
-                if (nPhyMin < phy)
-                {
-                    nPhyMax = nPhyMin;
-                    nPhyMin = phy;
-                }
-                else if (nPhyMax < phy)
-                {
-                    nPhyMax = phy;
-                }
-
-                if (nMagMin < mag)
-                {
-                    nMagMax = nMagMin;
-                    nMagMin = mag;
-                }
-                else if (nMagMax < mag)
-                {
-                    nMagMax = mag;
-                }
-
-                if (nTaoMin < tao)
-                {
-                    nTaoMax = nTaoMin;
-                    nTaoMin = tao;
-                }
-                else if (nTaoMax < tao)
-                {
-                    nTaoMax = tao;
-                }
-
-                CCliMessageHandler::GetInstance().DoSendItemDelete(m_pOwner, CONSLOT_DEFAULT, it->first);
-
-                BOOL bItemRet = CItemMgr::GetInstance().DestroyItem(item);
-                LOG_CHECK_ERROR(bItemRet);
-
-                m_cons[CONSLOT_DEFAULT].erase(it++);
+                totals[attr]+=value;
+                if(item->m_pTemplate->m_bySubType==ITEMSUBTYPE_EQUIP_BRACELET)++value;
+                if(value>best[attr]){second[attr]=best[attr];best[attr]=value;}else if(value>second[attr])second[attr]=value;
             }
+            consume.push_back(entry.first);
         }
-        else
-            ++it;
     }
-
-    LOG_PROCESS_ERROR(nItemCount > 0);
-
-    // Check black iron count
-    if (nItemCount > 5)
-    {
-        // Sort black iron ore by purity, descending
-        // (Original code used std::greater<UINT16>(); UINT16 was changed to INT32)
-        std::sort(dur_list, dur_list + nItemCount, std::greater<INT32>());
-        nItemCount = 6;
-        CCount = 5;
-    }
-    else
-    {
-        CCount = nItemCount;
-    }
-
-    // Use only the six highest-purity ores
-    for (INT32 i = 0; i < nItemCount; i++)
-    {
-        nDura += dur_list[i];
-    }
-
-    //Note: original formula: Round(CCount + CCount * ((nDura / nItemCount) / 5.0));
-    m_nWeaponDur = round_div(CCount * nItemCount * 5 + CCount * nDura, nItemCount * 5);
-    m_nWeaponPhy = round_div(nPhyMin, 5) + nPhyMin + round_div(nPhyMax, 3);
-    m_nWeaponMag = round_div(nMagMin, 5) + nMagMin + round_div(nMagMax, 3);
-    m_nWeaponTao = round_div(nTaoMin, 5) + nTaoMin + round_div(nTaoMax, 3);
-
-    //End of calculations
-#ifdef _DEBUG
-    char debug_string[1024];
-    snprintf(debug_string, 1024, "PutIn: dur=%d, phy=%d, mag=%d, tao=%d",
-        m_nWeaponDur, m_nWeaponPhy, m_nWeaponMag, m_nWeaponTao);
-    m_pOwner->Say(cctScreen, cltNormal, debug_string);
-#endif
-
-    // Deduct money
-    SubMoney(MONEYTYPE_02, WEAPON_LEVEL_UP_COST, MONEYLOG_EQUIP_LEVELUP, 0);
-    weapon->m_iteminfo.m_dwCostMoney += WEAPON_LEVEL_UP_COST;
-
-    // Remove weapon without destroying the object
-    nResult = RemoveItem(CONSLOT_EQUIPPED, NES_MAIN_HAND, ITEMLOG_EQUIP_LEVELUP);
-    LOG_CHECK_ERROR(nResult == errSuccess);
-
-    // Set position
-    weapon->SetPos(CONSLOT_WEAPON_LEVEL_UP, 0);
-
-    m_WeaponItem = weapon;
-    m_dwWeaponLevelUpStartTime = CGameWorld::GetInstance().GetGameTime();
-    m_byMailNotified = 0;
-
+    if(purity.empty())return errItemNotEnoughBlackIron;
+    std::sort(purity.begin(),purity.end(),std::greater<int>());
+    const int count=(std::min)(6,int(purity.size()));const int effective=(std::min)(5,count);
+    int sum=0;for(int i=0;i<count;++i)sum+=purity[i];
+    const int durability=round_div(effective*count*5+effective*sum,count*5);
+    const int kind=cqyh::weapon_upgrade::Attribute(totals,g_Random(60));
+    int score[5];for(int i=0;i<5;++i)score[i]=round_div(best[i],5)+best[i]+round_div(second[i],3);
+    // All checks/calculation are complete. The world thread owns these slots;
+    // no script or asynchronous operation is interleaved with this commit.
+    result=SubMoney(MONEYTYPE_02,WEAPON_LEVEL_UP_COST,MONEYLOG_EQUIP_LEVELUP,0);
+    if(result!=errSuccess)return result;
+    result=RemoveItem(CONSLOT_EQUIPPED,NES_MAIN_HAND,ITEMLOG_EQUIP_LEVELUP);
+    if(result!=errSuccess){AddMoney(MONEYTYPE_02,WEAPON_LEVEL_UP_COST,MONEYLOG_EQUIP_LEVELUP,0);return result;}
+    weapon->SetPos(CONSLOT_WEAPON_LEVEL_UP,0);m_WeaponItem=weapon;
+    m_nWeaponDur=durability;m_nWeaponPhy=cqyh::weapon_points::Escrow(kind,score[kind-1]);m_nWeaponMag=score[1];m_nWeaponTao=score[2];
+    m_dwWeaponLevelUpStartTime=CGameWorld::GetInstance().GetGameTime();m_byMailNotified=0;
+    weapon->m_iteminfo.m_dwCostMoney+=WEAPON_LEVEL_UP_COST;
+    for(UINT8 slot:consume){const int deleted=DeleteItemPos(CONSLOT_DEFAULT,slot,1,ITEMLOG_EQUIP_LEVELUP,0);LOG_CHECK_ERROR(deleted==errSuccess);}
+    CheckWeight();
+    CCliMessageHandler::GetInstance().DoSyncRoleAvatar(m_pOwner,CONSLOT_EQUIPPED,NES_MAIN_HAND,0,0);
     CCliMessageHandler::GetInstance().DoSendWeaponLevelUpPutIn(m_pOwner);
-
-    CCliMessageHandler::GetInstance().DoSendItemDelete(m_pOwner, CONSLOT_EQUIPPED, NES_MAIN_HAND);
-
-    CCliMessageHandler::GetInstance().DoSyncRoleAvatar(m_pOwner, CONSLOT_EQUIPPED, NES_MAIN_HAND, 0, 0);
-
-    if (weapon->m_pTemplate->m_byLog)
-    {
-        CCliMessageHandler::GetInstance().DoDLChangeItem(
-            m_pOwner->GetServerGroup(),
-            m_pOwner->GetObjID(),
-            ITEMLOG_EQUIP_LEVELUP,
-            weapon->m_iteminfo);
-    }
-
     return errSuccess;
-
-Exit0:
-    return nResult;
 #endif
 }
 
@@ -4741,6 +5127,9 @@ INT32 CItemBag::WeaponLevelUpTakeOut()
     INT32 nResult = errItemUnknown;
     INT32 AbilCode = -1;
     UINT32 factor = 0;
+    int score=0;
+    ItemInfo savedInfo;
+    bool paid=false;
     CNpc* npc = CGameWorld::GetInstance().FindNpc(m_pOwner->GetInteractNpc());
     PROCESS_ERROR_RET_CODE(npc, errNpcNotFound);
 
@@ -4769,6 +5158,9 @@ INT32 CItemBag::WeaponLevelUpTakeOut()
         return errSuccess;
     }
 
+    savedInfo=m_WeaponItem->m_iteminfo;
+    m_WeaponItem->m_iteminfo.m_byLevelupTypeHidden=0;
+    m_WeaponItem->m_iteminfo.m_byLevelupPointHidden=0;
     // Begin calculations translated from code provided by engineer Shu
     {
         // Calculate durability - new code
@@ -4868,70 +5260,36 @@ INT32 CItemBag::WeaponLevelUpTakeOut()
     }
 
     //Calculate added attributes
-    //Note: the following code is flawed: AbilCode has no effect. It was copied unchanged to preserve even the original bug.
+    // The escrow winner determines the attribute; success-rate settings only determine success.
     m_WeaponItem->m_iteminfo.m_byIdentified = IDENTIFY_TYPE_LEVEL_UP;
 
     if (m_WeaponItem->m_iteminfo.m_byLevelupTimes < 255)
         m_WeaponItem->m_iteminfo.m_byLevelupTimes++;
 
-    if (m_nWeaponPhy == m_nWeaponMag && m_nWeaponPhy == m_nWeaponTao)
-        AbilCode = g_Random(3);
-
-    if ((m_nWeaponPhy >= m_nWeaponMag && m_nWeaponPhy >= m_nWeaponTao) || AbilCode == 0)
-    {
-        //factor = _Min(85, _Min(11, m_nWeaponPhy) * 7 + 10 + m_WeaponItem->m_iteminfo.m_byLuck);  // The original code is unreasonable
-        factor = _Min(85, _Min(11, m_nWeaponPhy) * 7 + 10) + m_WeaponItem->m_iteminfo.m_byLuck;  // New code - add luck separately
-        if (g_Random(130) < factor)
-        {
-            m_WeaponItem->m_iteminfo.m_byLevelupTypeHidden = 1;
-            m_WeaponItem->m_iteminfo.m_byLevelupPointHidden = 1;
-            if (factor > 63 && g_Random(30) == 0)
-                m_WeaponItem->m_iteminfo.m_byLevelupPointHidden = 2;
-            if (factor > 79 && g_Random(200) == 0)
-                m_WeaponItem->m_iteminfo.m_byLevelupPointHidden = 3;
-        }
-    }
-
-    if ((m_nWeaponMag >= m_nWeaponPhy && m_nWeaponMag >= m_nWeaponTao) || AbilCode == 1)
-    {
-        //factor = _Min(85, _Min(11, m_nWeaponMag) * 7 + 10 + m_WeaponItem->m_iteminfo.m_byLuck);  // The original code is unreasonable
-        factor = _Min(85, _Min(11, m_nWeaponMag) * 7 + 10) + m_WeaponItem->m_iteminfo.m_byLuck;  // New code - add luck separately
-        if (g_Random(130) < factor)
-        {
-            m_WeaponItem->m_iteminfo.m_byLevelupTypeHidden = 2;
-            m_WeaponItem->m_iteminfo.m_byLevelupPointHidden = 1;
-            if (factor > 63 && g_Random(30) == 0)
-                m_WeaponItem->m_iteminfo.m_byLevelupPointHidden = 2;
-            if (factor > 79 && g_Random(200) == 0)
-                m_WeaponItem->m_iteminfo.m_byLevelupPointHidden = 3;
-        }
-    }
-
-    if ((m_nWeaponPhy >= m_nWeaponMag && m_nWeaponTao >= m_nWeaponPhy) || AbilCode == 2)
-    {
-        //factor = _Min(85, _Min(11, m_nWeaponTao) * 7 + 10 + m_WeaponItem->m_iteminfo.m_byLuck);  // The original code is unreasonable
-        factor = _Min(85, _Min(11, m_nWeaponTao) * 7 + 10) + m_WeaponItem->m_iteminfo.m_byLuck;  // New code - add luck separately
-        if (g_Random(130) < factor)
-        {
-            m_WeaponItem->m_iteminfo.m_byLevelupTypeHidden = 3;
-            m_WeaponItem->m_iteminfo.m_byLevelupPointHidden = 1;
-            if (factor > 63 && g_Random(30) == 0)
-                m_WeaponItem->m_iteminfo.m_byLevelupPointHidden = 2;
-            if (factor > 79 && g_Random(200) == 0)
-                m_WeaponItem->m_iteminfo.m_byLevelupPointHidden = 3;
-        }
+    AbilCode=cqyh::weapon_points::Tagged(m_nWeaponPhy)?cqyh::weapon_points::Kind(m_nWeaponPhy):
+        cqyh::weapon_upgrade::Attribute(m_nWeaponPhy,m_nWeaponMag,m_nWeaponTao,g_Random(6));
+    score=cqyh::weapon_points::Tagged(m_nWeaponPhy)?cqyh::weapon_points::Score(m_nWeaponPhy):
+        AbilCode==1?m_nWeaponPhy:AbilCode==2?m_nWeaponMag:m_nWeaponTao;
+    factor=_Min(85,_Min(11,score)*7+10)+m_WeaponItem->m_iteminfo.m_byLuck;
+    if(WsWeaponUpgradeSucceeds(savedInfo,factor)){
+        m_WeaponItem->m_iteminfo.m_byLevelupTypeHidden=static_cast<UINT8>(AbilCode);
+        m_WeaponItem->m_iteminfo.m_byLevelupPointHidden=1;
+        if(factor>63&&g_Random(30)==0)m_WeaponItem->m_iteminfo.m_byLevelupPointHidden=2;
+        if(factor>79&&g_Random(200)==0)m_WeaponItem->m_iteminfo.m_byLevelupPointHidden=3;
     }
     //End of calculations
 
 #ifdef _DEBUG
 #ifndef _ROBOT
     char debug_string[1024];
-    static constexpr char result_string[4][4] =
+    static constexpr char result_string[6][5] =
     {
         "n/a",
         "phy",
         "mag",
-        "tao"
+        "tao",
+        "stab",
+        "arch"
     };
     snprintf(debug_string, 1024, "TakeOut: factor=%d, result=%s+%d",
         factor,
@@ -4941,10 +5299,13 @@ INT32 CItemBag::WeaponLevelUpTakeOut()
 #endif
 #endif
 
-    CCliMessageHandler::GetInstance().DoSendWeaponLevelUpTakeOut(m_pOwner);
-
     nResult = AddItem(m_WeaponItem, ITEMLOG_EQUIP_LEVELUP, 0);
-    LOG_PROCESS_ERROR(nResult == errSuccess);
+    if(nResult!=errSuccess){
+        m_WeaponItem->m_iteminfo=savedInfo;
+        if(paid)AddMoney(MONEYTYPE_02,100000,MONEYLOG_EQUIP_LEVELUP_TAKE_OUT_IMMEDIATELY,0);
+        return nResult;
+    }
+    CCliMessageHandler::GetInstance().DoSendWeaponLevelUpTakeOut(m_pOwner);
 
     m_WeaponItem = NULL;
     m_dwWeaponLevelUpStartTime = 0;
@@ -4961,7 +5322,9 @@ Exit0:
 }
 
 // Retrieve immediately (costs 100,000 gold)
-INT32 CItemBag::WeaponLevelUpTakeOutImmediately()
+INT32 CItemBag::WeaponLevelUpTakeOutImmediately(){return WeaponLevelUpTakeOutMode(FALSE);}
+INT32 CItemBag::WeaponLevelUpTakeOutProtected(){return WeaponLevelUpTakeOutMode(TRUE);}
+INT32 CItemBag::WeaponLevelUpTakeOutMode(BOOL protectedReturn)
 {
 #ifdef _ROBOT
     // TODO
@@ -4971,13 +5334,17 @@ INT32 CItemBag::WeaponLevelUpTakeOutImmediately()
     INT32 nResult = errItemUnknown;
     INT32 AbilCode = -1;
     UINT32 factor = 0;
+    int score=0;
+    ItemInfo savedInfo;
+    bool paid=false;bool protectedFailure=false;
+    const INT32 returnFee=protectedReturn?3000000:100000;
     CNpc* npc = CGameWorld::GetInstance().FindNpc(m_pOwner->GetInteractNpc());
     PROCESS_ERROR_RET_CODE(npc, errNpcNotFound);
 
     nResult = m_pOwner->CanInteract(npc);
     PROCESS_ERROR(nResult == errSuccess);
 
-    PROCESS_ERROR_RET_CODE(GetMoney(MONEYTYPE_02) >= 100000, errItemNotEnoughMoneytype02);
+    PROCESS_ERROR_RET_CODE(GetMoney(MONEYTYPE_02) >= returnFee, errItemNotEnoughMoneytype02);
     LOG_PROCESS_ERROR_RET_CODE(npc->GetNpcData()->bInteractWeaponLevelUpTakeOut, errNpcNoSuchFunction);
     LOG_PROCESS_ERROR_RET_CODE(m_pOwner->GetMoveState() != CMS_STALL, errItemStall);
     LOG_PROCESS_ERROR_RET_CODE(!m_pOwner->GetTrade()->IsTrading(), errItemTrading);
@@ -4987,9 +5354,13 @@ INT32 CItemBag::WeaponLevelUpTakeOutImmediately()
     PROCESS_ERROR_RET_CODE(GetFreeSlots(CONSLOT_DEFAULT) > 0, errItemBagFull);
 
     // Deduct gold
-    nResult = SubMoney(MONEYTYPE_02, 100000, MONEYLOG_EQUIP_LEVELUP_TAKE_OUT_IMMEDIATELY, 0);
+    nResult = SubMoney(MONEYTYPE_02, returnFee, MONEYLOG_EQUIP_LEVELUP_TAKE_OUT_IMMEDIATELY, 0);
     LOG_PROCESS_ERROR(nResult == errSuccess);
+    paid=true;
 
+    savedInfo=m_WeaponItem->m_iteminfo;
+    m_WeaponItem->m_iteminfo.m_byLevelupTypeHidden=0;
+    m_WeaponItem->m_iteminfo.m_byLevelupPointHidden=0;
     // Begin calculations translated from code provided by engineer Shu
     {
         // Calculate durability - new code
@@ -5089,79 +5460,36 @@ INT32 CItemBag::WeaponLevelUpTakeOutImmediately()
     }
 
     //Calculate added attributes
-    //Note: the following code is flawed: AbilCode has no effect. It was copied unchanged to preserve even the original bug.
+    // The escrow winner determines the attribute; success-rate settings only determine success.
     m_WeaponItem->m_iteminfo.m_byIdentified = IDENTIFY_TYPE_LEVEL_UP;
     if (m_WeaponItem->m_iteminfo.m_byLevelupTimes < 255)
         m_WeaponItem->m_iteminfo.m_byLevelupTimes++;
 
-    // If all three attributes are equal, choose one randomly
-    if (m_nWeaponPhy == m_nWeaponMag && m_nWeaponPhy == m_nWeaponTao)
-        AbilCode = g_Random(3);
-
-    // Attack exceeds both magic and Tao attributes
-    if ((m_nWeaponPhy >= m_nWeaponMag && m_nWeaponPhy >= m_nWeaponTao) || AbilCode == 0)
-    {
-        //factor = _Min(85, _Min(11, m_nWeaponPhy) * 7 + 10 + m_WeaponItem->m_iteminfo.m_byLuck);  // The original code is unreasonable
-        factor = _Min(85, _Min(11, m_nWeaponPhy) * 7 + 10) + m_WeaponItem->m_iteminfo.m_byLuck;  // New code - add luck separately
-        if (g_Random(130) < factor)
-        {
-            m_WeaponItem->m_iteminfo.m_byLevelupTypeHidden = 1;
-            m_WeaponItem->m_iteminfo.m_byLevelupPointHidden = 1;
-
-            // Check whether to add a hidden attribute
-            if (factor > 63 && g_Random(30) == 0)
-                m_WeaponItem->m_iteminfo.m_byLevelupPointHidden = 2;
-            if (factor > 79 && g_Random(200) == 0)
-                m_WeaponItem->m_iteminfo.m_byLevelupPointHidden = 3;
-        }
-    }
-
-    // Magic exceeds both attack and Tao attributes
-    if ((m_nWeaponMag >= m_nWeaponPhy && m_nWeaponMag >= m_nWeaponTao) || AbilCode == 1)
-    {
-        //factor = _Min(85, _Min(11, m_nWeaponMag) * 7 + 10 + m_WeaponItem->m_iteminfo.m_byLuck);  // The original code is unreasonable
-        factor = _Min(85, _Min(11, m_nWeaponMag) * 7 + 10) + m_WeaponItem->m_iteminfo.m_byLuck;  // New code - add luck separately
-        if (g_Random(130) < factor)
-        {
-            m_WeaponItem->m_iteminfo.m_byLevelupTypeHidden = 2;
-            m_WeaponItem->m_iteminfo.m_byLevelupPointHidden = 1;
-
-            // Check whether to add a hidden attribute
-            if (factor > 63 && g_Random(30) == 0)
-                m_WeaponItem->m_iteminfo.m_byLevelupPointHidden = 2;
-            if (factor > 79 && g_Random(200) == 0)
-                m_WeaponItem->m_iteminfo.m_byLevelupPointHidden = 3;
-        }
-    }
-
-    // Tao attribute (attack > magic and Tao > attack)
-    if ((m_nWeaponPhy >= m_nWeaponMag && m_nWeaponTao >= m_nWeaponPhy) || AbilCode == 2)
-    {
-        //factor = _Min(85, _Min(11, m_nWeaponTao) * 7 + 10 + m_WeaponItem->m_iteminfo.m_byLuck);  // The original code is unreasonable
-        factor = _Min(85, _Min(11, m_nWeaponTao) * 7 + 10) + m_WeaponItem->m_iteminfo.m_byLuck;  // New code - add luck separately
-        if (g_Random(130) < factor)
-        {
-            m_WeaponItem->m_iteminfo.m_byLevelupTypeHidden = 3;
-            m_WeaponItem->m_iteminfo.m_byLevelupPointHidden = 1;
-
-            // Check whether to add a hidden attribute
-            if (factor > 63 && g_Random(30) == 0)
-                m_WeaponItem->m_iteminfo.m_byLevelupPointHidden = 2;
-            if (factor > 79 && g_Random(200) == 0)
-                m_WeaponItem->m_iteminfo.m_byLevelupPointHidden = 3;
-        }
+    // Decode new five-attribute escrow, or preserve an existing legacy escrow.
+    AbilCode=cqyh::weapon_points::Tagged(m_nWeaponPhy)?cqyh::weapon_points::Kind(m_nWeaponPhy):
+        cqyh::weapon_upgrade::Attribute(m_nWeaponPhy,m_nWeaponMag,m_nWeaponTao,g_Random(6));
+    score=cqyh::weapon_points::Tagged(m_nWeaponPhy)?cqyh::weapon_points::Score(m_nWeaponPhy):
+        AbilCode==1?m_nWeaponPhy:AbilCode==2?m_nWeaponMag:m_nWeaponTao;
+    factor=_Min(85,_Min(11,score)*7+10)+m_WeaponItem->m_iteminfo.m_byLuck;
+    if(WsWeaponUpgradeSucceeds(savedInfo,factor)){
+        m_WeaponItem->m_iteminfo.m_byLevelupTypeHidden=static_cast<UINT8>(AbilCode);
+        m_WeaponItem->m_iteminfo.m_byLevelupPointHidden=1;
+        if(factor>63&&g_Random(30)==0)m_WeaponItem->m_iteminfo.m_byLevelupPointHidden=2;
+        if(factor>79&&g_Random(200)==0)m_WeaponItem->m_iteminfo.m_byLevelupPointHidden=3;
     }
     //End of calculations
 
 #ifdef _DEBUG
 #ifndef _ROBOT
     char debug_string[1024];
-    static constexpr char result_string[4][4] =
+    static constexpr char result_string[6][5] =
     {
         "n/a",
         "phy",
         "mag",
-        "tao"
+        "tao",
+        "stab",
+        "arch"
     };
     snprintf(debug_string, 1024, "TakeOut: factor=%d, result=%s+%d",
         factor,
@@ -5171,10 +5499,26 @@ INT32 CItemBag::WeaponLevelUpTakeOutImmediately()
 #endif
 #endif
 
-    CCliMessageHandler::GetInstance().DoSendWeaponLevelUpTakeOut(m_pOwner);
-
+    // Keep every result unidentified until the real first weapon strike.
+    // The high bit is native-only pending-trial protection and is persisted
+    // by the existing hidden byte. Gate strips both hidden bytes from WS.
+    protectedFailure=protectedReturn&&(m_WeaponItem->m_iteminfo.m_byLevelupTypeHidden<1||m_WeaponItem->m_iteminfo.m_byLevelupTypeHidden>5
+        ||cqyh::weapon_points::Total(savedInfo)>=7);
+    if(protectedFailure){
+        m_WeaponItem->m_iteminfo=savedInfo;
+        m_WeaponItem->m_iteminfo.m_byIdentified=IDENTIFY_TYPE_LEVEL_UP;
+        m_WeaponItem->m_iteminfo.m_byLevelupTypeHidden=0;
+        m_WeaponItem->m_iteminfo.m_byLevelupPointHidden=0;
+    }
+    if(protectedReturn)m_WeaponItem->m_iteminfo.m_byLevelupPointHidden|=0x80;
     nResult = AddItem(m_WeaponItem, ITEMLOG_EQUIP_LEVELUP, 0);
-    LOG_PROCESS_ERROR(nResult == errSuccess);
+    if(nResult!=errSuccess){
+        m_WeaponItem->m_iteminfo=savedInfo;
+        if(paid)AddMoney(MONEYTYPE_02,returnFee,MONEYLOG_EQUIP_LEVELUP_TAKE_OUT_IMMEDIATELY,0);
+        return nResult;
+    }
+    CCliMessageHandler::GetInstance().DoSendWeaponLevelUpTakeOut(m_pOwner);
+    if(protectedReturn)m_pOwner->Say(m_pOwner->GetObjID(),cltNormal,reinterpret_cast<const char*>(u8"已支付300万金币取回武器，请装备后试刀确认强化结果。"));
 
     m_WeaponItem = NULL;
     m_dwWeaponLevelUpStartTime = 0;
@@ -5198,18 +5542,31 @@ void CItemBag::OnPhyAttack()
     if (weapon && weapon->m_iteminfo.m_byIdentified == IDENTIFY_TYPE_LEVEL_UP)
     {
         // Calculate total upgrade points
-        INT32 nTotalPoint = weapon->m_iteminfo.m_byLevelupPhyPoint + weapon->m_iteminfo.m_byLevelupMagPoint + weapon->m_iteminfo.m_byLevelupTaoPoint;
+        INT32 nTotalPoint = cqyh::weapon_points::Total(weapon->m_iteminfo);
 
         // Maximum total is 7 points; hidden attributes contribute 1-3 points; no hidden points means upgrade failure
         if (nTotalPoint >= 7 ||
             weapon->m_iteminfo.m_byLevelupTypeHidden < 1 ||
-            weapon->m_iteminfo.m_byLevelupTypeHidden > 3)
+            weapon->m_iteminfo.m_byLevelupTypeHidden > 5)
         {
-            // Upgrade failed: delete item data
+            if(weapon->m_iteminfo.m_byLevelupPointHidden&0x80){
+                weapon->m_iteminfo.m_byIdentified=IDENTIFY_TYPE_YES;
+                weapon->m_iteminfo.m_byLevelupTypeHidden=0;
+                weapon->m_iteminfo.m_byLevelupPointHidden=0;
+#ifndef _ROBOT
+                CCliMessageHandler::GetInstance().DoSendItemChange(m_pOwner,weapon);
+                CCliMessageHandler::GetInstance().DoSendWeaponLevelUpResult(m_pOwner,0);
+                m_pOwner->Say(m_pOwner->GetObjID(),cltNormal,reinterpret_cast<const char*>(u8"试刀失败，300万金币保护已生效，武器未破碎，原强化等级保持不变。"));
+                CCliMessageHandler::GetInstance().DoSaveRole(m_pOwner,FALSE);
+#endif
+                return;
+            }
+            // Unprotected trial retains its original break-on-failure rule.
             DeleteItemPos(CONSLOT_EQUIPPED, NES_MAIN_HAND, 1, ITEMLOG_EQUIP_LEVELUP_FAILED, 0);
 
 #ifndef _ROBOT
             CCliMessageHandler::GetInstance().DoSendWeaponLevelUpResult(m_pOwner, 0);
+            CCliMessageHandler::GetInstance().DoSaveRole(m_pOwner,FALSE);
 #endif
             return;
         }
@@ -5217,21 +5574,10 @@ void CItemBag::OnPhyAttack()
         if (weapon->m_iteminfo.m_nCurDur > 0)
             weapon->OnUnEquip(m_pOwner, m_refine_levels[NES_MAIN_HAND], m_pOwner->GetClass(), NES_MAIN_HAND);
 
+        // Reference trial grants exactly one point to its selected attribute.
+        weapon->m_iteminfo.m_byLevelupPointHidden = 1;
         // Upgrade points
-        switch (weapon->m_iteminfo.m_byLevelupTypeHidden)
-        {
-        case 1:
-            weapon->m_iteminfo.m_byLevelupPhyPoint += weapon->m_iteminfo.m_byLevelupPointHidden;
-            break;
-        case 2:
-            weapon->m_iteminfo.m_byLevelupMagPoint += weapon->m_iteminfo.m_byLevelupPointHidden;
-            break;
-        case 3:
-            weapon->m_iteminfo.m_byLevelupTaoPoint += weapon->m_iteminfo.m_byLevelupPointHidden;
-            break;
-        default:
-            LOG_PROCESS_ERROR(FALSE);
-        }
+        LOG_CHECK_ERROR(cqyh::weapon_points::Increment(weapon->m_iteminfo,weapon->m_iteminfo.m_byLevelupTypeHidden));
 
         // Equip item
         if (weapon->m_iteminfo.m_nCurDur > 0)
@@ -5242,8 +5588,12 @@ void CItemBag::OnPhyAttack()
         weapon->m_iteminfo.m_byLevelupPointHidden = 0;
 
 #ifndef _ROBOT
+        cqyh::achievement::RecordCount(m_pOwner, cqyh::achievement::WeaponUpgradeSuccesses);
+        cqyh::achievement::RecordHighest(m_pOwner, cqyh::achievement::HighestWeaponUpgrade,
+            cqyh::weapon_points::Total(weapon->m_iteminfo));
         CCliMessageHandler::GetInstance().DoSendItemChange(m_pOwner, weapon);
         CCliMessageHandler::GetInstance().DoSendWeaponLevelUpResult(m_pOwner, 1);
+        CCliMessageHandler::GetInstance().DoSaveRole(m_pOwner,FALSE);
 
         if (weapon->m_pTemplate->m_byLog)
         {
@@ -5289,10 +5639,22 @@ INT32 CItemBag::Decompose(UINT8 conslot, UINT8 itemslot)
     de_data = CDataManager<DECOMPOSE_DATA>::GetInstance().GetData(item->m_iteminfo.m_nTemplateID);
     LOG_PROCESS_ERROR(de_data);
 
+    // Never consume the source when a configured reward group is absent.
+    {
+        bool configured = false;
+        for (int i=0;i<MAX_DECOMPOSE_ITEM_COUNT;++i) {
+            const auto& line=de_data->m_data[i];
+            if(line.nDropChance<=0)continue;
+            auto group=CDropManager::GetInstance().GetData(line.nDropGroupID);
+            PROCESS_ERROR_RET_CODE(group && group->m_bEnabled,errItemCannotDecompose);
+            configured=true;
+        }
+        PROCESS_ERROR_RET_CODE(configured,errItemCannotDecompose);
+    }
     CStatistic::GetInstance().OnDecomposeItem(m_pOwner, item->m_pTemplate->m_byColor, 1);
 
     original_itemid = item->m_pTemplate->m_nTemplateID;
-    DeleteItemPos(conslot, itemslot, 1, ITEMLOG_DECOMPOSE, 0);
+    PROCESS_ERROR_RET_CODE(DeleteItemPos(conslot, itemslot, 1, ITEMLOG_DECOMPOSE, 0)==errSuccess,errItemCannotDecompose);
 
     for (UINT8 i = 0; i < MAX_DECOMPOSE_ITEM_COUNT; i++)
     {
@@ -5338,6 +5700,8 @@ INT32 CItemBag::Compose(INT32 formulaid)
     // TODO
     return errItemUnknown;
 #else
+
+    if(formulaid==90649301||formulaid==90649302)return _WsScholarCompound(formulaid);
 
     INT32 nResult = errItemUnknown;
     const COMPOSE_DATA* co_data = NULL;
@@ -5531,9 +5895,7 @@ UINT8 CItemBag::GetRefineFx()
 {
     Item* weapon = GetItem(CONSLOT_EQUIPPED, NES_MAIN_HAND);
     if (weapon)
-        return weapon->m_iteminfo.m_byLevelupPhyPoint +
-        weapon->m_iteminfo.m_byLevelupMagPoint +
-        weapon->m_iteminfo.m_byLevelupTaoPoint;
+        return cqyh::weapon_points::Total(weapon->m_iteminfo);
     else
         return 0;
 }
@@ -5558,11 +5920,11 @@ INT32 CItemBag::GetPow()
 
         //Enhancement combat power
         equip_slot = it->first;
-        LOG_PROCESS_ERROR(equip_slot < NES_TOTAL);
-        if (m_refine_levels[equip_slot])
+        LOG_PROCESS_ERROR(equip_slot < NES_EQUIPMENT_TOTAL);
+        if (EquipmentRefineLevel(equip_slot))
         {
             const REFINE_ATTR_DATA* refine_attr_data = CDataManager<REFINE_ATTR_DATA>::GetInstance().GetData(
-                REFINE_ATTR_DATA::MakeKey(m_refine_levels[equip_slot], m_pOwner->GetClass(), equip_slot));
+                REFINE_ATTR_DATA::MakeKey(EquipmentRefineLevel(equip_slot), m_pOwner->GetClass(), equip_slot));
             if (refine_attr_data)
             {
                 for (UINT8 i = 0; i < MAX_REFINE_ATTR_COUNT; i++)
@@ -6039,7 +6401,10 @@ INT32 CItemBag::GambleAdvance(INT32 nGambleType, INT32 nGambleLevel)
     LOG_PROCESS_ERROR(tmpGambleType != ITEMSUBTYPE_INVALID);
 
     data = CDataManager<GAMBLE_DATA>::GetInstance().GetData(nGambleType << 16 | nGambleLevel);
-    LOG_PROCESS_ERROR(data);
+    if (!data) {
+        m_pOwner->Say(m_pOwner->GetObjID(), cltTvShow, reinterpret_cast<const char*>(u8"该重铸配方暂未开放，材料未扣除。"));
+        return errItemCannotUse;
+    }
 
     npc = CGameWorld::GetInstance().FindNpc(m_pOwner->GetInteractNpc());
     PROCESS_ERROR_RET_CODE(npc, errNpcNotFound);
@@ -6056,13 +6421,17 @@ INT32 CItemBag::GambleAdvance(INT32 nGambleType, INT32 nGambleLevel)
     PROCESS_ERROR_RET_CODE(GetItemCount(data->nCostItemID) >= data->nCostItemCount, errItemNotEnough);
 
     drop_group_data = CDropManager::GetInstance().GetData(data->NormalDrop.nDropGroupID);
-    LOG_PROCESS_ERROR(drop_group_data);
+    if (!drop_group_data) {
+        m_pOwner->Say(m_pOwner->GetObjID(), cltTvShow, reinterpret_cast<const char*>(u8"该重铸配方暂未开放，材料未扣除。"));
+        return errItemCannotUse;
+    }
 
-    DeleteItemId(data->nCostItemID, data->nCostItemCount, ITEMLOG_GAMBLE, FALSE, 0);
+    nResult = DeleteItemId(data->nCostItemID, data->nCostItemCount, ITEMLOG_GAMBLE, FALSE, 0);
+    PROCESS_ERROR(nResult == errSuccess);
 
 #ifndef _ROBOT
     //if (g_Random(RATE_MAX) < data->NormalDrop.nDropChance)
-    if (g_Random(RATE_MAX * 100) < data->NormalDrop.nDropChance)
+    if (g_Random(RATE_MAX * 100) >= data->NormalDrop.nDropChance)
     {
         CCliMessageHandler::GetInstance().DoGamble(m_pOwner, 0, 0);
         return errSuccess;
@@ -6412,11 +6781,15 @@ BOOL CItemBag::_Satisfied(CCharacter* poChar, const Item* item) const
     if (item->m_pTemplate->m_byType == ITEMTYPE_EQUIP)
     {
         const EQUIP_DATA* equip_data = (const EQUIP_DATA*)item->m_pTemplate;
-        if (poChar->GetAttr(catMaxPhyAtk) < equip_data->m_nRequireMaxPhyAtk)
+        if (poChar->GetAttr(catMaxPhyAtk) < (poChar->GetObjType()==otRole?cqyh::dragon::EquipmentRequirement(static_cast<CRole*>(poChar),equip_data->m_nRequireMaxPhyAtk):equip_data->m_nRequireMaxPhyAtk))
             return FALSE;
-        if (poChar->GetAttr(catMaxMagAtk) < equip_data->m_nRequireMaxMagAtk)
+        if (poChar->GetAttr(catMaxMagAtk) < (poChar->GetObjType()==otRole?cqyh::dragon::EquipmentRequirement(static_cast<CRole*>(poChar),equip_data->m_nRequireMaxMagAtk):equip_data->m_nRequireMaxMagAtk))
             return FALSE;
-        if (poChar->GetAttr(catMaxTaoAtk) < equip_data->m_nRequireMaxTaoAtk)
+        if (poChar->GetAttr(catMaxTaoAtk) < (poChar->GetObjType()==otRole?cqyh::dragon::EquipmentRequirement(static_cast<CRole*>(poChar),equip_data->m_nRequireMaxTaoAtk):equip_data->m_nRequireMaxTaoAtk))
+            return FALSE;
+        if (poChar->GetAttr(catMaxStabAtk) < (poChar->GetObjType()==otRole?cqyh::dragon::EquipmentRequirement(static_cast<CRole*>(poChar),equip_data->m_nRequireMaxStabAtk):equip_data->m_nRequireMaxStabAtk))
+            return FALSE;
+        if (poChar->GetAttr(catMaxArcheryAtk) < (poChar->GetObjType()==otRole?cqyh::dragon::EquipmentRequirement(static_cast<CRole*>(poChar),equip_data->m_nRequireMaxArcheryAtk):equip_data->m_nRequireMaxArcheryAtk))
             return FALSE;
     }
 
@@ -6454,6 +6827,12 @@ BOOL CItemBag::_CorrectSlot(const Item* item, UINT8 itemslot)
         return itemslot == NES_FINGER_L || itemslot == NES_FINGER_R;
     case ITEMSUBTYPE_EQUIP_BRACELET:
         return itemslot == NES_WRIST_L || itemslot == NES_WRIST_R;
+    case ITEMSUBTYPE_EQUIP_HONOR:
+        return itemslot == NES_HONOR;
+    case ITEMSUBTYPE_EQUIP_JADE:
+        return itemslot == NES_JADE;
+    case ITEMSUBTYPE_EQUIP_OFFHAND:
+        return itemslot == NES_WARGEAR;
     default:
         return FALSE;
     }
@@ -6483,6 +6862,17 @@ Exit0:
 
 INT32 CItemBag::_MoveItem(UINT8 srcconslot, UINT8 srcitemslot, UINT8 dstconslot, UINT8 dstitemslot)
 {
+    // The WS capacity update does not allocate an object for every slot.
+    // A position-only swap can read beyond a sparse array, then store the
+    // unrelated value in the source slot. Publish committed records instead.
+    const bool crossBag = srcconslot != dstconslot && IsGeneralBag(srcconslot) && IsGeneralBag(dstconslot);
+    const bool destinationStorage = IsGeneralBag(dstconslot) || dstconslot == CONSLOT_BANK ||
+        dstconslot == CONSLOT_HERO_EQUIPMENT || dstconslot == CONSLOT_DEPOSIT;
+    // Native equipment handling addresses the ordinary bag, not the resource bag.
+    const bool resourceEquip = srcconslot == CONSLOT_RESOURCE &&
+        (dstconslot == CONSLOT_EQUIPPED || dstconslot == CONSLOT_HERO_EQUIPPED);
+    bool publishSnapshot = resourceEquip;
+    bool exchanged = false;
     ConIt srcit = m_cons[srcconslot].find(srcitemslot);
     if (srcit == m_cons[srcconslot].end())
         return errItemNotFound;
@@ -6494,7 +6884,9 @@ INT32 CItemBag::_MoveItem(UINT8 srcconslot, UINT8 srcitemslot, UINT8 dstconslot,
     {
         //Move item to an empty slot
 #ifndef _ROBOT
-        CCliMessageHandler::GetInstance().DoSendItemSwap(m_pOwner, srcconslot, srcitemslot, dstconslot, dstitemslot);
+        publishSnapshot = publishSnapshot || (destinationStorage && !crossBag);
+        if (!crossBag && !publishSnapshot)
+            CCliMessageHandler::GetInstance().DoSendItemSwap(m_pOwner, srcconslot, srcitemslot, dstconslot, dstitemslot);
 #endif // _ROBOT
         m_cons[srcconslot].erase(srcit);
         m_cons[dstconslot][dstitemslot] = srcitem;
@@ -6505,6 +6897,8 @@ INT32 CItemBag::_MoveItem(UINT8 srcconslot, UINT8 srcitemslot, UINT8 dstconslot,
         //Move item onto another item
         dstitem = dstit->second;
         if (srcitem->m_pTemplate->m_byDurType == DURTYPE_STACK &&
+            srcitem->m_pTemplate->m_nDur > 1 &&
+            dstitem->m_iteminfo.m_nCurDur < srcitem->m_pTemplate->m_nDur &&
             srcitem->m_pTemplate == dstitem->m_pTemplate &&
             srcitem->m_iteminfo.m_byBindType == dstitem->m_iteminfo.m_byBindType)
         {
@@ -6513,8 +6907,10 @@ INT32 CItemBag::_MoveItem(UINT8 srcconslot, UINT8 srcitemslot, UINT8 dstconslot,
             {
                 dstitem->m_iteminfo.m_nCurDur += srcitem->m_iteminfo.m_nCurDur;
 #ifndef _ROBOT
-                CCliMessageHandler::GetInstance().DoSendItemDelete(m_pOwner, srcconslot, srcitemslot);
-                CCliMessageHandler::GetInstance().DoSendItemChange(m_pOwner, dstitem);
+                if (!crossBag)
+                    CCliMessageHandler::GetInstance().DoSendItemDelete(m_pOwner, srcconslot, srcitemslot);
+                if (!crossBag)
+                    CCliMessageHandler::GetInstance().DoSendItemChange(m_pOwner, dstitem);
 
                 if (srcitem->m_pTemplate->m_byLog)
                 {
@@ -6552,8 +6948,10 @@ INT32 CItemBag::_MoveItem(UINT8 srcconslot, UINT8 srcitemslot, UINT8 dstconslot,
                 dstitem->m_iteminfo.m_nCurDur += real_count;
 
 #ifndef _ROBOT
-                CCliMessageHandler::GetInstance().DoSendItemChange(m_pOwner, srcitem);
-                CCliMessageHandler::GetInstance().DoSendItemChange(m_pOwner, dstitem);
+                if (!crossBag)
+                    CCliMessageHandler::GetInstance().DoSendItemChange(m_pOwner, srcitem);
+                if (!crossBag)
+                    CCliMessageHandler::GetInstance().DoSendItemChange(m_pOwner, dstitem);
 
                 if (srcitem->m_pTemplate->m_byLog)
                 {
@@ -6583,8 +6981,11 @@ INT32 CItemBag::_MoveItem(UINT8 srcconslot, UINT8 srcitemslot, UINT8 dstconslot,
         else
         {
             //Swap
+            exchanged = true;
 #ifndef _ROBOT
-            CCliMessageHandler::GetInstance().DoSendItemSwap(m_pOwner, srcconslot, srcitemslot, dstconslot, dstitemslot);
+            publishSnapshot = publishSnapshot || (destinationStorage && !crossBag);
+            if (!crossBag && !publishSnapshot)
+                CCliMessageHandler::GetInstance().DoSendItemSwap(m_pOwner, srcconslot, srcitemslot, dstconslot, dstitemslot);
 #endif // _ROBOT
             m_cons[srcconslot][srcitemslot] = dstitem;
             dstitem->SetPos(srcconslot, srcitemslot);
@@ -6594,6 +6995,43 @@ INT32 CItemBag::_MoveItem(UINT8 srcconslot, UINT8 srcitemslot, UINT8 dstconslot,
     }
 
 #ifndef _ROBOT
+    if (crossBag)
+    {
+        // Bag <-> resource is not an equip operation. A full snapshot clears
+        // worn gear and rebuilds the actor. Publish only the two committed
+        // slots, never a position-only swap into a potentially sparse array.
+        auto& client = CCliMessageHandler::GetInstance();
+        Item* const from = GetItem(srcconslot, srcitemslot);
+        Item* const to = GetItem(dstconslot, dstitemslot);
+        // Full merges destroy srcitem. Do not inspect the old object.
+        // Exchanges must invalidate both identities before either is reused.
+        bool ok = to != nullptr;
+        if (ok && (!from || exchanged))
+            ok = client.DoSendItemDelete(m_pOwner, srcconslot, srcitemslot) != FALSE;
+        if (ok && exchanged)
+            ok = client.DoSendItemDelete(m_pOwner, dstconslot, dstitemslot) != FALSE;
+        if (ok && from)
+            ok = client.DoSendItemChange(m_pOwner, from) != FALSE;
+        if (ok)
+            ok = client.DoSendItemChange(m_pOwner, to) != FALSE;
+        if (!ok)
+            LOG_CHECK_ERROR(client.DoSyncItemBag(m_pOwner));
+    }
+    else if (publishSnapshot)
+    {
+        auto& client = CCliMessageHandler::GetInstance();
+        // A full merge destroys srcitem. Inspect the committed slot instead.
+        // Partial stacks retain both GUIDs. Exchanges invalidate both old slots.
+        if (exchanged || m_cons[srcconslot].find(srcitemslot)==m_cons[srcconslot].end())
+            LOG_CHECK_ERROR(client.DoSendItemDelete(m_pOwner, srcconslot, srcitemslot));
+        if (exchanged)
+            LOG_CHECK_ERROR(client.DoSendItemDelete(m_pOwner, dstconslot, dstitemslot));
+        const BOOL sent = client.DoSyncItemBag(m_pOwner);
+        LOG_CHECK_ERROR(sent);
+    }
+    // Defer costume refresh until the committed equipment change has reached the owner.
+    cqyh::appearance::EquipmentVisualChanged(m_pOwner,srcconslot,srcitemslot);
+    cqyh::appearance::EquipmentVisualChanged(m_pOwner,dstconslot,dstitemslot);
     if (IsAppearance(srcconslot, srcitemslot))
     {
         if (srcconslot == CONSLOT_HERO_EQUIPPED)
@@ -6625,6 +7063,13 @@ void CItemBag::_LoseDur(Item* item, INT16 dur, EItemLog reason)
     LOG_PROCESS_ERROR(item);
     LOG_PROCESS_ERROR(dur > 0);
 
+    // Supreme protects only the player's worn equipment; wargear energy,
+    // bag consumables and hero equipment retain their original consumption.
+    if(item->m_iteminfo.m_byConSlot==CONSLOT_EQUIPPED && item->m_pTemplate->m_byType==ITEMTYPE_EQUIP
+        && item->m_pTemplate->m_bySubType!=ITEMSUBTYPE_EQUIP_OFFHAND
+        && m_pOwner->GetWsPrivilege().State().Current()==cqyh::privilege::kSupremeType
+        && m_pOwner->GetWsPrivilege().State().Active(CGameWorld::GetInstance().GetGameTime()))return;
+
     old_dur = item->m_iteminfo.m_nCurDur;
     item->m_iteminfo.m_nCurDur -= dur;
     if (item->m_iteminfo.m_nCurDur < 0)
@@ -6649,6 +7094,8 @@ void CItemBag::_LoseDur(Item* item, INT16 dur, EItemLog reason)
         {
             UINT8 conslot = item->m_iteminfo.m_byConSlot;
             UINT8 itemslot = item->m_iteminfo.m_byItemSlot;
+            if (conslot == CONSLOT_EQUIPPED && old_dur > 0)
+                item->OnUnEquip(m_pOwner, conslot==CONSLOT_RECOVER?0:EquipmentRefineLevel(itemslot), m_pOwner->GetClass(), conslot==CONSLOT_RECOVER?NES_WARGEAR:itemslot);
             CCliMessageHandler::GetInstance().DoSendItemDelete(m_pOwner, conslot, itemslot);
 
             if (item->m_pTemplate->m_byLog)
@@ -6682,7 +7129,7 @@ void CItemBag::_LoseDur(Item* item, INT16 dur, EItemLog reason)
 
             if (item->m_iteminfo.m_nCurDur == 0)
             {
-                item->OnUnEquip(m_pOwner, m_refine_levels[item->m_iteminfo.m_byItemSlot], m_pOwner->GetClass(), item->m_iteminfo.m_byItemSlot);
+                item->OnUnEquip(m_pOwner, EquipmentRefineLevel(item->m_iteminfo.m_byItemSlot), m_pOwner->GetClass(), item->m_iteminfo.m_byItemSlot);
             }
         }
     }
@@ -6717,6 +7164,7 @@ Exit0:
 
 void CItemBag::_OnUseItemSuccess(UINT8 conslot, UINT8 itemslot, Item* item)
 {
+    cqyh::rogue::BreakStealth(m_pOwner);
     if (item->m_pTemplate->m_nSelfCoolDown)
     {
         INT32 nCoolDownFrm = item->m_pTemplate->m_nSelfCoolDown;
@@ -6733,6 +7181,18 @@ void CItemBag::_OnUseItemSuccess(UINT8 conslot, UINT8 itemslot, Item* item)
     }
 
     CStatistic::GetInstance().OnUseItem(m_pOwner, item);
+
+    const auto templateId = item->m_pTemplate->m_nTemplateID;
+    if (templateId == 111114)
+        cqyh::achievement::RecordCount(m_pOwner, cqyh::achievement::HolyStonesUsed);
+    if (templateId == 80003)
+    {
+        cqyh::achievement::RecordCount(m_pOwner, cqyh::achievement::BlessingOilsUsed);
+        const auto* weapon = GetItem(CONSLOT_EQUIPPED, NES_MAIN_HAND);
+        if (weapon)
+            cqyh::achievement::RecordHighest(m_pOwner, cqyh::achievement::HighestWeaponLuck,
+                weapon->m_iteminfo.m_byLuck);
+    }
 
     if (item->m_pTemplate->m_byDurType == DURTYPE_STACK || item->m_pTemplate->m_byDurType == DURTYPE_USE)
     {
@@ -6767,11 +7227,11 @@ INT32 CItemBag::_GetPow(const Item* item) const
     if (item->m_iteminfo.m_byLuck > 0)
         p = p * (20 + item->m_iteminfo.m_byLuck) / 20;
 
-    for (UINT8 i = 0; i < MAX_RANDOM_ATTR_COUNT; i++)
+    for (UINT8 i = 0; i < MAX_RANDOM_ATTR_COUNT + 1; i++)
     {
-        if (item->m_iteminfo.m_wRandomAttrID[i])
+        if (item->m_iteminfo.GetRandomAttribute(i))
         {
-            const ATTRIBUTE_DATA* attr_data = CDataManager<ATTRIBUTE_DATA>::GetInstance().GetData(item->m_iteminfo.m_wRandomAttrID[i]);
+            const ATTRIBUTE_DATA* attr_data = CDataManager<ATTRIBUTE_DATA>::GetInstance().GetData(item->m_iteminfo.GetRandomAttribute(i));
             LOG_PROCESS_ERROR(attr_data);
             p += attr_data->m_nPow;
         }
@@ -6792,7 +7252,8 @@ INT32 CItemBag::_GetPow(const Item* item) const
         }
     }
 
-    p += (item->m_iteminfo.m_byLevelupPhyPoint + item->m_iteminfo.m_byLevelupMagPoint + item->m_iteminfo.m_byLevelupTaoPoint) * 5;
+    p += (cqyh::weapon_points::Total(item->m_iteminfo)) * 5;
+    p += cqyh::holy_stone::Stats[cqyh::holy_stone::Level(item->m_iteminfo.m_nTemplateID,item->m_iteminfo.m_dwSocketCombination)].power;
 
 Exit0:
     return p;
@@ -6819,11 +7280,11 @@ INT32 CItemBag::_GetSellPrice(const Item* item) const
     else if (item->m_pTemplate->m_byDurType == DURTYPE_EQUIP)
     {
         //Random attributes
-        for (INT32 i = 0; i < MAX_RANDOM_ATTR_COUNT; i++)
+        for (INT32 i = 0; i < MAX_RANDOM_ATTR_COUNT + 1; i++)
         {
-            if (item->m_iteminfo.m_wRandomAttrID[i])
+            if (item->m_iteminfo.GetRandomAttribute(i))
             {
-                const ATTRIBUTE_DATA* attr_data = CDataManager<ATTRIBUTE_DATA>::GetInstance().GetData(item->m_iteminfo.m_wRandomAttrID[i]);
+                const ATTRIBUTE_DATA* attr_data = CDataManager<ATTRIBUTE_DATA>::GetInstance().GetData(item->m_iteminfo.GetRandomAttribute(i));
                 if (attr_data)
                     sell_price += attr_data->m_nPow * 100;
             }
@@ -6849,7 +7310,7 @@ INT32 CItemBag::_GetSellPrice(const Item* item) const
         }
 
         //Soul forging attributes
-        for (INT32 i = 0; i < MAX_RUNE_COUNT; i++)
+        for (INT32 i = 0; i < (cqyh::rune_presets::Tagged(item->m_iteminfo.m_wRune[4])?4:MAX_RUNE_COUNT); i++)
         {
             if (item->m_iteminfo.m_wRune[i])
                 sell_price += RUNE_SELL_PRICE;
@@ -6859,9 +7320,7 @@ INT32 CItemBag::_GetSellPrice(const Item* item) const
         sell_price += abs(item->m_iteminfo.m_byLuck);
 
         //Upgrade attributes
-        sell_price += item->m_iteminfo.m_byLevelupPhyPoint * 100;
-        sell_price += item->m_iteminfo.m_byLevelupMagPoint * 100;
-        sell_price += item->m_iteminfo.m_byLevelupTaoPoint * 100;
+        sell_price += cqyh::weapon_points::Total(item->m_iteminfo) * 100;
 
         //Shop sale price = (full-durability price * 90%) * (current durability / maximum durability) + full-durability price * 10%
         sell_price = ((INT64)sell_price * 9 * item->m_iteminfo.m_nCurDur / item->m_pTemplate->m_nDur + sell_price) / 10;
@@ -7090,3 +7549,291 @@ Exit0:
 }
 
 #endif // _ROBOT
+
+#ifndef _ROBOT
+#include "ws_rune_transfer_costs.inc"
+#include "ws_weapon_craft.inc"
+#include "ws_rune_service.inc"
+#include "ws_guild_gift.inc"
+#endif
+
+#ifndef _ROBOT
+#include "ws_scholar_compound.inc"
+#endif
+
+#include "ws_excellent_refine.inc"
+
+namespace HaoyuExchange {
+struct Rule {int id,lo,hi,low,high;const char* name;};
+static const Rule rules[]={
+ {99900022,2,4,4,6,reinterpret_cast<const char*>(u8"井中月")},
+ {99900023,2,4,4,6,reinterpret_cast<const char*>(u8"血饮")},
+ {99900024,2,4,4,6,reinterpret_cast<const char*>(u8"无极棍")},
+ {99900025,20,30,32,48,reinterpret_cast<const char*>(u8"裁决之杖")},
+ {99900026,280,420,400,600,reinterpret_cast<const char*>(u8"屠龙")},
+ {99900027,20,30,32,48,reinterpret_cast<const char*>(u8"龙纹剑")},
+ {99900028,20,30,32,48,reinterpret_cast<const char*>(u8"骨玉权杖")},
+ {99900029,280,420,400,600,reinterpret_cast<const char*>(u8"嗜魂法杖")},
+ {99900031,20,30,32,48,reinterpret_cast<const char*>(u8"逍遥扇")},
+ {99900032,20,30,32,48,reinterpret_cast<const char*>(u8"怒斩")},
+ {99900033,20,30,32,48,reinterpret_cast<const char*>(u8"龙牙")},
+ {99900044,280,420,400,600,reinterpret_cast<const char*>(u8"倚天剑")},
+ {99900055,2,4,4,6,reinterpret_cast<const char*>(u8"赤影")},
+ {99900056,20,30,32,48,reinterpret_cast<const char*>(u8"龙爪手")},
+ {99900057,20,30,32,48,reinterpret_cast<const char*>(u8"霜影")},
+ {99900058,280,420,400,600,reinterpret_cast<const char*>(u8"黯灭轮")},
+ {99900076,2,4,4,6,reinterpret_cast<const char*>(u8"沉锋")},
+ {99900077,20,30,32,48,reinterpret_cast<const char*>(u8"猎首")},
+ {99900078,20,30,32,48,reinterpret_cast<const char*>(u8"血染")},
+ {99900079,280,420,400,600,reinterpret_cast<const char*>(u8"擎龙")},
+ {99900105,2,4,4,6,reinterpret_cast<const char*>(u8"青虹")},
+ {99900106,20,30,32,48,reinterpret_cast<const char*>(u8"虎咆")},
+ {99900107,20,30,32,48,reinterpret_cast<const char*>(u8"横江")},
+ {99900108,280,420,400,600,reinterpret_cast<const char*>(u8"龙炎")},
+ {99900205,2,4,4,6,reinterpret_cast<const char*>(u8"明心")},
+ {99900206,20,30,32,48,reinterpret_cast<const char*>(u8"龙翼")},
+ {99900207,20,30,32,48,reinterpret_cast<const char*>(u8"明王")},
+ {99900208,280,420,400,600,reinterpret_cast<const char*>(u8"轮回")},
+ {99920017,1,1,1,3,reinterpret_cast<const char*>(u8"绿色项链")},
+ {99920018,1,1,1,3,reinterpret_cast<const char*>(u8"灵魂项链")},
+ {99920019,1,1,1,3,reinterpret_cast<const char*>(u8"恶魔铃铛")},
+ {99920027,13,19,16,24,reinterpret_cast<const char*>(u8"圣战项链")},
+ {99920028,13,19,16,24,reinterpret_cast<const char*>(u8"法神项链")},
+ {99920029,13,19,16,24,reinterpret_cast<const char*>(u8"天尊项链")},
+ {99920032,32,48,40,60,reinterpret_cast<const char*>(u8"雷霆项链")},
+ {99920033,32,48,40,60,reinterpret_cast<const char*>(u8"烈焰项链")},
+ {99920034,32,48,40,60,reinterpret_cast<const char*>(u8"光芒项链")},
+ {99920045,1,1,1,3,reinterpret_cast<const char*>(u8"芒星项链")},
+ {99920046,13,19,16,24,reinterpret_cast<const char*>(u8"风暴项链")},
+ {99920047,32,48,40,60,reinterpret_cast<const char*>(u8"风行项链")},
+ {99920074,1,1,1,3,reinterpret_cast<const char*>(u8"神射项链")},
+ {99920075,13,19,16,24,reinterpret_cast<const char*>(u8"箭灵项链")},
+ {99920076,32,48,40,60,reinterpret_cast<const char*>(u8"玄冰项链")},
+ {99920084,1,1,1,3,reinterpret_cast<const char*>(u8"铁虎项链")},
+ {99920085,13,19,16,24,reinterpret_cast<const char*>(u8"虎贲项链")},
+ {99920086,32,48,40,60,reinterpret_cast<const char*>(u8"天诛凶链")},
+ {99920204,1,1,1,3,reinterpret_cast<const char*>(u8"迷宫项链")},
+ {99920205,13,19,16,24,reinterpret_cast<const char*>(u8"鬼面珠链")},
+ {99920206,32,48,40,60,reinterpret_cast<const char*>(u8"妖羽项链")},
+ {99930019,1,1,1,3,reinterpret_cast<const char*>(u8"力量戒指")},
+ {99930020,1,1,1,3,reinterpret_cast<const char*>(u8"紫碧螺")},
+ {99930021,1,1,1,3,reinterpret_cast<const char*>(u8"泰坦戒指")},
+ {99930033,13,19,16,24,reinterpret_cast<const char*>(u8"圣战戒指")},
+ {99930034,13,19,16,24,reinterpret_cast<const char*>(u8"法神戒指")},
+ {99930035,13,19,16,24,reinterpret_cast<const char*>(u8"天尊戒指")},
+ {99930038,32,48,40,60,reinterpret_cast<const char*>(u8"雷霆战戒")},
+ {99930039,32,48,40,60,reinterpret_cast<const char*>(u8"烈焰魔戒")},
+ {99930040,32,48,40,60,reinterpret_cast<const char*>(u8"光芒道戒")},
+ {99930049,1,1,1,3,reinterpret_cast<const char*>(u8"芒星戒指")},
+ {99930050,13,19,16,24,reinterpret_cast<const char*>(u8"风暴戒指")},
+ {99930051,32,48,40,60,reinterpret_cast<const char*>(u8"风行暗戒")},
+ {99930075,1,1,1,3,reinterpret_cast<const char*>(u8"射手指环")},
+ {99930076,13,19,16,24,reinterpret_cast<const char*>(u8"箭灵戒指")},
+ {99930077,32,48,40,60,reinterpret_cast<const char*>(u8"玄冰指环")},
+ {99930085,1,1,1,3,reinterpret_cast<const char*>(u8"铁虎指环")},
+ {99930086,13,19,16,24,reinterpret_cast<const char*>(u8"虎贲戒指")},
+ {99930087,32,48,40,60,reinterpret_cast<const char*>(u8"天诛血戒")},
+ {99930095,1,1,1,3,reinterpret_cast<const char*>(u8"石骨指环")},
+ {99930096,13,19,16,24,reinterpret_cast<const char*>(u8"鬼面戒指")},
+ {99930097,32,48,40,60,reinterpret_cast<const char*>(u8"妖瞳戒指")},
+ {99940010,1,1,1,3,reinterpret_cast<const char*>(u8"三眼手镯")},
+ {99940012,1,1,1,3,reinterpret_cast<const char*>(u8"骑士手镯")},
+ {99940016,1,1,1,3,reinterpret_cast<const char*>(u8"龙之手镯")},
+ {99940021,1,1,1,3,reinterpret_cast<const char*>(u8"阎罗手套")},
+ {99940024,13,19,16,24,reinterpret_cast<const char*>(u8"圣战手镯")},
+ {99940025,13,19,16,24,reinterpret_cast<const char*>(u8"法神手镯")},
+ {99940026,13,19,16,24,reinterpret_cast<const char*>(u8"天尊手镯")},
+ {99940030,32,48,40,60,reinterpret_cast<const char*>(u8"雷霆护腕")},
+ {99940031,32,48,40,60,reinterpret_cast<const char*>(u8"烈焰护腕")},
+ {99940032,32,48,40,60,reinterpret_cast<const char*>(u8"光芒护腕")},
+ {99940038,1,1,1,3,reinterpret_cast<const char*>(u8"芒星手镯")},
+ {99940039,13,19,16,24,reinterpret_cast<const char*>(u8"风暴手镯")},
+ {99940040,32,48,40,60,reinterpret_cast<const char*>(u8"风行护腕")},
+ {99940073,1,1,1,3,reinterpret_cast<const char*>(u8"血狮腕带")},
+ {99940074,13,19,16,24,reinterpret_cast<const char*>(u8"箭灵手镯")},
+ {99940075,32,48,40,60,reinterpret_cast<const char*>(u8"玄冰手镯")},
+ {99940083,1,1,1,3,reinterpret_cast<const char*>(u8"铁虎腕轮")},
+ {99940084,13,19,16,24,reinterpret_cast<const char*>(u8"虎贲手镯")},
+ {99940085,32,48,40,60,reinterpret_cast<const char*>(u8"天诛邪镯")},
+ {99940093,1,1,1,3,reinterpret_cast<const char*>(u8"尊主手环")},
+ {99940094,13,19,16,24,reinterpret_cast<const char*>(u8"鬼面之镯")},
+ {99940095,32,48,40,60,reinterpret_cast<const char*>(u8"妖鳞之镯")},
+ {99990501,1,1,1,3,reinterpret_cast<const char*>(u8"黑铁头盔(圣战)")},
+ {99990511,1,1,1,3,reinterpret_cast<const char*>(u8"黑铁头盔")},
+ {99990521,1,1,1,3,reinterpret_cast<const char*>(u8"黑铁头盔(法神)")},
+ {99990531,1,1,1,3,reinterpret_cast<const char*>(u8"黑铁头盔(天尊)")},
+ {99990541,1,1,1,3,reinterpret_cast<const char*>(u8"黑铁头盔(影刺)")},
+ {99990551,1,1,1,3,reinterpret_cast<const char*>(u8"黑铁头盔(箭灵)")},
+ {99990561,1,1,1,3,reinterpret_cast<const char*>(u8"黑铁头盔(龙枪)")},
+ {99990571,1,1,1,3,reinterpret_cast<const char*>(u8"黑铁头盔(妖师)")},
+ {99980513,1,3,2,4,reinterpret_cast<const char*>(u8"战神盔甲")},
+ {99990513,1,3,2,4,reinterpret_cast<const char*>(u8"战神盔甲6")},
+ {99980523,1,3,2,4,reinterpret_cast<const char*>(u8"恶魔长袍")},
+ {99990523,1,3,2,4,reinterpret_cast<const char*>(u8"恶魔长袍6")},
+ {99980533,1,3,2,4,reinterpret_cast<const char*>(u8"幽灵战衣")},
+ {99990533,1,3,2,4,reinterpret_cast<const char*>(u8"幽灵战衣6")},
+ {99980543,1,3,2,4,reinterpret_cast<const char*>(u8"风侠短袍")},
+ {99990543,1,3,2,4,reinterpret_cast<const char*>(u8"风侠短袍6")},
+ {99980553,1,3,2,4,reinterpret_cast<const char*>(u8"兽骨猎袍")},
+ {99990553,1,3,2,4,reinterpret_cast<const char*>(u8"兽骨猎袍6")},
+ {99980563,1,3,2,4,reinterpret_cast<const char*>(u8"陷阵之甲")},
+ {99990563,1,3,2,4,reinterpret_cast<const char*>(u8"陷阵之甲6")},
+ {99980573,1,3,2,4,reinterpret_cast<const char*>(u8"迷宫风衣")},
+ {99990573,1,3,2,4,reinterpret_cast<const char*>(u8"迷宫风衣6")},
+ {99990611,13,19,16,24,reinterpret_cast<const char*>(u8"圣战头盔")},
+ {99990621,13,19,16,24,reinterpret_cast<const char*>(u8"法神头盔")},
+ {99990631,13,19,16,24,reinterpret_cast<const char*>(u8"天尊头盔")},
+ {99990641,13,19,16,24,reinterpret_cast<const char*>(u8"风暴头盔")},
+ {99990651,13,19,16,24,reinterpret_cast<const char*>(u8"箭灵头盔")},
+ {99990661,13,19,16,24,reinterpret_cast<const char*>(u8"龙枪头盔")},
+ {99990671,13,19,16,24,reinterpret_cast<const char*>(u8"妖灵头盔")},
+ {99980613,16,24,32,48,reinterpret_cast<const char*>(u8"天魔神甲")},
+ {99990613,16,24,32,48,reinterpret_cast<const char*>(u8"圣战宝甲")},
+ {99980623,16,24,32,48,reinterpret_cast<const char*>(u8"法神披风")},
+ {99990623,16,24,32,48,reinterpret_cast<const char*>(u8"霓裳羽衣")},
+ {99980633,16,24,32,48,reinterpret_cast<const char*>(u8"天尊道袍")},
+ {99990633,16,24,32,48,reinterpret_cast<const char*>(u8"天师长袍")},
+ {99980643,16,24,32,48,reinterpret_cast<const char*>(u8"耀阳赤衣")},
+ {99990643,16,24,32,48,reinterpret_cast<const char*>(u8"暗影赤衣")},
+ {99980653,16,24,32,48,reinterpret_cast<const char*>(u8"箭灵铠甲")},
+ {99990653,16,24,32,48,reinterpret_cast<const char*>(u8"羽灵护甲")},
+ {99980663,16,24,32,48,reinterpret_cast<const char*>(u8"龙枪神甲")},
+ {99990663,16,24,32,48,reinterpret_cast<const char*>(u8"龙枪宝甲")},
+ {99980673,16,24,32,48,reinterpret_cast<const char*>(u8"兽血蛮甲")},
+ {99990673,16,24,32,48,reinterpret_cast<const char*>(u8"兽血灵甲")},
+ {99980713,240,360,400,600,reinterpret_cast<const char*>(u8"雷霆战甲")},
+ {99990713,240,360,400,600,reinterpret_cast<const char*>(u8"雷霆战甲6")},
+ {99980723,240,360,400,600,reinterpret_cast<const char*>(u8"烈焰魔衣")},
+ {99990723,240,360,400,600,reinterpret_cast<const char*>(u8"烈焰魔衣6")},
+ {99980733,240,360,400,600,reinterpret_cast<const char*>(u8"光芒道袍")},
+ {99990733,240,360,400,600,reinterpret_cast<const char*>(u8"光芒道袍6")},
+ {99980743,240,360,400,600,reinterpret_cast<const char*>(u8"风行盾甲")},
+ {99990743,240,360,400,600,reinterpret_cast<const char*>(u8"风行盾甲6")},
+ {99980753,240,360,400,600,reinterpret_cast<const char*>(u8"玄冰战甲")},
+ {99990753,240,360,400,600,reinterpret_cast<const char*>(u8"玄冰战甲6")},
+ {99980763,240,360,400,600,reinterpret_cast<const char*>(u8"天诛魔甲")},
+ {99990763,240,360,400,600,reinterpret_cast<const char*>(u8"天诛魔甲6")},
+ {99980773,240,360,400,600,reinterpret_cast<const char*>(u8"妖鬼法袍")},
+ {99990773,240,360,400,600,reinterpret_cast<const char*>(u8"道帝护肩·绝品")},
+ {99920039,52,78,112,168,reinterpret_cast<const char*>(u8"战神项链")},
+ {99920040,52,78,112,168,reinterpret_cast<const char*>(u8"圣魔项链")},
+ {99920041,52,78,112,168,reinterpret_cast<const char*>(u8"真魂项链")},
+ {99920048,52,78,112,168,reinterpret_cast<const char*>(u8"冥王项链")},
+ {99920077,52,78,112,168,reinterpret_cast<const char*>(u8"晶爪项链")},
+ {99920087,52,78,112,168,reinterpret_cast<const char*>(u8"龙王项链")},
+ {99920207,52,78,112,168,reinterpret_cast<const char*>(u8"明尊项链")},
+ {99930042,52,78,112,168,reinterpret_cast<const char*>(u8"战神戒指")},
+ {99930043,52,78,112,168,reinterpret_cast<const char*>(u8"圣魔戒指")},
+ {99930044,52,78,112,168,reinterpret_cast<const char*>(u8"真魂戒指")},
+ {99930052,52,78,112,168,reinterpret_cast<const char*>(u8"冥王戒指")},
+ {99930078,52,78,112,168,reinterpret_cast<const char*>(u8"陨晶之戒")},
+ {99930088,52,78,112,168,reinterpret_cast<const char*>(u8"龙王之戒")},
+ {99930098,52,78,112,168,reinterpret_cast<const char*>(u8"明尊之戒")},
+ {99940033,52,78,112,168,reinterpret_cast<const char*>(u8"战神手镯")},
+ {99940034,52,78,112,168,reinterpret_cast<const char*>(u8"圣魔手镯")},
+ {99940035,52,78,112,168,reinterpret_cast<const char*>(u8"真魂手镯")},
+ {99940041,52,78,112,168,reinterpret_cast<const char*>(u8"冥王手镯")},
+ {99940076,52,78,112,168,reinterpret_cast<const char*>(u8"晶喙之镯")},
+ {99940086,52,78,112,168,reinterpret_cast<const char*>(u8"龙王之腕")},
+ {99940096,52,78,112,168,reinterpret_cast<const char*>(u8"明尊手镯")},
+ {99900037,400,600,640,960,reinterpret_cast<const char*>(u8"开天")},
+ {99900038,400,600,640,960,reinterpret_cast<const char*>(u8"玄天")},
+ {99900039,400,600,640,960,reinterpret_cast<const char*>(u8"镇天")},
+ {99900059,400,600,640,960,reinterpret_cast<const char*>(u8"破天")},
+ {99900081,400,600,640,960,reinterpret_cast<const char*>(u8"焚天")},
+ {99900110,400,600,640,960,reinterpret_cast<const char*>(u8"惊天")},
+ {99900210,400,600,640,960,reinterpret_cast<const char*>(u8"吞天")},
+ {99980803,336,504,480,720,reinterpret_cast<const char*>(u8"凤天魔甲(圣战)")},
+ {99990803,336,504,480,720,reinterpret_cast<const char*>(u8"凰天魔衣(圣战)")},
+ {99980813,336,504,480,720,reinterpret_cast<const char*>(u8"凤天魔甲")},
+ {99990813,336,504,480,720,reinterpret_cast<const char*>(u8"凰天魔衣")},
+ {99980823,336,504,480,720,reinterpret_cast<const char*>(u8"凤天魔甲(法神)")},
+ {99990823,336,504,480,720,reinterpret_cast<const char*>(u8"凰天魔衣(法神)")},
+ {99980833,336,504,480,720,reinterpret_cast<const char*>(u8"凤天魔甲(天尊)")},
+ {99990833,336,504,480,720,reinterpret_cast<const char*>(u8"凰天魔衣(天尊)")},
+ {99980843,336,504,480,720,reinterpret_cast<const char*>(u8"凤天魔甲(影刺)")},
+ {99990843,336,504,480,720,reinterpret_cast<const char*>(u8"凰天魔衣(影刺)")},
+ {99980853,336,504,480,720,reinterpret_cast<const char*>(u8"凤天魔甲(箭灵)")},
+ {99990853,336,504,480,720,reinterpret_cast<const char*>(u8"凰天魔衣(箭灵)")},
+ {99980863,336,504,480,720,reinterpret_cast<const char*>(u8"凤天魔甲(龙枪)")},
+ {99990863,336,504,480,720,reinterpret_cast<const char*>(u8"凰天魔衣(龙枪)")},
+ {99980873,336,504,480,720,reinterpret_cast<const char*>(u8"凤天魔甲(妖师)")},
+ {99990873,336,504,480,720,reinterpret_cast<const char*>(u8"凰天魔衣(妖师)")},
+};
+struct Quote{WsExcellentRefine::Preview preview; int code;};
+static std::map<unsigned,Quote> quotes;
+static int serial=875000;
+const Rule* Find(Item* p){
+    if(!p||p->m_pTemplate->m_byType!=ITEMTYPE_EQUIP||p->m_iteminfo.m_byIdentified!=IDENTIFY_TYPE_YES)return nullptr;
+    bool excellent=false;for(int i=0;i<5;i++)if(p->m_iteminfo.GetRandomAttribute(i))excellent=true;
+    if(excellent)for(auto& rule:rules)if(rule.id==p->m_iteminfo.m_nTemplateID)return &rule;
+    return nullptr;
+}
+bool Select(CRole* r,int op){
+    if(op<874000||op>=890000)return false;
+    auto& handler=CCliMessageHandler::GetInstance();
+    auto* npc=CGameWorld::GetInstance().FindNpc(r->GetInteractNpc());
+    if(!npc||!npc->GetNpcData()||(npc->GetNpcData()->nTemplateID!=6600&&npc->GetNpcData()->nTemplateID!=6476)||r->CanInteract(npc)!=errSuccess||r->IsDead()||
+       r->GetMoveState()==CMS_STALL||r->GetTrade()->IsTrading())return true;
+    auto text=[](auto p){return reinterpret_cast<const char*>(p);};
+    auto reply=[&](std::string s){handler.DoOpenDialog(r,npc->GetObjID(),(std::string("<#Dft>")+s).c_str());};
+    auto* bag=r->GetItemBag();UINT8 sizes[CONSLOT_COUNT]{};bag->GetContainerSizes(sizes);
+    int size=sizes[CONSLOT_DEFAULT];auto now=CGameWorld::GetInstance().GetGameTime();
+    if(op<875000){
+        quotes.erase(r->GetObjID());
+        if(op<874256){
+            std::string menu=text(u8"选择背包中已鉴定且含极品属性的装备。确认提炼后原装备将消失。<br>");
+            int shown=0;
+            for(int i=op-874000;i<size;i++)if(auto* rule=Find(bag->GetItem(CONSLOT_DEFAULT,i))){
+                if(shown++==6){menu+="<#SO:"+std::to_string(874000+i)+text(u8">下一页<#SO/>");break;}
+                menu+="<#SO:"+std::to_string(874300+i)+">"+std::to_string(i+1)+" "+rule->name+"<#SO/>";
+            }
+            if(!shown)menu+=text(u8"没有符合条件的装备。");
+            if(op!=874000)menu+=text(u8"<#SO:874000>首页<#SO/>");
+            reply(menu);return true;
+        }
+        int slot=op-874300;if(slot<0||slot>=size)return true;
+        auto* item=bag->GetItem(CONSLOT_DEFAULT,slot);auto* rule=Find(item);if(!rule)return true;
+        auto& q=quotes[r->GetObjID()];auto& p=q.preview;p.before=item->m_iteminfo;
+        p.owner=r;p.session=r->GetSessionID();p.scene=r->GetScene();p.until=now+30;p.slot=slot;
+        q.code=serial++;if(serial>=890000)serial=875000;
+        reply(std::string(text(u8"将永久消耗第"))+std::to_string(slot+1)+text(u8"格的")+rule->name+
+              text(u8"，获得绑定臻淬精华 ")+std::to_string(rule->lo)+"~"+std::to_string(rule->hi)+
+              text(u8" 和特级装备碎片 ")+std::to_string(rule->low)+"~"+std::to_string(rule->high)+
+              text(u8"。<br><#SO:")+std::to_string(q.code)+text(u8">确认提炼<#SO/><#SO:874000>取消<#SO/>"));
+        return true;
+    }
+    auto it=quotes.find(r->GetObjID());if(it==quotes.end()||op!=it->second.code)return true;
+    auto p=it->second.preview;quotes.erase(it);
+    auto* item=bag->GetItem(CONSLOT_DEFAULT,p.slot);auto* rule=Find(item);
+    if(!rule||p.owner!=r||p.session!=r->GetSessionID()||p.scene!=r->GetScene()||p.until<=now||!WsExcellentRefine::Same(p.before,item->m_iteminfo)){
+        reply(text(u8"装备或会话已变化，请重新选择。"));return true;
+    }
+    int slots[2]{},free=0;
+    for(int i=0;i<size&&free<2;i++)if(!bag->GetItem(CONSLOT_DEFAULT,i))slots[free++]=i;
+    if(free<2){reply(text(u8"请先留出两个背包空格。"));return true;}
+    int amounts[]={rule->lo+g_Random(rule->hi-rule->lo+1),rule->low+g_Random(rule->high-rule->low+1)};
+    int added=0;
+    for(;added<2;added++){
+        auto* v=CItemMgr::GetInstance().GenerateItem(added?110011:111140,amounts[added]);if(!v)break;
+        v->m_iteminfo.m_byBindType=BINDTYPE_BINDED;
+        if(bag->AddItemToDefaultCon(v,CONSLOT_DEFAULT,slots[added],ITEMLOG_DECOMPOSE)!=errSuccess){
+            CItemMgr::GetInstance().DestroyItem(v);break;
+        }
+    }
+    if(added<2||bag->DeleteItemPos(CONSLOT_DEFAULT,p.slot,1,ITEMLOG_DECOMPOSE,0)!=errSuccess){
+        for(int i=0;i<added;i++)bag->DeleteItemPos(CONSLOT_DEFAULT,slots[i],amounts[i],ITEMLOG_DECOMPOSE,0);
+        reply(text(u8"提炼失败，请检查背包。"));return true;
+    }
+    handler.DoSaveRole(r,FALSE);
+    reply(std::string(text(u8"提炼成功，获得臻淬精华 "))+std::to_string(amounts[0])+text(u8"、特级装备碎片 ")+std::to_string(amounts[1])+text(u8"。<#SO:874000>继续提炼<#SO/>"));
+    return true;
+}
+}
+
+
+#include "ws_wushuang_spend.inc"
+#include "ws_wushuang_stone.inc"
+
+#include "ws_youshu.inc"
+#include "ws_peng.inc"

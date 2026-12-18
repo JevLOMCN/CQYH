@@ -1,0 +1,164 @@
+{
+  "success": true,
+  "owned_roles_only": true,
+  "gui_verified": false,
+  "gm_direct_pet_stats": false,
+  "owner": 1356,
+  "skeleton_book": {
+    "book": 33003,
+    "skill": 3003,
+    "before": 1,
+    "after": 0,
+    "acknowledged_level": 0
+  },
+  "baseline": {
+    "x": 32592,
+    "y": 3568,
+    "hp_percent": 100,
+    "queried": true,
+    "template": 9290,
+    "host": 1356,
+    "max_hp": 60,
+    "pet_level": 0
+  },
+  "domain_book": {
+    "book": 33016,
+    "skill": 3022,
+    "before": 1,
+    "after": 0,
+    "acknowledged_level": 0
+  },
+  "after_learning": {
+    "book": {
+      "rune": 0,
+      "level": 0
+    },
+    "metadata": {
+      "x": 32592,
+      "y": 3568,
+      "hp_percent": 100,
+      "queried": true,
+      "template": 9290,
+      "host": 1356,
+      "max_hp": 160,
+      "pet_level": 0
+    },
+    "states": [
+      {
+        "aura": 30236,
+        "instance": 1,
+        "caster": 1356,
+        "duration": 604800000
+      }
+    ]
+  },
+  "third_same_rejected": {
+    "skill": 3003,
+    "errors": [
+      "Game returned error 1294"
+    ],
+    "before": [
+      1003,
+      598
+    ],
+    "after": [
+      1003,
+      598
+    ]
+  },
+  "beast_book": {
+    "book": 33008,
+    "skill": 3008,
+    "before": 1,
+    "after": 0,
+    "acknowledged_level": 0
+  },
+  "domain_after_additional_summon": {
+    "rune": 0,
+    "level": 1
+  },
+  "three_core": {
+    "268511171": {
+      "x": 32592,
+      "y": 3568,
+      "hp_percent": 100,
+      "queried": true,
+      "template": 9290,
+      "host": 1356,
+      "max_hp": 260,
+      "pet_level": 0
+    },
+    "268511172": {
+      "x": 32592,
+      "y": 3632,
+      "hp_percent": 100,
+      "queried": true,
+      "template": 9290,
+      "host": 1356,
+      "max_hp": 364,
+      "pet_level": 1
+    },
+    "268511173": {
+      "x": 32528,
+      "y": 3568,
+      "hp_percent": 100,
+      "queried": true,
+      "template": 9291,
+      "host": 1356,
+      "max_hp": 300,
+      "pet_level": 0
+    }
+  },
+  "fourth_core_rejected": {
+    "skill": 3008,
+    "errors": [
+      "Game returned error 1294"
+    ],
+    "before": [
+      1003,
+      593
+    ],
+    "after": [
+      1003,
+      593
+    ]
+  },
+  "moon_book": {
+    "book": 33017,
+    "skill": 3024,
+    "before": 1,
+    "after": 0,
+    "acknowledged_level": 0
+  },
+  "map_change": {
+    "scene": 147,
+    "before": [
+      268511171,
+      268511172,
+      268511173,
+      268511174
+    ],
+    "after": [
+      268511171,
+      268511172,
+      268511173,
+      268511174
+    ]
+  },
+  "domain_after_relog": {
+    "rune": 0,
+    "level": 3
+  },
+  "new_pet_after_relog": {
+    "x": 29904,
+    "y": 16688,
+    "hp_percent": 100,
+    "queried": true,
+    "template": 9290,
+    "host": 1356,
+    "max_hp": 1568,
+    "pet_level": 3
+  },
+  "final_errors": [],
+  "limitations": "Exact attack bonus and natural skill-progress amount not quantitatively measured. No Rune1 poison/area or Rune2 owner extra damage claim."
+}

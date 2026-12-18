@@ -1,0 +1,123 @@
+﻿{
+    "date":  "2026-12-01",
+    "branch":  "codex/ws-sync-105",
+    "helper_components":  "existing certserver/Guard; not rebuilt as Release",
+    "version":  "ws-release-20261201-v2",
+    "installer_included":  false,
+    "release_directory":  "D:\\1.05\\releases\\ws-release-20261201-v2",
+    "configuration":  "Release",
+    "live_runtime":  "D:/1.05/server-runtime-ws",
+    "mdf":  {
+                "sha256":  "1d28b05f480260859fbe3169e1bc1e5b35a6805c666a285dfff4b72c570048a6",
+                "nodes":  "4"
+            },
+    "account_self_test":  true,
+    "binaries":  {
+                     "gameserver":  {
+                                        "file":  "runtime/bin/gameserver/gameserver64.exe",
+                                        "sha256":  "de58fc8a1bbbac1bf25f4e7ba3d12396246747568b5dd1c1202bbb12ad1e35d0",
+                                        "bytes":  24541184
+                                    },
+                     "gateserver":  {
+                                        "file":  "runtime/bin/gateserver/gateserver64.exe",
+                                        "sha256":  "c47a0d7c9fa9b113fc3e9304680a05093b4ac7a6d190cab6b8744289b02f6eee",
+                                        "bytes":  9936896
+                                    },
+                     "manageserver":  {
+                                          "file":  "runtime/bin/manageserver/manageserver64.exe",
+                                          "sha256":  "886fe55be4f30ed150f0b7db2ab6e545cf1faac53666c9b79c90d2036e033976",
+                                          "bytes":  14375936
+                                      },
+                     "dbserver":  {
+                                      "file":  "runtime/bin/dbserver/dbserver64.exe",
+                                      "sha256":  "3b5789c31bbb6d1513e25adf9ac5530f8023224c82c6e8909971a53595ef222c",
+                                      "bytes":  9718272
+                                  },
+                     "balanceserver":  {
+                                           "file":  "runtime/bin/balanceserver/balanceserver64.exe",
+                                           "sha256":  "79d129e37c01fe70f7c5e0286dd81126c00bc3af351281b006f71c9538dd0909",
+                                           "bytes":  9676288
+                                       },
+                     "loginserver":  {
+                                         "file":  "runtime/bin/loginserver/loginserver64.exe",
+                                         "sha256":  "7ca768b386a4191c50f50d8959d1b0177c33ffdc14019a93e72c1523be86e21f",
+                                         "bytes":  9652736
+                                     },
+                     "nameserver":  {
+                                        "file":  "runtime/bin/nameserver/nameserver64.exe",
+                                        "sha256":  "edf73034d367401c39e7e3a4fc6c94cb7389fb024c2e492021b7c5f16346a7a2",
+                                        "bytes":  1455104
+                                    }
+                 },
+    "source_baseline_head":  "714e6723da1172834ab8ceb2f29e8f25efc84418",
+    "protocol_tests":  {
+                           "names":  [
+                                         "ws_protocol",
+                                         "ws_ui_protocol",
+                                         "ws_inventory_protocol"
+                                     ],
+                           "failed":  0,
+                           "passed":  3
+                       },
+    "git_write_ops":  false,
+    "rollback":  {
+                     "candidate_stop":  "C:\\Users\\Administrator\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe \"D:\\1.05\\releases\\ws-release-20261201-v2/runtime/ws_runtime.py\" stop --runtime \"D:\\1.05\\releases\\ws-release-20261201-v2/runtime\"",
+                     "restore_live":  "C:\\Users\\Administrator\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe \"D:/1.05/server-runtime-ws/ws_runtime.py\" start --runtime \"D:/1.05/server-runtime-ws\"",
+                     "keep_current_live":  "D:/1.05/server-runtime-ws already restored READY with pre-release Debug binaries",
+                     "previous_release_package":  "D:/1.05/releases/ws-release-20261201",
+                     "caution":  "Do not blind-rollback EXE after new GMM/mail/talent/privilege persist if schema incompatible; use matching backup."
+                 },
+    "package_notes":  [
+                          "Built from HEAD 714e6723 plus dirty workspace (privilege/title/taoist/mount gift/etc).",
+                          "LanzouDownloader not included; server release doc does not cover client installer.",
+                          "Release EXEs are optimized /O2 (smaller than morning unoptimized Release package).",
+                          "Quest teleport metadata regenerated against current live server quest.txt during restore."
+                      ],
+    "live_restored":  {
+                          "gateserver":  "C6C21C90732AB4FC6ACF1C51F52955C46C2918EE19B098ACF9C547C8FB9CE18E",
+                          "manageserver":  "DE44184FF1C562ECDE3875F2BA88F171A4A9299C3A7A2A8243F1C588AFBD157D",
+                          "gameserver":  "A7AFACE283387ADE767C0EBC6E24EA544074708AB622FF735A0BDEC9296259D6"
+                      },
+    "smoke":  {
+                  "success":  true,
+                  "gui_verified":  false,
+                  "owned_disposable_role_only":  true,
+                  "runtime":  "D:\\1.05\\releases\\ws-release-20261201-v2\\runtime",
+                  "class_id":  0,
+                  "database_copy":  true,
+                  "port_owners":  {
+                                      "33360":  {
+                                                    "listener_pid":  17360,
+                                                    "launcher_pid":  5784
+                                                },
+                                      "18701":  {
+                                                    "listener_pid":  21276,
+                                                    "launcher_pid":  21276
+                                                }
+                                  },
+                  "role":  1681,
+                  "scene":  142,
+                  "initial_position":  [
+                                           27312,
+                                           14640
+                                       ],
+                  "manage_route_reply":  true,
+                  "normal_save_reentry":  true,
+                  "normal_cleanup":  true
+              },
+    "boundaries":  [
+                       "GUI not tested",
+                       "local host acceptance, not clean Windows Server/NAT acceptance",
+                       "Taoist/privilege/mount gift feature coverage relies on prior Debug WS evidence plus this Release smoke login/save",
+                       "runtime package contains private configuration; database under data/mysql is acceptance copy only"
+                   ],
+    "lifecycle":  {
+                      "smoke_passed":  true,
+                      "gui_verified":  false,
+                      "restore_note":  "First restore failed on stale quest teleport metadata; rebuilt metadata then original READY restored.",
+                      "database_copy":  true,
+                      "original_restored":  true,
+                      "release_ready":  true
+                  },
+    "live_ready":  true
+}

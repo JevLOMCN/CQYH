@@ -1,0 +1,122 @@
+{
+  "success": true,
+  "ally_mode": false,
+  "owned_roles_only": true,
+  "gui_verified": false,
+  "hp_written_for_evidence": false,
+  "caster": 1287,
+  "target": 1287,
+  "normal_book_learning": {
+    "book": 33002,
+    "skill": 3002,
+    "before": 1,
+    "after": 0,
+    "acknowledged_level": 0
+  },
+  "injury_hits": [
+    {
+      "caster": 268511164,
+      "spell": 3664,
+      "target": 1287,
+      "delta": -6
+    },
+    {
+      "caster": 268511165,
+      "spell": 3664,
+      "target": 1287,
+      "delta": -12
+    },
+    {
+      "caster": 268511166,
+      "spell": 3664,
+      "target": 1287,
+      "delta": -18
+    },
+    {
+      "caster": 268511164,
+      "spell": 3664,
+      "target": 1287,
+      "delta": -16
+    },
+    {
+      "caster": 268511165,
+      "spell": 3664,
+      "target": 1287,
+      "delta": -16
+    },
+    {
+      "caster": 268511166,
+      "spell": 3664,
+      "target": 1287,
+      "delta": -16
+    },
+    {
+      "caster": 268511164,
+      "spell": 3664,
+      "target": 1287,
+      "delta": -2
+    },
+    {
+      "caster": 268511165,
+      "spell": 3664,
+      "target": 1287,
+      "delta": -7
+    },
+    {
+      "caster": 268511166,
+      "spell": 3695,
+      "target": 1287,
+      "delta": -10
+    },
+    {
+      "caster": 268511165,
+      "spell": 3664,
+      "target": 1287,
+      "delta": -13
+    },
+    {
+      "caster": 268511164,
+      "spell": 3695,
+      "target": 1287,
+      "delta": -15
+    }
+  ],
+  "passive_control": {
+    "before": [
+      633,
+      764
+    ],
+    "after": [
+      633,
+      764
+    ],
+    "seconds": 3,
+    "gain": 0
+  },
+  "actual_heals": [
+    {
+      "caster": 1287,
+      "spell": 30022,
+      "target": 1287,
+      "delta": 0
+    }
+  ],
+  "hp_before": [
+    633,
+    764
+  ],
+  "hp_after": [
+    684,
+    764
+  ],
+  "states": [],
+  "mp": {
+    "before": 1003,
+    "updates": [
+      1001
+    ]
+  },
+  "heal_window_gain": 51,
+  "passive_one_tick_bound": 11,
+  "errors": []
+}

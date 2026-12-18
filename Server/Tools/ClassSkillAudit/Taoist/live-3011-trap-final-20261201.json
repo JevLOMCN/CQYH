@@ -1,0 +1,53 @@
+{
+  "success": true,
+  "skill": 3011,
+  "owned_roles_only": true,
+  "gui_verified": false,
+  "god_for_outgoing_only": true,
+  "caster": 1588,
+  "other_player": 1589,
+  "normal_book_learning": {
+    "book": 33011,
+    "skill": 3011,
+    "before": 1,
+    "after": 0,
+    "acknowledged_level": 0
+  },
+  "monster_states": [
+    {
+      "aura": 30110,
+      "instance": 50331648,
+      "caster": 1588,
+      "duration": 65000
+    }
+  ],
+  "cast_errors": [],
+  "payment": {
+    "mp_before": 1003,
+    "mp_after": 996,
+    "runes_before": 600,
+    "runes_after": 599
+  },
+  "primary_trap": {
+    "aura": 30110,
+    "instance": 50331648,
+    "caster": 1588,
+    "duration": 65000
+  },
+  "natural_expiry": {
+    "removed": true,
+    "elapsed_s": 62.17200000000048,
+    "duration_ms": 65000,
+    "waited_budget_s": 75.0
+  },
+  "player_exclusion": {
+    "caster_view": [],
+    "target_view": [],
+    "errors": [],
+    "mp_before": 1003,
+    "mp_after": 993,
+    "runes_before": 599,
+    "runes_after": 598
+  },
+  "errors": []
+}

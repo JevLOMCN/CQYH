@@ -1,0 +1,24 @@
+{
+  "input_sha256": {
+    "spell.txt": "1fe91adc80a24b82b174bf2fad1439d99c359acf323013beb55a04ce063d9701",
+    "modifier_tree.mdf": "1d28b05f480260859fbe3169e1bc1e5b35a6805c666a285dfff4b72c570048a6"
+  },
+  "mdf_before": 18684,
+  "mdf_after": 18684,
+  "nodes": [],
+  "changes": [
+    {
+      "id": 30083,
+      "rune": 0,
+      "fields": {
+        "OnCast": 103
+      }
+    }
+  ],
+  "native_summon_no_branch": 1614,
+  "holy_check_node": 18681,
+  "basis": "3008r1 OnExCast1 Char268 phase3 yes/no → detonate or native 1614. 30083 OnCast=103 AoE scan + Bullet1 X4 rate. Sacrifice attack-buff / consecutive player reduction still pending.",
+  "gui_verified": false,
+  "ws_verified": false,
+  "deployment_ready": false
+}

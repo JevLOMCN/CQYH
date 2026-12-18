@@ -1,5 +1,11 @@
+﻿#include "exchange/ws_exchange_local.h"
 #include "stdafx.h"
 #include "message_handler.h"
+#include "ws_rank_policy.h"
+#include <algorithm>
+#include <vector>
+#include "commerce/ws_gmm.h"
+#include "ws_commerce_message.h"
 
 #include "time_ex.h"
 #include "dump.h"
@@ -11,6 +17,7 @@
 #include "c2m_message.h"
 
 #include "chat_def.h"
+#include "ws_chat_metadata.h"
 
 #include "ms_session_mgr.h"
 #include "team/team.h"
@@ -552,9 +559,22 @@ void CMessageHandler::OnClientTeamChangeInfo(PACKET_BUFFER* pPacketBuffer, UINT3
     PROCESS_ERROR_RET_CODE(pstOnlineRole->stBattleQueue.byQueue == qsNotInQueue, errTeamInBattleQueue);
 
     poTeam = CTeamMgr::GetInstance().Find(pstOnlineRole->pRoleData->dwTeamID);
-    LOG_PROCESS_ERROR(poTeam);
+    PROCESS_ERROR_RET_CODE(poTeam, errTeamNotInTeam);
     LOG_PROCESS_ERROR(poTeam->GetTeamID() == pstOnlineRole->pRoleData->dwTeamID);
-    LOG_PROCESS_ERROR(pstOnlineRole->pRoleData->dwRoleID == poTeam->GetLeader());
+    PROCESS_ERROR_RET_CODE(pstOnlineRole->pRoleData->dwRoleID == poTeam->GetLeader(), errTeamNotPermit);
+
+    // WS519 carries a leader ID; other bytes are reserved, not settings.
+    // The Gate uses -1 to request this narrow operation without changing ABI.
+    if (pMsg->nTeamMemberLimit == -1)
+    {
+        PROCESS_ERROR_RET_CODE(poTeam->FindMember(pMsg->dwLeadID), errTeamNotInTeam);
+        poTeam->SetLeader(pMsg->dwLeadID);
+        nRetCode = DoClientTeamChangeInfo(poTeam);
+        LOG_CHECK_ERROR(nRetCode);
+        nRetCode = DoGSTeamChangeInfo(poTeam);
+        LOG_CHECK_ERROR(nRetCode);
+        return;
+    }
 
     PROCESS_ERROR_RET_CODE(poTeam->GetMemberCount() <= pMsg->nTeamMemberLimit, errTeamNotPermit);
     PROCESS_ERROR_RET_CODE(poTeam->FindMember(pMsg->dwLeadID), errTeamNotInTeam);
@@ -1066,12 +1086,14 @@ void CMessageHandler::OnClientFriendChat(PACKET_BUFFER* pPacketBuffer, UINT32 dw
         return;
     }
 
-    pReplyMsg = (M2C_FRIEND_CHAT*)m_pPacketAllocator->Alloc(sizeof(M2C_FRIEND_CHAT) + message_len);
+    pReplyMsg = (M2C_FRIEND_CHAT*)m_pPacketAllocator->Alloc(sizeof(M2C_FRIEND_CHAT) + message_len + cqyh::ws_chat::FriendTagSize);
+    LOG_PROCESS_ERROR(pReplyMsg);
     pReplyMsg->wMsg = m2c_friend_chat;
-    pReplyMsg->wSize = (UINT16)sizeof(M2C_FRIEND_CHAT) + message_len;
+    pReplyMsg->wSize = (UINT16)(sizeof(M2C_FRIEND_CHAT) + message_len + cqyh::ws_chat::FriendTagSize);
     pReplyMsg->dwFrom = pstOnlineRole->pRoleData->dwRoleID;
     pReplyMsg->byColor = pMsg->byColor;
     strxcpy(pReplyMsg->szMessage, pMsg->szMessage, message_len);
+    LOG_PROCESS_ERROR(cqyh::ws_chat::SetFriendLevel(reinterpret_cast<unsigned char*>(pReplyMsg), pReplyMsg->wSize, pstOnlineRole->pRoleData->byLevel));
 
     if (g_GWConfig.bFilterCensoredWord)
     {
@@ -1233,6 +1255,19 @@ void CMessageHandler::OnClientChatMessage(PACKET_BUFFER* pPacketBuffer, UINT32 d
     LOG_PROCESS_ERROR((nMessageSize > 0) && (nMessageSize <= MAX_CHAT_MESSAGE_LEN));
     LOG_PROCESS_ERROR(pMsg->szMessage[nMessageSize - 1] == '\0');
 
+    // This WS client sends typed dot commands through ordinary chat.
+    // Keep their existing GM permission and command-table checks in one path.
+    if (pMsg->szMessage[0] == '.' && pMsg->szMessage[1] != '\0')
+    {
+#ifdef _FINAL
+        nRetCode = _CallFinalGMCommand(pstOnlineRole, pMsg->szMessage + 1, stClient);
+#else
+        nRetCode = _CallDebugGMCommand(pstOnlineRole, pMsg->szMessage + 1);
+#endif
+        LOG_CHECK_ERROR(nRetCode);
+        return;
+    }
+
     dwCurrentTime = CManageServer::GetInstance().GetGameTime();
 
     LOG_PROCESS_ERROR_RET_CODE(
@@ -1296,7 +1331,8 @@ void CMessageHandler::OnClientChatMessage(PACKET_BUFFER* pPacketBuffer, UINT32 d
         case otTeam:
         {
             PROCESS_ERROR_RET_CODE(!pcSceneData->bCannotTeamChat, errChatSceneForbidden);
-            PROCESS_ERROR(pMsg->dwTargetID == pstOnlineRole->pRoleData->dwTeamID);
+            if(pMsg->dwTargetID==(UINT32(otTeam)<<28))pMsg->dwTargetID=pstOnlineRole->pRoleData->dwTeamID;
+            PROCESS_ERROR_RET_CODE(pMsg->dwTargetID&&pMsg->dwTargetID==pstOnlineRole->pRoleData->dwTeamID,errTeamNotInTeam);
             if (pstOnlineRole->pRoleData->dwForbidChatTime >= dwCurrentTime)
             {
                 nRetCode = DoClientChatMessageToTarget(pstOnlineRole->dwCliSessionID, pstOnlineRole->pRoleData->szRoleName,
@@ -1319,7 +1355,8 @@ void CMessageHandler::OnClientChatMessage(PACKET_BUFFER* pPacketBuffer, UINT32 d
         case otGuild:
         {
             PROCESS_ERROR_RET_CODE(!pcSceneData->bCannotGuildChat, errChatSceneForbidden);
-            PROCESS_ERROR(pMsg->dwTargetID == pstOnlineRole->pRoleData->dwGuildID);
+            if(pMsg->dwTargetID==(UINT32(otGuild)<<28))pMsg->dwTargetID=pstOnlineRole->pRoleData->dwGuildID;
+            PROCESS_ERROR_RET_CODE(pMsg->dwTargetID&&pMsg->dwTargetID==pstOnlineRole->pRoleData->dwGuildID,errChatTargetNotFound);
             if (pstOnlineRole->pRoleData->dwForbidChatTime >= dwCurrentTime)
             {
                 nRetCode = DoClientChatMessageToTarget(pstOnlineRole->dwCliSessionID, pstOnlineRole->pRoleData->szRoleName,
@@ -2146,6 +2183,15 @@ Exit0:
     return FALSE;
 }
 
+// Supply the actual source level even when recipients use another Gate.
+static void StampWsChatLevel(ExternalMessage::M2C_CHAT_MESSAGE* message,UINT32 source)
+{
+    static_assert(sizeof(ExternalMessage::M2C_CHAT_MESSAGE)==16);
+    auto* bytes=reinterpret_cast<unsigned char*>(message);bytes[13]=bytes[14]=bytes[15]=0;
+    if(auto* data=CRoleDataMgr::GetInstance().FindRole(source))
+        cqyh::ws_chat::SetLevel(bytes,sizeof(*message),data->byLevel);
+}
+
 BOOL CMessageHandler::DoClientChatMessage(const char* pSrcName, UINT32 dwSrcID, UINT32 dwTargetID,
     UINT32 dwLocation, const char* pcszMessage, INT32 nServerGroupID, BOOL bGM)
 {
@@ -2176,6 +2222,7 @@ BOOL CMessageHandler::DoClientChatMessage(const char* pSrcName, UINT32 dwSrcID, 
     pMsg->uLocation = dwLocation;
     pMsg->bGM = bGM;
     pMsg->uReserved = 0;
+    StampWsChatLevel(pMsg,dwSrcID);
     strxcpy(pMsg->szMessage, pcszMessage, nMessageSize);
     strxcpy(pMsg->szMessage + nMessageSize, pSrcName, nNameSize);
 
@@ -2287,6 +2334,7 @@ BOOL CMessageHandler::DoClientChatMessageToTarget(UINT32 dwTargetSessionID, cons
     pMsg->uLocation = dwLocation;
     pMsg->bGM = 0;
     pMsg->uReserved = 0;
+    StampWsChatLevel(pMsg,dwSrcID);
     strxcpy(pMsg->szMessage, pcszMessage, nMessageSize);
     strxcpy(pMsg->szMessage + nMessageSize, pSrcName, nNameSize);
 
@@ -2810,6 +2858,7 @@ Exit0:
 
 BOOL CMessageHandler::DoClientAuctionSell(UINT32 dwClientSessionID, Auction* pAuction)
 {
+    if (WsGmm::Is(pAuction)) { WsGmm::NotifyOrder(dwClientSessionID,pAuction,1); return TRUE; }
     INT32 nRetCode = 0;
     M2C_AUCTION_SELL* pMsg = (M2C_AUCTION_SELL*)m_pPacketAllocator->Alloc(MAX_MESSAGE_SIZE);
     LOG_PROCESS_ERROR(pMsg);
@@ -2841,6 +2890,7 @@ Exit0:
 
 BOOL CMessageHandler::DoClientAuctionCancelSell(UINT32 dwClientSessionID, UINT32 dwAuctionID)
 {
+    if (WsGmm::Is(CAuctionMgr::GetInstance().GetAuction(dwAuctionID))) return TRUE;
     INT32 nRetCode = 0;
     M2C_AUCTION_CANCEL_SELL* pMsg = (M2C_AUCTION_CANCEL_SELL*)m_pPacketAllocator->Alloc(sizeof(M2C_AUCTION_CANCEL_SELL));
     LOG_PROCESS_ERROR(pMsg);
@@ -2861,6 +2911,7 @@ Exit0:
 
 BOOL CMessageHandler::DoClientAuctionBuy(UINT32 dwClientSessionID, Auction* pAuction)
 {
+    if (WsGmm::Is(pAuction)) return TRUE;
     INT32 nRetCode = 0;
     M2C_AUCTION_BUY* pMsg = (M2C_AUCTION_BUY*)m_pPacketAllocator->Alloc(MAX_MESSAGE_SIZE);
     LOG_PROCESS_ERROR(pMsg);
@@ -2892,6 +2943,7 @@ Exit0:
 
 BOOL CMessageHandler::DoClientAuctionFinished(UINT32 dwClientSessionID, UINT32 dwAuctionID, UINT8 bySuccess)
 {
+    if (WsGmm::Is(CAuctionMgr::GetInstance().GetAuction(dwAuctionID))) return TRUE;
     INT32 nRetCode = 0;
     M2C_AUCTION_FINISHED* pMsg = (M2C_AUCTION_FINISHED*)m_pPacketAllocator->Alloc(sizeof(M2C_AUCTION_FINISHED));
     LOG_PROCESS_ERROR(pMsg);
@@ -2926,6 +2978,7 @@ BOOL CMessageHandler::DoClientAuctionListMySelling(UINT32 dwClientSessionID, UIN
     for (CAuctionMgr::AUCTION_LIST::const_iterator it = auction_list.begin(); it != auction_list.end(); ++it)
     {
         const Auction* auction = *it;
+        if (WsGmm::Is(auction)) continue;
         AUCTION_ITEM_INFO* aii = (AUCTION_ITEM_INFO*)(pMsg->acAuctionItems + cur_data_len);
         UINT32 iteminfo_len = 0;
 
@@ -2972,6 +3025,7 @@ BOOL CMessageHandler::DoClientAuctionListMyBuying(UINT32 dwClientSessionID, UINT
     for (CAuctionMgr::AUCTION_LIST::const_iterator it = auction_list.begin(); it != auction_list.end(); ++it)
     {
         const Auction* auction = *it;
+        if (WsGmm::Is(auction)) continue;
         AUCTION_ITEM_INFO* aii = (AUCTION_ITEM_INFO*)(pMsg->acAuctionItems + cur_data_len);
         UINT32 iteminfo_len = 0;
 
@@ -3005,6 +3059,7 @@ Exit0:
 
 BOOL CMessageHandler::DoClientAuctionPayLeftMoney(UINT32 dwClientSessionID, UINT32 dwAuctionID)
 {
+    if (WsGmm::Is(CAuctionMgr::GetInstance().GetAuction(dwAuctionID))) return TRUE;
     INT32 nRetCode = 0;
     M2C_AUCTION_PAY_LEFT_MONEY* pMsg = (M2C_AUCTION_PAY_LEFT_MONEY*)m_pPacketAllocator->Alloc(sizeof(M2C_AUCTION_PAY_LEFT_MONEY));
     LOG_PROCESS_ERROR(pMsg);
@@ -3136,6 +3191,8 @@ BOOL CMessageHandler::DoClientExchangeListMyOrders(UINT32 dwClientSessionID, UIN
 
     pMsg->wMsg = m2c_exchange_list_my_orders;
     pMsg->wSize = size;
+    pMsg->byOrderType = 0;
+    pMsg->byMoneyOrder = 0;
     pMsg->byCount = 0;
     for (CExchangeMgr::ORDER_LIST::const_iterator it = sell_order_list.begin(); it != sell_order_list.end(); ++it)
     {
@@ -3281,7 +3338,7 @@ BOOL CMessageHandler::DoClientRealMoneyShopLog(MS_ONLINE_ROLE_DATA* pstOnlineRol
         pMsg->stShopLog[pMsg->nShopLogCount].nCost = shoplog.nCost;
         pMsg->stShopLog[pMsg->nShopLogCount].dwShopTime = shoplog.dwShopTime;
 
-        pMsg->nShopLogCount;
+        ++pMsg->nShopLogCount;
     }
 
     nRetCode = _SendClient(pstOnlineRole->dwCliSessionID, (PACKET_BUFFER*)pMsg, wSize);
@@ -3337,8 +3394,14 @@ BOOL CMessageHandler::DoQueryRanklist(MS_ONLINE_ROLE_DATA* pOnlineRole, INT32 nR
     CBaseList* pRankList = NULL;
     RANK_NODE* pRankNode = NULL;
     INT32 nIndex = 0;
+    INT32 wsType = -1;
+    INT32 nativeType = -1;
+
+#include "ranklist/ws_current_rank_query.inc"
 
     LOG_PROCESS_ERROR(pOnlineRole && pOnlineRole->pRoleData);
+    LOG_PROCESS_ERROR(cqyh::ranking::Decode(nRankListType,nativeType,wsType));
+    nRankListType=nativeType;
     LOG_PROCESS_ERROR((nRankListType > rlInvalid) && (nRankListType < rlTotal));
     LOG_PROCESS_ERROR((nPageNum >= 0) && (nPageNum < MAX_RANK_LIST_NODE_COUNT / MAX_RANK_NODE_NUM_PER_PAGE));
 
@@ -3379,6 +3442,54 @@ BOOL CMessageHandler::DoQueryRanklist(MS_ONLINE_ROLE_DATA* pOnlineRole, INT32 nR
     pRankList = CRankListMgr::GetInstance().GetRankList(pOnlineRole->pRoleData->byGroup, pMsg->byRankListType);
     LOG_PROCESS_ERROR(pRankList);
 
+    if (wsType >= 0 && nRankListType < rlRoleEnd)
+    {
+        // Rank SQL can outlive a deleted character (including old test accounts).
+        // Filter BEFORE counting/paging: sending missing identities creates blank
+        // pages and moves real players to apparently arbitrary later pages.
+        std::vector<RANK_NODE*> visible;
+        for (RANK_NODE* node = (RANK_NODE*)pRankList->Head().pNext;
+             node != &pRankList->Rear(); node = (RANK_NODE*)node->pNext)
+        {
+            if (node->llKey <= 0 || static_cast<UINT64>(node->llKey) > 0xffffffffULL) continue;
+            MS_ROLE_DATA* entry = CRoleDataMgr::GetInstance().FindRole(static_cast<UINT32>(node->llKey));
+            if (!entry || entry->byGroup != pOnlineRole->pRoleData->byGroup) continue;
+            visible.push_back(node);
+        }
+        std::vector<RANK_NODE*> history;
+        for (auto node : visible) if (node->nLastRank > 0) history.push_back(node);
+        std::sort(history.begin(), history.end(), [](RANK_NODE* a, RANK_NODE* b) {
+            if (a->nLastRank != b->nLastRank) return a->nLastRank < b->nLastRank;
+            return a->llKey < b->llKey;
+        });
+        std::map<INT64, UINT16> lastRanks;
+        for (size_t i = 0; i < history.size(); ++i) lastRanks[history[i]->llKey] = static_cast<UINT16>(i + 1);
+        pMsg->wSelfRank = pMsg->wLastSelfRank = 0;
+        for (size_t i = 0; i < visible.size(); ++i)
+            if (visible[i]->llKey == llKey) {
+                pMsg->wSelfRank = static_cast<UINT16>(i + 1);
+                pMsg->wLastSelfRank = lastRanks[llKey];
+                break;
+            }
+        const size_t begin = static_cast<size_t>(nPageNum) * MAX_RANK_NODE_NUM_PER_PAGE;
+        for (size_t i = begin; i < visible.size() && i - begin < MAX_RANK_NODE_NUM_PER_PAGE; ++i)
+        {
+            const size_t slot = i - begin;
+            RANK_NODE* node = visible[i];
+            MS_ROLE_DATA* entry = CRoleDataMgr::GetInstance().FindRole(static_cast<UINT32>(node->llKey));
+            CMsGuild* guild = CMsGuildMgr::GetInstance().FindGuildByID(entry->dwGuildID);
+            DoClientSyncRoleInfo(pOnlineRole->dwCliSessionID, entry, guild ? guild->GetName() : NULL, 0);
+            pMsg->llKey[slot] = node->llKey;
+            pMsg->llValue[slot] = node->llValue;
+            pMsg->wLastRank[slot] = lastRanks[node->llKey];
+        }
+        pMsg->byRankListType = static_cast<UINT8>(128 | wsType);
+        pMsg->nTotalPage = static_cast<INT32>(visible.size());
+        nRetCode = _SendClient(pOnlineRole->dwCliSessionID, (PACKET_BUFFER*)pMsg, sizeof(M2C_QUERY_RANKLIST));
+        LOG_PROCESS_ERROR(nRetCode);
+        return TRUE;
+    }
+
     pRankNode = (RANK_NODE*)pRankList->Head().pNext;
     while (pRankNode != &pRankList->Rear())
     {
@@ -3394,14 +3505,23 @@ BOOL CMessageHandler::DoQueryRanklist(MS_ONLINE_ROLE_DATA* pOnlineRole, INT32 nR
         if (nIndex >= MAX_RANK_NODE_NUM_PER_PAGE)
             break;
 
+        if(wsType>=0 && nRankListType<rlRoleEnd)
+        {
+            MS_ROLE_DATA* entry=CRoleDataMgr::GetInstance().FindRole(static_cast<UINT32>(pRankNode->llKey));
+            if(entry) {
+                CMsGuild* guild=CMsGuildMgr::GetInstance().FindGuildByID(entry->dwGuildID);
+                DoClientSyncRoleInfo(pOnlineRole->dwCliSessionID,entry,guild?guild->GetName():NULL,0);
+            }
+        }
         pMsg->llKey[nIndex] = pRankNode->llKey;
         pMsg->llValue[nIndex] = pRankNode->llValue;
-        pMsg->wLastRank[nIndex] = (UINT8)pRankNode->nLastRank;
+        pMsg->wLastRank[nIndex] = (UINT16)pRankNode->nLastRank;
 
         nIndex++;
         pRankNode = (RANK_NODE*)pRankNode->pNext;
     }
 
+    if(wsType>=0){pMsg->byRankListType=static_cast<UINT8>(128|wsType);pMsg->nTotalPage=nRankNodeCount;}
     nRetCode = _SendClient(pOnlineRole->dwCliSessionID, (PACKET_BUFFER*)pMsg, sizeof(M2C_QUERY_RANKLIST));
     LOG_PROCESS_ERROR(nRetCode);
 
@@ -3797,6 +3917,7 @@ void CMessageHandler::OnClientAuctionQuery(PACKET_BUFFER* pPacketBuffer, UINT32 
     MS_ROLE_DATA* pSellerRole = NULL;
     C2M_AUCTION_QUERY* pMsg = (C2M_AUCTION_QUERY*)pPacketBuffer;
     Auction* auction = CAuctionMgr::GetInstance().GetAuction(pMsg->dwAuctionID);
+    if (WsGmm::Is(auction)) { DoErrorNotify(pstOnlineRole->dwCliSessionID,errAuctionItemNotFound,0,0); return; }
     LOG_PROCESS_ERROR(auction);
 
     pSellerRole = CRoleDataMgr::GetInstance().FindRole(auction->m_dwSellerRoleID);
@@ -3814,6 +3935,7 @@ void CMessageHandler::OnClientAuctionSell(PACKET_BUFFER* pPacketBuffer, UINT32 d
     INT32 nRetCode = 0;
     C2M_AUCTION_SELL* pMsg = (C2M_AUCTION_SELL*)pPacketBuffer;
 
+    if (pMsg->byOpen > 1) { DoErrorNotify(pstOnlineRole->dwCliSessionID,errAuctionUnknown,0,0); return; }
     if (CAuctionMgr::GetInstance().GetSellingAuctions(pstOnlineRole->pRoleData->dwRoleID).size() >= g_GWConfig.nMaxAuctionSellingItems)
     {
         DoErrorNotify(pstOnlineRole->dwCliSessionID, errAuctionSellingFull, 0, 0);
@@ -3840,6 +3962,7 @@ Exit0:
 void CMessageHandler::OnClientAuctionCancelSell(PACKET_BUFFER* pPacketBuffer, UINT32 dwSize, MS_ONLINE_ROLE_DATA* pstOnlineRole)
 {
     C2M_AUCTION_CANCEL_SELL* pMsg = (C2M_AUCTION_CANCEL_SELL*)pPacketBuffer;
+    if (WsGmm::Is(CAuctionMgr::GetInstance().GetAuction(pMsg->dwAuctionID))) { DoErrorNotify(pstOnlineRole->dwCliSessionID,errAuctionItemNotFound,0,0); return; }
     INT32 nRetCode = CAuctionMgr::GetInstance().CancelItem(pstOnlineRole->pRoleData, pMsg->dwAuctionID);
     if (nRetCode == errSuccess)
     {
@@ -3869,6 +3992,7 @@ void CMessageHandler::OnClientAuctionBuy(PACKET_BUFFER* pPacketBuffer, UINT32 dw
 
     // Get the Auction object
     auction = CAuctionMgr::GetInstance().GetAuction(pMsg->dwAuctionID);
+    if (WsGmm::Is(auction)) { DoErrorNotify(pstOnlineRole->dwCliSessionID,errAuctionItemNotFound,0,0); return; }
     if (auction == NULL)
     {
         DoErrorNotify(pstOnlineRole->dwCliSessionID, errAuctionItemNotFound, 0, 0);
@@ -3986,6 +4110,7 @@ void CMessageHandler::OnClientAuctionPayLeftMoney(PACKET_BUFFER* pPacketBuffer, 
             break;
         }
     }
+    if (WsGmm::Is(auction)) { DoErrorNotify(pstOnlineRole->dwCliSessionID,errAuctionItemNotFound,0,0); return; }
     LOG_PROCESS_ERROR(auction);
 
     dwCurTime = CManageServer::GetInstance().GetGameTime();
@@ -4015,64 +4140,55 @@ Exit0:
 // ===== Premium auction end
 
 // ===== Gold exchange begin
-void CMessageHandler::OnClientExchangeAddOrder(PACKET_BUFFER* pPacketBuffer, UINT32 dwSize, MS_ONLINE_ROLE_DATA* pstOnlineRole)
+void CMessageHandler::OnClientExchangeAddOrder(PACKET_BUFFER* pPacketBuffer, UINT32 dwSize, MS_ONLINE_ROLE_DATA* role)
 {
-    INT32 nRetCode = 0;
-    C2M_EXCHANGE_ADD_ORDER* pMsg = (C2M_EXCHANGE_ADD_ORDER*)pPacketBuffer;
-
-    if (pstOnlineRole->pRoleData->eAuctionQueryStatus != MS_ROLE_DATA::eqsFree)
-    {
-        DoErrorNotify(pstOnlineRole->dwCliSessionID, errExchangeQuerying, 0, 0);
-        return;
+    const auto* msg=reinterpret_cast<const C2M_EXCHANGE_ADD_ORDER*>(pPacketBuffer);
+    if (!role || !role->pRoleData) return;
+    // OnGTClientMsg advances the pointer but retains the outer frame size.
+    if (dwSize!=sizeof(InternalMessage::T2M_CLIENT_MSG)+sizeof(*msg)) {
+        WRN("WS gold exchange invalid forwarded size=%u expected=%u",dwSize,unsigned(sizeof(InternalMessage::T2M_CLIENT_MSG)+sizeof(*msg)));
+        DoErrorNotify(role->dwCliSessionID,errItemCannotUse,0,0);return;
     }
-
-    LOG_PROCESS_ERROR(!pstOnlineRole->pUser->bFreeMode);
-    LOG_PROCESS_ERROR(pstOnlineRole->pRoleData->byLevel >= g_GWConfig.nRoleLowLevel);
-    LOG_PROCESS_ERROR(pMsg->byOrderType == eotBuy || pMsg->byOrderType == eotSell);
-    LOG_PROCESS_ERROR(pMsg->nItemID == MONEYTYPE_02);//Currently only gold can be bought or sold
-    LOG_PROCESS_ERROR(pMsg->nCount > 0);
-    LOG_PROCESS_ERROR(pMsg->nPrice > 1);//Must exceed 1: tax is at least 1 and the platform rejects zero net proceeds
-    LOG_PROCESS_ERROR(pMsg->byOrderType == eotSell || (INT64)pMsg->nPrice * (INT64)pMsg->nCount * 10000LL <= (INT64)MAX_MONEY);
-
-    if (pMsg->byOrderType == eotBuy && CExchangeMgr::GetInstance().GetOrders(pMsg->byOrderType, pstOnlineRole->pRoleData->dwRoleID).size() >= MAX_EXCHANGE_BUYING_ORDERS)
-    {
-        DoErrorNotify(pstOnlineRole->dwCliSessionID, errExchangeOrderFull, 0, 0);
-        return;
+    INF("WS gold exchange request role=%u type=%u price=%d lots=%d",role->pRoleData->dwRoleID,msg->byOrderType,msg->nPrice,msg->nCount);
+    if (role->pRoleData->eAuctionQueryStatus!=MS_ROLE_DATA::eqsFree) {
+        DoErrorNotify(role->dwCliSessionID,errExchangeQuerying,0,0);return;
     }
-    if (pMsg->byOrderType == eotSell && CExchangeMgr::GetInstance().GetOrders(pMsg->byOrderType, pstOnlineRole->pRoleData->dwRoleID).size() >= MAX_EXCHANGE_SELLING_ORDERS)
-    {
-        DoErrorNotify(pstOnlineRole->dwCliSessionID, errExchangeOrderFull, 0, 0);
-        return;
+    if (msg->nItemID!=MONEYTYPE_02 || !WsExchange::Valid(msg->byOrderType,msg->nPrice,msg->nCount)) {
+        DoErrorNotify(role->dwCliSessionID,errItemCannotUse,0,0);return;
     }
-
-    // TODO: check price and upper/lower trading limits
-
-    if (pMsg->byOrderType == eotBuy)
-    {
-        // Spend vouchers to buy gold
-        if (!g_ServerConfig.MS.bOABillingEnable)
-        {
-            DoErrorNotify(pstOnlineRole->dwCliSessionID, errRealMoneyShopNotOpen, 0, 0);
-            return;
+    if (role->pRoleData->byLevel<g_GWConfig.nRoleLowLevel) {
+        DoErrorNotify(role->dwCliSessionID,errItemCannotUse,0,0);return;
+    }
+    if (CExchangeMgr::GetInstance().GetOrders(msg->byOrderType,role->pRoleData->dwRoleID).size()>=5) {
+        DoErrorNotify(role->dwCliSessionID,errExchangeOrderFull,0,0);return;
+    }
+    if (!g_ServerConfig.MS.bOABillingEnable) {
+        if (!CExchangeMgr::GetInstance().LocalReady()) {DoErrorNotify(role->dwCliSessionID,errBillingSystemError,0,0);return;}
+        const auto currency=msg->byOrderType==eotBuy ? MONEYTYPE_04 : MONEYTYPE_02;
+        const auto amount=msg->byOrderType==eotBuy ? msg->nPrice*msg->nCount : msg->nCount*10000;
+        // Mark busy before sending; no second debit may be requested while GS
+        // validates and deducts the first escrow plus the 100-gold order fee.
+        role->pRoleData->eAuctionQueryStatus=MS_ROLE_DATA::eqsGsExchange;
+        if (!DoGSExchangeAddOrder(role->dwGSSessionID,role->pRoleData->dwRoleID,currency,amount,msg->byOrderType,msg->nPrice,msg->nCount)) {
+            role->pRoleData->eAuctionQueryStatus=MS_ROLE_DATA::eqsFree;
+            DoErrorNotify(role->dwCliSessionID,errBillingSystemError,0,0);
         }
-
-        nRetCode = COABillMgr::GetInstance().DoFreezeCurrency(pstOnlineRole, pMsg->nPrice * pMsg->nCount, pMsg->nPrice, pMsg->nCount);
-        LOG_PROCESS_ERROR(nRetCode);
-
-        pstOnlineRole->pRoleData->eAuctionQueryStatus = MS_ROLE_DATA::eqsBillFreeze;
+        return;
     }
-    else
-    {
-        // Receive vouchers for selling gold
-        nRetCode = DoGSExchangeAddOrder(pstOnlineRole->dwGSSessionID, pstOnlineRole->pRoleData->dwRoleID, MONEYTYPE_02, pMsg->nCount * 10000,
-            pMsg->byOrderType, pMsg->nPrice, pMsg->nCount);
-        LOG_PROCESS_ERROR(nRetCode);
-
-        pstOnlineRole->pRoleData->eAuctionQueryStatus = MS_ROLE_DATA::eqsGsExchange;
+    if (msg->byOrderType==eotBuy) {
+        if (msg->nPrice<=1) {DoErrorNotify(role->dwCliSessionID,errItemCannotUse,0,0);return;}
+        role->pRoleData->eAuctionQueryStatus=MS_ROLE_DATA::eqsBillFreeze;
+        if (!COABillMgr::GetInstance().DoFreezeCurrency(role,msg->nPrice*msg->nCount,msg->nPrice,msg->nCount)) {
+            role->pRoleData->eAuctionQueryStatus=MS_ROLE_DATA::eqsFree;
+            DoErrorNotify(role->dwCliSessionID,errBillingSystemError,0,0);
+        }
+    } else {
+        role->pRoleData->eAuctionQueryStatus=MS_ROLE_DATA::eqsGsExchange;
+        if (!DoGSExchangeAddOrder(role->dwGSSessionID,role->pRoleData->dwRoleID,MONEYTYPE_02,msg->nCount*10000,msg->byOrderType,msg->nPrice,msg->nCount)) {
+            role->pRoleData->eAuctionQueryStatus=MS_ROLE_DATA::eqsFree;
+            DoErrorNotify(role->dwCliSessionID,errBillingSystemError,0,0);
+        }
     }
-
-Exit0:
-    return;
 }
 
 void CMessageHandler::OnClientExchangeCancelOrder(PACKET_BUFFER* pPacketBuffer, UINT32 dwSize, MS_ONLINE_ROLE_DATA* pstOnlineRole)
@@ -4095,13 +4211,6 @@ void CMessageHandler::OnClientExchangeCancelOrder(PACKET_BUFFER* pPacketBuffer, 
 
 void CMessageHandler::OnClientExchangeListPrices(PACKET_BUFFER* pPacketBuffer, UINT32 dwSize, MS_ONLINE_ROLE_DATA* pstOnlineRole)
 {
-    if (pstOnlineRole->pRoleData->eAuctionQueryStatus != MS_ROLE_DATA::eqsFree)
-    {
-        DoErrorNotify(pstOnlineRole->dwCliSessionID, errExchangeQuerying, 0, 0);
-        return;
-    }
-
-    LOG_PROCESS_ERROR(!pstOnlineRole->pUser->bFreeMode);
     LOG_PROCESS_ERROR(pstOnlineRole->pRoleData->byLevel >= g_GWConfig.nRoleLowLevel);
 
     DoClientExchangeListPrices(pstOnlineRole->dwCliSessionID, pstOnlineRole->pRoleData->byGroup);
@@ -4112,13 +4221,6 @@ Exit0:
 
 void CMessageHandler::OnClientExchangeListMyOrders(PACKET_BUFFER* pPacketBuffer, UINT32 dwSize, MS_ONLINE_ROLE_DATA* pstOnlineRole)
 {
-    if (pstOnlineRole->pRoleData->eAuctionQueryStatus != MS_ROLE_DATA::eqsFree)
-    {
-        DoErrorNotify(pstOnlineRole->dwCliSessionID, errExchangeQuerying, 0, 0);
-        return;
-    }
-
-    LOG_PROCESS_ERROR(!pstOnlineRole->pUser->bFreeMode);
     LOG_PROCESS_ERROR(pstOnlineRole->pRoleData->byLevel >= g_GWConfig.nRoleLowLevel);
 
     DoClientExchangeListMyOrders(pstOnlineRole->dwCliSessionID, pstOnlineRole->pRoleData->dwRoleID);
@@ -4129,13 +4231,6 @@ Exit0:
 
 void CMessageHandler::OnClientExchangeListMyLogs(PACKET_BUFFER* pPacketBuffer, UINT32 dwSize, MS_ONLINE_ROLE_DATA* pstOnlineRole)
 {
-    if (pstOnlineRole->pRoleData->eAuctionQueryStatus != MS_ROLE_DATA::eqsFree)
-    {
-        DoErrorNotify(pstOnlineRole->dwCliSessionID, errExchangeQuerying, 0, 0);
-        return;
-    }
-
-    LOG_PROCESS_ERROR(!pstOnlineRole->pUser->bFreeMode);
     LOG_PROCESS_ERROR(pstOnlineRole->pRoleData->byLevel >= g_GWConfig.nRoleLowLevel);
 
     DoClientExchangeListMyLogs(pstOnlineRole->dwCliSessionID, pstOnlineRole->pRoleData->dwRoleID);

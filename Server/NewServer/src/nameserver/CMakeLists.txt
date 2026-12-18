@@ -28,16 +28,7 @@ target_compile_definitions(nameserver PRIVATE
     WIN32_LEAN_AND_MEAN
     _CRT_SECURE_NO_DEPRECATE
 )
-# The MySQL server these servers run against is 5.7, which only offers mysql_native_password.
-# The 26.x client in cqyh::mysql no longer ships that plugin, so link the 5.1.65 client like dbserver does.
-set(NS_MYSQL51_DIR ${CQYH_SERVER_DIR}/NewServer/3rd/mysql-5.1.65)
-add_library(nameserver_mysql51 SHARED IMPORTED)
-set_target_properties(nameserver_mysql51 PROPERTIES
-    IMPORTED_IMPLIB_DEBUG     ${NS_MYSQL51_DIR}/lib/win64/libmysql64_d.lib
-    IMPORTED_LOCATION_DEBUG   ${NS_MYSQL51_DIR}/lib/win64/libmysql64_d.dll
-    IMPORTED_IMPLIB_RELEASE   ${NS_MYSQL51_DIR}/lib/win64/libmysql64.lib
-    IMPORTED_LOCATION_RELEASE ${NS_MYSQL51_DIR}/lib/win64/libmysql64.dll
-    INTERFACE_INCLUDE_DIRECTORIES ${NS_MYSQL51_DIR}/include)
+# Use the same client ABI and authentication support as baselib/mysql_owner.h.
 target_link_libraries(nameserver PRIVATE
     baselib
     cqyh::lua
@@ -46,8 +37,7 @@ target_link_libraries(nameserver PRIVATE
     cqyh::zlib
     cqyh::gpk
     fusion
-    nameserver_mysql51
+    cqyh::mysql
     cqyh::syslibs
 )
 cqyh_server_output(nameserver nameserver64)
-add_custom_command(TARGET nameserver POST_BUILD COMMAND ${CMAKE_COMMAND} -E copy_if_different $<TARGET_FILE:nameserver_mysql51> $<TARGET_FILE_DIR:nameserver>)

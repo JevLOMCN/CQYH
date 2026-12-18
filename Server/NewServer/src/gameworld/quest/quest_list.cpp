@@ -1,8 +1,19 @@
 #include "stdafx.h"
+#include "item.h" // Exact installed core80-byte v4 header during cumulative builds.
+#include "ws_island_faction.h"
+#include <algorithm>
+#include <array>
+#include <iterator>
 #include "quest_list.h"
+#include "ws_story_policy.h"
 
 #include <list>
 #include <time.h>
+#include <filesystem>
+#include <fstream>
+#include <sstream>
+#include <tuple>
+#include <vector>
 
 #include "id_def.h"
 #include "error_def.h"
@@ -11,16 +22,244 @@
 #include "game_world.h"
 #include "item_bag.h"
 #include "message_handler.h"
+#include "ws_starter_weapon.h"
 #include "statistic.h"
 #include "script_mgr.h"
 #include "game_world.h"
 #include "zone_def.h"
+#include "ws_quest_locations.h"
+#include "ws_quest_reward_bindings.h"
+#include "ws_first_wing_quest.h"
 #include "grid_def.h"
 #include "variable_def.h"
 #include "circle_quest_data.h"
 #include "circle_quest_mgr.h"
 #include "daily_quest_mgr.h"
 #include "server_config.h"
+
+namespace {
+// Exact current-Green emergency entries already backed by the native area
+// accept/automatic-completion path. Merely killing a monster, accepting or
+// abandoning a task never increments this daily guide objective.
+constexpr int WsEmergencyGuideQuest=10000100,WsEmergencyGuideProgress=1191;
+// Only a real post-update1684 submission selects the new split branch. Never
+// infer a new completion or change old one-time completion/reward history.
+constexpr int WsDg01VersionVariable=2031,WsDg01CurrentVersion=1;
+constexpr bool WsDg01Quest(int id){return id>=1680&&id<=1687;}
+constexpr int WsEmergencyGuideSources[]={2086,2087,2091,2095,2096,2097,2101,2102,2104,2105,2106,2107,2108,2116,2117,2118,2119,2120,2123,2124,2125,2126,2127,2129,2130,2133,2134,2135,2136,2137,2138,2140,2141,2142,2143,2144,2145,2146,2147,2148,2149,2150,2151,2152,2153,2154,2155,2156,2157,2158,2159,2160,2161,2162,2164,2165,2166,2167,2168,2169,2170,2171,2172,2173,2174};
+constexpr bool WsEmergencyGuideSource(int quest){
+    for(int id:WsEmergencyGuideSources)if(id==quest)return true;
+    return false;
+}
+// A separately versioned table avoids changing the layout of cached quest records.
+using BoundRewardKey = std::tuple<INT32, bool, INT32>;
+std::map<BoundRewardKey, INT32> s_wsBoundQuestRewards;
+
+// Generated from the installed Green quest catalog; no global quest rules change.
+struct WsHuntPolicy { int quest, startMap, finishMap, next; std::array<int,4> objectiveMaps; };
+constexpr WsHuntPolicy WsHuntQuests[] = {
+    {1680, 0, 201, 1681, {0, 0, 0, 0}},
+    {1681, 0, 0, 1682, {201, 0, 0, 0}},
+    {1682, 0, 201, 0, {0, 0, 0, 0}},
+    {1683, 201, 0, 1684, {157, 0, 0, 0}},
+    {1684, 0, 201, 1686, {0, 0, 0, 0}},
+    {1685, 203, 203, 0, {0, 0, 0, 0}},
+    {1686, 0, 147, 1651, {0, 0, 0, 0}},
+    {1687, 201, 0, 0, {0, 0, 0, 0}},
+    {1899, 143, 143, 0, {0, 0, 0, 0}},
+    {1900, 143, 143, 0, {0, 0, 0, 0}},
+    {1901, 143, 0, 1902, {145, 0, 0, 0}},
+    {1902, 143, 0, 1903, {145, 0, 0, 0}},
+    {1903, 143, 0, 1904, {147, 0, 0, 0}},
+    {1904, 143, 0, 1905, {144, 0, 0, 0}},
+    {1905, 143, 0, 1906, {144, 144, 0, 0}},
+    {1906, 143, 0, 1907, {154, 154, 0, 0}},
+    {1907, 143, 0, 1899, {154, 0, 0, 0}},
+    {1908, 143, 0, 1909, {146, 0, 0, 0}},
+    {1909, 143, 0, 1910, {155, 0, 0, 0}},
+    {1910, 143, 0, 1911, {220, 0, 0, 0}},
+    {1911, 143, 0, 1912, {155, 0, 0, 0}},
+    {1912, 143, 0, 1913, {155, 0, 0, 0}},
+    {1913, 143, 0, 1914, {148, 0, 0, 0}},
+    {1914, 143, 0, 1915, {148, 0, 0, 0}},
+    {1915, 143, 0, 1916, {157, 0, 0, 0}},
+    {1916, 143, 0, 1917, {157, 0, 0, 0}},
+    {1917, 143, 0, 1918, {157, 0, 0, 0}},
+    {1918, 143, 0, 1919, {149, 0, 0, 0}},
+    {1919, 143, 0, 1920, {149, 0, 0, 0}},
+    {1920, 143, 0, 1921, {149, 0, 0, 0}},
+    {1921, 143, 0, 1922, {149, 0, 0, 0}},
+    {1922, 143, 0, 1923, {159, 0, 0, 0}},
+    {1923, 143, 0, 1924, {159, 0, 0, 0}},
+    {1924, 143, 0, 1925, {180, 0, 0, 0}},
+    {1925, 143, 0, 1926, {180, 0, 0, 0}},
+    {1926, 143, 0, 1927, {167, 167, 0, 0}},
+    {1927, 143, 0, 1928, {168, 168, 0, 0}},
+    {1928, 143, 0, 1929, {168, 168, 0, 0}},
+    {1929, 143, 0, 1930, {168, 168, 0, 0}},
+    {1930, 143, 0, 1931, {169, 0, 0, 0}},
+    {1931, 143, 0, 1932, {170, 0, 0, 0}},
+    {1932, 143, 0, 0, {170, 0, 0, 0}},
+    {1933, 143, 0, 1934, {93, 93, 0, 0}},
+    {1934, 143, 0, 1935, {93, 93, 0, 0}},
+    {1935, 143, 0, 1936, {93, 93, 0, 0}},
+    {1936, 143, 0, 1937, {102, 102, 0, 0}},
+    {1937, 143, 0, 1938, {102, 102, 0, 0}},
+    {1938, 143, 0, 1939, {123, 0, 0, 0}},
+    {1939, 143, 0, 1940, {123, 0, 0, 0}},
+    {1940, 143, 0, 1941, {123, 0, 0, 0}},
+    {1941, 143, 0, 1942, {123, 0, 0, 0}},
+    {1942, 143, 0, 1943, {123, 0, 0, 0}},
+    {1943, 143, 0, 1944, {123, 0, 0, 0}},
+    {1944, 143, 0, 1945, {124, 0, 0, 0}},
+    {1945, 143, 0, 1946, {187, 0, 0, 0}},
+    {1946, 143, 0, 1947, {187, 0, 0, 0}},
+    {1947, 143, 0, 1948, {188, 0, 0, 0}},
+    {1948, 143, 0, 1949, {188, 0, 0, 0}},
+    {1949, 143, 0, 0, {195, 0, 0, 0}},
+    {1950, 143, 0, 1951, {231, 0, 0, 0}},
+    {1951, 143, 0, 0, {231, 0, 0, 0}},
+    {1952, 143, 0, 1953, {51, 0, 0, 0}},
+    {1953, 143, 0, 1954, {51, 0, 0, 0}},
+    {1954, 143, 0, 0, {60, 0, 0, 0}},
+    {1997, 143, 143, 0, {0, 0, 0, 0}},
+    {1998, 143, 143, 0, {0, 0, 0, 0}},
+    {1999, 0, 143, 0, {0, 0, 0, 0}},
+    {2006, 147, 156, 0, {0, 0, 0, 0}},
+    {2007, 156, 147, 0, {0, 0, 0, 0}},
+    {2008, 147, 147, 0, {0, 0, 0, 0}},
+    {2020, 102, 102, 0, {0, 0, 0, 0}},
+    {2021, 102, 102, 0, {0, 0, 0, 0}},
+    {2022, 102, 102, 0, {0, 0, 0, 0}},
+    {2023, 102, 102, 0, {124, 0, 0, 0}},
+    {2024, 102, 102, 0, {0, 0, 0, 0}},
+    {2025, 102, 102, 0, {0, 0, 0, 0}},
+    {2026, 102, 102, 0, {0, 0, 0, 0}},
+    {2027, 102, 50, 0, {0, 0, 0, 0}},
+    {2028, 50, 50, 0, {51, 56, 60, 0}},
+    {2029, 50, 50, 0, {0, 0, 0, 0}},
+    {10000095, 0, 231, 0, {231, 231, 231, 0}},
+    {10000096, 0, 231, 0, {231, 0, 0, 0}},
+    {10000097, 0, 231, 0, {231, 0, 0, 0}},
+    {10000098, 0, 231, 0, {231, 0, 0, 0}},
+    {10000099, 0, 231, 0, {187, 187, 187, 0}},
+    {10000140, 102, 102, 0, {133, 0, 0, 0}},
+    {10000160, 114, 114, 0, {115, 0, 0, 0}},
+    {10000161, 0, 102, 0, {0, 0, 0, 0}},
+    {10000162, 0, 102, 0, {113, 0, 0, 0}},
+    {10000163, 0, 102, 0, {114, 0, 0, 0}},
+    {10000164, 0, 102, 0, {113, 0, 0, 0}},
+    {10000165, 0, 102, 0, {113, 0, 0, 0}},
+    {10000166, 0, 102, 0, {114, 0, 0, 0}},
+    {10000167, 0, 102, 0, {114, 114, 0, 0}},
+    {10000168, 0, 102, 0, {0, 0, 0, 0}},
+    {10000169, 0, 102, 0, {0, 0, 0, 0}},
+    {10000170, 116, 116, 0, {119, 0, 0, 0}},
+    {10000175, 0, 102, 0, {118, 0, 0, 0}},
+    {10000176, 0, 102, 0, {118, 0, 0, 0}},
+    {10000177, 0, 102, 0, {117, 0, 0, 0}},
+    {10000178, 0, 102, 0, {0, 0, 0, 0}},
+    {10000179, 0, 102, 0, {0, 0, 0, 0}},
+    {10000212, 147, 147, 0, {168, 0, 0, 0}},
+    {10000213, 147, 147, 0, {0, 0, 0, 0}},
+    {10000214, 147, 147, 0, {223, 0, 0, 0}},
+    {10000215, 147, 147, 0, {0, 0, 0, 0}},
+    {10000216, 147, 147, 0, {224, 0, 0, 0}},
+    {10000217, 147, 147, 0, {0, 0, 0, 0}},
+    {10000218, 147, 147, 0, {225, 0, 0, 0}},
+    {10000219, 147, 147, 0, {0, 0, 0, 0}},
+    {10000234, 108, 108, 0, {108, 0, 0, 0}},
+    {10000235, 147, 147, 0, {226, 0, 0, 0}},
+    {10000236, 147, 147, 0, {0, 0, 0, 0}},
+    {10000237, 104, 104, 0, {0, 0, 0, 0}},
+    {10000238, 104, 104, 0, {0, 0, 0, 0}},
+    {10000277, 109, 109, 0, {134, 0, 0, 0}},
+};
+constexpr const WsHuntPolicy* WsHunt(int quest)
+{
+    const auto* found=std::lower_bound(std::begin(WsHuntQuests),std::end(WsHuntQuests),quest,
+        [](const WsHuntPolicy& row,int id) { return row.quest<id; });
+    return found!=std::end(WsHuntQuests) && found->quest==quest ? found : nullptr;
+}
+
+// These optional public guides have verified spawns in multiple public cities.
+// Their exact NPC identity and native interaction distance remain mandatory.
+constexpr int WsScholarDailyTier(int quest) { switch(quest) {
+case 10000212: case 10000213: return 0;
+case 10000214: case 10000215: return 1;
+case 10000216: case 10000217: return 2;
+case 10000218: case 10000219: return 3;
+case 10000235: case 10000236: return 4;
+default:return -1;}}
+template<class Role> int WsScholarAcceptGate(Role* role,int quest) {const int tier=WsScholarDailyTier(quest);if(tier<0)return errSuccess;if(role->GetLevel()<35+tier*5)return errQuestLevel;int active=-1;for(int i=0;i<6;++i)if(role->GetWsTalent().State().Get(i).level>0)active=i;return active==tier?errSuccess:errQuestNotCompletePreQuest;}
+#include "ws_quest_npc_routes.inc"
+constexpr int WsPublicQuestGuide(int quest) {
+    if(WsScholarDailyTier(quest)>=0)return 6493;
+    // Independent authored 59-quest hunter catalog. Map-policy membership
+    // also includes awakening, dragon and island quests; it is not a kind.
+    if ((quest>=1899 && quest<=1954) || (quest>=1997 && quest<=1999)) return 6999;
+    switch (quest) {
+    case 2011: return 6574;
+    case 2012: return 6575;
+    case 10000101: case 10000102: return 6988;
+    default: return 0;
+    }
+}
+bool ShouldBindWsQuestReward(INT32 quest, bool selected, INT32 slot, INT32 item)
+{
+    const auto entry = s_wsBoundQuestRewards.find({quest, selected, slot});
+    return entry != s_wsBoundQuestRewards.end() && entry->second == item;
+}
+}
+
+bool LoadWsQuestRewardBindings(const char* settingPath)
+{
+    const auto path = std::filesystem::path(settingPath) / "ws_quest_reward_bindings.txt";
+    std::error_code error;
+    if (!std::filesystem::exists(path, error))
+    {
+        if (error)
+            return false;
+        s_wsBoundQuestRewards.clear();
+        return true;
+    }
+
+    std::ifstream file(path);
+    if (!file)
+        return false;
+
+    std::map<BoundRewardKey, INT32> bindings;
+    std::string line;
+    for (unsigned lineNumber = 1; std::getline(file, line); ++lineNumber)
+    {
+        if (line.empty() || line[0] == '#')
+            continue;
+        INT32 questId = 0, selected = 0, slot = 0, item = 0;
+        std::string extra;
+        std::istringstream values(line);
+        if (!(values >> questId >> selected >> slot >> item) || values >> extra || questId <= 0 ||
+            (selected != 0 && selected != 1) || slot < 0 ||
+            slot >= (selected ? MAX_SELECTABLE_REWARD_COUNT : MAX_REWARD_PER_QUEST) || item <= 0)
+        {
+            CRI("Invalid bound quest reward at line %u", lineNumber);
+            return false;
+        }
+        const auto* quest = CDataManager<QUEST_DATA>::GetInstance().GetData(questId);
+        if (!quest || (selected ? quest->stRewardData.vecSelectableAwardItemID[slot] :
+                                 quest->stRewardData.vecAwardItemID[slot]) != item ||
+            !bindings.emplace(BoundRewardKey{questId, selected == 1, slot}, item).second)
+        {
+            CRI("Bound quest reward does not match current quest %d at line %u", questId, lineNumber);
+            return false;
+        }
+    }
+    if (file.bad())
+        return false;
+
+    INF("Loaded %u bound quest rewards", static_cast<unsigned>(bindings.size()));
+    s_wsBoundQuestRewards.swap(bindings);
+    return true;
+}
 
 CQuestList::CQuestList()
 {
@@ -129,7 +368,15 @@ INT32 CQuestList::CanAccept(const QUEST_DATA* pQuestData, INT32 nAcceptType, INT
 	LOG_PROCESS_ERROR(pQuestData);
 	LOG_PROCESS_ERROR(m_pOwner);
 
+    if(pQuestData->nQuestID==WsEmergencyGuideQuest)m_pOwner->TryDailyRefresh();
+
+    nRetCode=WsScholarAcceptGate(m_pOwner,pQuestData->nQuestID);
+    PROCESS_ERROR_RET_CODE(nRetCode==errSuccess,nRetCode);
+
 	PROCESS_ERROR_RET_CODE(GetAcceptedQuest(pQuestData->nQuestID) == NULL, errQuestAlreadyAccepted);
+#ifndef _ROBOT
+    PROCESS_ERROR_RET_CODE(cqyh::island_faction::CanAcceptDaily(m_pOwner,pQuestData->nQuestID),errQuestLimitVar);
+#endif
 
 	if (!_IsEmergencyQuest(pQuestData->nQuestID))
 	{
@@ -139,6 +386,10 @@ INT32 CQuestList::CanAccept(const QUEST_DATA* pQuestData, INT32 nAcceptType, INT
 	if (pQuestData->nQuestID >= 0 && pQuestData->nQuestID < MAX_NORMAL_QUEST_COUNT)
 	{
 		LOG_PROCESS_ERROR(pQuestData->nMaxCompletedCount == 1);
+		PROCESS_ERROR_RET_CODE(!IsQuestCompleted(pQuestData->nQuestID), errQuestAlreadyCompleted);
+	}
+	else if (cqyh::quests::FindExtendedMilestone(pQuestData->nQuestID))
+	{
 		PROCESS_ERROR_RET_CODE(!IsQuestCompleted(pQuestData->nQuestID), errQuestAlreadyCompleted);
 	}
 	else if (pQuestData->nQuestID >= REPEAT_QUEST_START_ID && pQuestData->nQuestID < REPEAT_QUEST_START_ID + MAX_REPEAT_QUEST_COUNT)
@@ -227,21 +478,48 @@ INT32 CQuestList::CanAccept(const QUEST_DATA* pQuestData, INT32 nAcceptType, INT
 		}
 	}
 
-	if (pQuestData->nPreQuestID1 != INVALID_OBJECT_ID)
-	{
-		PROCESS_ERROR_RET_CODE(IsQuestCompleted(pQuestData->nPreQuestID1), errQuestNotCompletePreQuest);
-	}
+    {
+    const bool wsDgLegacy = IsQuestCompleted(1684) && m_pOwner->GetVariable(WsDg01VersionVariable)==0;
+    // The old1684 already rewarded arrival at this exact area. Do not offer
+    // its newly split1687 reward again, and preserve the old1685 eligibility.
+    if(pQuestData->nQuestID==1687 && (wsDgLegacy || IsQuestCompleted(1685)))return errQuestAlreadyCompleted;
+    if (pQuestData->nPreQuestID1 != INVALID_OBJECT_ID)
+    {
+        const bool legacyEpic=pQuestData->nQuestID==1685 && pQuestData->nPreQuestID1==1687 && wsDgLegacy;
+        PROCESS_ERROR_RET_CODE(legacyEpic || IsQuestCompleted(pQuestData->nPreQuestID1), errQuestNotCompletePreQuest);
+    }
+    }
 
 	if (pQuestData->nPreQuestID2 != INVALID_OBJECT_ID)
 	{
 		PROCESS_ERROR_RET_CODE(IsQuestCompleted(pQuestData->nPreQuestID2), errQuestNotCompletePreQuest);
 	}
 
+	// The legacy quest reader does not retain StartNPCMap for NPC-less offers.
+	{
+		const auto* milestone=cqyh::quests::FindExtendedMilestone(pQuestData->nQuestID);
+        const auto* hunt=WsHunt(pQuestData->nQuestID);
+		const INT32 startScene = pQuestData->nQuestID == 10000141 ? 102 :
+			pQuestData->nQuestID == 10000142 ? 124 :
+			milestone ? milestone->startMap :
+            (hunt && nAcceptType==qatNpc ? hunt->startMap : cqyh::quests::GuideMap(pQuestData->nQuestID));
+        const int publicGuide=WsPublicQuestGuide(pQuestData->nQuestID);
+        // Prefer the actual nearby NPC over a navigation map. For offers
+        // without an NPC, keep the existing scene and event requirements.
+        if (publicGuide && nAcceptType==qatNpc) {
+            PROCESS_ERROR_RET_CODE(CheckNpc(publicGuide,qatNpc), errQuestNpcTooFar);
+        }
+        else if (startScene != 0 && (nAcceptType != qatNpc || pQuestData->nStartNpcID == INVALID_OBJECT_ID))
+			PROCESS_ERROR_RET_CODE(m_pOwner->GetScene() &&
+				m_pOwner->GetScene()->GetSceneTempID() == startScene, errQuestZone);
+	}
 	if (nAcceptType == qatNpc)
 	{
 		if (pQuestData->nStartNpcID != INVALID_OBJECT_ID)
 		{
-			PROCESS_ERROR_RET_CODE(CheckNpc(pQuestData->nStartNpcID, nAcceptType), errQuestNpcTooFar);
+			const int alt=m_pOwner->GetScene()?AlternateOffer(pQuestData->nQuestID,pQuestData->nStartNpcID,m_pOwner->GetScene()->GetSceneTempID()):0;
+            PROCESS_ERROR_RET_CODE(CheckNpc(pQuestData->nStartNpcID,nAcceptType) ||
+                (alt>0 && CheckNpc(alt,nAcceptType)),errQuestNpcTooFar);
 		}
 	}
 	else if (nAcceptType == qatShare)
@@ -412,6 +690,25 @@ Exit0:
 	return nResult;
 }
 
+#ifndef _ROBOT
+bool cqyh::starter_weapon::Worn(CRole* role)
+{
+    if (!role || !role->GetItemBag()) return false;
+    const auto* weapon = role->GetItemBag()->GetItem(CONSLOT_EQUIPPED, NES_MAIN_HAND);
+    return weapon && Matches(role->GetClass(), weapon->m_iteminfo.m_nTemplateID);
+}
+
+void cqyh::starter_weapon::Refresh(CRole* role, bool notify)
+{
+    if (!role || !role->GetQuestList().GetAcceptedQuest(Quest)) return;
+    const int old = role->GetClientVariable(Index);
+    const int current = Progress(old, Worn(role));
+    if (current == old || !role->SetClientVariable(Index, current)) return;
+    if (notify && !role->IsLoading())
+        CCliMessageHandler::GetInstance().DoSyncClientVariables(role);
+}
+#endif
+
 INT32 CQuestList::Accept(INT32 nQuestID)
 {
 	INT32 nResult = errUnknownError;
@@ -519,6 +816,12 @@ INT32 CQuestList::Accept(INT32 nQuestID)
 	if (!m_pOwner->IsLoading())
 	{
 		nRetCode = CCliMessageHandler::GetInstance().DoAcceptQuest(m_pOwner, nQuestID);
+        if(cqyh::story::Contains(nQuestID) && m_pOwner->GetLevel()>=32) {
+            const BOOL sent=CCliMessageHandler::GetInstance().DoSyncQuestList(m_pOwner);
+            INF("WS story accepted role=%u quest=%d delta=%d sync=%d",m_pOwner->GetObjID(),nQuestID,nRetCode,sent);
+        }
+        if (nQuestID == cqyh::starter_weapon::Quest)
+            cqyh::starter_weapon::Refresh(m_pOwner, true);
 		LOG_PROCESS_ERROR(nRetCode);
 	}
 	
@@ -534,6 +837,18 @@ Exit0:
 
 INT32 CQuestList::CanComplete(INT32 nQuestID)
 {
+    return CheckCompletion(nQuestID, false);
+}
+
+INT32 CQuestList::CanNavigateToFinish(INT32 nQuestID)
+{
+    // Read-only objective check: no NPC-distance, reward-capacity or Lua
+    // completion callback. A teleport must never submit/reward the quest.
+    return CheckCompletion(nQuestID, true);
+}
+
+INT32 CQuestList::CheckCompletion(INT32 nQuestID, bool navigationOnly)
+{
 	INT32 nRetCode = 0;
 	INT32 nResult = errUnknownError;
 	UINT32 dwRewardDefaultItemCount = 0;
@@ -547,6 +862,8 @@ INT32 CQuestList::CanComplete(INT32 nQuestID)
 	pQuestData = CDataManager<QUEST_DATA>::GetInstance().GetData(nQuestID);
 	LOG_PROCESS_ERROR(pQuestData);
 
+    if(!navigationOnly&&nQuestID==WsEmergencyGuideQuest)m_pOwner->TryDailyRefresh();
+
 	pAcceptedQuest = GetAcceptedQuest(nQuestID);
 	LOG_PROCESS_ERROR_RET_CODE(pAcceptedQuest, errQuestAlreadyCompleted);
 
@@ -556,6 +873,10 @@ INT32 CQuestList::CanComplete(INT32 nQuestID)
 	if (pQuestData->nQuestID >= 0 && pQuestData->nQuestID < MAX_NORMAL_QUEST_COUNT)
 	{
 		LOG_PROCESS_ERROR((m_byNormalQuest[pQuestData->nQuestID/8] & ((UINT8)1<<(pQuestData->nQuestID%8))) == 0);
+	}
+	else if (cqyh::quests::FindExtendedMilestone(pQuestData->nQuestID))
+	{
+		PROCESS_ERROR_RET_CODE(!IsQuestCompleted(pQuestData->nQuestID), errQuestAlreadyCompleted);
 	}
 	else if (pQuestData->nQuestID >= REPEAT_QUEST_START_ID && pQuestData->nQuestID < REPEAT_QUEST_START_ID + MAX_REPEAT_QUEST_COUNT)
 	{
@@ -635,13 +956,15 @@ INT32 CQuestList::CanComplete(INT32 nQuestID)
 
 	if (pQuestData->nTalkNpcID != INVALID_OBJECT_ID)
 	{
-		PROCESS_ERROR_RET_CODE(pQuestData->nTalkVarID != INVALID_VARIABLE_ID, errQuestVarIndex);
+		PROCESS_ERROR_RET_CODE(pQuestData->nTalkVarID >= 0 && pQuestData->nTalkVarID < MAX_VARIABLE_PER_QUEST, errQuestVarIndex);
 		PROCESS_ERROR_RET_CODE(pAcceptedQuest->nVariable[pQuestData->nTalkVarID] == 1, errQuestTalkNotCompleted);
 	}
 
+	PROCESS_ERROR_RET_CODE(cqyh::quest_locations::CanCompleteHere(m_pOwner,nQuestID), errQuestExplore);
+
 	if (pQuestData->nExploreVarID != -1)
 	{
-		PROCESS_ERROR_RET_CODE(pQuestData->nExploreVarID != INVALID_VARIABLE_ID, errQuestVarIndex);
+		PROCESS_ERROR_RET_CODE(pQuestData->nExploreVarID >= 0 && pQuestData->nExploreVarID < MAX_VARIABLE_PER_QUEST, errQuestVarIndex);
 		PROCESS_ERROR_RET_CODE(pAcceptedQuest->nVariable[pQuestData->nExploreVarID] == 1, errQuestExplore);
 	}
 
@@ -656,8 +979,9 @@ INT32 CQuestList::CanComplete(INT32 nQuestID)
 		PROCESS_ERROR_RET_CODE(m_pOwner->GetSex() == pQuestData->nSexLimit, errQuestSex);
 	}
 
-	if (pQuestData->nFinishNpc != INVALID_OBJECT_ID)
+	if (!navigationOnly && pQuestData->nFinishNpc != INVALID_OBJECT_ID)
 	{
+		// CheckNpc verifies the template, current scene instance and distance.
 		PROCESS_ERROR_RET_CODE(CheckNpc(pQuestData->nFinishNpc, qatNpc), errQuestNpcTooFar);
 	}
 
@@ -674,7 +998,8 @@ INT32 CQuestList::CanComplete(INT32 nQuestID)
 
 	for (INT32 nNpcIndex = 0; nNpcIndex < MAX_CONDITION_PER_QUEST; nNpcIndex++)
 	{
-		if (pQuestData->nCheckKillNpcID[nNpcIndex] != INVALID_OBJECT_ID)
+		if (pQuestData->nCheckKillNpcID[nNpcIndex] != INVALID_OBJECT_ID ||
+			pQuestData->nCheckKillNpcGroupID[nNpcIndex] != 0)
 		{
 			INT32 nKillNpcCount = pAcceptedQuest->nKillNpcCount[nNpcIndex];
 			PROCESS_ERROR_RET_CODE(nKillNpcCount >= pQuestData->nCheckKillNpcCnt[nNpcIndex], errQuestNotEnoughKill);
@@ -718,15 +1043,24 @@ INT32 CQuestList::CanComplete(INT32 nQuestID)
 		}
 	}
 
+    if (navigationOnly) {
+        for (int i=0;i<CHECK_KILL_PLAYER_CONDITION;++i) {
+            if (pAcceptedQuest->nKillPlayerCount[i]<pQuestData->nCheckKillPlayerCount[i]) return errQuestKillPlayer;
+            if (pQuestData->nCheckKillBufPlayerBufID[i]!=0 && pAcceptedQuest->nKillBufPlayerCount[i]<pQuestData->nCheckKillBufPlayerCount[i]) return errQuestKillBufPlayer;
+        }
+        return errSuccess;
+    }
+
 	if (pReward->nAwardMoneyType1 != MONEYTYPE_INVALID && pReward->nAwardMoneyAmount1 != 0)
 	{
-		INT32 nMoneyAmount = m_pOwner->GetItemBag()->GetMoney(pReward->nAwardMoneyType1);
-		PROCESS_ERROR_RET_CODE(nMoneyAmount + pReward->nAwardMoneyAmount1 <= MAX_MONEY, errQuestTooMuchMoney);
+		const INT64 nMoneyAmount = m_pOwner->GetItemBag()->GetMoney(pReward->nAwardMoneyType1);
+		const INT64 nSameCurrencyReward = pReward->nAwardMoneyType1 == pReward->nAwardMoneyType2 ? pReward->nAwardMoneyAmount2 : 0;
+		PROCESS_ERROR_RET_CODE(nMoneyAmount + pReward->nAwardMoneyAmount1 + nSameCurrencyReward <= MAX_MONEY, errQuestTooMuchMoney);
 	}
 
 	if (pReward->nAwardMoneyType2 != MONEYTYPE_INVALID && pReward->nAwardMoneyAmount2 != 0)
 	{
-		INT32 nMoneyAmount = m_pOwner->GetItemBag()->GetMoney(pReward->nAwardMoneyType2);
+		const INT64 nMoneyAmount = m_pOwner->GetItemBag()->GetMoney(pReward->nAwardMoneyType2);
 		PROCESS_ERROR_RET_CODE(nMoneyAmount + pReward->nAwardMoneyAmount2 <= MAX_MONEY, errQuestTooMuchMoney);
 	}
 
@@ -773,11 +1107,35 @@ Exit0:
 	return nResult;
 }
 
+#ifndef _ROBOT
+namespace {
+// Shipping ESQT_Auto. The four mine stages and their three predecessors
+// are kill-only, with no choice of reward. Never submit the NPC turn-in 1899.
+void FinishReadyJuniorHunt(CQuestList& quests, CRole* role)
+{
+    for(int id=1901; id<=1907; ++id) {
+        if(!quests.GetAcceptedQuest(id) || quests.IsQuestCompleted(id)) continue;
+        const auto* data=CDataManager<QUEST_DATA>::GetInstance().GetData(id);
+        if(!data || data->nFinishNpc!=INVALID_OBJECT_ID || data->stRewardData.bNeedSelectAward)continue;
+        if(quests.CanComplete(id)!=errSuccess)continue;
+        if(quests.Complete(id)!=errSuccess)continue;
+        auto& msg=CCliMessageHandler::GetInstance();
+        LOG_CHECK_ERROR(msg.DoDLCompleteQuest(role,id));
+        LOG_CHECK_ERROR(msg.DoSaveRole(role,FALSE));
+    }
+}
+}
+#endif
+#include "ws_story.inc"
 INT32 CQuestList::Complete(INT32 nQuestID, INT32 nSelectedAwardIdx)
 {
 	INT32 nResult = errUnknownError;
 	INT32 nRetCode = 0;
-	INT32 nSelectAwardItemTemplateID = 0;
+	#ifndef _ROBOT
+    const int oldStoryLevel=m_pOwner?m_pOwner->GetLevel():0;
+    StoryScope completing(this);
+#endif
+    INT32 nSelectAwardItemTemplateID = 0;
 	INT32 nSelectAwardItemCount = 0;
 	const QUEST_DATA* pQuestData = NULL;
 	const QUEST_REWARD_DATA* pRewardData = NULL;
@@ -789,6 +1147,10 @@ INT32 CQuestList::Complete(INT32 nQuestID, INT32 nSelectedAwardIdx)
 	pQuestData = CDataManager<QUEST_DATA>::GetInstance().GetData(nQuestID);
 	LOG_PROCESS_ERROR(pQuestData);
 
+    // Bring the normal role daily state forward before a real completion;
+    // a quest left accepted across midnight cannot retain yesterday's count.
+    if(nQuestID==WsEmergencyGuideQuest||WsEmergencyGuideSource(nQuestID))m_pOwner->TryDailyRefresh();
+
 	pRewardData = _GetQuestReward(pQuestData);
 	LOG_PROCESS_ERROR(pRewardData);
 
@@ -797,11 +1159,17 @@ INT32 CQuestList::Complete(INT32 nQuestID, INT32 nSelectedAwardIdx)
 	if (pRewardData->bNeedSelectAward)
 	{
 		INT32 nSelectIndex = 0;
-		LOG_PROCESS_ERROR(nSelectedAwardIdx >= 0 && nSelectedAwardIdx < MAX_SELECTABLE_REWARD_COUNT);
-		LOG_PROCESS_ERROR(pRewardData->vecSelectableAwardItemID[nSelectedAwardIdx] != INVALID_OBJECT_ID);
+		// A client without a usable class reward can submit the documented -1
+		// sentinel. Reject the missing/invalid choice as a business error before
+		// mutating quest state; never select a reward on the player's behalf.
+		LOG_PROCESS_ERROR_RET_CODE(nSelectedAwardIdx >= 0 && nSelectedAwardIdx < MAX_SELECTABLE_REWARD_COUNT, errQuestSelectItemClass);
+		LOG_PROCESS_ERROR_RET_CODE(pRewardData->vecSelectableAwardItemID[nSelectedAwardIdx] != INVALID_OBJECT_ID, errQuestSelectItemClass);
 
 		const ITEM_DATA* pNeedSelectItemData = GetItemData(pRewardData->vecSelectableAwardItemID[nSelectedAwardIdx]);
-		LOG_PROCESS_ERROR(pNeedSelectItemData);
+		LOG_PROCESS_ERROR_RET_CODE(pNeedSelectItemData, errQuestSelectItemClass);
+
+		// Validate class before changing quest state or consuming items.
+		LOG_PROCESS_ERROR_RET_CODE(pNeedSelectItemData->m_byRequireClass & (1 << m_pOwner->GetClass()), errQuestSelectItemClass);
 
 		if (pNeedSelectItemData->m_byRequireClass & (1 << m_pOwner->GetClass()))
 		{
@@ -810,7 +1178,11 @@ INT32 CQuestList::Complete(INT32 nQuestID, INT32 nSelectedAwardIdx)
 
 			nSelectAwardItemCount = pRewardData->vecSelectableAwardItemCnt[nSelectedAwardIdx];
 
-			LOG_PROCESS_ERROR_RET_CODE(nSelectAwardItemCount <= m_pOwner->GetItemBag()->GetFreeSlots(CONSLOT_DEFAULT), errQuestItemBagFull);
+			UINT32 nRewardSlots = nSelectAwardItemCount;
+			for (INT32 i = 0; i < MAX_REWARD_PER_QUEST; ++i)
+				if (pRewardData->vecAwardItemID[i] != INVALID_OBJECT_ID)
+					++nRewardSlots;
+			LOG_PROCESS_ERROR_RET_CODE(nRewardSlots <= m_pOwner->GetItemBag()->GetFreeSlots(CONSLOT_DEFAULT), errQuestItemBagFull);
 		}
 
 
@@ -871,6 +1243,10 @@ INT32 CQuestList::Complete(INT32 nQuestID, INT32 nSelectedAwardIdx)
 	if (pQuestData->nQuestID >= 0 && pQuestData->nQuestID < MAX_NORMAL_QUEST_COUNT)
 	{
 		m_byNormalQuest[pQuestData->nQuestID/8] |= (1 << (pQuestData->nQuestID%8));
+	}
+	else if (const auto* milestone=cqyh::quests::FindExtendedMilestone(pQuestData->nQuestID))
+	{
+		m_pOwner->SetVariable(milestone->persisted, 1);
 	}
 	else if (pQuestData->nQuestID >= EMERGENCY_QUEST_START_ID && pQuestData->nQuestID < EMERGENCY_QUEST_START_ID + MAX_EMERGENCY_QUEST_COUNT)
 	{
@@ -1011,8 +1387,9 @@ INT32 CQuestList::Complete(INT32 nQuestID, INT32 nSelectedAwardIdx)
 	{
 		if (pRewardData->vecAwardItemID[nItemIndex] != INVALID_OBJECT_ID)
 		{
-			nRetCode = m_pOwner->GetItemBag()->AddItem(pRewardData->vecAwardItemID[nItemIndex], 
-				pRewardData->vecAwardItemCnt[nItemIndex], ITEMLOG_QUEST_REWARD, 0, FALSE);
+			const INT32 item = pRewardData->vecAwardItemID[nItemIndex];
+			nRetCode = pItemBag->AddItem(item, pRewardData->vecAwardItemCnt[nItemIndex], ITEMLOG_QUEST_REWARD, 0,
+				ShouldBindWsQuestReward(nQuestID, false, nItemIndex, item));
 			LOG_PROCESS_ERROR(nRetCode == errSuccess);
 		}
 	}
@@ -1029,7 +1406,8 @@ INT32 CQuestList::Complete(INT32 nQuestID, INT32 nSelectedAwardIdx)
 
 	if (pRewardData->bNeedSelectAward)
 	{
-		nRetCode = m_pOwner->GetItemBag()->AddItem(nSelectAwardItemTemplateID, nSelectAwardItemCount, ITEMLOG_QUEST_REWARD, 0, FALSE);
+		nRetCode = pItemBag->AddItem(nSelectAwardItemTemplateID, nSelectAwardItemCount, ITEMLOG_QUEST_REWARD, 0,
+			ShouldBindWsQuestReward(nQuestID, true, nSelectedAwardIdx, nSelectAwardItemTemplateID));
 		LOG_PROCESS_ERROR(nRetCode == errSuccess);
 	}
 
@@ -1053,7 +1431,39 @@ INT32 CQuestList::Complete(INT32 nQuestID, INT32 nSelectedAwardIdx)
 		m_dwLastCompleteEmergencyQuestTime = CGameWorld::GetInstance().GetGameTime();
 	}
 
-	CStatistic::GetInstance().OnCompleteQuest(m_pOwner, pQuestData);
+    if(nQuestID==1684)m_pOwner->SetVariable(WsDg01VersionVariable,WsDg01CurrentVersion);
+
+    if(WsEmergencyGuideSource(nQuestID)) {
+        const int count=(std::max)(0,m_pOwner->GetVariable(WsEmergencyGuideProgress));
+        // The authored objective is a milestone of two completions. Saturating
+        // it preserves the native equality condition after a third success.
+        if(count<2)m_pOwner->SetVariable(WsEmergencyGuideProgress,count+1);
+    }
+
+	if (m_pOwner->GetWsTalent().Activate(m_pOwner,nQuestID)) {
+        CCliMessageHandler::GetInstance().DoTalentData(m_pOwner,TRUE,0);
+        CCliMessageHandler::GetInstance().DoSyncRolePow(m_pOwner,m_pOwner);
+    }
+    CStatistic::GetInstance().OnCompleteQuest(m_pOwner, pQuestData);
+
+    if (const auto* hunt=WsHunt(nQuestID);hunt && hunt->next) {
+        const auto* next=CDataManager<QUEST_DATA>::GetInstance().GetData(hunt->next);
+        // AutoStartNext is the authenticated completion of the previous node.
+        // The Gate still accepts only the normal NPC/share request types.
+        if (next && next->nPreQuestID1==nQuestID && CanAccept(next,qatItem,0)==errSuccess)
+            Accept(next->nQuestID);
+    }
+
+#ifndef _ROBOT
+    storyBusy=completing.prior;
+    if(cqyh::story::Contains(nQuestID)||m_pOwner->GetLevel()>oldStoryLevel)
+        ResumeMainStory(true);
+    if(WsDg01Quest(nQuestID)||nQuestID==WsEmergencyGuideQuest||WsEmergencyGuideSource(nQuestID)) {
+        // Save the actual quest removal/reward and its derived daily progress
+        // together, including the native automatic-completion entry point.
+        LOG_CHECK_ERROR(CCliMessageHandler::GetInstance().DoSaveRole(m_pOwner,FALSE));
+    }
+#endif
 
 	nResult = errSuccess;
 Exit0:
@@ -1177,6 +1587,8 @@ BOOL CQuestList::DailyRefresh(void)
 {
 	INT32 nRetCode = 0;
 
+    m_pOwner->SetVariable(WsEmergencyGuideProgress,0);
+
 	for(INT32 nIndex = 0; nIndex < MAX_REPEAT_QUEST_COUNT; nIndex++)
 	{
 		const QUEST_DATA* pQuest = CDataManager<QUEST_DATA>::GetInstance().GetData(REPEAT_QUEST_START_ID + nIndex);
@@ -1270,13 +1682,15 @@ Exit0:
 
 BOOL CQuestList::IsQuestCompleted(INT32 nQuestID)
 {
+	if (const auto* milestone=cqyh::quests::FindExtendedMilestone(nQuestID))
+		return m_pOwner && m_pOwner->GetVariable(milestone->persisted) > 0;
 	if (nQuestID >= 0 && nQuestID < MAX_NORMAL_QUEST_COUNT)
 	{
 		return (m_byNormalQuest[nQuestID /  8] & (1 << (nQuestID % 8))) > 0;
 	}
-	else if (nQuestID >= MAX_NORMAL_QUEST_COUNT && nQuestID < MAX_NORMAL_QUEST_COUNT + MAX_REPEAT_QUEST_COUNT)
+	else if (nQuestID >= REPEAT_QUEST_START_ID && nQuestID < REPEAT_QUEST_START_ID + MAX_REPEAT_QUEST_COUNT)
 	{
-		return m_byRepeatQuest[nQuestID - MAX_NORMAL_QUEST_COUNT] > 0;
+		return m_byRepeatQuest[nQuestID - REPEAT_QUEST_START_ID] > 0;
 	}
 
 	return FALSE;
@@ -1301,7 +1715,7 @@ BOOL CQuestList::CheckNpc(INT32 nNpcTemplateID, INT32 nAcceptType)
 		pNpc = CGameWorld::GetInstance().FindNpc(m_pOwner->GetInteractNpc());
 		PROCESS_ERROR(pNpc);
 
-		PROCESS_ERROR(pNpc->GetNpcData()->nTemplateID == nNpcTemplateID);
+		PROCESS_ERROR(pNpc->GetNpcData() && pNpc->GetNpcData()->nTemplateID == nNpcTemplateID);
 	}
 
 	LOG_PROCESS_ERROR(m_pOwner);
@@ -1486,6 +1900,7 @@ Exit0:
 
 void CQuestList::OnKillNpc(CNpc* pNpc)
 {
+    bool juniorHuntChanged=false;
 	INT32 nRetCode = 0;
 
 	LOG_PROCESS_ERROR(m_pOwner);
@@ -1498,8 +1913,29 @@ void CQuestList::OnKillNpc(CNpc* pNpc)
 		const QUEST_DATA* pQuestData = CDataManager<QUEST_DATA>::GetInstance().GetData(it->nQuestID);
 		LOG_PROCESS_ERROR(pQuestData);
 
+		// These client objectives count the same monster templates only in
+		// the named map. The native quest schema has no CheckKillNpcMap field.
+		INT32 objectiveScene = 0;
+		switch (pQuestData->nQuestID)
+		{
+		case 404: case 10000092: objectiveScene = 102; break;
+		case 455: case 458: objectiveScene = 113; break;
+		case 10000226: objectiveScene = 106; break;
+		case 10000121: case 10000122: case 10000141: case 10000142:
+			objectiveScene = 123;
+			break;
+		}
+		CScene* scene = pNpc->GetScene();
+		if (objectiveScene && (!scene || scene->GetSceneTempID() != objectiveScene))
+			continue;
+
+        const auto* hunt=WsHunt(pQuestData->nQuestID);
+        static_assert(MAX_CONDITION_PER_QUEST==4);
 		for (INT32 nIndex = 0; nIndex < MAX_CONDITION_PER_QUEST; nIndex++)
 		{
+            const int huntMap=hunt ? hunt->objectiveMaps[nIndex] : 0;
+            if (huntMap && (!scene || scene->GetSceneTempID()!=huntMap))
+                continue;
 			if (pQuestData->nCheckKillNpcID[nIndex] == pNpc->GetNpcData()->nTemplateID ||
 				(pQuestData->nCheckKillNpcGroupID[nIndex] != 0 &&
 				pQuestData->nCheckKillNpcGroupID[nIndex] == pNpc->GetNpcData()->nGroupID))
@@ -1509,6 +1945,7 @@ void CQuestList::OnKillNpc(CNpc* pNpc)
 					if ((pQuestData->nQuestType != qtMaster) || m_pOwner->HasMasterRelationshipInTeam())
 					{
 						it->nKillNpcCount[nIndex]++;
+                        if(it->nQuestID>=1901 && it->nQuestID<=1907)juniorHuntChanged=true;
 
 #ifndef _ROBOT
 						nRetCode = CCliMessageHandler::GetInstance().DoUpdateKillNpcCount(
@@ -1544,8 +1981,9 @@ void CQuestList::OnKillNpc(CNpc* pNpc)
 
 		for (INT32 nIndex = 0; nIndex < MAX_CONDITION_PER_QUEST; nIndex++)
 		{
-			if ((pQuestData->nCheckKillNpcID[nIndex] <= MAX_NPC_ID && pQuestData->nCheckKillNpcID[nIndex] == pNpc->GetNpcData()->nTemplateID) || 
-                (pQuestData->nCheckKillNpcID[nIndex] > MAX_NPC_ID && pQuestData->nCheckKillNpcID[nIndex] == pNpc->GetNpcData()->nGroupID))
+			if (pQuestData->nCheckKillNpcID[nIndex] == pNpc->GetNpcData()->nTemplateID ||
+				(pQuestData->nCheckKillNpcID[nIndex] > MAX_NPC_ID && pQuestData->nCheckKillNpcID[nIndex] == pNpc->GetNpcData()->nGroupID) ||
+				(pQuestData->nCheckKillNpcGroupID[nIndex] != 0 && pQuestData->nCheckKillNpcGroupID[nIndex] == pNpc->GetNpcData()->nGroupID))
 			{
 				if (it->nKillNpcCount[nIndex] < pQuestData->nCheckKillNpcCnt[nIndex])
 				{
@@ -1563,6 +2001,11 @@ void CQuestList::OnKillNpc(CNpc* pNpc)
 		}
 	}
 
+#ifndef _ROBOT
+    // Complete erases the accepted row and may append its successor.
+    // Wait until both kill loops finish so this kill cannot count twice.
+    if(juniorHuntChanged)FinishReadyJuniorHunt(*this,m_pOwner);
+#endif
 Exit0:
 	return;
 }
@@ -1684,6 +2127,17 @@ BOOL CQuestList::_CheckVariable(const ACCEPTED_QUEST* pAcceptedQuest, INT32 nVar
 	{
 	case vtRole:
 	case vtItemRecycle:
+#ifndef _ROBOT
+        if (pAcceptedQuest && nIndex==710 && (pAcceptedQuest->nQuestID==10000227 || pAcceptedQuest->nQuestID==10000228))
+            return cqyh::island_faction::CanAcceptDaily(m_pOwner,pAcceptedQuest->nQuestID) &&
+                cqyh::island_faction::DailyContribution(m_pOwner)>=nValue;
+#endif
+        // Brotherhood friendship is cumulative, not an exact-value trigger.
+        if(pAcceptedQuest && nIndex==1067 && pAcceptedQuest->nQuestID>=2035 && pAcceptedQuest->nQuestID<=2037)
+            return m_pOwner->GetVariable(nIndex)>=nValue;
+        // The guide is a milestone, while the real daily fortune counter keeps growing.
+        if (pAcceptedQuest && pAcceptedQuest->nQuestID==1571 && nIndex==664)
+            return m_pOwner->GetVariable(nIndex)>=nValue;
 		PROCESS_ERROR(m_pOwner->GetVariable(nIndex) == nValue);
 		break;
 	case vtQuest:
@@ -1700,7 +2154,13 @@ BOOL CQuestList::_CheckVariable(const ACCEPTED_QUEST* pAcceptedQuest, INT32 nVar
 		{
 			// modified by zhangrui05
 			// To conserve client variables, the client stores ECVT_Quest variables as bits; nValue identifies the bit, so check it bitwise
-			PROCESS_ERROR((m_pOwner->GetClientVariable(nIndex) & (1 << nValue)) > 0);
+			// The UI bit is a projection, never proof of a successful equip.
+#ifndef _ROBOT
+            if (pAcceptedQuest && pAcceptedQuest->nQuestID == cqyh::starter_weapon::Quest &&
+                nIndex == cqyh::starter_weapon::Index && nValue == cqyh::starter_weapon::Bit)
+                return cqyh::starter_weapon::Worn(m_pOwner);
+#endif
+            PROCESS_ERROR((m_pOwner->GetClientVariable(nIndex) & (1 << nValue)) > 0);
 		}
 		break;
 	default:
@@ -1909,6 +2369,7 @@ INT32 CQuestList::GenerateRewardQuest(void)
 {
 	INT32 nRetCode = 0;
 	INT32 nQuestCount = 0;
+	std::vector<INT32> available;
 	
 	ACCEPTED_QUEST_LIST::iterator Iter;	
 
@@ -1936,23 +2397,24 @@ INT32 CQuestList::GenerateRewardQuest(void)
 		}
 	}
 	
-	if (m_nRewardIndex != m_pOwner->GetLevel()/5) // Update index
+	// Pending quests still use the original bracket's persisted mask indices.
+	if (nQuestCount == 0)
 	{
-		memset(&m_qwRewardAccepted, 0, sizeof(m_qwRewardAccepted));
-		m_nRewardIndex = m_pOwner->GetLevel()/5;
+		m_nRewardIndex = CDailyQuestMgr::GetInstance().SelectPage(m_pOwner->GetLevel()/5);
 	}
 
-	while (nQuestCount < MAX_REWARD_QUEST_COUNT_PER_ROLE)
+	for (INT32 index = 0; index < CDailyQuestMgr::GetInstance().GetQuestCount(m_nRewardIndex); ++index)
 	{
-		INT32 nIndex = CDailyQuestMgr::GetInstance().GetRandomQuestIndex(m_nRewardIndex);		//An error means no bounty quests remain for this level
-		PROCESS_ERROR(nIndex>=0 && nIndex<MAX_REWARD_QUEST_COUNT_PER_GROUP);
-
-		if (!(m_qwRewardQuest & ((UINT64)1<<nIndex)) && !(m_qwRewardAccepted & ((UINT64)1<<nIndex)))
-		{
-			m_qwRewardQuest |= ((UINT64)1<<nIndex);
-
-			nQuestCount++;
-		}
+		if (!(m_qwRewardQuest & (UINT64{1} << index)))
+			available.push_back(index);
+	}
+	while (nQuestCount < MAX_REWARD_QUEST_COUNT_PER_ROLE && !available.empty())
+	{
+		const INT32 choice = g_Random(static_cast<INT32>(available.size()));
+		m_qwRewardQuest |= UINT64{1} << available[choice];
+		available[choice] = available.back();
+		available.pop_back();
+		++nQuestCount;
 	}
 
 #ifndef _ROBOT

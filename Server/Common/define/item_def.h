@@ -484,7 +484,11 @@ enum NORMAL_EQUIP_SLOT
     NES_FINGER_R,   ///< Right finger                 Ring
     NES_WRIST_L,    ///< Left wrist                   Bracelet
     NES_WRIST_R,    ///< Right wrist                  Bracelet
-    NES_TOTAL,
+    NES_TOTAL, // Legacy 13 refinement slots; serialized sizes stay unchanged.
+    NES_HONOR = NES_TOTAL,
+    NES_JADE,
+    NES_WARGEAR,    ///< Wargear                      Off-hand equipment
+    NES_EQUIPMENT_TOTAL,
     NES_VISIBLE_TOTAL = NES_BACK + 1
 };
 
@@ -637,9 +641,9 @@ static const INT32 TRADE_TAX = 700; ///< In ten-thousandths, i.e. 7%
 //static const UINT8 INIT_CONTAINER_SIZE[CONSLOT_COUNT] = { NES_TOTAL, 32, 16, NES_TOTAL, 64, DEPOSIT_ITEM_SLOT_TOTAL, 1, 32 };
 
 // Initial slot count (main bag changed to 64 slots)
-static const UINT8 INIT_CONTAINER_SIZE[CONSLOT_COUNT] = { NES_TOTAL, 64, 16, NES_TOTAL, 64, DEPOSIT_ITEM_SLOT_TOTAL, 1, 32 };
+static const UINT8 INIT_CONTAINER_SIZE[CONSLOT_COUNT] = { NES_EQUIPMENT_TOTAL, 64, 16, NES_EQUIPMENT_TOTAL, 64, DEPOSIT_ITEM_SLOT_TOTAL, 1, 32 };
 // Maximum slot count
-static const UINT8 MAX_CONTAINER_SIZE[CONSLOT_COUNT] = { NES_TOTAL, 64, 72, NES_TOTAL, 64, DEPOSIT_ITEM_SLOT_TOTAL, 1, 216 };
+static const UINT8 MAX_CONTAINER_SIZE[CONSLOT_COUNT] = { NES_EQUIPMENT_TOTAL, 64, 216, NES_EQUIPMENT_TOTAL, 64, DEPOSIT_ITEM_SLOT_TOTAL, 1, 216 };
 static const INT32 GM_MAX_ITEM_COUNT = NES_TOTAL + 64 + 72 + NES_TOTAL + 16 + DEPOSIT_ITEM_SLOT_TOTAL + 1;
 
 static const INT32 MAX_RANDOM_ATTR_COUNT = 4;   ///< Random attributes on an item, maximum 4

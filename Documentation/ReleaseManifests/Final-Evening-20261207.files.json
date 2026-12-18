@@ -1,0 +1,205 @@
+{
+  "name": "Final-Evening-20261207",
+  "revision": "2-boss-notices",
+  "scope_from": "2026-12-07T20:00:00+08:00",
+  "created": "2026-12-07T22:55:21.847794+08:00",
+  "branch": "codex/ws-sync-105",
+  "server_console_payload_files": 25,
+  "player_client_payload_files": 0,
+  "remote_touched": false,
+  "gameplay_verified": false,
+  "local_ready": true,
+  "install_script": false,
+  "files": [
+    {
+      "path": "00_先看这里.txt",
+      "bytes": 507,
+      "sha256": "91274dfd1d6fffd048ee2c2b82c4726669d203164618572bddabcea6f5f44dfc"
+    },
+    {
+      "path": "00_统一替换说明.md",
+      "bytes": 8027,
+      "sha256": "9ddd3215863a855275a16430489c3695bab91c34e6c01f37c894a9a8b02465fe"
+    },
+    {
+      "path": "01_服务端覆盖/runtime/bin/auto-learn-skills.flag",
+      "bytes": 3,
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    {
+      "path": "01_服务端覆盖/runtime/bin/commonconfig/scene/MirDg12/MirDg12.scn",
+      "bytes": 22956,
+      "sha256": "847ad3070e08ee8715634b097eb34a079a66dbbda2842ab90bf8350671b09705"
+    },
+    {
+      "path": "01_服务端覆盖/runtime/bin/commonconfig/scene/MirDg12_13/MirDg12_13.scn",
+      "bytes": 19372,
+      "sha256": "17c09a66ff981d5c2458b86b8973f658dffef5da76132c42d3c00d013c26c5e0"
+    },
+    {
+      "path": "01_服务端覆盖/runtime/bin/commonconfig/scene/MirDg13_5/MirDg13_5.scn",
+      "bytes": 53604,
+      "sha256": "efae9fe43bf3ab59c51b8c93bfbda1624884840c5889b33248f95c6db15059ec"
+    },
+    {
+      "path": "01_服务端覆盖/runtime/bin/commonconfig/scene/MirDg15_7/MirDg15_7.scn",
+      "bytes": 20680,
+      "sha256": "7f142e459dc576ad28d3806983a90ff1fd9b0803c339fe38e8b5c2936f4215ee"
+    },
+    {
+      "path": "01_服务端覆盖/runtime/bin/commonconfig/scene/teleports.bin",
+      "bytes": 36964,
+      "sha256": "287e9614659fceea53764a76570a98dc3103f6f6609c13d212c2f2eea188f386"
+    },
+    {
+      "path": "01_服务端覆盖/runtime/bin/commonconfig/script/activity/boss_notices.lua",
+      "bytes": 2969,
+      "sha256": "63c3308e1a91a4ffffe2ad79ed7946f20cec258a990a8b27f0ef79016e65c8c6"
+    },
+    {
+      "path": "01_服务端覆盖/runtime/bin/commonconfig/script/activity/main.lua",
+      "bytes": 36846,
+      "sha256": "19a2c136a66a80da5dbc8f1a161bd030519d2b751cee6ed06d22a055b9bf77c9"
+    },
+    {
+      "path": "01_服务端覆盖/runtime/bin/commonconfig/script/activity/spawn_npc.lua",
+      "bytes": 9872,
+      "sha256": "daf581f45904fb790e424863110283505693d482ed8f6dfcebdc1ef2ac03e845"
+    },
+    {
+      "path": "01_服务端覆盖/runtime/bin/commonconfig/script/create_role/main.lua",
+      "bytes": 7364,
+      "sha256": "12c0abe02b76b913bbfe79283036b7fc6ad92d976c8454b022f2e786943a7e29"
+    },
+    {
+      "path": "01_服务端覆盖/runtime/bin/commonconfig/script/item/ws_destiny.lua",
+      "bytes": 552,
+      "sha256": "8a2b255d20771a1e255a51ef9d4ac99557c3f98713bfa937fb2c477f8fc266e6"
+    },
+    {
+      "path": "01_服务端覆盖/runtime/bin/commonconfig/script/level/main.lua",
+      "bytes": 11732,
+      "sha256": "30b4da5bd5d447f6f4e563008a701a65212c8efaf61ee30c457dffb51f7897be"
+    },
+    {
+      "path": "01_服务端覆盖/runtime/bin/commonconfig/script/load_role/main.lua",
+      "bytes": 1669,
+      "sha256": "22bf93ec1a6f27cad37b8025cf41834f244381e8e9b14afb4f3c72b3071c413e"
+    },
+    {
+      "path": "01_服务端覆盖/runtime/bin/commonconfig/setting/drop_npc_id.txt",
+      "bytes": 2421384,
+      "sha256": "adf1d011b54d3eb4d44b7c7d41572a24ec1e47284da83aba2f856ca647da6bc5"
+    },
+    {
+      "path": "01_服务端覆盖/runtime/bin/commonconfig/setting/npc.txt",
+      "bytes": 2038456,
+      "sha256": "fa3248fdb12905dd3f9af2385db5348e484507309dc228b5bcbae4fa6e38f3bb"
+    },
+    {
+      "path": "01_服务端覆盖/runtime/bin/commonconfig/setting/scene.txt",
+      "bytes": 149532,
+      "sha256": "90c5943599ce004fe2e3d39a7e26366781fd7ed90ffa3a38fcd3953bd0921e3e"
+    },
+    {
+      "path": "01_服务端覆盖/runtime/bin/commonconfig/setting/shop.txt",
+      "bytes": 75840,
+      "sha256": "f57ef93ad15b3ec371d29f802556890a39aebbc10dd692c583f10cf101d32998"
+    },
+    {
+      "path": "01_服务端覆盖/runtime/bin/commonconfig/setting/spell.txt",
+      "bytes": 4467454,
+      "sha256": "be28ed7b3d430bdd61d4c0e93f0a5d0cda634a34f72b39d8f4515966e172a1f5"
+    },
+    {
+      "path": "01_服务端覆盖/runtime/bin/commonconfig/setting/ws_quest_locations.txt",
+      "bytes": 9588,
+      "sha256": "90216b17e83f34443d5d69dd25f4c17497fd6d0e0ed9861e8f436bf0567e0205"
+    },
+    {
+      "path": "01_服务端覆盖/runtime/bin/gameserver/gameserver64.exe",
+      "bytes": 24700928,
+      "sha256": "990689846187503749b05bd845fb92187ec917d63aad09b7e174a1badfba302f"
+    },
+    {
+      "path": "01_服务端覆盖/runtime/bin/gateserver/gateserver64.exe",
+      "bytes": 9994752,
+      "sha256": "897796c19267965c8c1c06472881540b8d41e5ecce5646b3a8970a1deacb4053"
+    },
+    {
+      "path": "01_服务端覆盖/runtime/bin/ws-teleport-link-map.txt",
+      "bytes": 5574,
+      "sha256": "a99e2c1b05f952bfefdedd944c23b320e5a9415135fd6f53761b659c9efe373b"
+    },
+    {
+      "path": "01_服务端覆盖/runtime/reference/GlobalMapsInfos.upk",
+      "bytes": 5031171,
+      "sha256": "d23a5606c60cb32ec2c8e8d6e8ab48fc3e87dfcfed9dab114b16c1573ebf062f"
+    },
+    {
+      "path": "01_服务端覆盖/runtime/teleport_link_index.py",
+      "bytes": 1228,
+      "sha256": "ec9f7fdd84186eb61499bc404b713d3fcd32df77861403118e8d133d879d87ae"
+    },
+    {
+      "path": "01_服务端覆盖/开区管理控制台/开区管理控制台.exe",
+      "bytes": 163115081,
+      "sha256": "66683fc013b84aaf9197ae82a427d40d8f5fd8e226435578e28403b1d5096ad0"
+    },
+    {
+      "path": "02_客户端说明/本次无需更新客户端.txt",
+      "bytes": 319,
+      "sha256": "9e89a2956a189dc0c901c7bce6f835997964c9dfd873f80659472efa8b92dfaf"
+    },
+    {
+      "path": "03_专题修改记录/BOSS刷新和树妖.md",
+      "bytes": 9102,
+      "sha256": "459c21a14039046f49980be33f4e18ca5ad358083b9d9f031a1e9bd6a5fa7f49"
+    },
+    {
+      "path": "03_专题修改记录/初始技能和命运礼盒.md",
+      "bytes": 5004,
+      "sha256": "59a2976b039ad1f8b186b1fc0c93434ff2e26e300214783d211a542b99a42c03"
+    },
+    {
+      "path": "03_专题修改记录/地图法阵.md",
+      "bytes": 4800,
+      "sha256": "714ad1c09c86c2086aff16cb0085a2894e53017cc4a5623894fd645f570fc6a6"
+    },
+    {
+      "path": "03_专题修改记录/战魂.md",
+      "bytes": 4662,
+      "sha256": "d0e3cba55bbae094899eedd9ce672bb67e003075370ff9160d68e38958b900d6"
+    },
+    {
+      "path": "03_专题修改记录/沃玛教主五任务.md",
+      "bytes": 2474,
+      "sha256": "5d4b037ce30a8472611b69c8f9f69c6d2347cefb60ea1fd0e9ea3c2a41622078"
+    },
+    {
+      "path": "04_关键行对照_不要覆盖成整表/drop_npc_id.txt.关键行.tsv",
+      "bytes": 8917,
+      "sha256": "2de2c38ec1a9e493d4fc8d39b30cf438a538ccdc31ec5d1916e980a37b962cba"
+    },
+    {
+      "path": "04_关键行对照_不要覆盖成整表/npc.txt.关键行.tsv",
+      "bytes": 2420,
+      "sha256": "e02b6996b54dedf821c4e2f8e6920d2126b1ef46448a5e32e36e986fadacd7cc"
+    },
+    {
+      "path": "04_关键行对照_不要覆盖成整表/shop.txt.关键行.tsv",
+      "bytes": 723,
+      "sha256": "f8dc6051df2ad1e364227325c0a6ef8a61e9d3c4e94a4ed8cc51950b71005fae"
+    },
+    {
+      "path": "04_关键行对照_不要覆盖成整表/spell.txt.关键行.tsv",
+      "bytes": 7232,
+      "sha256": "7937bcce093301b1841f7485c743115421c15556ba03b16c599392b80fd2a3e3"
+    },
+    {
+      "path": "04_关键行对照_不要覆盖成整表/说明.txt",
+      "bytes": 189,
+      "sha256": "82ee12c4031c7a52e28c4448006a81f52f899bb602621a7355123a515056acd0"
+    }
+  ]
+}

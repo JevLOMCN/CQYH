@@ -1,0 +1,34 @@
+{
+  "success": true,
+  "skill": 3008,
+  "rune": 1,
+  "owned_roles_only": true,
+  "gui_verified": false,
+  "god_for_outgoing_only": true,
+  "natural_rng_only": true,
+  "role": 1633,
+  "normal_book_learning": {
+    "book": 33008,
+    "skill": 3008,
+    "before": 1,
+    "after": 0,
+    "acknowledged_level": 0
+  },
+  "pet": 268511256,
+  "holy_hits": [
+    {
+      "caster": 268511256,
+      "spell": 6049,
+      "target": 268511257,
+      "delta": -52
+    }
+  ],
+  "burn_states": [
+    {
+      "aura": 60490,
+      "instance": 402653184,
+      "caster": 268511256,
+      "duration": 6000
+    }
+  ]
+}

@@ -308,22 +308,57 @@ function DelTitle(roleName, id)
 	end
 end
 
-function AddItem(id, count)
-	local name = id;
+-- Wing materials retain the old English search terms and accept both Chinese spellings.
+local wingMaterialNames = {
+    ['初级吉光片羽']=90411, ['初级吉光之羽']=90411, ['Beginner Glimmer Fragment']=90411,
+    ['中级吉光片羽']=90412, ['中级吉光之羽']=90412, ['Intermediate Glimmer Fragment']=90412,
+    ['高级吉光片羽']=90413, ['高级吉光之羽']=90413, ['Advanced Auspicious Light Fragment']=90413,
+    ['特级吉光片羽']=90414, ['特级吉光之羽']=90414
+}
+local sorcererBookIds = {
+    ['妖术弹']=37001, ['demonic art bolt']=37001,
+    ['邪爪握']=37002, ['evil claw grip']=37002,
+    ['灵魂冲击']=37003, ['soul strike']=37003,
+    ['驭魂咒']=37004, ['soul control curse']=37004,
+    ['扰心咒']=37005, ['mind disturbing curse']=37005,
+    ['妖能化晶']=37006, ['demonic energy crystallization']=37006,
+    ['魂冲咒']=37007, ['soul rush curse']=37007,
+    ['灭魂']=37008, ['soul extinction']=37008,
+    ['离怨咒']=37009, ['resentment-parting curse']=37009,
+    ['汲魂咒']=37010, ['soul absorb curse']=37010,
+    ['锁灵咒']=37011, ['spirit lock curse']=37011,
+    ['御冥咒']=37012, ['netherworld guard curse']=37012,
+    ['妖影幻形']=37013, ['demon shadow transformation']=37013,
+    ['觉醒·妖力灌体']=37014, ['awakening: demon power infusion']=37014,
+    ['觉醒·御魔咒']=37015, ['awakening: demon ward curse']=37015,
+    ['觉醒·妖能吞噬']=37016, ['awakening: demon energy devour']=37016,
+}
+function AddItem(id, count, ...)
+    -- The GM console may split multi-word English names into Lua arguments.
     if type(id) == 'string' then
-		local newid = CDataManager_ITEM_DATA_:GetInstance():GetID(id);
-		if newid == 0 then
-		    newid = CDataManager_EQUIP_DATA_:GetInstance():GetID(id);
-		end
-		id = newid;
-		echo('道具'..name..'的ID为'..id);
+        local name = id:match('^%s*(.-)%s*$')
+        if select('#', ...) > 0 or (type(count)=='string' and not tonumber(count)) then
+            local parts = {name, count, ...}
+            local last = #parts
+            count = tonumber(parts[last])
+            if count then last = last - 1 end
+            name = table.concat(parts, ' ', 1, last)
+            if not sorcererBookIds[name:lower()] then echo('未找到道具，请核对名称和数量'); return false end
+        end
+        id = tonumber(name) or sorcererBookIds[name:lower()] or wingMaterialNames[name] or CDataManager_ITEM_DATA_:GetInstance():GetID(name)
+        if not id or id == 0 then id = CDataManager_EQUIP_DATA_:GetInstance():GetID(name) end
     end
-    if not count then
-        count = 1;
-		echo('未指定道具堆叠数量，默认设置为1');
+    if type(id) ~= 'number' or id < 99 or id > 2147483647 or id ~= math.floor(id) then
+        echo('未找到道具，请核对名称或编号'); return false
     end
-	role:GetItemBag():AddItem(id, count, ITEMLOG_GM_COMMAND, 0, false)
-	echo('添加道具'..id..'成功');
+    if count == nil then count = 1 else count = tonumber(count) end
+    if not count or count <= 0 or count > 2147483647 or count ~= math.floor(count) then
+        echo('道具数量必须为正整数'); return false
+    end
+    local result = role:GetItemBag():AddItem(id, count, ITEMLOG_GM_COMMAND, 0, false)
+    if result ~= errSuccess then echo('添加道具失败，返回码 '..tostring(result)); return false end
+    echo('添加道具'..id..'成功')
+    return true
 end
 
 function FocusInfo()

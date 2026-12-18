@@ -1,0 +1,33 @@
+{
+  "observed_failure": "Managed OWNCONS1 kind2 count0 epoch2 signed at00:47:24; Native rejected module/native signatures before675/UI invocation",
+  "native_entry_rva": "0xb40d20",
+  "actual_prefix": "405556574154415541564157",
+  "retired_prefix": "5556574154415541564157",
+  "defect": "Signature copied from mnemonic representation omitted the actual REX40 prefix",
+  "static_attestation_mask_before": "0xf7",
+  "static_attestation_mask_after": "0xff",
+  "synthesized_known_dispatch_owner_mask": "0x1ff",
+  "live_dispatch_captured": false,
+  "native_materialized_compile_exit_code": 0,
+  "native_parser_checks": 115,
+  "header_sha256": "86092475976091D4C84A2E00C2DC754746DB6567871C9D51D828D63233846002",
+  "snapshot_inputs": {
+    "MMOGame-Win64-Shipping.exe.text.bin": "C0C1E4921F7F7A2E5BFCC83C10D2749717BDC6126433CD9EF3061A2DD98B84C5",
+    "MMOGame-Win64-Shipping.exe.rdata.bin": "F0698F4215430CD929EF52A76768DF74AF64E46DC388AFC6B5649C555E901FDA"
+  },
+  "evidence_logs": {
+    "C:\\CQYH\\swvenClassis\\Logs\\swven-20261212-003601-60f73fbe\\role-dispatch-5520.log": "01FEEC8B537A59D59236B51242E23DF2B75290D80CDCD85979FD4DBA49F49CD4",
+    "C:\\CQYH\\swvenClassis\\Logs\\swven-20261212-003601-60f73fbe\\native-launch.log": "82BC19B27E91B70F54D58D0ED7FA262E79BD0F6D76EBC321D026C3636A37E72E"
+  },
+  "artifacts": {
+    "snapshot-native-checks.cpp": "BB0E9BBF4D9F1D53A1919C25C7B00A4EFA0F978E07C697E07B4AC4FE35F1E93C",
+    "snapshot-native-checks.exe": "42A319D739CBF52F73EA57AB6F71F6051F07BD48E849298517EA1F96879E22F8",
+    "native-materialized.obj": "1EBCE145A2CEDA1775BE332408932FB45B995035092AC284877314C25979A211",
+    "native-checks.exe": "6EF452974FCF7886925B7DEC835D15A6D4DB576837107C1E85CC5E5989C1CE20"
+  },
+  "actual_source_modified": false,
+  "production_built": false,
+  "local_game_or_service_started": false,
+  "remote_touched": false,
+  "gui_verified": false
+}

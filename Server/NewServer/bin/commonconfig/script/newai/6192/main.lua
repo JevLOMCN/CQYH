@@ -27,47 +27,47 @@ function AddSocket(slot)
 	
 	-- Check the return value
 	if nResult == 1802 then
-		RoleObj:GetScene():Say(RoleObj:GetObjID(), cltTvShow, "Item does not exist");
+		RoleObj:GetScene():Say(RoleObj:GetObjID(), cltTvShow, "物品不存在");
 		return brvFail;
 	end
 	if nResult == 1816 then
-		RoleObj:GetScene():Say(RoleObj:GetObjID(), cltTvShow, "Currently running a stall");
+		RoleObj:GetScene():Say(RoleObj:GetObjID(), cltTvShow, "当前正在摆摊中");
 		return brvFail;
 	end
 	if nResult == 1817 then
-		RoleObj:GetScene():Say(RoleObj:GetObjID(), cltTvShow, "Currently trading");
+		RoleObj:GetScene():Say(RoleObj:GetObjID(), cltTvShow, "当前正在交易中");
 		return brvFail;
 	end
 	if nResult == 1836 then
-		RoleObj:GetScene():Say(RoleObj:GetObjID(), cltTvShow, "Cannot operate while dead");
+		RoleObj:GetScene():Say(RoleObj:GetObjID(), cltTvShow, "死亡状态无法操作");
 		return brvFail;
 	end
 	if nResult == 10001 then
-		RoleObj:GetScene():Say(RoleObj:GetObjID(), cltTvShow, "Equipment does not exist");
+		RoleObj:GetScene():Say(RoleObj:GetObjID(), cltTvShow, "装备不存在");
 		return brvFail;
 	end
 	if nResult == 10002 then
-		RoleObj:GetScene():Say(RoleObj:GetObjID(), cltTvShow, "This equipment cannot be socketed");
+		RoleObj:GetScene():Say(RoleObj:GetObjID(), cltTvShow, "该装备不能打孔");
 		return brvFail;
 	end
 	if nResult == 10003 then
-		RoleObj:GetScene():Say(RoleObj:GetObjID(), cltTvShow, "This equipment cannot be socketed any further");
+		RoleObj:GetScene():Say(RoleObj:GetObjID(), cltTvShow, "该装备无法再继续打孔");
 		return brvFail;
 	end
 	if nResult == 10004 then
-		RoleObj:GetScene():Say(RoleObj:GetObjID(), cltTvShow, "Unknown socketing position error");
+		RoleObj:GetScene():Say(RoleObj:GetObjID(), cltTvShow, "打孔位置未知错误");
 		return brvFail;
 	end
 	if nResult == 10005 then
-		RoleObj:GetScene():Say(RoleObj:GetObjID(), cltTvShow, "Error getting socket material cost amount");
+		RoleObj:GetScene():Say(RoleObj:GetObjID(), cltTvShow, "获取打孔材料消耗数量错误");
 		return brvFail;
 	end
 	if nResult == 10006 then
-		RoleObj:GetScene():Say(RoleObj:GetObjID(), cltTvShow, "Not enough socketing materials");
+		RoleObj:GetScene():Say(RoleObj:GetObjID(), cltTvShow, "打孔材料数量不够");
 		return brvFail;
 	end
 	if nResult == 20000 then
-		RoleObj:GetScene():Say(RoleObj:GetObjID(), cltTvShow, "Socketing successful");
+		RoleObj:GetScene():Say(RoleObj:GetObjID(), cltTvShow, "打孔成功");
 		return brvFail;
 	end
 	
@@ -117,19 +117,19 @@ function SetSocketColor(slot, color)
 
 	-- Check the return value
 	if nResult == 1802 then
-		RoleObj:GetScene():Say(RoleObj:GetObjID(), cltTvShow, "Item does not exist");
+		RoleObj:GetScene():Say(RoleObj:GetObjID(), cltTvShow, "物品不存在");
 		return brvFail;
 	end
 	if nResult == 1816 then
-		RoleObj:GetScene():Say(RoleObj:GetObjID(), cltTvShow, "Currently running a stall");
+		RoleObj:GetScene():Say(RoleObj:GetObjID(), cltTvShow, "当前正在摆摊中");
 		return brvFail;
 	end
 	if nResult == 1817 then
-		RoleObj:GetScene():Say(RoleObj:GetObjID(), cltTvShow, "Currently trading");
+		RoleObj:GetScene():Say(RoleObj:GetObjID(), cltTvShow, "当前正在交易中");
 		return brvFail;
 	end
 	if nResult == 1836 then
-		RoleObj:GetScene():Say(RoleObj:GetObjID(), cltTvShow, "Cannot operate while dead");
+		RoleObj:GetScene():Say(RoleObj:GetObjID(), cltTvShow, "死亡状态无法操作");
 		return brvFail;
 	end
 	
@@ -158,7 +158,7 @@ function SetSocketColor(slot, color)
 	--	return brvFail;
 	--end
 	if nResult == 30000 then
-		RoleObj:GetScene():Say(RoleObj:GetObjID(), cltTvShow, "Carving succeeded");
+		RoleObj:GetScene():Say(RoleObj:GetObjID(), cltTvShow, "雕色成功");
 		return brvFail;
 	end
 	
@@ -488,16 +488,16 @@ end
 function QueryRoleRootCount()
 	local roleObj = g_oGameWorld:FindValidRole(get_ctx_role_id());
 	
-	local msg_Warrior = string.format("Warrior node-[Normal-%d]-[Advanced-%d]", roleObj:GetRuneRootCount(rrrNormal,clsWarrior), roleObj:GetRuneRootCount(rrrAdvanced,clsWarrior));
+	local msg_Warrior = string.format("战士节点-[普通-%d]-[高级-%d]", roleObj:GetRuneRootCount(rrrNormal,clsWarrior), roleObj:GetRuneRootCount(rrrAdvanced,clsWarrior));
 	roleObj:GetScene():Say(roleObj:GetObjID(), cltDialog, msg_Warrior);
 	
-	local msg_Mage = string.format("Mage node-[Normal-%d]-[Advanced-%d]", roleObj:GetRuneRootCount(rrrNormal,clsMage), roleObj:GetRuneRootCount(rrrAdvanced,clsMage));
+	local msg_Mage = string.format("法师节点-[普通-%d]-[高级-%d]", roleObj:GetRuneRootCount(rrrNormal,clsMage), roleObj:GetRuneRootCount(rrrAdvanced,clsMage));
 	roleObj:GetScene():Say(roleObj:GetObjID(), cltDialog, msg_Mage);
 	
-	local msg_Taoist = string.format("Taoist node-[Normal-%d]-[Advanced-%d]", roleObj:GetRuneRootCount(rrrNormal,clsTaoist), roleObj:GetRuneRootCount(rrrAdvanced,clsTaoist));
+	local msg_Taoist = string.format("道士节点-[普通-%d]-[高级-%d]", roleObj:GetRuneRootCount(rrrNormal,clsTaoist), roleObj:GetRuneRootCount(rrrAdvanced,clsTaoist));
 	roleObj:GetScene():Say(roleObj:GetObjID(), cltDialog, msg_Taoist);
 	
-	local msg_Luck = string.format("Blessing Oil node-[%d]", roleObj:GetLuckRootCount());
+	local msg_Luck = string.format("祝福油节点-[%d]", roleObj:GetLuckRootCount());
 	roleObj:GetScene():Say(roleObj:GetObjID(), cltDialog, msg_Luck);
 	
 	return brvSuccess;
@@ -611,4 +611,5 @@ end
 ]]--
 
 
+Include("script/newai/6192/ws_exchange.lua")
 Include("script/newai/6192/main.uh")

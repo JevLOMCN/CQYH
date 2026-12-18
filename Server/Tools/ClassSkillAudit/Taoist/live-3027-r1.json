@@ -1,0 +1,138 @@
+{
+  "success": true,
+  "rune": 1,
+  "owned_roles_only": true,
+  "gui_verified": false,
+  "invincible": false,
+  "owner": 1275,
+  "ally": 1276,
+  "normal_book_learning": {
+    "book": 33020,
+    "skill": 3027,
+    "before": 1,
+    "after": 0,
+    "acknowledged_level": 0
+  },
+  "rank": {
+    "rune": 1,
+    "level": 0
+  },
+  "geometry": {
+    "owner": [
+      32592,
+      3536
+    ],
+    "ally": [
+      32592,
+      3664
+    ],
+    "center": [
+      32592,
+      3664
+    ],
+    "enemies": {
+      "268511140": [
+        32592,
+        3728
+      ],
+      "268511141": [
+        32656,
+        3664
+      ]
+    }
+  },
+  "baseline_incoming": [
+    {
+      "caster": 268511141,
+      "spell": 3664,
+      "target": 1276,
+      "delta": -11
+    },
+    {
+      "caster": 268511140,
+      "spell": 3664,
+      "target": 1276,
+      "delta": -5
+    },
+    {
+      "caster": 268511141,
+      "spell": 3664,
+      "target": 1276,
+      "delta": -7
+    },
+    {
+      "caster": 268511140,
+      "spell": 3664,
+      "target": 1276,
+      "delta": -6
+    }
+  ],
+  "damage_hits": [
+    {
+      "caster": 1275,
+      "spell": 3027,
+      "target": 268511141,
+      "delta": -46
+    },
+    {
+      "caster": 1275,
+      "spell": 3027,
+      "target": 268511140,
+      "delta": -42
+    }
+  ],
+  "self_states": [
+    {
+      "aura": 30276,
+      "instance": 2,
+      "caster": 1275,
+      "duration": 5062
+    }
+  ],
+  "ally_states": [
+    {
+      "aura": 30270,
+      "instance": 2,
+      "caster": 1275,
+      "duration": 3062
+    }
+  ],
+  "resources": {
+    "mp_before": 1003,
+    "mp_updates": [
+      953
+    ],
+    "runes_before": 600,
+    "runes_after": 599
+  },
+  "cooldown_errors": [
+    "Game returned error 1306"
+  ],
+  "protected_incoming": [
+    {
+      "caster": 268511141,
+      "spell": 3664,
+      "target": 1276,
+      "delta": 0
+    },
+    {
+      "caster": 268511140,
+      "spell": 3664,
+      "target": 1276,
+      "delta": 0
+    },
+    {
+      "caster": 268511141,
+      "spell": 3664,
+      "target": 1276,
+      "delta": 0
+    },
+    {
+      "caster": 268511140,
+      "spell": 3664,
+      "target": 1276,
+      "delta": 0
+    }
+  ],
+  "errors": []
+}

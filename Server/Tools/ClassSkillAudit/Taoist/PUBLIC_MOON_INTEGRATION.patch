@@ -1,0 +1,37 @@
+--- a/Server/NewServer/src/gameworld/attribute/char_modifier.cpp
++++ b/Server/NewServer/src/gameworld/attribute/char_modifier.cpp
+@@ -7127,6 +7127,8 @@
+ 
+     poRole = static_cast<CRole*>(poChar);
+ 
++    if(poRole->GetClass()==clsTaoist && poRole->GetPendingSpell() && (poRole->GetPendingSpell()->GetID()==3003 || poRole->GetPendingSpell()->GetID()==3008))
++        return cqyh::taoist::CorePetCount(poRole)<nParam1?mrcTrue:mrcFalse;
+     PROCESS_SUCCESS(poRole->GetPetCount() >= nParam1);
+ 
+     return mrcTrue;
+@@ -9890,6 +9892,7 @@
+     CCharacter* caster = static_cast<CCharacter*>(object);
+     if (rollback || !caster || caster->IsDead()) return mrcFalse;
+     if (family==1042 || family==1043 || family==1046 || family==1047 || family==1049 || family==1050 || family==1051)return cqyh::warrior::OnCast(caster,family,phase);
++    if (family == 3024)return cqyh::taoist::OnCast(caster,family,phase);
+     if (family == 1541) return cqyh::rogue_dart::OnCast(caster,phase != 0);
+     if (family == 1538) return cqyh::rogue_cold::OnCast(caster,phase != 0);
+     if (family == 1537) return cqyh::rogue_blink::Pulse(caster);
+--- a/Server/NewServer/src/gameworld/object/npc.cpp
++++ b/Server/NewServer/src/gameworld/object/npc.cpp
+@@ -3,6 +3,7 @@
+ #include "npc.h"
+ #include "sorcerer_summon.h"
+ #include "rogue_guard.h"
++#include "taoist_skills.h"
+ 
+ #include "utf8.h"
+ #include <tchar.h>  // Add this header
+@@ -271,6 +272,7 @@
+ 
+     if (!cqyh::sorcerer_summon::Tick(this)) return TRUE;
+     if (!cqyh::rogue_guard::Tick(this)) return TRUE;
++    if (!cqyh::taoist::TickMoon(this)) return TRUE;
+ 
+     nRetCode = CCharacter::MainLoop();
+     LOG_PROCESS_ERROR(nRetCode);

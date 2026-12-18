@@ -8,6 +8,28 @@
 #include "scene_data.h"
 
 #define NO_ITEM 0xFFFF
+#include <unordered_map>
+#include <chrono>
+namespace {
+using InvitationClock = std::chrono::steady_clock;
+// Owned by the game loop. Keep CTrade layout unchanged for embedded role objects.
+std::unordered_map<const CTrade*, InvitationClock::time_point> invitationExpiry;
+}
+
+void CTrade::CancelInvitation()
+{
+    if (m_state == etsAsking || m_state == etsBeingAsked)
+        Clear(TRUE);
+}
+
+void CTrade::CheckInvitation()
+{
+    if (m_state != etsAsking && m_state != etsBeingAsked) return;
+    const auto it = invitationExpiry.find(this);
+    if (it == invitationExpiry.end() || InvitationClock::now() >= it->second ||
+        !m_pTradeTarget || !m_pOwner->CheckDistance(m_pTradeTarget))
+        CancelInvitation();
+}
 
 CTrade::CTrade()
 {
@@ -22,10 +44,9 @@ void CTrade::Clear(BOOL bClearTarget/*=true*/)
 {
     if (m_state != etsFree)
     {
-        LOG_CHECK_ERROR(m_pTradeTarget);
-        LOG_CHECK_ERROR(m_pTradeTarget->GetTrade()->m_state != etsFree);
+        invitationExpiry.erase(this);
 
-        if (bClearTarget && m_pTradeTarget)
+        if (bClearTarget && m_pTradeTarget && m_pTradeTarget->GetTrade()->m_pTradeTarget == m_pOwner)
         {
             m_pTradeTarget->GetTrade()->Clear(FALSE);
         }
@@ -85,6 +106,9 @@ INT32 CTrade::AskTrade(UINT32 dwRoleID)
     m_pTradeTarget = pTargetRole;
     pTargetTrade->m_pTradeTarget = m_pOwner;
     
+    { const auto deadline = InvitationClock::now() + std::chrono::seconds(30);
+    invitationExpiry[this] = deadline;
+    invitationExpiry[pTargetTrade] = deadline; }
     m_state = etsAsking;
     _BroadcastStateChange();
 
@@ -103,6 +127,7 @@ INT32 CTrade::AcceptTrade(UINT32 dwRoleID)
     CRole* pTargetRole = CGameWorld::GetInstance().FindValidRole(dwRoleID);
     CTrade* pTargetTrade = NULL;
 
+    CheckInvitation();
     PROCESS_ERROR_RET_CODE(m_state == etsBeingAsked, errTradeWrongState);
     LOG_PROCESS_ERROR_RET_CODE(m_pTradeTarget, errTradeUnknown);
     PROCESS_ERROR_RET_CODE(m_pTradeTarget == pTargetRole, errTradeTargetNotFound);
@@ -114,9 +139,11 @@ INT32 CTrade::AcceptTrade(UINT32 dwRoleID)
     LOG_PROCESS_ERROR_RET_CODE(pTargetTrade->m_state == etsAsking, errTradeUnknown);
     LOG_PROCESS_ERROR_RET_CODE(pTargetTrade->m_pTradeTarget == m_pOwner, errTradeUnknown);
 
+    invitationExpiry.erase(this);
+    invitationExpiry.erase(pTargetTrade);
     m_state = etsTrading;
     _BroadcastStateChange();
-    
+
     pTargetTrade->m_state = etsTrading;
     pTargetTrade->_BroadcastStateChange();
 
@@ -240,8 +267,7 @@ INT32 CTrade::ConfirmTrade()
 	{
 		INT32 nRet = _CommitTrade();
 
-		if (nRet == errSuccess)
-			Clear(true);
+		Clear(true); // A rejected commit must not strand two confirmed roles.
 
 		return nRet;
 	}

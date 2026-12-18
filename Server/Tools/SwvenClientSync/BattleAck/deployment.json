@@ -1,0 +1,13 @@
+{
+  "local_time": "2026-12-11 21:48:02",
+  "scope": "local-only",
+  "target": "C:\\CQYH\\swvenClassis\\JinlinLauncher.exe",
+  "backup": "D:\\1.05\\client-archives\\swven-battle-ack-20261211-214755",
+  "old_sha256": "35CC772712C603719EE5DC92C66617A565197F32103ECF2BA40B2B8FD0E57238",
+  "new_sha256": "908D032284B9EF064E157F3C4AD3453710F71BCC75339E6234C783ABEA07C7A9",
+  "client_replaced": true,
+  "server_restarted": false,
+  "remote_touched": false,
+  "checks": 167,
+  "gui_verified": false
+}

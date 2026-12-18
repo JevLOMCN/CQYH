@@ -1,0 +1,73 @@
+{
+  "success": true,
+  "ws_verified": true,
+  "gui_verified": false,
+  "gs_sha256": "de14af6e7909a00024180f554590ab39d6d5aaf022a935d0ef3343cf8d0bdbea",
+  "evidence": [
+    {
+      "path": "D:\\1.05\\1.05CQYH\\CQYH\\Server\\Tools\\ClassSkillAudit\\Mage\\live-rune1-4.json",
+      "sha256": "3908714cebb2b8b33fdfbeb6c0a9eeb96a5056aca3a8b5af7cd3d83c2978ac1f"
+    },
+    {
+      "path": "D:\\1.05\\1.05CQYH\\CQYH\\Server\\Tools\\ClassSkillAudit\\Mage\\live-rune2-3.json",
+      "sha256": "52fa52216258c1a26519519b63a4d3e21109b75721951016fb3f81b7f5e20288"
+    },
+    {
+      "path": "D:\\1.05\\1.05CQYH\\CQYH\\Server\\Tools\\ClassSkillAudit\\Mage\\live-rune3-2.json",
+      "sha256": "d5f803287916ba1e8b4f5e241ec8e41282967a1e3064399c607a6c6214381ca8"
+    }
+  ],
+  "burn_deltas": [
+    -6,
+    -6,
+    -6,
+    -6,
+    -6
+  ],
+  "lightning_attribute_changes": [
+    {
+      "attr": 21,
+      "value": 15
+    },
+    {
+      "attr": 22,
+      "value": 1000
+    },
+    {
+      "attr": 18,
+      "value": 8
+    },
+    {
+      "attr": 19,
+      "value": 12
+    },
+    {
+      "attr": 9,
+      "value": 19
+    },
+    {
+      "attr": 9,
+      "value": 9
+    }
+  ],
+  "ice_attribute_changes": [
+    {
+      "attr": 18,
+      "value": 11
+    },
+    {
+      "attr": 19,
+      "value": 15
+    },
+    {
+      "attr": 18,
+      "value": 8
+    },
+    {
+      "attr": 19,
+      "value": 12
+    }
+  ],
+  "scope": "Three real normal-cast rune effects, natural expiry/removal and rollback asserted by successful probes",
+  "reconstructed_boundary": "Ice slow magnitude188ms, native rank coefficient and WS first2s burn retained; no official numeric equivalence or GUI claim"
+}

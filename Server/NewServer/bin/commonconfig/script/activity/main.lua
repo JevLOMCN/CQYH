@@ -1,4 +1,4 @@
-LoadPackage("chat_def.pkg")
+﻿LoadPackage("chat_def.pkg")
 LoadPackage("global_config.pkg")
 LoadPackage("arena_mgr.pkg")
 LoadPackage("ranklist.pkg")
@@ -6,6 +6,7 @@ LoadPackage("ranklist.pkg")
 Include("script/include/activity.lh")
 Include("script/final_gm/ms.lua")
 Include("script/activity/spawn_npc.lua")
+Include("script/activity/boss_notices.lua")
 Include("script/arena/main.lua");
 Include("script/guild/main.lua");
 
@@ -121,7 +122,7 @@ end
 
 -- Experience Arena opens in 5 minutes
 function enable_exp_arena()
-	local msg = "The EXP Arena opens in 5 minutes. A [Mysterious Swordsman] in Mongchon invites you to join. Do not miss it!"
+	local msg = "经验武斗场的大门5分钟后开启，盟重一位【神秘剑客】邀你前往，机不可失！"
 	for i =1 , 3 do
 		say(cctServer, cltLighting, msg);
 		wait(15)
@@ -129,7 +130,7 @@ function enable_exp_arena()
 end
 -- Experience Arena closes in 5 minutes
 function disable_exp_arena()
-	local msg = "The EXP Arena will close in 5 minutes. Warriors inside, please prepare to leave!"
+	local msg = "经验武斗场将在5分钟后关闭，请武斗场内的勇士们做好退出准备！"
 	for i =1 , 3 do
 		say(cctServer, cltLighting, msg);
 		wait(15)
@@ -138,7 +139,7 @@ end
 
 -- Royal Treasury opens in 5 minutes
 function enable_treasure_arena()
-	local msg = "The Royal Treasury opens in 5 minutes. Warriors can find [Storyteller Elder] in the Mongchon safe zone to sign up!"
+	local msg = "皇室宝库将在5分钟后开启，勇士们可前往盟重安全区寻找【讲古老人】报名参与！"
 	for i =1 , 3 do
 		say(cctServer, cltLighting, msg);
 		wait(15)
@@ -146,7 +147,7 @@ function enable_treasure_arena()
 end
 -- Royal Treasury closes in 5 minutes
 function disable_treasure_arena()
-	local msg = "The Royal Treasury closes in 5 minutes. Warriors inside, get ready to leave!"
+	local msg = "皇室宝库将在5分钟后关闭，请宝库内的勇士们做好退出准备！"
 	for i =1 , 3 do
 		say(cctServer, cltLighting, msg);
 		wait(15)
@@ -154,7 +155,7 @@ function disable_treasure_arena()
 end
 -- Greed Demon King appears in Royal Treasury
 function spawn_treasure_boss()
-	local msg = "The Greedy Demon King is about to appear in the Royal Treasury. Warriors, find the [Storyteller] in the Mongchon safe zone to go and slay it!"
+	local msg = "贪婪魔王即将出现在皇室宝库内，勇士们可在盟重安全区寻找【讲古老人】前往讨伐！"
 	for i =1 , 3 do
 		say(cctServer, cltLighting, msg);
 		wait(15)
@@ -162,7 +163,7 @@ function spawn_treasure_boss()
 end
 
 function guild_war()
-	local msg = "The Guild War starts in ten minutes. Please go to the Guild Envoy in the Mongchon safe zone to enter the map!"
+	local msg = "行会战活动将在十分钟之后开启，请前往盟重安全区内的工会使者处进入地图！"
 	for i =1 , 3 do
 		say(cctServer, cltLighting, msg);
 		wait(15)
@@ -170,7 +171,7 @@ function guild_war()
 end
 
 function new_year()
-	local msg = "The Ox Year event opens in ten minutes. Players, head to the Shabak map to join!"
+	local msg = "牛年活动将于十分钟后开启，请玩家前往沙巴克地图参加活动！"
 	for i =1 , 3 do
 		say(cctServer, cltLighting, msg);
 		wait(15)
@@ -179,7 +180,7 @@ end
 
 --Guild stronghold battle starts in 5 minutes
 function enable_jdz()
-	local msg = "Guild stronghold battle starts in 5 minutes. Warriors can fight over Woma Temple Floor Two, Death Valley Insect Nest, Stone Tomb Floor Four and Zuma Floor Four!"
+	local msg = "公会据点争夺战5分钟后开始，各位勇士可以前往沃玛寺庙二层、死亡峡谷虫巢、石墓四层、祖玛四层进行争夺！"
 	for i =1 , 3 do
 		say(cctServer, cltLighting, msg);
 		wait(15)
@@ -187,7 +188,7 @@ function enable_jdz()
 end
 --Guild stronghold battle ends in 5 minutes
 function disable_jdz()
-	local msg = "Guild stronghold battle ends in 5 minutes!"
+	local msg = "公会据点争夺战5分钟后结束！"
 	for i =1 , 3 do
 		say(cctServer, cltLighting, msg);
 		wait(15)
@@ -200,7 +201,7 @@ end
 
 -- Zhulong God/Hongmo Leader/Woma Leader 30 minutes
 function spawn_cl_hm_wm()
-	local msg = "[Chitin Dragon God] will appear in [Death Valley Floor Six] in 30 minutes, [Rainbow Demon Leader] in [Rainbow Demon Altar] in 30 minutes, and [Woma Leader] in [Woma Temple Floor Three]. Warriors, prepare for the hunt!"
+	local msg = "[触龙神]将于30分钟后出现在[死亡峡谷六层]、[虹魔教主]将于30分钟后出现在[虹魔教坛]、[沃玛教主]将出现在[沃玛寺庙三层]，请勇士们做好讨伐准备！"
 	for i =1 , 3 do
 		say(cctServer, cltLighting, msg);
 		wait(20)
@@ -208,7 +209,7 @@ function spawn_cl_hm_wm()
 end
 -- Zhulong God/Hongmo Leader/Woma Leader 10 minutes
 function spawn_cl_hm_wm_2()
-	local msg = "[Chitin Dragon God] will appear in [Death Valley Floor Six] in 10 minutes, [Rainbow Demon Leader] in [Rainbow Demon Altar] in 10 minutes, and [Woma Leader] in [Woma Temple Floor Three]. Warriors, prepare for the hunt!"
+	local msg = "[触龙神]将于10分钟后出现在[死亡峡谷六层]、[虹魔教主]将于10分钟后出现在[虹魔教坛]、[沃玛教主]将出现在[沃玛寺庙三层]，请勇士们做好讨伐准备！"
 	for i =1 , 3 do
 		say(cctServer, cltLighting, msg);
 		wait(20)
@@ -217,7 +218,7 @@ end
 
 -- Zuma Leader 30 minutes
 function spawn_zm()
-	local msg = "In 30 minutes, [Zuma Leader] will appear at [Zuma Leader's Lair]. Warriors, prepare for the hunt!"
+	local msg = "30分钟后，[祖玛教主]将出现在[祖玛教主之家]，请勇士们做好讨伐准备！"
 	for i =1 , 3 do
 		say(cctServer, cltLighting, msg);
 		wait(20)
@@ -225,7 +226,7 @@ function spawn_zm()
 end
 -- Zuma Leader 10 minutes
 function spawn_zm_2()
-	local msg = "In 10 minutes, [Zuma Leader] will appear at [Zuma Leader's Lair]. Warriors, prepare for the hunt!"
+	local msg = "10分钟后，[祖玛教主]将出现在[祖玛教主之家]，请勇士们做好讨伐准备！"
 	for i =1 , 3 do
 		say(cctServer, cltLighting, msg);
 		wait(20)
@@ -234,7 +235,7 @@ end
 
 -- Chiyue Demon 30 minutes
 function spawn_cyem()
-	local msg = "[Red Moon Demon] will appear in [Red Moon Demon Cave] in 30 minutes. Warriors, prepare for the hunt!"
+	local msg = "[赤月恶魔]将于30分钟后出现在[赤月魔穴]，请勇士们做好讨伐准备！"
 	for i =1 , 3 do
 		say(cctServer, cltLighting, msg);
 		wait(20)
@@ -242,7 +243,7 @@ function spawn_cyem()
 end
 -- Chiyue Demon 10 minutes
 function spawn_cyem_2()
-	local msg = "[Red Moon Demon] will appear in [Red Moon Demon Cave] in 10 minutes. Warriors, prepare for the hunt!"
+	local msg = "[赤月恶魔]将于10分钟后出现在[赤月魔穴]，请勇士们做好讨伐准备！"
 	for i =1 , 3 do
 		say(cctServer, cltLighting, msg);
 		wait(20)
@@ -251,7 +252,7 @@ end
 
 -- Flame Demon 30 minutes
 function spawn_lyem()
-	local msg = "[Flame Demon] will appear in [Red Moon Demon Cave] in 30 minutes. Warriors, prepare for the hunt!"
+	local msg = "[烈焰恶魔]将于30分钟后出现在[赤月魔穴]，请勇士们做好讨伐准备！"
 	for i =1 , 3 do
 		say(cctServer, cltLighting, msg);
 		wait(20)
@@ -259,7 +260,7 @@ function spawn_lyem()
 end
 -- Flame Demon 10 minutes
 function spawn_lyem_2()
-	local msg = "[Flame Demon] will appear in [Red Moon Demon Cave] in 10 minutes. Warriors, prepare for the hunt!"
+	local msg = "[烈焰恶魔]将于10分钟后出现在[赤月魔穴]，请勇士们做好讨伐准备！"
 	for i =1 , 3 do
 		say(cctServer, cltLighting, msg);
 		wait(20)
@@ -269,7 +270,7 @@ end
 
 -- Huangquan Leader/Bull Demon King 30 minutes
 function spawn_hq_nm()
-	local msg = "[Huangquan Leader] will appear in [Bone Demon Cave Floor Five] in 30 minutes, and [Minotaur King] in [Minotaur Temple Hall] in 30 minutes. Warriors, go and slay them!"
+	local msg = "[黄泉教主]将于30分钟后出现在[骨魔洞五层]、[牛魔王]将于30分钟后出现在[牛魔寺庙大厅]，勇士们前往讨伐！"
 	for i =1 , 3 do
 		say(cctServer, cltLighting, msg);
 		wait(15)
@@ -277,7 +278,7 @@ function spawn_hq_nm()
 end
 -- Huangquan Leader/Bull Demon King 10 minutes
 function spawn_hq_nm_2()
-	local msg = "[Huangquan Leader] will appear in [Bone Demon Cave Floor Five] in 10 minutes, and [Minotaur King] in [Minotaur Temple Hall] in 10 minutes. Warriors, go and slay them!"
+	local msg = "[黄泉教主]将于10分钟后出现在[骨魔洞五层]、[牛魔王]将于10分钟后出现在[牛魔寺庙大厅]，勇士们前往讨伐！"
 	for i =1 , 3 do
 		say(cctServer, cltLighting, msg);
 		wait(15)
@@ -286,7 +287,7 @@ end
 
 -- Demon Dragon Leader 30 minutes
 function spawn_mljz()
-	local msg = "[Demon Dragon Leader] will appear in [Demon Dragon Blood Domain] in 30 minutes. Warriors, prepare for the hunt!"
+	local msg = "[魔龙教主]将于30分钟后出现在[魔龙血域]，请勇士们做好讨伐准备！"
 	for i =1 , 3 do
 		say(cctServer, cltLighting, msg);
 		wait(20)
@@ -294,7 +295,7 @@ function spawn_mljz()
 end
 -- Demon Dragon Leader 10 minutes
 function spawn_mljz2()
-	local msg = "[Demon Dragon Leader] will appear in [Demon Dragon Blood Domain] in 10 minutes. Warriors, prepare for the hunt!"
+	local msg = "[魔龙教主]将于10分钟后出现在[魔龙血域]，请勇士们做好讨伐准备！"
 	for i =1 , 3 do
 		say(cctServer, cltLighting, msg);
 		wait(20)
@@ -303,7 +304,7 @@ end
 
 -- Fortune Golden Pig 30 minutes
 function spawn_zcjz()
-	local msg = "In 30 minutes, [Lucky Golden Pig] will appear near [Mongchon Safe Zone]. Warriors, prepare for the hunt!"
+	local msg = "30分钟后，[招财金猪]将出现在[盟重安全区]附近,请勇士们做好讨伐准备！"
 	for i =1 , 3 do
 		say(cctServer, cltLighting, msg);
 		wait(20)
@@ -311,7 +312,7 @@ function spawn_zcjz()
 end
 -- Fortune Golden Pig 10 minutes
 function spawn_zcjz2()
-	local msg = "In 10 minutes, [Lucky Golden Pig] will appear near [Mongchon Safe Zone]. Warriors, prepare for the hunt!"
+	local msg = "10分钟后，[招财金猪]将出现在[盟重安全区]附近,请勇士们做好讨伐准备！"
 	for i =1 , 3 do
 		say(cctServer, cltLighting, msg);
 		wait(20)
@@ -319,7 +320,7 @@ function spawn_zcjz2()
 end
 -- Fortune Golden Pig appears
 function spawn_zcjz3()
-	local msg = "[Lucky Golden Pig] has appeared near [Mongchon Safe Zone]. Warriors, prepare for the hunt!"
+	local msg = "[招财金猪]出现在[盟重安全区]附近,请勇士们做好讨伐准备！"
 	for i =1 , 3 do
 		say(cctServer, cltLighting, msg);
 		wait(20)
@@ -423,39 +424,39 @@ function main()
 	-- register_timer({ year = 2020, month = 05, day = 18, hour = 20, min = 40, sec = 0, interval = 86400, maxcount = 365 * 10 }, "spawn_treasure_boss");
 	
 	------------------------------- Zhulong God/Hongmo Leader/Woma Leader (01:00 - 13:00 - 16:00 - 18:00 - 23:00)
-	register_timer({ year = 2020, month = 6, day = 30, hour = 00, min = 30, sec = 0, interval = 86400, maxcount = 365 * 10 }, "spawn_cl_hm_wm");
-	register_timer({ year = 2020, month = 6, day = 30, hour = 00, min = 50, sec = 0, interval = 86400, maxcount = 365 * 10 }, "spawn_cl_hm_wm_2");
+	-- Superseded by SPAWN_NPC-derived notices: register_timer({ year = 2020, month = 6, day = 30, hour = 00, min = 30, sec = 0, interval = 86400, maxcount = 365 * 10 }, "spawn_cl_hm_wm");
+	-- Superseded by SPAWN_NPC-derived notices: register_timer({ year = 2020, month = 6, day = 30, hour = 00, min = 50, sec = 0, interval = 86400, maxcount = 365 * 10 }, "spawn_cl_hm_wm_2");
 	
-	register_timer({ year = 2020, month = 6, day = 30, hour = 12, min = 30, sec = 0, interval = 86400, maxcount = 365 * 10 }, "spawn_cl_hm_wm");
-	register_timer({ year = 2020, month = 6, day = 30, hour = 12, min = 50, sec = 0, interval = 86400, maxcount = 365 * 10 }, "spawn_cl_hm_wm_2");
+	-- Superseded by SPAWN_NPC-derived notices: register_timer({ year = 2020, month = 6, day = 30, hour = 12, min = 30, sec = 0, interval = 86400, maxcount = 365 * 10 }, "spawn_cl_hm_wm");
+	-- Superseded by SPAWN_NPC-derived notices: register_timer({ year = 2020, month = 6, day = 30, hour = 12, min = 50, sec = 0, interval = 86400, maxcount = 365 * 10 }, "spawn_cl_hm_wm_2");
 	
-	register_timer({ year = 2020, month = 6, day = 30, hour = 15, min = 30, sec = 0, interval = 86400, maxcount = 365 * 10 }, "spawn_cl_hm_wm");
-	register_timer({ year = 2020, month = 6, day = 30, hour = 15, min = 50, sec = 0, interval = 86400, maxcount = 365 * 10 }, "spawn_cl_hm_wm_2");
+	-- Superseded by SPAWN_NPC-derived notices: register_timer({ year = 2020, month = 6, day = 30, hour = 15, min = 30, sec = 0, interval = 86400, maxcount = 365 * 10 }, "spawn_cl_hm_wm");
+	-- Superseded by SPAWN_NPC-derived notices: register_timer({ year = 2020, month = 6, day = 30, hour = 15, min = 50, sec = 0, interval = 86400, maxcount = 365 * 10 }, "spawn_cl_hm_wm_2");
 	
-	register_timer({ year = 2020, month = 6, day = 30, hour = 17, min = 30, sec = 0, interval = 86400, maxcount = 365 * 10 }, "spawn_cl_hm_wm");
-	register_timer({ year = 2020, month = 6, day = 30, hour = 17, min = 50, sec = 0, interval = 86400, maxcount = 365 * 10 }, "spawn_cl_hm_wm_2");
+	-- Superseded by SPAWN_NPC-derived notices: register_timer({ year = 2020, month = 6, day = 30, hour = 17, min = 30, sec = 0, interval = 86400, maxcount = 365 * 10 }, "spawn_cl_hm_wm");
+	-- Superseded by SPAWN_NPC-derived notices: register_timer({ year = 2020, month = 6, day = 30, hour = 17, min = 50, sec = 0, interval = 86400, maxcount = 365 * 10 }, "spawn_cl_hm_wm_2");
 	
-	register_timer({ year = 2020, month = 6, day = 30, hour = 22, min = 30, sec = 0, interval = 86400, maxcount = 365 * 10 }, "spawn_cl_hm_wm");
-	register_timer({ year = 2020, month = 6, day = 30, hour = 22, min = 50, sec = 0, interval = 86400, maxcount = 365 * 10 }, "spawn_cl_hm_wm_2");
+	-- Superseded by SPAWN_NPC-derived notices: register_timer({ year = 2020, month = 6, day = 30, hour = 22, min = 30, sec = 0, interval = 86400, maxcount = 365 * 10 }, "spawn_cl_hm_wm");
+	-- Superseded by SPAWN_NPC-derived notices: register_timer({ year = 2020, month = 6, day = 30, hour = 22, min = 50, sec = 0, interval = 86400, maxcount = 365 * 10 }, "spawn_cl_hm_wm_2");
 	------------------------------- 
 
 	------------------------------- Zuma Leader (14:30 - 17:30 - 19:30 - 00:30)
-	register_timer({ year = 2020, month = 6, day = 30, hour = 14, min = 00, sec = 0, interval = 86400, maxcount = 365 * 10 }, "spawn_zm");
-	register_timer({ year = 2020, month = 6, day = 30, hour = 14, min = 20, sec = 0, interval = 86400, maxcount = 365 * 10 }, "spawn_zm_2");
+	-- Superseded by SPAWN_NPC-derived notices: register_timer({ year = 2020, month = 6, day = 30, hour = 14, min = 00, sec = 0, interval = 86400, maxcount = 365 * 10 }, "spawn_zm");
+	-- Superseded by SPAWN_NPC-derived notices: register_timer({ year = 2020, month = 6, day = 30, hour = 14, min = 20, sec = 0, interval = 86400, maxcount = 365 * 10 }, "spawn_zm_2");
 	
-	register_timer({ year = 2020, month = 6, day = 30, hour = 17, min = 00, sec = 0, interval = 86400, maxcount = 365 * 10 }, "spawn_zm");
-	register_timer({ year = 2020, month = 6, day = 30, hour = 17, min = 20, sec = 0, interval = 86400, maxcount = 365 * 10 }, "spawn_zm_2");
+	-- Superseded by SPAWN_NPC-derived notices: register_timer({ year = 2020, month = 6, day = 30, hour = 17, min = 00, sec = 0, interval = 86400, maxcount = 365 * 10 }, "spawn_zm");
+	-- Superseded by SPAWN_NPC-derived notices: register_timer({ year = 2020, month = 6, day = 30, hour = 17, min = 20, sec = 0, interval = 86400, maxcount = 365 * 10 }, "spawn_zm_2");
 	
-	register_timer({ year = 2020, month = 6, day = 30, hour = 19, min = 00, sec = 0, interval = 86400, maxcount = 365 * 10 }, "spawn_zm");
-	register_timer({ year = 2020, month = 6, day = 30, hour = 19, min = 20, sec = 0, interval = 86400, maxcount = 365 * 10 }, "spawn_zm_2");
+	-- Superseded by SPAWN_NPC-derived notices: register_timer({ year = 2020, month = 6, day = 30, hour = 19, min = 00, sec = 0, interval = 86400, maxcount = 365 * 10 }, "spawn_zm");
+	-- Superseded by SPAWN_NPC-derived notices: register_timer({ year = 2020, month = 6, day = 30, hour = 19, min = 20, sec = 0, interval = 86400, maxcount = 365 * 10 }, "spawn_zm_2");
 	
-	register_timer({ year = 2020, month = 6, day = 30, hour = 00, min = 00, sec = 0, interval = 86400, maxcount = 365 * 10 }, "spawn_zm");
-	register_timer({ year = 2020, month = 6, day = 30, hour = 00, min = 20, sec = 0, interval = 86400, maxcount = 365 * 10 }, "spawn_zm_2");
+	-- Superseded by SPAWN_NPC-derived notices: register_timer({ year = 2020, month = 6, day = 30, hour = 00, min = 00, sec = 0, interval = 86400, maxcount = 365 * 10 }, "spawn_zm");
+	-- Superseded by SPAWN_NPC-derived notices: register_timer({ year = 2020, month = 6, day = 30, hour = 00, min = 20, sec = 0, interval = 86400, maxcount = 365 * 10 }, "spawn_zm_2");
 	------------------------------- 
 
 	------------------------------- Chiyue Demon (20:00)
-	register_timer({ year = 2020, month = 6, day = 30, hour = 19, min = 30, sec = 0, interval = 86400, maxcount = 365 * 10 }, "spawn_cyem");
-	register_timer({ year = 2020, month = 6, day = 30, hour = 19, min = 50, sec = 0, interval = 86400, maxcount = 365 * 10 }, "spawn_cyem_2");
+	-- Superseded by SPAWN_NPC-derived notices: register_timer({ year = 2020, month = 6, day = 30, hour = 19, min = 30, sec = 0, interval = 86400, maxcount = 365 * 10 }, "spawn_cyem");
+	-- Superseded by SPAWN_NPC-derived notices: register_timer({ year = 2020, month = 6, day = 30, hour = 19, min = 50, sec = 0, interval = 86400, maxcount = 365 * 10 }, "spawn_cyem_2");
 	------------------------------- 
 	
 	------------------------------- Flame Demon (20:00)
@@ -568,7 +569,7 @@ function main()
 	-----------------------------------------------------------------------------------------------------------------------------------------------
 
 	-------------------Boss Spawn - Announce 30 minutes in advance
-	register_timer({ year = 2015, month = 6, day = 30, hour = 0, min = 30, sec = 0, interval = 86400, maxcount = 365 * 10 }, "spawn_cl_hm_wm");
+	-- Superseded by SPAWN_NPC-derived notices: register_timer({ year = 2015, month = 6, day = 30, hour = 0, min = 30, sec = 0, interval = 86400, maxcount = 365 * 10 }, "spawn_cl_hm_wm");
 	register_timer({ year = 2015, month = 6, day = 30, hour = 0, min = 30, sec = 0, interval = 86400, maxcount = 365 * 10 }, "spawn_wm");
 
 	register_timer({ year = 2015, month = 6, day = 30, hour = 12, min = 30, sec = 0, interval = 86400, maxcount = 365 * 10 }, "spawn_cl_hm");
@@ -643,6 +644,7 @@ function main()
 			end
 			
 			register_timer({ year = y, month = m, day = d, hour = h, min = mm, sec = s, interval = i, maxcount = c}, func_name);
+			RegisterBossSpawnNotices(k, v, y, m, d, h, mm, s, i, c);
 		else
 			print("spawn npc "..k.." is closed");
 		end

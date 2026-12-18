@@ -1,0 +1,18 @@
+{
+  "local_time": "2026-12-11 22:22:16",
+  "scope": "local-only",
+  "target": "C:\\CQYH\\swvenClassis\\JinlinLauncher.exe",
+  "backup": "D:\\1.05\\client-archives\\swven-auto-feature-20261211-222209",
+  "before_sha256": "5E7E3BC1883632F1CC5BEC25052130AE73C4A77687B41E9BE5BA0DFE99B40C3A",
+  "after_sha256": "6E765CE4B0EED6FBFE5FA49B7A107DFFFCB7D27431EFE3183D21A2F6BA496235",
+  "source_begin_field": 139,
+  "source_begin_mode": 2,
+  "native_setter_rva": "10EC1A0",
+  "captured_client_feature_before": 0,
+  "checks": 320,
+  "key_bindings_modified": false,
+  "opcode352_modified": false,
+  "server_restarted": false,
+  "remote_touched": false,
+  "gui_verified": false
+}

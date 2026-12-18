@@ -1,0 +1,45 @@
+{
+  "input_hashes": {
+    "spell.txt": "ae1f33ebe8932380f313b850baaf197c3c783b7d2eb417900b42880d0e2f3a65",
+    "modifier_tree.mdf": "b0be952dcc0dae7c66397aaaa54fe1ff91bb404a53269788fb4b40507283c263"
+  },
+  "changes": [
+    {
+      "id": "3003",
+      "rune": "0",
+      "CasterCheckNode": "18605"
+    },
+    {
+      "id": "3008",
+      "rune": "0",
+      "CasterCheckNode": "18606"
+    }
+  ],
+  "nodes": [
+    {
+      "id": 18605,
+      "kind": 0,
+      "key": 190,
+      "params": [
+        2,
+        35,
+        0
+      ],
+      "name": "Taoist_NativeCap"
+    },
+    {
+      "id": 18606,
+      "kind": 0,
+      "key": 190,
+      "params": [
+        2,
+        45,
+        0
+      ],
+      "name": "Taoist_NativeCap"
+    }
+  ],
+  "basis": "Only base3003/3008: existing native Char190 two-core cap moved additionally to normal caster validation before MP/material debit. Original spawn graphs/rune semantics/timing/other fields retained. Native check excludes Moon via existing Taoist hook. No minimum level rewrite: native190 does not consume parameter2. Other runes untouched pending independent semantics review.",
+  "gui_verified": false,
+  "ws_verified": false
+}

@@ -24,8 +24,8 @@ const char* g_szTableName[ntTotal] =
 // Length (ROLE_NAME_LEN) (GUILD_NAME_LEN)
 const char* g_szCreateTable[ntTotal] =
 {
-    "CREATE TABLE IF NOT EXISTS `role` ( `RoleID` int(4) unsigned NOT NULL AUTO_INCREMENT, `RoleName` varchar(25) NOT NULL, PRIMARY KEY(`RoleID`) ) ENGINE = MyISAM DEFAULT CHARSET = utf8 ",
-    "CREATE TABLE IF NOT EXISTS `guild` ( `GuildID` int(4) unsigned NOT NULL AUTO_INCREMENT, `GuildName` varchar(25) NOT NULL, PRIMARY KEY(`GuildID`) ) ENGINE = MyISAM DEFAULT CHARSET = utf8 ",
+    "CREATE TABLE IF NOT EXISTS `role` ( `RoleID` int unsigned NOT NULL AUTO_INCREMENT, `RoleName` varchar(25) NOT NULL, PRIMARY KEY(`RoleID`) ) ENGINE = MyISAM DEFAULT CHARSET = utf8 ",
+    "CREATE TABLE IF NOT EXISTS `guild` ( `GuildID` int unsigned NOT NULL AUTO_INCREMENT, `GuildName` varchar(25) NOT NULL, PRIMARY KEY(`GuildID`) ) ENGINE = MyISAM DEFAULT CHARSET = utf8 ",
 };
 
 CNameServer CNameServer::ms_Instance;
@@ -115,6 +115,7 @@ void CNameServer::_ThrdWork(void)
 
     DBQueryData* pQuery = NULL;
     char szSql[1024] = { 0 };
+    char escapedName[sizeof(pQuery->szName) * 2 + 1] = { 0 };
     UINT32 dwRetID = 0;
     INT32 nRetCode = 0;
 
@@ -125,79 +126,17 @@ void CNameServer::_ThrdWork(void)
     pQuery->nErrCode = errNsNameDBSysErr;
     LOG_PROCESS_ERROR(pQuery->eType > ntInvalid && pQuery->eType < ntTotal);
 
-    // Default code
-    //sprintf(szSql, "insert into %s (name) values ('%s');", g_szTableName[pQuery->eType], pQuery->szName);
-    //nRetCode = mysql_query(m_sql.get(), szSql);
-    //LOG_PROCESS_ERROR(nRetCode == 0);
-    //dwRetID = mysql_insert_id(m_sql.get());
-    //LOG_PROCESS_ERROR(dwRetID > 0);
-
-    // Custom added code
-    
-    // Prepare the SQL statement for the type [character name/guild name]
-    switch (pQuery->eType)
-    {
-        case 0:
-            //sprintf(szSql, "insert into %s (RoleName) values ('%s');", g_szTableName[pQuery->eType], pQuery->szName);
-            sprintf(szSql, "SELECT MAX(RoleID) AS MaxRoleID FROM %s;", g_szTableName[pQuery->eType]);
-            break;
-        case 1:
-            //sprintf(szSql, "insert into %s (GuildName) values ('%s');", g_szTableName[pQuery->eType], pQuery->szName);
-            sprintf(szSql, "SELECT MAX(GuildID) AS MaxGuildID FROM %s;", g_szTableName[pQuery->eType]);
-            break;
-        default:
-            LOG_PROCESS_ERROR(false);
-    }
-
-    // Execute the SQL statement
+    // Persist the reservation before publishing its ID. SELECT MAX + 1 without
+    // INSERT reuses the same ID on every request and after a server restart.
+    mysql_real_escape_string(m_sql.get(), escapedName, pQuery->szName,
+        (unsigned long)strlen(pQuery->szName));
+    snprintf(szSql, sizeof(szSql), "INSERT INTO `%s` (`%s`) VALUES ('%s')",
+        g_szTableName[pQuery->eType],
+        pQuery->eType == ntRoleName ? "RoleName" : "GuildName", escapedName);
     nRetCode = mysql_query(m_sql.get(), szSql);
     LOG_PROCESS_ERROR(nRetCode == 0);
-
-    // Get the result set
-    result.reset(mysql_store_result(m_sql.get()));
-    LOG_PROCESS_ERROR(result);
-
-    // Read the result
-    row = mysql_fetch_row(result.get());
-    LOG_PROCESS_ERROR(row);
-
-    // If the table already contains data, get the value directly
-    if (*row)
-    {
-        // Current maximum ID + 1
-        dwRetID = (UINT32)atoi(row[0]) + 1;
-    }
-    // Reading row[0] on an empty table would crash, so check first
-    else
-    {
-        // Prepare an SQL statement to count table rows
-        char szSqlTotalRows[1024] = { 0 };
-        sprintf(szSqlTotalRows, "SELECT COUNT(*) AS TotalRows FROM %s;", g_szTableName[pQuery->eType]);
-
-        // Execute the SQL statement
-        nRetCode = mysql_query(m_sql.get(), szSqlTotalRows);
-        LOG_PROCESS_ERROR(nRetCode == 0);
-
-        // Get the result set
-        cqyh::MysqlResultPtr resultTotalRows(mysql_store_result(m_sql.get()));
-        LOG_PROCESS_ERROR(resultTotalRows);
-
-        // Read the result
-        MYSQL_ROW rowTotalRows = mysql_fetch_row(resultTotalRows.get());
-        LOG_PROCESS_ERROR(rowTotalRows);
-
-        // If the table is empty, this is the first record
-        if (atoi(rowTotalRows[0]) == 0)
-        {
-            dwRetID = 1;
-        }
-
-        // Release the result set
-        resultTotalRows.reset();
-    }
-
-    // Release the result set
-    result.reset();
+    dwRetID = (UINT32)mysql_insert_id(m_sql.get());
+    LOG_PROCESS_ERROR(dwRetID > 0);
 
     pQuery->nErrCode = errNsSuccess;
 
@@ -254,7 +193,6 @@ BOOL CNameServer::_TryCreateDB(void)
     WRN("_TryCreateDB - g_NSConfig.db_config.db_name %s", g_NSConfig.db_config.db_name);
     WRN("_TryCreateDB - g_NSConfig.db_config.ip %s", g_NSConfig.db_config.ip);
     WRN("_TryCreateDB - g_NSConfig.db_config.account %s", g_NSConfig.db_config.account);
-    WRN("_TryCreateDB - g_NSConfig.db_config.password %s", g_NSConfig.db_config.password);
     WRN("_TryCreateDB - g_NSConfig.db_config.port %d", g_NSConfig.db_config.port);
 
     WRN("_TryCreateDB - 000");
@@ -519,7 +457,6 @@ BOOL CNameServer::_ThrdInitDB(void)
     WRN("_ThrdInitDB - g_NSConfig.db_config.db_name %s", g_NSConfig.db_config.db_name);
     WRN("_ThrdInitDB - g_NSConfig.db_config.ip %s", g_NSConfig.db_config.ip);
     WRN("_ThrdInitDB - g_NSConfig.db_config.account %s", g_NSConfig.db_config.account);
-    WRN("_ThrdInitDB - g_NSConfig.db_config.password %s", g_NSConfig.db_config.password);
     WRN("_ThrdInitDB - g_NSConfig.db_config.port %d", g_NSConfig.db_config.port);
 
     LOG_PROCESS_ERROR(ret_sql);
@@ -554,7 +491,13 @@ BOOL Uninstall(void);
 void WINAPI ServiceMain(void);
 void WINAPI ServiceCtrlHandler(DWORD dwOpcode);
 char g_szServiceName[] = "name server";
-BOOL g_bStop = FALSE;
+std::atomic_bool g_bStop{false};
+BOOL WINAPI NameConsoleControl(DWORD control)
+{
+    if (control != CTRL_C_EVENT && control != CTRL_BREAK_EVENT) return FALSE;
+    g_bStop = true;
+    return TRUE;
+}
 SERVICE_STATUS_HANDLE g_hServiceStatus;
 SERVICE_STATUS g_status;
 NS_CONFIG g_NSConfig;
@@ -882,6 +825,7 @@ BOOL _UnInitServer(void)
 INT32 main(INT32 argc, TCHAR** argv)
 {
     INT32 nRetCode = 0;
+    BOOL consoleHandlerRegistered = FALSE;
 
     //	nRetCode = LoadGlobalConfig(g_szGlobalConfigFileName);
     //	LOG_PROCESS_ERROR(nRetCode);
@@ -891,6 +835,8 @@ INT32 main(INT32 argc, TCHAR** argv)
 
     nRetCode = CLog::GetInstance().Init("name_server", lltAll, lotConsole | lotFile | lotTrace, FALSE, TRUE, TRUE);
     LOG_PROCESS_ERROR(nRetCode);
+    consoleHandlerRegistered = SetConsoleCtrlHandler(NameConsoleControl, TRUE);
+    LOG_PROCESS_ERROR(consoleHandlerRegistered);
 
 #if defined(WIN32) | defined(WIN64)
     nRetCode = StartDumpThread(NULL, FALSE, "log");
@@ -927,7 +873,7 @@ INT32 main(INT32 argc, TCHAR** argv)
 
     /************************************************************************/
     // main loop
-    while (1)
+    while (!g_bStop)
     {
         nRetCode = CNSMessageHandler::GetInstance().MainLoop();
         LOG_PROCESS_ERROR(nRetCode);
@@ -950,6 +896,7 @@ Exit0:
 
     nRetCode = _UnInitServer();
     LOG_CHECK_ERROR(nRetCode);
+    if (consoleHandlerRegistered) SetConsoleCtrlHandler(NameConsoleControl, FALSE);
 
 #if defined(WIN32)
     StopDumpThread();

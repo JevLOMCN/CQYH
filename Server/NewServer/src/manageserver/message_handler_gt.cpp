@@ -596,6 +596,12 @@ void CMessageHandler::OnGTCheckNewName(PACKET_BUFFER* pPacketBuffer, UINT32 dwSi
     T2M_CHECK_NEW_NAME* pMsg = (T2M_CHECK_NEW_NAME*)pPacketBuffer;
 
 	nRetCode = DoNSNewName(ntRoleName, pMsg->dwClientSessionID, pMsg->szName, pMsg->UserData, sizeof(pMsg->UserData));
+	if (!nRetCode)
+	{
+		// Release the gate's pending create request with an explicit error.
+		DoGTCheckNewName(pMsg->dwClientSessionID, errNsNameDBSysErr, 0,
+			pMsg->szName, pMsg->UserData, sizeof(pMsg->UserData));
+	}
 	LOG_PROCESS_ERROR(nRetCode);
 
 Exit0:

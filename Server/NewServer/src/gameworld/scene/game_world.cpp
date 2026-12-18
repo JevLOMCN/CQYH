@@ -1,5 +1,10 @@
 ﻿#include"stdafx.h"
+#include "ws_island_faction.h"
 #include "game_world.h"
+#include "ws_quest_reward_bindings.h"
+#include "ws_elite_runtime.h"
+#include "sorcerer_clone.h"
+#include "sorcerer_auto_skill.h"
 
 #include <time.h>
 
@@ -148,6 +153,7 @@ extern int sol_master_open(lua_State* L);
 extern int sol_rank_list_def_open(lua_State* L);
 extern int sol_stall_open(lua_State* L);
 extern int sol_drop_generator_open(lua_State* L);
+extern int sol_gamble_open(lua_State* L);
 extern int sol_trade_open(lua_State* L);
 
 extern char g_szErrorMsg[];
@@ -333,6 +339,9 @@ Exit0:
 
 BOOL CGameWorld::UnInit(void)
 {
+#ifndef _ROBOT
+    cqyh::island_faction::Flush();
+#endif
 	INT32 nRetCode = 0;
 
 #ifndef _ROBOT
@@ -370,6 +379,8 @@ BOOL CGameWorld::CTraverseRole::operator()(UINT32 dwRoleID, CRole* poRole)
 	INT32 nRetCode = 0;
 
 	LOG_PROCESS_ERROR(poRole);
+	cqyh::sorcerer_clone::OwnerFrame(poRole);
+	cqyh::sorcerer_auto::Frame(poRole);
 
 #ifndef _ROBOT
 	switch (poRole->GetState())
@@ -529,8 +540,12 @@ BOOL CGameWorld::MainLoop(void)
 	nRetCode = m_ScenePool.Traverse(TraverseScene);
 	LOG_CHECK_ERROR(nRetCode);
 
-    if (m_llGameFrame % GAME_FPS == 0)
+    if (m_llGameFrame % GAME_FPS == 0) {
         _On1SecMainLoop();
+#ifndef _ROBOT
+        cqyh::island_faction::Tick();
+#endif
+    }
 
 #ifndef _ROBOT
 	CRoleKickMgr::GetInstance().KickPendingRoles();
@@ -613,10 +628,10 @@ void CGameWorld::CheckConfig()
         g_GWConfig.nGlobalExpRate = 1000;
     }
 
-    if (g_GWConfig.nGlobalExpRate > 100000)
+    if (g_GWConfig.nGlobalExpRate > 200000)
     {
-        WRN("g_GWConfig.nGlobalExpRate is too big: %d, set to 100000", g_GWConfig.nGlobalExpRate);
-        g_GWConfig.nGlobalExpRate = 100000;
+        WRN("g_GWConfig.nGlobalExpRate is too big: %d, set to 200000", g_GWConfig.nGlobalExpRate);
+        g_GWConfig.nGlobalExpRate = 200000;
     }
 
     if (g_GWConfig.nGlobalDropRate < 1000)
@@ -1646,6 +1661,8 @@ BOOL _InitWorldData()
 	// Quests
 	nRetCode = CDataManager<QUEST_DATA>::GetInstance().Init(QUEST_FILE_NAME, szFilePath, g_ProcessQuestData);
 	LOG_PROCESS_ERROR(nRetCode);
+	nRetCode = LoadWsQuestRewardBindings(szFilePath);
+	LOG_PROCESS_ERROR(nRetCode);
 
 	nRetCode = CDataManager<QUEST_RECYCLE_DATA>::GetInstance().Init(QUEST_RECYCLE_FILE_NAME, szFilePath, NULL);
 	LOG_PROCESS_ERROR(nRetCode);
@@ -2169,6 +2186,8 @@ BOOL _InitScript(void)
 	LOG_PROCESS_ERROR(nRetCode);
 
 	nRetCode = CScriptMgr::GetInstance().RegisterPackage("drop_generator.pkg", sol_drop_generator_open);
+    LOG_PROCESS_ERROR(nRetCode);
+    nRetCode = CScriptMgr::GetInstance().RegisterPackage("gamble.pkg", sol_gamble_open);
 	LOG_PROCESS_ERROR(nRetCode);
 
     nRetCode = CScriptMgr::GetInstance().RegisterFuncList(g_LuaScriptFuncTable);
@@ -2391,6 +2410,7 @@ void CGameWorld::_On1SecMainLoop(void)
     LOG_CHECK_ERROR(nRetCode);
 
 #ifndef _ROBOT
+    cqyh::elite_panel::PublishChanges();
     nRetCode = m_TeamPool.Traverse(TraverseTeam);
     LOG_CHECK_ERROR(nRetCode);
 

@@ -9,6 +9,7 @@
 #include "role.h"
 #include "message_handler.h"
 #include "statistic.h"
+#include "ws_story_scroll.h"
 
 CDrop::CDrop()
 :m_state(DS_INVALID)
@@ -162,7 +163,12 @@ INT32 CDrop::OnPickUp(CRole* pRole)
         // Pick up directly into the bag
 		else
 		{
-	        nRetCode = pRole->GetItemBag()->AddItem(m_content.m_item, ITEMLOG_LOOT, 0);
+	        const int acquiredTemplate = m_content.m_item->m_iteminfo.m_nTemplateID;
+            nRetCode = pRole->GetItemBag()->AddItem(m_content.m_item, ITEMLOG_LOOT, 0);
+#ifndef _ROBOT
+            if (nRetCode == errSuccess)
+                cqyh::story_scroll::OnAcquired(pRole->GetAchievementList(), acquiredTemplate);
+#endif
  			LOG_PROCESS_ERROR(nRetCode);
  		}
     }

@@ -1,0 +1,51 @@
+{
+  "ready_for_window_review": true,
+  "public_source_unchanged_sha256": "5d2a429c8ced9c1b53b03a3f0c3cb2de57cf8a60ed218b23b6fc3517bd0b0d61",
+  "files": {
+    "D:\\1.05\\1.05CQYH\\CQYH\\Server\\Tools\\ClassSkillAudit\\Taoist\\domain-runes-version\\taoist_skills.cpp": "19df5072ef854569baefefeb844cf5fb36aa8a0588bde4c2c29be7258600bb7a",
+    "D:\\1.05\\1.05CQYH\\CQYH\\Server\\Tools\\ClassSkillAudit\\Taoist\\PUBLIC_REMAINING_INTEGRATION.patch": "b864a045608eeda46f003117ed5a72df070c67836c5b9c3bf96f29ae5c770e28",
+    "D:\\1.05\\1.05CQYH\\CQYH\\Server\\Tools\\ClassSkillAudit\\Taoist\\domain_runes_impl.inc": "2a683aff17b06c905435f8731f426af794caf59097901b662e742669ee1dc6d7",
+    "D:\\1.05\\1.05CQYH\\CQYH\\Server\\Tools\\ClassSkillAudit\\Taoist\\domain_runes_policy.inc": "b014001f42f5fc3c4777a3ed98fbedc0f9dec4e16b6784386423593a1a813ac6",
+    "D:\\1.05\\1.05CQYH\\CQYH\\Server\\Tools\\ClassSkillAudit\\Taoist\\stage_domain_runes.py": "43e42d07adba6cb2e9a63b41f8430ba1d7cb8b5a2be53e1f457b0f4047d5d42d",
+    "D:\\1.05\\1.05CQYH\\CQYH\\Server\\Tools\\ClassSkillAudit\\Taoist\\stage_3108_acquisition.py": "28ac6376c06857db7359866c39b3ef6d41efeb5fdf89506286abfea5fc801fec",
+    "D:\\1.05\\1.05CQYH\\CQYH\\Server\\Tools\\ClassSkillAudit\\Taoist\\build_remaining_candidate.py": "483a5f6715d3b4968ae91fe779a7f38c2ce6774abdef776674aa86fe0622d47d",
+    "D:\\1.05\\1.05CQYH\\CQYH\\Server\\Tools\\ClassSkillAudit\\Taoist\\prepare_domain_runes_version.py": "b62e65419ee6aca29cd25d2327c21f39fd42643c5871223ffc5f8fb041232e91",
+    "D:\\1.05\\1.05CQYH\\CQYH\\Server\\Tools\\ClassSkillAudit\\Taoist\\probe_remaining.py": "265775416c6edc24067eeaf499c890c838bfef5c18a12a5dc81d85737ff6c151",
+    "D:\\1.05\\1.05CQYH\\CQYH\\Server\\Tools\\ClassSkillAudit\\Taoist\\test_domain_runes_policy.cpp": "4e9223788a9097361cdfe92c6dfc2e7394bd160dc62fdf1d59a366d230412ac9",
+    "D:\\1.05\\1.05CQYH\\CQYH\\Server\\Tools\\ClassSkillAudit\\Taoist\\run_domain_policy_test.py": "25aeebd3a205b80976c2923ffb26a1ab361c68e969e0b9ebe9c535263c916b1b",
+    "D:\\1.05\\1.05CQYH\\CQYH\\Server\\Tools\\ClassSkillAudit\\Taoist\\freeze_remaining.py": "0579a7bc0a8485dfc3a6f21dc657c1130a981966b312bc4abf1d6ca18ecb533d"
+  },
+  "candidate_manifest": "D:\\1.05\\1.05CQYH\\CQYH\\Server\\Tools\\ClassSkillAudit\\Taoist\\serial-remaining-independent-20261130-v4\\manifest.json",
+  "candidate_manifest_sha256": "2576504b691d99a36e21f4d3a58d0bf39c606fc216f9eacb93bf50e7c0ec4826",
+  "candidate_input_sha256": {
+    "spell.txt": "2dea6565900872a1150dd95223de3d9e36e535aec58550914d06658a4d9342e2",
+    "spell_var.txt": "7a84dd23d1eb70cf385d2b9f0afe7886da1c5817b6402be754daf326457e6114",
+    "spell_progress.txt": "c8ca7dd175bac593ff8f1ed78c57e4ddb78304f849782439301ce3ca09e289a8",
+    "rune.txt": "6947df948aa1815f7c0e4c33bd5cdeb3b436befa82bc621c524bb5714bf23d1a",
+    "modifier_tree.mdf": "db06c903aa0987e5d8a5a737c95fc4fbc99bb8ccda7c48d47f6127bbfc447042",
+    "aura.txt": "1c59fdca42a355fec56f632e33a8e9b75e6be98e47ff217876533e2c09376878",
+    "npc.txt": "f899cb9eb658305f064422bdd33cf3f0b1300101f9b135507eeb6b6a7560217d",
+    "pet.txt": "39473624fb1b6eacb4c59a67c79c0d950ae093bc63946ff67e05c9c20602eebd",
+    "new_ai.txt": "069c891dfed6e4ddbda30831fb9484ab8ee84ea6a3b9d17140a39a1332208077",
+    "taoist_moon.txt": "237e73e7891d97f3c2df2168c9da04c7b2de844cdf4bcd9dd24b3090be6e87ef",
+    "taoist_domain.txt": "3f3141371000f997001879fa48b3f382158c3e20f27ba64cdb9866476579d404"
+  },
+  "requires_latest_baseline_regeneration": true,
+  "public_integration": "Replace only frozen Taoist module by reviewed patch; existing header/CMake/three native damage hooks already integrated. No Gate or other public cpp changes needed.",
+  "user_minimal3108_authorized": true,
+  "minimal3108": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "shared_build": false,
+  "deployed": true,
+  "ws_verified": true,
+  "gui_verified": false,
+  "deployed_on": "2026-12-01",
+  "deployed_candidate": "serial-remaining-20261201-v1",
+  "deployed_gs_sha256": "56EA78EE9CA2D707C5E37DEBB734A988EF623228600CA037C107AE8BDBAEBF9C",
+  "deployed_mdf": 18681,
+  "acceptance_report": "REMAINING_ACCEPTANCE_20261201.json"
+}

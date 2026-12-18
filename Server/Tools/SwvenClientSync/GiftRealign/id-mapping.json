@@ -1,0 +1,42 @@
+[
+  {
+    "old": 1502103,
+    "new": 19990001,
+    "name": "御兽启程礼包",
+    "script": "MountGiftQiCheng",
+    "buy_variable": 241,
+    "open_variable": 246
+  },
+  {
+    "old": 1502104,
+    "new": 19990002,
+    "name": "玛法珍兽礼包",
+    "script": "MountGiftZhenShou",
+    "buy_variable": 242,
+    "open_variable": 247
+  },
+  {
+    "old": 1502105,
+    "new": 19990003,
+    "name": "征战灵兽礼包",
+    "script": "MountGiftZhengZhan",
+    "buy_variable": 243,
+    "open_variable": 248
+  },
+  {
+    "old": 1502106,
+    "new": 19990004,
+    "name": "洪荒圣兽礼包",
+    "script": "MountGiftHongHuang",
+    "buy_variable": 244,
+    "open_variable": 249
+  },
+  {
+    "old": 1502107,
+    "new": 19990005,
+    "name": "至尊神兽礼包",
+    "script": "MountGiftZhiZun",
+    "buy_variable": 245,
+    "open_variable": 250
+  }
+]

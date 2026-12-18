@@ -1,0 +1,441 @@
+{
+  "6401": {
+    "name": "",
+    "auto_maps": [],
+    "conditional_maps": []
+  },
+  "6529": {
+    "name": "镇魔殿使者",
+    "auto_maps": [
+      10
+    ],
+    "conditional_maps": []
+  },
+  "6407": {
+    "name": "天外奇石",
+    "auto_maps": [
+      156
+    ],
+    "conditional_maps": []
+  },
+  "6792": {
+    "name": "史万千",
+    "auto_maps": [
+      147
+    ],
+    "conditional_maps": []
+  },
+  "6796": {
+    "name": "蒙君毅01",
+    "auto_maps": [
+      147
+    ],
+    "conditional_maps": []
+  },
+  "8461": {
+    "name": "公告牌1",
+    "auto_maps": [
+      143
+    ],
+    "conditional_maps": [
+      102
+    ]
+  },
+  "6798": {
+    "name": "老兵01",
+    "auto_maps": [
+      102,
+      143,
+      145,
+      147
+    ],
+    "conditional_maps": []
+  },
+  "6542": {
+    "name": "Yier",
+    "auto_maps": [
+      116
+    ],
+    "conditional_maps": []
+  },
+  "6417": {
+    "name": "",
+    "auto_maps": [],
+    "conditional_maps": []
+  },
+  "6802": {
+    "name": "受伤的法师",
+    "auto_maps": [
+      201
+    ],
+    "conditional_maps": []
+  },
+  "8215": {
+    "name": "龙卫将军",
+    "auto_maps": [],
+    "conditional_maps": [
+      93
+    ]
+  },
+  "8228": {
+    "name": "武尊01",
+    "auto_maps": [
+      50
+    ],
+    "conditional_maps": []
+  },
+  "6309": {
+    "name": "",
+    "auto_maps": [],
+    "conditional_maps": []
+  },
+  "6310": {
+    "name": "",
+    "auto_maps": [],
+    "conditional_maps": []
+  },
+  "6437": {
+    "name": "",
+    "auto_maps": [],
+    "conditional_maps": []
+  },
+  "8230": {
+    "name": "林威将军24",
+    "auto_maps": [
+      102
+    ],
+    "conditional_maps": []
+  },
+  "8231": {
+    "name": "女武师24",
+    "auto_maps": [],
+    "conditional_maps": [
+      102
+    ]
+  },
+  "9641": {
+    "name": "",
+    "auto_maps": [],
+    "conditional_maps": []
+  },
+  "6571": {
+    "name": "Flame-Quenching Demon",
+    "auto_maps": [
+      40
+    ],
+    "conditional_maps": []
+  },
+  "8237": {
+    "name": "白日门天师24",
+    "auto_maps": [
+      102
+    ],
+    "conditional_maps": []
+  },
+  "6574": {
+    "name": "史娘",
+    "auto_maps": [
+      143,
+      147
+    ],
+    "conditional_maps": []
+  },
+  "6575": {
+    "name": "曹叔",
+    "auto_maps": [
+      143,
+      147
+    ],
+    "conditional_maps": []
+  },
+  "6198": {
+    "name": "",
+    "auto_maps": [],
+    "conditional_maps": []
+  },
+  "6456": {
+    "name": "",
+    "auto_maps": [],
+    "conditional_maps": []
+  },
+  "9657": {
+    "name": "",
+    "auto_maps": [],
+    "conditional_maps": []
+  },
+  "9658": {
+    "name": "神秘学者",
+    "auto_maps": [
+      102,
+      143,
+      147
+    ],
+    "conditional_maps": []
+  },
+  "6459": {
+    "name": "",
+    "auto_maps": [],
+    "conditional_maps": []
+  },
+  "6589": {
+    "name": "Demon Clan White Deer",
+    "auto_maps": [
+      105
+    ],
+    "conditional_maps": []
+  },
+  "6590": {
+    "name": "Native Xiongshan",
+    "auto_maps": [
+      105
+    ],
+    "conditional_maps": []
+  },
+  "7103": {
+    "name": "",
+    "auto_maps": [],
+    "conditional_maps": []
+  },
+  "6464": {
+    "name": "",
+    "auto_maps": [],
+    "conditional_maps": []
+  },
+  "6593": {
+    "name": "Old Gardener 6593",
+    "auto_maps": [
+      106
+    ],
+    "conditional_maps": []
+  },
+  "9662": {
+    "name": "",
+    "auto_maps": [],
+    "conditional_maps": []
+  },
+  "6467": {
+    "name": "",
+    "auto_maps": [],
+    "conditional_maps": []
+  },
+  "6469": {
+    "name": "",
+    "auto_maps": [],
+    "conditional_maps": []
+  },
+  "4808": {
+    "name": "",
+    "auto_maps": [],
+    "conditional_maps": []
+  },
+  "6472": {
+    "name": "",
+    "auto_maps": [],
+    "conditional_maps": []
+  },
+  "9674": {
+    "name": "",
+    "auto_maps": [],
+    "conditional_maps": []
+  },
+  "4811": {
+    "name": "兄弟结义官",
+    "auto_maps": [
+      143,
+      147
+    ],
+    "conditional_maps": []
+  },
+  "6988": {
+    "name": "玛法祭司",
+    "auto_maps": [
+      102,
+      143,
+      147
+    ],
+    "conditional_maps": []
+  },
+  "7118": {
+    "name": "",
+    "auto_maps": [],
+    "conditional_maps": []
+  },
+  "9679": {
+    "name": "",
+    "auto_maps": [],
+    "conditional_maps": []
+  },
+  "6350": {
+    "name": "星移",
+    "auto_maps": [],
+    "conditional_maps": [
+      102
+    ]
+  },
+  "6606": {
+    "name": "军需官05",
+    "auto_maps": [
+      102
+    ],
+    "conditional_maps": []
+  },
+  "6098": {
+    "name": "",
+    "auto_maps": [],
+    "conditional_maps": []
+  },
+  "6864": {
+    "name": "沙万",
+    "auto_maps": [
+      127
+    ],
+    "conditional_maps": []
+  },
+  "6998": {
+    "name": "",
+    "auto_maps": [],
+    "conditional_maps": []
+  },
+  "6999": {
+    "name": "",
+    "auto_maps": [],
+    "conditional_maps": []
+  },
+  "6489": {
+    "name": "卓尔玛",
+    "auto_maps": [
+      114
+    ],
+    "conditional_maps": []
+  },
+  "6617": {
+    "name": "Old Boss Bai 6617",
+    "auto_maps": [
+      108
+    ],
+    "conditional_maps": []
+  },
+  "6493": {
+    "name": "玛法游学者",
+    "auto_maps": [
+      147
+    ],
+    "conditional_maps": []
+  },
+  "7134": {
+    "name": "",
+    "auto_maps": [],
+    "conditional_maps": []
+  },
+  "6621": {
+    "name": "Jiu'er 6621",
+    "auto_maps": [
+      102,
+      104
+    ],
+    "conditional_maps": []
+  },
+  "6497": {
+    "name": "",
+    "auto_maps": [],
+    "conditional_maps": []
+  },
+  "6242": {
+    "name": "哨探",
+    "auto_maps": [
+      102,
+      143,
+      147
+    ],
+    "conditional_maps": []
+  },
+  "6114": {
+    "name": "神秘法师",
+    "auto_maps": [
+      147
+    ],
+    "conditional_maps": []
+  },
+  "6500": {
+    "name": "",
+    "auto_maps": [],
+    "conditional_maps": []
+  },
+  "6501": {
+    "name": "",
+    "auto_maps": [],
+    "conditional_maps": []
+  },
+  "6502": {
+    "name": "",
+    "auto_maps": [],
+    "conditional_maps": []
+  },
+  "6119": {
+    "name": "霓霜",
+    "auto_maps": [
+      223
+    ],
+    "conditional_maps": []
+  },
+  "6504": {
+    "name": "",
+    "auto_maps": [],
+    "conditional_maps": []
+  },
+  "6625": {
+    "name": "Echo Dream Platform 6625",
+    "auto_maps": [
+      109
+    ],
+    "conditional_maps": []
+  },
+  "6126": {
+    "name": "金家铁匠",
+    "auto_maps": [
+      102,
+      143,
+      147
+    ],
+    "conditional_maps": []
+  },
+  "7151": {
+    "name": "",
+    "auto_maps": [],
+    "conditional_maps": []
+  },
+  "6129": {
+    "name": "神秘道尊01",
+    "auto_maps": [
+      226
+    ],
+    "conditional_maps": []
+  },
+  "6513": {
+    "name": "",
+    "auto_maps": [],
+    "conditional_maps": []
+  },
+  "7154": {
+    "name": "",
+    "auto_maps": [],
+    "conditional_maps": []
+  },
+  "7163": {
+    "name": "",
+    "auto_maps": [],
+    "conditional_maps": []
+  },
+  "7165": {
+    "name": "",
+    "auto_maps": [],
+    "conditional_maps": []
+  },
+  "6142": {
+    "name": "蒙剑",
+    "auto_maps": [
+      147
+    ],
+    "conditional_maps": []
+  }
+}

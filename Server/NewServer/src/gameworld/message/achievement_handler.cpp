@@ -4,6 +4,9 @@
 #include "role.h"
 #include "game_world.h"
 #include "server_def.h"
+#include "achievement_data.h"
+#include "role_db_def.h"
+#include <cstring>
 
 #ifndef _ROBOT
 
@@ -12,28 +15,26 @@ using namespace ExternalMessage;
 
 void CCliMessageHandler::OnCompleteAchievement(CRole* pRole, const char* pData)
 {
-	INT32 nRetCode = 0;
-	INT32 nResult = errUnknownError;
-	C2G_COMPLETE_ACHIEVEMENT* pMsg = (C2G_COMPLETE_ACHIEVEMENT*)pData;
+	const auto* pMsg = reinterpret_cast<const C2G_COMPLETE_ACHIEVEMENT*>(pData);
+	const auto id = pMsg->nAchievementID;
+	const auto* achievement = id > 0 && id < ACHIEVEMENT_MAX
+		? CDataManager<ACHIEVEMENT_DATA>::GetInstance().GetData(id) : nullptr;
+	if (!achievement)
+	{
+		pRole->ErrorCodeNotify(errAchievementNotCompleted, 0, 0);
+		return;
+	}
 
-	nRetCode = pRole->GetAchievementList().CanComplete(pMsg->nAchievementID);
-	PROCESS_ERROR_RET_CODE(nRetCode == errSuccess, nRetCode);
+	// Rank achievements are awarded by Manage after checking the actual ranking.
+	for (const auto condition : achievement->vecAchievementType)
+		if (condition == adRanklist)
+			return;
 
-	nRetCode = pRole->GetAchievementList().Complete(pMsg->nAchievementID);
-	LOG_PROCESS_ERROR_RET_CODE(nRetCode == errSuccess, nRetCode);
-
-	return;
-
-Exit0:
-	CRI("failed to complete achievement %d", pMsg->nAchievementID);
-
-    if (nResult == errUnknownError)
-        KICK_ROLE(pRole, ktLogged);
-    else
-		pRole->ErrorCodeNotify(nResult, 0, 0);
-
-	return;
-
+	auto result = pRole->GetAchievementList().CanComplete(id);
+	if (result == errSuccess)
+		result = pRole->GetAchievementList().Complete(id);
+	if (result != errSuccess && result != errAchievementAlreadyCompleted)
+		pRole->ErrorCodeNotify(result, 0, 0);
 }
 
 void CCliMessageHandler::OnCompareAchievement(CRole* pRole, const char* pData)
@@ -42,6 +43,7 @@ void CCliMessageHandler::OnCompareAchievement(CRole* pRole, const char* pData)
 	INT32 nResult = errUnknownError;
 
 	INT64 llDistance = 0;
+	INT64 llAllowedDistance = 0;
 	CRole* pTarget = NULL;
 
 	C2G_COMPARE_ACHIEVEMENT* pMsg = (C2G_COMPARE_ACHIEVEMENT*)pData;
@@ -53,11 +55,11 @@ void CCliMessageHandler::OnCompareAchievement(CRole* pRole, const char* pData)
 	LOG_PROCESS_ERROR_RET_CODE((pRole->GetSceneTempID() == pTarget->GetSceneTempID()), errAchievementPlayerNotInSameScene);
 	LOG_PROCESS_ERROR_RET_CODE((pRole->GetSceneID() == pTarget->GetSceneID()), errAchievementPlayerNotInSameScene);
 
-	llDistance = g_GWConfig.nCompareAchievementDistance * POINT_PER_CM;
-	llDistance *= llDistance;
+	llAllowedDistance = static_cast<INT64>(g_GWConfig.nCompareAchievementDistance) * POINT_PER_CM;
+	llAllowedDistance *= llAllowedDistance;
 
 	llDistance = pRole->GetDistance3D(pTarget);
-	PROCESS_ERROR_RET_CODE((llDistance <= llDistance), errAchievementPlayerTooFar);
+	PROCESS_ERROR_RET_CODE((llDistance <= llAllowedDistance), errAchievementPlayerTooFar);
 
 	nRetCode = CCliMessageHandler::GetInstance().DoCompareAchievement(pRole, pTarget);
 	LOG_PROCESS_ERROR(nRetCode);
@@ -74,29 +76,10 @@ Exit0:
 
 void CCliMessageHandler::OnRewardAchievement(CRole* poRole, const char* pData)
 {
-	INT32 nResult = errUnknownError;
-	INT32 nRetCode = 0;
-
-	C2G_REWARD_ACHIEVEMENT* pMsg = (C2G_REWARD_ACHIEVEMENT*)pData;
-	LOG_PROCESS_ERROR(pMsg);
-
-	nRetCode = poRole->GetAchievementList().CanReward(pMsg->nAchievementID);
-	PROCESS_ERROR_RET_CODE(nRetCode == errSuccess, nRetCode);
-
-	nRetCode = poRole->GetAchievementList().Reward(pMsg->nAchievementID);
-	LOG_PROCESS_ERROR_RET_CODE(nRetCode == errSuccess, nRetCode);
-
-	return;
-
-Exit0:
-	CRI("failed to get achievement %d reward", pMsg->nAchievementID);
-
-	if (nResult == errUnknownError)
-        KICK_ROLE(poRole, ktLogged);
-    else
-		poRole->ErrorCodeNotify(nResult, 0, 0);
-	return;
-	
+	const auto* pMsg = reinterpret_cast<const C2G_REWARD_ACHIEVEMENT*>(pData);
+	const auto result = poRole->GetAchievementList().Reward(pMsg->nAchievementID);
+	if (result != errSuccess)
+		poRole->ErrorCodeNotify(result, 0, 0);
 }
 
 BOOL CCliMessageHandler::DoCompleteAchievement(CRole* pRole, INT32 nAchievementID, UINT32 dwCompleteTime)
@@ -135,7 +118,9 @@ BOOL CCliMessageHandler::DoCompareAchievement(CRole* pRole, CRole* pTargetRole)
 	pMsg->wMsg = g2c_compare_achievement;
 	pMsg->dwRoleID = pTargetRole->GetObjID();
 	
-	pTargetRole->GetAchievementList().Save(pMsg->acAchievement, dwSize);
+	std::memset(pMsg->acAchievement, 0, sizeof(ROLE_DB_ACHIEVEMENT_DATA));
+	nRetCode = pTargetRole->GetAchievementList().Save(pMsg->acAchievement, dwSize);
+	LOG_PROCESS_ERROR(nRetCode);
 
 	pMsg->nCount = pTargetRole->GetAchievementList().GetCompletedCount();
 	pMsg->wSize = (UINT16)(sizeof(G2C_COMPARE_ACHIEVEMENT) + dwSize);
@@ -233,6 +218,7 @@ BOOL CCliMessageHandler::DoSyncAchievementList(CRole* pRole)
 
 	pMsg->wMsg = g2c_sync_achievement_list;
 
+	std::memset(pMsg->szData, 0, sizeof(ROLE_DB_ACHIEVEMENT_DATA));
 	nRetCode = rAchievementList.Save(pMsg->szData, dwSize);
 	LOG_PROCESS_ERROR(nRetCode);
 

@@ -1,0 +1,86 @@
+{
+  "success": true,
+  "ws_verified": true,
+  "gui_verified": false,
+  "gs_sha256": "05198b0693578872564efa26b6c237dbec9692a66b75d1e8259d3af03296fa8b",
+  "roles": {
+    "first": 1417,
+    "second": 1418,
+    "victim": 1419
+  },
+  "observed_damage": [
+    23,
+    19
+  ],
+  "impact_gap_seconds": 0.9370000000053551,
+  "resist_states": [
+    {
+      "t": 0.5469999999913853,
+      "target": 1419,
+      "aura": 25590,
+      "instance": 2,
+      "caster": 1417,
+      "duration": 2000,
+      "packet": "74008b050000f6630200000089050000d007000001"
+    },
+    {
+      "t": 1.4839999999967404,
+      "target": 1419,
+      "aura": 25590,
+      "instance": 3,
+      "caster": 1418,
+      "duration": 2000,
+      "packet": "74008b050000f663030000008a050000d007000001"
+    }
+  ],
+  "removed_instances": [
+    {
+      "t": 1.4219999999913853,
+      "instance": 2
+    },
+    {
+      "t": 3.4689999999827705,
+      "instance": 3
+    }
+  ],
+  "player_formula_compatibility": true,
+  "resistance_compatibility": true,
+  "rate_exact_identification": false,
+  "legal_damage": {
+    "player_unresisted": [
+      23,
+      24,
+      25,
+      26
+    ],
+    "player_resisted": [
+      18,
+      19,
+      20
+    ],
+    "wrong_npc_unresisted": [
+      47,
+      49,
+      51,
+      53
+    ],
+    "wrong_npc_resisted": [
+      37,
+      39,
+      40,
+      42
+    ],
+    "attack_roll_range": [
+      7,
+      10
+    ],
+    "defense_roll_range": [
+      0,
+      0
+    ]
+  },
+  "evidence": "D:\\1.05\\compat-audit-20261127\\class-skill-audit-20261129\\mage-starfall-player-resistance-live-20261130.json",
+  "evidence_sha256": "b0f59f002fcbce4988e70a840fd9bc81c2a70c13909fe450b4301737ec78b68c",
+  "executed_by": "Coordinating primary chat in its exclusive WS window",
+  "local_review_read_only": true
+}

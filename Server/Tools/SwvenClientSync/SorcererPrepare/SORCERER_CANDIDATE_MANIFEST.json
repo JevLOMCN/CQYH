@@ -1,0 +1,40 @@
+{
+  "source_archive": "C:/CQYH/swvenClassis/MMOGame/CookedPC/00041.pak",
+  "source_archive_sha256": "1E2966EAE14E0ED1111FA93D4C0D81E94A2F99FA7106D31F516EC32CEE1F9F86",
+  "candidate_archive": "D:/1.05/compat-audit-20261213/v63-sorcerer\\candidate\\00041.sorcerer-client-first.pak",
+  "candidate_archive_sha256": "784F5988B75342F7C70B139D6138A2C46D40596E6ED0C5C13A3140C93ABCFE08",
+  "members": [
+    {
+      "archive": "MMOGame/CookedPC/00041.pak",
+      "member": "MMOContent\\06_Ability\\01_Players\\07_Sorcerer\\3201_CQ_DemonMissile.upk",
+      "rawstock_sha256": "E076265C60E0330EE0739E80C518DAA53483A67798A989320B8C1FA730194606",
+      "rawnew_sha256": "EE78A96BFE0B06C83CA287A050FA5257063624F79F75E51A9EA923290CF098C4",
+      "candidate": "D:/1.05/compat-audit-20261213/v63-sorcerer\\candidate\\3201_CQ_DemonMissile.upk.cipher",
+      "stock_plain_sha256": "3FCE84690E5334954F84A32134262A919576C423234BFAF3A20BFE080434363B",
+      "candidate_plain_sha256": "945542D2EFAD9A6968C7A99F7047AB51953ED81A1504583AA47FB6665853B4E4",
+      "candidate_plain": "D:/1.05/compat-audit-20261213/v63-sorcerer\\candidate\\3201_CQ_DemonMissile.upk"
+    }
+  ],
+  "edit": {
+    "export_index": 110,
+    "export_name": "3201_noRune",
+    "property": "bClientPlayFirst",
+    "old": true,
+    "new": false,
+    "plain_offset": 33134,
+    "plain_changed_bytes": 1,
+    "cipher_changed_bytes": 1
+  },
+  "verified_exports": 127,
+  "verified_properties": 216,
+  "unchanged_archive_members": 1027,
+  "invariants": [
+    "All names/imports/export identity, serial offsets and sizes identical",
+    "All non-target raw exports identical",
+    "All non-target property values identical",
+    "Damage/CD/attack count/components/animations/rune branches preserved",
+    "Previous v59 hit groups and v60 AnimSet package untouched"
+  ],
+  "gui_verified": false,
+  "deployed": false
+}

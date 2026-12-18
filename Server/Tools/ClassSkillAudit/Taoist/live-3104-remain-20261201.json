@@ -1,0 +1,42 @@
+{
+  "success": false,
+  "skill": 3104,
+  "owned_roles_only": true,
+  "gui_verified": false,
+  "formula": "flat_X1 * remain / duration (reconstruction)",
+  "forced_kill_used_for_evidence": false,
+  "role": 1642,
+  "fresh": {
+    "target": 268511132,
+    "witness": 268511133,
+    "poison_states": [
+      {
+        "aura": 30041,
+        "instance": 134217728,
+        "caster": 1642,
+        "duration": 52000
+      }
+    ],
+    "wait_poison_s": 0.0,
+    "explosion_hits": [
+      {
+        "caster": 1642,
+        "spell": 31040,
+        "target": 268511133,
+        "delta": -24
+      }
+    ],
+    "event_cooldown": [
+      {
+        "aura": 31040,
+        "instance": 2,
+        "caster": 1642,
+        "duration": 20000
+      }
+    ],
+    "damage": 24
+  },
+  "error": "Aged-poison kill missing 31040",
+  "traceback": "Traceback (most recent call last):\n  File \"D:\\1.05\\1.05CQYH\\CQYH\\Server\\Tools\\ClassSkillAudit\\Taoist\\probe_poison_remain.py\", line 90, in main\n    assert aged[\"explosion_hits\"], \"Aged-poison kill missing 31040\"\n           ~~~~^^^^^^^^^^^^^^^^^^\nAssertionError: Aged-poison kill missing 31040\n",
+  "errors": []
+}

@@ -4,6 +4,10 @@
 =============================================================================*/
 
 #include "CorePrivate.h"
+#if defined(_WIN64) && !CONSOLE
+#include "MinWindows.h"
+#include "GCReferenceRange.h"
+#endif
 
 /*-----------------------------------------------------------------------------
    Garbage collection.
@@ -384,6 +388,40 @@ static FORCEINLINE void HandleObjectReference( TArray<UObject*>& ObjectsToSerial
 	}
 }
 
+// Guard before touching ObjectFlags. A rejected value cannot be a live
+// object on this host. Do not write through a possibly stale field or
+// discard the rest of the reference stream.
+struct FRealtimeReferenceScan
+{
+#if defined(_WIN64) && !CONSOLE
+    FGCReferenceRange Range;
+    INT Rejected;
+    FRealtimeReferenceScan() : Range(0,0), Rejected(0)
+    {
+        SYSTEM_INFO Info;
+        GetSystemInfo(&Info);
+        Range.Low = (UPTRINT)Info.lpMinimumApplicationAddress;
+        Range.High = (UPTRINT)Info.lpMaximumApplicationAddress;
+    }
+#endif
+    FORCEINLINE void Visit(TArray<UObject*>& Work, UObject*& Value, UBOOL AllowElimination,
+                           UObject* Owner, DWORD Token, const FGCReferenceInfo& Info, INT Element = -1, INT Count = 0)
+    {
+#if defined(_WIN64) && !CONSOLE
+        if (Range.Reject((UPTRINT)Value))
+        {
+            if (++Rejected <= 4)
+            {
+                warnf(NAME_Warning,TEXT("[GCRef] class=%s token=%u kind=%u offset=%u element=%d count=%d"),
+                      *Owner->GetClass()->GetFName().ToString(), Token, (UINT)Info.Type, (UINT)Info.Offset, Element, Count);
+            }
+            return;
+        }
+#endif
+        HandleObjectReference(Work, Value, AllowElimination);
+    }
+};
+
 /**
  * Implementation of realtime garbage collector.
  *
@@ -432,6 +470,7 @@ public:
 
 		// Reset object count.
 		GObjectCountDuringLastMarkPhase = 0;
+		FRealtimeReferenceScan ReferenceScan;
 
 		// Presize array and add a bit of extra slack for prefetching.
 		ObjectsToSerialize.Empty( UObject::GObjObjects.Num() - UObject::GObjFirstGCIndex + 2 );
@@ -587,7 +626,7 @@ public:
 					UObject**	ObjectPtr	= (UObject**)(StackEntryData + REFERENCE_INFO.Offset);
 					UObject*&	Object		= *ObjectPtr;
 					TokenReturnCount		= REFERENCE_INFO.ReturnCount;
-					HandleObjectReference( ObjectsToSerialize, Object, TRUE );
+					ReferenceScan.Visit(ObjectsToSerialize, Object, TRUE, CurrentObject, ReferenceTokenStreamIndex, REFERENCE_INFO);
 				}
 				else if( REFERENCE_INFO.Type == GCRT_ArrayObject )
 				{
@@ -597,7 +636,7 @@ public:
 					for( INT ObjectIndex=0; ObjectIndex<ObjectArray.Num(); ObjectIndex++ )
 					{
 						UObject*& Object = ObjectArray(ObjectIndex);
-						HandleObjectReference( ObjectsToSerialize, Object, TRUE );
+						ReferenceScan.Visit(ObjectsToSerialize, Object, TRUE, CurrentObject, ReferenceTokenStreamIndex, REFERENCE_INFO, ObjectIndex, ObjectArray.Num());
 					}
 				}
 				else if( REFERENCE_INFO.Type == GCRT_ArrayStruct )
@@ -632,7 +671,7 @@ public:
 					UObject**	ObjectPtr	= (UObject**)(StackEntryData + REFERENCE_INFO.Offset);
 					UObject*&	Object		= *ObjectPtr;
 					TokenReturnCount		= REFERENCE_INFO.ReturnCount;
-					HandleObjectReference( ObjectsToSerialize, Object, FALSE );
+					ReferenceScan.Visit(ObjectsToSerialize, Object, FALSE, CurrentObject, ReferenceTokenStreamIndex, REFERENCE_INFO);
 				}
 				else if( REFERENCE_INFO.Type == GCRT_FixedArray )
 				{
@@ -659,7 +698,7 @@ public:
 					UObject*&			ObjectPtr	= DelegatePtr->Object;
 					const UBOOL			bWasNULL	= (ObjectPtr == NULL);
 					TokenReturnCount				= REFERENCE_INFO.ReturnCount;
-					HandleObjectReference( ObjectsToSerialize, ObjectPtr, TRUE );
+					ReferenceScan.Visit(ObjectsToSerialize, ObjectPtr, TRUE, CurrentObject, ReferenceTokenStreamIndex, REFERENCE_INFO);
 					if( !bWasNULL && ObjectPtr == NULL )
 					{
 						// Clear the function name as well so the delegate isn't in an invalid state.

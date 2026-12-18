@@ -1,0 +1,64 @@
+{
+  "input_hashes": {
+    "aura.txt": "aab76ccd629dbe9904bd545d7b2ceeaaa97042ccabf77bc233e55c7a7af456cc",
+    "modifier_tree.mdf": "20d08077aad8e49a6fd16301860d10ebb2325e2b53792b4cb6e41543ec06fdef"
+  },
+  "nodes": [
+    {
+      "id": 18607,
+      "kind": 0,
+      "key": 1,
+      "params": [
+        7,
+        [
+          1,
+          "X1"
+        ],
+        0
+      ],
+      "name": "Taoist_Domain"
+    },
+    {
+      "id": 18608,
+      "kind": 0,
+      "key": 1,
+      "params": [
+        16,
+        [
+          2,
+          "X2"
+        ],
+        0
+      ],
+      "name": "Taoist_Domain"
+    }
+  ],
+  "client_aura_sha256": "59e0f6045bf8429208d06bb2080b3e4818b961f746c483430d5ad8f8fb1da1a1",
+  "reference": "D:\\TLCY\\天龙传永\\游戏数据\\Database\\System\\技能数据\\Buff数据\\30236-道尊御灵.txt",
+  "reference_sha256": "9175f502321734a66c7d194a5e2f67dceb37cc08332fa1008158a82cdfd65586",
+  "bonuses": [
+    {
+      "Rank": 0,
+      "MaxPhyAttack": 5,
+      "MaxHp": 100
+    },
+    {
+      "Rank": 1,
+      "MaxPhyAttack": 10,
+      "MaxHp": 200
+    },
+    {
+      "Rank": 2,
+      "MaxPhyAttack": 15,
+      "MaxHp": 300
+    },
+    {
+      "Rank": 3,
+      "MaxPhyAttack": 20,
+      "MaxHp": 500
+    }
+  ],
+  "basis": "Common3022 foundation only. WS contains30236 resource but native row absent. Flat maximum physical attack5/10/15/20 and maximum HP100/200/300/500 are exact C#30236 attrs7/16, verified against its attribute enum; these are explicit reference-based restoration choices, not asserted official WS balance. Distinct-family additional summon uses native3022X2=1 and C#child ignore-other-family/count1 contract, not an unrestricted third pet. Native role cap remains6, Moon excluded from core count. Normal spawn hooks refresh learned passive, use native188 expression for skill progress, then original newborn full HP. Tick refresh removes/updates independent rollback aura on passive changes without healing existing pets.3022r1 fusion/r2 extra damage and3108 not implemented by this profile. No ABI/client changes; matching C++ hooks required.",
+  "gui_verified": false,
+  "ws_verified": false
+}

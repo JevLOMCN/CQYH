@@ -1,0 +1,95 @@
+--- a/Server/NewServer/src/gameworld/CMakeLists.txt
++++ b/Server/NewServer/src/gameworld/CMakeLists.txt
+@@ -91,6 +91,7 @@
+     object/rogue_strengthen.cpp
+     object/spear_skills.cpp
+     object/warrior_skills.cpp
++    object/mage_skills.cpp
+     object/sorcerer_clone.cpp
+     object/sorcerer_auto_skill.cpp
+     object/level_skills.cpp
+--- a/Server/NewServer/src/gameworld/spell/spell_bullet.cpp
++++ b/Server/NewServer/src/gameworld/spell/spell_bullet.cpp
+@@ -25,6 +25,7 @@
+ #include "rogue_strengthen.h"
+ #include "spear_skills.h"
+ #include "warrior_skills.h"
++#include "mage_skills.h"
+ #include "spell_data.h"
+ #include "character.h"
+ #include "game_world.h"
+@@ -475,6 +476,7 @@
+ 		nRetCode = ApplyBulletNode(m_SpellData.m_nAttrTable[satBeforeEffect], this, &m_ExParam);
+ 		LOG_CHECK_ERROR(nRetCode >= 0);
+ 		cqyh::warrior::BeforeDamage(this);
++		cqyh::mage::BeforeDamage(this);
+ 
+ 		poCaster->TrigBulletEvent(meoOnBulletHitAsCaster, this);
+ 		poTarget->TrigBulletEvent(meoOnBulletHitAsTarget, this);
+--- a/Server/NewServer/src/gameworld/ai/bt_action.cpp
++++ b/Server/NewServer/src/gameworld/ai/bt_action.cpp
+@@ -1215,7 +1215,7 @@
+     if (pData->nBornType == petBornByMage)
+     {
+         nChaseThreshold = pCtx->poChar->GetAIProcessor()->GetVariable(PET_AI_MAGE_CHASE_THRESHOLD);
+-        nPreferDistance = nChaseThreshold = pCtx->poChar->GetAIProcessor()->GetVariable(PET_AI_MAGE_PREFER_DISTANCE);
++        nPreferDistance = pCtx->poChar->GetAIProcessor()->GetVariable(PET_AI_MAGE_PREFER_DISTANCE);
+     }
+ 
+     nRetCode = pCtx->poChar->GetAIProcessor()->Chase(nPreferDistance, nChaseThreshold, nChaseDelayFrame);
+--- a/Server/NewServer/src/gameworld/attribute/char_modifier.cpp
++++ b/Server/NewServer/src/gameworld/attribute/char_modifier.cpp
+@@ -30,6 +30,7 @@
+ #include "rogue_strengthen.h"
+ #include "spear_skills.h"
+ #include "warrior_skills.h"
++#include "mage_skills.h"
+ 
+ #if defined(WIN32) | defined(WIN64)
+ #pragma warning(disable:4102)
+@@ -9890,6 +9891,7 @@
+     CCharacter* caster = static_cast<CCharacter*>(object);
+     if (rollback || !caster || caster->IsDead()) return mrcFalse;
+     if (family==1042 || family==1043 || family==1046 || family==1047 || family==1049 || family==1050 || family==1051)return cqyh::warrior::OnCast(caster,family,phase);
++    if (family == 2554 || family == 2557 || family == 2559) return cqyh::mage::OnCast(caster,family,phase);
+     if (family == 1541) return cqyh::rogue_dart::OnCast(caster,phase != 0);
+     if (family == 1538) return cqyh::rogue_cold::OnCast(caster,phase != 0);
+     if (family == 1537) return cqyh::rogue_blink::Pulse(caster);
+--- a/Server/NewServer/src/gameworld/spell/spell_instance.cpp
++++ b/Server/NewServer/src/gameworld/spell/spell_instance.cpp
+@@ -10,6 +10,7 @@
+ #include "sorcerer_clone.h"
+ #include "rogue_dart.h"
+ #include "spear_skills.h"
++#include "mage_skills.h"
+ #include "region.h"
+ #include "game_world.h"
+ #include "modifier_tree.h"
+@@ -64,6 +65,7 @@
+ 	LOG_PROCESS_ERROR(poChar);
+ 
+ 	pInfo->CopyTo(this);
++	cqyh::mage::Prepare(poChar,this);
+ 	// Riding while already mounted is an exit operation. Keep the ordinary
+ 	// spell validation/serial/ack path, but never enter its mount-up preparation.
+ 	m_bInstantDismount = GetID() == cqyh::mount::RidingSpell
+--- a/Server/NewServer/src/gameworld/spell/spell_instance.cpp
++++ b/Server/NewServer/src/gameworld/spell/spell_instance.cpp
+@@ -196,6 +196,7 @@
+ 	poRegion = poCaster->GetRegion();
+ 	LOG_PROCESS_ERROR(poRegion);
+ 
++	cqyh::mage::Committed(poCaster,this);
+ 	poCaster->ApplyModifierTree(GetAttr(satOnCast), this);
+     if (GetID() == 3212 && poCaster->GetObjType() == otRole)
+         cqyh::sorcerer_clone::Summon(poCaster, this);
+--- a/Server/NewServer/src/gameworld/spell/spell_bullet.cpp
++++ b/Server/NewServer/src/gameworld/spell/spell_bullet.cpp
+@@ -532,6 +532,7 @@
+ 	}
+ 
+ 	cqyh::warrior::Resolved(this);
++	cqyh::mage::Resolved(this);
+ 	if(poTarget->GetMoveState() != CMS_DIE)
+ 		m_oEffectFlag.ClearFlag(sfbDead);
+ 

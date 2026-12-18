@@ -1,5 +1,7 @@
-#include "stdafx.h"
+﻿#include "stdafx.h"
+#include "ws_wushuang_runtime.h"
 #include "achievement_list.h"
+#include "ws_holy_stone.h"
 
 #include "npc.h"
 #include "item.h"
@@ -9,6 +11,8 @@
 #include "friend.h"
 #include "message_handler.h"
 #include "achievement_data.h"
+#include "ws_achievement_conditions.h"
+#include "ws_achievement_green_equipment.h"
 #include "game_world.h"
 #include "item_bag.h"
 #include "spirit.h"
@@ -16,6 +20,9 @@
 #include "statistic.h"
 #include "robot_message_handler.h"
 #include "enum_string.h"
+#include "title_data.h"
+#include "ws_appearance_runtime.h"
+#include <algorithm>
 
 CAchievementsList::CAchievementsList()
 {
@@ -60,7 +67,7 @@ BOOL CAchievementsList::UnInit(void)
 
 BOOL CAchievementsList::_IsCompleted(INT32 nAchievementID)
 {
-	LOG_PROCESS_ERROR(nAchievementID >= 0 && nAchievementID < ACHIEVEMENT_MAX);
+	LOG_PROCESS_ERROR(nAchievementID > 0 && nAchievementID < ACHIEVEMENT_MAX);
 
 	return (m_wAchievement[nAchievementID] > 0) ? TRUE : FALSE;
 
@@ -74,27 +81,30 @@ INT32 CAchievementsList::Complete(INT32 nAchievementID)
 	INT32 nResult = errUnknownError;
 	const ACHIEVEMENT_DATA* pData = NULL;
 
-	LOG_PROCESS_ERROR(nAchievementID >= 0 && nAchievementID < ACHIEVEMENT_MAX);
+	PROCESS_ERROR_RET_CODE(nAchievementID > 0 && nAchievementID < ACHIEVEMENT_MAX, errAchievementNotCompleted);
 	LOG_PROCESS_ERROR(m_pOwner);
+	PROCESS_ERROR_RET_CODE(!_IsCompleted(nAchievementID), errAchievementAlreadyCompleted);
 
 	pData = CDataManager<ACHIEVEMENT_DATA>::GetInstance().GetData(nAchievementID);
 	LOG_PROCESS_ERROR_RET_CODE(pData, errUnknownError);
-
-	m_wAchievement[nAchievementID] = CGameWorld::GetInstance().GetGameTime() / 86400;
-	m_nCompletedCount++;
 
 #ifndef _ROBOT
 	if (pData->nAchievementPts > 0)
 	{
 		nRetCode = m_pOwner->GetItemBag()->AddMoney(MONEYTYPE_ACHIEVEMENTPTS, pData->nAchievementPts, MONEYLOG_ACHIEVEMENT_REWARD, 0);
-		LOG_PROCESS_ERROR(nRetCode);
+		PROCESS_ERROR_RET_CODE(nRetCode == errSuccess, nRetCode);
 	}
+#endif
 
+	m_wAchievement[nAchievementID] = CGameWorld::GetInstance().GetGameTime() / 86400;
+	m_nCompletedCount++;
+
+#ifndef _ROBOT
 	nRetCode = CCliMessageHandler::GetInstance().DoCompleteAchievement(m_pOwner, nAchievementID, m_wAchievement[nAchievementID]);
-	LOG_PROCESS_ERROR(nRetCode);
+	LOG_CHECK_ERROR(nRetCode);
 
 	nRetCode = CCliMessageHandler::GetInstance().DoDLCompleteAchievement(m_pOwner, nAchievementID);
-	LOG_PROCESS_ERROR(nRetCode);
+	LOG_CHECK_ERROR(nRetCode);
 #else
 
 	RobotAchievementCheckLog(FALSE, 0, 0, nAchievementID, FALSE);
@@ -157,18 +167,17 @@ Exit0:
 
 INT32 CAchievementsList::CanReward(INT32 nAchievementID)
 {
-	INT32 nRetCode = 0;
 	INT32 nResult = errUnknownError;
-	INT32 nFreeSlotNeed = 0;
 	const ACHIEVEMENT_DATA* pData = nullptr;
 
 	LOG_PROCESS_ERROR(m_pOwner);
+	PROCESS_ERROR_RET_CODE(nAchievementID > 0 && nAchievementID < ACHIEVEMENT_MAX, errAchievementNotCompleted);
 
 	pData = CDataManager<ACHIEVEMENT_DATA>::GetInstance().GetData(nAchievementID);
-	LOG_PROCESS_ERROR(pData);
+	PROCESS_ERROR_RET_CODE(pData, errAchievementNotCompleted);
 
-	LOG_PROCESS_ERROR_RET_CODE(m_wAchievement[nAchievementID] != 0, errAchievementNotCompleted);
-	LOG_PROCESS_ERROR_RET_CODE((m_dwAchievementReward[nAchievementID / 32] & (1 << (nAchievementID % 32))) == 0, errAchievementRewarded);
+	PROCESS_ERROR_RET_CODE(m_wAchievement[nAchievementID] != 0, errAchievementNotCompleted);
+	PROCESS_ERROR_RET_CODE((m_dwAchievementReward[nAchievementID / 32] & (1u << (nAchievementID % 32))) == 0, errAchievementRewarded);
 	PROCESS_ERROR_RET_CODE(m_pOwner->GetItemBag()->GetFreeSlots(CONSLOT_DEFAULT) >= pData->nAwardSlotCount, errAchievementRewardBagFull);
 
 	nResult = errSuccess;
@@ -182,50 +191,63 @@ INT32 CAchievementsList::Reward(INT32 nAchievementID)
 	INT32 nResult = errUnknownError;
 	const ACHIEVEMENT_DATA* pData = NULL;
 
-	LOG_PROCESS_ERROR(nAchievementID >= 0 && nAchievementID < ACHIEVEMENT_MAX);
-	LOG_PROCESS_ERROR(m_pOwner);
+	nResult = CanReward(nAchievementID);
+	if (nResult != errSuccess)
+		return nResult;
 
 	pData = CDataManager<ACHIEVEMENT_DATA>::GetInstance().GetData(nAchievementID);
 	LOG_PROCESS_ERROR(pData);
 
-	m_dwAchievementReward[nAchievementID / 32] |= 1 << (nAchievementID % 32);
+	// Preflight the complete reward recipe before making any role changes.
+	for (INT32 i = 0; i < MAX_REWARD_PER_ACHIEVEMENT; ++i)
+	{
+		const INT32 id = pData->nRewardID[i];
+		switch (pData->nRewardType[i])
+		{
+		case adtInvalid: break;
+		case adtTitle:
+			PROCESS_ERROR_RET_CODE(id > 0 && id <= 255 && GetTitleTemplate(id), errAchievementNotCompleted);
+			break;
+		case adtItem:
+			PROCESS_ERROR_RET_CODE(id > 0 && CDataManager<ITEM_DATA>::GetInstance().GetData(id), errAchievementNotCompleted);
+			break;
+		case adtExp:
+			PROCESS_ERROR_RET_CODE(id > 0, errAchievementNotCompleted);
+			break;
+		default:
+			return errAchievementNotCompleted;
+		}
+	}
+
+	// Item delivery is the only operation constrained by inventory space.
+	for (INT32 nRewardIndex = 0; nRewardIndex < MAX_REWARD_PER_ACHIEVEMENT; nRewardIndex++)
+	{
+		if (pData->nRewardType[nRewardIndex] == adtItem)
+		{
+			nResult = m_pOwner->GetItemBag()->AddItem(pData->nRewardID[nRewardIndex], 1, ITEMLOG_ACHIEVEMENT_REWARD, 0, FALSE);
+			PROCESS_ERROR_RET_CODE(nResult == errSuccess, nResult);
+		}
+	}
+	m_dwAchievementReward[nAchievementID / 32] |= 1u << (nAchievementID % 32);
+
+	for (INT32 i = 0; i < MAX_REWARD_PER_ACHIEVEMENT; ++i)
+	{
+		const INT32 id = pData->nRewardID[i];
+		if (pData->nRewardType[i] == adtTitle && !m_pOwner->GetTitle().IsTitleExist(static_cast<UINT8>(id)))
+		{
+			nRetCode = m_pOwner->GetTitle().AddTitle(static_cast<UINT8>(id));
+			LOG_CHECK_ERROR(nRetCode);
+		}
+		else if (pData->nRewardType[i] == adtExp)
+		{
+			m_pOwner->AddExp(id, FALSE, TRUE);
+		}
+	}
 
 #ifndef _ROBOT
 	nRetCode = CCliMessageHandler::GetInstance().DoRewardAchievement(m_pOwner, nAchievementID);
 	LOG_CHECK_ERROR(nRetCode);
 #endif
-
-	for (INT32 nRewardIndex = 0; nRewardIndex < MAX_REWARD_PER_ACHIEVEMENT; nRewardIndex++)
-	{
-		if (pData->nRewardType[nRewardIndex] != 0)
-		{
-			switch (pData->nRewardType[nRewardIndex])
-			{
-			case adtTitle:
-				{
-					nRetCode = m_pOwner->GetTitle().AddTitle(pData->nRewardID[nRewardIndex]);
-					LOG_PROCESS_ERROR(nRetCode);
-				}
-				break;
-			case adtItem:
-				{
-				nResult = m_pOwner->GetItemBag()->AddItem(pData->nRewardID[nRewardIndex], 1, ITEMLOG_ACHIEVEMENT_REWARD, 0, FALSE);
-					LOG_PROCESS_ERROR_RET_CODE(nResult == errSuccess, nResult);
-				}
-				break;
-			case adtExp:
-				{
-					m_pOwner->AddExp(pData->nRewardID[nRewardIndex], FALSE, TRUE);
-				}
-				break;
-			default:
-				{
-					LOG_PROCESS_ERROR(FALSE);
-				}
-				break;
-			}
-		}
-	}
 
 	nResult = errSuccess;
 
@@ -238,19 +260,22 @@ INT32 CAchievementsList::CanComplete(INT32 nAchievementID)
 	INT32 nRetCode = 0;
 	INT32 nResult = errUnknownError;
 
+	if (nAchievementID <= 0 || nAchievementID >= ACHIEVEMENT_MAX)
+		return errAchievementNotCompleted;
+
 	const ACHIEVEMENT_DATA* pData = CDataManager<ACHIEVEMENT_DATA>::GetInstance().GetData(nAchievementID);
-	LOG_PROCESS_ERROR_RET_CODE(pData, errUnknownError);
+	PROCESS_ERROR_RET_CODE(pData, errAchievementNotCompleted);
 
 	PROCESS_ERROR_RET_CODE(_IsCompleted(nAchievementID) == FALSE, errAchievementAlreadyCompleted);
 
 	if (pData->nPreAchievementID1 != INVALID_ACHIEVEMENT_ID)
 	{
-		PROCESS_ERROR(_IsCompleted(pData->nPreAchievementID1));
+		PROCESS_ERROR_RET_CODE(_IsCompleted(pData->nPreAchievementID1), errAchievementAchievement);
 	}
 
 	if (pData->nPreAchievementID2 != INVALID_ACHIEVEMENT_ID)
 	{
-		PROCESS_ERROR(_IsCompleted(pData->nPreAchievementID2));
+		PROCESS_ERROR_RET_CODE(_IsCompleted(pData->nPreAchievementID2), errAchievementAchievement);
 	}
 
 	for (INT32 nIndex = 0; nIndex < MAX_CON_PER_ACHIEVEMENT; nIndex++ )
@@ -431,20 +456,59 @@ INT32 CAchievementsList::CanComplete(INT32 nAchievementID)
 		case adHandbook:
 			nRetCode = _CheckHandbook(pData->vecAchievementValue1[nIndex], pData->vecAchievementValue2[nIndex]);
 			break;
+		case cqyh::achievement::EquipDress:
+		{
+			const auto templates = cqyh::achievement::GreenEquipmentTemplates(nAchievementID);
+			const auto subtype = pData->vecAchievementValue1[nIndex];
+			const auto required = pData->vecAchievementValue2[nIndex];
+			if (!m_pOwner || templates.empty() || required <= 0)
+				return errAchievementEquip;
+
+			INT32 wearing = 0;
+			for (UINT8 slot = 0; slot < NES_EQUIPMENT_TOTAL; ++slot)
+			{
+				const auto* item = m_pOwner->GetItemBag()->GetItem(CONSLOT_EQUIPPED, slot);
+				if (item && item->m_pTemplate && item->m_pTemplate->m_byType == ITEMTYPE_EQUIP &&
+					item->m_pTemplate->m_bySubType == subtype &&
+					std::binary_search(templates.begin(), templates.end(), item->m_iteminfo.m_nTemplateID))
+					++wearing;
+			}
+			nRetCode = wearing >= required ? errSuccess : errAchievementEquip;
+			break;
+		}
+        case cqyh::achievement::WushuangSkillLearnt:
+        case cqyh::achievement::WushuangSkillUpgrade:
+        {
+            const int id=pData->vecAchievementValue1[nIndex],required=pData->vecAchievementValue2[nIndex];
+            const auto* skill=cqyh::wushuang::Progress(m_pOwner).Get(id);
+            nRetCode=cqyh::wushuang::Unlocked(m_pOwner)&&skill&&required>0&&required<=30&&skill->level>=required?errSuccess:errAchievementNotCompleted;
+            break;
+        }
+		case cqyh::achievement::DragonSoulEnable:
+		case cqyh::achievement::DragonSoulActiveRune:
+		{
+			const auto& talent = m_pOwner->GetWsTalent().State();
+			const auto slot = pData->vecAchievementValue1[nIndex];
+			nRetCode = errAchievementNotCompleted;
+			if (talent.Ready(slot, m_pOwner->GetLevel()) == cqyh::talent::Result::Ok)
+			{
+				const auto& state = talent.Get(slot);
+				const auto level = pData->vecAchievementValue2[nIndex];
+				if (pData->vecAchievementType[nIndex] == cqyh::achievement::DragonSoulEnable ||
+					((level == 10 || level == 20 || level == 30) && state.level >= level && state.seal == level / 10 - 1))
+					nRetCode = errSuccess;
+			}
+			break;
+		}
 		case adRanklist:
 		case adInvalid:
 			nRetCode = errSuccess;
 			break;
 		default:
-			LOG_PROCESS_ERROR(FALSE);
-			break;
+			return errAchievementNotCompleted;
 		}
 
-#ifndef _ROBOT
-		LOG_PROCESS_ERROR_RET_CODE(nRetCode == errSuccess, nRetCode);
-#else
 		PROCESS_ERROR_RET_CODE(nRetCode == errSuccess, nRetCode);
-#endif
 
 	}
 
@@ -930,23 +994,33 @@ INT32 CAchievementsList::_CheckRanklist(INT32 nRankType, INT32 nRank)
 
 INT32 CAchievementsList::_CheckVariable(INT32 nValue1, INT32 nValue2)
 {
-	INT32 nRetCode = 0;
-	INT32 nResult = errUnknownError;
+	if (!m_pOwner)
+		return errAchievementNotCompleted;
 
-	LOG_PROCESS_ERROR(m_pOwner);
-	LOG_PROCESS_ERROR(nValue1 > avdInvalid && nValue1 < avdTotal);
-	
-	nRetCode = ((GetVariable(nValue1) >= nValue2) ? errSuccess : errUnknownError);
+	const auto greenCounter = cqyh::achievement::GreenCounterIndex(nValue1);
+	if (greenCounter >= 0)
+		return GetVariable(greenCounter) >= nValue2 ? errSuccess : errAchievementVariableCheckError;
 
-#ifndef _ROBOT
-	LOG_PROCESS_ERROR_RET_CODE((nRetCode == errSuccess), errAchievementVariableCheckError);
-#else
-	PROCESS_ERROR_RET_CODE((nRetCode == errSuccess), errAchievementVariableCheckError);
-#endif
-
-	return errSuccess;
-Exit0:
-	return nResult;
+	switch (nValue1)
+	{
+	case avdRewardQuestCompleteCount:
+		return _CheckRoleVariable(cqyh::achievement::DailyRewardQuests, nValue2);
+	case cqyh::achievement::WeaponUpLevelPoint:
+		return _CheckRoleVariable(cqyh::achievement::HighestWeaponUpgrade, nValue2);
+	case cqyh::achievement::WingsLevelup:
+		return m_pOwner->GetWingMask() && m_pOwner->GetWingLevel() >= nValue2
+			? errSuccess : errAchievementVariableCheckError;
+	case cqyh::achievement::HolyAttackMaximum:
+	{
+		const auto holy = m_pOwner->GetAttr(catHolyDmg) + cqyh::appearance::HolyMaximum(m_pOwner) + cqyh::holy_stone::Max(m_pOwner) +
+			m_pOwner->GetWsTalent().Extended(m_pOwner).Get(cqyh::talent::ExtendedAttribute::HolyMaximum);
+		return holy >= nValue2 ? errSuccess : errAchievementVariableCheckError;
+	}
+	default:
+		if (nValue1 <= avdInvalid || nValue1 >= avdTotal)
+			return errAchievementNotCompleted;
+		return GetVariable(nValue1) >= nValue2 ? errSuccess : errAchievementVariableCheckError;
+	}
 }
 
 INT32 CAchievementsList::_CheckRoleVariable(INT32 nValue1, INT32 nValue2)

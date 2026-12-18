@@ -1,0 +1,5 @@
+Rune	Chance	PassiveIntervalMs	LifetimeMs	ExplosionGrids	ExplosionTargets
+0	2000	0	30000	0	0
+1	10000	10000	30000	0	0
+2	2000	0	60000	0	0
+3	2000	0	30000	3	8

@@ -40,6 +40,8 @@ command_cache = {};
 function OnMSGMCommand(command, self_id, self_name)
 	local fstr;
 	local target_id = self_id;
+	-- The client may include the chat command prefix in the GM packet.
+	command = string.gsub(command, '^%.', '');
 
 	command = command..' ';
 	local func = string.lower(string.match(command, "%s*([_(),%w]+)%s*"));
@@ -88,7 +90,7 @@ function OnMSGMCommand(command, self_id, self_name)
 					f();
 					return true;
 				elseif msg then
-					echo(self_id, 'Invalid GM command '..msg);
+					echo(self_id, '错误的GM指令 '..msg);
 				end
 			end
 		elseif gm[func][1] == GS_GM_COMMAND then
@@ -117,7 +119,7 @@ function OnMSGMCommand(command, self_id, self_name)
 				f();
 				return true;
 			elseif msg then
-				echo(self_id, 'Invalid GM command '..msg);
+				echo(self_id, '错误的GM指令 '..msg);
 			end
 		end
 		return true;

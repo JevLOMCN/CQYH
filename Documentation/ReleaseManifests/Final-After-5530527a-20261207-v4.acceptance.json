@@ -1,0 +1,14 @@
+{
+  "release_dir": "D:\\1.05\\releases\\Final-After-5530527a-20261207-v4",
+  "zip": "D:\\1.05\\releases\\Final-After-5530527a-20261207-v4.zip",
+  "zip_sha256": "22344036241bab46f7d5ccdb62de67040694f82e503892e67b2abb6a65d6dcff",
+  "zip_size": 14424034,
+  "file_count": 39,
+  "server_files": 26,
+  "client_files": 3,
+  "crc_verified": true,
+  "archive_each_file_sha_verified": true,
+  "remote_touched": false,
+  "local_restart": false,
+  "compiled_for_packaging": false
+}

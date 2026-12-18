@@ -1,0 +1,5 @@
+At SwvenGameplayCodec.TryUpWire, after the existing SwvenCommerceCodec.TryUpClear early return and before `ushort target=op;`:
+
+        if(SwvenPrivilegeCodec.TryUpClear(clear,out result,out meaning)){for(int i=4;i<result.Length;i++)result[i]^=129;return true;}
+
+New helper source already staged in Runtime and repository IntegratedRuntime. No profile change (new622 already length4), no Gate change. Actual sender CF7370 takes rcx=network interface (CA5090 getter), dl=CardType, r8b=count, builds opcode622/4B then CA5120. MMOUIMonthlyCard callback EA4000 reads pMc.iteminfoid=TypeEnum, passes +1 and count1. Existing callback and confirmation behavior remain original; no Native patch required.

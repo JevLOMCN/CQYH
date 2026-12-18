@@ -88,8 +88,9 @@ void records()
     try { Process(task, canceled.get_token()); }
     catch (const std::runtime_error&) { caught = true; }
     require(caught, "empty-file cancellation");
-    write_file("nul.log", std::string("bad\0text", 8));
-    task.path = "nul.log";
+    // NUL remains a reserved Windows device name even with a .log extension.
+    write_file("embedded-nul.log", std::string("bad\0text", 8));
+    task.path = "embedded-nul.log";
     caught = false;
     try { Process(task, {}); }
     catch (const std::runtime_error&) { caught = true; }

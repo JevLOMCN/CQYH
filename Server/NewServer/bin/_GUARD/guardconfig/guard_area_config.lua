@@ -18,3 +18,5 @@ GuardAreaConfig = {
 	szMTPwd = "asdQWE!@#",
 }
 
+
+Include("guardconfig/guard_area.local.lua");

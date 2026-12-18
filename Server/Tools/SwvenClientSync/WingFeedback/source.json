@@ -1,0 +1,7 @@
+{
+  "path": "D:\\1.05\\1.05CQYH\\CQYH\\Server\\NewServer\\src\\gameworld\\object\\ws_appearance_runtime.cpp",
+  "sha256": "44FDBA438761969ECBC09B3DEEAE4C85AB00ED118A855C81EAA14644FAE2ABF1",
+  "changed_object": "ws_appearance_runtime.obj",
+  "link_baseline": "v33 gift-realign/gameserver/link.rsp",
+  "retained_world_overlays": "D:\\1.05\\compat-audit-20261211\\new-features\\integration-stage\\world\\world-lib.rsp"
+}

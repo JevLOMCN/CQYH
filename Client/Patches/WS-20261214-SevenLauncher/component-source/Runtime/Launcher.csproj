@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+ <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net8.0-windows</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><AssemblyName>Launcher</AssemblyName><ApplicationManifest>app.manifest</ApplicationManifest></PropertyGroup>
+
+<ItemGroup><EmbeddedResource Include="..\payload\keys\swven_multi_tables.bin" LogicalName="Swven.ResourceTables" /></ItemGroup><ItemGroup>
+ <Compile Include="..\..\Wushuang.Launcher.Core\src\ShippingApproval.cs" Link="ShippingApproval.cs" />
+ <Compile Include="..\..\Wushuang.Launcher.Core\src\SwvenPakArchive.cs" Link="SwvenPakArchive.cs" />
+ <Compile Include="..\..\Wushuang.Launcher.Core\src\SwvenPakApproval.cs" Link="SwvenPakApproval.cs" />
+ <EmbeddedResource Include="..\..\Wushuang.Launcher.Core\Resources\StormLib.dll" LogicalName="Swven.StormLib" />
+</ItemGroup></Project>

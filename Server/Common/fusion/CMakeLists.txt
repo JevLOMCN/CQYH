@@ -137,6 +137,7 @@ add_library(fusion STATIC
 )
 
 cqyh_target_defaults(fusion)
+target_compile_definitions(fusion PRIVATE CQYH_WS_QUEST_COMPAT=1)
 cqyh_use_pch(fusion ${CMAKE_CURRENT_SOURCE_DIR}/src)
 
 target_include_directories(fusion PRIVATE

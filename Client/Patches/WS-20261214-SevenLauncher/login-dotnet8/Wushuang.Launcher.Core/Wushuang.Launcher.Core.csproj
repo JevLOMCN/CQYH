@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <RootNamespace>Wushuang.Launcher.Core</RootNamespace>
+    <AssemblyName>Wushuang.Launcher.Core</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="BouncyCastle.Cryptography" Version="2.4.0" />
+    <PackageReference Include="System.Security.Cryptography.ProtectedData" Version="8.0.0" />
+    <PackageReference Include="System.Text.Encoding.CodePages" Version="8.0.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Resources\Wushuang.Launcher.ClientProfile.*" LogicalName="%(Filename)%(Extension)" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Launcher" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Resources\StormLib.dll" LogicalName="Swven.StormLib" />
+    <EmbeddedResource Include="..\SwvenAdapter\payload\keys\swven_multi_tables.bin" LogicalName="Swven.ResourceTables" />
+  </ItemGroup>
+</Project>

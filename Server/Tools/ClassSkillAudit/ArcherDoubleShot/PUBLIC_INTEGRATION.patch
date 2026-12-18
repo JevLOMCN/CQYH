@@ -1,0 +1,58 @@
+--- a/Server/NewServer/src/gameworld/CMakeLists.txt
++++ b/Server/NewServer/src/gameworld/CMakeLists.txt
+@@ -2,6 +2,7 @@
+ # The source list is explicit on purpose; add new files here.
+ 
+ add_library(gameworld STATIC
++    object/archer_double_shot.cpp
+     object/ws_talent_runtime.cpp
+     message/ws_talent_handler.cpp
+     achievement/achievement_list.cpp
+--- a/Server/NewServer/src/gameworld/attribute/bullet_modifier.cpp
++++ b/Server/NewServer/src/gameworld/attribute/bullet_modifier.cpp
+@@ -1,4 +1,5 @@
+ ﻿#include "stdafx.h"
++#include "archer_double_shot.h"
+ #include "attribute/ws_class_attack_policy.h"
+ #include "spell_bullet.h"
+ #include "bullet_modifier.h"
+@@ -430,6 +431,7 @@
+     poSpell = CSpellConfig::GetInstance().FindTriggeredSpellTemplate(nSubSpellID, rootLevel, 0);
+     LOG_PROCESS_ERROR(poSpell);
+ 
++    if(cqyh::archer_double_shot::TryQueue(poBullet,poSpell))return mrcTrue;
+     nRetCode = caster->CastInstantSpell(caster, poSpell, target, target->GetX(), target->GetY(), target->GetZ());
+     PROCESS_SUCCESS(nRetCode != errSuccess);
+ 
+--- a/Server/NewServer/src/gameworld/object/char_spell.cpp
++++ b/Server/NewServer/src/gameworld/object/char_spell.cpp
+@@ -1,4 +1,5 @@
+ #include "stdafx.h"
++#include "archer_double_shot.h"
+ #include "mage_skills.h"
+ #include "role.h"
+ #include "character.h"
+@@ -706,6 +707,7 @@
+ 
+ void CCharacter::_UpdateSpell(void)
+ {
++    cqyh::archer_double_shot::Tick(this);
+ 	INT32 nFrm = CGameWorld::GetInstance().GetGameFrame();
+ 	LOG_PROCESS_ERROR(m_eSpellState > cspsInvalid && m_eSpellState < cspsTotal);
+ 
+--- a/Server/NewServer/src/gameworld/object/character.cpp
++++ b/Server/NewServer/src/gameworld/object/character.cpp
+@@ -1,4 +1,5 @@
+ #include "stdafx.h"
++#include "archer_double_shot.h"
+ #include "character.h"
+ #include "role.h"
+ #include "rogue_stealth_policy.h"
+@@ -264,6 +265,7 @@
+ 
+ BOOL CCharacter::UnInit(void)
+ {
++    cqyh::archer_double_shot::Cancel(this);
+     INT32 nRetCode = 0;
+ 
+     m_eMoveState = CMS_INVALID;

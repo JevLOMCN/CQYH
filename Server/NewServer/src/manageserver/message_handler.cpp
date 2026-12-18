@@ -1,4 +1,4 @@
-#include "stdafx.h"
+﻿#include "stdafx.h"
 #include "message_handler.h"
 
 #include <time.h>
@@ -14,6 +14,7 @@
 #include "d2m_message.h"
 #include "common_message.h"
 #include "c2m_message.h"
+#include "ws_commerce_message.h"
 #include "b2m_message.h"
 #include "o2m_message.h"
 #include "gmsvr_message.h"
@@ -805,6 +806,7 @@ BOOL CMessageHandler::Init(INet* pNet, IPacketAllocator* pPacketAllocator, ISock
 
 	m_ExternalMessageFuncList[ExternalMessage::c2m_check_real_money] = &CMessageHandler::OnClientCheckRealMoney;
     m_ExternalMessageFuncList[ExternalMessage::c2m_check_real_money_shop_data] = &CMessageHandler::OnClientCheckRealMoneyShopData;
+    m_ExternalMessageFuncList[ExternalMessage::ws_commerce_message] = &CMessageHandler::OnClientWsCommerce;
     m_ExternalMessageFuncList[ExternalMessage::c2m_real_money_buy] = &CMessageHandler::OnClientRealMoneyBuy;
     m_ExternalMessageFuncList[ExternalMessage::c2m_real_money_shop_log] = &CMessageHandler::OnClientRealMoneyShopLog;
     m_ExternalMessageFuncList[ExternalMessage::c2m_sale_info] = &CMessageHandler::OnClientSaleInfo;

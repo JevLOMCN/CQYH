@@ -6,12 +6,14 @@
 #include "role_def.h"
 #include "data_manager.h"
 #include "variable_def.h"
+#include "ws_achievement_conditions.h"
 
 BOOL ACHIEVEMENT_DATA::ReadLine(INT32& rnID, const char*& rpcszName, ACHIEVEMENT_DATA* pData, CTabFile* pTabConfig, INT32 nRow)
 {
 	READ_START();
 
 	READ_INT("ID", nAchievementID);
+	LOG_PROCESS_ERROR(pData->nAchievementID >= 0 && pData->nAchievementID < ACHIEVEMENT_MAX);
 	READ_STR("Name", szName);
 	READ_INT("PreAchievementID1", nPreAchievementID1);
 	READ_INT("PreAchievementID2", nPreAchievementID2);	
@@ -24,10 +26,27 @@ BOOL ACHIEVEMENT_DATA::ReadLine(INT32& rnID, const char*& rpcszName, ACHIEVEMENT
 		char szAchievement[COMMON_NAME_LEN];
 
 		snprintf(szAchievement, COMMON_NAME_LEN, "ConditionType%d",nIndex);
-		READ_INT_EXPR(szAchievement, vecAchievementType[nIndex]);
+		nRetCode = pTabConfig->ReadData(szAchievement, nRow, szExprValue, sizeof(szExprValue));
+		LOG_PROCESS_ERROR(nRetCode);
+		const int green = cqyh::achievement::GreenConditionId(szExprValue);
+		pData->vecAchievementType[nIndex] = green;
+		if (!green && szExprValue[0])
+		{
+			nRetCode = g_pReadDataScript->CallFunction("read_int_expr", "s:d", szExprValue, &pData->vecAchievementType[nIndex]);
+			LOG_PROCESS_ERROR(nRetCode);
+		}
 
 		snprintf(szAchievement, COMMON_NAME_LEN, "ConditionValue%d1",nIndex);
-		READ_INT_EXPR(szAchievement, vecAchievementValue1[nIndex]);
+		nRetCode = pTabConfig->ReadData(szAchievement, nRow, szExprValue, sizeof(szExprValue));
+		LOG_PROCESS_ERROR(nRetCode);
+		const int statistic = pData->vecAchievementType[nIndex] == adVariable
+			? cqyh::achievement::GreenStatisticId(szExprValue) : 0;
+		pData->vecAchievementValue1[nIndex] = statistic;
+		if (!statistic && szExprValue[0])
+		{
+			nRetCode = g_pReadDataScript->CallFunction("read_int_expr", "s:d", szExprValue, &pData->vecAchievementValue1[nIndex]);
+			LOG_PROCESS_ERROR(nRetCode);
+		}
 
 		snprintf(szAchievement, COMMON_NAME_LEN, "ConditionValue%d2",nIndex);
 		READ_INT_EXPR(szAchievement, vecAchievementValue2[nIndex]);
@@ -131,6 +150,8 @@ BOOL CAchievementIndexData::Init(void)
 		{
 			nCondType = pData->vecAchievementType[nIndex];
 
+			// New Green conditions are evaluated against the role on request.
+			if (cqyh::achievement::IsGreenCondition(nCondType)) continue;
 			LOG_PROCESS_ERROR(nCondType >= adInvalid && nCondType <= adTotal);
 
 			//Filter invalid condition types
@@ -139,6 +160,7 @@ BOOL CAchievementIndexData::Init(void)
 
 			if (adVariable == nCondType)
 			{
+				if (cqyh::achievement::IsGreenStatistic(pData->vecAchievementValue1[nIndex])) continue;
 				LOG_PROCESS_ERROR(pData->vecAchievementValue1[nIndex] > avdInvalid);
 				LOG_PROCESS_ERROR(pData->vecAchievementValue1[nIndex] < avdTotal);
 
@@ -159,6 +181,7 @@ BOOL CAchievementIndexData::Init(void)
 			}
 
 			wIdCount = pawAchievementId[nCondType][0];
+			LOG_PROCESS_ERROR(wIdCount < ACHIEVEMENT_MAX - 1);
 			pawAchievementId[nCondType][wIdCount + 1] = pData->nAchievementID;
 			++pawAchievementId[nCondType][0];
 			

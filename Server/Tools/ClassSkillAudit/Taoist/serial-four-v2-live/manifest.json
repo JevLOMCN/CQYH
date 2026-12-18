@@ -1,0 +1,45 @@
+{
+  "input_hashes": {
+    "spell.txt": "515b627dbec14bc5a47b5c4741814ef49367d0dcc7e1899897d69bea18079d13",
+    "spell_var.txt": "1684e495f75e4e5e6de53c94abdcf4c274ac4ae4306e1ce969d07723d6339af7",
+    "modifier_tree.mdf": "6a8f912d29646d2d4e323e1b43060af9e61fef472eb81d009bf32f94dac6be5c",
+    "aura.txt": "378a9ae03dfed39eaedeb2492f2d3471ab68c3ef0bf3af63afb3b523e82a7b08",
+    "npc.txt": "f899cb9eb658305f064422bdd33cf3f0b1300101f9b135507eeb6b6a7560217d",
+    "pet.txt": "39473624fb1b6eacb4c59a67c79c0d950ae093bc63946ff67e05c9c20602eebd",
+    "new_ai.txt": "069c891dfed6e4ddbda30831fb9484ab8ee84ea6a3b9d17140a39a1332208077",
+    "missile.txt": "b26897782a5ff79445ff6397a734cd9cb0190872100573114829c8b1f01cf2e0"
+  },
+  "profile": "four",
+  "final_setting": "D:\\1.05\\1.05CQYH\\CQYH\\Server\\Tools\\ClassSkillAudit\\Taoist\\serial-four-v2-live\\1-four",
+  "stages": [
+    {
+      "script": "stage_four.py",
+      "input_hashes": {
+        "spell.txt": "515b627dbec14bc5a47b5c4741814ef49367d0dcc7e1899897d69bea18079d13",
+        "aura.txt": "378a9ae03dfed39eaedeb2492f2d3471ab68c3ef0bf3af63afb3b523e82a7b08",
+        "modifier_tree.mdf": "6a8f912d29646d2d4e323e1b43060af9e61fef472eb81d009bf32f94dac6be5c"
+      },
+      "manifest": "D:\\1.05\\1.05CQYH\\CQYH\\Server\\Tools\\ClassSkillAudit\\Taoist\\serial-four-v2-live\\1-four\\manifest.json"
+    }
+  ],
+  "preserved_rows": {
+    "spell.txt": 3884,
+    "aura.txt": 1967
+  },
+  "preserved_mdf_nodes": 18591,
+  "output_hashes": {
+    "spell.txt": "ae1f33ebe8932380f313b850baaf197c3c783b7d2eb417900b42880d0e2f3a65",
+    "spell_var.txt": "1684e495f75e4e5e6de53c94abdcf4c274ac4ae4306e1ce969d07723d6339af7",
+    "modifier_tree.mdf": "b0be952dcc0dae7c66397aaaa54fe1ff91bb404a53269788fb4b40507283c263",
+    "aura.txt": "03842f38c4a0e02d1e7befb698acfe37423ae12ca2c8ea7600162444858e086f",
+    "npc.txt": "f899cb9eb658305f064422bdd33cf3f0b1300101f9b135507eeb6b6a7560217d",
+    "pet.txt": "39473624fb1b6eacb4c59a67c79c0d950ae093bc63946ff67e05c9c20602eebd",
+    "new_ai.txt": "069c891dfed6e4ddbda30831fb9484ab8ee84ea6a3b9d17140a39a1332208077",
+    "missile.txt": "b26897782a5ff79445ff6397a734cd9cb0190872100573114829c8b1f01cf2e0"
+  },
+  "requires_all_supplemental_hooks": false,
+  "experimental_remaining_boundaries": "See TAOIST.md; all-profile is not fully implemented/accepted",
+  "deployed": false,
+  "ws_verified": false,
+  "gui_verified": false
+}

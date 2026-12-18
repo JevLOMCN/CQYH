@@ -1,0 +1,70 @@
+{
+  "input_sha256": {
+    "spell.txt": "4e90f1213bdff57d6a6f68d776c6309261b6f4dbabfaea2a0117816ec9644dba",
+    "modifier_tree.mdf": "ec84ed49cb578bf75ab75eeea25ae5992c65fbf3ffdc579990b6dbc6ec9a21d7"
+  },
+  "mdf_before": 18681,
+  "mdf_after": 18684,
+  "nodes": [
+    {
+      "id": 18681,
+      "kind": 0,
+      "key": 268,
+      "params": [
+        3008,
+        3,
+        0
+      ],
+      "name": "Taoist_Holy"
+    },
+    {
+      "id": 18682,
+      "kind": 0,
+      "key": 268,
+      "params": [
+        3008,
+        0,
+        0
+      ],
+      "name": "Taoist_Holy"
+    },
+    {
+      "id": 18683,
+      "kind": 1,
+      "key": 1,
+      "params": [
+        [
+          0,
+          "0"
+        ],
+        [
+          4,
+          "X4"
+        ],
+        0
+      ],
+      "name": "Taoist_Holy"
+    }
+  ],
+  "changes": [
+    {
+      "id": 3008,
+      "rune": 1,
+      "fields": {
+        "OnExCast1": 18681
+      }
+    },
+    {
+      "id": 30083,
+      "rune": 0,
+      "fields": {
+        "BeforeEffect": 18683
+      }
+    }
+  ],
+  "native_summon_no_branch": 1614,
+  "basis": "3008r1 OnExCast1 becomes Char268 phase3 yes/no: holy alive → Char268 phase0 JumpTo+30083 then DelPet; else keep native 1614 capacity/summon graph. 30083 empty BeforeEffect staged as Bullet1 flat0 + X4 rate (native var X4=15000). Sacrifice attack-buff aura and consecutive player reduction remain reconstruction-pending. No client edits; binary OnCast(3008) required.",
+  "gui_verified": false,
+  "ws_verified": false,
+  "deployment_ready": false
+}

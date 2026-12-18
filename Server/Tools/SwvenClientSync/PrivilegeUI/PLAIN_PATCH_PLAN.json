@@ -1,0 +1,179 @@
+[
+  {
+    "archive": "MMOGame/Config/00000.pak",
+    "member": "monthlyCard.txt",
+    "stock_plain_sha256": "AEE5E72A25200E1B00D34CDE27C32886768C009815E23696A784F8C40A7D2F50",
+    "candidate_plain_sha256": "10F01839BC09B88660AF61CFDA046130DEC6CF8587D8EAA27EF7D8E987770BF7",
+    "removed_offer_rows": [
+      {
+        "Index": "1",
+        "TypeEnum": "7"
+      },
+      {
+        "Index": "2",
+        "TypeEnum": "8"
+      },
+      {
+        "Index": "4",
+        "TypeEnum": "5"
+      },
+      {
+        "Index": "5",
+        "TypeEnum": "2"
+      },
+      {
+        "Index": "6",
+        "TypeEnum": "3"
+      },
+      {
+        "Index": "7",
+        "TypeEnum": "4"
+      },
+      {
+        "Index": "8",
+        "TypeEnum": "6"
+      }
+    ],
+    "retained_supreme_type": 9,
+    "state_and_reward_table_unchanged": true
+  },
+  {
+    "archive": "MMOGame/Config/00000.pak",
+    "member": "monthlyCard_fast.txt",
+    "stock_plain_sha256": "A5964DDE8A6D7996A5C153C0967B0C0253DB897D66D4220BD0EE010382CD8D31",
+    "candidate_plain_sha256": "0338162802ABEC693212E1388666DA0E27CA08D0433108C3C7D3510405CCDEB0",
+    "removed_offer_rows": [
+      {
+        "Index": "1",
+        "TypeEnum": "7"
+      },
+      {
+        "Index": "2",
+        "TypeEnum": "8"
+      },
+      {
+        "Index": "4",
+        "TypeEnum": "5"
+      },
+      {
+        "Index": "5",
+        "TypeEnum": "2"
+      },
+      {
+        "Index": "6",
+        "TypeEnum": "3"
+      },
+      {
+        "Index": "7",
+        "TypeEnum": "4"
+      },
+      {
+        "Index": "8",
+        "TypeEnum": "6"
+      }
+    ],
+    "retained_supreme_type": 9,
+    "state_and_reward_table_unchanged": true
+  },
+  {
+    "archive": "MMOGame/Config/00000.pak",
+    "member": "monthlyCard_green.txt",
+    "stock_plain_sha256": "BE09B6A4ADEF434DE7C6A159779330BBFD89E5BA0A76A1E189E4C58C9A81B29F",
+    "candidate_plain_sha256": "3C3FA3D6E3B98A2FA409DF78AC6400EE34FB2FA65A3E302A352CCCB310B0F184",
+    "removed_offer_rows": [
+      {
+        "Index": "1",
+        "TypeEnum": "7"
+      },
+      {
+        "Index": "2",
+        "TypeEnum": "8"
+      },
+      {
+        "Index": "4",
+        "TypeEnum": "5"
+      },
+      {
+        "Index": "5",
+        "TypeEnum": "2"
+      },
+      {
+        "Index": "6",
+        "TypeEnum": "3"
+      },
+      {
+        "Index": "7",
+        "TypeEnum": "4"
+      },
+      {
+        "Index": "8",
+        "TypeEnum": "6"
+      }
+    ],
+    "retained_supreme_type": 9,
+    "state_and_reward_table_unchanged": true
+  },
+  {
+    "archive": "MMOGame/Config/00000.pak",
+    "member": "monthlyCard_classic.txt",
+    "stock_plain_sha256": "BBA6CE923142182C18DAED848EB705608894C7637ADE72995A4FABAD7342EB97",
+    "candidate_plain_sha256": "8A4D637C3E0D1275F783CFA9A28246B87E756515A0AEDC0670355FF9DA9163BB",
+    "removed_offer_rows": [
+      {
+        "Index": "1",
+        "TypeEnum": "2"
+      },
+      {
+        "Index": "2",
+        "TypeEnum": "3"
+      },
+      {
+        "Index": "3",
+        "TypeEnum": "4"
+      }
+    ],
+    "retained_supreme_type": 6,
+    "state_and_reward_table_unchanged": true
+  },
+  {
+    "archive": "MMOGame/Config/00000.pak",
+    "member": "title_classic.txt",
+    "stock_plain_sha256": "B4B0BABA2FA3CE88AF6B98B16024B37C5431E15F4F54091C24FF565E3A1717A2",
+    "candidate_plain_sha256": "D7EA26C6F825DD6584BB0B91CEE058DC7854860C98D7EE1AACE686666B1C212F",
+    "edits": [
+      {
+        "ID": 147,
+        "field": "Display",
+        "stock": "0",
+        "candidate": "1"
+      }
+    ],
+    "attributes_unchanged": true
+  },
+  {
+    "archive": "MMOGame/Localization/00000.pak",
+    "member": "INT\\MMOGame.int",
+    "candidate_file": "MMOGame.int",
+    "stock_plain_sha256": "BA17287171ACF1A740D2D76EB627256ABCA83060E41AB0C88E4D26019C1CC57B",
+    "candidate_plain_sha256": "5D68C4C964755EFDF09DB205A8A44726FF3FA7CBEBA92A493CD125F6C70C2E4A",
+    "edits": [
+      {
+        "section": "MMOUIMonthlyCard",
+        "field": "UI_TEXT_REMAININGTIME",
+        "stock": "余%s天",
+        "candidate": "限时%s特权"
+      }
+    ],
+    "expiration_date_format_unchanged": true,
+    "no_duration_constant": true
+  },
+  {
+    "archive": "MMOGame/CookedPC/00042.pak",
+    "member": "MMOContent\\08.UI\\UI_MonthlyCard.upk",
+    "candidate_file": "UI_MonthlyCard.upk",
+    "stock_plain_sha256": "7AB8158AC054982D700033D1DD5C9D60FAA146D0E91FBE875600ABC0FFEA25D5",
+    "candidate_plain_sha256": "851FC41939B84A9FE483A167BA9720FAB6747671DF876E0AED2FF95AE424C0AC",
+    "changed_bytes": 4,
+    "upk_absolute_offset": 286442
+  }
+]

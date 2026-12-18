@@ -1,0 +1,4464 @@
+{
+  "shipping_sha256": "084CECE9319D45D5DCD9702C79D7C78DC922C0ADE300C965ED1B32B5D058D26E",
+  "scope": "Native registration names plus captured SERVER size profile. Names alone do not establish payload compatibility.",
+  "messages": [
+    {
+      "name": "b2c_query_gate_ack",
+      "swven_id": 1,
+      "captured_size": 8,
+      "handler_rva": "0xcec040",
+      "legacy_id": 1
+    },
+    {
+      "name": "g2c_error_notify",
+      "swven_id": 9,
+      "captured_size": 14,
+      "handler_rva": "0xcbb000",
+      "legacy_id": 9
+    },
+    {
+      "name": "g2c_gpk_dyn_code",
+      "swven_id": 10,
+      "captured_size": -1,
+      "handler_rva": "0x137990",
+      "legacy_id": 10
+    },
+    {
+      "name": "g2c_gpk_auth_data",
+      "swven_id": 11,
+      "captured_size": -1,
+      "handler_rva": "0x137990",
+      "legacy_id": 11
+    },
+    {
+      "name": "g2c_sync_game_data_begin",
+      "swven_id": 12,
+      "captured_size": -1,
+      "handler_rva": "0xca50a0",
+      "legacy_id": 12
+    },
+    {
+      "name": "g2c_sync_data_error",
+      "swven_id": 13,
+      "captured_size": -1,
+      "handler_rva": "0x137990",
+      "legacy_id": 13
+    },
+    {
+      "name": "g2c_sync_attr_list",
+      "swven_id": 14,
+      "captured_size": -1,
+      "handler_rva": "0xcb2df0",
+      "legacy_id": 14
+    },
+    {
+      "name": "g2c_sync_container_sizes",
+      "swven_id": 15,
+      "captured_size": -1,
+      "handler_rva": "0xce71b0",
+      "legacy_id": 15
+    },
+    {
+      "name": "g2c_sync_refine",
+      "swven_id": 16,
+      "captured_size": 34,
+      "handler_rva": "0xcd7010",
+      "legacy_id": 16
+    },
+    {
+      "name": "g2c_sync_role_key",
+      "swven_id": 17,
+      "captured_size": -1,
+      "handler_rva": "0xcb2d70"
+    },
+    {
+      "name": "g2c_sync_item_bag",
+      "swven_id": 18,
+      "captured_size": -1,
+      "handler_rva": "0xce4780",
+      "legacy_id": 17
+    },
+    {
+      "name": "g2c_sync_spell_book",
+      "swven_id": 19,
+      "captured_size": -1,
+      "handler_rva": "0xcd27b0",
+      "legacy_id": 18
+    },
+    {
+      "name": "g2c_sync_spell_slot_ex",
+      "swven_id": 20,
+      "captured_size": -1,
+      "handler_rva": "0xcd1e10",
+      "legacy_id": 19
+    },
+    {
+      "name": "g2c_sync_quest_list",
+      "swven_id": 21,
+      "captured_size": -1,
+      "handler_rva": "0xcf8a20",
+      "legacy_id": 20
+    },
+    {
+      "name": "g2c_sync_kill_npc_quest",
+      "swven_id": 22,
+      "captured_size": 774,
+      "handler_rva": "0xcc9780",
+      "legacy_id": 21
+    },
+    {
+      "name": "g2c_sync_reputation",
+      "swven_id": 23,
+      "captured_size": 338,
+      "handler_rva": "0xcafc70",
+      "legacy_id": 22
+    },
+    {
+      "name": "g2c_sync_stall",
+      "swven_id": 24,
+      "captured_size": 6,
+      "handler_rva": "0xcfea60",
+      "legacy_id": 23
+    },
+    {
+      "name": "g2c_sync_title",
+      "swven_id": 25,
+      "captured_size": -1,
+      "handler_rva": "0xca9380",
+      "legacy_id": 24
+    },
+    {
+      "name": "g2c_sync_master",
+      "swven_id": 26,
+      "captured_size": 8,
+      "handler_rva": "0xcf26e0",
+      "legacy_id": 25
+    },
+    {
+      "name": "g2c_sync_guild",
+      "swven_id": 27,
+      "captured_size": 6,
+      "handler_rva": "0xcdf390",
+      "legacy_id": 26
+    },
+    {
+      "name": "g2c_sync_mount_list",
+      "swven_id": 29,
+      "captured_size": -1,
+      "handler_rva": "0xca9f80",
+      "legacy_id": 28
+    },
+    {
+      "name": "g2c_sync_achievement_list",
+      "swven_id": 30,
+      "captured_size": -1,
+      "handler_rva": "0xcc9500",
+      "legacy_id": 29
+    },
+    {
+      "name": "g2c_sync_purchase_aura_record",
+      "swven_id": 31,
+      "captured_size": -1,
+      "handler_rva": "0xcdec50",
+      "legacy_id": 30
+    },
+    {
+      "name": "g2c_sync_guild_achievement",
+      "swven_id": 33,
+      "captured_size": 5,
+      "handler_rva": "0xcc9940",
+      "legacy_id": 32
+    },
+    {
+      "name": "g2c_sync_game_data_end",
+      "swven_id": 34,
+      "captured_size": 6,
+      "handler_rva": "0xca95f0",
+      "legacy_id": 33
+    },
+    {
+      "name": "g2c_sync_role_attr_data",
+      "swven_id": 35,
+      "captured_size": -1,
+      "handler_rva": "0xcf7700",
+      "legacy_id": 34
+    },
+    {
+      "name": "g2c_sync_role_equip_data",
+      "swven_id": 36,
+      "captured_size": -1,
+      "handler_rva": "0xcf7800",
+      "legacy_id": 35
+    },
+    {
+      "name": "g2c_sync_role_spirit_data",
+      "swven_id": 37,
+      "captured_size": -1,
+      "handler_rva": "0x137990",
+      "legacy_id": 36
+    },
+    {
+      "name": "g2c_sync_role_spell_data",
+      "swven_id": 38,
+      "captured_size": -1,
+      "handler_rva": "0xcf7a00",
+      "legacy_id": 37
+    },
+    {
+      "name": "g2c_sync_frame",
+      "swven_id": 39,
+      "captured_size": 6,
+      "handler_rva": "0xcfa4a0",
+      "legacy_id": 38
+    },
+    {
+      "name": "g2c_enter_scene",
+      "swven_id": 40,
+      "captured_size": -1,
+      "handler_rva": "0xcf9f40",
+      "legacy_id": 39
+    },
+    {
+      "name": "g2c_leave_scene",
+      "swven_id": 41,
+      "captured_size": 2,
+      "handler_rva": "0xcfa560",
+      "legacy_id": 40
+    },
+    {
+      "name": "g2c_changescene_enter",
+      "swven_id": 42,
+      "captured_size": -1,
+      "handler_rva": "0xcf9f60",
+      "legacy_id": 41
+    },
+    {
+      "name": "g2c_return_select_role",
+      "swven_id": 43,
+      "captured_size": 10,
+      "handler_rva": "0xca7a10",
+      "legacy_id": 42
+    },
+    {
+      "name": "g2c_sync_next_jump_point",
+      "swven_id": 44,
+      "captured_size": 8,
+      "handler_rva": "0x137990",
+      "legacy_id": 43
+    },
+    {
+      "name": "g2c_sync_role_pos",
+      "swven_id": 45,
+      "captured_size": 15,
+      "handler_rva": "0xca8410",
+      "legacy_id": 44
+    },
+    {
+      "name": "g2c_ping_ack",
+      "swven_id": 46,
+      "captured_size": 6,
+      "handler_rva": "0xcaaca0",
+      "legacy_id": 45
+    },
+    {
+      "name": "g2c_char_walk",
+      "swven_id": 47,
+      "captured_size": 12,
+      "handler_rva": "0xcab7e0",
+      "legacy_id": 46
+    },
+    {
+      "name": "g2c_char_run",
+      "swven_id": 48,
+      "captured_size": 12,
+      "handler_rva": "0xcabd50",
+      "legacy_id": 47
+    },
+    {
+      "name": "g2c_char_stop",
+      "swven_id": 49,
+      "captured_size": 13,
+      "handler_rva": "0xca8060",
+      "legacy_id": 48
+    },
+    {
+      "name": "g2c_char_passive_move",
+      "swven_id": 50,
+      "captured_size": 17,
+      "handler_rva": "0xca7b60",
+      "legacy_id": 49
+    },
+    {
+      "name": "g2c_object_rotate",
+      "swven_id": 51,
+      "captured_size": 10,
+      "handler_rva": "0xcb9bf0",
+      "legacy_id": 50
+    },
+    {
+      "name": "g2c_char_freeze",
+      "swven_id": 53,
+      "captured_size": 13,
+      "handler_rva": "0xcd0130",
+      "legacy_id": 52
+    },
+    {
+      "name": "g2c_char_client_show_time",
+      "swven_id": 54,
+      "captured_size": 13,
+      "handler_rva": "0xcd02f0",
+      "legacy_id": 53
+    },
+    {
+      "name": "g2c_char_hard",
+      "swven_id": 55,
+      "captured_size": 8,
+      "handler_rva": "0xcd0460",
+      "legacy_id": 54
+    },
+    {
+      "name": "g2c_char_die",
+      "swven_id": 56,
+      "captured_size": 7,
+      "handler_rva": "0xcd0da0",
+      "legacy_id": 55
+    },
+    {
+      "name": "g2c_char_revive",
+      "swven_id": 57,
+      "captured_size": 7,
+      "handler_rva": "0xcd1210",
+      "legacy_id": 56
+    },
+    {
+      "name": "g2c_revive_info",
+      "swven_id": 58,
+      "captured_size": 55,
+      "handler_rva": "0xcd1140",
+      "legacy_id": 57
+    },
+    {
+      "name": "g2c_activate_revive_pt",
+      "swven_id": 59,
+      "captured_size": 14,
+      "handler_rva": "0xcfa2a0",
+      "legacy_id": 58
+    },
+    {
+      "name": "g2c_char_mine",
+      "swven_id": 60,
+      "captured_size": 12,
+      "handler_rva": "0xcac2c0",
+      "legacy_id": 59
+    },
+    {
+      "name": "g2c_char_appear",
+      "swven_id": 61,
+      "captured_size": 36,
+      "handler_rva": "0xcb5cb0",
+      "legacy_id": 60
+    },
+    {
+      "name": "g2c_sync_char_list",
+      "swven_id": 62,
+      "captured_size": -1,
+      "handler_rva": "0xcb5cc0",
+      "legacy_id": 61
+    },
+    {
+      "name": "g2c_object_disappear",
+      "swven_id": 63,
+      "captured_size": 7,
+      "handler_rva": "0xca8e50",
+      "legacy_id": 62
+    },
+    {
+      "name": "g2c_object_disappear_list",
+      "swven_id": 64,
+      "captured_size": -1,
+      "handler_rva": "0xca8d90",
+      "legacy_id": 63
+    },
+    {
+      "name": "g2c_sync_role_data",
+      "swven_id": 65,
+      "captured_size": 145,
+      "handler_rva": "0xcb5d30",
+      "legacy_id": 64
+    },
+    {
+      "name": "g2c_sync_npc_data",
+      "swven_id": 66,
+      "captured_size": 32,
+      "handler_rva": "0xcf5e20",
+      "legacy_id": 65
+    },
+    {
+      "name": "g2c_sync_npc_ex_data",
+      "swven_id": 67,
+      "captured_size": 74,
+      "handler_rva": "0xcf5c50",
+      "legacy_id": 66
+    },
+    {
+      "name": "g2c_sync_hero_data",
+      "swven_id": 68,
+      "captured_size": 93,
+      "handler_rva": "0xcb4af0",
+      "legacy_id": 67
+    },
+    {
+      "name": "g2c_sync_shield_list",
+      "swven_id": 69,
+      "captured_size": -1,
+      "handler_rva": "0xcdb850",
+      "legacy_id": 68
+    },
+    {
+      "name": "g2c_sync_flag_pos",
+      "swven_id": 70,
+      "captured_size": 13,
+      "handler_rva": "0xcfb570",
+      "legacy_id": 69
+    },
+    {
+      "name": "g2c_sync_doodad_open_count",
+      "swven_id": 71,
+      "captured_size": 11,
+      "handler_rva": "0xcd4ed0",
+      "legacy_id": 70
+    },
+    {
+      "name": "g2c_sync_aura_brief",
+      "swven_id": 72,
+      "captured_size": -1,
+      "handler_rva": "0xccf300",
+      "legacy_id": 71
+    },
+    {
+      "name": "g2c_sync_pet_level",
+      "swven_id": 73,
+      "captured_size": 7,
+      "handler_rva": "0xcd1a10",
+      "legacy_id": 72
+    },
+    {
+      "name": "g2c_sync_npc_transform_state",
+      "swven_id": 74,
+      "captured_size": 7,
+      "handler_rva": "0xca8a90",
+      "legacy_id": 73
+    },
+    {
+      "name": "g2c_role_level_up",
+      "swven_id": 75,
+      "captured_size": 7,
+      "handler_rva": "0xcb6e40",
+      "legacy_id": 74
+    },
+    {
+      "name": "g2c_exp_change",
+      "swven_id": 76,
+      "captured_size": 54,
+      "handler_rva": "0xcac670",
+      "legacy_id": 75
+    },
+    {
+      "name": "g2c_extra_exp_change",
+      "swven_id": 77,
+      "captured_size": 10,
+      "handler_rva": "0xcb0c70",
+      "legacy_id": 76
+    },
+    {
+      "name": "g2c_sync_attr_change",
+      "swven_id": 78,
+      "captured_size": 7,
+      "handler_rva": "0xca8aa0",
+      "legacy_id": 77
+    },
+    {
+      "name": "g2c_sync_hp",
+      "swven_id": 79,
+      "captured_size": 14,
+      "handler_rva": "0xcd1b30",
+      "legacy_id": 78
+    },
+    {
+      "name": "g2c_sync_mp",
+      "swven_id": 80,
+      "captured_size": 6,
+      "handler_rva": "0xccfd40",
+      "legacy_id": 79
+    },
+    {
+      "name": "g2c_sync_pk_value",
+      "swven_id": 81,
+      "captured_size": 10,
+      "handler_rva": "0xca91f0",
+      "legacy_id": 80
+    },
+    {
+      "name": "g2c_sync_pk_result",
+      "swven_id": 82,
+      "captured_size": 13,
+      "handler_rva": "0xcb8f50",
+      "legacy_id": 81
+    },
+    {
+      "name": "g2c_sync_grey_name",
+      "swven_id": 83,
+      "captured_size": 7,
+      "handler_rva": "0xca9120",
+      "legacy_id": 82
+    },
+    {
+      "name": "g2c_sync_equip_title",
+      "swven_id": 84,
+      "captured_size": 7,
+      "handler_rva": "0xcaf0c0",
+      "legacy_id": 83
+    },
+    {
+      "name": "g2c_sync_combo_kill",
+      "swven_id": 85,
+      "captured_size": 43,
+      "handler_rva": "0x137990",
+      "legacy_id": 84
+    },
+    {
+      "name": "g2c_sync_msg_paopao",
+      "swven_id": 86,
+      "captured_size": 8,
+      "handler_rva": "0xcdbe50",
+      "legacy_id": 85
+    },
+    {
+      "name": "g2c_sync_role_pow",
+      "swven_id": 87,
+      "captured_size": 10,
+      "handler_rva": "0xcf7930",
+      "legacy_id": 86
+    },
+    {
+      "name": "g2c_sync_master_reward_exp",
+      "swven_id": 88,
+      "captured_size": 94,
+      "handler_rva": "0xcf3260",
+      "legacy_id": 87
+    },
+    {
+      "name": "g2c_receive_master_reward_exp_ack",
+      "swven_id": 89,
+      "captured_size": 3,
+      "handler_rva": "0xcf3320",
+      "legacy_id": 88
+    },
+    {
+      "name": "g2c_role_learn_spell",
+      "swven_id": 90,
+      "captured_size": 9,
+      "handler_rva": "0xccf930",
+      "legacy_id": 89
+    },
+    {
+      "name": "g2c_role_remove_spell",
+      "swven_id": 91,
+      "captured_size": 4,
+      "handler_rva": "0xcce8a0",
+      "legacy_id": 90
+    },
+    {
+      "name": "g2c_role_learn_item_spell",
+      "swven_id": 92,
+      "captured_size": 6,
+      "handler_rva": "0xcce830",
+      "legacy_id": 91
+    },
+    {
+      "name": "g2c_role_remove_item_spell",
+      "swven_id": 93,
+      "captured_size": 5,
+      "handler_rva": "0xcce900",
+      "legacy_id": 92
+    },
+    {
+      "name": "g2c_char_precast_spell",
+      "swven_id": 94,
+      "captured_size": 10,
+      "handler_rva": "0xcceb10",
+      "legacy_id": 93
+    },
+    {
+      "name": "g2c_char_prepare_spell",
+      "swven_id": 95,
+      "captured_size": 25,
+      "handler_rva": "0xcce960",
+      "legacy_id": 94
+    },
+    {
+      "name": "g2c_char_ex_cast_spell",
+      "swven_id": 96,
+      "captured_size": -1,
+      "handler_rva": "0xcced10",
+      "legacy_id": 95
+    },
+    {
+      "name": "g2c_char_cast_spell",
+      "swven_id": 97,
+      "captured_size": -1,
+      "handler_rva": "0xcceba0",
+      "legacy_id": 96
+    },
+    {
+      "name": "g2c_char_spell_effect",
+      "swven_id": 98,
+      "captured_size": 28,
+      "handler_rva": "0xcced70",
+      "legacy_id": 97
+    },
+    {
+      "name": "g2c_char_break_cast",
+      "swven_id": 99,
+      "captured_size": 13,
+      "handler_rva": "0xccec00",
+      "legacy_id": 98
+    },
+    {
+      "name": "g2c_role_cast_over",
+      "swven_id": 100,
+      "captured_size": 5,
+      "handler_rva": "0xccec60",
+      "legacy_id": 99
+    },
+    {
+      "name": "g2c_equip_spell",
+      "swven_id": 101,
+      "captured_size": 7,
+      "handler_rva": "0xccf450",
+      "legacy_id": 100
+    },
+    {
+      "name": "g2c_equip_rune",
+      "swven_id": 102,
+      "captured_size": 6,
+      "handler_rva": "0xcd2d80",
+      "legacy_id": 101
+    },
+    {
+      "name": "g2c_unlock_spell_slot",
+      "swven_id": 103,
+      "captured_size": 3,
+      "handler_rva": "0xccf5d0",
+      "legacy_id": 102
+    },
+    {
+      "name": "g2c_leech_soul",
+      "swven_id": 104,
+      "captured_size": 14,
+      "handler_rva": "0xcd0780",
+      "legacy_id": 103
+    },
+    {
+      "name": "g2c_directly_hp_change_effect",
+      "swven_id": 105,
+      "captured_size": 10,
+      "handler_rva": "0xccef90",
+      "legacy_id": 104
+    },
+    {
+      "name": "g2c_combat_pose_switch",
+      "swven_id": 106,
+      "captured_size": 8,
+      "handler_rva": "0xccee70",
+      "legacy_id": 105
+    },
+    {
+      "name": "g2c_clear_spell_cache",
+      "swven_id": 107,
+      "captured_size": 6,
+      "handler_rva": "0xcad3d0",
+      "legacy_id": 106
+    },
+    {
+      "name": "g2c_sync_missile_list",
+      "swven_id": 108,
+      "captured_size": -1,
+      "handler_rva": "0xcce610",
+      "legacy_id": 107
+    },
+    {
+      "name": "g2c_sync_cooldown_list",
+      "swven_id": 109,
+      "captured_size": -1,
+      "handler_rva": "0xccf7c0",
+      "legacy_id": 108
+    },
+    {
+      "name": "g2c_add_cooldown",
+      "swven_id": 110,
+      "captured_size": 10,
+      "handler_rva": "0xccf6b0",
+      "legacy_id": 109
+    },
+    {
+      "name": "g2c_sync_pk_mode",
+      "swven_id": 111,
+      "captured_size": 7,
+      "handler_rva": "0xcd1720",
+      "legacy_id": 110
+    },
+    {
+      "name": "g2c_enter_combat",
+      "swven_id": 112,
+      "captured_size": 6,
+      "handler_rva": "0xcd06c0",
+      "legacy_id": 111
+    },
+    {
+      "name": "g2c_leave_combat",
+      "swven_id": 113,
+      "captured_size": 6,
+      "handler_rva": "0xcd0720",
+      "legacy_id": 112
+    },
+    {
+      "name": "g2c_sync_faction",
+      "swven_id": 114,
+      "captured_size": 7,
+      "handler_rva": "0xcd0640",
+      "legacy_id": 113
+    },
+    {
+      "name": "g2c_new_aura",
+      "swven_id": 117,
+      "captured_size": 21,
+      "handler_rva": "0xccff20",
+      "legacy_id": 116
+    },
+    {
+      "name": "g2c_del_aura",
+      "swven_id": 118,
+      "captured_size": 10,
+      "handler_rva": "0xcd00d0",
+      "legacy_id": 117
+    },
+    {
+      "name": "g2c_aura_change",
+      "swven_id": 119,
+      "captured_size": 21,
+      "handler_rva": "0xccfff0",
+      "legacy_id": 118
+    },
+    {
+      "name": "g2c_aura_effect",
+      "swven_id": 120,
+      "captured_size": 22,
+      "handler_rva": "0xcd2340",
+      "legacy_id": 119
+    },
+    {
+      "name": "g2c_sync_aura_list",
+      "swven_id": 121,
+      "captured_size": -1,
+      "handler_rva": "0xccf130",
+      "legacy_id": 120
+    },
+    {
+      "name": "g2c_char_select_focus",
+      "swven_id": 122,
+      "captured_size": 10,
+      "handler_rva": "0x137990",
+      "legacy_id": 121
+    },
+    {
+      "name": "g2c_focus_info",
+      "swven_id": 123,
+      "captured_size": -1,
+      "handler_rva": "0xccf9f0",
+      "legacy_id": 122
+    },
+    {
+      "name": "g2c_missile_appear",
+      "swven_id": 124,
+      "captured_size": 30,
+      "handler_rva": "0xcce600",
+      "legacy_id": 123
+    },
+    {
+      "name": "g2c_missile_move",
+      "swven_id": 125,
+      "captured_size": 18,
+      "handler_rva": "0xcd04c0",
+      "legacy_id": 124
+    },
+    {
+      "name": "g2c_spell_level_up",
+      "swven_id": 126,
+      "captured_size": 5,
+      "handler_rva": "0xcd2ee0",
+      "legacy_id": 125
+    },
+    {
+      "name": "g2c_sync_spell_pts",
+      "swven_id": 127,
+      "captured_size": 6,
+      "handler_rva": "0xcd2750",
+      "legacy_id": 126
+    },
+    {
+      "name": "g2c_sync_spell_level_data",
+      "swven_id": 128,
+      "captured_size": 7,
+      "handler_rva": "0xcd3270",
+      "legacy_id": 127
+    },
+    {
+      "name": "g2c_item_change",
+      "swven_id": 129,
+      "captured_size": -1,
+      "handler_rva": "0xce8220",
+      "legacy_id": 128
+    },
+    {
+      "name": "g2c_item_swap",
+      "swven_id": 130,
+      "captured_size": 6,
+      "handler_rva": "0xce3530",
+      "legacy_id": 129
+    },
+    {
+      "name": "g2c_item_delete",
+      "swven_id": 131,
+      "captured_size": 4,
+      "handler_rva": "0xce79d0",
+      "legacy_id": 130
+    },
+    {
+      "name": "g2c_destroy_death_item",
+      "swven_id": 132,
+      "captured_size": -1,
+      "handler_rva": "0xce3220",
+      "legacy_id": 131
+    },
+    {
+      "name": "g2c_lose_pk_item",
+      "swven_id": 133,
+      "captured_size": -1,
+      "handler_rva": "0xce7600",
+      "legacy_id": 132
+    },
+    {
+      "name": "g2c_view_sold_items",
+      "swven_id": 134,
+      "captured_size": -1,
+      "handler_rva": "0xcfdba0",
+      "legacy_id": 133
+    },
+    {
+      "name": "g2c_repair_item",
+      "swven_id": 135,
+      "captured_size": 2,
+      "handler_rva": "0xce5830",
+      "legacy_id": 134
+    },
+    {
+      "name": "g2c_pickup_item",
+      "swven_id": 136,
+      "captured_size": -1,
+      "handler_rva": "0xcd5720",
+      "legacy_id": 135
+    },
+    {
+      "name": "g2c_pickup_money",
+      "swven_id": 137,
+      "captured_size": 10,
+      "handler_rva": "0xcd5a60",
+      "legacy_id": 136
+    },
+    {
+      "name": "g2c_container_size_change",
+      "swven_id": 138,
+      "captured_size": 4,
+      "handler_rva": "0xce4010",
+      "legacy_id": 137
+    },
+    {
+      "name": "g2c_sync_role_avatar",
+      "swven_id": 139,
+      "captured_size": 13,
+      "handler_rva": "0xca8b70",
+      "legacy_id": 138
+    },
+    {
+      "name": "g2c_sync_hero_avatar",
+      "swven_id": 140,
+      "captured_size": 12,
+      "handler_rva": "0xca8c90",
+      "legacy_id": 139
+    },
+    {
+      "name": "g2c_sign_item",
+      "swven_id": 141,
+      "captured_size": 68,
+      "handler_rva": "0xce2230",
+      "legacy_id": 140
+    },
+    {
+      "name": "g2c_luck_oil",
+      "swven_id": 142,
+      "captured_size": 4,
+      "handler_rva": "0xce4230",
+      "legacy_id": 141
+    },
+    {
+      "name": "g2c_sync_npc_shop_data",
+      "swven_id": 143,
+      "captured_size": -1,
+      "handler_rva": "0xcfe020",
+      "legacy_id": 142
+    },
+    {
+      "name": "g2c_equip_dur_change",
+      "swven_id": 144,
+      "captured_size": 8,
+      "handler_rva": "0xce2d00",
+      "legacy_id": 143
+    },
+    {
+      "name": "g2c_limit_shop_response",
+      "swven_id": 145,
+      "captured_size": -1,
+      "handler_rva": "0xcfe270"
+    },
+    {
+      "name": "g2c_activate_mount",
+      "swven_id": 146,
+      "captured_size": 7,
+      "handler_rva": "0xcbac70",
+      "legacy_id": 144
+    },
+    {
+      "name": "g2c_char_on_mount",
+      "swven_id": 147,
+      "captured_size": 7,
+      "handler_rva": "0xcaa0c0",
+      "legacy_id": 145
+    },
+    {
+      "name": "g2c_char_off_mount",
+      "swven_id": 148,
+      "captured_size": 6,
+      "handler_rva": "0xcaa170",
+      "legacy_id": 146
+    },
+    {
+      "name": "g2c_sync_money",
+      "swven_id": 149,
+      "captured_size": 963,
+      "handler_rva": "0xcaa890",
+      "legacy_id": 147
+    },
+    {
+      "name": "g2c_sync_money_ex",
+      "swven_id": 150,
+      "captured_size": -1,
+      "handler_rva": "0xcaa9e0",
+      "legacy_id": 148
+    },
+    {
+      "name": "g2c_money_change",
+      "swven_id": 151,
+      "captured_size": 30,
+      "handler_rva": "0xcaab20",
+      "legacy_id": 149
+    },
+    {
+      "name": "g2c_generate_drop_from_object",
+      "swven_id": 152,
+      "captured_size": -1,
+      "handler_rva": "0xcd61e0",
+      "legacy_id": 150
+    },
+    {
+      "name": "g2c_sync_drop_list",
+      "swven_id": 153,
+      "captured_size": -1,
+      "handler_rva": "0xcd5db0",
+      "legacy_id": 151
+    },
+    {
+      "name": "g2c_doodad_appear",
+      "swven_id": 154,
+      "captured_size": 19,
+      "handler_rva": "0xcd4f30",
+      "legacy_id": 152
+    },
+    {
+      "name": "g2c_sync_doodad_list",
+      "swven_id": 155,
+      "captured_size": -1,
+      "handler_rva": "0xcd4b00",
+      "legacy_id": 153
+    },
+    {
+      "name": "g2c_operate_doodad_begin",
+      "swven_id": 156,
+      "captured_size": 12,
+      "handler_rva": "0xcd51d0",
+      "legacy_id": 154
+    },
+    {
+      "name": "g2c_operate_doodad_end",
+      "swven_id": 157,
+      "captured_size": 11,
+      "handler_rva": "0xcd4df0",
+      "legacy_id": 155
+    },
+    {
+      "name": "g2c_stall_state_change",
+      "swven_id": 158,
+      "captured_size": 7,
+      "handler_rva": "0xcff210",
+      "legacy_id": 156
+    },
+    {
+      "name": "g2c_add_stall_item",
+      "swven_id": 159,
+      "captured_size": 11,
+      "handler_rva": "0xcfeac0",
+      "legacy_id": 157
+    },
+    {
+      "name": "g2c_remove_stall_item",
+      "swven_id": 160,
+      "captured_size": 3,
+      "handler_rva": "0xcfeb80",
+      "legacy_id": 158
+    },
+    {
+      "name": "g2c_change_stall_name",
+      "swven_id": 161,
+      "captured_size": 39,
+      "handler_rva": "0xcfed40",
+      "legacy_id": 159
+    },
+    {
+      "name": "g2c_change_stall_level",
+      "swven_id": 162,
+      "captured_size": 7,
+      "handler_rva": "0xcfece0",
+      "legacy_id": 160
+    },
+    {
+      "name": "g2c_view_stall_item",
+      "swven_id": 163,
+      "captured_size": -1,
+      "handler_rva": "0xcfef00",
+      "legacy_id": 161
+    },
+    {
+      "name": "g2c_buy_stall_item",
+      "swven_id": 164,
+      "captured_size": 11,
+      "handler_rva": "0xcfec20",
+      "legacy_id": 162
+    },
+    {
+      "name": "g2c_sold_stall_item",
+      "swven_id": 165,
+      "captured_size": 11,
+      "handler_rva": "0xcfec80",
+      "legacy_id": 163
+    },
+    {
+      "name": "g2c_accept_quest",
+      "swven_id": 166,
+      "captured_size": 6,
+      "handler_rva": "0xcf88a0",
+      "legacy_id": 164
+    },
+    {
+      "name": "g2c_abandon_quest",
+      "swven_id": 167,
+      "captured_size": 10,
+      "handler_rva": "0xcf8900",
+      "legacy_id": 165
+    },
+    {
+      "name": "g2c_complete_quest",
+      "swven_id": 168,
+      "captured_size": 6,
+      "handler_rva": "0xcf8960",
+      "legacy_id": 166
+    },
+    {
+      "name": "g2c_interact_result",
+      "swven_id": 169,
+      "captured_size": -1,
+      "handler_rva": "0xcf6020",
+      "legacy_id": 167
+    },
+    {
+      "name": "g2c_notify_next_circle_quest",
+      "swven_id": 170,
+      "captured_size": 10,
+      "handler_rva": "0xcf89c0",
+      "legacy_id": 168
+    },
+    {
+      "name": "g2c_sync_reward_quest_remain_count",
+      "swven_id": 171,
+      "captured_size": 18,
+      "handler_rva": "0xcf8ae0",
+      "legacy_id": 169
+    },
+    {
+      "name": "g2c_sync_refreshed_reward_quest",
+      "swven_id": 172,
+      "captured_size": -1,
+      "handler_rva": "0xcf8b50",
+      "legacy_id": 170
+    },
+    {
+      "name": "g2c_share_quest",
+      "swven_id": 173,
+      "captured_size": 10,
+      "handler_rva": "0xcf8a80",
+      "legacy_id": 171
+    },
+    {
+      "name": "g2c_quest_recycle",
+      "swven_id": 175,
+      "captured_size": 10,
+      "handler_rva": "0xcf8c10",
+      "legacy_id": 173
+    },
+    {
+      "name": "g2c_set_quest_failed",
+      "swven_id": 176,
+      "captured_size": 6,
+      "handler_rva": "0xcf8c90",
+      "legacy_id": 174
+    },
+    {
+      "name": "g2c_sync_kill_npc_count",
+      "swven_id": 177,
+      "captured_size": 6,
+      "handler_rva": "0xcc97e0",
+      "legacy_id": 175
+    },
+    {
+      "name": "g2c_complete_kill_npc_quest",
+      "swven_id": 178,
+      "captured_size": 5,
+      "handler_rva": "0xcc9840",
+      "legacy_id": 176
+    },
+    {
+      "name": "g2c_reset_kill_npc_quest",
+      "swven_id": 179,
+      "captured_size": 4,
+      "handler_rva": "0xcc98e0",
+      "legacy_id": 177
+    },
+    {
+      "name": "g2c_modify_reputation",
+      "swven_id": 180,
+      "captured_size": 7,
+      "handler_rva": "0xcb3000",
+      "legacy_id": 178
+    },
+    {
+      "name": "g2c_chat_message",
+      "swven_id": 181,
+      "captured_size": -1,
+      "handler_rva": "0xcccba0",
+      "legacy_id": 179
+    },
+    {
+      "name": "g2c_query_scene_difficulty",
+      "swven_id": 182,
+      "captured_size": 8,
+      "handler_rva": "0xcfaa60",
+      "legacy_id": 180
+    },
+    {
+      "name": "g2c_select_scene_difficulty",
+      "swven_id": 183,
+      "captured_size": 3,
+      "handler_rva": "0xcfa990",
+      "legacy_id": 181
+    },
+    {
+      "name": "g2c_sync_door_state",
+      "swven_id": 184,
+      "captured_size": 10,
+      "handler_rva": "0xcb06c0",
+      "legacy_id": 182
+    },
+    {
+      "name": "g2c_play_action",
+      "swven_id": 185,
+      "captured_size": 8,
+      "handler_rva": "0xcf43f0",
+      "legacy_id": 183
+    },
+    {
+      "name": "g2c_sync_scene_variables",
+      "swven_id": 186,
+      "captured_size": -1,
+      "handler_rva": "0xcfc3a0",
+      "legacy_id": 184
+    },
+    {
+      "name": "g2c_sync_role_variables",
+      "swven_id": 187,
+      "captured_size": -1,
+      "handler_rva": "0xcfc5c0",
+      "legacy_id": 185
+    },
+    {
+      "name": "g2c_sync_client_variables",
+      "swven_id": 188,
+      "captured_size": 1026,
+      "handler_rva": "0xcfa7b0",
+      "legacy_id": 186
+    },
+    {
+      "name": "g2c_update_variable",
+      "swven_id": 189,
+      "captured_size": 13,
+      "handler_rva": "0xcfc740",
+      "legacy_id": 187
+    },
+    {
+      "name": "g2c_update_weather",
+      "swven_id": 190,
+      "captured_size": 3,
+      "handler_rva": "0xd04ca0",
+      "legacy_id": 188
+    },
+    {
+      "name": "g2c_update_consecutive_kill_npc_count",
+      "swven_id": 191,
+      "captured_size": 3,
+      "handler_rva": "0xce9740",
+      "legacy_id": 189
+    },
+    {
+      "name": "g2c_update_consecutive_kill_npc_end",
+      "swven_id": 192,
+      "captured_size": 7,
+      "handler_rva": "0xce97a0",
+      "legacy_id": 190
+    },
+    {
+      "name": "g2c_update_momentary_kill_npc_end",
+      "swven_id": 193,
+      "captured_size": 7,
+      "handler_rva": "0xce9800",
+      "legacy_id": 191
+    },
+    {
+      "name": "g2c_update_consecutive_kill_player_count",
+      "swven_id": 194,
+      "captured_size": 3,
+      "handler_rva": "0xce9860",
+      "legacy_id": 192
+    },
+    {
+      "name": "g2c_team_sync_member",
+      "swven_id": 196,
+      "captured_size": 32,
+      "handler_rva": "0xd00b00",
+      "legacy_id": 194
+    },
+    {
+      "name": "g2c_sync_adjacent_role_noteam",
+      "swven_id": 197,
+      "captured_size": -1,
+      "handler_rva": "0x137990",
+      "legacy_id": 195
+    },
+    {
+      "name": "g2c_sync_adjacent_team",
+      "swven_id": 198,
+      "captured_size": -1,
+      "handler_rva": "0xd03070",
+      "legacy_id": 196
+    },
+    {
+      "name": "g2c_sync_role_team",
+      "swven_id": 199,
+      "captured_size": 10,
+      "handler_rva": "0xd00f20",
+      "legacy_id": 197
+    },
+    {
+      "name": "g2c_team_auction_add_item",
+      "swven_id": 200,
+      "captured_size": -1,
+      "handler_rva": "0xd03850",
+      "legacy_id": 198
+    },
+    {
+      "name": "g2c_team_auction_begin",
+      "swven_id": 201,
+      "captured_size": 15,
+      "handler_rva": "0xd036c0",
+      "legacy_id": 199
+    },
+    {
+      "name": "g2c_team_auction_notify",
+      "swven_id": 202,
+      "captured_size": 18,
+      "handler_rva": "0xd03760",
+      "legacy_id": 200
+    },
+    {
+      "name": "g2c_team_auction_end",
+      "swven_id": 203,
+      "captured_size": 14,
+      "handler_rva": "0xd037c0",
+      "legacy_id": 201
+    },
+    {
+      "name": "g2c_team_auction_abandon",
+      "swven_id": 204,
+      "captured_size": 10,
+      "handler_rva": "0xd03650",
+      "legacy_id": 202
+    },
+    {
+      "name": "g2c_battle_team_change_leader",
+      "swven_id": 208,
+      "captured_size": 6,
+      "handler_rva": "0xd011c0",
+      "legacy_id": 206
+    },
+    {
+      "name": "g2c_scene_finish",
+      "swven_id": 210,
+      "captured_size": 2,
+      "handler_rva": "0xcfabd0",
+      "legacy_id": 208
+    },
+    {
+      "name": "g2c_sync_dungeon_goal",
+      "swven_id": 211,
+      "captured_size": 10,
+      "handler_rva": "0xcfae40",
+      "legacy_id": 209
+    },
+    {
+      "name": "g2c_dungeon_finish_data",
+      "swven_id": 212,
+      "captured_size": 54,
+      "handler_rva": "0xcfacb0",
+      "legacy_id": 210
+    },
+    {
+      "name": "g2c_dungeon_finish_score",
+      "swven_id": 213,
+      "captured_size": -1,
+      "handler_rva": "0xcfaed0",
+      "legacy_id": 211
+    },
+    {
+      "name": "g2c_dungeon_reward",
+      "swven_id": 214,
+      "captured_size": 15,
+      "handler_rva": "0xcfad50",
+      "legacy_id": 212
+    },
+    {
+      "name": "g2c_add_title",
+      "swven_id": 215,
+      "captured_size": 7,
+      "handler_rva": "0xcaf3e0",
+      "legacy_id": 213
+    },
+    {
+      "name": "g2c_del_title",
+      "swven_id": 216,
+      "captured_size": 4,
+      "handler_rva": "0xcaf920",
+      "legacy_id": 214
+    },
+    {
+      "name": "g2c_trade_state_change",
+      "swven_id": 217,
+      "captured_size": 11,
+      "handler_rva": "0xd03e80",
+      "legacy_id": 215
+    },
+    {
+      "name": "g2c_trade_set_item",
+      "swven_id": 218,
+      "captured_size": -1,
+      "handler_rva": "0xd03b90",
+      "legacy_id": 216
+    },
+    {
+      "name": "g2c_trade_set_money",
+      "swven_id": 219,
+      "captured_size": 10,
+      "handler_rva": "0xd03d20",
+      "legacy_id": 217
+    },
+    {
+      "name": "g2c_trade_set_dianquan",
+      "swven_id": 220,
+      "captured_size": 10,
+      "handler_rva": "0xd03dd0"
+    },
+    {
+      "name": "g2c_complete_achievement",
+      "swven_id": 221,
+      "captured_size": 10,
+      "handler_rva": "0xcc95a0",
+      "legacy_id": 218
+    },
+    {
+      "name": "g2c_compare_achievement",
+      "swven_id": 222,
+      "captured_size": -1,
+      "handler_rva": "0xcc9600",
+      "legacy_id": 219
+    },
+    {
+      "name": "g2c_reward_achievement",
+      "swven_id": 223,
+      "captured_size": 6,
+      "handler_rva": "0xcc9660",
+      "legacy_id": 220
+    },
+    {
+      "name": "g2c_update_achievement_variable",
+      "swven_id": 224,
+      "captured_size": 10,
+      "handler_rva": "0xcc96c0",
+      "legacy_id": 221
+    },
+    {
+      "name": "g2c_activate_hankbook",
+      "swven_id": 225,
+      "captured_size": 10,
+      "handler_rva": "0xcc9720",
+      "legacy_id": 222
+    },
+    {
+      "name": "g2c_sync_guild_name",
+      "swven_id": 226,
+      "captured_size": 10,
+      "handler_rva": "0xce0bd0",
+      "legacy_id": 223
+    },
+    {
+      "name": "g2c_guild_buy_aura_ack",
+      "swven_id": 227,
+      "captured_size": 4,
+      "handler_rva": "0xcdebf0",
+      "legacy_id": 224
+    },
+    {
+      "name": "g2c_guild_draw_salary_ack",
+      "swven_id": 228,
+      "captured_size": 6,
+      "handler_rva": "0xcdefb0",
+      "legacy_id": 225
+    },
+    {
+      "name": "g2c_guild_contribute_ack",
+      "swven_id": 229,
+      "captured_size": 10,
+      "handler_rva": "0x137990",
+      "legacy_id": 226
+    },
+    {
+      "name": "g2c_sync_arena",
+      "swven_id": 230,
+      "captured_size": 6,
+      "handler_rva": "0x137990",
+      "legacy_id": 227
+    },
+    {
+      "name": "g2c_arena_status",
+      "swven_id": 231,
+      "captured_size": 6,
+      "handler_rva": "0xcca660",
+      "legacy_id": 228
+    },
+    {
+      "name": "g2c_arena_result",
+      "swven_id": 232,
+      "captured_size": 23,
+      "handler_rva": "0xcca600",
+      "legacy_id": 229
+    },
+    {
+      "name": "g2c_hire_hero",
+      "swven_id": 241,
+      "captured_size": 14,
+      "handler_rva": "0xcb0a40",
+      "legacy_id": 238
+    },
+    {
+      "name": "g2c_fire_hero",
+      "swven_id": 242,
+      "captured_size": 6,
+      "handler_rva": "0xcaa390",
+      "legacy_id": 239
+    },
+    {
+      "name": "g2c_hero_exp_change",
+      "swven_id": 243,
+      "captured_size": 18,
+      "handler_rva": "0xcb0780",
+      "legacy_id": 240
+    },
+    {
+      "name": "g2c_hero_level_up",
+      "swven_id": 244,
+      "captured_size": 7,
+      "handler_rva": "0xcaa210",
+      "legacy_id": 241
+    },
+    {
+      "name": "g2c_sync_hero_attr_list",
+      "swven_id": 245,
+      "captured_size": -1,
+      "handler_rva": "0xcad430",
+      "legacy_id": 242
+    },
+    {
+      "name": "g2c_hero_attr_change",
+      "swven_id": 246,
+      "captured_size": 7,
+      "handler_rva": "0xcaa2f0",
+      "legacy_id": 243
+    },
+    {
+      "name": "g2c_change_hero_ai",
+      "swven_id": 247,
+      "captured_size": 10,
+      "handler_rva": "0xcaa450",
+      "legacy_id": 244
+    },
+    {
+      "name": "g2c_summon_hero",
+      "swven_id": 248,
+      "captured_size": 2,
+      "handler_rva": "0xcaa4f0",
+      "legacy_id": 245
+    },
+    {
+      "name": "g2c_recall_hero",
+      "swven_id": 249,
+      "captured_size": 2,
+      "handler_rva": "0xcaa5a0",
+      "legacy_id": 246
+    },
+    {
+      "name": "g2c_sync_combat_stat",
+      "swven_id": 250,
+      "captured_size": -1,
+      "handler_rva": "0xcfb030",
+      "legacy_id": 247
+    },
+    {
+      "name": "g2c_sync_teleport_platform",
+      "swven_id": 251,
+      "captured_size": 18,
+      "handler_rva": "0xcfa810",
+      "legacy_id": 248
+    },
+    {
+      "name": "g2c_active_platform",
+      "swven_id": 252,
+      "captured_size": 3,
+      "handler_rva": "0xcfa8d0",
+      "legacy_id": 249
+    },
+    {
+      "name": "g2c_shield_ack",
+      "swven_id": 253,
+      "captured_size": 38,
+      "handler_rva": "0xcdbaf0",
+      "legacy_id": 250
+    },
+    {
+      "name": "g2c_unshield_ack",
+      "swven_id": 254,
+      "captured_size": 6,
+      "handler_rva": "0xcdbd50",
+      "legacy_id": 251
+    },
+    {
+      "name": "g2c_upgrade_soul",
+      "swven_id": 255,
+      "captured_size": 3,
+      "handler_rva": "0xcfe720",
+      "legacy_id": 252
+    },
+    {
+      "name": "g2c_add_soul",
+      "swven_id": 256,
+      "captured_size": 3,
+      "handler_rva": "0xcfe760",
+      "legacy_id": 253
+    },
+    {
+      "name": "g2c_remove_soul",
+      "swven_id": 257,
+      "captured_size": 3,
+      "handler_rva": "0xcfe7a0",
+      "legacy_id": 254
+    },
+    {
+      "name": "g2c_rune_item",
+      "swven_id": 258,
+      "captured_size": 6,
+      "handler_rva": "0xce2d60",
+      "legacy_id": 255
+    },
+    {
+      "name": "g2c_weapon_level_up_put_in",
+      "swven_id": 259,
+      "captured_size": 2,
+      "handler_rva": "0xce2880",
+      "legacy_id": 256
+    },
+    {
+      "name": "g2c_weapon_level_up_take_out",
+      "swven_id": 260,
+      "captured_size": 2,
+      "handler_rva": "0xce28c0",
+      "legacy_id": 257
+    },
+    {
+      "name": "g2c_weapon_level_up_result",
+      "swven_id": 261,
+      "captured_size": 3,
+      "handler_rva": "0xce2900",
+      "legacy_id": 258
+    },
+    {
+      "name": "g2c_decompose",
+      "swven_id": 262,
+      "captured_size": 39,
+      "handler_rva": "0xcd68d0",
+      "legacy_id": 259
+    },
+    {
+      "name": "g2c_compose",
+      "swven_id": 263,
+      "captured_size": 7,
+      "handler_rva": "0xcd6730",
+      "legacy_id": 260
+    },
+    {
+      "name": "g2c_refine",
+      "swven_id": 264,
+      "captured_size": 6,
+      "handler_rva": "0xcd6f80",
+      "legacy_id": 261
+    },
+    {
+      "name": "g2c_randomize_item",
+      "swven_id": 265,
+      "captured_size": 12,
+      "handler_rva": "0xcaaea0",
+      "legacy_id": 262
+    },
+    {
+      "name": "g2c_identify_item",
+      "swven_id": 266,
+      "captured_size": 3,
+      "handler_rva": "0xce55a0",
+      "legacy_id": 263
+    },
+    {
+      "name": "g2c_rune_item_advance",
+      "swven_id": 267,
+      "captured_size": 16,
+      "handler_rva": "0xce2de0",
+      "legacy_id": 264
+    },
+    {
+      "name": "g2c_rune_item_advance_confirm",
+      "swven_id": 268,
+      "captured_size": 3,
+      "handler_rva": "0xce2b90",
+      "legacy_id": 265
+    },
+    {
+      "name": "g2c_rune_inherit",
+      "swven_id": 269,
+      "captured_size": 2,
+      "handler_rva": "0xce2bd0",
+      "legacy_id": 266
+    },
+    {
+      "name": "g2c_rune_flag_change",
+      "swven_id": 270,
+      "captured_size": 8,
+      "handler_rva": "0xce2ae0",
+      "legacy_id": 267
+    },
+    {
+      "name": "g2c_sell_resource_item",
+      "swven_id": 271,
+      "captured_size": -1,
+      "handler_rva": "0xce2e40",
+      "legacy_id": 268
+    },
+    {
+      "name": "g2c_create_socket",
+      "swven_id": 272,
+      "captured_size": 2,
+      "handler_rva": "0xcfe660",
+      "legacy_id": 269
+    },
+    {
+      "name": "g2c_change_socket_color",
+      "swven_id": 273,
+      "captured_size": 2,
+      "handler_rva": "0xcfe6a0",
+      "legacy_id": 270
+    },
+    {
+      "name": "g2c_socket_inherit",
+      "swven_id": 274,
+      "captured_size": 2,
+      "handler_rva": "0xcfe6e0",
+      "legacy_id": 271
+    },
+    {
+      "name": "g2c_equip_compose",
+      "swven_id": 275,
+      "captured_size": 2,
+      "handler_rva": "0xcd66b0",
+      "legacy_id": 272
+    },
+    {
+      "name": "g2c_lock_bank",
+      "swven_id": 276,
+      "captured_size": 3,
+      "handler_rva": "0xce2800",
+      "legacy_id": 273
+    },
+    {
+      "name": "g2c_weapon_pray",
+      "swven_id": 277,
+      "captured_size": 2,
+      "handler_rva": "0xce2aa0",
+      "legacy_id": 274
+    },
+    {
+      "name": "g2c_equip_levelup_adv67_pos",
+      "swven_id": 278,
+      "captured_size": 4,
+      "handler_rva": "0xce2980",
+      "legacy_id": 275
+    },
+    {
+      "name": "g2c_weapon_soulbind_result",
+      "swven_id": 279,
+      "captured_size": 4,
+      "handler_rva": "0xce2a60",
+      "legacy_id": 276
+    },
+    {
+      "name": "g2c_rune_carve_item",
+      "swven_id": 280,
+      "captured_size": 3,
+      "handler_rva": "0xce2b50",
+      "legacy_id": 277
+    },
+    {
+      "name": "g2c_draw_debug_line",
+      "swven_id": 281,
+      "captured_size": 15,
+      "handler_rva": "0xcaa650",
+      "legacy_id": 278
+    },
+    {
+      "name": "g2c_logout_timer",
+      "swven_id": 282,
+      "captured_size": 4,
+      "handler_rva": "0x137990",
+      "legacy_id": 279
+    },
+    {
+      "name": "g2c_activity_change",
+      "swven_id": 283,
+      "captured_size": 4,
+      "handler_rva": "0xcc9dc0",
+      "legacy_id": 280
+    },
+    {
+      "name": "g2c_activity_reward",
+      "swven_id": 284,
+      "captured_size": 4,
+      "handler_rva": "0xcc9e20",
+      "legacy_id": 281
+    },
+    {
+      "name": "g2c_sync_vip_state",
+      "swven_id": 285,
+      "captured_size": 18,
+      "handler_rva": "0xca87e0",
+      "legacy_id": 282
+    },
+    {
+      "name": "g2c_sync_vip_level",
+      "swven_id": 286,
+      "captured_size": 7,
+      "handler_rva": "0xca8900",
+      "legacy_id": 283
+    },
+    {
+      "name": "g2c_sabac_state_change",
+      "swven_id": 287,
+      "captured_size": 3,
+      "handler_rva": "0xcdf2d0",
+      "legacy_id": 284
+    },
+    {
+      "name": "g2c_sync_sabac_enroll_list",
+      "swven_id": 289,
+      "captured_size": -1,
+      "handler_rva": "0xcdf1e0",
+      "legacy_id": 286
+    },
+    {
+      "name": "g2c_query_survey_path",
+      "swven_id": 290,
+      "captured_size": 1282,
+      "handler_rva": "0xd04d00",
+      "legacy_id": 287
+    },
+    {
+      "name": "g2c_sync_checkin_info",
+      "swven_id": 291,
+      "captured_size": 5,
+      "handler_rva": "0xcf7660",
+      "legacy_id": 288
+    },
+    {
+      "name": "g2c_checkin",
+      "swven_id": 292,
+      "captured_size": 3,
+      "handler_rva": "0xcf75e0",
+      "legacy_id": 289
+    },
+    {
+      "name": "g2c_black_market_limit_info",
+      "swven_id": 293,
+      "captured_size": -1,
+      "handler_rva": "0xcfde10",
+      "legacy_id": 290
+    },
+    {
+      "name": "g2c_black_market_cooldown_info",
+      "swven_id": 294,
+      "captured_size": -1,
+      "handler_rva": "0xcfded0",
+      "legacy_id": 291
+    },
+    {
+      "name": "g2c_black_market_buy",
+      "swven_id": 295,
+      "captured_size": 10,
+      "handler_rva": "0xcfdf90",
+      "legacy_id": 292
+    },
+    {
+      "name": "g2c_gamble",
+      "swven_id": 296,
+      "captured_size": 14,
+      "handler_rva": "0xcd6cf0",
+      "legacy_id": 293
+    },
+    {
+      "name": "g2c_spell_book_gamble",
+      "swven_id": 297,
+      "captured_size": 10,
+      "handler_rva": "0xcd6b50",
+      "legacy_id": 294
+    },
+    {
+      "name": "g2c_potion_gamble",
+      "swven_id": 298,
+      "captured_size": 10,
+      "handler_rva": "0xcd6b90",
+      "legacy_id": 295
+    },
+    {
+      "name": "g2c_sync_gamble_data",
+      "swven_id": 299,
+      "captured_size": -1,
+      "handler_rva": "0xcd6bd0",
+      "legacy_id": 296
+    },
+    {
+      "name": "g2c_update_gamble_data",
+      "swven_id": 300,
+      "captured_size": 6,
+      "handler_rva": "0xcd6c40",
+      "legacy_id": 297
+    },
+    {
+      "name": "g2c_exercise_info",
+      "swven_id": 301,
+      "captured_size": 10,
+      "handler_rva": "0xca50e0",
+      "legacy_id": 298
+    },
+    {
+      "name": "g2c_add_exercise_time",
+      "swven_id": 302,
+      "captured_size": 6,
+      "handler_rva": "0xcaffa0",
+      "legacy_id": 299
+    },
+    {
+      "name": "g2c_get_exercise_exp",
+      "swven_id": 303,
+      "captured_size": 10,
+      "handler_rva": "0xca9b50",
+      "legacy_id": 300
+    },
+    {
+      "name": "g2c_sync_advanced_exercise",
+      "swven_id": 304,
+      "captured_size": 14,
+      "handler_rva": "0xcfd150",
+      "legacy_id": 301
+    },
+    {
+      "name": "g2c_take_advanced_exercise_reward_ack",
+      "swven_id": 305,
+      "captured_size": 6,
+      "handler_rva": "0xcfa420",
+      "legacy_id": 302
+    },
+    {
+      "name": "g2c_advanced_exercise_ack",
+      "swven_id": 306,
+      "captured_size": 6,
+      "handler_rva": "0xcfa390",
+      "legacy_id": 303
+    },
+    {
+      "name": "g2c_get_advanced_exercise_info_ack",
+      "swven_id": 307,
+      "captured_size": 18,
+      "handler_rva": "0xcfa3d0",
+      "legacy_id": 304
+    },
+    {
+      "name": "g2c_refresh_advanced_exercise_quest_ack",
+      "swven_id": 308,
+      "captured_size": 18,
+      "handler_rva": "0xcfa3d0",
+      "legacy_id": 305
+    },
+    {
+      "name": "g2c_cancel_advanced_exercise_ack",
+      "swven_id": 309,
+      "captured_size": 6,
+      "handler_rva": "0xcfa460",
+      "legacy_id": 306
+    },
+    {
+      "name": "g2c_jigsaw",
+      "swven_id": 310,
+      "captured_size": 10248,
+      "handler_rva": "0xce9590",
+      "legacy_id": 307
+    },
+    {
+      "name": "g2c_modify_role_face",
+      "swven_id": 312,
+      "captured_size": 10,
+      "handler_rva": "0xcaadd0",
+      "legacy_id": 309
+    },
+    {
+      "name": "g2c_exp_bottle_time",
+      "swven_id": 313,
+      "captured_size": 6,
+      "handler_rva": "0xce2f80",
+      "legacy_id": 310
+    },
+    {
+      "name": "g2c_real_money_buy",
+      "swven_id": 314,
+      "captured_size": 6,
+      "handler_rva": "0xcf03a0",
+      "legacy_id": 311
+    },
+    {
+      "name": "g2c_sync_wanted_list",
+      "swven_id": 315,
+      "captured_size": -1,
+      "handler_rva": "0xcdf640",
+      "legacy_id": 312
+    },
+    {
+      "name": "g2c_wanted_info",
+      "swven_id": 316,
+      "captured_size": 35,
+      "handler_rva": "0xcdf740",
+      "legacy_id": 313
+    },
+    {
+      "name": "g2c_sync_accepted_wanted_list",
+      "swven_id": 317,
+      "captured_size": -1,
+      "handler_rva": "0xcdf830",
+      "legacy_id": 314
+    },
+    {
+      "name": "g2c_finish_wanted_post",
+      "swven_id": 318,
+      "captured_size": 6,
+      "handler_rva": "0xcdf7d0",
+      "legacy_id": 315
+    },
+    {
+      "name": "g2c_select_mount",
+      "swven_id": 320,
+      "captured_size": 3,
+      "handler_rva": "0xca6820",
+      "legacy_id": 317
+    },
+    {
+      "name": "g2c_sync_survival_status",
+      "swven_id": 321,
+      "captured_size": 3,
+      "handler_rva": "0xccc7a0",
+      "legacy_id": 318
+    },
+    {
+      "name": "g2c_sync_battle_royale_circle",
+      "swven_id": 322,
+      "captured_size": 15,
+      "handler_rva": "0xcfb0d0",
+      "legacy_id": 319
+    },
+    {
+      "name": "g2c_del_battle_royale_circle",
+      "swven_id": 323,
+      "captured_size": 3,
+      "handler_rva": "0xcfb240",
+      "legacy_id": 320
+    },
+    {
+      "name": "g2c_char_slow",
+      "swven_id": 324,
+      "captured_size": 7,
+      "handler_rva": "0xca7a40",
+      "legacy_id": 321
+    },
+    {
+      "name": "g2c_sync_monthlycard",
+      "swven_id": 325,
+      "captured_size": -1,
+      "handler_rva": "0xcf8160",
+      "legacy_id": 322
+    },
+    {
+      "name": "g2c_sync_fullphysique",
+      "swven_id": 326,
+      "captured_size": -1,
+      "handler_rva": "0xcf6b80",
+      "legacy_id": 323
+    },
+    {
+      "name": "g2c_sync_singlephysique",
+      "swven_id": 327,
+      "captured_size": 100,
+      "handler_rva": "0xcf6ae0",
+      "legacy_id": 324
+    },
+    {
+      "name": "g2c_sync_physiquevalid",
+      "swven_id": 328,
+      "captured_size": 27,
+      "handler_rva": "0xcf6db0",
+      "legacy_id": 325
+    },
+    {
+      "name": "g2c_sync_single_sec_physique",
+      "swven_id": 329,
+      "captured_size": 52,
+      "handler_rva": "0xcf6e30",
+      "legacy_id": 326
+    },
+    {
+      "name": "g2c_physique_level",
+      "swven_id": 330,
+      "captured_size": 7,
+      "handler_rva": "0xcf6ee0",
+      "legacy_id": 327
+    },
+    {
+      "name": "g2c_send_all_physique",
+      "swven_id": 331,
+      "captured_size": -1,
+      "handler_rva": "0xcf7b50",
+      "legacy_id": 328
+    },
+    {
+      "name": "g2c_physique_record_slot_count",
+      "swven_id": 332,
+      "captured_size": 6,
+      "handler_rva": "0xcf70a0",
+      "legacy_id": 329
+    },
+    {
+      "name": "g2c_delete_completed_quest",
+      "swven_id": 333,
+      "captured_size": 6,
+      "handler_rva": "0xcf8cf0",
+      "legacy_id": 330
+    },
+    {
+      "name": "g2c_npc_customize_string",
+      "swven_id": 334,
+      "captured_size": -1,
+      "handler_rva": "0xcb8a40",
+      "legacy_id": 331
+    },
+    {
+      "name": "g2c_awakening_power_change",
+      "swven_id": 335,
+      "captured_size": 10,
+      "handler_rva": "0xcaaf00",
+      "legacy_id": 332
+    },
+    {
+      "name": "g2c_extra_role_info",
+      "swven_id": 336,
+      "captured_size": 3,
+      "handler_rva": "0xcf7a70",
+      "legacy_id": 333
+    },
+    {
+      "name": "g2c_item_smelt",
+      "swven_id": 337,
+      "captured_size": 10,
+      "handler_rva": "0xcd66f0",
+      "legacy_id": 334
+    },
+    {
+      "name": "g2c_soul_stone",
+      "swven_id": 338,
+      "captured_size": 11,
+      "handler_rva": "0xcd6860",
+      "legacy_id": 335
+    },
+    {
+      "name": "g2c_sync_soul_stone_data",
+      "swven_id": 339,
+      "captured_size": -1,
+      "handler_rva": "0xcd6800",
+      "legacy_id": 336
+    },
+    {
+      "name": "g2c_ignore_def_levelup_result",
+      "swven_id": 340,
+      "captured_size": 3,
+      "handler_rva": "0xcaefd0",
+      "legacy_id": 337
+    },
+    {
+      "name": "g2c_view_soul_stone",
+      "swven_id": 341,
+      "captured_size": -1,
+      "handler_rva": "0xcf7ce0",
+      "legacy_id": 338
+    },
+    {
+      "name": "g2c_activity_all",
+      "swven_id": 342,
+      "captured_size": -1,
+      "handler_rva": "0xcc9ea0",
+      "legacy_id": 339
+    },
+    {
+      "name": "g2c_activity_item",
+      "swven_id": 343,
+      "captured_size": 14,
+      "handler_rva": "0xcc9f40",
+      "legacy_id": 340
+    },
+    {
+      "name": "g2c_recover_sync_all_physique",
+      "swven_id": 345,
+      "captured_size": -1,
+      "handler_rva": "0xcf6f90",
+      "legacy_id": 342
+    },
+    {
+      "name": "g2c_armor_levelup_result",
+      "swven_id": 346,
+      "captured_size": 6,
+      "handler_rva": "0xce2840",
+      "legacy_id": 343
+    },
+    {
+      "name": "g2c_equip_max_durable_fix",
+      "swven_id": 347,
+      "captured_size": 3,
+      "handler_rva": "0xce53b0",
+      "legacy_id": 344
+    },
+    {
+      "name": "g2c_shenyou_result",
+      "swven_id": 348,
+      "captured_size": 6,
+      "handler_rva": "0xce2840",
+      "legacy_id": 345
+    },
+    {
+      "name": "g2c_wrestle_info",
+      "swven_id": 349,
+      "captured_size": 14,
+      "handler_rva": "0xcca800",
+      "legacy_id": 346
+    },
+    {
+      "name": "g2c_wrestle_best_rank",
+      "swven_id": 350,
+      "captured_size": 6,
+      "handler_rva": "0xcca9e0",
+      "legacy_id": 347
+    },
+    {
+      "name": "g2c_sync_wrestle_fighter_data",
+      "swven_id": 351,
+      "captured_size": 102,
+      "handler_rva": "0xcb4960",
+      "legacy_id": 348
+    },
+    {
+      "name": "g2c_wrestle_fighter_data",
+      "swven_id": 352,
+      "captured_size": 44,
+      "handler_rva": "0xcca860",
+      "legacy_id": 349
+    },
+    {
+      "name": "g2c_sync_spell_charge",
+      "swven_id": 353,
+      "captured_size": 14,
+      "handler_rva": "0xcd0800",
+      "legacy_id": 350
+    },
+    {
+      "name": "g2c_wrestle_rank_changed",
+      "swven_id": 354,
+      "captured_size": 10,
+      "handler_rva": "0xcca6a0",
+      "legacy_id": 351
+    },
+    {
+      "name": "g2c_gpk_verify_notify",
+      "swven_id": 355,
+      "captured_size": 2,
+      "handler_rva": "0x137990",
+      "legacy_id": 352
+    },
+    {
+      "name": "g2c_sync_ap_value",
+      "swven_id": 356,
+      "captured_size": 14,
+      "handler_rva": "0xccfda0",
+      "legacy_id": 354
+    },
+    {
+      "name": "g2c_item_slot_for_transform",
+      "swven_id": 357,
+      "captured_size": -1,
+      "handler_rva": "0xcd33b0",
+      "legacy_id": 353
+    },
+    {
+      "name": "g2c_seven_days_info",
+      "swven_id": 358,
+      "captured_size": 679,
+      "handler_rva": "0xcf8d50",
+      "legacy_id": 355
+    },
+    {
+      "name": "g2c_seven_days_next_score_award",
+      "swven_id": 359,
+      "captured_size": 15,
+      "handler_rva": "0xcf8db0",
+      "legacy_id": 356
+    },
+    {
+      "name": "g2c_seven_days_task_state",
+      "swven_id": 360,
+      "captured_size": 12,
+      "handler_rva": "0xcf8e10",
+      "legacy_id": 357
+    },
+    {
+      "name": "g2c_seven_days_start_time",
+      "swven_id": 361,
+      "captured_size": 10,
+      "handler_rva": "0xcf8e70",
+      "legacy_id": 358
+    },
+    {
+      "name": "g2c_role_camp_changed",
+      "swven_id": 362,
+      "captured_size": 6,
+      "handler_rva": "0xceaa70",
+      "legacy_id": 359
+    },
+    {
+      "name": "g2c_dragon_soul_data",
+      "swven_id": 363,
+      "captured_size": 94,
+      "handler_rva": "0xd007e0",
+      "legacy_id": 360
+    },
+    {
+      "name": "g2c_dragon_soul_data_update",
+      "swven_id": 364,
+      "captured_size": 18,
+      "handler_rva": "0xd00870",
+      "legacy_id": 361
+    },
+    {
+      "name": "g2c_scene_ex_param",
+      "swven_id": 365,
+      "captured_size": 42,
+      "handler_rva": "0xcfb2a0",
+      "legacy_id": 362
+    },
+    {
+      "name": "g2c_chaos_scene_result",
+      "swven_id": 366,
+      "captured_size": 18,
+      "handler_rva": "0xcfb300",
+      "legacy_id": 363
+    },
+    {
+      "name": "g2c_gen_chaos_result",
+      "swven_id": 367,
+      "captured_size": 3,
+      "handler_rva": "0xce2c10",
+      "legacy_id": 364
+    },
+    {
+      "name": "g2c_monthly_card_checkin",
+      "swven_id": 368,
+      "captured_size": 6,
+      "handler_rva": "0xcf7620",
+      "legacy_id": 365
+    },
+    {
+      "name": "g2c_sync_monthly_card_checkin_info",
+      "swven_id": 369,
+      "captured_size": 4,
+      "handler_rva": "0xcf76b0",
+      "legacy_id": 366
+    },
+    {
+      "name": "g2c_process_ore_herb_ack",
+      "swven_id": 370,
+      "captured_size": 6,
+      "handler_rva": "0xce2c60",
+      "legacy_id": 367
+    },
+    {
+      "name": "g2c_stop_mine",
+      "swven_id": 371,
+      "captured_size": 2,
+      "handler_rva": "0xca7b10",
+      "legacy_id": 368
+    },
+    {
+      "name": "g2c_stop_game_assist",
+      "swven_id": 372,
+      "captured_size": 2,
+      "handler_rva": "0xccc6a0",
+      "legacy_id": 369
+    },
+    {
+      "name": "g2c_game_assist_active",
+      "swven_id": 373,
+      "captured_size": 6,
+      "handler_rva": "0xccb4b0",
+      "legacy_id": 370
+    },
+    {
+      "name": "g2c_role_army_changed",
+      "swven_id": 374,
+      "captured_size": 10,
+      "handler_rva": "0xceab90",
+      "legacy_id": 371
+    },
+    {
+      "name": "g2c_sync_legend_power_info",
+      "swven_id": 375,
+      "captured_size": 10,
+      "handler_rva": "0xcf7d40",
+      "legacy_id": 372
+    },
+    {
+      "name": "g2c_broadcast_effect",
+      "swven_id": 376,
+      "captured_size": 10,
+      "handler_rva": "0xcf7da0",
+      "legacy_id": 373
+    },
+    {
+      "name": "g2c_armor_level_reset",
+      "swven_id": 377,
+      "captured_size": 2,
+      "handler_rva": "0xce2940",
+      "legacy_id": 374
+    },
+    {
+      "name": "g2c_feat_info",
+      "swven_id": 378,
+      "captured_size": 34,
+      "handler_rva": "0xcf3600",
+      "legacy_id": 375
+    },
+    {
+      "name": "g2c_feat_task_info",
+      "swven_id": 379,
+      "captured_size": -1,
+      "handler_rva": "0xcf38d0",
+      "legacy_id": 376
+    },
+    {
+      "name": "g2c_feat_task_update",
+      "swven_id": 380,
+      "captured_size": 6,
+      "handler_rva": "0xcf39c0",
+      "legacy_id": 377
+    },
+    {
+      "name": "g2c_feat_level_upgrade",
+      "swven_id": 381,
+      "captured_size": 6,
+      "handler_rva": "0xcf3a50",
+      "legacy_id": 378
+    },
+    {
+      "name": "g2c_weekly_theme_package_info",
+      "swven_id": 382,
+      "captured_size": 142,
+      "handler_rva": "0xcdc960",
+      "legacy_id": 379
+    },
+    {
+      "name": "g2c_equip_refine_refine_result",
+      "swven_id": 383,
+      "captured_size": 16,
+      "handler_rva": "0xce2ca0",
+      "legacy_id": 380
+    },
+    {
+      "name": "g2c_scene_npc",
+      "swven_id": 384,
+      "captured_size": 30,
+      "handler_rva": "0xcf5830",
+      "legacy_id": 381
+    },
+    {
+      "name": "g2c_all_scene_npc",
+      "swven_id": 385,
+      "captured_size": -1,
+      "handler_rva": "0xcf5410",
+      "legacy_id": 382
+    },
+    {
+      "name": "g2c_upgrade_spells",
+      "swven_id": 386,
+      "captured_size": -1,
+      "handler_rva": "0xcd3410",
+      "legacy_id": 383
+    },
+    {
+      "name": "g2c_lucky_value",
+      "swven_id": 387,
+      "captured_size": 6,
+      "handler_rva": "0xcaafe0",
+      "legacy_id": 385
+    },
+    {
+      "name": "g2c_refine_rank",
+      "swven_id": 388,
+      "captured_size": 7,
+      "handler_rva": "0x137990"
+    },
+    {
+      "name": "g2c_lucky_value_enable",
+      "swven_id": 389,
+      "captured_size": 6,
+      "handler_rva": "0xcab090",
+      "legacy_id": 386
+    },
+    {
+      "name": "g2c_game_assist_target",
+      "swven_id": 390,
+      "captured_size": 6,
+      "handler_rva": "0xccc6f0"
+    },
+    {
+      "name": "g2c_pet_state_change",
+      "swven_id": 391,
+      "captured_size": 98,
+      "handler_rva": "0xcd22e0"
+    },
+    {
+      "name": "g2c_wings_info",
+      "swven_id": 392,
+      "captured_size": -1,
+      "handler_rva": "0xd04550"
+    },
+    {
+      "name": "g2c_selected_wings",
+      "swven_id": 393,
+      "captured_size": -1,
+      "handler_rva": "0xd049d0"
+    },
+    {
+      "name": "g2c_wings_activate",
+      "swven_id": 395,
+      "captured_size": -1,
+      "handler_rva": "0xd04af0"
+    },
+    {
+      "name": "g2c_wings_info_detail",
+      "swven_id": 396,
+      "captured_size": 10,
+      "handler_rva": "0xcf78d0"
+    },
+    {
+      "name": "g2c_optional_gift_open",
+      "swven_id": 397,
+      "captured_size": 6,
+      "handler_rva": "0xcf6800"
+    },
+    {
+      "name": "g2c_optional_gift_count",
+      "swven_id": 398,
+      "captured_size": 6,
+      "handler_rva": "0xcf67a0"
+    },
+    {
+      "name": "g2c_wrestle_fighter_change_avatar",
+      "swven_id": 399,
+      "captured_size": 14,
+      "handler_rva": "0xcb4a70"
+    },
+    {
+      "name": "g2c_excellent_equip_refresh_result",
+      "swven_id": 400,
+      "captured_size": 20,
+      "handler_rva": "0xcd72c0"
+    },
+    {
+      "name": "g2c_sync_pyhsique_name",
+      "swven_id": 401,
+      "captured_size": 19,
+      "handler_rva": "0xcf7100"
+    },
+    {
+      "name": "g2c_excellent_equip_decompose",
+      "swven_id": 402,
+      "captured_size": 18,
+      "handler_rva": "0xcd7070"
+    },
+    {
+      "name": "g2c_show_message_ball",
+      "swven_id": 403,
+      "captured_size": 2,
+      "handler_rva": "0xcc9fc0"
+    },
+    {
+      "name": "g2c_dianquan_change",
+      "swven_id": 405,
+      "captured_size": 6,
+      "handler_rva": "0xcf0b70"
+    },
+    {
+      "name": "g2c_sync_wp",
+      "swven_id": 406,
+      "captured_size": 6,
+      "handler_rva": "0xcd3fd0"
+    },
+    {
+      "name": "g2c_wushuang_skill",
+      "swven_id": 407,
+      "captured_size": 60,
+      "handler_rva": "0xcd4030"
+    },
+    {
+      "name": "g2c_wushuang_info",
+      "swven_id": 408,
+      "captured_size": -1,
+      "handler_rva": "0xcd43f0"
+    },
+    {
+      "name": "g2c_mingwu_upgrade",
+      "swven_id": 409,
+      "captured_size": 10,
+      "handler_rva": "0x137990"
+    },
+    {
+      "name": "g2c_open_ui",
+      "swven_id": 410,
+      "captured_size": 130,
+      "handler_rva": "0xcab150"
+    },
+    {
+      "name": "g2c_quick_switch_sync_record_page",
+      "swven_id": 411,
+      "captured_size": -1,
+      "handler_rva": "0xcf1a80"
+    },
+    {
+      "name": "g2c_quick_switch_sync_record_pages",
+      "swven_id": 412,
+      "captured_size": -1,
+      "handler_rva": "0xcf1de0"
+    },
+    {
+      "name": "g2c_role_brother_changed",
+      "swven_id": 413,
+      "captured_size": 18,
+      "handler_rva": "0xcffc50"
+    },
+    {
+      "name": "g2c_brother_task",
+      "swven_id": 414,
+      "captured_size": 28,
+      "handler_rva": "0xd00190"
+    },
+    {
+      "name": "g2c_brother_friendship",
+      "swven_id": 415,
+      "captured_size": 6,
+      "handler_rva": "0xd00280"
+    },
+    {
+      "name": "g2c_brother_command",
+      "swven_id": 416,
+      "captured_size": 26,
+      "handler_rva": "0xd00370"
+    },
+    {
+      "name": "g2c_recycle_situation",
+      "swven_id": 417,
+      "captured_size": -1,
+      "handler_rva": "0xce7740"
+    },
+    {
+      "name": "g2c_recycle_result",
+      "swven_id": 418,
+      "captured_size": 14,
+      "handler_rva": "0xce7840"
+    },
+    {
+      "name": "g2c_couture_info",
+      "swven_id": 419,
+      "captured_size": -1,
+      "handler_rva": "0xcd7a40"
+    },
+    {
+      "name": "g2c_broadcast_coutures",
+      "swven_id": 420,
+      "captured_size": 18,
+      "handler_rva": "0xcd7c30"
+    },
+    {
+      "name": "g2c_ultra_attr_list_sync",
+      "swven_id": 421,
+      "captured_size": 34,
+      "handler_rva": "0xcab2f0"
+    },
+    {
+      "name": "g2c_ultra_attr_change",
+      "swven_id": 422,
+      "captured_size": 10,
+      "handler_rva": "0xcab3a0"
+    },
+    {
+      "name": "g2c_record_coordinate_info",
+      "swven_id": 423,
+      "captured_size": -1,
+      "handler_rva": "0xcfbb00"
+    },
+    {
+      "name": "g2c_killer_info",
+      "swven_id": 424,
+      "captured_size": 70,
+      "handler_rva": "0xcd1400"
+    },
+    {
+      "name": "g2c_path2throne_info",
+      "swven_id": 425,
+      "captured_size": -1,
+      "handler_rva": "0xcea110"
+    },
+    {
+      "name": "g2c_path2throne_update_task",
+      "swven_id": 426,
+      "captured_size": 8,
+      "handler_rva": "0xcea2b0"
+    },
+    {
+      "name": "g2c_path2throne_update_basic_info",
+      "swven_id": 427,
+      "captured_size": 24,
+      "handler_rva": "0xcea360"
+    },
+    {
+      "name": "g2c_hurt_protect_use_item_info",
+      "swven_id": 428,
+      "captured_size": 6,
+      "handler_rva": "0xccb740"
+    },
+    {
+      "name": "g2c_line_scene_recycle_notify",
+      "swven_id": 429,
+      "captured_size": 2,
+      "handler_rva": "0xccb600"
+    },
+    {
+      "name": "g2c_dynamic_auth_config",
+      "swven_id": 430,
+      "captured_size": 18,
+      "handler_rva": "0xcd6330"
+    },
+    {
+      "name": "g2c_mir_bible",
+      "swven_id": 431,
+      "captured_size": -1,
+      "handler_rva": "0xcf4050"
+    },
+    {
+      "name": "g2c_hurt_protect_point_use_item_info",
+      "swven_id": 432,
+      "captured_size": 6,
+      "handler_rva": "0xccb9f0"
+    },
+    {
+      "name": "g2c_equip_soul_refine_result",
+      "swven_id": 433,
+      "captured_size": 118,
+      "handler_rva": "0xcd7560"
+    },
+    {
+      "name": "g2c_strengthen_skill",
+      "swven_id": 434,
+      "captured_size": 8,
+      "handler_rva": "0xcd3d00"
+    },
+    {
+      "name": "g2c_strengthen_skill_info",
+      "swven_id": 435,
+      "captured_size": -1,
+      "handler_rva": "0xcd3da0"
+    },
+    {
+      "name": "g2c_item_update",
+      "swven_id": 436,
+      "captured_size": -1,
+      "handler_rva": "0xce3120"
+    },
+    {
+      "name": "g2c_update_npc_owner",
+      "swven_id": 437,
+      "captured_size": 18,
+      "handler_rva": "0xcf4470"
+    },
+    {
+      "name": "g2c_marriage_application",
+      "swven_id": 438,
+      "captured_size": 10,
+      "handler_rva": "0xcf0fb0"
+    },
+    {
+      "name": "g2c_marriage_exchange_ring_panel",
+      "swven_id": 439,
+      "captured_size": 30,
+      "handler_rva": "0xcf1010"
+    },
+    {
+      "name": "g2c_marriage_exchange_ring_set_item",
+      "swven_id": 440,
+      "captured_size": -1,
+      "handler_rva": "0xcf1280"
+    },
+    {
+      "name": "g2c_wedding_panel",
+      "swven_id": 441,
+      "captured_size": -1,
+      "handler_rva": "0xcf1310"
+    },
+    {
+      "name": "g2c_update_marriage_info",
+      "swven_id": 442,
+      "captured_size": 18,
+      "handler_rva": "0xcf1590"
+    },
+    {
+      "name": "m2c_sync_role_info",
+      "swven_id": 513,
+      "captured_size": 70,
+      "handler_rva": "0xcb97d0",
+      "legacy_id": 513
+    },
+    {
+      "name": "m2c_error_notify",
+      "swven_id": 514,
+      "captured_size": 14,
+      "handler_rva": "0xcb87b0",
+      "legacy_id": 514
+    },
+    {
+      "name": "m2c_queue_info",
+      "swven_id": 515,
+      "captured_size": 10,
+      "handler_rva": "0xca8730",
+      "legacy_id": 515
+    },
+    {
+      "name": "m2c_team_join",
+      "swven_id": 516,
+      "captured_size": -1,
+      "handler_rva": "0xd025b0",
+      "legacy_id": 516
+    },
+    {
+      "name": "m2c_team_leave",
+      "swven_id": 517,
+      "captured_size": 6,
+      "handler_rva": "0xd01a50",
+      "legacy_id": 517
+    },
+    {
+      "name": "m2c_team_add_member",
+      "swven_id": 518,
+      "captured_size": 49,
+      "handler_rva": "0xd01c40",
+      "legacy_id": 518
+    },
+    {
+      "name": "m2c_team_remove_member",
+      "swven_id": 519,
+      "captured_size": 10,
+      "handler_rva": "0xd02150",
+      "legacy_id": 519
+    },
+    {
+      "name": "m2c_team_answer",
+      "swven_id": 520,
+      "captured_size": 40,
+      "handler_rva": "0xd013b0",
+      "legacy_id": 520
+    },
+    {
+      "name": "m2c_team_changeinfo",
+      "swven_id": 521,
+      "captured_size": 52,
+      "handler_rva": "0xd01730",
+      "legacy_id": 521
+    },
+    {
+      "name": "m2c_team_sync_memberinfo",
+      "swven_id": 522,
+      "captured_size": 51,
+      "handler_rva": "0xd00cf0",
+      "legacy_id": 522
+    },
+    {
+      "name": "m2c_team_sync_memberstate",
+      "swven_id": 523,
+      "captured_size": 7,
+      "handler_rva": "0xd00fb0",
+      "legacy_id": 523
+    },
+    {
+      "name": "m2c_activity_query_team",
+      "swven_id": 524,
+      "captured_size": 1214,
+      "handler_rva": "0xcc9c70",
+      "legacy_id": 524
+    },
+    {
+      "name": "m2c_activity_change_dungeon",
+      "swven_id": 525,
+      "captured_size": 14,
+      "handler_rva": "0xcc9cd0",
+      "legacy_id": 525
+    },
+    {
+      "name": "m2c_team_sync_team_info",
+      "swven_id": 526,
+      "captured_size": 43,
+      "handler_rva": "0xd01220",
+      "legacy_id": 526
+    },
+    {
+      "name": "m2c_team_sync_variable",
+      "swven_id": 527,
+      "captured_size": -1,
+      "handler_rva": "0xd010d0",
+      "legacy_id": 527
+    },
+    {
+      "name": "m2c_team_update_variable",
+      "swven_id": 528,
+      "captured_size": 10,
+      "handler_rva": "0xd01160",
+      "legacy_id": 528
+    },
+    {
+      "name": "m2c_team_answer_cancel",
+      "swven_id": 529,
+      "captured_size": 6,
+      "handler_rva": "0xd01290",
+      "legacy_id": 529
+    },
+    {
+      "name": "m2c_self_info",
+      "swven_id": 530,
+      "captured_size": 39,
+      "handler_rva": "0xcd7e70",
+      "legacy_id": 530
+    },
+    {
+      "name": "m2c_friend_list",
+      "swven_id": 531,
+      "captured_size": -1,
+      "handler_rva": "0xcd8bf0",
+      "legacy_id": 531
+    },
+    {
+      "name": "m2c_friend_info_change",
+      "swven_id": 532,
+      "captured_size": 83,
+      "handler_rva": "0xcd97f0",
+      "legacy_id": 532
+    },
+    {
+      "name": "m2c_friend_add",
+      "swven_id": 533,
+      "captured_size": 39,
+      "handler_rva": "0xcda7b0",
+      "legacy_id": 533
+    },
+    {
+      "name": "m2c_friend_del",
+      "swven_id": 534,
+      "captured_size": 6,
+      "handler_rva": "0xcdae80",
+      "legacy_id": 534
+    },
+    {
+      "name": "m2c_friend_added_by",
+      "swven_id": 535,
+      "captured_size": 38,
+      "handler_rva": "0xcdb2f0",
+      "legacy_id": 535
+    },
+    {
+      "name": "m2c_friend_deleted_by",
+      "swven_id": 536,
+      "captured_size": 38,
+      "handler_rva": "0xcdb030",
+      "legacy_id": 536
+    },
+    {
+      "name": "m2c_friend_chat",
+      "swven_id": 537,
+      "captured_size": -1,
+      "handler_rva": "0xcd83f0",
+      "legacy_id": 537
+    },
+    {
+      "name": "m2c_personal_enemy_add",
+      "swven_id": 538,
+      "captured_size": 6,
+      "handler_rva": "0xcda510",
+      "legacy_id": 538
+    },
+    {
+      "name": "m2c_personal_enemy_del",
+      "swven_id": 539,
+      "captured_size": 6,
+      "handler_rva": "0xcda730",
+      "legacy_id": 539
+    },
+    {
+      "name": "m2c_sync_friend_intimacy",
+      "swven_id": 540,
+      "captured_size": 10,
+      "handler_rva": "0xcdc0b0",
+      "legacy_id": 540
+    },
+    {
+      "name": "m2c_chat_message",
+      "swven_id": 541,
+      "captured_size": -1,
+      "handler_rva": "0xccc910",
+      "legacy_id": 541
+    },
+    {
+      "name": "m2c_query_line_ack",
+      "swven_id": 543,
+      "captured_size": -1,
+      "handler_rva": "0xcfc980",
+      "legacy_id": 543
+    },
+    {
+      "name": "m2c_master_twitter_ack",
+      "swven_id": 544,
+      "captured_size": 3,
+      "handler_rva": "0xcf32c0",
+      "legacy_id": 544
+    },
+    {
+      "name": "m2c_master_hello_teacher",
+      "swven_id": 545,
+      "captured_size": 7,
+      "handler_rva": "0xcf31c0",
+      "legacy_id": 545
+    },
+    {
+      "name": "m2c_master_recruit_list",
+      "swven_id": 546,
+      "captured_size": -1,
+      "handler_rva": "0xcf27c0",
+      "legacy_id": 546
+    },
+    {
+      "name": "m2c_master_get_solo_list_ack",
+      "swven_id": 547,
+      "captured_size": -1,
+      "handler_rva": "0xcf2820",
+      "legacy_id": 547
+    },
+    {
+      "name": "m2c_master_info",
+      "swven_id": 548,
+      "captured_size": -1,
+      "handler_rva": "0xcf30a0",
+      "legacy_id": 548
+    },
+    {
+      "name": "m2c_master_sync_lvl",
+      "swven_id": 549,
+      "captured_size": 7,
+      "handler_rva": "0xcf2880",
+      "legacy_id": 549
+    },
+    {
+      "name": "m2c_master_stud_submit_app_ack",
+      "swven_id": 550,
+      "captured_size": 6,
+      "handler_rva": "0xcf2940",
+      "legacy_id": 550
+    },
+    {
+      "name": "m2c_master_stud_submit_app_ntf",
+      "swven_id": 551,
+      "captured_size": 6,
+      "handler_rva": "0xcf29a0",
+      "legacy_id": 551
+    },
+    {
+      "name": "m2c_master_agree_stud_app_ack",
+      "swven_id": 552,
+      "captured_size": 6,
+      "handler_rva": "0xcf2a00",
+      "legacy_id": 552
+    },
+    {
+      "name": "m2c_master_refuse_stud_app_ack",
+      "swven_id": 553,
+      "captured_size": 6,
+      "handler_rva": "0xcf2a60",
+      "legacy_id": 553
+    },
+    {
+      "name": "m2c_master_refuse_stud_app_ntf",
+      "swven_id": 554,
+      "captured_size": 6,
+      "handler_rva": "0xcf2ac0",
+      "legacy_id": 554
+    },
+    {
+      "name": "m2c_master_cancel_stud_app_ack",
+      "swven_id": 555,
+      "captured_size": 6,
+      "handler_rva": "0xcf2b20",
+      "legacy_id": 555
+    },
+    {
+      "name": "m2c_master_cancel_stud_app_ntf",
+      "swven_id": 556,
+      "captured_size": 6,
+      "handler_rva": "0xcf2a60",
+      "legacy_id": 556
+    },
+    {
+      "name": "m2c_master_teacher_submit_app_ack",
+      "swven_id": 557,
+      "captured_size": 6,
+      "handler_rva": "0xcf2b80",
+      "legacy_id": 557
+    },
+    {
+      "name": "m2c_master_teacher_submit_app_ntf",
+      "swven_id": 558,
+      "captured_size": 12,
+      "handler_rva": "0xcf2be0",
+      "legacy_id": 558
+    },
+    {
+      "name": "m2c_master_agree_teacher_app_ack",
+      "swven_id": 559,
+      "captured_size": 6,
+      "handler_rva": "0xcf2c40",
+      "legacy_id": 559
+    },
+    {
+      "name": "m2c_master_refuse_teacher_app_ack",
+      "swven_id": 560,
+      "captured_size": 6,
+      "handler_rva": "0xcf2ca0",
+      "legacy_id": 560
+    },
+    {
+      "name": "m2c_master_refuse_teacher_app_ntf",
+      "swven_id": 561,
+      "captured_size": 6,
+      "handler_rva": "0xcf2d00",
+      "legacy_id": 561
+    },
+    {
+      "name": "m2c_master_cancel_teacher_app_ack",
+      "swven_id": 562,
+      "captured_size": 6,
+      "handler_rva": "0xcf2d60",
+      "legacy_id": 562
+    },
+    {
+      "name": "m2c_master_cancel_teacher_app_ntf",
+      "swven_id": 563,
+      "captured_size": 6,
+      "handler_rva": "0xcf2dc0",
+      "legacy_id": 563
+    },
+    {
+      "name": "m2c_master_leave_teacher_ack",
+      "swven_id": 564,
+      "captured_size": 2,
+      "handler_rva": "0xcf2e20",
+      "legacy_id": 564
+    },
+    {
+      "name": "m2c_master_leave_teacher_ntf",
+      "swven_id": 565,
+      "captured_size": 6,
+      "handler_rva": "0xcf2e70",
+      "legacy_id": 565
+    },
+    {
+      "name": "m2c_master_fire_student_ack",
+      "swven_id": 566,
+      "captured_size": 6,
+      "handler_rva": "0xcf2ed0",
+      "legacy_id": 566
+    },
+    {
+      "name": "m2c_master_fire_student_ntf",
+      "swven_id": 567,
+      "captured_size": 6,
+      "handler_rva": "0xcf2f30",
+      "legacy_id": 567
+    },
+    {
+      "name": "m2c_master_add_student_ntf",
+      "swven_id": 568,
+      "captured_size": 6,
+      "handler_rva": "0xcf2f90",
+      "legacy_id": 568
+    },
+    {
+      "name": "m2c_master_del_student_ntf",
+      "swven_id": 569,
+      "captured_size": 6,
+      "handler_rva": "0xcf2ff0",
+      "legacy_id": 569
+    },
+    {
+      "name": "m2c_master_clear_info",
+      "swven_id": 570,
+      "captured_size": 2,
+      "handler_rva": "0xcf3050",
+      "legacy_id": 570
+    },
+    {
+      "name": "m2c_master_cz_level",
+      "swven_id": 571,
+      "captured_size": 7,
+      "handler_rva": "0xcf3100",
+      "legacy_id": 571
+    },
+    {
+      "name": "m2c_master_cz_ack",
+      "swven_id": 572,
+      "captured_size": 6,
+      "handler_rva": "0xcf3160",
+      "legacy_id": 572
+    },
+    {
+      "name": "m2c_master_grad",
+      "swven_id": 573,
+      "captured_size": 6,
+      "handler_rva": "0xcf28e0",
+      "legacy_id": 573
+    },
+    {
+      "name": "m2c_mail_write_success",
+      "swven_id": 574,
+      "captured_size": 2,
+      "handler_rva": "0xcef0e0",
+      "legacy_id": 574
+    },
+    {
+      "name": "m2c_mail_list_recv_ex",
+      "swven_id": 575,
+      "captured_size": -1,
+      "handler_rva": "0xcef4b0",
+      "legacy_id": 575
+    },
+    {
+      "name": "m2c_mail_read",
+      "swven_id": 576,
+      "captured_size": 802,
+      "handler_rva": "0xcefaa0",
+      "legacy_id": 576
+    },
+    {
+      "name": "m2c_mail_delete_success",
+      "swven_id": 577,
+      "captured_size": 14,
+      "handler_rva": "0xcef130",
+      "legacy_id": 577
+    },
+    {
+      "name": "m2c_mail_new_count",
+      "swven_id": 578,
+      "captured_size": 6,
+      "handler_rva": "0xcef240",
+      "legacy_id": 578
+    },
+    {
+      "name": "m2c_mail_get_attach_success",
+      "swven_id": 579,
+      "captured_size": 14,
+      "handler_rva": "0xcef2a0",
+      "legacy_id": 579
+    },
+    {
+      "name": "m2c_join_battle_queue",
+      "swven_id": 580,
+      "captured_size": 6,
+      "handler_rva": "0xcfaf30",
+      "legacy_id": 580
+    },
+    {
+      "name": "m2c_cancel_join_battle_ack",
+      "swven_id": 581,
+      "captured_size": 6,
+      "handler_rva": "0xcfaf80",
+      "legacy_id": 581
+    },
+    {
+      "name": "m2c_join_battle_confirm_req",
+      "swven_id": 582,
+      "captured_size": 6,
+      "handler_rva": "0xcfafd0",
+      "legacy_id": 582
+    },
+    {
+      "name": "m2c_query_guild_name_ack",
+      "swven_id": 583,
+      "captured_size": 48,
+      "handler_rva": "0xcddc00",
+      "legacy_id": 583
+    },
+    {
+      "name": "m2c_create_guild_ack",
+      "swven_id": 584,
+      "captured_size": 27,
+      "handler_rva": "0xcdfd90",
+      "legacy_id": 584
+    },
+    {
+      "name": "m2c_view_guild_list_ack",
+      "swven_id": 585,
+      "captured_size": -1,
+      "handler_rva": "0xcdddd0",
+      "legacy_id": 585
+    },
+    {
+      "name": "m2c_more_guild_info_ack",
+      "swven_id": 586,
+      "captured_size": 8,
+      "handler_rva": "0xcdf0d0",
+      "legacy_id": 586
+    },
+    {
+      "name": "m2c_find_guild_ack",
+      "swven_id": 587,
+      "captured_size": 231,
+      "handler_rva": "0xcddea0",
+      "legacy_id": 587
+    },
+    {
+      "name": "m2c_guild_info_ntf",
+      "swven_id": 588,
+      "captured_size": -1,
+      "handler_rva": "0xce0f20",
+      "legacy_id": 588
+    },
+    {
+      "name": "m2c_apply_to_join_guild_ack",
+      "swven_id": 589,
+      "captured_size": 6,
+      "handler_rva": "0xcddf60",
+      "legacy_id": 589
+    },
+    {
+      "name": "m2c_get_apply_guild_list_ack",
+      "swven_id": 590,
+      "captured_size": -1,
+      "handler_rva": "0xcddf90",
+      "legacy_id": 590
+    },
+    {
+      "name": "m2c_revert_guild_apply_ack",
+      "swven_id": 591,
+      "captured_size": 6,
+      "handler_rva": "0xcdd7e0",
+      "legacy_id": 591
+    },
+    {
+      "name": "m2c_guild_add_member_ntf",
+      "swven_id": 593,
+      "captured_size": 58,
+      "handler_rva": "0xcddff0",
+      "legacy_id": 593
+    },
+    {
+      "name": "m2c_guild_del_member_ntf",
+      "swven_id": 594,
+      "captured_size": 6,
+      "handler_rva": "0x137990",
+      "legacy_id": 594
+    },
+    {
+      "name": "m2c_be_invited_to_join_guild",
+      "swven_id": 595,
+      "captured_size": 63,
+      "handler_rva": "0xce0480",
+      "legacy_id": 595
+    },
+    {
+      "name": "m2c_invite_to_join_guild_ack",
+      "swven_id": 596,
+      "captured_size": 35,
+      "handler_rva": "0xce06a0",
+      "legacy_id": 596
+    },
+    {
+      "name": "m2c_disband_guild_ntf",
+      "swven_id": 597,
+      "captured_size": 2,
+      "handler_rva": "0xcde050",
+      "legacy_id": 597
+    },
+    {
+      "name": "m2c_guild_notice_change",
+      "swven_id": 598,
+      "captured_size": -1,
+      "handler_rva": "0xce0810",
+      "legacy_id": 598
+    },
+    {
+      "name": "m2c_guild_forbid_chat_ntf",
+      "swven_id": 599,
+      "captured_size": 7,
+      "handler_rva": "0xcde0a0",
+      "legacy_id": 599
+    },
+    {
+      "name": "m2c_guild_change_position_ntf",
+      "swven_id": 600,
+      "captured_size": 7,
+      "handler_rva": "0xcde110",
+      "legacy_id": 600
+    },
+    {
+      "name": "m2c_guild_role_leave_ntf",
+      "swven_id": 601,
+      "captured_size": 6,
+      "handler_rva": "0xcde170",
+      "legacy_id": 601
+    },
+    {
+      "name": "m2c_guild_role_leave_ack",
+      "swven_id": 602,
+      "captured_size": 3,
+      "handler_rva": "0xcde1d0",
+      "legacy_id": 602
+    },
+    {
+      "name": "m2c_guild_demise_ntf",
+      "swven_id": 603,
+      "captured_size": 10,
+      "handler_rva": "0xcde210",
+      "legacy_id": 603
+    },
+    {
+      "name": "m2c_guild_contribute_ack",
+      "swven_id": 604,
+      "captured_size": 10,
+      "handler_rva": "0xcdef50",
+      "legacy_id": 604
+    },
+    {
+      "name": "m2c_guild_attr_modify_ntf",
+      "swven_id": 605,
+      "captured_size": 10,
+      "handler_rva": "0xcde270",
+      "legacy_id": 605
+    },
+    {
+      "name": "m2c_guild_apply_alliance_ack",
+      "swven_id": 606,
+      "captured_size": 6,
+      "handler_rva": "0xcde380",
+      "legacy_id": 606
+    },
+    {
+      "name": "m2c_guild_get_apply_union_list_ack",
+      "swven_id": 607,
+      "captured_size": -1,
+      "handler_rva": "0xcde3d0",
+      "legacy_id": 607
+    },
+    {
+      "name": "m2c_guild_reply_union_app_ack",
+      "swven_id": 608,
+      "captured_size": 6,
+      "handler_rva": "0x137990",
+      "legacy_id": 608
+    },
+    {
+      "name": "m2c_guild_add_diplomat_ntf",
+      "swven_id": 609,
+      "captured_size": 38,
+      "handler_rva": "0xce09a0",
+      "legacy_id": 609
+    },
+    {
+      "name": "m2c_guild_del_diplomat_ntf",
+      "swven_id": 610,
+      "captured_size": 7,
+      "handler_rva": "0xcde430",
+      "legacy_id": 610
+    },
+    {
+      "name": "m2c_guild_notify_ntf",
+      "swven_id": 611,
+      "captured_size": 3,
+      "handler_rva": "0xcdf010",
+      "legacy_id": 611
+    },
+    {
+      "name": "m2c_guild_change_storage_right_ntf",
+      "swven_id": 612,
+      "captured_size": 5,
+      "handler_rva": "0xcde4a0",
+      "legacy_id": 612
+    },
+    {
+      "name": "m2c_guild_view_storage_ack",
+      "swven_id": 613,
+      "captured_size": -1,
+      "handler_rva": "0xcde500",
+      "legacy_id": 613
+    },
+    {
+      "name": "m2c_guild_storage_event",
+      "swven_id": 614,
+      "captured_size": -1,
+      "handler_rva": "0xce0120",
+      "legacy_id": 614
+    },
+    {
+      "name": "m2c_guild_push_item_ack",
+      "swven_id": 615,
+      "captured_size": -1,
+      "handler_rva": "0xcde6b0",
+      "legacy_id": 615
+    },
+    {
+      "name": "m2c_guild_pop_item_ack",
+      "swven_id": 616,
+      "captured_size": 4,
+      "handler_rva": "0xcde790",
+      "legacy_id": 616
+    },
+    {
+      "name": "m2c_guild_move_item_ack",
+      "swven_id": 617,
+      "captured_size": 6,
+      "handler_rva": "0xcde830",
+      "legacy_id": 617
+    },
+    {
+      "name": "m2c_guild_add_history_event_ntf",
+      "swven_id": 618,
+      "captured_size": 23,
+      "handler_rva": "0xce1750",
+      "legacy_id": 618
+    },
+    {
+      "name": "m2c_guild_add_storage_event_ntf",
+      "swven_id": 619,
+      "captured_size": 203,
+      "handler_rva": "0xcdfef0",
+      "legacy_id": 619
+    },
+    {
+      "name": "m2c_guild_member_salary_change",
+      "swven_id": 620,
+      "captured_size": 6,
+      "handler_rva": "0xcdee90",
+      "legacy_id": 620
+    },
+    {
+      "name": "m2c_guild_more_history",
+      "swven_id": 621,
+      "captured_size": -1,
+      "handler_rva": "0xcddf00",
+      "legacy_id": 621
+    },
+    {
+      "name": "m2c_guild_more_chest",
+      "swven_id": 622,
+      "captured_size": -1,
+      "handler_rva": "0xcdf070",
+      "legacy_id": 622
+    },
+    {
+      "name": "m2c_guild_join_guild_ntf",
+      "swven_id": 623,
+      "captured_size": 27,
+      "handler_rva": "0xce0c60",
+      "legacy_id": 623
+    },
+    {
+      "name": "m2c_guild_upgrade_welfare_ntf",
+      "swven_id": 624,
+      "captured_size": 7,
+      "handler_rva": "0xcdead0",
+      "legacy_id": 624
+    },
+    {
+      "name": "m2c_guild_update_welfare_ntf",
+      "swven_id": 625,
+      "captured_size": 4,
+      "handler_rva": "0xcdeb30",
+      "legacy_id": 625
+    },
+    {
+      "name": "m2c_guild_cancel_welfare_upgrade_ntf",
+      "swven_id": 626,
+      "captured_size": 6,
+      "handler_rva": "0xcdeb90",
+      "legacy_id": 626
+    },
+    {
+      "name": "m2c_guild_upgrade_building_ntf",
+      "swven_id": 627,
+      "captured_size": 15,
+      "handler_rva": "0xcde940",
+      "legacy_id": 627
+    },
+    {
+      "name": "m2c_guild_update_building_ntf",
+      "swven_id": 628,
+      "captured_size": 11,
+      "handler_rva": "0xcde9b0",
+      "legacy_id": 628
+    },
+    {
+      "name": "m2c_guild_cancel_building_upgrade_ntf",
+      "swven_id": 629,
+      "captured_size": 11,
+      "handler_rva": "0xcdea70",
+      "legacy_id": 629
+    },
+    {
+      "name": "m2c_guild_del_building_ntf",
+      "swven_id": 630,
+      "captured_size": 11,
+      "handler_rva": "0xcdea10",
+      "legacy_id": 630
+    },
+    {
+      "name": "m2c_guild_get_dungeon_list_ack",
+      "swven_id": 631,
+      "captured_size": -1,
+      "handler_rva": "0xcdecb0",
+      "legacy_id": 631
+    },
+    {
+      "name": "m2c_guild_open_dungeon_ack",
+      "swven_id": 632,
+      "captured_size": 2,
+      "handler_rva": "0xcded10",
+      "legacy_id": 632
+    },
+    {
+      "name": "m2c_guild_dungeon_award",
+      "swven_id": 633,
+      "captured_size": -1,
+      "handler_rva": "0xcded60",
+      "legacy_id": 633
+    },
+    {
+      "name": "m2c_guild_battle_achievement",
+      "swven_id": 634,
+      "captured_size": -1,
+      "handler_rva": "0xcdee30",
+      "legacy_id": 634
+    },
+    {
+      "name": "m2c_guild_building_state_ntf",
+      "swven_id": 635,
+      "captured_size": 14,
+      "handler_rva": "0xcdedd0",
+      "legacy_id": 635
+    },
+    {
+      "name": "m2c_guild_sync_war_cd_ntf",
+      "swven_id": 636,
+      "captured_size": 6,
+      "handler_rva": "0xcdeef0",
+      "legacy_id": 636
+    },
+    {
+      "name": "m2c_guild_achievement_ack",
+      "swven_id": 637,
+      "captured_size": 8,
+      "handler_rva": "0xcc99a0",
+      "legacy_id": 637
+    },
+    {
+      "name": "m2c_guild_join_war_ntf",
+      "swven_id": 638,
+      "captured_size": 7,
+      "handler_rva": "0xcdf450",
+      "legacy_id": 638
+    },
+    {
+      "name": "m2c_guild_war_record",
+      "swven_id": 639,
+      "captured_size": -1,
+      "handler_rva": "0xcdf3f0",
+      "legacy_id": 639
+    },
+    {
+      "name": "m2c_guild_war_info",
+      "swven_id": 640,
+      "captured_size": 14,
+      "handler_rva": "0xcdf4b0",
+      "legacy_id": 640
+    },
+    {
+      "name": "m2c_guild_enemy_cancel_list",
+      "swven_id": 641,
+      "captured_size": 10,
+      "handler_rva": "0xcdf510",
+      "legacy_id": 641
+    },
+    {
+      "name": "m2c_guild_diplomat_info_ntf",
+      "swven_id": 642,
+      "captured_size": 258,
+      "handler_rva": "0xcdf570",
+      "legacy_id": 642
+    },
+    {
+      "name": "m2c_guild_pre_enemy_ack",
+      "swven_id": 643,
+      "captured_size": 10,
+      "handler_rva": "0xcdf8a0",
+      "legacy_id": 643
+    },
+    {
+      "name": "m2c_sync_sabac_occupy_list",
+      "swven_id": 644,
+      "captured_size": 648,
+      "handler_rva": "0xcdf5d0",
+      "legacy_id": 644
+    },
+    {
+      "name": "m2c_query_sbc_weekly_winner",
+      "swven_id": 645,
+      "captured_size": 6,
+      "handler_rva": "0xcdd830",
+      "legacy_id": 645
+    },
+    {
+      "name": "m2c_arena_fund",
+      "swven_id": 646,
+      "captured_size": 18,
+      "handler_rva": "0xcca5b0",
+      "legacy_id": 646
+    },
+    {
+      "name": "m2c_sync_social_attr_ntf",
+      "swven_id": 647,
+      "captured_size": 15,
+      "handler_rva": "0xcde8d0",
+      "legacy_id": 647
+    },
+    {
+      "name": "m2c_auction_cancel_sell",
+      "swven_id": 648,
+      "captured_size": 14,
+      "handler_rva": "0xccad10",
+      "legacy_id": 648
+    },
+    {
+      "name": "m2c_auction_finished",
+      "swven_id": 649,
+      "captured_size": 15,
+      "handler_rva": "0xccae90",
+      "legacy_id": 649
+    },
+    {
+      "name": "m2c_auction_list_my_selling",
+      "swven_id": 650,
+      "captured_size": -1,
+      "handler_rva": "0xccadd0",
+      "legacy_id": 650
+    },
+    {
+      "name": "m2c_auction_list_my_buying",
+      "swven_id": 651,
+      "captured_size": -1,
+      "handler_rva": "0xccae30",
+      "legacy_id": 651
+    },
+    {
+      "name": "m2c_auction_pay_left_money",
+      "swven_id": 652,
+      "captured_size": 14,
+      "handler_rva": "0xccaef0",
+      "legacy_id": 652
+    },
+    {
+      "name": "m2c_auction_search_ex",
+      "swven_id": 653,
+      "captured_size": -1,
+      "handler_rva": "0xccabf0",
+      "legacy_id": 653
+    },
+    {
+      "name": "m2c_auction_query_ex",
+      "swven_id": 654,
+      "captured_size": -1,
+      "handler_rva": "0xccac50",
+      "legacy_id": 654
+    },
+    {
+      "name": "m2c_auction_sell_ex",
+      "swven_id": 655,
+      "captured_size": -1,
+      "handler_rva": "0xccacb0",
+      "legacy_id": 655
+    },
+    {
+      "name": "m2c_auction_buy_ex",
+      "swven_id": 656,
+      "captured_size": -1,
+      "handler_rva": "0xccad70",
+      "legacy_id": 656
+    },
+    {
+      "name": "m2c_sync_real_money",
+      "swven_id": 657,
+      "captured_size": 6,
+      "handler_rva": "0xcf08d0",
+      "legacy_id": 657
+    },
+    {
+      "name": "m2c_sync_real_money_shop_data",
+      "swven_id": 658,
+      "captured_size": -1,
+      "handler_rva": "0xcf0990",
+      "legacy_id": 658
+    },
+    {
+      "name": "m2c_real_money_buy",
+      "swven_id": 659,
+      "captured_size": 10,
+      "handler_rva": "0xcf03a0",
+      "legacy_id": 659
+    },
+    {
+      "name": "m2c_real_money_shop_log",
+      "swven_id": 660,
+      "captured_size": -1,
+      "handler_rva": "0xcf0b10",
+      "legacy_id": 660
+    },
+    {
+      "name": "m2c_sale_info",
+      "swven_id": 661,
+      "captured_size": -1,
+      "handler_rva": "0xcf0ab0",
+      "legacy_id": 661
+    },
+    {
+      "name": "m2c_query_ranklist",
+      "swven_id": 662,
+      "captured_size": 191,
+      "handler_rva": "0xcf9c80",
+      "legacy_id": 662
+    },
+    {
+      "name": "m2c_occupy_sabac",
+      "swven_id": 663,
+      "captured_size": 10,
+      "handler_rva": "0xcdf250",
+      "legacy_id": 663
+    },
+    {
+      "name": "m2c_enroll_sabac",
+      "swven_id": 664,
+      "captured_size": 6,
+      "handler_rva": "0xcdf180",
+      "legacy_id": 664
+    },
+    {
+      "name": "m2c_erect_statue",
+      "swven_id": 665,
+      "captured_size": 242,
+      "handler_rva": "0xcdf330",
+      "legacy_id": 665
+    },
+    {
+      "name": "m2c_sabac_winner_login",
+      "swven_id": 666,
+      "captured_size": 34,
+      "handler_rva": "0xce0dc0",
+      "legacy_id": 666
+    },
+    {
+      "name": "m2c_fcm_state",
+      "swven_id": 667,
+      "captured_size": 10,
+      "handler_rva": "0xcae480",
+      "legacy_id": 667
+    },
+    {
+      "name": "m2c_time_info",
+      "swven_id": 668,
+      "captured_size": 6,
+      "handler_rva": "0xcf75a0",
+      "legacy_id": 668
+    },
+    {
+      "name": "m2c_buy_time",
+      "swven_id": 669,
+      "captured_size": 12,
+      "handler_rva": "0xcf7e60",
+      "legacy_id": 669
+    },
+    {
+      "name": "m2c_buy_time_price",
+      "swven_id": 670,
+      "captured_size": 10,
+      "handler_rva": "0xca5fe0",
+      "legacy_id": 670
+    },
+    {
+      "name": "m2c_billing_system_error",
+      "swven_id": 671,
+      "captured_size": 134,
+      "handler_rva": "0xcb0120",
+      "legacy_id": 671
+    },
+    {
+      "name": "m2c_sync_all_wanted_list",
+      "swven_id": 672,
+      "captured_size": -1,
+      "handler_rva": "0xcdf6c0",
+      "legacy_id": 672
+    },
+    {
+      "name": "m2c_broadcast_wanted_finished",
+      "swven_id": 673,
+      "captured_size": 10,
+      "handler_rva": "0xcdf7d0",
+      "legacy_id": 673
+    },
+    {
+      "name": "m2c_consign_list",
+      "swven_id": 674,
+      "captured_size": -1,
+      "handler_rva": "0xcd4a00"
+    },
+    {
+      "name": "m2c_consign_order_list",
+      "swven_id": 675,
+      "captured_size": -1,
+      "handler_rva": "0xcd4a70"
+    },
+    {
+      "name": "m2c_sync_real_shop_remain_count",
+      "swven_id": 677,
+      "captured_size": -1,
+      "handler_rva": "0xcf0a50",
+      "legacy_id": 674
+    },
+    {
+      "name": "m2c_client_option",
+      "swven_id": 678,
+      "captured_size": 11,
+      "handler_rva": "0xceee80",
+      "legacy_id": 675
+    },
+    {
+      "name": "m2c_gmm_operate_account",
+      "swven_id": 679,
+      "captured_size": 68,
+      "handler_rva": "0x137990",
+      "legacy_id": 676
+    },
+    {
+      "name": "m2c_fcm_notify",
+      "swven_id": 682,
+      "captured_size": -1,
+      "handler_rva": "0xccd110",
+      "legacy_id": 679
+    },
+    {
+      "name": "m2c_connect_remote_server",
+      "swven_id": 683,
+      "captured_size": 674,
+      "handler_rva": "0xcb3640",
+      "legacy_id": 680
+    },
+    {
+      "name": "m2c_return_source_server",
+      "swven_id": 684,
+      "captured_size": 3,
+      "handler_rva": "0xcad060",
+      "legacy_id": 681
+    },
+    {
+      "name": "m2c_wrestle_player_info",
+      "swven_id": 685,
+      "captured_size": 38,
+      "handler_rva": "0xcca7a0",
+      "legacy_id": 682
+    },
+    {
+      "name": "m2c_wrestle_fighter_list",
+      "swven_id": 686,
+      "captured_size": 326,
+      "handler_rva": "0xcca740",
+      "legacy_id": 683
+    },
+    {
+      "name": "m2c_wrestle_rank_list",
+      "swven_id": 687,
+      "captured_size": 558,
+      "handler_rva": "0xcf9700",
+      "legacy_id": 684
+    },
+    {
+      "name": "m2c_shura_arena_rank_list",
+      "swven_id": 688,
+      "captured_size": 8731,
+      "handler_rva": "0xcca8c0",
+      "legacy_id": 685
+    },
+    {
+      "name": "m2c_shura_arena_match_list",
+      "swven_id": 689,
+      "captured_size": 14150,
+      "handler_rva": "0xcca920",
+      "legacy_id": 686
+    },
+    {
+      "name": "m2c_shura_arena_promotion_info",
+      "swven_id": 690,
+      "captured_size": 74,
+      "handler_rva": "0xcca980",
+      "legacy_id": 687
+    },
+    {
+      "name": "m2c_sync_rank",
+      "swven_id": 691,
+      "captured_size": 499,
+      "handler_rva": "0xcf9160",
+      "legacy_id": 688
+    },
+    {
+      "name": "m2c_gpk_verify_ack",
+      "swven_id": 692,
+      "captured_size": 6,
+      "handler_rva": "0x137990",
+      "legacy_id": 689
+    },
+    {
+      "name": "m2c_camp_list",
+      "swven_id": 693,
+      "captured_size": -1,
+      "handler_rva": "0xceaad0",
+      "legacy_id": 690
+    },
+    {
+      "name": "m2c_camp_info",
+      "swven_id": 694,
+      "captured_size": -1,
+      "handler_rva": "0xceab30",
+      "legacy_id": 691
+    },
+    {
+      "name": "m2c_guild_max_member_setting",
+      "swven_id": 695,
+      "captured_size": 16,
+      "handler_rva": "0xcdf900",
+      "legacy_id": 692
+    },
+    {
+      "name": "m2c_ex_group_setting",
+      "swven_id": 696,
+      "captured_size": 6,
+      "handler_rva": "0xcaaf80",
+      "legacy_id": 693
+    },
+    {
+      "name": "m2c_army_list",
+      "swven_id": 697,
+      "captured_size": -1,
+      "handler_rva": "0xceabf0",
+      "legacy_id": 694
+    },
+    {
+      "name": "m2c_army_info",
+      "swven_id": 698,
+      "captured_size": -1,
+      "handler_rva": "0xceac50",
+      "legacy_id": 695
+    },
+    {
+      "name": "m2c_army_apply_ack",
+      "swven_id": 699,
+      "captured_size": 6,
+      "handler_rva": "0xceacb0",
+      "legacy_id": 696
+    },
+    {
+      "name": "m2c_army_application_list_ack",
+      "swven_id": 700,
+      "captured_size": -1,
+      "handler_rva": "0xcead10",
+      "legacy_id": 697
+    },
+    {
+      "name": "m2c_army_handle_player_apply_ack",
+      "swven_id": 701,
+      "captured_size": 6,
+      "handler_rva": "0xcead70",
+      "legacy_id": 698
+    },
+    {
+      "name": "m2c_sync_peak_sabac_pve_rank",
+      "swven_id": 702,
+      "captured_size": -1,
+      "handler_rva": "0xceafb0",
+      "legacy_id": 699
+    },
+    {
+      "name": "m2c_sync_peak_sabac_rank",
+      "swven_id": 703,
+      "captured_size": -1,
+      "handler_rva": "0xceadd0",
+      "legacy_id": 700
+    },
+    {
+      "name": "m2c_sync_peak_sabac_round_rank",
+      "swven_id": 704,
+      "captured_size": 788,
+      "handler_rva": "0xceae30",
+      "legacy_id": 701
+    },
+    {
+      "name": "m2c_sync_reak_sabac_total_rank",
+      "swven_id": 705,
+      "captured_size": 748,
+      "handler_rva": "0xceae90",
+      "legacy_id": 702
+    },
+    {
+      "name": "m2c_sync_peak_sabac_occupy",
+      "swven_id": 706,
+      "captured_size": 6,
+      "handler_rva": "0xceaef0",
+      "legacy_id": 703
+    },
+    {
+      "name": "m2c_peak_sabac_statue",
+      "swven_id": 707,
+      "captured_size": 87,
+      "handler_rva": "0xceaf50",
+      "legacy_id": 704
+    },
+    {
+      "name": "m2c_query_npc_pos",
+      "swven_id": 708,
+      "captured_size": 26,
+      "handler_rva": "0xcf4200",
+      "legacy_id": 705
+    },
+    {
+      "name": "m2c_extra_censored_word_list",
+      "swven_id": 709,
+      "captured_size": -1,
+      "handler_rva": "0xcce380"
+    },
+    {
+      "name": "m2c_team_monthly_card_update",
+      "swven_id": 710,
+      "captured_size": 10,
+      "handler_rva": "0xd00a60"
+    },
+    {
+      "name": "m2c_friend_group_list",
+      "swven_id": 711,
+      "captured_size": -1,
+      "handler_rva": "0xcd89d0"
+    },
+    {
+      "name": "m2c_sync_guild_name",
+      "swven_id": 712,
+      "captured_size": 31,
+      "handler_rva": "0xce1620"
+    },
+    {
+      "name": "m2c_sync_friend_change_group",
+      "swven_id": 713,
+      "captured_size": 8,
+      "handler_rva": "0xcda470"
+    },
+    {
+      "name": "m2c_login_info",
+      "swven_id": 714,
+      "captured_size": 38,
+      "handler_rva": "0x137990"
+    },
+    {
+      "name": "m2c_world_map_info",
+      "swven_id": 716,
+      "captured_size": -1,
+      "handler_rva": "0xcfb360"
+    },
+    {
+      "name": "m2c_brother_apply_ack",
+      "swven_id": 717,
+      "captured_size": 10,
+      "handler_rva": "0x137990"
+    },
+    {
+      "name": "m2c_brother_handle_player_apply_ack",
+      "swven_id": 718,
+      "captured_size": 6,
+      "handler_rva": "0x137990"
+    },
+    {
+      "name": "m2c_brother_recruit_list",
+      "swven_id": 719,
+      "captured_size": -1,
+      "handler_rva": "0x137990"
+    },
+    {
+      "name": "m2c_brother_recruit_detail",
+      "swven_id": 720,
+      "captured_size": 113,
+      "handler_rva": "0x137990"
+    },
+    {
+      "name": "m2c_brother_info",
+      "swven_id": 721,
+      "captured_size": -1,
+      "handler_rva": "0xcffcb0"
+    },
+    {
+      "name": "m2c_brother_query",
+      "swven_id": 722,
+      "captured_size": 39,
+      "handler_rva": "0xcffe10"
+    },
+    {
+      "name": "m2c_be_invited_to_join_brother",
+      "swven_id": 723,
+      "captured_size": 63,
+      "handler_rva": "0xd00030"
+    },
+    {
+      "name": "m2c_invite_to_join_brother_ack",
+      "swven_id": 724,
+      "captured_size": 35,
+      "handler_rva": "0xcff9f0"
+    },
+    {
+      "name": "m2c_brother_task",
+      "swven_id": 725,
+      "captured_size": 10,
+      "handler_rva": "0xd00220"
+    },
+    {
+      "name": "m2c_sync_brother_pvp_battle_result",
+      "swven_id": 726,
+      "captured_size": 22,
+      "handler_rva": "0xcca6e0"
+    },
+    {
+      "name": "m2c_brother_pvp_rank_list",
+      "swven_id": 727,
+      "captured_size": 788,
+      "handler_rva": "0xcf9410"
+    },
+    {
+      "name": "m2c_call_for_brother",
+      "swven_id": 728,
+      "captured_size": 46,
+      "handler_rva": "0xcff690"
+    },
+    {
+      "name": "m2c_sync_brother_name",
+      "swven_id": 729,
+      "captured_size": 35,
+      "handler_rva": "0xcff600"
+    },
+    {
+      "name": "m2c_realmoney_change",
+      "swven_id": 730,
+      "captured_size": 10,
+      "handler_rva": "0xcf0b70"
+    },
+    {
+      "name": "m2c_activity_statue",
+      "swven_id": 731,
+      "captured_size": 307,
+      "handler_rva": "0xcca000"
+    },
+    {
+      "name": "m2c_func_enable",
+      "swven_id": 732,
+      "captured_size": 130,
+      "handler_rva": "0xcbd290"
+    },
+    {
+      "name": "m2c_exchange_add_order",
+      "swven_id": 733,
+      "captured_size": 28,
+      "handler_rva": "0xcdcb40"
+    },
+    {
+      "name": "m2c_exchange_cancel_order",
+      "swven_id": 734,
+      "captured_size": 10,
+      "handler_rva": "0xcdcba0"
+    },
+    {
+      "name": "m2c_exchange_list_prices",
+      "swven_id": 735,
+      "captured_size": -1,
+      "handler_rva": "0xcdcc00"
+    },
+    {
+      "name": "m2c_exchange_list_my_orders",
+      "swven_id": 736,
+      "captured_size": -1,
+      "handler_rva": "0xcdcc70"
+    },
+    {
+      "name": "m2c_exchange_list_my_logs",
+      "swven_id": 737,
+      "captured_size": -1,
+      "handler_rva": "0xcdcce0"
+    },
+    {
+      "name": "m2c_black_list",
+      "swven_id": 738,
+      "captured_size": -1,
+      "handler_rva": "0xcdc110"
+    },
+    {
+      "name": "m2c_broadcast_event",
+      "swven_id": 739,
+      "captured_size": 6,
+      "handler_rva": "0xca5490"
+    },
+    {
+      "name": "m2c_post_reward_rank_list",
+      "swven_id": 740,
+      "captured_size": 1538,
+      "handler_rva": "0xcf99b0"
+    },
+    {
+      "name": "m2c_query_server_var_ack",
+      "swven_id": 741,
+      "captured_size": 126,
+      "handler_rva": "0xcca060"
+    },
+    {
+      "name": "m2c_growth_info_ack",
+      "swven_id": 742,
+      "captured_size": 50,
+      "handler_rva": "0xcca140"
+    },
+    {
+      "name": "m2c_update_elite_boss_info",
+      "swven_id": 743,
+      "captured_size": 22,
+      "handler_rva": "0xcf4670"
+    },
+    {
+      "name": "m2c_all_elite_boss_info",
+      "swven_id": 744,
+      "captured_size": -1,
+      "handler_rva": "0xcf4530"
+    },
+    {
+      "name": "x2c_screen_shot",
+      "swven_id": 951,
+      "captured_size": 258,
+      "handler_rva": "0xcf82e0",
+      "legacy_id": 951
+    },
+    {
+      "name": "x2c_gm_cmd",
+      "swven_id": 952,
+      "captured_size": 130,
+      "handler_rva": "0xcf84f0",
+      "legacy_id": 952
+    },
+    {
+      "name": "t2c_error_notify",
+      "swven_id": 1001,
+      "captured_size": 14,
+      "handler_rva": "0xcee630",
+      "legacy_id": 1001
+    },
+    {
+      "name": "t2c_login_ack",
+      "swven_id": 1002,
+      "captured_size": -1,
+      "handler_rva": "0xcee850",
+      "legacy_id": 1002
+    },
+    {
+      "name": "t2c_select_role_ack",
+      "swven_id": 1003,
+      "captured_size": 6,
+      "handler_rva": "0xcebaa0",
+      "legacy_id": 1003
+    },
+    {
+      "name": "t2c_sync_role_list",
+      "swven_id": 1004,
+      "captured_size": -1,
+      "handler_rva": "0xceb210",
+      "legacy_id": 1004
+    },
+    {
+      "name": "t2c_create_role_ack",
+      "swven_id": 1005,
+      "captured_size": -1,
+      "handler_rva": "0xceb230",
+      "legacy_id": 1005
+    },
+    {
+      "name": "t2c_delete_role_ack",
+      "swven_id": 1006,
+      "captured_size": 6,
+      "handler_rva": "0xcee0f0",
+      "legacy_id": 1006
+    },
+    {
+      "name": "t2c_undelete_role_ack",
+      "swven_id": 1007,
+      "captured_size": 6,
+      "handler_rva": "0xcee340",
+      "legacy_id": 1007
+    },
+    {
+      "name": "t2c_forever_delete_role_ack",
+      "swven_id": 1008,
+      "captured_size": 6,
+      "handler_rva": "0xcee4c0",
+      "legacy_id": 1008
+    },
+    {
+      "name": "t2c_return_select_role",
+      "swven_id": 1009,
+      "captured_size": 2,
+      "handler_rva": "0xceb5e0",
+      "legacy_id": 1009
+    },
+    {
+      "name": "t2c_ping_ack",
+      "swven_id": 1010,
+      "captured_size": 14,
+      "handler_rva": "0xcaaba0",
+      "legacy_id": 1010
+    },
+    {
+      "name": "t2c_change_role_name",
+      "swven_id": 1011,
+      "captured_size": 38,
+      "handler_rva": "0xcebee0",
+      "legacy_id": 1011
+    },
+    {
+      "name": "t2c_server_info",
+      "swven_id": 1012,
+      "captured_size": 4,
+      "handler_rva": "0xca9790",
+      "legacy_id": 1012
+    }
+  ]
+}

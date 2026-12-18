@@ -108,7 +108,7 @@ struct GM_ROLE_DATA
     INT32       nForbiddenChatTime;
     INT32       nFreezeTime;
     UINT32      dwGuildID;
-    INT32       arrMoney[MONEYTYPE_COUNT];
+    INT32       arrMoney[14]; // Legacy GM wire ABI; new wallet slots require a separate query.
 
     INT32       nMailCount;
     GM_MAIL_DATA    mailData[MAX_MAIL_COUNT];

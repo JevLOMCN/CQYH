@@ -1,0 +1,60 @@
+{
+  "success": false,
+  "owned_roles_only": true,
+  "gui_verified": false,
+  "gm_direct_pet_stats": false,
+  "owner": 1355,
+  "skeleton_book": {
+    "book": 33003,
+    "skill": 3003,
+    "before": 1,
+    "after": 0,
+    "acknowledged_level": 0
+  },
+  "baseline": {
+    "x": 32592,
+    "y": 3568,
+    "hp_percent": 100,
+    "queried": true,
+    "template": 9290,
+    "host": 1355,
+    "max_hp": 60,
+    "pet_level": 0
+  },
+  "domain_book": {
+    "book": 33016,
+    "skill": 3022,
+    "before": 1,
+    "after": 0,
+    "acknowledged_level": 0
+  },
+  "after_learning": {
+    "book": {
+      "rune": 0,
+      "level": 0
+    },
+    "metadata": {
+      "x": 32592,
+      "y": 3568,
+      "hp_percent": 100,
+      "queried": true,
+      "template": 9290,
+      "host": 1355,
+      "max_hp": 60,
+      "pet_level": 0
+    },
+    "states": [
+      {
+        "aura": 30236,
+        "instance": 1,
+        "caster": 1355,
+        "duration": 604800000
+      }
+    ]
+  },
+  "error": "Actual max HP did not gain the reference value at actual domain rank",
+  "traceback": "Traceback (most recent call last):\n  File \"D:\\1.05\\1.05CQYH\\CQYH\\Server\\Tools\\ClassSkillAudit\\Taoist\\probe_domain.py\", line 32, in main\n    assert after['max_hp']-r['baseline']['max_hp']==gain,'Actual max HP did not gain the reference value at actual domain rank'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Actual max HP did not gain the reference value at actual domain rank\n",
+  "errors": [
+    "Game returned error 9473"
+  ]
+}

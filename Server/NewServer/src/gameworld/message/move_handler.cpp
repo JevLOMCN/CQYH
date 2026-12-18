@@ -1,4 +1,13 @@
-#include "stdafx.h"
+﻿#include "stdafx.h"
+#include "ws_mine_portal.h"
+#include "ws_privilege_runtime.h"
+#include "ws_appearance_runtime.h"
+#include "ws_dragon_runtime.h"
+#include "ws_luck_runtime.h"
+#include "sorcerer_clone.h"
+#include "hero.h"
+#include "item.h"
+#include "mount_selection_policy.h"
 #include "message_handler.h"
 
 #include "zlib.h"
@@ -27,6 +36,8 @@ using namespace InternalMessage;
 
 void CCliMessageHandler::OnRoleStop(CRole* poRole, const char* pData)
 {
+    poRole->GetWsPrivilege().ManualBattleInput(poRole);
+    if(poRole->GetWsPrivilege().DeferBattleStop(poRole))return;
     INT32 nRetCode = 0;
     C2G_ROLE_STOP* pMsg = (C2G_ROLE_STOP*)pData;
 
@@ -56,6 +67,7 @@ Exit0:
 
 void CCliMessageHandler::OnRoleWalk(CRole* poRole, const char* pData)
 {
+    poRole->GetWsPrivilege().ManualBattleInput(poRole);
 	INT32 nRetCode = 0;
 	C2G_ROLE_WALK* pMsg = (C2G_ROLE_WALK*)pData;
 
@@ -71,6 +83,7 @@ Exit0:
 
 void CCliMessageHandler::OnRoleRun(CRole* poRole, const char* pData)
 {
+    poRole->GetWsPrivilege().ManualBattleInput(poRole);
 	INT32 nRetCode = 0;
 	C2G_ROLE_RUN* pMsg = (C2G_ROLE_RUN*)pData;
 
@@ -162,7 +175,28 @@ void CCliMessageHandler::OnQueryCharData(CRole* poRole, const char* pData)
 	if (GetTypeFromID(pQueryCharData->dwCharID) == otRole)
 	{
 		CRole* poDataRole = CGameWorld::GetInstance().FindRole(pQueryCharData->dwCharID);
-		PROCESS_SUCCESS(poDataRole == NULL);
+		// WS19 may arrive after the target has left. Do not reintroduce an
+        // out-of-view role with WS64. Only the requester needs the correction.
+        if (poDataRole != poRole)
+        {
+            CRegion* viewer = poRole->GetRegion();
+            CRegion* target = poDataRole ? poDataRole->GetRegion() : nullptr;
+            if (!viewer || !target || poDataRole->IsHidden() ||
+                poDataRole->GetScene() != poRole->GetScene() ||
+                g_Abs(viewer->GetRegionX() - target->GetRegionX()) > 1 ||
+                g_Abs(viewer->GetRegionY() - target->GetRegionY()) > 1)
+            {
+                auto* gone = reinterpret_cast<G2C_OBJECT_DISAPPEAR*>(
+                    m_poPacketAllocator->Alloc(sizeof(G2C_OBJECT_DISAPPEAR)));
+                if (!gone) return;
+                gone->wMsg = g2c_object_disappear;
+                gone->dwObjID = pQueryCharData->dwCharID;
+                gone->byDisappearType = sodtOutOfRange;
+                m_poNotifier->SendToUser(poRole->GetSessionID(),
+                    reinterpret_cast<PACKET_BUFFER*>(gone), sizeof(*gone));
+                return;
+            }
+        }
 
 		nRetCode = CCliMessageHandler::GetInstance().DoSyncRoleData(poRole, poDataRole, pQueryCharData->dwCRC);
 		LOG_PROCESS_ERROR(nRetCode);
@@ -216,15 +250,60 @@ void CCliMessageHandler::OnQueryRoleDetailedData(CRole* poRole, const char* pDat
 
 	C2G_QUERY_ROLE_DETAIL_DATA* pMsg = (C2G_QUERY_ROLE_DETAIL_DATA*)pData;
 
+    if (GetTypeFromID(pMsg->dwRoleID) == otHero)
+    {
+        CHero* phantom = CGameWorld::GetInstance().FindHero(pMsg->dwRoleID);
+        if (phantom && phantom->IsPhantom() && phantom->GetScene() == poRole->GetScene())
+        {
+            std::vector<ItemInfo> items;
+            std::vector<std::uint16_t> levels;
+            if (!cqyh::sorcerer_clone::Equipment(phantom,items,levels)) return;
+            if (!DoSyncHeroData(poRole,phantom,0)) return;
+            const INT32 size = sizeof(G2C_SYNC_ROLE_ATTR_DATA) + catTotal * sizeof(ATTR_DATA);
+            auto attrs = reinterpret_cast<G2C_SYNC_ROLE_ATTR_DATA*>(m_poPacketAllocator->Alloc(size));
+            if (!attrs) return;
+            memset(attrs,0,size);
+            attrs->wMsg=g2c_sync_role_attr_data;attrs->wSize=size;attrs->dwRoleID=phantom->GetObjID();
+            for (INT32 i=catDefault;i<catTotal;++i) {
+                attrs->astAttrData[i].byAttrID=i;
+                attrs->astAttrData[i].nAttrValue=phantom->GetAttr(i);
+            }
+            if (!m_poNotifier->SendToUser(poRole->GetSessionID(),reinterpret_cast<PACKET_BUFFER*>(attrs),size)) return;
+            auto equip = reinterpret_cast<G2C_SYNC_ROLE_EQUIP_DATA*>(m_poPacketAllocator->Alloc(MAX_MESSAGE_SIZE));
+            if (!equip) return;
+            memset(equip,0,sizeof(*equip));
+            equip->wMsg=g2c_sync_role_equip_data;equip->wSize=sizeof(*equip);equip->dwRoleID=phantom->GetObjID();
+            if (levels.size()==NES_TOTAL) memcpy(equip->awRefineLevels,levels.data(),sizeof(equip->awRefineLevels));
+            for (const auto& item:items) {
+                if (equip->wSize+sizeof(ItemInfo)+128>MAX_MESSAGE_SIZE) {
+                    m_poPacketAllocator->Free(reinterpret_cast<PACKET_BUFFER*>(equip));return;
+                }
+                const UINT32 bytes=item.Save(reinterpret_cast<char*>(equip)+equip->wSize);
+                equip->wSize+=bytes;++equip->byItemCount;
+            }
+            if (!m_poNotifier->SendToUser(poRole->GetSessionID(),reinterpret_cast<PACKET_BUFFER*>(equip),equip->wSize)) return;
+            auto off=reinterpret_cast<G2C_CHAR_OFF_MOUNT*>(m_poPacketAllocator->Alloc(sizeof(G2C_CHAR_OFF_MOUNT)));
+            if (!off) return;
+            memset(off,0,sizeof(*off));off->wMsg=g2c_char_off_mount;off->dwCharID=phantom->GetObjID();
+            m_poNotifier->SendToUser(poRole->GetSessionID(),reinterpret_cast<PACKET_BUFFER*>(off),sizeof(*off));
+            return;
+        }
+    }
+
 	CRole* poTargetRole = CGameWorld::GetInstance().FindValidRole(pMsg->dwRoleID);
 	LOG_PROCESS_ERROR_RET_CODE(poTargetRole, errRoleNotOnline);
 
 	//PROCESS_ERROR(poRole->GetDistance3D(poTargetRole) <= REGION_WIDTH * REGION_WIDTH);
 
+    // Inspect must not resend64 (scene actor/appearance): it recreates the
+    // viewed actor and invalidates client selection/panel state. Gate obtains
+    // the public513 identity from Manage independently of this GS snapshot.
 	nRetCode = CCliMessageHandler::GetInstance().DoSyncRoleAttrData(poRole, poTargetRole, pMsg->dwAttrCRC);
 	LOG_PROCESS_ERROR(nRetCode);
 
 	nRetCode = CCliMessageHandler::GetInstance().DoSyncRoleEquipData(poRole, poTargetRole, pMsg->dwEquipCRC);
+    LOG_PROCESS_ERROR(nRetCode);
+    nRetCode=DoSyncRolePow(poRole,poTargetRole);
 	LOG_PROCESS_ERROR(nRetCode);
 
     nRetCode = CCliMessageHandler::GetInstance().DoSyncRoleSpiritData(poRole, poTargetRole, pMsg->dwSpiritCRC);
@@ -249,7 +328,7 @@ void CCliMessageHandler::OnQueryRolePow(CRole* poRole, const char* pData)
 	C2G_QUERY_ROLE_POW* pMsg = (C2G_QUERY_ROLE_POW*)pData;
 
 	CRole* poTargetRole = CGameWorld::GetInstance().FindValidRole(pMsg->dwRoleID);
-	LOG_PROCESS_ERROR(poRole);
+	LOG_PROCESS_ERROR(poTargetRole);
 
 	PROCESS_ERROR(poRole->GetDistance3D(poTargetRole) <= REGION_WIDTH * REGION_WIDTH);
 
@@ -264,6 +343,7 @@ void CCliMessageHandler::OnCancelCutScene(CRole* poRole, const char* pData)
 {
 	INT32 nRetCode = 0;
 	C2G_CANCEL_CUTSCENE* pMsg = (C2G_CANCEL_CUTSCENE*)pData;
+	INF("WS cinematic end-or-cancel25 role=%u scene=%d", poRole->GetObjID(), poRole->GetSceneTempID());
 
 	poRole->SetInCutScene(FALSE, 0);
 Exit0:
@@ -412,7 +492,7 @@ BOOL CCliMessageHandler::DoEnterScene(CRole* poRole, CScene* poScene)
 	LOG_PROCESS_ERROR(poRole);
 	LOG_PROCESS_ERROR(poScene);
 
-	pMsg = (G2C_ENTER_SCENE*)m_poPacketAllocator->Alloc(sizeof(G2C_ENTER_SCENE));
+    pMsg = (G2C_ENTER_SCENE*)m_poPacketAllocator->Alloc(sizeof(G2C_ENTER_SCENE));
 	LOG_PROCESS_ERROR(pMsg);
 
 	pMsg->wMsg = g2c_enter_scene;
@@ -425,6 +505,15 @@ BOOL CCliMessageHandler::DoEnterScene(CRole* poRole, CScene* poScene)
 
 	nRetCode = m_poNotifier->SendToUser(poRole->GetSessionID(), (PACKET_BUFFER*)pMsg, sizeof(G2C_ENTER_SCENE));
 	LOG_PROCESS_ERROR(nRetCode);
+    pMsg = NULL; // SendToUser owns the successful packet.
+    // New Shipping pauses its local frame clock on LeaveScene. Every real
+    // EnterScene acknowledgement must resume it from the authoritative current
+    // server frame, including same-map portal jumps. Never estimate a frame.
+    nRetCode = DoSyncFrame(poRole);
+    LOG_PROCESS_ERROR(nRetCode);
+    cqyh::appearance::Sync(poRole);
+    cqyh::luck::Sync(poRole);
+    cqyh::appearance::QueueSceneLook(poRole);
 
 	return TRUE;
 Exit0:
@@ -435,6 +524,8 @@ Exit0:
 
 BOOL CCliMessageHandler::DoLeaveScene(CRole* poRole)
 {
+    cqyh::appearance::CancelSceneLook(poRole);
+    if(poRole&&poRole->GetItemBag())poRole->GetItemBag()->WsClearRunePending();
 	INT32 nRetCode = 0;
 	G2C_LEAVE_SCENE* pMsg = NULL;
 
@@ -637,6 +728,7 @@ BOOL CCliMessageHandler::DoCharPassiveMove(CCharacter* poChar, INT32 nDuration)
 	pMsg->byMoveState = poChar->GetMoveState();
 	pMsg->wDestX = ConvertCoordS2N(poChar->GetX());
 	pMsg->wDestY = ConvertCoordS2N(poChar->GetY());
+	pMsg->wDestZ = ConvertCoordS2N(poChar->GetZ());
     pMsg->wFaceDirection = (UINT16)poChar->GetFaceDirection();
 
 	pMsg->wDuration = nDuration;
@@ -1087,6 +1179,11 @@ Exit0:
 
 BOOL CCliMessageHandler::DoSyncRoleData(CRole* poRole, CRole* poDataRole, UINT32 dwCRC)
 {
+    return SendRoleAppearance(poRole, poDataRole, dwCRC, false);
+}
+
+BOOL CCliMessageHandler::SendRoleAppearance(CRole* poRole, CRole* poDataRole, UINT32 dwCRC, bool visualOnly)
+{
 	INT32 nRetCode = 0;
 	UINT32 dwNewCRC = 0;
 	G2C_SYNC_ROLE_DATA* pMsg = NULL;
@@ -1134,16 +1231,38 @@ BOOL CCliMessageHandler::DoSyncRoleData(CRole* poRole, CRole* poDataRole, UINT32
 
     pMsg->byRefineFx = poDataRole->GetItemBag()->GetRefineFx();
 	poDataRole->GetItemBag()->GetAppearance(pMsg->anAvatar);
+    // Keep the scene cache consistent with the visible chest. Head is outside
+    // the three legacy entries and must travel separately.
+    static_assert(NES_BODY < NES_VISIBLE_TOTAL && NES_HEAD >= NES_VISIBLE_TOTAL);
+    if (const int chest = cqyh::appearance::BodyOverride(poDataRole))
+        pMsg->anAvatar[NES_BODY] = chest;
 
 	dwNewCRC = crc32(0, (const Bytef*)pMsg, sizeof(G2C_SYNC_ROLE_DATA));
-	if (dwNewCRC != dwCRC)
+	if (dwCRC == 0 || dwNewCRC != dwCRC)
 	{
 		nRetCode = m_poNotifier->SendToUser(poRole->GetSessionID(), (PACKET_BUFFER*)pMsg, sizeof(G2C_SYNC_ROLE_DATA));
 		LOG_PROCESS_ERROR(nRetCode);
+        if (visualOnly) return TRUE;
+        cqyh::appearance::SyncTo(poDataRole, poRole);
+        // Initial WS appearance lacks the combat pose. Refresh only this viewer.
+        if (!poDataRole->IsDead()) {
+            auto* pose = (G2C_COMBAT_POSE_SWITCH*)m_poPacketAllocator->Alloc(sizeof(G2C_COMBAT_POSE_SWITCH));
+            if (pose) {
+                pose->wMsg = g2c_combat_pose_switch;
+                pose->dwCharID = poDataRole->GetObjID();
+                pose->byCombatPoseOn = poDataRole->GetFlag().CheckFlag(cfCombatPoseOn);
+                pose->byClientFlag = 0;
+                m_poNotifier->SendToUser(poRole->GetSessionID(), (PACKET_BUFFER*)pose, sizeof(G2C_COMBAT_POSE_SWITCH));
+            }
+        }
+        cqyh::dragon::SyncTo(poDataRole, poRole);
 	}
 	else
 	{
 		m_poPacketAllocator->Free((PACKET_BUFFER*)pMsg);
+        // WS64's cached base appearance does not contain the separate WS393.
+        if (!visualOnly && poDataRole != poRole)
+            cqyh::appearance::SyncWingTo(poDataRole, poRole);
 	}
 
 	return TRUE;
@@ -1176,7 +1295,7 @@ BOOL CCliMessageHandler::DoSyncNpcData(CRole* poRole, CNpc* poDataNpc, UINT32 dw
 	pMsg->byLevel = poDataNpc->GetLevel(); 
 
 	dwNewCRC = crc32(0, (const Bytef*)pMsg, sizeof(G2C_SYNC_NPC_DATA));
-	if (dwNewCRC != dwCRC)
+	if (dwCRC == 0 || dwNewCRC != dwCRC)
 	{
 		nRetCode = m_poNotifier->SendToUser(poRole->GetSessionID(), (PACKET_BUFFER*)pMsg, sizeof(G2C_SYNC_NPC_DATA));
 		LOG_PROCESS_ERROR(nRetCode);
@@ -1259,7 +1378,7 @@ BOOL CCliMessageHandler::DoSyncPetData(CRole* poRole, CNpc *poDataNpc, UINT32 dw
     }
     
     dwNewCRC = crc32(0, (const Bytef*)pMsg, sizeof(G2C_SYNC_NPC_EX_DATA));
-    if (dwNewCRC != dwCRC)
+    if (dwCRC == 0 || dwNewCRC != dwCRC)
     {
         nRetCode = m_poNotifier->SendToUser(poRole->GetSessionID(), (PACKET_BUFFER*)pMsg, sizeof(G2C_SYNC_NPC_EX_DATA));
         LOG_PROCESS_ERROR(nRetCode);
@@ -1290,6 +1409,10 @@ BOOL CCliMessageHandler::DoSyncRoleAttrData(CRole* poRole, CRole* poTargetRole, 
 	pMsg = (G2C_SYNC_ROLE_ATTR_DATA*)m_poPacketAllocator->Alloc(nSize);
 	LOG_PROCESS_ERROR(pMsg);
 
+    // ATTR_DATA inherits a message header; initialize all records, including
+    // unused ID0/header bytes, before CRC and the detail-cache reply.
+    memset(pMsg, 0, nSize);
+
 	pMsg->wMsg = g2c_sync_role_attr_data;
 	pMsg->wSize = nSize;
 	pMsg->dwRoleID = poTargetRole->GetObjID();
@@ -1303,7 +1426,7 @@ BOOL CCliMessageHandler::DoSyncRoleAttrData(CRole* poRole, CRole* poTargetRole, 
 
 	dwNewCRC = crc32(0, (const Bytef*)pMsg, pMsg->wSize);
 
-	if (dwNewCRC != dwCRC)
+	if (dwCRC == 0 || dwNewCRC != dwCRC)
 	{
 		nRetCode = m_poNotifier->SendToUser(poRole->GetSessionID(), (PACKET_BUFFER*)pMsg, pMsg->wSize);
 		LOG_PROCESS_ERROR(nRetCode);
@@ -1455,6 +1578,38 @@ Exit0:
 
 BOOL CCliMessageHandler::DoSyncHeroData(CRole* poRole, CHero* poHero, UINT32 dwCRC)
 {
+    if (poRole && poHero && poHero->IsPhantom()) {
+        G2C_SYNC_ROLE_DATA data{};
+        if (!cqyh::sorcerer_clone::Appearance(poHero,data)) return FALSE;
+        auto packet=m_poPacketAllocator->Alloc(sizeof(data));
+        if(!packet)return FALSE;
+        memcpy(packet,&data,sizeof(data));
+        if (!m_poNotifier->SendToUser(poRole->GetSessionID(),packet,sizeof(data))) return FALSE;
+
+        // The phantom has a native hero ID. Current Shipping keeps a separate
+        // appearance cache for such actors. Populate it with the same frozen gear.
+        G2C_SYNC_HERO_DATA hero{};
+        hero.wMsg = g2c_sync_hero_data;
+        hero.dwHeroID = data.dwRoleID;
+        strxcpy(hero.szName, data.szName, sizeof(hero.szName));
+        strxcpy(hero.szMasterName, data.szName, sizeof(hero.szMasterName));
+        hero.byClass = data.byClass;
+        hero.bySex = data.bySex;
+        hero.byLevel = poHero->GetLevel();
+        static_assert(sizeof(hero.anAvatar) == sizeof(data.anAvatar));
+        memcpy(hero.anAvatar, data.anAvatar, sizeof(hero.anAvatar));
+        hero.nMaxHp = data.nMaxHp;
+        hero.nMaxMp = data.nMaxMp;
+        auto heroPacket = m_poPacketAllocator->Alloc(sizeof(hero));
+        if (!heroPacket) return FALSE;
+        memcpy(heroPacket, &hero, sizeof(hero));
+        if (!m_poNotifier->SendToUser(poRole->GetSessionID(),heroPacket,sizeof(hero))) return FALSE;
+
+        auto off=reinterpret_cast<G2C_CHAR_OFF_MOUNT*>(m_poPacketAllocator->Alloc(sizeof(G2C_CHAR_OFF_MOUNT)));
+        if(!off)return FALSE;
+        memset(off,0,sizeof(*off));off->wMsg=g2c_char_off_mount;off->dwCharID=poHero->GetObjID();
+        return m_poNotifier->SendToUser(poRole->GetSessionID(),reinterpret_cast<PACKET_BUFFER*>(off),sizeof(*off));
+    }
 	INT32 nRetCode = 0;
 	UINT32 dwNewCRC = 0;
 	G2C_SYNC_HERO_DATA* pMsg = NULL;
@@ -1485,7 +1640,7 @@ BOOL CCliMessageHandler::DoSyncHeroData(CRole* poRole, CHero* poHero, UINT32 dwC
 	poRole->GetItemBag()->GetHeroAppearance(pMsg->anAvatar);
 
 	dwNewCRC = crc32(0, (const Bytef*)pMsg, sizeof(G2C_SYNC_HERO_DATA));
-	if (dwNewCRC != dwCRC)
+	if (dwCRC == 0 || dwNewCRC != dwCRC)
 	{
 		nRetCode = m_poNotifier->SendToUser(poRole->GetSessionID(), (PACKET_BUFFER*)pMsg, sizeof(G2C_SYNC_HERO_DATA));
 		LOG_PROCESS_ERROR(nRetCode);
@@ -1526,9 +1681,18 @@ void CCliMessageHandler::OnTeleport(CRole* poRole, const char* pData)
 	pStaticData = poSrcScene->GetStaticData();
 	LOG_PROCESS_ERROR(pStaticData);
 
-	pTeleport = pStaticData->FindTeleportPoint(pMsg->dwTeleportID);
+	if(auto it=cqyh::mine::arrivals.find(poRole);it!=cqyh::mine::arrivals.end() &&
+        it->second.Blocks(poSrcScene->GetSceneTempID(),pMsg->dwTeleportID))return;
+    pTeleport = pStaticData->FindTeleportPoint(pMsg->dwTeleportID);
 	LOG_PROCESS_ERROR(pTeleport != NULL);
 	LOG_PROCESS_ERROR(poSrcScene->GetSceneTempID() == pTeleport->SrcSceneID);
+	if (pMsg->dwTeleportID >= MAX_TELEPORT_POINT_PER_SCENE)
+	{
+		const INT64 heightDifference = poRole->GetZ() - pTeleport->SrcSceneZ;
+		constexpr INT64 maximumHeightDifference = 256 * POINT_PER_CM;
+		PROCESS_ERROR_RET_CODE(heightDifference >= -maximumHeightDifference &&
+			heightDifference <= maximumHeightDifference, errSceneTooFarFromTeleport);
+	}
 
 	{
 		INT64 llDistance2D = g_GetDistance2D(poRole->GetX(), poRole->GetY(), 
@@ -1578,29 +1742,25 @@ void CCliMessageHandler::OnTeleport(CRole* poRole, const char* pData)
 
 		poRole->SetTeleportID(pMsg->dwTeleportID);
 	}
-	else if (pSceneData->nType == estStatic)
-	{
-		UINT32 dwCliSessionID = poRole->GetSessionID();
-		INT32 nServerGroupID = GET_GROUP_INDEX_FROM_SESSION_ID(dwCliSessionID);
-		nTgtSceneID = (1 << nServerGroupID) | 1;
-
-		nRetCode = CGameWorld::GetInstance().JumpTo(poRole, pTeleport->TargetSceneID, nTgtSceneID,  
-			pTeleport->TargetSceneX, pTeleport->TargetSceneY, pTeleport->TargetSceneZ, pTeleport->TargetRotationYaw);
-		LOG_PROCESS_ERROR(nRetCode);
-	}
 	else
-	{
-		if (pTeleport->TargetSceneID == poSrcScene->GetSceneTempID())
-		{
-			nTgtSceneID = poSrcScene->GetSceneID();
-		}
-
-		nRetCode = CGameWorld::GetInstance().JumpTo(poRole, pTeleport->TargetSceneID, nTgtSceneID,  
-			pTeleport->TargetSceneX, pTeleport->TargetSceneY, pTeleport->TargetSceneZ, pTeleport->TargetRotationYaw);
-		LOG_PROCESS_ERROR(nRetCode);
-	}
-
-	return;
+    {
+        if(pSceneData->nType==estStatic){
+            const UINT32 session=poRole->GetSessionID();
+            const INT32 group=GET_GROUP_INDEX_FROM_SESSION_ID(session);
+            nTgtSceneID=(1<<group)|1;
+        }else if(pTeleport->TargetSceneID==poSrcScene->GetSceneTempID()){
+            nTgtSceneID=poSrcScene->GetSceneID();
+        }
+        // Mine 131 is a line scene. Keep line selection in JumpTo.
+        const auto* route=cqyh::mine::Find(pTeleport->SrcSceneID,pMsg->dwTeleportID,pTeleport->TargetSceneID);
+        const int x=route?route->x*POINT_PER_CM:pTeleport->TargetSceneX;
+        const int y=route?route->y*POINT_PER_CM:pTeleport->TargetSceneY;
+        const int z=route?route->z*POINT_PER_CM:pTeleport->TargetSceneZ;
+        nRetCode = CGameWorld::GetInstance().JumpTo(poRole,pTeleport->TargetSceneID,nTgtSceneID,x,y,z,pTeleport->TargetRotationYaw);
+        if(nRetCode && route)cqyh::mine::arrivals[poRole]={route->to,route->reverse,x,y};
+        LOG_PROCESS_ERROR(nRetCode);
+    }
+    return;
 Exit0:
 	if (nResult == errUnknownError)
         KICK_ROLE(poRole, ktLogged);
@@ -1867,19 +2027,21 @@ void CCliMessageHandler::OnLeaveScene(CRole* poRole, const char* pData)
         }
         break;
     case estDungeon:
-	case estSoloDungeon:
+    case estSoloDungeon:
+    case estGuildDungeon:
         {
-            nRetCode = poRole->JumpToReturnPos();
-            LOG_PROCESS_ERROR(nRetCode);
+            if(poRole->IsInJump() || poRole->IsInLogin())return;
+            // Same safe landing as the wing trial. Never grant rewards on exit.
+            const int source=poScene->GetSceneTempID();
+            const unsigned char stop[25]={9,1};
+            poRole->GetWsPrivilege().ConfigureBattle(poRole,stop,sizeof(stop));
+            nRetCode=CGameWorld::GetInstance().JumpTo(poRole,147,0,
+                116672*POINT_PER_CM,66624*POINT_PER_CM,6272*POINT_PER_CM,poRole->GetFaceDirection());
+            INF("WS leave dungeon role=%u source=%d target=147 queued=%d",poRole->GetObjID(),source,nRetCode);
+            if(!nRetCode)poRole->Say(poRole->GetObjID(),cltTvShow,reinterpret_cast<const char*>(u8"暂时无法返回盟重安全区，请稍后重试。"));
         }
         break;
-	case estGuildDungeon:
-		{
-			nRetCode = poRole->JumpToReturnPos();
-			LOG_PROCESS_ERROR(nRetCode);
-		}
-		break;
-	case estGuild:
+    case estGuild:
 		{
 			nRetCode = poRole->JumpToReturnPos();
 			LOG_PROCESS_ERROR(nRetCode);
@@ -2188,6 +2350,8 @@ BOOL CCliMessageHandler::DoSyncMountList(CRole* poRole)
 	G2C_SYNC_MOUNT_LIST* pMsg = NULL;
 	INT32 nMountID = 0;
 	INT32 nCount = 0;
+    BOOL bSelectedOwned = FALSE;
+    INT32 nSelected = poRole ? poRole->GetVariable(cqyh::mount::SelectedRoleVariable) : 0;
 
 	LOG_PROCESS_ERROR(poRole);
 
@@ -2201,6 +2365,7 @@ BOOL CCliMessageHandler::DoSyncMountList(CRole* poRole)
 
 	while((nMountID = poRole->NextMount()) != 0)
 	{
+        if (nMountID == nSelected) bSelectedOwned = TRUE;
 		pMsg->byMountID[nCount++] = nMountID;
 		pMsg->wSize += sizeof(UINT8);
 	}
@@ -2208,7 +2373,12 @@ BOOL CCliMessageHandler::DoSyncMountList(CRole* poRole)
 	nRetCode = m_poNotifier->SendToUser(poRole->GetSessionID(), (PACKET_BUFFER*)pMsg, pMsg->wSize);
 	LOG_PROCESS_ERROR(nRetCode);
 
-	return TRUE;
+	// Supply persisted beast slots after the authoritative ownership list.
+    if (!bSelectedOwned && nSelected != 0)
+        poRole->SetVariable(cqyh::mount::SelectedRoleVariable, 0);
+    nRetCode = DoMountSoulInfo(poRole);
+    LOG_PROCESS_ERROR(nRetCode);
+    return DoUpdateRoleVariable(poRole, cqyh::mount::SelectedRoleVariable);
 Exit0:
 	if (pMsg)
 		m_poPacketAllocator->Free((PACKET_BUFFER*)pMsg);
@@ -2311,6 +2481,7 @@ BOOL CCliMessageHandler::DoWingInfo(CRole* poRole, BOOL bUpgraded)
 
 	nRetCode = m_poNotifier->SendToUser(poRole->GetSessionID(), (PACKET_BUFFER*)pMsg, sizeof(G2C_WING_INFO));
 	LOG_PROCESS_ERROR(nRetCode);
+    cqyh::appearance::Sync(poRole);
 
 	return TRUE;
 Exit0:
@@ -2322,6 +2493,8 @@ Exit0:
 void CCliMessageHandler::OnMountSoulOp(CRole* poRole, const char* pData)
 {
 	C2G_MOUNT_SOUL_OP* pMsg = (C2G_MOUNT_SOUL_OP*)pData;
+    // Toggle op4 is internal to the validated Riding spell, never a client RPC.
+    if (pMsg->nOp < 0 || pMsg->nOp > 3) return;
 
 	poRole->MountSoulOperate(pMsg->nOp, pMsg->nParam1, pMsg->nParam2);
 }
@@ -2366,6 +2539,8 @@ BOOL CCliMessageHandler::DoCharWing(CCharacter* poChar, INT32 nWingID)
 
 	nRetCode = _Broadcast9Region(poChar->GetRegion(), (PACKET_BUFFER*)pMsg, sizeof(G2C_CHAR_WING));
 	LOG_PROCESS_ERROR(nRetCode);
+    if (poChar->GetObjType() == otRole)
+        cqyh::appearance::BroadcastToScene(static_cast<CRole*>(poChar));
 
 	return TRUE;
 Exit0:

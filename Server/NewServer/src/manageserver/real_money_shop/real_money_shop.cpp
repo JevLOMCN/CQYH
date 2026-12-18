@@ -1,3 +1,4 @@
+#include "ws_mount_gift_ids.h"
 #include "stdafx.h"
 #include "real_money_shop.h"
 
@@ -12,6 +13,7 @@
 #include "mail_template_data.h"
 #include "item_data.h"
 #include "money_data.h"
+#include "char_def.h"
 #include "db/ms_sql_stmt_list.h"
 #include "server_config.h"
 
@@ -88,24 +90,66 @@ Exit0:
     return;
 }
 
+static BOOL IsMountGiftPackItem(INT32 nItemID)
+{
+    return cqyh::mount_gift::Tier(nItemID) >= 0;
+}
+
+static BOOL s_bMountGiftBuyFound = FALSE;
+static BOOL OnSelectMountGiftBuy(std::list<void*>& rResult, void* /*pUserData*/)
+{
+    s_bMountGiftBuyFound = !rResult.empty();
+    return TRUE;
+}
+
+static BOOL RoleAlreadyBoughtMountGift(UINT32 dwRoleID, INT32 nItemID)
+{
+    s_bMountGiftBuyFound = FALSE;
+    BOOL bRet = CManageServer::GetInstance().GetSqlMgr().SyncExecSqlStmt(
+        msqlSelectMountGiftBuy, OnSelectMountGiftBuy, NULL, "dd", dwRoleID, nItemID);
+    if (!bRet)
+        return FALSE;
+    if (!s_bMountGiftBuyFound) {
+        const INT32 previous=cqyh::mount_gift::PreviousItem(nItemID);
+        if (previous>0) {
+            bRet=CManageServer::GetInstance().GetSqlMgr().SyncExecSqlStmt(msqlSelectMountGiftBuy, OnSelectMountGiftBuy, NULL, "dd", dwRoleID, previous);
+            if (!bRet) return FALSE;
+        }
+    }
+    return s_bMountGiftBuyFound;
+}
+
 INT32 CRealMoneyShop::Buy(MS_ONLINE_ROLE_DATA* pOnlineRole, INT32 nItemID, INT32 nItemCount, char* szRoleName)
 {
     BOOL bRet = FALSE;
     INT32 total_cost;
+    INT32 nResult = errItemUnknown;
+    INT64 wide_cost = 0;
+    unsigned roleClass = 0;
     const REAL_MONEY_SHOP_DATA* shop_data = NULL;
 
-    LOG_PROCESS_ERROR(pOnlineRole);
-    LOG_PROCESS_ERROR(nItemCount > 0);
+    LOG_PROCESS_ERROR(pOnlineRole && pOnlineRole->pRoleData);
+    LOG_PROCESS_ERROR_RET_CODE(nItemCount > 0 && nItemCount <= 1000, errItemUnknown);
     LOG_PROCESS_ERROR(szRoleName);
 
     shop_data = m_datamgr.GetData(nItemID);
     if (shop_data == NULL)
         return errRealMoneyShopItemNotFound;
 
-    total_cost = shop_data->m_nCurrentPrice * nItemCount;
+    roleClass = pOnlineRole->pRoleData->byClass;
+    if (roleClass >= clsPlayerTotal || !(shop_data->m_byFitClass & (1u << roleClass)))
+        return errItemUnsatisfied;
+
+    wide_cost = INT64(shop_data->m_nCurrentPrice) * nItemCount;
+    LOG_PROCESS_ERROR_RET_CODE(shop_data->m_nCurrentPrice > 0 && shop_data->m_shItemCount > 0 && wide_cost <= ONE_TIME_MAX_MONEY && INT64(shop_data->m_shItemCount)*nItemCount <= ONE_TIME_MAX_MONEY, errItemUnknown);
+    total_cost = INT32(wide_cost);
 
     if (strlen(szRoleName) > 0 && CRoleDataMgr::GetInstance().FindRoleByName(szRoleName) == NULL)
         return errRealMoneyShopFriendNotFound;
+
+    // Per-character once-only: treasure-mall mount gift packs.
+    if (IsMountGiftPackItem(nItemID) && RoleAlreadyBoughtMountGift(pOnlineRole->pRoleData->dwRoleID, nItemID))
+        return errItemOpenPackageTooMany;
 
     // Default code
     //COABillMgr::GetInstance().DoCharge(pOnlineRole, total_cost, nItemID, nItemCount, szRoleName);
@@ -117,7 +161,7 @@ INT32 CRealMoneyShop::Buy(MS_ONLINE_ROLE_DATA* pOnlineRole, INT32 nItemID, INT32
     return errSuccess;
 
 Exit0:
-    return errItemUnknown;
+    return nResult;
 }
 
 void CRealMoneyShop::OnCharge(INT32 nResult, UINT32 dwRoleID, INT32 nItemID, INT32 nItemCount, char* szRoleName)
@@ -143,7 +187,17 @@ void CRealMoneyShop::OnCharge(INT32 nResult, UINT32 dwRoleID, INT32 nItemID, INT
             nRetCode = CMessageHandler::GetInstance().DoDLRealMoney2Money02(CManageServer::GetInstance().GetGameTime(),
                 buyer_role->byGroup, shop_data->m_nCurrentPrice * nItemCount);
             LOG_CHECK_ERROR(nRetCode);
+        }
+        else
+        {
+            nRetCode = CMessageHandler::GetInstance().DoDLRealMoney2Item(CManageServer::GetInstance().GetGameTime(),
+                buyer_role->byGroup, shop_data->m_nCurrentPrice * nItemCount);
+            LOG_CHECK_ERROR(nRetCode);
+        }
 
+        // Persist shop log for money packs and once-only mount gift packs.
+        if (nItemID == MONEYTYPE_02 || IsMountGiftPackItem(nItemID))
+        {
             MS_ONLINE_ROLE_DATA* online_buyer_role = COnlineRoleDataMgr::GetInstance().FindOnlineRoleByRoleID(dwRoleID);
             if (online_buyer_role && online_buyer_role->m_byShopLogLoaded)
             {
@@ -156,12 +210,6 @@ void CRealMoneyShop::OnCharge(INT32 nResult, UINT32 dwRoleID, INT32 nItemID, INT
             }
 
             CManageServer::GetInstance().GetSqlMgr().AsyncExecSqlStmt(msqlInsertShopLog, NULL, NULL, "ucdddd", buyer_role->byGroup, dwRoleID, nItemID, shop_data->m_shItemCount * nItemCount, shop_data->m_nCurrentPrice * nItemCount);
-        }
-        else
-        {
-            nRetCode = CMessageHandler::GetInstance().DoDLRealMoney2Item(CManageServer::GetInstance().GetGameTime(),
-                buyer_role->byGroup, shop_data->m_nCurrentPrice * nItemCount);
-            LOG_CHECK_ERROR(nRetCode);
         }
 
         if (giving)

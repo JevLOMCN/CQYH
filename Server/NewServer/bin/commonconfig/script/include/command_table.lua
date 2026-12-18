@@ -171,6 +171,12 @@ gm = {
 		'LearnSpell',
 		'learnspell {spell} level : 学会指定ID和等级的技能',
 	},
+	giveallskill = {
+		GS_GM_COMMAND,
+		GM_COMMAND_PERMISSION_LVL_1,
+		'GiveAllSkill',
+		'giveallskill : 学会当前职业的所有测试技能',
+	},
 	forgetspell = {
 		GS_GM_COMMAND,
 		GM_COMMAND_PERMISSION_LVL_1,
@@ -309,7 +315,7 @@ gm = {
 		GS_GM_COMMAND,
 		GM_COMMAND_PERMISSION_LVL_1,
 		'CompleteQuest',
-		'complete {quest} : 完成指定任务'
+		'complete {quest} [rewardIndex] : 完成指定任务，可选奖励序号从0开始'
 	},
 	accept = {
 		GS_GM_COMMAND,

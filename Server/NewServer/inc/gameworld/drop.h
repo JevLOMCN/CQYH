@@ -50,6 +50,13 @@ public:
     virtual INT32 GetObjType();
     void AddOwner(UINT32 dwRoleID);
     BOOL IsOwner(UINT32 dwRoleID) const;
+    // Selection only; OnPickUp remains the authoritative mutation/ownership gate.
+    bool CanAutoPick(UINT32 roleID, bool ownOnly) const {
+        if (m_state == DS_INVALID || (m_state == DS_PROTECT && !IsOwner(roleID))) return false;
+        if (ownOnly && !m_owners.empty() && !IsOwner(roleID)) return false;
+        if (ownOnly && m_state == DS_PLAYER && !IsOwner(roleID)) return false;
+        return true;
+    }
 	UINT32 PopOwner();
 
     INT32 OnPickUp(CRole* pRole);

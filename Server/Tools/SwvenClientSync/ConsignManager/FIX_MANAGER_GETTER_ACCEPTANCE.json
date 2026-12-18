@@ -1,0 +1,48 @@
+{
+  "root_cause": "Candidate manual getter target arithmetic was +4; old30c8110 is not the getter return address",
+  "old_manager": "0x30c8110",
+  "derived_manager": "0x30c810c",
+  "derived_state": "0x30c811c",
+  "derived_list": "0x30c81f4",
+  "guard": "0x30c8578",
+  "instructions": {
+    "initializer": {
+      "rva": "0xb40582",
+      "raw": "488d1d837b5802",
+      "signed_displacement": 39353219,
+      "derived_rva": "0x30c810c"
+    },
+    "ready": {
+      "rva": "0xb405a3",
+      "raw": "488d05627b5802",
+      "signed_displacement": 39353186,
+      "derived_rva": "0x30c810c"
+    },
+    "guardRead": {
+      "rva": "0xb4056f",
+      "raw": "8b0503805802",
+      "signed_displacement": 39354371,
+      "derived_rva": "0x30c8578"
+    },
+    "guardWrite": {
+      "rva": "0xb4057c",
+      "raw": "8905f67f5802",
+      "signed_displacement": 39354358,
+      "derived_rva": "0x30c8578"
+    }
+  },
+  "source_text_sha256": "C0C1E4921F7F7A2E5BFCC83C10D2749717BDC6126433CD9EF3061A2DD98B84C5",
+  "header_sha256": "FB28D7913DFF0E50FD196BCC09899586CC569E782BBF56E79EAF2020D5C2356F",
+  "private_materialized_compile_exit_code": 0,
+  "snapshot_checks_passed": true,
+  "one_getter_branch_shifted_by4_rejected": true,
+  "manager_live_values_constructed": false,
+  "live_process_memory_read_success": false,
+  "old_code_vtable_attestations_preserved": true,
+  "page_writability_guard_and_state2_preserved": true,
+  "actual_source_modified": false,
+  "production_built": false,
+  "process_lifecycle_changed": false,
+  "ws_used": false,
+  "remote_touched": false
+}

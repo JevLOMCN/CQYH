@@ -1,0 +1,128 @@
+{
+  "ProfessionalTotem": [
+    "warrior",
+    "mage",
+    "assassin",
+    "archer",
+    "taoist",
+    "spear",
+    "sorcerer"
+  ],
+  "ProfessionalTotemGlow": [
+    "0xc80000",
+    "0x3c96fa",
+    "0xa032ff",
+    "0xc8aa00",
+    "0x0fa00f",
+    "0xc86400",
+    "0x32f0f0"
+  ],
+  "ProfessionalName": [
+    "clsWarrior",
+    "clsMage",
+    "clsRogue",
+    "clsArcher",
+    "clsTaoist",
+    "clsSpear",
+    "clsSorcerer"
+  ],
+  "ProfessionalAbb": [
+    "_Wa",
+    "_Ma",
+    "_Ag",
+    "_Ar",
+    "_Ta",
+    "_Sp",
+    "_So"
+  ],
+  "ProfessionalSound": [
+    "_Warrior",
+    "_Mage",
+    "_Rogue",
+    "_Archer",
+    "_Taoist",
+    "_Spear",
+    "_Sorcerer"
+  ],
+  "ProfessionalKismet": [
+    "WA",
+    "MA",
+    "AG",
+    "AR",
+    "TA",
+    "SP",
+    "SO"
+  ],
+  "ProfessionalHandBookRune": [
+    "ht_Rune_Warrior",
+    "ht_Rune_Mage",
+    "ht_Rune_Rogue",
+    "ht_Rune_Archer",
+    "ht_Rune_Taoist",
+    "ht_Rune_Spear",
+    "ht_Rune_Sorcerer"
+  ],
+  "ProfessionalWeaponRune": [
+    "ItemID:21001,21011;ServerEnum:egtRuneWarrior",
+    "ItemID:21002,21012;ServerEnum:egtRuneMage",
+    "ItemID:21004;ServerEnum:egtRuneRogue",
+    "ItemID:21005;ServerEnum:egtRuneArcher",
+    "ItemID:21003,21013;ServerEnum:egtRuneTaoist",
+    "ItemID:21006;ServerEnum:egtRuneSpear",
+    "ItemID:21007;ServerEnum:egtRuneSorcerer"
+  ],
+  "ProfessionalPowerRank": [
+    "rlPowerWarrior",
+    "rlPowerMage",
+    "rlPowerRogue",
+    "rlPowerArcher",
+    "rlPowerTaoist",
+    "rlPowerSpear",
+    "rlPowerSorcerer"
+  ],
+  "ProfessionalLevelRank": [
+    "rlLevelWarrior",
+    "rlLevelMage",
+    "rlLevelRogue",
+    "rlLevelArcher",
+    "rlLevelTaoist",
+    "rlLevelSpear",
+    "rlLevelSorcerer"
+  ],
+  "ProfessionalYTRank": [
+    "rlActivity02",
+    "rlActivity03",
+    "rlActivity09",
+    "rlActivity18",
+    "rlActivity04",
+    "rlActivity_Tower_Spear",
+    "rlActivity_Tower_Sorcerer"
+  ],
+  "ProfessionalArenaRank": [
+    "rlArena1v1Warrior",
+    "rlArena1v1Mage",
+    "rlArena1v1Rogue",
+    "rlArena1v1Archer",
+    "rlArena1v1Taoist",
+    "rlArena1v1Spear",
+    "rlArena1v1Sorcerer"
+  ],
+  "ProfessionalSbcBudoRank": [
+    "rlActivity11",
+    "rlActivity12",
+    "rlActivity14",
+    "rlActivity19",
+    "rlActivity13",
+    "rlActivity_SbcBudo_Spear",
+    "rlActivity_SbcBudo_Sorcerer"
+  ],
+  "SelectDrawScale": [
+    "0:112,100",
+    "1:100,100",
+    "2:95,100",
+    "3:108,100",
+    "4:116,100",
+    "5:120,100",
+    "6:125,100"
+  ]
+}

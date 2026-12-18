@@ -1,0 +1,16 @@
+10ec1a0 test dl, 1
+10ec1a3 mov r8d, 0
+10ec1a9 mov eax, 0
+10ec1ae seta r8b
+10ec1b2 test dl, 4
+10ec1b5 seta al
+10ec1b8 mov dword ptr [rcx + 0x74c], r8d
+10ec1bf mov dword ptr [rcx + 0x750], eax
+10ec1c5 test r8d, r8d
+10ec1c8 jne 0x10ec1d7
+10ec1ca test dl, 2
+10ec1cd ja 0x10ec1d7
+10ec1cf mov dword ptr [rcx + 0x748], r8d
+10ec1d6 ret 
+10ec1d7 mov dword ptr [rcx + 0x748], 1
+10ec1e1 ret 

@@ -178,14 +178,24 @@ public:
 	virtual BOOL RotateTo(INT32 nFaceDirection, INT32 nDurationFrm);
 
 	BOOL CanActiveMove(void);
+    BOOL IsSpellCooldownReady(CSpell* spell) { return _CheckSpellCoolDown(spell); }
 	BOOL Stand(BOOL bForce);
 	BOOL WalkTo(INT64 llDestX, INT64 llDestY);
 	BOOL RunTo(INT64 llDestX, INT64 llDestY);
 	BOOL MoveTo(INT64 llDestX, INT64 llDestY);
+    // Release future path steps without snapping the already committed endpoint
+    // or sending a premature stop packet. Native walk/run finishes interpolation.
+    void YieldMovePath() {
+        if(m_eMoveState!=CMS_MOVE&&m_eMoveState!=CMS_WALK&&m_eMoveState!=CMS_RUN)return;
+        m_llDestX=m_llDestY=0;
+        m_nFindState=m_nFindTimer=m_nFindTimes=0;
+        if(m_eMoveState==CMS_MOVE)m_eMoveState=CMS_WALK;
+    }
 	inline void SetCanRun(BOOL bCanRun);
 	BOOL Mine(INT64 llDestX, INT64 llDestY);
 
 	BOOL Dash(INT32 nDuration, INT64 llDestX, INT64 llDestY);
+	BOOL BlinkTo(INT64 llDestX, INT64 llDestY);
 	BOOL KnockBack(INT32 nDuration, INT64 llDestX, INT64 llDestY);
 	BOOL Fear(INT32 nDirection, INT32 nDuration);
 	BOOL Freeze(BOOL bFreeze);
@@ -247,6 +257,7 @@ public:
 
 	inline void SetDropOwnerID(UINT32 dwID);
 	inline UINT32 GetDropOwnerID(void);
+    INT32 GetLastHurtFrame() const { return m_nLastHurtFrm; }
 
 	inline INT32 GetSpellState(void);
 	inline CAuraList& GetAuraList(void);

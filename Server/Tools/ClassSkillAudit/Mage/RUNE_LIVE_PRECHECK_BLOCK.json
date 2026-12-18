@@ -1,0 +1,17 @@
+{
+  "blocked_frozen_version": "runes-version",
+  "requires_module_cpp": "D:\\1.05\\1.05CQYH\\CQYH\\Server\\Tools\\ClassSkillAudit\\Mage\\live-amendment\\mage_skills.cpp",
+  "requires_module_header": "D:\\1.05\\1.05CQYH\\CQYH\\Server\\Tools\\ClassSkillAudit\\Mage\\live-amendment\\mage_skills.h",
+  "common_hooks_unchanged": true,
+  "cpp_sha256": "010ed3c063677fd84cdea6d95d3b36dacdd0dd9de36c7ce337858c91e851d5a9",
+  "header_sha256": "aa7fd54e5016b9f3491b2612607d5c3f541931322637d5dbebd464547b5efa43",
+  "evidence": [
+    "actualWSspell_var2558 MainSpeciality learned passive, no action-bar requirement",
+    "native2558 OnLearn0/OnEquip0; CRole::LearnSpell does not EquipSpell",
+    "WS39 DecodeUiInbound only accepts active UI slots8+"
+  ],
+  "frozen_inputs_unchanged": true,
+  "installed": false,
+  "ws_verified": false,
+  "gui_verified": false
+}

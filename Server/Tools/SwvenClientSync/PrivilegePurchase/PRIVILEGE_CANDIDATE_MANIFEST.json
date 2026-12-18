@@ -1,0 +1,143 @@
+{
+  "candidate": "v62-privilege",
+  "source": [
+    {
+      "path": "D:\\1.05\\1.05CQYH\\CQYH\\Server\\NewServer\\inc\\gameworld\\ws_privilege_price_policy.h",
+      "bytes": 1879,
+      "sha256": "9A141E98E4C7CFE2466545CC9609D9908E7D7FB8003F294ECD1FCED1FACB4220"
+    },
+    {
+      "path": "D:\\1.05\\1.05CQYH\\CQYH\\Server\\NewServer\\inc\\gameworld\\ws_privilege_runtime.h",
+      "bytes": 5523,
+      "sha256": "E023DB6C06EFAA84C1985EE80B8DB3853A693F293949AF71ED72390481F57A7B"
+    },
+    {
+      "path": "D:\\1.05\\1.05CQYH\\CQYH\\Server\\NewServer\\src\\gameworld\\object\\ws_privilege_runtime.cpp",
+      "bytes": 46817,
+      "sha256": "8890C961D67682CC4F5E6442EAA0D7F6D29E308EC9A7078AC37769130842B80C"
+    },
+    {
+      "path": "D:\\1.05\\1.05CQYH\\CQYH\\Server\\NewServer\\src\\gameworld\\message\\ws_privilege_handler.cpp",
+      "bytes": 9675,
+      "sha256": "DAD52527A4B5A0B35787D0226233A24020DA90CBF3AA799CE50A36CEADE82566"
+    },
+    {
+      "path": "D:\\1.05\\1.05CQYH\\CQYH\\Server\\Tools\\SwvenClientSync\\IntegratedRuntime\\SwvenPrivilegeCodec.cs",
+      "bytes": 906,
+      "sha256": "6F1D7C81DE9AF746FD20DF17DEE963527535DACBB3ADB373E3117195DD7C1920"
+    },
+    {
+      "path": "D:\\1.05\\1.05CQYH\\CQYH\\Server\\Tools\\RealmConsole\\src\\CqyhConsole\\Core\\PrivilegePrice.cs",
+      "bytes": 3357,
+      "sha256": "49F3CC4C51A35045E594725D950B93989A871953D837233DC21A94712B39E159"
+    },
+    {
+      "path": "D:\\1.05\\1.05CQYH\\CQYH\\Server\\Tools\\RealmConsole\\tests\\CqyhConsole.Tests\\PrivilegePriceTests.cs",
+      "bytes": 1793,
+      "sha256": "8A6A4EBCA80C41BAC7CB82A7CD7F0B096507D532B5465EF0CAE0F963CA055ADF"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "D:\\1.05\\compat-audit-20261213\\v62-privilege\\production\\ws_privilege_runtime.obj",
+      "bytes": 282887,
+      "sha256": "F019C0B03BE14653EF3090AE513C34B8405918F0739A1F6C8CE41A718FD3E013"
+    },
+    {
+      "path": "D:\\1.05\\compat-audit-20261213\\v62-privilege\\production\\ws_privilege_handler.obj",
+      "bytes": 59356,
+      "sha256": "1AE5426369E6EDBE3E6CC9476CC0F3EFAB68B7E3A85F9DB7E7376F72317F158F"
+    },
+    {
+      "path": "D:\\1.05\\compat-audit-20261213\\v62-privilege\\candidate\\ws_privilege_price.txt",
+      "bytes": 115,
+      "sha256": "EEEA8BE02BF16721B1107A117A2DD9A165E2F10FEB67B1998083E0E14311F5D2"
+    },
+    {
+      "path": "D:\\1.05\\compat-audit-20261213\\v62-privilege\\console-publish\\开区管理控制台.exe",
+      "bytes": 163115081,
+      "sha256": "7BEEE8BD03627775EAECF88999973EECB4D15F4FD6BD15D4C85B5A7E6CDF4665"
+    }
+  ],
+  "config": {
+    "source_archive": "C:/CQYH/swvenClassis/MMOGame/Config/00000.pak",
+    "source_archive_sha256": "0332952FE4930B440C569B2BD98A315EAF5922229A9493081A7816F9B4A26B17",
+    "members": [
+      {
+        "archive": "MMOGame/Config/00000.pak",
+        "member": "monthlyCard.txt",
+        "rawstock_sha256": "29C627CB37C7BAA6731F4E096450D4CF7B2650498842A2F2C80225968FAEB17A",
+        "rawnew_sha256": "1FC31C9694C33A083E8A2E7A901910143C12AE26F0EE77C1154383CFB71A47E7",
+        "stock_plain_sha256": "4B2BD7C5963B0A54A7405E32ECC947143A27D7EB51B82798016A9ECF7A294A67",
+        "candidate_plain_sha256": "AEE5E72A25200E1B00D34CDE27C32886768C009815E23696A784F8C40A7D2F50",
+        "candidate": "D:/1.05/compat-audit-20261213/v62-privilege\\candidate\\monthlyCard.txt.cipher",
+        "candidate_plain": "D:/1.05/compat-audit-20261213/v62-privilege\\candidate\\monthlyCard.txt",
+        "changed": true,
+        "edits": [
+          {
+            "id": "0",
+            "field": "Enable",
+            "stock": "1",
+            "candidate": "0"
+          },
+          {
+            "id": "1",
+            "field": "Enable",
+            "stock": "1",
+            "candidate": "0"
+          },
+          {
+            "id": "2",
+            "field": "Enable",
+            "stock": "1",
+            "candidate": "0"
+          }
+        ]
+      },
+      {
+        "archive": "MMOGame/Config/00000.pak",
+        "member": "monthly_card.txt",
+        "rawstock_sha256": "3CFB42A27BF00603D48B261EC4462944668A0BC6E06D3560AA329C2C93B29E8A",
+        "rawnew_sha256": "3CFB42A27BF00603D48B261EC4462944668A0BC6E06D3560AA329C2C93B29E8A",
+        "stock_plain_sha256": "B96B8D63A6DA28917942DB8336E580D9555292A7CC2A0D00BE447B0492069D52",
+        "candidate_plain_sha256": "B96B8D63A6DA28917942DB8336E580D9555292A7CC2A0D00BE447B0492069D52",
+        "candidate": "D:/1.05/compat-audit-20261213/v62-privilege\\candidate\\monthly_card.txt.cipher",
+        "candidate_plain": "D:/1.05/compat-audit-20261213/v62-privilege\\candidate\\monthly_card.txt",
+        "changed": false,
+        "edits": []
+      }
+    ],
+    "whole_pak_not_replaced": true,
+    "gui_verified": false,
+    "deployed": false
+  },
+  "wire": {
+    "new622_4bytes": "6E020A01",
+    "legacy613_4bytes": "65020701",
+    "gate_native": "511/sub613/type7/count1"
+  },
+  "units": {
+    "ui_whole_yuanbao": 288,
+    "wallet_debit": 28800,
+    "valid_days": 7
+  },
+  "checks": {
+    "production_buy": 43,
+    "production_gate_decode": 26,
+    "codec": 65547,
+    "console_probe": 13,
+    "official_console_xunit": 21
+  },
+  "no_native_purchase_hook": true,
+  "no_private912": true,
+  "no_gate_source_change": true,
+  "no_existing_player_mutation": true,
+  "deployed_by_this_agent": false,
+  "gui_verified": false,
+  "live_probe": {
+    "script": "D:\\1.05\\compat-audit-20261213\\v62-privilege\\probe-buy.py",
+    "executed": false,
+    "requires": "coordinated v62 deployment and runtime price288/days7"
+  },
+  "known_remaining_issue": "Native monthly panel calendar uses start+30days, including after renew. Real server7day/title expiry and explicit success receipt are authoritative; native calendar awaits independent v63 adaptation."
+}

@@ -27,6 +27,17 @@ target_compile_definitions(test_lua_fusion_bindings PRIVATE NOMINMAX WIN32_LEAN_
 target_link_libraries(test_lua_fusion_bindings PRIVATE fusion cqyh::sol2)
 add_test(NAME lua_fusion_bindings COMMAND test_lua_fusion_bindings)
 
+add_executable(test_lua_ms_mail_bindings test_lua_ms_mail_bindings.cpp
+    ../../src/manageserver/script/sol_common.cpp)
+cqyh_target_defaults(test_lua_ms_mail_bindings)
+target_include_directories(test_lua_ms_mail_bindings PRIVATE
+    ../../inc ../../src/manageserver
+    ${CQYH_SERVER_DIR}/Common/define
+    ${CQYH_SERVER_DIR}/Common/fusion/inc)
+target_compile_definitions(test_lua_ms_mail_bindings PRIVATE NOMINMAX WIN32_LEAN_AND_MEAN)
+target_link_libraries(test_lua_ms_mail_bindings PRIVATE fusion baselib cqyh::sol2 winmm dbghelp)
+add_test(NAME lua_ms_mail_bindings COMMAND test_lua_ms_mail_bindings)
+
 add_executable(test_lua_enum_string_bindings
     test_lua_enum_string_bindings.cpp
     ../../src/gmserver/script/sol_enum_str.cpp
@@ -38,3 +49,13 @@ target_include_directories(test_lua_enum_string_bindings PRIVATE
 target_compile_definitions(test_lua_enum_string_bindings PRIVATE NOMINMAX WIN32_LEAN_AND_MEAN)
 target_link_libraries(test_lua_enum_string_bindings PRIVATE cqyh::sol2)
 add_test(NAME lua_enum_string_bindings COMMAND test_lua_enum_string_bindings)
+
+add_executable(test_lua_object_calls test_lua_object_calls.cpp)
+cqyh_target_defaults(test_lua_object_calls)
+target_include_directories(test_lua_object_calls PRIVATE
+    ../../src/baselib ../../inc ../../inc/baselib)
+target_compile_definitions(test_lua_object_calls PRIVATE NOMINMAX WIN32_LEAN_AND_MEAN)
+target_link_libraries(test_lua_object_calls PRIVATE baselib fusion cqyh::sol2 cqyh::syslibs)
+cqyh_copy_runtime_dlls(test_lua_object_calls)
+add_test(NAME lua_object_calls COMMAND test_lua_object_calls)
+set_tests_properties(lua_object_calls PROPERTIES TIMEOUT 30)

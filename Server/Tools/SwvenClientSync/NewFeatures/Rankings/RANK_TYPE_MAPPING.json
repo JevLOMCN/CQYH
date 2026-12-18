@@ -1,0 +1,912 @@
+[
+  {
+    "id": 0,
+    "name": "E_rl_Level",
+    "queryable": true,
+    "native_rank_id": 0,
+    "required_class": -1,
+    "level_packed_high_byte": true,
+    "source_status": "real_native_rank",
+    "response": "actual_count_paged_rows"
+  },
+  {
+    "id": 1,
+    "name": "E_rl_LevelWarrior",
+    "queryable": true,
+    "native_rank_id": 1,
+    "required_class": 0,
+    "level_packed_high_byte": true,
+    "source_status": "real_native_rank",
+    "response": "actual_count_paged_rows"
+  },
+  {
+    "id": 2,
+    "name": "E_rl_LevelMage",
+    "queryable": true,
+    "native_rank_id": 2,
+    "required_class": 1,
+    "level_packed_high_byte": true,
+    "source_status": "real_native_rank",
+    "response": "actual_count_paged_rows"
+  },
+  {
+    "id": 3,
+    "name": "E_rl_LevelTaoist",
+    "queryable": true,
+    "native_rank_id": 3,
+    "required_class": 2,
+    "level_packed_high_byte": true,
+    "source_status": "real_native_rank",
+    "response": "actual_count_paged_rows"
+  },
+  {
+    "id": 4,
+    "name": "E_rl_LevelRogue",
+    "queryable": true,
+    "native_rank_id": 4,
+    "required_class": 3,
+    "level_packed_high_byte": true,
+    "source_status": "real_native_rank",
+    "response": "actual_count_paged_rows"
+  },
+  {
+    "id": 5,
+    "name": "E_rl_LevelArcher",
+    "queryable": true,
+    "native_rank_id": 5,
+    "required_class": 4,
+    "level_packed_high_byte": true,
+    "source_status": "real_native_rank",
+    "response": "actual_count_paged_rows"
+  },
+  {
+    "id": 6,
+    "name": "E_rl_LevelSpear",
+    "queryable": true,
+    "native_rank_id": 25,
+    "required_class": 5,
+    "level_packed_high_byte": true,
+    "source_status": "real_native_rank",
+    "response": "actual_count_paged_rows"
+  },
+  {
+    "id": 7,
+    "name": "E_rl_LevelSorcerer",
+    "queryable": true,
+    "native_rank_id": 26,
+    "required_class": 6,
+    "level_packed_high_byte": true,
+    "source_status": "real_native_rank",
+    "response": "actual_count_paged_rows"
+  },
+  {
+    "id": 8,
+    "name": "E_rl_Reserved01",
+    "queryable": true,
+    "native_rank_id": -1,
+    "required_class": -1,
+    "level_packed_high_byte": false,
+    "source_status": "reserved",
+    "response": "empty_rows_and_not_open_notice"
+  },
+  {
+    "id": 9,
+    "name": "E_rl_Reserved02",
+    "queryable": true,
+    "native_rank_id": -1,
+    "required_class": -1,
+    "level_packed_high_byte": false,
+    "source_status": "reserved",
+    "response": "empty_rows_and_not_open_notice"
+  },
+  {
+    "id": 10,
+    "name": "E_rl_Power",
+    "queryable": true,
+    "native_rank_id": 6,
+    "required_class": -1,
+    "level_packed_high_byte": false,
+    "source_status": "real_native_rank",
+    "response": "actual_count_paged_rows"
+  },
+  {
+    "id": 11,
+    "name": "E_rl_PowerWarrior",
+    "queryable": true,
+    "native_rank_id": 7,
+    "required_class": 0,
+    "level_packed_high_byte": false,
+    "source_status": "real_native_rank",
+    "response": "actual_count_paged_rows"
+  },
+  {
+    "id": 12,
+    "name": "E_rl_PowerMage",
+    "queryable": true,
+    "native_rank_id": 8,
+    "required_class": 1,
+    "level_packed_high_byte": false,
+    "source_status": "real_native_rank",
+    "response": "actual_count_paged_rows"
+  },
+  {
+    "id": 13,
+    "name": "E_rl_PowerTaoist",
+    "queryable": true,
+    "native_rank_id": 9,
+    "required_class": 2,
+    "level_packed_high_byte": false,
+    "source_status": "real_native_rank",
+    "response": "actual_count_paged_rows"
+  },
+  {
+    "id": 14,
+    "name": "E_rl_PowerRogue",
+    "queryable": true,
+    "native_rank_id": 10,
+    "required_class": 3,
+    "level_packed_high_byte": false,
+    "source_status": "real_native_rank",
+    "response": "actual_count_paged_rows"
+  },
+  {
+    "id": 15,
+    "name": "E_rl_PowerArcher",
+    "queryable": true,
+    "native_rank_id": 11,
+    "required_class": 4,
+    "level_packed_high_byte": false,
+    "source_status": "real_native_rank",
+    "response": "actual_count_paged_rows"
+  },
+  {
+    "id": 16,
+    "name": "E_rl_PowerSpear",
+    "queryable": true,
+    "native_rank_id": 27,
+    "required_class": 5,
+    "level_packed_high_byte": false,
+    "source_status": "real_native_rank",
+    "response": "actual_count_paged_rows"
+  },
+  {
+    "id": 17,
+    "name": "E_rl_PowerSorcerer",
+    "queryable": true,
+    "native_rank_id": 28,
+    "required_class": 6,
+    "level_packed_high_byte": false,
+    "source_status": "real_native_rank",
+    "response": "actual_count_paged_rows"
+  },
+  {
+    "id": 18,
+    "name": "E_rl_Reserved03",
+    "queryable": true,
+    "native_rank_id": -1,
+    "required_class": -1,
+    "level_packed_high_byte": false,
+    "source_status": "reserved",
+    "response": "empty_rows_and_not_open_notice"
+  },
+  {
+    "id": 19,
+    "name": "E_rl_Reserved04",
+    "queryable": true,
+    "native_rank_id": -1,
+    "required_class": -1,
+    "level_packed_high_byte": false,
+    "source_status": "reserved",
+    "response": "empty_rows_and_not_open_notice"
+  },
+  {
+    "id": 20,
+    "name": "E_rl_Money",
+    "queryable": true,
+    "native_rank_id": 12,
+    "required_class": -1,
+    "level_packed_high_byte": false,
+    "source_status": "real_native_rank",
+    "response": "actual_count_paged_rows"
+  },
+  {
+    "id": 21,
+    "name": "E_rl_Achievement",
+    "queryable": true,
+    "native_rank_id": 13,
+    "required_class": -1,
+    "level_packed_high_byte": false,
+    "source_status": "real_native_rank",
+    "response": "actual_count_paged_rows"
+  },
+  {
+    "id": 22,
+    "name": "E_rl_Master",
+    "queryable": true,
+    "native_rank_id": 14,
+    "required_class": -1,
+    "level_packed_high_byte": false,
+    "source_status": "real_native_rank",
+    "response": "actual_count_paged_rows"
+  },
+  {
+    "id": 23,
+    "name": "E_rl_PkValue",
+    "queryable": true,
+    "native_rank_id": 15,
+    "required_class": -1,
+    "level_packed_high_byte": false,
+    "source_status": "real_native_rank",
+    "response": "actual_count_paged_rows"
+  },
+  {
+    "id": 24,
+    "name": "E_rl_Activity02",
+    "queryable": true,
+    "native_rank_id": 18,
+    "required_class": -1,
+    "level_packed_high_byte": false,
+    "source_status": "real_native_rank",
+    "response": "actual_count_paged_rows"
+  },
+  {
+    "id": 25,
+    "name": "E_rl_Activity03",
+    "queryable": true,
+    "native_rank_id": 19,
+    "required_class": -1,
+    "level_packed_high_byte": false,
+    "source_status": "real_native_rank",
+    "response": "actual_count_paged_rows"
+  },
+  {
+    "id": 26,
+    "name": "E_rl_Activity04",
+    "queryable": true,
+    "native_rank_id": 20,
+    "required_class": -1,
+    "level_packed_high_byte": false,
+    "source_status": "real_native_rank",
+    "response": "actual_count_paged_rows"
+  },
+  {
+    "id": 27,
+    "name": "E_rl_Activity09",
+    "queryable": true,
+    "native_rank_id": -1,
+    "required_class": -1,
+    "level_packed_high_byte": false,
+    "source_status": "activity_not_implemented",
+    "response": "empty_rows_and_not_open_notice"
+  },
+  {
+    "id": 28,
+    "name": "E_rl_Activity18",
+    "queryable": true,
+    "native_rank_id": -1,
+    "required_class": -1,
+    "level_packed_high_byte": false,
+    "source_status": "activity_not_implemented",
+    "response": "empty_rows_and_not_open_notice"
+  },
+  {
+    "id": 29,
+    "name": "E_rl_Activity_Tower_Spear",
+    "queryable": true,
+    "native_rank_id": -1,
+    "required_class": -1,
+    "level_packed_high_byte": false,
+    "source_status": "activity_not_implemented",
+    "response": "empty_rows_and_not_open_notice"
+  },
+  {
+    "id": 30,
+    "name": "E_rl_Activity_Tower_Sorcerer",
+    "queryable": true,
+    "native_rank_id": -1,
+    "required_class": -1,
+    "level_packed_high_byte": false,
+    "source_status": "activity_not_implemented",
+    "response": "empty_rows_and_not_open_notice"
+  },
+  {
+    "id": 31,
+    "name": "E_rl_Reserved05",
+    "queryable": true,
+    "native_rank_id": -1,
+    "required_class": -1,
+    "level_packed_high_byte": false,
+    "source_status": "reserved",
+    "response": "empty_rows_and_not_open_notice"
+  },
+  {
+    "id": 32,
+    "name": "E_rl_Reserved06",
+    "queryable": true,
+    "native_rank_id": -1,
+    "required_class": -1,
+    "level_packed_high_byte": false,
+    "source_status": "reserved",
+    "response": "empty_rows_and_not_open_notice"
+  },
+  {
+    "id": 33,
+    "name": "E_rl_Activity01",
+    "queryable": true,
+    "native_rank_id": 17,
+    "required_class": -1,
+    "level_packed_high_byte": false,
+    "source_status": "real_native_rank",
+    "response": "actual_count_paged_rows"
+  },
+  {
+    "id": 34,
+    "name": "E_rl_Activity05",
+    "queryable": true,
+    "native_rank_id": 21,
+    "required_class": -1,
+    "level_packed_high_byte": false,
+    "source_status": "real_native_rank",
+    "response": "actual_count_paged_rows"
+  },
+  {
+    "id": 35,
+    "name": "E_rl_Activity06",
+    "queryable": true,
+    "native_rank_id": 22,
+    "required_class": -1,
+    "level_packed_high_byte": false,
+    "source_status": "real_native_rank",
+    "response": "actual_count_paged_rows"
+  },
+  {
+    "id": 36,
+    "name": "E_rl_Activity07",
+    "queryable": true,
+    "native_rank_id": 23,
+    "required_class": -1,
+    "level_packed_high_byte": false,
+    "source_status": "real_native_rank",
+    "response": "actual_count_paged_rows"
+  },
+  {
+    "id": 37,
+    "name": "E_rl_Activity08",
+    "queryable": true,
+    "native_rank_id": 24,
+    "required_class": -1,
+    "level_packed_high_byte": false,
+    "source_status": "real_native_rank",
+    "response": "actual_count_paged_rows"
+  },
+  {
+    "id": 38,
+    "name": "E_rl_Activity10",
+    "queryable": true,
+    "native_rank_id": -1,
+    "required_class": -1,
+    "level_packed_high_byte": false,
+    "source_status": "activity_not_implemented",
+    "response": "empty_rows_and_not_open_notice"
+  },
+  {
+    "id": 39,
+    "name": "E_rl_Activity11",
+    "queryable": true,
+    "native_rank_id": -1,
+    "required_class": -1,
+    "level_packed_high_byte": false,
+    "source_status": "activity_not_implemented",
+    "response": "empty_rows_and_not_open_notice"
+  },
+  {
+    "id": 40,
+    "name": "E_rl_Activity12",
+    "queryable": true,
+    "native_rank_id": -1,
+    "required_class": -1,
+    "level_packed_high_byte": false,
+    "source_status": "activity_not_implemented",
+    "response": "empty_rows_and_not_open_notice"
+  },
+  {
+    "id": 41,
+    "name": "E_rl_Activity13",
+    "queryable": true,
+    "native_rank_id": -1,
+    "required_class": -1,
+    "level_packed_high_byte": false,
+    "source_status": "activity_not_implemented",
+    "response": "empty_rows_and_not_open_notice"
+  },
+  {
+    "id": 42,
+    "name": "E_rl_Activity14",
+    "queryable": true,
+    "native_rank_id": -1,
+    "required_class": -1,
+    "level_packed_high_byte": false,
+    "source_status": "activity_not_implemented",
+    "response": "empty_rows_and_not_open_notice"
+  },
+  {
+    "id": 43,
+    "name": "E_rl_Activity19",
+    "queryable": true,
+    "native_rank_id": -1,
+    "required_class": -1,
+    "level_packed_high_byte": false,
+    "source_status": "activity_not_implemented",
+    "response": "empty_rows_and_not_open_notice"
+  },
+  {
+    "id": 44,
+    "name": "E_rl_Activity_SbcBudo_Spear",
+    "queryable": true,
+    "native_rank_id": -1,
+    "required_class": -1,
+    "level_packed_high_byte": false,
+    "source_status": "activity_not_implemented",
+    "response": "empty_rows_and_not_open_notice"
+  },
+  {
+    "id": 45,
+    "name": "E_rl_Activity_SbcBudo_Sorcerer",
+    "queryable": true,
+    "native_rank_id": -1,
+    "required_class": -1,
+    "level_packed_high_byte": false,
+    "source_status": "activity_not_implemented",
+    "response": "empty_rows_and_not_open_notice"
+  },
+  {
+    "id": 46,
+    "name": "E_rl_Reserved07",
+    "queryable": true,
+    "native_rank_id": -1,
+    "required_class": -1,
+    "level_packed_high_byte": false,
+    "source_status": "reserved",
+    "response": "empty_rows_and_not_open_notice"
+  },
+  {
+    "id": 47,
+    "name": "E_rl_Reserved08",
+    "queryable": true,
+    "native_rank_id": -1,
+    "required_class": -1,
+    "level_packed_high_byte": false,
+    "source_status": "reserved",
+    "response": "empty_rows_and_not_open_notice"
+  },
+  {
+    "id": 48,
+    "name": "E_rl_Activity15",
+    "queryable": true,
+    "native_rank_id": -1,
+    "required_class": -1,
+    "level_packed_high_byte": false,
+    "source_status": "activity_not_implemented",
+    "response": "empty_rows_and_not_open_notice"
+  },
+  {
+    "id": 49,
+    "name": "E_rl_Activity16",
+    "queryable": true,
+    "native_rank_id": -1,
+    "required_class": -1,
+    "level_packed_high_byte": false,
+    "source_status": "activity_not_implemented",
+    "response": "empty_rows_and_not_open_notice"
+  },
+  {
+    "id": 50,
+    "name": "E_rl_Activity17",
+    "queryable": true,
+    "native_rank_id": -1,
+    "required_class": -1,
+    "level_packed_high_byte": false,
+    "source_status": "activity_not_implemented",
+    "response": "empty_rows_and_not_open_notice"
+  },
+  {
+    "id": 51,
+    "name": "E_rl_MonthlyShura",
+    "queryable": true,
+    "native_rank_id": -1,
+    "required_class": -1,
+    "level_packed_high_byte": false,
+    "source_status": "activity_not_implemented",
+    "response": "empty_rows_and_not_open_notice"
+  },
+  {
+    "id": 52,
+    "name": "E_rl_ChaosScore",
+    "queryable": true,
+    "native_rank_id": -1,
+    "required_class": -1,
+    "level_packed_high_byte": false,
+    "source_status": "activity_not_implemented",
+    "response": "empty_rows_and_not_open_notice"
+  },
+  {
+    "id": 53,
+    "name": "E_rl_BrotherLastSeason",
+    "queryable": true,
+    "native_rank_id": -1,
+    "required_class": -1,
+    "level_packed_high_byte": false,
+    "source_status": "activity_not_implemented",
+    "response": "empty_rows_and_not_open_notice"
+  },
+  {
+    "id": 54,
+    "name": "E_rl_Arena1v1",
+    "queryable": true,
+    "native_rank_id": 33,
+    "required_class": -1,
+    "level_packed_high_byte": false,
+    "source_status": "real_native_rank",
+    "response": "actual_count_paged_rows"
+  },
+  {
+    "id": 55,
+    "name": "E_rl_Arena1v1Warrior",
+    "queryable": true,
+    "native_rank_id": 34,
+    "required_class": 0,
+    "level_packed_high_byte": false,
+    "source_status": "real_native_rank",
+    "response": "actual_count_paged_rows"
+  },
+  {
+    "id": 56,
+    "name": "E_rl_Arena1v1Mage",
+    "queryable": true,
+    "native_rank_id": 35,
+    "required_class": 1,
+    "level_packed_high_byte": false,
+    "source_status": "real_native_rank",
+    "response": "actual_count_paged_rows"
+  },
+  {
+    "id": 57,
+    "name": "E_rl_Arena1v1Taoist",
+    "queryable": true,
+    "native_rank_id": 36,
+    "required_class": 2,
+    "level_packed_high_byte": false,
+    "source_status": "real_native_rank",
+    "response": "actual_count_paged_rows"
+  },
+  {
+    "id": 58,
+    "name": "E_rl_Arena1v1Rogue",
+    "queryable": true,
+    "native_rank_id": -1,
+    "required_class": 3,
+    "level_packed_high_byte": false,
+    "source_status": "activity_not_implemented",
+    "response": "empty_rows_and_not_open_notice"
+  },
+  {
+    "id": 59,
+    "name": "E_rl_Arena1v1Archer",
+    "queryable": true,
+    "native_rank_id": -1,
+    "required_class": 4,
+    "level_packed_high_byte": false,
+    "source_status": "activity_not_implemented",
+    "response": "empty_rows_and_not_open_notice"
+  },
+  {
+    "id": 60,
+    "name": "E_rl_Arena1v1Spear",
+    "queryable": true,
+    "native_rank_id": -1,
+    "required_class": 5,
+    "level_packed_high_byte": false,
+    "source_status": "activity_not_implemented",
+    "response": "empty_rows_and_not_open_notice"
+  },
+  {
+    "id": 61,
+    "name": "E_rl_Arena1v1Sorcerer",
+    "queryable": true,
+    "native_rank_id": -1,
+    "required_class": 6,
+    "level_packed_high_byte": false,
+    "source_status": "activity_not_implemented",
+    "response": "empty_rows_and_not_open_notice"
+  },
+  {
+    "id": 62,
+    "name": "E_rl_Reserved12",
+    "queryable": true,
+    "native_rank_id": -1,
+    "required_class": -1,
+    "level_packed_high_byte": false,
+    "source_status": "reserved",
+    "response": "empty_rows_and_not_open_notice"
+  },
+  {
+    "id": 63,
+    "name": "E_rl_Reserved13",
+    "queryable": true,
+    "native_rank_id": -1,
+    "required_class": -1,
+    "level_packed_high_byte": false,
+    "source_status": "reserved",
+    "response": "empty_rows_and_not_open_notice"
+  },
+  {
+    "id": 64,
+    "name": "E_rl_Activity20",
+    "queryable": true,
+    "native_rank_id": -1,
+    "required_class": -1,
+    "level_packed_high_byte": false,
+    "source_status": "activity_not_implemented",
+    "response": "empty_rows_and_not_open_notice"
+  },
+  {
+    "id": 65,
+    "name": "E_rl_Activity21",
+    "queryable": true,
+    "native_rank_id": -1,
+    "required_class": -1,
+    "level_packed_high_byte": false,
+    "source_status": "activity_not_implemented",
+    "response": "empty_rows_and_not_open_notice"
+  },
+  {
+    "id": 66,
+    "name": "E_rl_Activity22",
+    "queryable": true,
+    "native_rank_id": -1,
+    "required_class": -1,
+    "level_packed_high_byte": false,
+    "source_status": "activity_not_implemented",
+    "response": "empty_rows_and_not_open_notice"
+  },
+  {
+    "id": 67,
+    "name": "E_rl_Activity23",
+    "queryable": true,
+    "native_rank_id": -1,
+    "required_class": -1,
+    "level_packed_high_byte": false,
+    "source_status": "activity_not_implemented",
+    "response": "empty_rows_and_not_open_notice"
+  },
+  {
+    "id": 68,
+    "name": "E_rl_Activity24",
+    "queryable": true,
+    "native_rank_id": -1,
+    "required_class": -1,
+    "level_packed_high_byte": false,
+    "source_status": "activity_not_implemented",
+    "response": "empty_rows_and_not_open_notice"
+  },
+  {
+    "id": 69,
+    "name": "E_rl_Activity25",
+    "queryable": true,
+    "native_rank_id": -1,
+    "required_class": -1,
+    "level_packed_high_byte": false,
+    "source_status": "activity_not_implemented",
+    "response": "empty_rows_and_not_open_notice"
+  },
+  {
+    "id": 70,
+    "name": "E_rl_Guild_Level",
+    "queryable": true,
+    "native_rank_id": 45,
+    "required_class": -1,
+    "level_packed_high_byte": false,
+    "source_status": "real_native_rank",
+    "response": "actual_count_paged_rows"
+  },
+  {
+    "id": 71,
+    "name": "E_rl_Guild_Money",
+    "queryable": true,
+    "native_rank_id": 46,
+    "required_class": -1,
+    "level_packed_high_byte": false,
+    "source_status": "real_native_rank",
+    "response": "actual_count_paged_rows"
+  },
+  {
+    "id": 72,
+    "name": "E_rl_Guild_Reserved01",
+    "queryable": true,
+    "native_rank_id": -1,
+    "required_class": -1,
+    "level_packed_high_byte": false,
+    "source_status": "reserved",
+    "response": "empty_rows_and_not_open_notice"
+  },
+  {
+    "id": 73,
+    "name": "E_rl_Guild_Reserved02",
+    "queryable": true,
+    "native_rank_id": -1,
+    "required_class": -1,
+    "level_packed_high_byte": false,
+    "source_status": "reserved",
+    "response": "empty_rows_and_not_open_notice"
+  },
+  {
+    "id": 74,
+    "name": "E_rl_Guild_Reserved03",
+    "queryable": true,
+    "native_rank_id": -1,
+    "required_class": -1,
+    "level_packed_high_byte": false,
+    "source_status": "reserved",
+    "response": "empty_rows_and_not_open_notice"
+  },
+  {
+    "id": 75,
+    "name": "E_rl_Guild_Reserved04",
+    "queryable": true,
+    "native_rank_id": -1,
+    "required_class": -1,
+    "level_packed_high_byte": false,
+    "source_status": "reserved",
+    "response": "empty_rows_and_not_open_notice"
+  },
+  {
+    "id": 76,
+    "name": "E_rl_Guild_Pow",
+    "queryable": true,
+    "native_rank_id": 51,
+    "required_class": -1,
+    "level_packed_high_byte": false,
+    "source_status": "real_native_rank",
+    "response": "actual_count_paged_rows"
+  },
+  {
+    "id": 77,
+    "name": "E_rl_Guild_War",
+    "queryable": true,
+    "native_rank_id": 52,
+    "required_class": -1,
+    "level_packed_high_byte": false,
+    "source_status": "real_native_rank",
+    "response": "actual_count_paged_rows"
+  },
+  {
+    "id": 78,
+    "name": "E_rl_Guild_Reserved05",
+    "queryable": true,
+    "native_rank_id": -1,
+    "required_class": -1,
+    "level_packed_high_byte": false,
+    "source_status": "reserved",
+    "response": "empty_rows_and_not_open_notice"
+  },
+  {
+    "id": 79,
+    "name": "E_rl_Guild_Reserved06",
+    "queryable": true,
+    "native_rank_id": -1,
+    "required_class": -1,
+    "level_packed_high_byte": false,
+    "source_status": "reserved",
+    "response": "empty_rows_and_not_open_notice"
+  },
+  {
+    "id": 80,
+    "name": "E_rl_ActivityExtra1",
+    "queryable": true,
+    "native_rank_id": -1,
+    "required_class": -1,
+    "level_packed_high_byte": false,
+    "source_status": "activity_not_implemented",
+    "response": "empty_rows_and_not_open_notice"
+  },
+  {
+    "id": 81,
+    "name": "E_rl_ActivityExtra2",
+    "queryable": true,
+    "native_rank_id": -1,
+    "required_class": -1,
+    "level_packed_high_byte": false,
+    "source_status": "activity_not_implemented",
+    "response": "empty_rows_and_not_open_notice"
+  },
+  {
+    "id": 82,
+    "name": "E_rl_ActivityExtra3",
+    "queryable": true,
+    "native_rank_id": -1,
+    "required_class": -1,
+    "level_packed_high_byte": false,
+    "source_status": "activity_not_implemented",
+    "response": "empty_rows_and_not_open_notice"
+  },
+  {
+    "id": 83,
+    "name": "E_rl_ChuanQiPowerLevel",
+    "queryable": true,
+    "native_rank_id": -1,
+    "required_class": -1,
+    "level_packed_high_byte": false,
+    "source_status": "activity_not_implemented",
+    "response": "empty_rows_and_not_open_notice"
+  },
+  {
+    "id": 84,
+    "name": "E_rl_ActivityExtra4",
+    "queryable": true,
+    "native_rank_id": -1,
+    "required_class": -1,
+    "level_packed_high_byte": false,
+    "source_status": "activity_not_implemented",
+    "response": "empty_rows_and_not_open_notice"
+  },
+  {
+    "id": 85,
+    "name": "E_rl_ActivityExtra5",
+    "queryable": true,
+    "native_rank_id": -1,
+    "required_class": -1,
+    "level_packed_high_byte": false,
+    "source_status": "activity_not_implemented",
+    "response": "empty_rows_and_not_open_notice"
+  },
+  {
+    "id": 86,
+    "name": "E_rl_ActivityExtra6",
+    "queryable": true,
+    "native_rank_id": -1,
+    "required_class": -1,
+    "level_packed_high_byte": false,
+    "source_status": "activity_not_implemented",
+    "response": "empty_rows_and_not_open_notice"
+  },
+  {
+    "id": 87,
+    "name": "E_rl_ActivityExtra7",
+    "queryable": true,
+    "native_rank_id": -1,
+    "required_class": -1,
+    "level_packed_high_byte": false,
+    "source_status": "activity_not_implemented",
+    "response": "empty_rows_and_not_open_notice"
+  },
+  {
+    "id": 88,
+    "name": "E_rl_Reserved_88",
+    "queryable": true,
+    "native_rank_id": -1,
+    "required_class": -1,
+    "level_packed_high_byte": false,
+    "source_status": "reserved",
+    "response": "empty_rows_and_not_open_notice"
+  },
+  {
+    "id": 89,
+    "name": "E_rl_Total",
+    "queryable": false,
+    "native_rank_id": -1,
+    "required_class": -1,
+    "level_packed_high_byte": false,
+    "source_status": "sentinel_not_queryable",
+    "response": "not_a_list_type"
+  },
+  {
+    "id": 90,
+    "name": "E_rl_MAX",
+    "queryable": false,
+    "native_rank_id": -1,
+    "required_class": -1,
+    "level_packed_high_byte": false,
+    "source_status": "sentinel_not_queryable",
+    "response": "not_a_list_type"
+  }
+]
