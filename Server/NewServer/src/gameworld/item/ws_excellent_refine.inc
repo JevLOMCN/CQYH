@@ -66,7 +66,7 @@ const Settings& Config() {
             char description[512]{};if(!pool.ReadData("AttrDesc",row,description,sizeof(description)))return Settings{};attr.description=description;
             result.attributes.push_back(attr);
         }
-        if(result.equipment.empty()||result.attributes.size()!=398)return Settings{};
+        if(result.equipment.empty()||result.attributes.size()!=410)return Settings{};
         result.enabled=enabled!=0;result.valid=true;return result;
     }();return settings;
 }
@@ -80,6 +80,7 @@ bool Executable(int id) {
 }
 struct Preview {
     CRole* owner=nullptr;UINT32 role=0,session=0;CScene* scene=nullptr;INT64 until=0;
+    int receipt=0;INT64 created=0;int lockA=-1,lockB=-1;
     UINT8 slot=0;ItemInfo before;UINT16 attributes[5]{};
 };
 std::map<UINT32,Preview>& Previews(){static auto* value=new std::map<UINT32,Preview>;return *value;}
@@ -96,6 +97,28 @@ bool Same(const ItemInfo& a,const ItemInfo& b){
     return true;
 }
 const char* Description(int id){for(const auto& attr:Config().attributes)if(attr.id==id)return attr.description.c_str();return nullptr;}
+// Use the same table as equipment tooltips, including skill tier values.
+std::string Describe(const Preview& p){
+    static const auto tips=[]{
+        std::map<int,std::string> t;
+        CTabFile table;char path[1024]{};
+        snprintf(path,sizeof(path),"%s/setting/attribute.txt",CGameWorld::GetInstance().GetConfigPath());
+        if(table.Init(path,1))for(int i=0;i<table.GetRowCount();++i){
+            int id=0;char tip[512]{};
+            if(table.ReadData("AttributeID",i,id)&&id>0&&table.ReadData("Tip",i,tip,sizeof(tip))&&*tip)t[id]=tip;
+        }
+        return t;
+    }();
+    std::string s=reinterpret_cast<const char*>(u8"洗炼预览 第");
+    s+=std::to_string(p.slot+1)+reinterpret_cast<const char*>(u8"格");
+    for(auto id:p.attributes)if(id){
+        s+="  ";
+        const auto it=tips.find(id);
+        if(it!=tips.end())s+=it->second;
+        else s+="#"+std::to_string(id);
+    }
+    return s;
+}
 void NotReady(CRole* role,int attribute){
     std::string text=reinterpret_cast<const char*>(u8"该装备的完整洗炼属性尚未全部开放");
     if(const char* description=Description(attribute)){text+=reinterpret_cast<const char*>(u8"（");text+=description;text+=reinterpret_cast<const char*>(u8"）");}
@@ -137,10 +160,12 @@ INT32 CItemBag::WsExcellentRefine(UINT8 slot,INT32 firstLock,INT32 secondLock,bo
     auto& states=Previews();const auto now=CGameWorld::GetInstance().GetGameFrame();
     if(confirm){
         auto found=states.find(m_pOwner->GetObjID());if(found==states.end())return errItemCannotUse;
-        const Preview preview=found->second;states.erase(found); // One use, before validation/mutation.
+        const Preview preview=found->second;
         if(preview.owner!=m_pOwner||preview.role!=m_pOwner->GetObjID()||preview.session!=m_pOwner->GetSessionID()||preview.scene!=m_pOwner->GetScene()||
            preview.until<now||preview.slot!=slot||!Same(preview.before,item->m_iteminfo))return errItemCannotUse;
         for(unsigned i=0;i<5;++i)if(preview.attributes[i]&&!Executable(preview.attributes[i])){NotReady(m_pOwner,preview.attributes[i]);return errItemCannotUse;}
+        states.erase(found);
+        INF("excellent confirmed role=%u slot=%u",preview.role,slot);
         for(unsigned i=0;i<5;++i)item->m_iteminfo.SetRandomAttribute(i,preview.attributes[i]);
         CCliMessageHandler::GetInstance().DoSendItemChange(m_pOwner,item);
         if(item->m_pTemplate->m_byLog)CCliMessageHandler::GetInstance().DoDLChangeItem(m_pOwner->GetServerGroup(),m_pOwner->GetObjID(),ITEMLOG_RANDOMIZE,item->m_iteminfo);
@@ -148,25 +173,50 @@ INT32 CItemBag::WsExcellentRefine(UINT8 slot,INT32 firstLock,INT32 secondLock,bo
     }
     if(firstLock < -1||firstLock>4||secondLock < -1||secondLock>4||(firstLock>=0&&firstLock==secondLock))return errItemInvalidPos;
     const int locks=(firstLock>=0)+(secondLock>=0),maximum=price->second.maximum;
-    for(int index:{firstLock,secondLock})if(index>=0&&(index>=maximum||!item->m_iteminfo.GetRandomAttribute(index)))return errItemCannotUse;
+    // Bind locks to the active preview of this exact item, otherwise use
+    // equipped values on first insertion. Never take attribute IDs from the client.
+    UINT16 kept[5]{};
+    if(locks){
+        const auto pending=states.find(m_pOwner->GetObjID());
+        const Preview* source=nullptr;
+        if(pending!=states.end()){
+            const auto& p=pending->second;
+            if(p.owner==m_pOwner&&p.role==m_pOwner->GetObjID()&&p.session==m_pOwner->GetSessionID()&&
+               p.scene==m_pOwner->GetScene()&&p.slot==slot&&p.before.m_llGuid==item->m_iteminfo.m_llGuid){
+                if(p.until<now||p.created>now||!Same(p.before,item->m_iteminfo))return errItemCannotUse;
+                source=&p;
+            }
+        }
+        for(int index:{firstLock,secondLock})if(index>=0){
+            if(index>=maximum)return errItemInvalidPos;
+            const UINT16 value=source?source->attributes[index]:item->m_iteminfo.GetRandomAttribute(index);
+            if(!value)return errItemInvalidPos;
+            kept[index]=value;
+        }
+    }
     const Cost& cost=price->second.costs[locks];const int level=cost.item[0]-111140;
     struct Weighted {int id,weight,group,skill;};std::vector<Weighted> choices;INT64 total=0;
+    std::vector<Weighted> rare;int rareWeight=0;
     for(const auto& attr:config.attributes){
         const int weight=attr.rate[level][locks];
         if(!weight||!(attr.classes&(1u<<cls))||!(attr.equipment&(1u<<(type-1))))continue;
         if(!Executable(attr.id)){INF("ws_excellent_refine_not_ready role=%u equipment=%d attribute=%d",m_pOwner->GetObjID(),item->m_iteminfo.m_nTemplateID,attr.id);NotReady(m_pOwner,attr.id);return errItemCannotUse;}
+        if(attr.id>=61331&&attr.id<=61342){
+            if(weight>10000-rareWeight)return errItemCannotUse;
+            rareWeight+=weight;rare.push_back({attr.id,weight,attr.group,0});continue;
+        }
         choices.push_back({attr.id,weight,attr.group,attr.skill});total+=weight;if(total>2147483647)return errItemCannotUse;
     }
     if(choices.empty()||!total)return errItemCannotUse;
     std::map<int,int> groupCounts;int skillCount=0;
     for(int index:{firstLock,secondLock})if(index>=0){
-        const int id=item->m_iteminfo.GetRandomAttribute(index);int group=0,skill=0;
+        const int id=kept[index];int group=0,skill=0;
         for(const auto& attr:config.attributes)if(attr.id==id){group=attr.group;skill=attr.skill;break;}
         if(!group)group=WsExcellentLegacyType(id);
         if(!group||++groupCounts[group]>3||(skill&&++skillCount>1))return errItemCannotUse;
     }
 
-    for(int index:{firstLock,secondLock})if(index>=0&&!Executable(item->m_iteminfo.GetRandomAttribute(index))){NotReady(m_pOwner,item->m_iteminfo.GetRandomAttribute(index));return errItemCannotUse;}
+    for(int index:{firstLock,secondLock})if(index>=0&&!Executable(kept[index])){NotReady(m_pOwner,kept[index]);return errItemCannotUse;}
     struct Take {Item* item;UINT8 container,slot;INT32 count,before;};std::vector<Take> takes;
     for(int part=0;part<2;++part){
         if(!cost.item[part])continue;
@@ -181,10 +231,11 @@ INT32 CItemBag::WsExcellentRefine(UINT8 slot,INT32 firstLock,INT32 secondLock,bo
     }
     if(GetMoney(MONEYTYPE_02,TRUE)<cost.gold)return errItemNotEnoughMoneytype02;
     Preview preview;preview.owner=m_pOwner;preview.role=m_pOwner->GetObjID();preview.session=m_pOwner->GetSessionID();preview.scene=m_pOwner->GetScene();
+    preview.created=now;preview.lockA=firstLock;preview.lockB=secondLock;
     preview.until=now+CONVERT_TIME(config.ttl);preview.slot=slot;preview.before=item->m_iteminfo;
-    for(int index:{firstLock,secondLock})if(index>=0)preview.attributes[index]=item->m_iteminfo.GetRandomAttribute(index);
-    // User-approved uniform1..Max, with the lower bound raised to locked count.
-    const int low=(std::max)(1,locks),count=low+g_Random(maximum-low+1);int generated=locks;
+    for(int index:{firstLock,secondLock})if(index>=0)preview.attributes[index]=kept[index];
+    // Roll at least one unlocked line, retaining each selected slot.
+    const int low=locks+1,count=low+g_Random(maximum-low+1);int generated=locks;
     // The current help promises <=3 of a basic type and <=1 skill trait.
     // Count locked slots too, and prove remaining capacity before selection.
     std::set<int> basicTypes;bool hasSkill=false;
@@ -193,6 +244,20 @@ INT32 CItemBag::WsExcellentRefine(UINT8 slot,INT32 firstLock,INT32 secondLock,bo
     for(int group:basicTypes)capacity+=(std::max)(0,3-groupCounts[group]);
     if(capacity<count-generated)return errItemCannotUse;
     for(int index=0;index<maximum&&generated<count;++index){
+        if(preview.attributes[index])continue;
+        // Each eligible rare group owns its own basis-point interval.
+        // Locked or previously rolled groups fall through to the normal pool.
+        int bp=g_Random(10000);
+        for(const auto& v:rare){
+            if(bp<v.weight){
+                if(!groupCounts[v.group]){
+                    preview.attributes[index]=static_cast<UINT16>(v.id);
+                    ++generated;++groupCounts[v.group];
+                }
+                break;
+            }
+            bp-=v.weight;
+        }
         if(preview.attributes[index])continue;
         INT64 available=0;
         for(const auto& choice:choices)if(groupCounts[choice.group]<3&&(!choice.skill||skillCount<1))available+=choice.weight;
@@ -224,6 +289,7 @@ INT32 CItemBag::WsExcellentRefine(UINT8 slot,INT32 firstLock,INT32 secondLock,bo
     }
     CheckWeight();
     cqyh::achievement::RecordCount(m_pOwner,cqyh::achievement::ExcellentAttributeRefinements);
+    INF("excellent preview role=%u item=%d slot=%u count=%d",preview.role,preview.before.m_nTemplateID,slot,generated);
     for(unsigned i=0;i<5;++i)out[i]=preview.attributes[i];
     return errSuccess;
 }

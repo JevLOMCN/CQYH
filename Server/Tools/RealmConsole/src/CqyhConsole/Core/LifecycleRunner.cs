@@ -80,6 +80,8 @@ public sealed class LifecycleRunner
         Current = action;
         var root = string.IsNullOrWhiteSpace(workingRoot) ? settings.RuntimeRoot : workingRoot;
         var captured = new List<string>();
+        var accountLog = new FileInfo(Path.Combine(root, "logs", "ws-account-stderr.log"));
+        var logStart = accountLog.Exists ? accountLog.Length : 0L;
         void Capture(string text)
         {
             lock (captured) captured.Add(text);
@@ -167,13 +169,7 @@ public sealed class LifecycleRunner
                 if (nativeDll != null)
                     AppendNativeDllFailureHints(root, nativeDll, Capture);
                 else
-                    AppendAccountFailureHints(root, captured, Capture);
-                if (nativeDll == null && AccountServerProcessManager.NeedsForceStop(settings))
-                {
-                    Capture("—— 检测到账号服可能仍占用端口（启动失败后的僵尸进程）——");
-                    Capture("请在「开关」页点「强制结束本区账号服」，或运行：");
-                    Capture("powershell -File server.ps1 -Action WsStopAccount -ForceAccount");
-                }
+                    AppendAccountFailureHints(root, captured, Capture, logStart);
             }
             return process.ExitCode;
         }
@@ -288,14 +284,26 @@ public sealed class LifecycleRunner
         }
     }
 
-    static void AppendAccountFailureHints(string runtimeRoot, List<string> captured, Action<string> capture)
+    static void AppendAccountFailureHints(string runtimeRoot, List<string> captured, Action<string> capture, long logStart)
     {
         try
         {
             var joined = string.Join('\n', captured);
             var stderrPath = Path.Combine(runtimeRoot, "logs", "ws-account-stderr.log");
-            var stderrTail = File.Exists(stderrPath) ? MysqlPreflight.ReadErrorLogTail(stderrPath, 40) : "";
-
+            var stderrTail = "";
+            if (File.Exists(stderrPath))
+            {
+                using var stream = new FileStream(stderrPath, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete);
+                stream.Position = Math.Max(stream.Length < logStart ? 0 : logStart, stream.Length - 16384);
+                using var reader = new StreamReader(stream);
+                stderrTail = reader.ReadToEnd();
+            }
+            if (stderrTail.Contains("HttpListenerException", StringComparison.Ordinal))
+            {
+                capture("失败原因：账号服 HTTP 认证后端未能启动，请检查本区后端监听地址和系统 HTTP 服务。");
+                capture(stderrTail.Split('\n').First(l => l.Contains("HttpListenerException")));
+                return;
+            }
             // Prefer the real failure — never paper over ParserError / broken hostfxr with 10049 copy.
             var hasPs1ParseError = ServerPs1Fixer.ScriptHasParseError(runtimeRoot, out var ps1Err);
             if (joined.Contains("ParserError", StringComparison.OrdinalIgnoreCase)
@@ -325,9 +333,7 @@ public sealed class LifecycleRunner
                 return;
             }
 
-            if (joined.Contains("account server exited", StringComparison.OrdinalIgnoreCase)
-                || joined.Contains("did not open its expected ports", StringComparison.OrdinalIgnoreCase)
-                || stderrTail.Contains("10049", StringComparison.Ordinal)
+            if (stderrTail.Contains("10049", StringComparison.Ordinal)
                 || stderrTail.Contains("地址无效", StringComparison.Ordinal))
             {
                 capture("—— 账号服启动失败提示 ——");

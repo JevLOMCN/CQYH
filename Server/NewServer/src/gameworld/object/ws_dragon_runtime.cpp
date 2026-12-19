@@ -28,7 +28,10 @@ struct CorePolicy {int expansionGold=5000000;std::array<int,4> inheritance{8,12,
 const CorePolicy& Policy(){static const auto value=[](){CorePolicy result;std::ifstream file("commonconfig/setting/dragon_guard_core.txt");std::string line,key;while(std::getline(file,line)){int n=0;std::istringstream row(line);if(!(row>>key>>n))continue;if(key=="ExpansionGold"&&n>=0&&n<=2000000000)result.expansionGold=n;for(int q=1;q<=4;++q)if(key=="Inheritance"+std::to_string(q)&&n>=0&&n<=1000000)result.inheritance[q-1]=n;}return result;}();return value;}
 Bound& For(CRole* role){auto& b=states[role->GetObjID()];if(b.owner!=role||b.session!=role->GetSessionID()||b.account!=role->GetUserName()){b={};b.owner=role;b.session=role->GetSessionID();b.account=role->GetUserName();}return b;}
 int Tier(CRole* role,int part){
- auto* item=role->GetItemBag()->GetItem(CONSLOT_EQUIPPED,static_cast<UINT8>(part));if(!item||!item->m_pTemplate||!item->m_bAttrEffective||item->m_iteminfo.m_nCurDur<=0)return 0;
+ // The original eight dragon records use 6/7 for the two jewelry positions.
+ // Keep those saved keys stable and look up the physical wrist slots only here.
+ const auto slot=part==6?NES_WRIST_L:part==7?NES_WRIST_R:part;
+ auto* item=role->GetItemBag()->GetItem(CONSLOT_EQUIPPED,static_cast<UINT8>(slot));if(!item||!item->m_pTemplate||!item->m_bAttrEffective||item->m_iteminfo.m_nCurDur<=0)return 0;
  const int id=item->m_pTemplate->m_nTemplateID;auto at=std::lower_bound(std::begin(EquipmentTiers),std::end(EquipmentTiers),id,[](const auto& e,int n){return e.id<n;});return at!=std::end(EquipmentTiers)&&at->id==id?at->tier:0;
 }
 void Invalidate(Bound& b){b.cacheValid=false;b.snapshotDirty=true;}

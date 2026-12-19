@@ -70,7 +70,10 @@ def main():
     dump(RT/'runtime-layout.json',layout)
     dump(ROOT/'开区管理控制台/console.json',{'runtimeRoot':RT.as_posix(),'releaseRoot':ROOT.as_posix(),'python':sys.executable,'protectedRuntimeRoots':[RT.as_posix()]})
     write(RT/'.cqyh-python',sys.executable)
-    write(ROOT/'http/list.txt',f'AccountSrvHost={public}:8011\n\n[服务器列表]\n电信|local1|新服一区|{public}:18701|65280|0|\n')
+    zone_id=layout['realm_id']
+    zone_name=next(srv['Name'] for srv in app['Servers'] if srv['Id']==zone_id)
+    if any(ch in zone_name+zone_id for ch in '|\r\n\0'):raise ValueError('Invalid realm name or ID')
+    write(ROOT/'http/list.txt',f'AccountSrvHost={public}:8011\n\n[服务器列表]\n电信|{zone_id}|{zone_name}|{public}:18701|65280|0|\n')
     # --initialize-insecure applies only to this newly created empty datadir.
     print('Initializing a NEW empty database (no game services are being launched)...',flush=True)
     run([VENDOR/'bin/mysqld.exe','--defaults-file='+str(RT/'my.ini'),'--initialize-insecure'],creationflags=subprocess.CREATE_NO_WINDOW)

@@ -109,19 +109,44 @@ bool MultipleHalfMoonEnemies(CCharacter* owner) {
     auto region=[&](CRegion* r)->BOOL {return count>=2?FALSE:r->TraverseNpc(visit);};
     owner->GetRegion()->Traverse9Region(region);return count>=2;
 }
+// Give the client the same switch aura as manual Half Moon before it
+// predicts a swing. Never remove a manually activated instance.
+static void SyncHalfMoon(CCharacter* owner,bool multiple)
+{
+    constexpr int automaticMark=0x484d4e;
+    if(auto* moon=owner->GetFirstAura(10340)){
+        INT32 marker=0;
+        if(!multiple&&!moon->NeedRemove()&&moon->GetExtraData(0,marker)&&marker==automaticMark)
+            owner->RemoveAura(moon,TRUE);
+        return;
+    }
+    if(!multiple||!Learned(owner,1432))return;
+    auto* mode=Learned(owner,1034);
+    auto* data=CSpellConfig::GetInstance().FindAuraTemplate(10340);
+    if(!mode||!data)return;
+    if(auto* moon=owner->AppendAura(data,owner,owner->GetObjID(),mode->GetExParam(),
+            CONVERT_TIME(7200000),1,1034,mode->GetLevel()))
+        moon->SetExtraData(0,automaticMark);
+}
+void TickHalfMoon(CRole* role)
+{
+    if(!role||role->GetClass()!=clsWarrior||role->GetState()!=rsPlaying||role->IsLoading()
+        ||!role->GetScene()||role->IsDead()||role->GetHp()<=0)return;
+    // Stagger scans across frames. Do not toggle in the middle of a cast.
+    if(((CGameWorld::GetInstance().GetGameFrame()+role->GetObjID())&3u)!=0
+        ||role->IsCasting()||role->GetPendingSpell())return;
+    const bool enabled=SmartHalfMoon(role)&&Learned(role,1034)&&Learned(role,1432)
+        &&!role->IsFreeMode()&&!role->GetFlag().CheckFlag(cfOnMount)
+        &&!role->GetTrade()->IsTrading()&&role->GetStall()->GetStallState()==essNotOpen;
+    if(enabled||role->GetFirstAura(10340))
+        SyncHalfMoon(role,enabled&&MultipleHalfMoonEnemies(role));
+}
 CSpell* SelectAttack(CCharacter* owner,CSpell* requested)
 {
     if(!requested||!SwordAttack(requested->GetID())||!Learned(owner,1030))return requested;
     const auto active=[&](int aura)->CAuraInstance* {auto* state=owner->GetFirstAura(aura);return state&&!state->NeedRemove()?state:nullptr;};
     const bool smart=SmartHalfMoon(owner);const bool multiple=smart&&MultipleHalfMoonEnemies(owner);
-    constexpr int automaticMark=0x484d4e;
-    CAuraInstance* moon=active(10340);
-    if(!smart&&moon){INT32 marker=0;if(moon->GetExtraData(0,marker)&&marker==automaticMark){owner->RemoveAura(moon,TRUE);moon=nullptr;}}
-    if(multiple&&!moon)if(CSpell* mode=Learned(owner,1034))
-        if(CAura* data=CSpellConfig::GetInstance().FindAuraTemplate(10340)){
-            moon=owner->AppendAura(data,owner,owner->GetObjID(),mode->GetExParam(),CONVERT_TIME(7200000),1,1034,mode->GetLevel());
-            if(moon)moon->SetExtraData(0,automaticMark);
-        }
+    SyncHalfMoon(owner,multiple);
     CSpellSet* power=owner->GetSpellBook().GetSpellSet(1032);
     const bool powerReady=power&&power->GetLevel()>=0&&power->GetEquipSlot()>=qssPassiveBegin&&power->GetEquipSlot()<qssPassiveEnd
         &&owner->GetAttr(catPHitCountDown)-1==owner->GetAttr(catPHitNum);
@@ -145,7 +170,11 @@ CSpell* SelectAttack(CCharacter* owner,CSpell* requested)
         {10500,1450,1050},{10510,1451,1051}};
     for(const auto& state:prepared){
         if(requestedID!=state[1]||!active(state[0])||!Learned(owner,state[2]))continue;
-        if(requestedID==1432&&smart&&!multiple)continue;
+        if(requestedID==1431&&multiple&&active(10340)&&Learned(owner,1034)){
+            // A queued thrust can predate the automatic switch. Keep the
+            // original thrust if the new swing cannot pay its own cost.
+            if(auto* group=Learned(owner,1432);group&&affordable(group))continue;
+        }
         CSpell* child=Learned(owner,requestedID);if(!child)continue;
         if(!affordable(child))continue;
         return child; // Normal CastSpell validation still checks costs/CD/target.
@@ -157,7 +186,7 @@ CSpell* SelectAttack(CCharacter* owner,CSpell* requested)
         const int states[][2]={{10510,1451},{10500,1450},{10490,1437},{10430,1436},
             {10420,1435},{10380,1434},{10360,1433},{10340,1432},{10330,1431}};
         for(const auto& state:states){
-            if(state[1]==1432&&smart&&!multiple)continue;
+            if(state[1]==1432&&!Learned(owner,1034))continue;
             if(!active(state[0]))continue;
             CSpell* child=Learned(owner,state[1]);if(!child)continue;
             if(!affordable(child))continue;
@@ -340,8 +369,10 @@ int AttackDamage(CBullet* bullet)
         bullet->SetX(bullet->GetX()*coefficient/RATE_MAX);return mrcTrue;
     }
     if(bullet->GetSpellID()!=1450)return mrcFalse;
-    const int magic[]={25350,25351,25352,30250,30252,30254,30256,30270,30276,45904,45906};
-    const int physical[]={10470,10471,10472,10473,20520,20521,20522,20523,12090,12091,12092,12093,12130,12131,12132,12133};
+    // Only aura TemplateIDs belong here. Guard Arrow 20523 is a spell,
+    // and the current SpecialItem table has no aura 45904.
+    const int magic[]={25350,25351,25352,30250,30252,30254,30256,30270,30276,45906};
+    const int physical[]={10470,10471,10472,10473,20520,20521,20522,12090,12091,12092,12093,12130,12131,12132,12133};
     bool shield=false;
     for(int id:magic)shield=shield || target->GetFirstAura(id)!=nullptr;
     for(int id:physical)shield=shield || target->GetFirstAura(id)!=nullptr;

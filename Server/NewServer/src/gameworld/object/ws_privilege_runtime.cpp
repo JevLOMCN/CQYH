@@ -823,6 +823,7 @@ void CWsPrivilege::OnLogin(CRole* role){
 
 void CWsPrivilege::Tick(CRole* role){
  if(!role)return;
+ cqyh::warrior::TickHalfMoon(role);
  cqyh::warrior::AutoBell(role);
  ProcessDamageProtect(role);
  ProcessBasicProtect(role);

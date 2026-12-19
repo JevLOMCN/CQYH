@@ -7027,6 +7027,14 @@ INT32 CItemBag::_MoveItem(UINT8 srcconslot, UINT8 srcitemslot, UINT8 dstconslot,
         if (exchanged)
             LOG_CHECK_ERROR(client.DoSendItemDelete(m_pOwner, dstconslot, dstitemslot));
         const BOOL sent = client.DoSyncItemBag(m_pOwner);
+        // WS bag snapshots cannot represent an empty equipment container.
+        // Publish the committed equipment view even if its count is zero.
+        if (srcconslot == CONSLOT_EQUIPPED && srcitemslot == NES_MAIN_HAND &&
+            m_cons[CONSLOT_EQUIPPED].find(NES_MAIN_HAND) == m_cons[CONSLOT_EQUIPPED].end())
+        {
+            LOG_CHECK_ERROR(client.DoSyncRoleEquipData(m_pOwner, m_pOwner, 0));
+            LOG_CHECK_ERROR(client.DoSendItemDelete(m_pOwner, CONSLOT_EQUIPPED, NES_MAIN_HAND));
+        }
         LOG_CHECK_ERROR(sent);
     }
     // Defer costume refresh until the committed equipment change has reached the owner.
@@ -7779,6 +7787,33 @@ bool Select(CRole* r,int op){
     auto reply=[&](std::string s){handler.DoOpenDialog(r,npc->GetObjID(),(std::string("<#Dft>")+s).c_str());};
     auto* bag=r->GetItemBag();UINT8 sizes[CONSLOT_COUNT]{};bag->GetContainerSizes(sizes);
     int size=sizes[CONSLOT_DEFAULT];auto now=CGameWorld::GetInstance().GetGameTime();
+    if(op>=874560 && op<=874563){
+        if(npc->GetNpcData()->nTemplateID!=6600)return true;
+        quotes.erase(r->GetObjID());
+        auto page=[&](const char* message){
+            reply(std::string(message)+text(u8"<br>请选择洗练材料，每次兑换 1 个。<#SO:874561>臻淬精华  100万金币<#SO/><#SO:874562>臻淬明珠  200万金币<#SO/><#SO:874563>臻淬宝玉  300万金币<#SO/>"));
+            return true;
+        };
+        if(op==874560)return page(text(u8"兑换洗练材料"));
+        const int ids[]={111140,111143,111144};
+        const int index=op-874561, price=(index+1)*1000000;
+        if(bag->GetMoney(MONEYTYPE_02,TRUE)<price)return page(text(u8"金币不足"));
+        if(bag->SubMoney(MONEYTYPE_02,price,MONEYLOG_BUY_ITEM,npc->GetObjID())!=errSuccess)
+            return page(text(u8"扣款失败，未兑换。"));
+        if(bag->AddItem(ids[index],1,ITEMLOG_SHOP,0,FALSE)!=errSuccess){
+            const int refund=bag->AddMoney(MONEYTYPE_02,price,MONEYLOG_BUY_ITEM,npc->GetObjID());
+            if(refund!=errSuccess){
+                INF("refine_exchange_refund_failed role=%u price=%d",r->GetObjID(),price);
+                return page(text(u8"退款异常，请联系管理员。"));
+            }
+            return page(text(u8"兑换失败，金币已退回，请检查背包空间和负重。"));
+        }
+        handler.DoSaveRole(r,FALSE);
+        INF("refine_exchange role=%u item=%d price=%d",r->GetObjID(),ids[index],price);
+        const char* messages[]={text(u8"兑换成功，获得臻淬精华 ×1"),text(u8"兑换成功，获得臻淬明珠 ×1"),text(u8"兑换成功，获得臻淬宝玉 ×1")};
+        return page(messages[index]);
+    }
+    if(op>=874600 && op<=874998)return true; // Retired dialog actions.
     if(op<875000){
         quotes.erase(r->GetObjID());
         if(op<874256){

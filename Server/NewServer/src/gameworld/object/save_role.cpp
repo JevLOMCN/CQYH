@@ -250,6 +250,8 @@ BOOL CRole::Save(char* pData, UINT32& rdwSize)
 		}
 
 		LOG_PROCESS_ERROR(nRetCode);
+        if (dwBlockSize > capacity - pRoleData->dwLen)
+            CRI("Role save overflow role=%u block=%u used=%u need=%u limit=%u",GetObjID(),i,pRoleData->dwLen,dwBlockSize,capacity);
         LOG_PROCESS_ERROR(dwBlockSize <= capacity - pRoleData->dwLen);
         // Legacy block writers have output-only lengths. Copy only after the
         // block fits, so a wallet extension cannot push later writes off-buffer.

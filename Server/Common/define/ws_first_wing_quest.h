@@ -13,6 +13,7 @@ inline constexpr std::array ExtendedMilestones{
     ExtendedMilestone{10000280,2035,147,147},
     ExtendedMilestone{10000281,2036,147,40},
     ExtendedMilestone{10000277,2037,109,109},
+    ExtendedMilestone{10000276,1948,147,147}, // Scholar: one-time Legend Power introduction.
     ExtendedMilestone{10000282,2039,40,40},
     ExtendedMilestone{10000283,2040,40,40},
     ExtendedMilestone{10000284,2041,147,147},

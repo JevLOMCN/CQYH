@@ -7,6 +7,7 @@ class CAura;
 struct ExtraParam;
 namespace cqyh { namespace warrior {
 CSpell* SelectAttack(CCharacter*,CSpell*);
+void TickHalfMoon(CRole*);
 void AutoBell(CRole*);
 void ForgetAutoBell(CRole*);
 int OnCast(CCharacter*,int family,int phase=0);

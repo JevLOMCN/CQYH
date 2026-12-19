@@ -57,6 +57,10 @@ for r in rows(client/'spell.txt'):
  r={k:v for k,v in r.items()if k in native_fields}
  for k in list(r):
   if k.startswith('SpellCommonAttribute.')and(k.split('.')[-1].startswith(('On','Before','After'))or k.endswith('Node')):r[k]='0'
+ # Native GS supports active cast 1 / instant preparation 2 for this wing.
+ if r['SpellCommonAttribute.ID']=='27136':
+  r['SpellCommonAttribute.CastType']='1'
+  r['SpellCommonAttribute.PrepareType']='2'
  # ApplyAllClass=1 in current client; native class bits cover seven classes.
  r['SpellCommonAttribute.Class']='127';sp.append(r)
 assert len(sp)==3;replace_or_append('spell.txt','SpellCommonAttribute.ID',sp)

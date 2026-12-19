@@ -1,4 +1,4 @@
-using System.Buffers.Binary;
+﻿using System.Buffers.Binary;
 using System.Text;
 using System.IO.Compression;
 
@@ -97,7 +97,7 @@ static class SwvenGameplayCodec
         var r=new byte[b.Length+(52-24)*32];b.CopyTo(r);P16(r,0,op);P16(r,2,checked((ushort)r.Length));return r;
     }
     static void Variable(ReadOnlySpan<byte> b,int minimum){Require(b.Length>=minimum&&b.Length<=65535&&U16(b,2)==b.Length,"Variable frame boundary");}
-    static bool Shared(byte id)=>(id>=2&&id<=64)||(id>=67&&id<=70)||(id>=77&&id<=88)||(id>=100&&id<=102)||(id>=106&&id<=108); // Exact native/common fields and audited equipment/talent wire IDs; excludes WP/109..114.
+    static bool Shared(byte id)=>(id>=2&&id<=64)||(id>=66&&id<=70)||(id>=77&&id<=88)||(id>=100&&id<=102)||(id>=106&&id<=108); // Exact native/common fields and audited equipment/talent wire IDs; excludes WP/109..114.
     // Gate uses Item15 even inside 192-byte guild rows. The game reads Item19.
     internal static byte[] GuildStorage(ReadOnlySpan<byte> b){
         var op=U16(b);
@@ -374,7 +374,7 @@ static class SwvenGameplayCodec
             using(var output=new MemoryStream()){
                 if(op==17)observeItem?.Invoke(0,0,0);
                 output.Write(b[..start]);int at=start,count=0,mainHigh=-1,resourceHigh=-1;var guids=new HashSet<ulong>();var slots=new HashSet<ushort>();
-                while(at<b.Length){var item=Item19(b[at..],out int used);var guid=BinaryPrimitives.ReadUInt64LittleEndian(item.AsSpan(1));
+                while(at<b.Length){var item=Item19(b[at..],out int used);TooltipTotals.Paint(item);var guid=BinaryPrimitives.ReadUInt64LittleEndian(item.AsSpan(1));
                     Require(guids.Add(guid)&&slots.Add((ushort)(item[13]*256+item[14])),"Duplicate item GUID/slot in snapshot");
                     if(item[13]==1)mainHigh=Math.Max(mainHigh,(int)item[14]);
                     if(item[13]==7)resourceHigh=Math.Max(resourceHigh,(int)item[14]);

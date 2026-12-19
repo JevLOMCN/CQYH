@@ -1,5 +1,6 @@
 #include "stdafx.h"
 #include "ws_daygate.h"
+#include "equipment_extra.h"
 #include "ws_wushuang_materials.h"
 #include "drop_generator.h"
 #include "item_mgr.h"
@@ -120,7 +121,7 @@ BOOL CDropGenerator::GenerateDrops(INT32 nServerGroup, const DROP_CHANCE_DATA ch
     INT32 fcm_rate = RATE_MAX;           // Anti-addiction reduction rate
 
     INT32 final_rate = RATE_MAX;         // Final probability
-    bool luckyDrop = false;
+    bool luckyDrop = false; int refineDropPct=0;
     const static INT64 llMaxLootDistance = (g_GWConfig.nLootDistance * POINT_PER_CM) * (g_GWConfig.nLootDistance * POINT_PER_CM);
 
     LOG_PROCESS_ERROR(chances);
@@ -239,6 +240,7 @@ BOOL CDropGenerator::GenerateDrops(INT32 nServerGroup, const DROP_CHANCE_DATA ch
 
     if(GetTypeFromID(srcid)==otNpc&&cqyh::daygate::Active(pOwnerRole,scene))
         final_rate=static_cast<INT32>((std::min)(INT64(INT32_MAX),INT64(final_rate)*3/2));
+    refineDropPct=pOwnerRole && GetTypeFromID(srcid)==otNpc ? cqyh::equipment_extra::Value(pOwnerRole,90) : 0;
     luckyDrop=chance_count > 0 && cqyh::luck::ConsumeForDrop(pOwnerRole, scene, srcid);
     for (INT32 i = 0; i < loop_times; i++)
     {
@@ -250,7 +252,8 @@ BOOL CDropGenerator::GenerateDrops(INT32 nServerGroup, const DROP_CHANCE_DATA ch
                 const bool greenHarvest = GetTypeFromID(srcid) == otDoodad &&
                     GreenDoodadDrop::IsHarvestGroup(chances[nIndex].nDropGroupID);
                 const bool guaranteed=chances[nIndex].nDropChance >= 1000000;
-                const auto rate=luckyDrop && !guaranteed ? (std::min)(INT64(final_rate) * 2, INT64(INT32_MAX)) : final_rate;
+                auto rate=luckyDrop && !guaranteed ? (std::min)(INT64(final_rate) * 2, INT64(INT32_MAX)) : final_rate;
+                if(!guaranteed && refineDropPct>0)rate=(std::min)(INT64(INT32_MAX),INT64(rate)*(100+refineDropPct)/100);
                 CDrop* pDrop = _GenerateOneDrop(nServerGroup, chances + nIndex, greenHarvest ? RATE_MAX : static_cast<INT32>(rate));
                 if (pDrop == NULL)
                     continue;

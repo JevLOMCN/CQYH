@@ -115,52 +115,118 @@ def account_arguments(config):
             "--listen-alias", config["account_alias"], "--class-availability"]
 
 
-def kill_pid_tree(pid):
-    subprocess.run(["taskkill.exe", "/F", "/T", "/PID", str(int(pid))],
-                   capture_output=True, creationflags=subprocess.CREATE_NO_WINDOW)
-
-
-def _record_pid_definitely_exited(control, pid):
-    """Only ignore a stale PID after Win32 positively confirms termination.
-
-    Access denied, unreadable identity and query failures remain protected.
-    """
-    import ctypes
-    handle = control.k.OpenProcess(0x1000, False, int(pid))
-    if not handle:
-        return ctypes.get_last_error() == 87  # ERROR_INVALID_PARAMETER: no such PID
+def account_process_matches_runtime(control, pid, runtime, config):
+    ident = control.identity(int(pid))
+    if ident is None:
+        return False
+    image = account_image_path(runtime, config)
+    if _path_cf(ident["path"]) == _path_cf(str(image)):
+        return True
     try:
-        code = ctypes.c_uint()
-        return bool(control.k.GetExitCodeProcess(handle, ctypes.byref(code)) and code.value != 259)
-    finally:
-        control.k.CloseHandle(handle)
+        return Path(ident["path"]).resolve().parent == image.parent.resolve()
+    except OSError:
+        return False
+
+
+def partition_account_pids(control, pids, runtime, config):
+    local, foreign = [], []
+    for pid in sorted({int(p) for p in pids}):
+        ident = control.identity(int(pid))
+        if ident is None:
+            foreign.append(pid)
+            continue
+        if Path(ident["path"]).name.casefold() != "wsaccountserver.exe":
+            continue
+        if account_process_matches_runtime(control, pid, runtime, config):
+            local.append(pid)
+        else:
+            foreign.append(pid)
+    return local, foreign
+
+
+def _ignored_listener_pid(owner):
+    return owner is None or int(owner) in (0, 4)
+
+
+def port_owned_by_account(control, port, pid):
+    owner = control.listener(port)
+    if _ignored_listener_pid(owner):
+        return control.tcp_open(int(port))
+    return int(owner) == int(pid)
+
+
+def account_listener_owner_ok(control, config, pid):
+    pid = int(pid)
+    for port in account_ports(config):
+        if not port_owned_by_account(control, port, pid):
+            return False
+    class_port = class_availability_port(config)
+    owner = control.listener(class_port)
+    if _ignored_listener_pid(owner):
+        return control.tcp_open(class_port)
+    return int(owner) == pid
+
+
+def primary_account_pid(control, config, local_pids):
+    local = sorted({int(p) for p in local_pids})
+    if not local:
+        return None
+    main = int(config["account_main_port"])
+    owner = control.listener(main)
+    if owner is not None and int(owner) in local:
+        return int(owner)
+    if len(local) == 1:
+        return local[0]
+    return None
+
+
+def write_account_record(runtime, control, pid, config):
+    exe = account_image_path(runtime, config)
+    identity = control.identity(int(pid))
+    if identity is None:
+        raise RuntimeError("Cannot adopt account server PID " + str(pid) + "; process vanished")
+    item = {"pid": int(pid), "exe": str(exe.resolve()), "identity": identity,
+            "started": dt.datetime.now(dt.timezone.utc).isoformat()}
+    (runtime / "ws-account-process.json").write_text(json.dumps(item, indent=2), encoding="utf-8")
+    return item
+
+
+def try_adopt_local_account(runtime, control, config):
+    orphans = collect_account_pids(runtime, control, config)
+    local, foreign = partition_account_pids(control, orphans, runtime, config)
+    if foreign or not local:
+        return None
+    pid = primary_account_pid(control, config, local)
+    if pid is None or not account_listener_owner_ok(control, config, pid):
+        return None
+    write_account_record(runtime, control, pid, config)
+    return pid
 
 
 def collect_account_pids(runtime, control, config):
+    # Never infer ownership from a stale PID or a shared HTTP.sys listener.
+    image = _path_cf(account_image_path(runtime, config))
     pids = set()
-    item = record(runtime)
-    if item and item.get("pid") and not _record_pid_definitely_exited(control, int(item["pid"])):
-        pids.add(int(item["pid"]))
-    image = account_image_path(runtime, config)
-    image_cf = str(image).casefold()
-    for port in account_ports(config):
-        lp = control.listener(port)
-        if lp is not None:
-            pids.add(int(lp))
-    table = control._process_table()
-    for pid, (ppid, name) in table.items():
+    for pid, (_, name) in control._process_table().items():
         if name.casefold() != "wsaccountserver.exe":
             continue
         ident = control.identity(pid)
-        if ident and _path_cf(ident["path"]) == image_cf:
+        if ident and _path_cf(ident["path"]) == image:
             pids.add(int(pid))
-        elif ident and "wsaccountserver.exe" in _path_cf(ident["path"]):
-            try:
-                if Path(ident["path"]).resolve().parent == image.parent.resolve():
-                    pids.add(int(pid))
-            except OSError:
-                pass
     return sorted(pids)
+
+
+def wait_account_release(control, config, seconds=8):
+    deadline = time.monotonic() + seconds
+    while True:
+        busy = [(port, control.listener(port)) for port in account_ports(config)]
+        busy = [(port, pid) for port, pid in busy if pid is not None]
+        if not busy:
+            return
+        if time.monotonic() >= deadline:
+            detail = ", ".join(f"{port} (PID {pid})" for port, pid in busy)
+            raise RuntimeError("Account port(s) still occupied: " + detail + "; no foreign service was stopped")
+        time.sleep(.2)
 
 
 def clear_account_record(runtime):
@@ -170,31 +236,18 @@ def clear_account_record(runtime):
 
 
 def account_force_stop(runtime, control, config, seconds=30):
-    pids = collect_account_pids(runtime, control, config)
-    if not pids:
-        clear_account_record(runtime)
-        print("No WS account server processes found for this runtime.", flush=True)
-        return
-    print("Force-stopping WS account server tree: " + ", ".join(str(p) for p in pids), flush=True)
-    for pid in list(pids):
-        try:
-            control._terminate_pid(pid)
-        except Exception:
-            pass
-        kill_pid_tree(pid)
-    end = time.monotonic() + seconds
-    while time.monotonic() < end:
-        live = [p for p in pids if control.identity(p) is not None]
-        if not live:
-            break
-        for pid in live:
-            kill_pid_tree(pid)
+    image = _path_cf(account_image_path(runtime, config))
+    for pid in collect_account_pids(runtime, control, config):
+        ident = control.identity(pid)
+        if ident and _path_cf(ident["path"]) == image:
+            control.terminate_owned({"pid": pid, "identity": ident})
+    deadline = time.monotonic() + seconds
+    while collect_account_pids(runtime, control, config):
+        if time.monotonic() >= deadline:
+            raise RuntimeError("Local account process did not exit")
         time.sleep(.25)
     clear_account_record(runtime)
-    still = collect_account_pids(runtime, control, config)
-    if still:
-        raise RuntimeError("Account server still running after force stop: " + ", ".join(str(p) for p in still))
-    print("WS account server force stop complete.", flush=True)
+    wait_account_release(control, config)
 
 
 def account_graceful_stop(runtime, control, config, seconds=30):
@@ -204,6 +257,7 @@ def account_graceful_stop(runtime, control, config, seconds=30):
             account_force_stop(runtime, control, config, seconds=seconds)
         else:
             clear_account_record(runtime)
+            wait_account_release(control, config)
         return
     subprocess.run([sys.executable, str(Path(__file__).resolve()), "_signal-account", "--runtime", str(runtime)],
                    check=True, creationflags=subprocess.CREATE_NO_WINDOW)
@@ -213,6 +267,9 @@ def account_graceful_stop(runtime, control, config, seconds=30):
     if account_alive(control, item, runtime, config):
         print("Graceful account shutdown timed out; forcing process tree…", flush=True)
         account_force_stop(runtime, control, config, seconds=seconds)
+    else:
+        clear_account_record(runtime)
+        wait_account_release(control, config)
 
 
 def status(runtime, control):
@@ -221,7 +278,7 @@ def status(runtime, control):
     account = account_alive(control, item, runtime, config)
     game = control.status(control.load())
     ports = {str(port): control.listener(port) is not None for port in
-             account_ports(config) + [int(config["ws_endpoint"].rsplit(":", 1)[1]), 33360]}
+             account_ports(config) + [int(config["ws_endpoint"].rsplit(":", 1)[1]), int(config.get("shared_mysql_port", 33360))]}
     class_port = class_availability_port(config)
     class_owned = bool(account and control.listener(class_port) == item["pid"])
     return {"ready": bool(account and game["ready"] and all(ports.values()) and class_owned),
@@ -233,23 +290,39 @@ def status(runtime, control):
             "full_settings_sync_complete": False}
 
 
-def account_start(runtime, control, config):
+def account_start(runtime, control, config, auto_clean=True, retry_http=True):
     item = record(runtime)
     if account_alive(control, item, runtime, config):
         if control.listener(class_availability_port(config)) != item["pid"]:
             raise RuntimeError("Owned WS account server lacks its class-display listener; normal stop/publish/start required")
         print("Reused owned WS account server: PID " + str(item["pid"]), flush=True)
         return
+    adopted = try_adopt_local_account(runtime, control, config)
+    if adopted is not None:
+        print("Adopted local WS account server already listening: PID " + str(adopted), flush=True)
+        return
     orphans = collect_account_pids(runtime, control, config)
     if orphans:
-        raise RuntimeError(
-            "Account port(s) already owned by leftover WsAccountServer PID(s) "
-            + ", ".join(str(p) for p in orphans)
-            + "; run ws_runtime.py stop-account --force or console「强制结束本区账号服」 first")
-    # Never stop a foreign service just to acquire its port.
-    for port in account_ports(config):
-        if control.listener(port) is not None:
-            raise RuntimeError(f"Account port {port} is occupied; no existing process was stopped")
+        local, foreign = partition_account_pids(control, orphans, runtime, config)
+        if foreign:
+            raise RuntimeError(
+                "Account port(s) owned by foreign process PID(s) "
+                + ", ".join(str(p) for p in foreign)
+                + "; refusing to kill non-runtime WsAccountServer")
+        if auto_clean:
+            print("Leftover local WsAccountServer on account ports; auto stop-account --force…", flush=True)
+            account_force_stop(runtime, control, config)
+            orphans = collect_account_pids(runtime, control, config)
+            if orphans:
+                raise RuntimeError(
+                    "Account port(s) still owned after auto-clean PID(s) "
+                    + ", ".join(str(p) for p in orphans))
+        else:
+            raise RuntimeError(
+                "Account port(s) already owned by leftover WsAccountServer PID(s) "
+                + ", ".join(str(p) for p in orphans)
+                + "; run ws_runtime.py stop-account --force-account or console「强制结束本区账号服」 first")
+    wait_account_release(control, config)
     exe = account_image_path(runtime, config)
     cfg = resolve_runtime_path(runtime, config["account_config"])
     if not exe.is_file() or not cfg.is_file():
@@ -261,6 +334,8 @@ def account_start(runtime, control, config):
     logs.mkdir(exist_ok=True)
     print("Starting WsAccountServer.exe from " + str(exe.resolve()) + " (cwd=" + str(exe.parent) + ")", flush=True)
     # Retain startup evidence without printing config/password/ticket contents.
+    err_path = logs / "ws-account-stderr.log"
+    offset = err_path.stat().st_size if err_path.exists() else 0
     with (logs / "ws-account-stdout.log").open("ab") as stdout, (logs / "ws-account-stderr.log").open("ab") as stderr:
         launch_cfg = dict(config)
         launch_cfg["account_exe"] = str(exe)
@@ -278,12 +353,19 @@ def account_start(runtime, control, config):
     deadline = time.monotonic() + 30
     while time.monotonic() < deadline:
         if not account_alive(control, item, runtime, config):
+            with err_path.open("rb") as err:
+                err.seek(offset)
+                failure = err.read(16384)
+            if retry_http and b"HttpListenerException (6)" in failure and process.poll() is not None:
+                clear_account_record(runtime)
+                print("HTTP listener handle invalid; retrying once after release", flush=True)
+                time.sleep(1)
+                return account_start(runtime, control, config, auto_clean, retry_http=False)
             raise RuntimeError(
-                "WS account server exited during startup; inspect logs/ws-account-stderr.log "
-                "(SocketException 10049 usually means ws_endpoint IP is not bindable on this NIC; "
-                "use a local NIC IP, not the elastic public IP)")
-        if all(control.listener(port) is not None for port in
-               account_ports(config)) and control.listener(class_availability_port(config)) == process.pid:
+                "WS account server exited during startup; inspect logs/ws-account-stderr.log")
+        if all(control.listener(port) == process.pid or
+               (port == int(config["backend_port"]) and control.listener(port) == 4)
+               for port in account_ports(config)):
             print("Started WS account server: PID " + str(process.pid), flush=True)
             return
         time.sleep(.25)
@@ -317,7 +399,7 @@ def signal_account(runtime, control):
         k.FreeConsole()
 
 
-def execute(action, runtime, control, force_account=False):
+def execute(action, runtime, control, force_account=False, auto_clean_account=True):
     config = layout(runtime)
     force_only = force_account
     if action == "status":
@@ -333,7 +415,7 @@ def execute(action, runtime, control, force_account=False):
             (Path(__file__).resolve().parent / 'reference/quest.txt'),
             runtime/'bin/commonconfig/setting/quest.txt',
             runtime/'bin/commonconfig/setting/ws_quest_teleports.txt')
-        account_start(runtime, control, config)
+        account_start(runtime, control, config, auto_clean=auto_clean_account)
         subprocess.run(["powershell.exe", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File",
                         str(runtime / "server.ps1"), "Start"], check=True, cwd=runtime)
         result = status(runtime, control)
@@ -346,6 +428,15 @@ def execute(action, runtime, control, force_account=False):
         live_guard = control.listener(8810)
         if live_guard is not None and not (guard and control.alive(guard) and live_guard == guard["pid"]):
             raise RuntimeError("A different game stack owns Guard; refusing to stop its shared MySQL")
+        if live_guard is not None and hasattr(control, "guard_snapshot"):
+            owned = {r["pid"] for r in state["processes"].values()
+                     if control.alive(r) and Path(r["identity"]["path"]).resolve().is_relative_to(runtime.resolve())}
+            snapshot = control.guard_snapshot()
+            if not snapshot["authenticated"]:
+                raise RuntimeError("Guard authentication failed; shutdown cancelled")
+            foreign = {r["pid"] for r in snapshot["processes"] if r["pid"] and r["pid"] not in owned}
+            if foreign:
+                raise RuntimeError(f"Guard reports unowned PID(s) {sorted(foreign)}; refusing cross-realm stop")
         # Keep the authenticated account backend until the game has drained and
         # saved through Guard. Never replace this with process termination.
         subprocess.run([sys.executable, str(runtime / "control.py"), "stop"], check=True, cwd=runtime)
@@ -366,16 +457,19 @@ if __name__ == "__main__":
     p.add_argument("--runtime", type=Path, default=default)
     p.add_argument("--force-account", action="store_true",
                    help="With stop-account: skip graceful CTRL+C and kill WsAccountServer process tree")
+    p.add_argument("--no-auto-clean-account", action="store_true",
+                   help="With start: do not auto force-stop leftover local WsAccountServer zombies")
     args = p.parse_args()
     try:
         if os.name != "nt":
             raise RuntimeError("WS lifecycle currently requires Windows")
         runtime = args.runtime.resolve()
         control = load_control(runtime)
+        auto_clean = not args.no_auto_clean_account
         if args.action == "_signal-account":
             signal_account(runtime, control)
         elif args.action == "status":
-            execute(args.action, runtime, control, args.force_account)
+            execute(args.action, runtime, control, args.force_account, auto_clean)
         else:
             import msvcrt
             # One user-facing lock covers both account + existing game CLI.
@@ -386,7 +480,7 @@ if __name__ == "__main__":
                 lock.seek(0)
                 msvcrt.locking(lock.fileno(), msvcrt.LK_NBLCK, 1)
                 try:
-                    execute(args.action, runtime, control, args.force_account)
+                    execute(args.action, runtime, control, args.force_account, auto_clean)
                 finally:
                     lock.seek(0); msvcrt.locking(lock.fileno(), msvcrt.LK_UNLCK, 1)
     except Exception as error:

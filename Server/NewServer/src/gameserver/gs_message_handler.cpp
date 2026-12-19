@@ -30,6 +30,7 @@
 
 #include "game_world.h"
 #include "message_handler.h"
+#include "world_boss_notice.h"
 #include "rsa_sign.h"
 //#include "scenemgr.h"
 
@@ -1110,7 +1111,10 @@ BOOL CGSMessageHandler::DoDBSaveRoleData(CRole* poRole, BOOL bSaveToFile)
 	pMsg->dwClientSessionID = poRole->GetSessionID();
 	pMsg->dwRoleID = poRole->GetObjID();
 
-	pMsg->dwDataSize = MAX_MESSAGE_SIZE - sizeof(G2D_SAVE_ROLE_DATA);
+	// DBServer reserves 48 bytes in each 64 KiB role slot.
+    enum : UINT32 { payloadLimit = 64 * 1024 - 48 };
+    static_assert(payloadLimit + sizeof(G2D_SAVE_ROLE_DATA) <= MAX_MESSAGE_SIZE);
+    pMsg->dwDataSize = payloadLimit;
 	nRetCode = poRole->Save(pMsg->RoleData, pMsg->dwDataSize);
 	LOG_PROCESS_ERROR(nRetCode);
 
@@ -4460,6 +4464,7 @@ struct CTraveseSceneSpawnNpc
                         if (persistentBoss) {
                             INF("[WorldBoss] spawned persistent template=%d scene=%d instance=%d npc=%u",
                                 m_nNpcTemplateID, nSceneTempID, poScene->GetSceneID(), poNpc->GetObjID());
+                            cqyh::world_boss::Announce(m_nNpcTemplateID,nSceneTempID,poNpc->GetObjID());
                             break; // one living scheduled leader per template/scene
                         }
 						poScene->AddNpcLiveTimer(poNpc->GetObjID(), m_dwSuicideTime);

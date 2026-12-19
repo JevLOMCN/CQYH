@@ -14,14 +14,14 @@ common=r'''
 #include <vector>
 using INT32=int;using INT64=long long;using UINT32=unsigned;using BOOL=int;
 constexpr int TRUE=1,clsWarrior=0,clsSpear=5,otRole=0,qssPassiveBegin=1,qssPassiveEnd=7;
-constexpr int catPHitCountDown=1,catPHitNum=2,catMaxMp=3,satModifierCostValue=1,satModifierCostValuePct=2,RATE_MAX=10000;
+constexpr int catPHitCountDown=1,catPHitNum=2,catMaxMp=3,satModifierCostValue=1,satModifierCostValuePct=2,satSwitchSpell=3,satInitialCostValue=4,satInitialCostValuePct=5,RATE_MAX=10000;
 int CONVERT_TIME(int x){return x;}
-struct CSpell{int id=0,cost=0,pct=0;int GetID(){return id;}int GetLevel(){return 1;}int GetConsumeAttr(int n){return n==satModifierCostValue?cost:pct;}void* GetExParam(){return nullptr;}};
-struct CSpellSet{CSpell spell{};int level=1,slot=2;int GetLevel(){return level;}int GetEquipSlot(){return slot;}CSpell* GetSpell(){return &spell;}};
+struct CSpell{int id=0,cost=0,pct=0;int GetAttr(int){return 0;}int GetID(){return id;}int GetLevel(){return 1;}int GetConsumeAttr(int n){return n==satModifierCostValue?cost:n==satModifierCostValuePct?pct:0;}void* GetExParam(){return nullptr;}};
+struct CSpellSet{CSpell spell{};int level=1,slot=2;int GetLevel(){return level;}int GetRuneSlot(){return 0;}int GetEquipSlot(){return slot;}CSpell* GetSpell(){return &spell;}};
 struct Book{std::map<int,CSpellSet> sets;CSpellSet* GetSpellSet(int id){auto i=sets.find(id);return i==sets.end()?nullptr:&i->second;}};
 struct CAura{int id=0;};
 struct CAuraInstance{int id=0,spell=0,marker=0;bool pending=false,removed=false;bool NeedRemove(){return pending||removed;}BOOL GetExtraData(int,int& x){x=marker;return 1;}void SetExtraData(int,int n){marker=n;}int GetSpellID(){return spell;}};
-struct CSpellConfig{static CSpellConfig& GetInstance(){static CSpellConfig x;return x;}CAura* FindAuraTemplate(int id){static CAura a;a.id=id;return &a;}};
+struct CSpellConfig{static CSpellConfig& GetInstance(){static CSpellConfig x;return x;}CSpell* FindSpellTemplate(int,int,int){return nullptr;}CAura* FindAuraTemplate(int id){static CAura a;a.id=id;return &a;}};
 struct CCharacter{int cls=0,mp=100,maximum=100,countdown=3,count=0,created=0;bool smart=false,multiple=false;Book book;std::map<int,CAuraInstance> auras;
  int GetObjType(){return otRole;}int GetClass(){return cls;}Book& GetSpellBook(){return book;}int GetAttr(int n){return n==catPHitCountDown?countdown:n==catPHitNum?count:maximum;}int GetMp(){return mp;}
  unsigned GetObjID(){return 123;}CAuraInstance* GetFirstAura(int id){auto i=auras.find(id);return i==auras.end()||i->second.removed?nullptr:&i->second;}
@@ -32,7 +32,7 @@ namespace cqyh {namespace warrior {
 CSpell* Learned(CCharacter* o,int id){if(!o||o->cls!=clsWarrior)return nullptr;auto* x=o->book.GetSpellSet(id);return x&&x->GetLevel()>=0?x->GetSpell():nullptr;}
 bool SmartHalfMoon(CCharacter* o){return o->smart;}bool MultipleHalfMoonEnemies(CCharacter* o){return o->multiple;}
 '''
-common+=function(war,'bool SwordAttack(')+'\n'+function(war,'CSpell* SelectAttack(')+r'''
+common+=function(war,'bool SwordAttack(')+'\n'+function(war,'static void SyncHalfMoon(')+'\n'+function(war,'CSpell* SelectAttack(')+r'''
 }namespace spear {
 CSpell* Learned(CCharacter* o,int id){if(!o||o->cls!=clsSpear)return nullptr;auto* x=o->book.GetSpellSet(id);return x&&x->GetLevel()>=0?x->GetSpell():nullptr;}
 bool SmartSweep(CCharacter* o){return o->smart;}bool MultipleSweepEnemies(CCharacter* o){return o->multiple;}
@@ -54,7 +54,14 @@ int main(){
  }
  {auto o=Warrior();o.Buff(10340);o.mp=1;o.book.sets[1432].spell.cost=2;Check(cqyh::warrior::SelectAttack(&o,&o.book.sets[1432].spell)->id==1030);Check(o.mp==1);}
  {auto o=Warrior();o.Buff(10360);o.auras[10360].pending=true;Check(cqyh::warrior::SelectAttack(&o,&o.book.sets[1433].spell)->id==1030);}
- {auto o=Warrior();o.Buff(10340);o.smart=true;o.multiple=false;Check(cqyh::warrior::SelectAttack(&o,&o.book.sets[1432].spell)->id==1030);}
+ {auto o=Warrior();o.Buff(10340);o.smart=true;o.multiple=false;Check(cqyh::warrior::SelectAttack(&o,&o.book.sets[1432].spell)->id==1432);Check(!o.auras[10340].removed);}
+ {auto o=Warrior();o.smart=true;o.multiple=true;o.Buff(10330);
+  auto choose=[&](int id){return cqyh::warrior::SelectAttack(&o,&o.book.sets[id].spell)->id;};
+  Check(choose(1431)==1432);Check(choose(1432)==1432);Check(o.created==1);
+  o.Buff(10360);Check(choose(1433)==1433);o.auras[10360].pending=true;Check(choose(1433)==1432);
+  o.multiple=false;Check(choose(1432)==1431);Check(o.auras[10340].removed);
+  o.multiple=true;o.mp=1;o.book.sets[1432].spell.cost=2;Check(choose(1431)==1431);
+  o.smart=false;Check(choose(1432)==1431);Check(o.auras[10340].removed);}
  {auto o=Warrior();o.book.sets[1032].slot=0;o.count=2;Check(cqyh::warrior::SelectAttack(&o,&o.book.sets[1430].spell)->id==1030);}
  {auto o=Warrior();o.book.sets[1032].level=-1;o.count=2;Check(cqyh::warrior::SelectAttack(&o,&o.book.sets[1430].spell)->id==1030);}
  {auto o=Warrior();o.smart=true;o.multiple=true;Check(cqyh::warrior::SelectAttack(&o,&o.book.sets[1030].spell)->id==1432);Check(o.created==1);}

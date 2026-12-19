@@ -217,7 +217,12 @@ void SendLook(CRole* r,CRole* viewer,const std::vector<unsigned char>& frame,boo
     sendSlot(NES_HEAD,head,restoreHead);
     if(viewer==r)RoleState(r).headShown=head!=0;
     Send(viewer,420,frame);
-    // Apply the remote wing after the last chest/head/wardrobe update.
+    // The local actor also rebuilds its skeleton after the last costume frame.
+    // Coalesce a single late reattach per scene visit and resolve the current wing at delivery.
+    if(viewer==r && CurrentWing(r->GetCurrentWingID()) && r->GetSessionID()){
+        auto& state=RoleState(r);
+        state.pendingWings[r->GetObjID()]={r->GetSessionID(),r->GetSessionID(),state.visit,VisualMs()+500};
+    }
     if(viewer!=r)SyncWingTo(r,viewer);
 }
 void SendOwnLook(CRole* r,bool restore=false){
@@ -260,7 +265,11 @@ void FlushSceneLook(CRole* r, SceneLook& arrival){
     const auto gameTime=CGameWorld::GetInstance().GetGameTime();
     const bool body=Visible(r,1)&&Owned(r,Selected(r,1),gameTime);
     const bool head=Visible(r,0)&&Owned(r,Selected(r,0),gameTime);
-    if(!body && !head){arrival={};return;}
+    if(!body && !head){
+        if(CurrentWing(r->GetCurrentWingID()))SyncWingTo(r,r);
+        else arrival={};
+        return;
+    }
     if(body && BodyOverride(r))
         CCliMessageHandler::GetInstance().SendRoleAppearance(r,r,0,true);
     SendOwnLook(r);
@@ -268,7 +277,7 @@ void FlushSceneLook(CRole* r, SceneLook& arrival){
 // WS64 can create a remote actor before its skeleton is available. Coalesce
 // appearance events and recheck both endpoints on the viewer's normal tick.
 // Never retain a role pointer or replay an old model from a queued request.
-void FlushRemoteWings(CRole* viewer,Applied& state){
+void FlushPendingWings(CRole* viewer,Applied& state){
     if(state.pendingWings.empty())return;
     const auto now=VisualMs();
     for(auto it=state.pendingWings.begin();it!=state.pendingWings.end();){
@@ -278,14 +287,15 @@ void FlushRemoteWings(CRole* viewer,Applied& state){
         it=state.pendingWings.erase(it);
         if(task.viewerSession!=viewer->GetSessionID() || now-task.due>3000)continue;
         auto* actor=CGameWorld::GetInstance().FindRole(id);
-        if(!actor || actor==viewer || actor->GetSessionID()!=task.actorSession ||
-           actor->IsHidden() || actor->IsLoading() || actor->GetState()!=rsPlaying ||
+        if(!actor || actor->GetSessionID()!=task.actorSession ||
+           (actor!=viewer && actor->IsHidden()) || actor->IsLoading() || actor->GetState()!=rsPlaying ||
            !viewer->GetScene() || actor->GetScene()!=viewer->GetScene() ||
            RoleState(actor).visit!=task.actorVisit)continue;
         auto* a=actor->GetRegion();
         auto* b=viewer->GetRegion();
         if(!a || !b || g_Abs(a->GetRegionX()-b->GetRegionX())>1 ||
            g_Abs(a->GetRegionY()-b->GetRegionY())>1)continue;
+        if(actor==viewer && !CurrentWing(actor->GetCurrentWingID()))continue;
         Send(viewer,393,WingBroadcast(actor));
     }
 }
@@ -299,7 +309,7 @@ void FlushVisuals(CRole* r){
         PublishLook(r,pending.restore && !BodyOverride(r));
     }
     FlushSceneLook(r,state.arrival);
-    FlushRemoteWings(r,state);
+    FlushPendingWings(r,state);
 }
 }
 bool WingFeatureEnabled(){return WingsEnabled;}
@@ -323,6 +333,7 @@ int BodyOverride(CRole* r){
         case 19: return 99999800;
         case 22: return 99999900;
         case 25: return 99999910;
+        case 28: return 99999920;
         case 31: return 99999930;
         default: return 0;
     }
@@ -335,6 +346,7 @@ int HeadOverride(CRole* r){
         case 5: return 99999201;
         case 23: return 99999901;
         case 26: return 99999911;
+        case 29: return 99999921;
         case 32: return 99999931;
         default: return 0;
     }
@@ -380,7 +392,7 @@ void QueueSceneLook(CRole* r){
     arrival={};
     const auto now=CGameWorld::GetInstance().GetGameTime();
     if(!(Visible(r,1)&&Owned(r,Selected(r,1),now)) &&
-       !(Visible(r,0)&&Owned(r,Selected(r,0),now)))return;
+       !(Visible(r,0)&&Owned(r,Selected(r,0),now)) && !CurrentWing(r->GetCurrentWingID()))return;
     // One early owner-only model refresh and one bounded slow-load retry.
     // Intra-map teleports use the same leave/enter sequence as cross-map.
     arrival={r->GetScene(),r->GetSessionID(),

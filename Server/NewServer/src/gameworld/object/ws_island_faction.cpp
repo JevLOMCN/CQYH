@@ -4,6 +4,7 @@
 #include "doodad.h"
 #include "game_world.h"
 #include "message_handler.h"
+#include "world_boss_notice.h"
 #include "npc.h"
 #include "npc_data.h"
 #include "quest_list.h"
@@ -365,7 +366,10 @@ void Weekly(INT64 at, const std::tm& when)
         if (!scene)
             return;
         // MirDg28_1.navipoints quest_boss, sampled against the native PHX.
-        if (TreeAlreadyAlive() || scene->SpawnNpc(state.weeklyBoss,129208320,41967616,18710528,0,0,nullptr)) {
+        const bool alive=TreeAlreadyAlive();
+        auto* spawned=alive ? nullptr : scene->SpawnNpc(state.weeklyBoss,129208320,41967616,18710528,0,0,nullptr);
+        if (alive || spawned) {
+            if (spawned) cqyh::world_boss::Announce(state.weeklyBoss,106,spawned->GetObjID());
             state.spawned=true;
             dirty=true;
             Save();

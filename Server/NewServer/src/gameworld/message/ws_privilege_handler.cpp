@@ -132,13 +132,25 @@ void CCliMessageHandler::OnWsPrivilege(CRole* role,const char* data){
    }
    DoErrorCodeNotify(role,ws,0,0);return;
   }
+  // Deliver the panel result after inventory, costs and save notifications.
+  DoSaveRole(role,FALSE);
   if(response){
    std::memset(response,0,24);response[0]=255;response[1]=1;response[2]=24;response[4]=148;response[5]=3; // Private916 -> proven current400.
    // Offset6..13 is an unconsumed reserved8B area, deliberately all zero.
    for(unsigned i=0;i<5;++i){response[14+2*i]=static_cast<unsigned char>(attributes[i]);response[15+2*i]=static_cast<unsigned char>(attributes[i]>>8);}
-   m_poNotifier->SendToUser(role->GetSessionID(),reinterpret_cast<PACKET_BUFFER*>(response),24);
+   if(!m_poNotifier->SendToUser(role->GetSessionID(),reinterpret_cast<PACKET_BUFFER*>(response),24)){
+    WRN("excellent preview failed role=%u slot=%u",role->GetObjID(),p[6]);
+    role->Say(role->GetObjID(),cltTvShow,reinterpret_cast<const char*>(u8"洗炼结果发送失败，请暂停操作并联系管理员。"));
+   }else{
+    // The preceding item change concerned the consumed material. Refresh the
+    // actual bag slot only after the new preview has been delivered.
+    if(auto* saved=role->GetItemBag()->GetItem(CONSLOT_DEFAULT,p[6])){
+     DoSendItemChange(role,saved);
+     INF("excellent refresh role=%u slot=%u",role->GetObjID(),p[6]);
+    }
+   }
   }
-  DoSaveRole(role,FALSE);return;
+  return;
  }
  if(command>=72&&command<=77){
   const unsigned expected=(command==72||command==76)?12u:(command==74||command==75)?9u:8u;if(size!=expected)return;

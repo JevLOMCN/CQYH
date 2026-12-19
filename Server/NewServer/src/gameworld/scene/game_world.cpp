@@ -44,6 +44,7 @@
 #include "rune_data.h"
 #include "scene_file_mgr.h"
 #include "message_handler.h"
+#include "world_boss_notice.h"
 #include "robot_message_handler.h"
 #include "spell_config.h"
 #include "script_mgr.h"
@@ -544,6 +545,7 @@ BOOL CGameWorld::MainLoop(void)
         _On1SecMainLoop();
 #ifndef _ROBOT
         cqyh::island_faction::Tick();
+        cqyh::world_boss::TickNotices();
 #endif
     }
 

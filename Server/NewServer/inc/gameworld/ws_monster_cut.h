@@ -3,6 +3,7 @@
 #include "chat_def.h"
 #include "message_handler.h"
 #include "ws_cut_pill.h"
+#include "equipment_extra.h"
 namespace cqyh::monster_cut {
 // Server role variables (not client-writable UI settings). 1900..1907 are rune counters.
 inline constexpr int Slot=1919, Cap=100;
@@ -62,7 +63,7 @@ inline int Extra(CCharacter* source,CCharacter* target,int delta,int hp){
     if(!source||source->GetObjType()!=otRole||target->GetObjType()!=otNpc||delta>=0||hp<=0||
        delta<=-hp||source->GetScene()!=target->GetScene())return 0;
     auto* role=static_cast<CRole*>(source);
-    const int cut=Points(role->GetVariable(Slot))+cut_pill::Extra(role->GetVariable(cut_pill::Slot));
+    const int cut=Points(role->GetVariable(Slot))+cut_pill::Extra(role->GetVariable(cut_pill::Slot))+cqyh::equipment_extra::Value(role,91);
     if(!cut||!Monster(static_cast<CNpc*>(target)))return 0;
     return (std::min)(cut,hp+delta);
 }

@@ -280,6 +280,7 @@ environment["CQYH_SWVEN_ORIGINAL_NETWORK_N"]=originalNetworkPublic.RootElement.G
 // Keep the original version-specific startup signature and hook; add an offset-free read-only trace.
 
 var displayArgs=OwnedSwvenStartup.StartupDisplay.ForLaunch(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments),"My Games"),key);
+if(sceneMode)displayArgs+=" -LOG="+bridge.RefineEvents.Name;
 Log(displayArgs.Length==0?"沿用已有显示配置":"首次启动或显示设置不适用，本次采用 1280×720 窗口模式");
 var process=NativeDllInjector.StartWithDllInjection(Path.Combine(root,profile.GameRelativePath),profile.BuildCommandLine(server,ticket.Text)+displayArgs,root,
 

@@ -343,6 +343,14 @@ BOOL CItemBag::Load_v_2(const char* pcData, UINT32 dwSize)
 		if (item == NULL)
 		{
 			CRI("LoadItem Failed: RoleID:%u, GUID:%I64u, TemplateID:%d, Dur:%d", m_pOwner->GetObjID(), iteminfo.m_llGuid, iteminfo.m_nTemplateID, iteminfo.m_nCurDur);
+            // Reject a partial inventory. The wait-for-role-data failure path unlocks without saving.
+            if (CGameWorld::GetInstance().FindItem(iteminfo.m_llGuid))
+            {
+                CRI("Role load blocked: item GUID conflict role=%u guid=%I64u template=%d container=%u slot=%u",
+                    m_pOwner->GetObjID(), iteminfo.m_llGuid, iteminfo.m_nTemplateID,
+                    unsigned(iteminfo.m_byConSlot), unsigned(iteminfo.m_byItemSlot));
+                return FALSE;
+            }
 			continue;
 		}
 

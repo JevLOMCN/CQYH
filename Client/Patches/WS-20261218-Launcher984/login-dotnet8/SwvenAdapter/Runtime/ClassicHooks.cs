@@ -8,7 +8,7 @@ internal sealed class ClassicHooks
     int cutCount;
     internal readonly record struct CutHit(uint Target, int Amount, bool Critical=false);
     internal event Action<CutHit>? CutReceived;
-    internal static bool Enabled => !File.Exists(Path.Combine(
+    internal static bool Enabled { get; } = !File.Exists(Path.Combine(
         Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
         "CQYHLauncher","ClassicHooks.off"));
 
@@ -41,7 +41,7 @@ internal sealed class ClassicHooks
             if(c<'0'||c>'9')return false;
             amount=10*amount+c-'0';
         }
-        if(amount is <1 or >115)return false;
+        if(amount is <1 or >200)return false;
         hit=new(target,amount);
         return true;
     }

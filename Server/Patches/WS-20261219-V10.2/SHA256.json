@@ -1,0 +1,333 @@
+﻿[
+  {
+    "path": "runtime/bin/dbserver/dbserver64.exe",
+    "before": [
+      "3b5789c31bbb6d1513e25adf9ac5530f8023224c82c6e8909971a53595ef222c"
+    ],
+    "after": "788642087c7fd961136bbf4d083eee0d7b74dc0d422fb86d3deb9ca7f26a8272"
+  },
+  {
+    "path": "runtime/bin/gameserver/gameserver64.exe",
+    "before": [
+      "4118630f3b01490c9e5f344db6ee812d5c12a9ca004c29ef950e44b6baa78876",
+      "5fef41162a1ae8754275d48b1b266e95c35782b02875adf617d9438de917923c",
+      "7a8320e587dcd45b06ae6d1eec785110e6d371c510cb6864f2f349390331f652",
+      "7f4396cca9c6187fa15e52dc8b35ecd278c36b1130b6c3fb84910ebea064a5c5",
+      "85fe9389087696ca69e23f2ce0cfba6688f12b12fb2feaa6f3c7295e5fcd3f17",
+      "9367c9a16bbebc8ae515e96b1925d86211352420197e23e9917b97b33ab2212c",
+      "cc71790760b4fffc6b413d1a27e5bc6cd5ed0a058affe14b287efe714592fb3f",
+      "d85f532980ed95c4f8a7d99ed3c78dea17dc33356f8cb69b1ddc20b7dbd088ae",
+      "ed1861eb587b9f55d568b4c14fcf82c598efdc3c0b22fab14a4d38d3d5f425a1",
+      "f6577acfd0ff485169d1482040d95ff48d33d19daf6b20c758ab862df3563658"
+    ],
+    "after": "71ecd0a833fda05537125b62026366be4eb749c3f79e31d25eb09a7913d5f498"
+  },
+  {
+    "path": "runtime/bin/commonconfig/setting/spell.txt",
+    "before": [
+      "befa09ac8461ee1a0a861c555ddfcc7d5074f5919d2fc77474d7e9ffc382e936"
+    ],
+    "after": "5a8bfdf9f516ee0cd5a8957aa4490c089dffe604632edb4fa3e1b76c2061c0a4"
+  },
+  {
+    "path": "runtime/bin/commonconfig/script/activity/boss_notices.lua",
+    "before": [
+      "63c3308e1a91a4ffffe2ad79ed7946f20cec258a990a8b27f0ef79016e65c8c6"
+    ],
+    "after": "f47e3c6a7b2afe93dec2b4ea08b3879ddb30f61bd736cfc5315d1dcb045d3789"
+  },
+  {
+    "path": "runtime/bin/commonconfig/script/activity/spawn_npc.lua",
+    "before": [
+      "1beba20a2b37a62b60a8a012aab8003f519e7d5b57950f8b46ee6b2387f6996e"
+    ],
+    "after": "23facb48097174c9c65d6548ae3b0a432c76f9d47d90ef36089a6b0b48283089"
+  },
+  {
+    "path": "runtime/bin/commonconfig/scene/Mir_Pb02/Mir_Pb02.scn",
+    "before": [
+      "87aeaa9e22eeecb665d884a8b5a32272483714c352ebffd02b37e85b6940debf"
+    ],
+    "after": "e074d67aad2fdcdb44c0185c5bb6e033e21d1532624eae8372d7cdc0cab9269e"
+  },
+  {
+    "path": "runtime/bin/commonconfig/scene/Mir_Dg05_1/Mir_Dg05_1.scn",
+    "before": [
+      "57c44bc4a0042792085291028828fe868b856dbf7acf05823873457a5eb0851b"
+    ],
+    "after": "e8eb45661cc2b96c2505361b38ba5f7e3c3731660f76b62612b68ec8cf8e6221"
+  },
+  {
+    "path": "runtime/bin/commonconfig/scene/Mir_Dg05_2/Mir_Dg05_2.scn",
+    "before": [
+      "7ed4793cac8494c6cb3585a209b9aa48a49188fe0c5ac59c811f974d049658ab"
+    ],
+    "after": "ae24a11f8f1e7c634538c3401bbec033f8c90d13ce0d3e080c9a2867ecae2c2b"
+  },
+  {
+    "path": "runtime/bin/commonconfig/scene/MirDg01_2/MirDg01_2.scn",
+    "before": [
+      "25208f06c651d34184dfd301199c69ee12f39c0686f29b7d37fab735394a5fe7"
+    ],
+    "after": "4cf4827a963f03859e2c3b2d5a2fef8bd1bb9d81c506d53d1056fc6a511c4e55"
+  },
+  {
+    "path": "runtime/bin/commonconfig/scene/Mir_Dg02_6/Mir_Dg02_6.scn",
+    "before": [
+      "3e63a0dc651afbdc48f1f3c5b3c002ea035f1488e37314d01e97b4984ca1e96a"
+    ],
+    "after": "70f6357ac1dc2cf31ed4c2df48be9f597d1b552789e3cf0942308ecaa634911f"
+  },
+  {
+    "path": "runtime/bin/commonconfig/scene/MirDg07_8/MirDg07_8.scn",
+    "before": [
+      "83566d09534e75816ec9de44dfadb002c438ba69ed234cded5b1f378bebf3d86"
+    ],
+    "after": "14d88bb2968aed8f6467db592f9ac0bd8e1b7591c3697dc04935db79b2297d4a"
+  },
+  {
+    "path": "runtime/bin/commonconfig/scene/MirDg01_5/MirDg01_5.scn",
+    "before": [
+      "3faf0dd20660140d6ff1ceaa76bb8ba5dac0827e5a604ccd955f57330261b994"
+    ],
+    "after": "5eaa6ffb659879cfa1caf17c04df90ca24c59eb6c43be34a1613165f5b382ad6"
+  },
+  {
+    "path": "runtime/bin/commonconfig/scene/MirDg01_7/MirDg01_7.scn",
+    "before": [
+      "6baee573bb5f63dc29f1b2abfdc236efd36649b0e086a3b4281ce94a0975507a"
+    ],
+    "after": "a6ae7778865646c21a855d07bd4b08714a75664b9daf83ce13b7d6bc3c30b087"
+  },
+  {
+    "path": "runtime/bin/commonconfig/scene/Mir_Dg05_3/Mir_Dg05_3.scn",
+    "before": [
+      "a485133ca2abddbe398d32cef04e47e02ff5bd1435630b86dff76362cfca6e1f"
+    ],
+    "after": "5f45077347ddeb54843a153560e43faa94a1e629539e4b79c9e1f4f2be11f789"
+  },
+  {
+    "path": "runtime/bin/commonconfig/scene/Mir_Dg05_8/Mir_Dg05_8.scn",
+    "before": [
+      "a827351ad2cf1b9b0a779249170bee8f5b743c61fa09d7fc84cfe0db72e2a815"
+    ],
+    "after": "e01fc1becfaf08117217ccc2fa9c4a1cb669396d506a89e9f52020b5da85a81f"
+  },
+  {
+    "path": "runtime/bin/commonconfig/scene/MirDg12_13/MirDg12_13.scn",
+    "before": [
+      "0dc9ddca3ed23af369750726a244d7f90d5605f29020c135aff6d4cdf0bbe8be"
+    ],
+    "after": "cd31fc14e279b7bac9ed3f10153889d53526f3d5d3c04f2bbb8e199900bd6336"
+  },
+  {
+    "path": "runtime/bin/commonconfig/script/activity/main.lua",
+    "required": "19a2c136a66a80da5dbc8f1a161bd030519d2b751cee6ed06d22a055b9bf77c9"
+  },
+  {
+    "path": "runtime/bin/commonconfig/setting/attribute.txt",
+    "before": [
+      "f30529e09d3a2a843b3bffadda2979057c767f07f2e6c4cd6da81293b640150d"
+    ],
+    "after": "0a39ae50c99ccb076afc5a4e562349a5099caf389dbf45354b4337976ad41e8b"
+  },
+  {
+    "path": "runtime/bin/commonconfig/setting/excellent_refine_attribute.txt",
+    "before": [
+      "4e3f606e09a16aea43a8d836433c58416cf36c4a2eab7b708d103cf308cc1a63"
+    ],
+    "after": "9a186eea8fda02969e8227150ac4f074f3caf8e8c0476c24e88988fa8f9e41d5"
+  },
+  {
+    "path": "runtime/bin/commonconfig/setting/excellent_refine_consume.txt",
+    "before": [
+      "523ea2f1b230cca0d82e5d8ec6bb2be19c70eba11e60fe23cfea538060d03258",
+      "a26a3a1f9ff08ae2057d83f3728f432799d90f9b424f051a8d591905db46e24f"
+    ],
+    "after": "f29b4f7b10d0f0a73066be1be3ecc5f39d256c3f71656dc1ea103f4894a59291"
+  },
+  {
+    "path": "runtime/bin/commonconfig/setting/new_ai.txt",
+    "before": [
+      "7ea4b6958502ce7eaf38ff94fdda0af6de4add0e9ce749fc6cddeac817c56099"
+    ],
+    "after": "3ae17526c5b7c366b5c441576d4f1e6d7904ddff7e1fab93642052878de0be36"
+  },
+  {
+    "path": "runtime/bin/commonconfig/setting/quest.txt",
+    "before": [
+      "435d8149ca9d6228c2858fc1e936bcd5a481014c983c92a82a57989c725a87ea"
+    ],
+    "after": "1ae7382e07bd83b4f413a170173017b34dd5db218b6d7c704902860b54821062"
+  },
+  {
+    "path": "runtime/bin/commonconfig/setting/ws_quest_teleports.txt",
+    "before": [
+      "83ef34598133900189840690fd21e53ac3425914e1b82428d89c60150edda3cc"
+    ],
+    "after": "7af9731a917a0aa383d5616e1f22c5e1b54cd525806c7a245e94b42ac1f6d3b9"
+  },
+  {
+    "path": "runtime/bin/gateserver/gateserver64.exe",
+    "before": [
+      "5bab6bb7605e23f21756203015bfb729b96f586edb86e100cf0b25e22d568b34",
+      "b73eaa5c805f20b199c91664cca331d8a4e8008bb4f573d68e1ab769285220f3"
+    ],
+    "after": "7332f969d67dc407226d187537d20168e3ed7cf47ceb2b7f711283932b398c01"
+  },
+  {
+    "path": "runtime/ws_runtime.py",
+    "before": [
+      "45141734000fd7f27d3ef9e159ef9e55b1c60fdf78b2bdd5985a5a56799299c4",
+      "a678896cb62c48a3802ccb8c3aeb345d91eebbf1b5e5f6c093433b612fe96b9b"
+    ],
+    "after": "d18da34fc23e724f09148dd18050a7bfe5f150280bf7439481ea58a36cfd36f2"
+  },
+  {
+    "path": "开区管理控制台/开区管理控制台.exe",
+    "before": [
+      "abd91cbe0f87cd357eff1400ea4333f0848d321e9d69db3ecd6edb2014b7abdf",
+      "d7cc82ed8cb6463af6835442f22811a33b16e09e6349043d9bcc3a04572d97c8"
+    ],
+    "after": "92bbb0692f6bb74c7f6f19c71f625a429952f0715d7b61ac000c6790152f0ee5"
+  },
+  {
+    "path": "开区管理控制台/NewRealm/initialize_new_realm.py",
+    "before": [
+      "7ea1d061cdef42adf6bfd1e4440096064013934c96971fc9c3e2281609d6f92e"
+    ],
+    "after": "9e0fd22afba967de5a3509bee007f72fc2873189162ef1edee934ddda1fec3bd"
+  },
+  {
+    "path": "runtime/bin/commonconfig/scene/MirAct05_1/MirAct05_1.scn",
+    "required": "bc0a63f75a14ab2d09c0ec6e096efb55a2a43c55dc694331a0bfa15cf9a251b2"
+  },
+  {
+    "path": "runtime/bin/commonconfig/scene/MirAct05_4/MirAct05_4.scn",
+    "required": "b427977c35c142bd54ce9b9ebcd099830fedd4bf9a08f6ec58949aca9983a82c"
+  },
+  {
+    "path": "runtime/bin/commonconfig/scene/MirAct09/MirAct09.scn",
+    "required": "38955478bea4c1f70662a4407b27b7876ab4f3fd80ee86cec52fe00208aad174"
+  },
+  {
+    "path": "runtime/bin/commonconfig/scene/MirDg22_2/MirDg22_2.scn",
+    "required": "10bb166823ed3210729f38d8bfaaec8cc2cecf4055258f2c712e633073c112e4"
+  },
+  {
+    "path": "runtime/bin/commonconfig/scene/MirDg22_3/MirDg22_3.scn",
+    "required": "87003cd549f1a85f166b3e4a582115b3ac64ddbb176e2cc6930d494e697f2385"
+  },
+  {
+    "path": "runtime/bin/commonconfig/scene/MirDg23_1/MirDg23_1.scn",
+    "required": "136e59a96e0f06f04ade4da57731ad627a1ce027a456e75d32069395d3a4ad78"
+  },
+  {
+    "path": "runtime/bin/commonconfig/scene/MirPb01/MirPb01.scn",
+    "required": "86fe5548d09ffcffe36e52107ca79353cca3284b80d9f6dbb767ea90d75d901f"
+  },
+  {
+    "path": "runtime/bin/commonconfig/scene/MirSp02_1/MirSp02_1.scn",
+    "required": "996f34a1662ba4b4c5702abb89de60f597d7c7107149469dc6cf0a90f5acec4f"
+  },
+  {
+    "path": "runtime/bin/commonconfig/scene/MirSp02_2/MirSp02_2.scn",
+    "required": "c85a5429afb3b47a6ddb1a1cbe7cf8f445a47c1c83b6f02e3a0bb7a30e25e566"
+  },
+  {
+    "path": "runtime/bin/commonconfig/scene/Mir_In04/Mir_In04.phx",
+    "required": "534afe76b69c128113754d3acecb110f7b5d68dc8d103b834640c4f62638853b"
+  },
+  {
+    "path": "runtime/bin/commonconfig/scene/ProgIsland2/ProgIsland2.phx",
+    "required": "7a0f2a595edacd02032f921cf8a6219f9e9f42fec59e51e2e53fd0adddf7be5c"
+  },
+  {
+    "path": "runtime/bin/commonconfig/scene/ProgIsland2/ProgIsland2.scn",
+    "required": "f9679613562afdcc8cd211359fd74ebb2f792023b92e870d4819035c735f8f4f"
+  },
+  {
+    "path": "runtime/bin/commonconfig/scene/ProgIsland5/ProgIsland5.phx",
+    "required": "7a0f2a595edacd02032f921cf8a6219f9e9f42fec59e51e2e53fd0adddf7be5c"
+  },
+  {
+    "path": "runtime/bin/commonconfig/scene/ProgIsland5/ProgIsland5.scn",
+    "required": "f9679613562afdcc8cd211359fd74ebb2f792023b92e870d4819035c735f8f4f"
+  },
+  {
+    "path": "runtime/bin/commonconfig/script/final_gm/gs.lua",
+    "required": "3b0be769ecac805e08665ed5b0684c09c9374cf05481ec9c53c70806210c3ba1"
+  },
+  {
+    "path": "runtime/bin/commonconfig/script/newai/5376/main.lua",
+    "required": "42f0e58d1b168cd4c5de3e125a7160b2f5c7ac5a89d3349ea0df482ccc810150"
+  },
+  {
+    "path": "runtime/bin/commonconfig/script/newai/5549_Elite/main.lua",
+    "required": "05a7710ebcedc9cf5e7f3d33b136e1939e5d29f30c886420d3bc7180456b6960"
+  },
+  {
+    "path": "runtime/bin/commonconfig/script/newai/6160_ChiChong/main.uh",
+    "required": "601c8cf859baa0cab658fe2cae665da778e49392a21e0886dc3cae747319be07"
+  },
+  {
+    "path": "runtime/bin/commonconfig/script/newai/6170/main.uh",
+    "required": "d6ac27acb10b8191da58d3840a1934950a42e572aba421312f3952d96bb07fd2"
+  },
+  {
+    "path": "runtime/bin/commonconfig/script/newai/6431/main.lua",
+    "required": "8c5c8d1ee4238607b69612c60bdd7d3e7742d044f5fcf6941c2a0ec48086ad69"
+  },
+  {
+    "path": "runtime/bin/commonconfig/script/newai/6764/main.lua",
+    "required": "8709fd8ca96661917b19795281de0176e53480a18ad647d3039b93cfbf662ed3"
+  },
+  {
+    "path": "runtime/bin/commonconfig/script/newai/6765/main.lua",
+    "required": "8709fd8ca96661917b19795281de0176e53480a18ad647d3039b93cfbf662ed3"
+  },
+  {
+    "path": "runtime/bin/commonconfig/script/newai/9716/main.lua",
+    "required": "dad4072d1b3058260e6f739a0df2eeb42614585c56923253c79c690ed087a7c1"
+  },
+  {
+    "path": "runtime/bin/commonconfig/script/newai/9717/main.lua",
+    "required": "dad4072d1b3058260e6f739a0df2eeb42614585c56923253c79c690ed087a7c1"
+  },
+  {
+    "path": "runtime/bin/commonconfig/script/newai/9718/main.lua",
+    "required": "dad4072d1b3058260e6f739a0df2eeb42614585c56923253c79c690ed087a7c1"
+  },
+  {
+    "path": "runtime/bin/commonconfig/script/newai/9722/main.lua",
+    "required": "dad4072d1b3058260e6f739a0df2eeb42614585c56923253c79c690ed087a7c1"
+  },
+  {
+    "path": "runtime/bin/commonconfig/script/newai/9723/main.lua",
+    "required": "dad4072d1b3058260e6f739a0df2eeb42614585c56923253c79c690ed087a7c1"
+  },
+  {
+    "path": "runtime/bin/commonconfig/script/newai/9724/main.lua",
+    "required": "dad4072d1b3058260e6f739a0df2eeb42614585c56923253c79c690ed087a7c1"
+  },
+  {
+    "path": "runtime/bin/commonconfig/script/scene/MirAct11/scene_bt.lua",
+    "required": "cdc71e314017958abb8e702b32a8855338cc07671973a7ac3a58b6cae2e1f4e8"
+  },
+  {
+    "path": "runtime/bin/commonconfig/script/scene/MirCt01/main.lua",
+    "required": "308d676740413276afaa214611a1ba2ea6bf665779b66f7335887fb538ae22ca"
+  },
+  {
+    "path": "runtime/bin/commonconfig/script/scene/MirDg17_1/scene_bt.lua",
+    "required": "3a5e8a833274a95a23f915114c52938edaf71d8fd83e6c5b44b9514a81b6804c"
+  },
+  {
+    "path": "runtime/bin/commonconfig/setting/scene.txt",
+    "required": "995e8615d5285859a0359afc9f0e6885cf87f8e4b742dd344b51b473d6482403"
+  },
+  {
+    "path": "runtime/bin/manageserver/manageserver64.exe",
+    "required": "e78164e827dd70e6d3ac7132fde43c545289b23fe67d04a3c941ca7420d71ec9"
+  }
+]

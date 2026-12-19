@@ -39,7 +39,7 @@ const std::map<std::string,int>& Policies(){static const auto p=[](){std::map<st
   v[key]=n;}return v;}();return p;}
 int P(const char* k){return Policies().at(k);}
 using Source=std::tuple<UINT64,int,int>; // item GUID, equipped slot, exact AttributeID
-struct State{CRole* owner{};UINT32 session{};std::map<Source,int> equipped;std::array<int,9> displayed{};bool displayReady{};};
+struct State{CRole* owner{};UINT32 session{};std::map<Source,int> equipped;std::array<int,10> displayed{};bool displayReady{};};
 auto& states=*new std::map<UINT32,State>;
 bool Session(State& s,CRole* r){if(s.owner!=r)return false;if(!s.session)s.session=r->GetSessionID();return !s.session||s.session==r->GetSessionID();}
 State* Existing(CRole* r){if(!r)return nullptr;auto i=states.find(r->GetObjID());return i!=states.end()&&Session(i->second,r)?&i->second:nullptr;}
@@ -112,7 +112,7 @@ bool ReadyAttribute(int id){return Entry(id)!=nullptr;}
 int Value(CRole* r,int wire){return wire>=0&&wire<128?Read(r).value[wire]:0;}
 int DisplayValue(CRole* r,int wire){
  const int points=Value(r,wire);
- if(wire==69||wire==70)return int((std::min)(INT64(RATE_MAX),INT64(points)*P("ArmorPenetrationBasisPointsPerPoint")));
+ if(wire==69||wire==70)return points; // UI uses raw gear points. Combat converts them in ArmorPenetration().
  if(wire>=77&&wire<=82){
   const bool resistance=wire==81||wire==82;
   const int denominator=P(wire==77||wire==81?"SlowReferenceDenominator":wire==78||wire==82?"FreezeReferenceDenominator":"DotReferenceDenominator");
@@ -151,7 +151,7 @@ void Tick(CRole* r){if(!r)return;auto s=Read(r);std::vector<EffectKey> cancel;
  }for(auto k:cancel)Cancel(k);
  auto* state=Existing(r);if(!state)return;for(auto i=state->equipped.begin();i!=state->equipped.end();)if(!WornCount(r,i->first))i=state->equipped.erase(i);else ++i;
  if(r->IsLoading()||!r->GetScene()||!r->GetSessionID()){state->displayReady=false;return;}
- const int ids[9]{100,69,70,77,78,79,80,81,82};std::array<int,9> now{};for(int i=0;i<9;++i)now[i]=s.value[ids[i]];
+ const int ids[10]{100,69,70,77,78,79,80,81,82,90};std::array<int,10> now{};for(int i=0;i<10;++i)now[i]=s.value[ids[i]];
  if(!state->displayReady||now!=state->displayed)if(CCliMessageHandler::GetInstance().DoTalentAttributes(r)){state->displayed=now;state->displayReady=true;}
 }
 void Forget(CRole* r){if(!r)return;std::vector<EffectKey> keys;for(const auto& p:effects)if(p.second.owner.ptr==r||p.second.target.ptr==r)keys.push_back(p.first);for(auto k:keys)Cancel(k);

@@ -533,7 +533,12 @@ BOOL CRole::QueueMeleeSupport(INT32 id,INT32 serial){
     auto* set=m_SpellBook.GetSpellSet(id);
     CSpell* spell=set?set->GetSpell():nullptr;
     if(!spell || spell->GetAttr(satCastType)!=spctActive || spell->GetAttr(satLockType)!=spltSelf)return FALSE;
-    if(!m_poCastingSpell && !HasCachedSpell() && supportKeys.find(this)==supportKeys.end())return FALSE;
+    // Holy Armor is a stationary self cast. Deduplicate movement retries in
+    // the existing five-second queue without extending the original deadline.
+    const bool waitForStand = GetClass()==clsWarrior && id==1046 &&
+        (m_eMoveState==CMS_WALK || m_eMoveState==CMS_RUN) &&
+        !spell->GetAttr(satCanMoveInPrepare) && !spell->GetAttr(satBreakMove);
+    if(!waitForStand && !m_poCastingSpell && !HasCachedSpell() && supportKeys.find(this)==supportKeys.end())return FALSE;
     auto& queue=supportKeys[this];
     const INT64 now=CGameWorld::GetInstance().GetGameFrame();
     for(auto& key:queue)if(key.id==id && key.owner==GetObjID() && key.scene==GetScene() && key.expires>now){
@@ -2292,7 +2297,7 @@ BOOL CRole::Interact(CNpc* poNpc)
     }
     if(poNpc->GetNpcData()&&poNpc->GetNpcData()->nTemplateID==6600){
         memset(&m_InteractCtx,0,sizeof(m_InteractCtx));m_dwInteractNpcID=poNpc->GetObjID();m_nInteractOption=0;poNpc->Stand(FALSE);
-        return CCliMessageHandler::GetInstance().DoOpenDialog(this,poNpc->GetObjID(),reinterpret_cast<const char*>(u8"<#Dft>你好勇士，我这里提供祖玛及更高档装备的极品属性洗炼，通过洗炼可以重新获得极品属性，欢迎尝试。<#UI:EquipTopGradeAttrRefine>属性洗炼<#UI/><#UI:ArmorLvUpCnsm>提炼装备<#UI/><#INS:S105>关于洗炼<#INS/><#SO:874000>按背包格提炼装备<#SO/>"));
+        return CCliMessageHandler::GetInstance().DoOpenDialog(this,poNpc->GetObjID(),reinterpret_cast<const char*>(u8"<#Dft>你好勇士，我这里提供祖玛及更高档装备的极品属性洗炼，每次洗炼消耗材料和金币，最多锁定两条。十分钟内点击确认替换并确定才会写入装备，离线或切换地图会失效。<#UI:EquipTopGradeAttrRefine>属性洗炼<#UI/><#UI:ArmorLvUpCnsm>提炼装备<#UI/><#INS:S105>关于洗炼<#INS/><#SO:874000>按背包格提炼装备<#SO/><#SO:874560>兑换洗练材料<#SO/>"));
     }
     if(cqyh::wushuang_npc::Handles(this,poNpc)){
         memset(&m_InteractCtx,0,sizeof(m_InteractCtx));

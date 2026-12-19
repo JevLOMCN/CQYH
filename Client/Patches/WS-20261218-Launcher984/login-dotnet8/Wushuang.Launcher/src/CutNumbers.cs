@@ -3,8 +3,7 @@ using System.Drawing.Imaging;
 using System.Runtime.InteropServices;
 namespace Wushuang.Launcher;
 
-// A small input-transparent animation for each distinct victim, scoped to the foreground game.
-// Use only the foreground game of the session that produced this hit.
+// One transparent surface for all floating labels of the foreground session.
 internal sealed class CutNumbers : Form
 {
     [DllImport("user32.dll")] static extern IntPtr GetForegroundWindow();
@@ -19,23 +18,35 @@ internal sealed class CutNumbers : Form
     [DllImport("gdi32.dll")] static extern IntPtr SelectObject(IntPtr dc,IntPtr obj);
     [DllImport("gdi32.dll")] static extern bool DeleteObject(IntPtr obj);
     [DllImport("gdi32.dll")] static extern bool DeleteDC(IntPtr dc);
-    static readonly Dictionary<(int pid,uint id),CutNumbers> targets=new();
-    readonly uint victim;
-    int dx,dy,axis;
+
+    [DllImport("gdi32.dll")] static extern IntPtr CreateDIBSection(IntPtr dc,ref Header info,uint usage,out IntPtr bits,IntPtr section,uint offset);
+    [StructLayout(LayoutKind.Sequential)] struct Header{
+        internal int size,width,height;
+        internal ushort planes,depth;
+        internal int compression,length,x,y,used,important;
+    }
+    static readonly Dictionary<int,CutNumbers> sessions=new();
     static int pending;
     readonly int process;
-    readonly System.Windows.Forms.Timer timer=new(){Interval=25};
-    readonly List<(long start,int amount,bool critical)> hits=new();
-
+    const int Life=810;
+    readonly System.Windows.Forms.Timer timer=new(){Interval=33};
+    readonly record struct Hit(long At,uint Id,int X,int Y,int Axis,int Amount,bool Critical);
+    readonly List<Hit> hits=new(48);
+    readonly List<(Bitmap image,Point point)> frame=new(48);
+    readonly Dictionary<uint,int> stack=new();
+    readonly Dictionary<(int,bool),Bitmap> sprites=new();
+    IntPtr dc,image,prior;
+    Bitmap? surface;
+    Graphics? graphics;
+    float dpi;
+    long idle;
     protected override bool ShowWithoutActivation=>true;
     protected override CreateParams CreateParams {
         get {var p=base.CreateParams;p.ExStyle|=0x080800A0;return p;}
     }
-    CutNumbers(int pid,uint id){
-        victim=id;
+    CutNumbers(int pid){
         process=pid;
-        FormBorderStyle=FormBorderStyle.None;
-        AutoScaleMode=AutoScaleMode.None;
+        FormBorderStyle=FormBorderStyle.None;AutoScaleMode=AutoScaleMode.None;
         ShowInTaskbar=false;TopMost=true;StartPosition=FormStartPosition.Manual;
         timer.Tick+=(_,_)=>Render();
     }
@@ -49,33 +60,24 @@ internal sealed class CutNumbers : Form
         int y=size.Height/2+(int)Math.Round(dy*length/100000.0);
         return x>=0&&x<size.Width&&y>=0&&y<size.Height ? new Point(x,y) : null;
     }
+
     internal static void Queue(SynchronizationContext ui,int pid,uint id,int amount,int x,int y,int axis,bool critical){
         if(pid<=0||axis is <0 or >2||amount<0||(!critical&&amount>115)||(critical&&amount==0)||x is <-200000 or >200000||y is <-200000 or >200000)return;
-        if(id!=0 && (id>>28>1||(amount>0&&!critical&&id>>28!=1) || !Foreground(pid,out _)))return;
+        if(id!=0 && (amount==0||id>>28>1||(!critical&&id>>28!=1)||!Foreground(pid,out _)))return;
         if(Interlocked.Increment(ref pending)>64){Interlocked.Decrement(ref pending);return;}
         long now=Environment.TickCount64;
         try {
-            ui.Post(state=>{
+            ui.Post(_state=>{
                 Interlocked.Decrement(ref pending);
-                CutNumbers? item=null;
+                sessions.TryGetValue(pid,out var f);
                 try{
-                    if(id==0){
-                        foreach(var f in targets.Values.Where(t=>t.process==pid).ToArray())f.Dispose();
-                        return;
-                    }
+                    if(id==0){f?.Dispose();return;}
                     if(Environment.TickCount64-now>220||!Foreground(pid,out _))return;
-                    if(!targets.TryGetValue((pid,id),out item)){
-                        if(amount==0||targets.Count>=20)return;
-                        item=new CutNumbers(pid,id);targets.Add((pid,id),item);
-                    }
-                    item.dx=x;item.dy=y;item.axis=axis;
-                    if(amount==0)return;
-                    // Prevent two successive impacts from covering one another.
-                    item.hits.RemoveAll(h=>now-h.start>=880);
-                    if(item.hits.Count>=4)item.hits.RemoveAt(0);
-                    item.hits.Add((now,amount,critical));
-                    item.Render();
-                }catch(Exception){item?.Dispose();}
+                    if(f==null){f=new CutNumbers(pid);sessions.Add(pid,f);}
+                    if(f.hits.Count>=48)f.hits.RemoveAt(0);
+                    f.hits.Add(new(now,id,x,y,axis,amount,critical));
+                    f.idle=0;f.timer.Interval=33;f.timer.Start();
+                }catch(Exception){f?.Dispose();}
             },null);
         }catch(InvalidOperationException){Interlocked.Decrement(ref pending);}
     }
@@ -130,55 +132,82 @@ internal sealed class CutNumbers : Form
         }
         return bounds;
     }
+
+    internal static Bitmap MakeSprite(float scale,int amount,bool critical){
+        using var buf=new Bitmap((int)((critical?340:180)*scale),(int)(64*scale),PixelFormat.Format32bppPArgb);
+        using var g=Graphics.FromImage(buf);
+        var ink=Rectangle.Ceiling(Draw(g,scale,amount,critical,.25f,buf.Width/2f,buf.Height-10*scale));
+        ink.Inflate((int)(7*scale),(int)(7*scale));ink.Intersect(new Rectangle(Point.Empty,buf.Size));
+        return buf.Clone(ink,PixelFormat.Format32bppPArgb);
+    }
+    void ClearSprites(){foreach(var b in sprites.Values)b.Dispose();sprites.Clear();}
+    void Release(){
+        graphics?.Dispose();graphics=null;surface?.Dispose();surface=null;
+        if(prior!=IntPtr.Zero)SelectObject(dc,prior);
+        if(image!=IntPtr.Zero)DeleteObject(image);
+        if(dc!=IntPtr.Zero)DeleteDC(dc);
+        dc=image=prior=IntPtr.Zero;
+    }
+    void Ensure(Size s){
+        if(surface!=null&&surface.Width>=s.Width&&surface.Height>=s.Height)return;
+        int w=Math.Max(surface?.Width??0,(s.Width+127)&~127),h=Math.Max(surface?.Height??0,(s.Height+127)&~127);
+        Release();
+        dc=CreateCompatibleDC(IntPtr.Zero);
+        Header header=new(){size=40,width=w,height=-h,planes=1,depth=32};
+        image=CreateDIBSection(dc,ref header,0,out var bits,IntPtr.Zero,0);
+        if(dc==IntPtr.Zero||image==IntPtr.Zero||bits==IntPtr.Zero)throw new InvalidOperationException();
+        prior=SelectObject(dc,image);
+        if(prior==IntPtr.Zero)throw new InvalidOperationException();
+        surface=new Bitmap(w,h,w*4,PixelFormat.Format32bppPArgb,bits);
+        graphics=Graphics.FromImage(surface);
+    }
     void Render(){
         try{
             long now=Environment.TickCount64;
-            hits.RemoveAll(x=>now-x.start>=880);
-            if(hits.Count==0||!Foreground(process,out var win)||!GetClientRect(win,out var area)||
-                area.Width<480||area.Height<320){Dispose();return;}
-            var head=Project(area.Size,dx,dy,axis);
-            if(head==null){Dispose();return;}
+            hits.RemoveAll(h=>now-h.At>=Life);
+            if(hits.Count==0){
+                if(Visible)Hide();
+                if(idle==0){idle=now;timer.Interval=200;}
+                if(now-idle>2000)Dispose();
+                return;
+            }
+            if(!Foreground(process,out var win)||!GetClientRect(win,out var area)||area.Width<480||area.Height<320){Dispose();return;}
             float scale=Math.Clamp(GetDpiForWindow(win)/96f,1,2);
-            bool wide=hits.Any(h=>h.critical);
-            var size=new Size((int)((wide?310:160)*scale),(int)((wide?211:178)*scale));
-            // Float above the nameplate. At the viewport edges clip to the game.
-            var pos=new Point(head.Value.X-size.Width/2,head.Value.Y-size.Height-(int)(29*scale));
-            var clip=new Rectangle(-pos.X,-pos.Y,area.Width,area.Height);
-            if(!ClientToScreen(win,ref pos)){Dispose();return;}
-            using var bmp=new Bitmap(size.Width,size.Height,PixelFormat.Format32bppPArgb);
-            using(var g=Graphics.FromImage(bmp)){
-                g.Clear(Color.Transparent);
-                g.SetClip(clip);
-                float previous=0;
-                for(int i=hits.Count-1;i>=0;--i){
-                    var h=hits[i];float age=(now-h.start)/880f;
-                    float lift=Math.Max(52*age,previous);
-                    var rect=Draw(g,scale,h.amount,h.critical,age,size.Width/2f,size.Height-(lift+5)*scale);
-                    previous=lift+rect.Height/scale+9;
-                }
+            if(dpi!=scale||sprites.Count>128){ClearSprites();dpi=scale;}
+            frame.Clear();stack.Clear();
+            Rectangle region=Rectangle.Empty;
+            for(int i=hits.Count-1;i>=0;--i){
+                var hit=hits[i];
+                var head=Project(area.Size,hit.X,hit.Y,hit.Axis);
+                if(head==null)continue;
+                var key=(hit.Amount,hit.Critical);
+                if(!sprites.TryGetValue(key,out var b))sprites[key]=b=MakeSprite(scale,hit.Amount,hit.Critical);
+                stack.TryGetValue(hit.Id,out int prev);
+                int lift=Math.Max(prev,(int)((now-hit.At)*52*scale/Life));
+                stack[hit.Id]=lift+b.Height;
+                Point pt=new(head.Value.X-b.Width/2,head.Value.Y-(int)(29*scale)-lift-b.Height);
+                var rect=Rectangle.Intersect(area,new Rectangle(pt,b.Size));
+                if(rect.Width<=0||rect.Height<=0)continue;
+                region=frame.Count==0?rect:Rectangle.Union(region,rect);frame.Add((b,pt));
             }
-            var dc=CreateCompatibleDC(IntPtr.Zero);
-            if(dc==IntPtr.Zero){Dispose();return;}
-            IntPtr image=IntPtr.Zero,prior=IntPtr.Zero;
-            try{
-                image=bmp.GetHbitmap(Color.FromArgb(0));
-                prior=SelectObject(dc,image);
-                Point zero=Point.Empty;uint blend=0x01ff0000;
-                if(!Visible)Bounds=new Rectangle(pos,size);
-                if(!UpdateLayeredWindow(Handle,IntPtr.Zero,ref pos,ref size,dc,ref zero,0,ref blend,2)){
-                    Dispose();return;
-                }
-                if(!Visible)Show();
-                timer.Start();
-            }finally{
-                if(prior!=IntPtr.Zero)SelectObject(dc,prior);
-                if(image!=IntPtr.Zero)DeleteObject(image);
-                DeleteDC(dc);
-            }
+            if(frame.Count==0){Hide();return;}
+            var pos=region.Location;var size=region.Size;
+            if(size.Width>7680||size.Height>4320||!ClientToScreen(win,ref pos)){Dispose();return;}
+            Ensure(size);
+            var g=graphics!;
+            g.CompositingMode=CompositingMode.SourceCopy;
+            g.FillRectangle(Brushes.Transparent,0,0,size.Width,size.Height);
+            g.CompositingMode=CompositingMode.SourceOver;
+            foreach(var (b,p) in frame)g.DrawImageUnscaled(b,p.X-region.X,p.Y-region.Y);
+            g.Flush(FlushIntention.Sync);
+            Point zero=Point.Empty;uint blend=0x01ff0000;
+            if(!Visible)Bounds=new Rectangle(pos,size);
+            if(!UpdateLayeredWindow(Handle,IntPtr.Zero,ref pos,ref size,dc,ref zero,0,ref blend,2)){Dispose();return;}
+            if(!Visible)Show();
         }catch(Exception){Dispose();}
     }
     protected override void Dispose(bool disposing){
-        if(disposing){timer.Dispose();targets.Remove((process,victim));}
+        if(disposing){timer.Dispose();sessions.Remove(process);Release();ClearSprites();}
         base.Dispose(disposing);
     }
 }

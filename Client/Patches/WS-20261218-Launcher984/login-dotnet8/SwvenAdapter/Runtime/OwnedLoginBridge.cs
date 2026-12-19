@@ -21,6 +21,9 @@ using SwvenClientSync.Candidate;
 sealed class OwnedLoginBridge : IDisposable {
 
  readonly RiftPanel riftPanel=new();
+ readonly RefineSession refinement=new();
+ internal readonly RefineEvents RefineEvents=new();
+ readonly SemaphoreSlim refineOrder=new(1,1);
  internal readonly NativeStrength strengthen=new();
  readonly RankRecovery ranks=new();
  readonly ClassicHooks classicHooks=new();
@@ -128,6 +131,15 @@ sealed class OwnedLoginBridge : IDisposable {
    log("Forwarded per-launch ticket through existing backend authentication; no placeholder or global ticket fallback.");
 
    if(canonicalScene){riftPanel.Connect(backend.GetStream());}
+   if(canonicalScene)_=RefineEvents.Run(()=>refinement.Current(selectedRole),async chosen=>{
+       await refineOrder.WaitAsync(lifetime.Token);
+       try{
+           var cmd=refinement.Accept(selectedRole,chosen);
+           if(cmd==null)return false;
+           await riftPanel.Write(backend.GetStream(),cmd,lifetime.Token);
+           return true;
+       }finally{refineOrder.Release();}
+   },lifetime.Token);
    var rankPump=canonicalScene?ranks.Run((bytes,ct)=>riftPanel.Write(backend.GetStream(),bytes,ct),
        ()=>GuiTransitionMonitor.RankPaused,lifetime.Token):Task.CompletedTask;
    if(canonicalScene)_=rankPump.ContinueWith(t=>{
@@ -451,6 +463,9 @@ sealed class OwnedLoginBridge : IDisposable {
         await WriteGuildSceneFrames(destination,guildScene.Identity(mapped));
         continue;
      }
+     byte[] canonicalItem=mapped;
+     mapped=refinement.Display(selectedRole,opcode,mapped,out var previewResult);if(mapped.Length==0)continue;
+     if(previewResult!=null)RefineEvents.Arm(refinement.Current(selectedRole));
      if(opcode is 129 or 130)strengthen.Move(opcode,mapped);
      if(opcode is 128 or 129 or 130 or 137)GuiTransitionMonitor.InventoryFrame(opcode,mapped);
      if(opcode==370)log($"Auto-battle backend accepted: enabled={BinaryPrimitives.ReadUInt32LittleEndian(decoded.AsSpan(2))}; translated native373 result=0, not enabled flag.");
@@ -459,10 +474,7 @@ sealed class OwnedLoginBridge : IDisposable {
 
      if(opcode==317&&decoded.Length==3&&mapped.Length==3)log($"Mount selection result stored={decoded[2]} client={mapped[2]}.");
 
-     for(int i=4;i<mapped.Length;i++)mapped[i]^=129;
-
-     await destination.WriteAsync(mapped,lifetime.Token);
-
+     await destination.WriteAsync(RefineSession.ClientUpdate(mapped,canonicalItem),lifetime.Token);
      if(opcode is 40 or 597 or 602){
 
       if(opcode==40)guildScene.LeaveScene();
@@ -630,6 +642,7 @@ sealed class OwnedLoginBridge : IDisposable {
    byte[] frame=new byte[length];head.CopyTo(frame,0);await source.ReadExactlyAsync(frame.AsMemory(head.Length),lifetime.Token);
 
    if(op is 118 or 120 or 1006)riftPanel.Close();
+   
    if(op is 10 or 1006){compose.Reset();strengthen.Reset();ranks.Reset();}
    if(op==605){
     try {
@@ -645,6 +658,14 @@ sealed class OwnedLoginBridge : IDisposable {
    bool readBooks=op==45 && strengthen.Book(frame);
    if(SwvenGameplayCodec.TryUpWire(frame,out var legacy,out var meaning)){
 
+    if(op is 343 or 304 or 10 or 1006 or 118 or 120 or 44 or 22){
+        await refineOrder.WaitAsync(lifetime.Token);
+        try{
+            if(!refinement.Request(selectedRole,op,op==343?frame[2]:(byte)0))continue;
+            if(op==343)await riftPanel.Write(destination,legacy,lifetime.Token);
+        }finally{refineOrder.Release();}
+        if(op==343)continue;
+    }
     if(op==220&&frame.Length==3&&legacy.Length==3)log($"Mount selection request client={frame[2]} stored={legacy[2]}.");
 
     if(op==267){var plain=(byte[])frame.Clone();for(int i=4;i<plain.Length;i++)plain[i]^=129;log($"Auto-battle configuration forwarded: enabled={(plain[2]&1)!=0} range={plain[7]&63} primary={BinaryPrimitives.ReadUInt32LittleEndian(plain.AsSpan(14))} secondary={BinaryPrimitives.ReadUInt32LittleEndian(plain.AsSpan(18))}; server entitlement still required.");}
@@ -692,4 +713,10 @@ sealed class OwnedLoginBridge : IDisposable {
  static int Owner(int peerPort){int n=0;GetExtendedTcpTable(0,ref n,false,2,5,0);nint buffer=Marshal.AllocHGlobal(n);try{if(GetExtendedTcpTable(buffer,ref n,false,2,5,0)!=0)return 0;int rows=Marshal.ReadInt32(buffer);for(int i=0;i<rows;i++){nint row=buffer+4+24*i;int port=Marshal.ReadInt32(row,8);port=((port&255)<<8)|((port>>8)&255);int remote=Marshal.ReadInt32(row,16);remote=((remote&255)<<8)|((remote>>8)&255);if(port==peerPort&&remote==8701)return Marshal.ReadInt32(row,20);}return 0;}finally{Marshal.FreeHGlobal(buffer);}}
 
 }
+
+
+
+
+
+
 

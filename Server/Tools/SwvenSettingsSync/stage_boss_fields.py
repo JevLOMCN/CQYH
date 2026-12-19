@@ -65,6 +65,7 @@ for i,seq in rot.items():
   assert z=='0' or z in spells,z
   b.update({f'NormalSpell{j}':z,f'NormalSpell{j}Chance':str(0 if z=='0' else 10000 if j==1 else 3800),
             f'NormalSpell{j}CDTime':str(0 if z=='0' else 2400 if j==1 else 8000 if j==2 else 12000),f'SelfHpPercent{j}':str(0 if z=='0' else 10000)})
+ if i==5751:b.update(WalkSpeed='0',RunSpeed='0',WanderRange='0',WanderInterval='0')
  if k not in ais:
   dist=int(spells[str(seq[0])]['SpellCommonAttribute.MaxDistance'])
   b.update(PreferDistance=str(min(768,max(dist,128))),ChaseThreshold=str(min(768,max(dist,128))))

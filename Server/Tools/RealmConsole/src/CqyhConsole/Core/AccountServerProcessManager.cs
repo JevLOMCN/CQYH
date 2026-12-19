@@ -48,7 +48,9 @@ public static class AccountServerProcessManager
     }
 
     public static bool NeedsForceStop(ConsoleSettings settings) =>
-        HasListeningPorts(settings, out _) || HasRecordedAccount(settings);
+        HasRecordedAccount(settings) ||
+        (HasListeningPorts(settings, out var ports) && ports.Any(p => p.Pid > 4 &&
+            Native.Identity(p.Pid) is ProcessIdentity id && IsOwnedAccountImage(settings.RuntimeRoot, id.Path)));
 
     // Force-close must not wait for ws_runtime.py: that command may hold the
     // lifecycle lock or inherit open stdout handles. Normal game shutdown remains

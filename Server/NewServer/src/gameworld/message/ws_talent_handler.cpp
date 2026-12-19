@@ -16,11 +16,13 @@ BOOL CCliMessageHandler::DoTalentData(CRole* role,BOOL full,INT32 slot){
 }
 BOOL CCliMessageHandler::DoTalentAttributes(CRole* role){
  if(!role)return FALSE;BOOL ok=TRUE;const auto nativeValues=role->GetWsTalent().DisplayAttributes(role);
- std::array<int,22> values{};std::copy(nativeValues.begin(),nativeValues.end(),values.begin());
+ std::array<int,23> values{};std::copy(nativeValues.begin(),nativeValues.end(),values.begin());
  const int extraIDs[9]{100,69,70,77,78,79,80,81,82};for(int i=0;i<9;++i)values[8+i]=cqyh::equipment_extra::DisplayValue(role,extraIDs[i]);
  // 87/88 already include the class-appropriate wing via Extended().
- const int ids[22]={68,85,86,87,88,106,107,108,100,69,70,77,78,79,80,81,82,67,83,84,101,102};
- for(int i=0;i<22;++i){
+ // Client group 5, row 5 uses catMF (66). Convert whole percent points from extra 90 to UI basis points only.
+ values[22]=int((std::min)(INT64(INT32_MAX),INT64(cqyh::equipment_extra::Value(role,90))*100));
+ const int ids[23]={68,85,86,87,88,106,107,108,100,69,70,77,78,79,80,81,82,67,83,84,101,102,66};
+ for(int i=0;i<23;++i){
   const int wire=ids[i];
   if(wire!=87&&wire!=88){
    const auto add=cqyh::appearance::PanelBonus(role,wire);

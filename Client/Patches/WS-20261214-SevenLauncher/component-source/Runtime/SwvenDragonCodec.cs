@@ -47,14 +47,29 @@ static class SwvenDragonCodec
 
             default:throw new InvalidDataException("Dragon carrier target");
         }
-        result=p.ToArray();meaning=op==421?"authoritative equipped excellent skill totals":"authoritative current dragon progression";return true;
+        result=p.ToArray();
+        // Keep the existing server record keys; the native equipment UI uses physical wrist ids.
+        static byte ToEquipment(byte part)=>part switch {6=>11,7=>12,_=>part};
+        switch(op)
+        {
+            case 326:
+                for(int at=136;at<912;at+=97)result[at]=ToEquipment(result[at]);
+                for(int at=913;at<result.Length;at+=50)result[at]=ToEquipment(result[at]);
+                break;
+            case 327: case 329: result[3]=ToEquipment(result[3]);break;
+            case 328: result[2]=ToEquipment(result[2]);break;
+            case 345:
+                for(int at=6;at<result.Length;at+=97)result[at]=ToEquipment(result[at]);
+                break;
+        }
+        meaning=op==421?"authoritative equipped excellent skill totals":"authoritative current dragon progression";return true;
     }
     public static bool TryUpClear(ReadOnlySpan<byte> p,out byte[] result,out string meaning)
     {
         result=[];meaning="dragon request not present";if(p.Length<2)return false;int op=U16(p);
         int expected=op switch {222=>10,223=>11,224 or 225 or 241=>4,226=>6,227=>2,228=>3,229=>4,235=>19,_=>0};if(expected==0)return false;
         Check(p.Length==expected,"request shape");
-        if(op is 222 or 223 or 224 or 225)Check(Part(p[2]),"equipment part");
+        if(op is 222 or 223 or 224 or 225)Check(p[2] is 0 or 1 or 3 or 8 or 9 or 10 or 11 or 12,"equipment part");
         if(op==228)Check(p[2]<=1,"awakening power toggle");
         if(op==229)Check(U16(p,2)!=0,"awakening skill");
         if(op==222)Check(p[3] is >=1 and <=3,"awakening stage");
@@ -62,6 +77,6 @@ static class SwvenDragonCodec
         if(op is 224 or 225)Check(p[3]<6,"record slot");
         if(op==241)Check(p[2]<=1&&p[3]<6,"restore mode");
         if(op==235){Check(p[2]<6,"rename slot");var name=p[3..];int n=name.IndexOf((byte)0);Check(n>0,"rename terminator");_=new UTF8Encoding(false,true).GetCharCount(name[..n]);}
-        result=new byte[p.Length+4];BinaryPrimitives.WriteUInt16LittleEndian(result,910);BinaryPrimitives.WriteUInt16LittleEndian(result.AsSpan(2),checked((ushort)result.Length));p.CopyTo(result.AsSpan(4));meaning="current dragon request; backend validates materials and progression";return true;
+        result=new byte[p.Length+4];BinaryPrimitives.WriteUInt16LittleEndian(result,910);BinaryPrimitives.WriteUInt16LittleEndian(result.AsSpan(2),checked((ushort)result.Length));p.CopyTo(result.AsSpan(4));if(op is 222 or 223 or 224 or 225)result[6]=p[2] switch {11=>6,12=>7,_=>p[2]};meaning="current dragon request; backend validates materials and progression";return true;
     }
 }

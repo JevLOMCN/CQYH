@@ -55,30 +55,29 @@ sealed class CutTracker(string output, Action<string> send, CancellationToken st
                     if(epoch==Volatile.Read(ref scene))
                         send(FormattableString.Invariant($"CQYH.CUT {pid} {id} {amount} {a.X} {a.Y} {a.Axis} {(critical?1:0)}"));
                 }
-                foreach(uint id in active.Keys.ToArray()){
-                    var prev=active[id];
-                    if(now>prev.until){active.Remove(id);continue;}
-                    if(Find(id,out var p) && p!=prev.pos){
-                        Emit(id,0,p);active[id]=(prev.until,p);
-                    }
-                }
+                // Snapshot at impact; no tracking or IPC while the label rises.
+                foreach(uint id in active.Keys.ToArray())if(active[id].until<now)active.Remove(id);
+                var seen=new Dictionary<uint,CutAnchor?>();
                 for(int i=0;i<waiting.Count;){
                     var e=waiting[i];uint id=e.hit.Target;
                     if(now-e.at>=280){waiting.RemoveAt(i);continue;}
-                    if(!Find(id,out var p)){
+                    if(!seen.TryGetValue(id,out var point)){
+                        point=Find(id,out var snap)?snap:null;seen[id]=point;
+                    }
+                    if(point is not CutAnchor p){
                         if(!active.TryGetValue(id,out var old)){i++;continue;}
                         p=old.pos; // Last visible anchor of this very same victim on a lethal hit.
                     }
-                    if(active.Count<20||active.ContainsKey(id)){
-                        Emit(id,e.hit.Amount,p,e.hit.Critical);active[id]=(now+900,p);
+                    {
+                        Emit(id,e.hit.Amount,p,e.hit.Critical);if(point.HasValue&&active.Count<64)active[id]=(now+180,p);
                         if(!reported){Note("Target anchor delivered");reported=true;}
                     }
                     waiting.RemoveAt(i);
                 }
-                if(locate!=null&&active.Count==0&&waiting.Count==0){
+                if(locate!=null&&waiting.Count==0){
                     // No polling of game objects while idle. Scene changes wake the worker.
                     await queue.Reader.WaitToReadAsync(stop);
-                }else await Task.Delay(active.Count==0&&waiting.Count==0?100:32,stop);
+                }else await Task.Delay(waiting.Count==0?100:48,stop);
             }
         }catch(OperationCanceledException){}
          catch(Exception ex) when(ex is not OutOfMemoryException){Note("HUD paused: "+ex.GetType().Name);}

@@ -11,6 +11,45 @@ import ws_runtime as runtime
 
 
 class RuntimeToolsTests(unittest.TestCase):
+    def test_stop_clears_record_and_waits_for_http_release(self):
+        with tempfile.TemporaryDirectory() as root:
+            root = Path(root)
+            path = root / "ws-account-process.json"
+            path.write_text('{"pid": 33}')
+            owners = iter([4, None])
+            ctl = types.SimpleNamespace(listener=lambda port: next(owners))
+            with patch.object(runtime, "account_alive", side_effect=[True,False,False]), \
+                    patch.object(runtime, "account_ports", return_value=[8012]), \
+                    patch.object(runtime.subprocess, "run"), patch.object(runtime.time, "sleep") as nap:
+                runtime.account_graceful_stop(root, ctl, {})
+                self.assertFalse(path.exists())
+                nap.assert_called_once()
+
+    def test_recycled_pid_and_foreign_image_not_targeted(self):
+        with tempfile.TemporaryDirectory() as root:
+            root = Path(root)
+            (root / "ws-account-process.json").write_text('{"pid": 33}')
+            exe = root / "account" / "WsAccountServer.exe"
+            ctl = types.SimpleNamespace(_process_table=lambda: {33:(0,"balanceserver64.exe"),44:(0,exe.name),55:(0,exe.name)},
+                identity=lambda pid: {"path":str(exe if pid==55 else root/"other"/exe.name)})
+            with patch.object(runtime, "account_image_path", return_value=exe):
+                self.assertEqual(runtime.collect_account_pids(root,ctl,{}), [55])
+
+    def test_foreign_guard_member_blocks_stop(self):
+        guard = {"pid":100,"identity":{"path":str(Path("runtime/bin/guard.exe").resolve())}}
+        ctl = types.SimpleNamespace(load=lambda:{"processes":{"guardserver":guard}}, listener=lambda port:100,
+            alive=lambda item:True, guard_snapshot=lambda:{"authenticated":True,"processes":[{"pid":777}]})
+        with patch.object(runtime, "layout", return_value={}), patch.object(runtime.subprocess, "run") as run:
+            with self.assertRaisesRegex(RuntimeError, "cross-realm"):
+                runtime.execute("stop",Path("runtime"),ctl)
+            run.assert_not_called()
+
+    def test_port_conflict_reports_owner(self):
+        ctl = types.SimpleNamespace(listener=lambda port:12345)
+        with patch.object(runtime,"account_ports",return_value=[8011]):
+            with self.assertRaisesRegex(RuntimeError,"8011 .*12345"):
+                runtime.wait_account_release(ctl,{},0)
+
     def test_class_display_port_and_start_flag(self):
         config = {"ws_endpoint": "10.0.144.46:18701", "account_alias": "127.0.0.1:8001",
                   "account_main_port": 8011, "backend_port": 8012, "account_exe": "candidate.exe",

@@ -359,6 +359,20 @@ void CCliMessageHandler::OnCastSwitchSpell(CRole* poRole, const char* pData)
     seamlessSwitch=poSpell->GetAttr(satCastType)==spctSwitch
         &&poSpell->GetAttr(satPrepareTimeMin)==0&&poSpell->GetAttr(satPrepareTimeMax)==0
         &&poSpell->GetAttr(satHardTime)==0;
+    // Never buffer Holy Armor through its personal or shared cooldown.
+    // Return the remaining native clocks, without restarting them.
+    if(poRole->GetClass()==clsWarrior && poSpell->GetID()==1046){
+        auto resync=[&](UINT32 key){
+            const int left=poRole->GetCoolDown().GetRemainFrm(key);
+            if(left>0)DoAddCooldown(poRole,key,left);
+            return left>0;
+        };
+        bool blocked=resync(MakeCoolDownID(COOLDOWN_SPELL,1046));
+        const auto* data=poSpell->GetData();
+        for(int i=0;i<data->m_nCdGrpCount;++i)
+            blocked|=resync(MakeCoolDownID(COOLDOWN_GROUP,data->m_CdGrp[i].m_nCdGrpID));
+        if(blocked)return;
+    }
     if(poSpell->GetID()!=1206 && poRole->QueueMeleeSupport(poSpell->GetID(),0))return;
     if(!seamlessSwitch&&poRole->GetWsPrivilege().QueueBattleSpell(poRole,pData,true))return;
 	// A stale client action or an unsupported imported cast type is a spell

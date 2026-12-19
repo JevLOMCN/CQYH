@@ -34,7 +34,7 @@ public static class NewZoneService
         var common=Path.Combine(runtime,"bin/globalconfig/commonconfig.lua");
         if(File.Exists(common)){
             var text=File.ReadAllText(common);var literal="\""+name.Replace("\\","\\\\").Replace("\"","\\\"")+"\"";
-            text=System.Text.RegularExpressions.Regex.Replace(text,"(szAreaName\\s*=\\s*)\"[^\"]*\"",m=>m.Groups[1].Value+literal);
+            text=System.Text.RegularExpressions.Regex.Replace(text,"""(?m)^(\s*szAreaName\s*=\s*)(["\x27])(?:\\.|(?!\2)[^\r\n\\])*\2""",m=>m.Groups[1].Value+literal);
             File.WriteAllText(common,text,new UTF8Encoding(false));
         }
         HiddenLaunchPolicy.Apply(runtime);

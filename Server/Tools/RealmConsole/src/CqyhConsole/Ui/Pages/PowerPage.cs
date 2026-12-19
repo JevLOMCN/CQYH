@@ -65,7 +65,7 @@ public sealed class PowerPage : PageBase
         ReadCutDisplay();
         body.Controls.Add(new Label
         {
-            Text = "正常停止经 Guard 保存再退出，最后关账号服和 MySQL。启动失败若账号服僵尸占端口，用「强制结束本区账号服」。清档前必须先正常停区。",
+            Text = "正常停止经 Guard 保存再退出，最后关账号服和 MySQL。重启会等待本区账号端口释放，异常时请先查看运行日志。清档前必须先正常停区。",
             AutoSize = true, ForeColor = Theme.Muted, Font = Theme.Body, Margin = new Padding(0, 8, 0, 0), MaximumSize = new Size(1000, 0),
         });
         Add(card);
@@ -196,13 +196,6 @@ public sealed class PowerPage : PageBase
               "在线玩家会断开。期间不要关闭本工具。";
         if (MessageBox.Show(this, question, label + "确认", MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) != DialogResult.Yes)
             return;
-        if (action == LifecycleAction.Start
-            && App.Snapshot?.Phase == ZonePhase.Stop
-            && AccountServerProcessManager.NeedsForceStop(App.Settings))
-        {
-            App.AppendRun("检测到停区状态下账号端口仍被占用，自动静默清理残留账号服…");
-            await SilentForceKillAccount();
-        }
         await Execute(label, action);
     }
 
@@ -311,44 +304,13 @@ public sealed class PowerPage : PageBase
             return false;
         }
         if(emergencyRequested)return false;
-        if (code != 0 && action == LifecycleAction.Start
-            && !App.Runner.LastStartFailureIsNativeDllMissing
-            && AccountServerProcessManager.NeedsForceStop(App.Settings))
+        if (code != 0 && action == LifecycleAction.Start && !App.Runner.LastStartFailureIsNativeDllMissing)
         {
-            var leftover = App.Runner.LastLines.Any(l =>
-                l.Contains("leftover WsAccountServer", StringComparison.OrdinalIgnoreCase)
-                || l.Contains("Account port(s)", StringComparison.OrdinalIgnoreCase)
-                || l.Contains("auto stop-account", StringComparison.OrdinalIgnoreCase));
-            if (leftover)
-            {
-                App.AppendRun("启动因账号端口残留失败，再自动强制清理一次并重试启动…");
-                await SilentForceKillAccount();
-                if(emergencyRequested)return false;
-                code = await App.Runner.RunAsync(LifecycleAction.Start);
-            }
-            else
-            {
-                var choice = MessageBox.Show(this,
-                    "启动失败，且检测到账号服仍可能占用 8011/8012/职业显示端口。\n\n是否立即强制结束本区 WsAccountServer 进程树？",
-                    "清理残留账号服",
-                    MessageBoxButtons.YesNo,
-                    MessageBoxIcon.Warning,
-                    MessageBoxDefaultButton.Button1);
-                if (choice == DialogResult.Yes)
-                    await ForceKillAccount(silentSuccess: true);
-            }
+            var cause = App.Runner.LastLines.LastOrDefault(l => l.StartsWith("RuntimeError:") || l.StartsWith("OSError:") || l.Contains("失败原因"));
+            App.AppendRun("启动失败，请查看本次运行日志。账号服监听本身不表示冲突。" + (cause == null ? "" : " " + cause));
         }
         App.RequestRefresh();
         return code == 0;
-    }
-
-    async Task SilentForceKillAccount()
-    {
-        if (App.Runner.Busy && !AccountServerProcessManager.NeedsForceStop(App.Settings))
-            return;
-        var (ok, message) = await Task.Run(() => AccountServerProcessManager.ForceStop(App.Settings, useScript: !App.Runner.Busy));
-        App.AppendRun((ok ? "自动清理完成：" : "自动清理未完全成功：") + message.Replace("\n", " | "));
-        App.RequestRefresh();
     }
 
     async Task ForceKillZone()
