@@ -221,7 +221,7 @@ public sealed class MainForm : Form
             if(_handoff||Busy())throw new IOException("请先退出游戏，再重新打开登录器");
             return await LauncherUpdate.CheckAsync(install,plan,version,Busy,(text,pct)=>{
                 _titleLabel.Text=text;
-                _bytesLabel.Text="正在下载登录器";
+                _bytesLabel.Text=pct==100?"请稍候，登录器将自动重启":"正在下载登录器";
                 _statusLabel.Text="校验完成后将自动重启。";
                 _percentLabel.Text=pct+"%";_progress.Value=pct;
             },ct);
@@ -354,7 +354,11 @@ public sealed class MainForm : Form
                 OperationCanceledException => "下载已暂停，可继续更新",
                 InvalidDataException => "更新文件校验失败，请重新下载（U05）",
                 IOException io when io.Message is "磁盘空间不足" or "请选择空目录或游戏目录" or "请先退出游戏，再重新打开登录器" or "请直接打开所选目录中的登录器" or "请选择独立的游戏目录" or "请先退出游戏" => io.Message,
-                _ => "更新未完成，请检查网络和可用空间"
+                UnauthorizedAccessException => "目录无法写入，请检查权限（U10）",
+                IOException io when io.Message.EndsWith("（U06）") => io.Message,
+                IOException io when (io.HResult & 65535) is 32 or 33 => "文件被占用，请退出游戏和其他登录器（U11）",
+                IOException io when (io.HResult & 65535) is 112 or 39 => "磁盘空间不足（U12）",
+                _ => "更新未完成，请重试（U13-"+ex.HResult.ToString("X8")+"）"
             };
             _bytesLabel.Text="";
             _speedLabel.Text="";

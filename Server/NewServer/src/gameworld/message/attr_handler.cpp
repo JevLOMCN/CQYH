@@ -26,6 +26,26 @@ BOOL CCliMessageHandler::DoSyncHp(CCharacter* poChar)
 	pMsg->nCurrentHp = poChar->GetHp();
 	pMsg->nMaxHp = poChar->GetAttr(catMaxHp);
 
+	// A region broadcast reaches every observer. Never publish an invalid
+	// snapshot or mutate combat HP here when a max-HP effect expires.
+	if (!pMsg->dwCharID || pMsg->nMaxHp < 0 || pMsg->nCurrentHp < 0 || pMsg->nCurrentHp > pMsg->nMaxHp)
+	{
+		static INT64 nextHpLog = 0;
+		const INT64 now = CGameWorld::GetInstance().GetGameFrame();
+		if (now >= nextHpLog)
+		{
+			nextHpLog = now + GAME_FPS;
+			INF("WS hp guard obj=%u type=%d hp=%d max=%d frame=%d", pMsg->dwCharID,
+				int(poChar->GetObjType()), pMsg->nCurrentHp, pMsg->nMaxHp, int(now));
+		}
+		if (!pMsg->dwCharID || pMsg->nMaxHp <= 0 || pMsg->nCurrentHp < 0)
+		{
+			m_poPacketAllocator->Free((PACKET_BUFFER*)pMsg);
+			return TRUE;
+		}
+		pMsg->nCurrentHp = pMsg->nMaxHp;
+	}
+
 	nRetCode = _Broadcast9Region(poChar->GetRegion(), (PACKET_BUFFER*)pMsg, sizeof(G2C_SYNC_HP));
 	LOG_PROCESS_ERROR(nRetCode);
 

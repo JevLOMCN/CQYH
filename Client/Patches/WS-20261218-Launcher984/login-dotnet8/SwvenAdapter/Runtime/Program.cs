@@ -291,7 +291,7 @@ File.WriteAllText(Path.Combine(output,"owned-client.pid"),process.Id.ToString())
 
 bridge.ClientPid=process.Id;
 
-if(userSession) _ = Task.Run(() => GuiTransitionMonitor.WatchGame(process));
+if(userSession) _ = Task.Run(() => GuiTransitionMonitor.WatchGame(process,sessionName:sceneMode ? bridge.RefineEvents.Name : null));
 var windowMonitor = Task.Run(() => GuiTransitionMonitor.RunAsync(process,output));
 
 _ = Task.Run(() => GameWindowTitle.RunAsync(process,launchProfile.WindowTitle,Log));

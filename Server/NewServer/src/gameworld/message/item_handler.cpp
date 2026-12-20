@@ -13,7 +13,10 @@
 #include "drop.h"
 #include "item.h"
 #include "ws_privilege_runtime.h"
+#include "ws_pickup_policy.h"
+#include "ws_auto_supply.h"
 #include <cstring>
+#include <cstdlib>
 #include "region.h"
 #include "rsa_sign.h"
 #include "statistic.h"
@@ -37,8 +40,26 @@ void CCliMessageHandler::OnUseItem(CRole* pRole, const char* pData)
     const Item* source=pRole->GetItemBag()->GetItem(pMsg->byConSlot,pMsg->byItemSlot);
     const char* script=source&&source->m_pTemplate?source->m_pTemplate->m_szScript:"";
     const bool randomItem=std::strcmp(script,"RandomJump")==0;
+    const bool potion=source && source->m_pTemplate &&
+        source->m_pTemplate->m_byType==ITEMTYPE_USABLE &&
+        source->m_pTemplate->m_bySubType==ITEMSUBTYPE_USABLE_POTION;
+    const int potionId=potion?source->m_pTemplate->m_nTemplateID:0;
     const bool returnItem=std::strncmp(script,"ReturnPos",9)==0;
     INT32 err = pRole->GetItemBag()->UseItem(pMsg->byConSlot, pMsg->byItemSlot);
+    // Only explicit potion use goes through this handler. Automatic protection
+    // calls the bag directly and must not produce a stream of cooldown notices.
+    if(potion){
+        const bool cooling=err==errItemNotReady || err==errSpellNotReady;
+        // Seven-class MMOErrorInfo.ERROR_CODE_DEF.errItemNotReady in StringMap.
+        constexpr int wsItemNotReady=1602;
+        if(std::getenv("CQYH_WS_PICKUP_TRACE"))
+            INF("WS potion use role=%u template=%d native=%d cooldownNotice=%d",
+                pRole->GetObjID(),potionId,err,cooling?wsItemNotReady:0);
+        if(cooling){
+            pRole->ErrorCodeNotify(wsItemNotReady,0,0);
+            return;
+        }
+    }
     if(err==errSuccess&&randomItem)pRole->GetWsPrivilege().RelocateBattle(pRole);
     if(err==errSuccess&&returnItem){
         // Returning to town ends hunting; random scrolls keep it on at the new anchor.
@@ -118,9 +139,11 @@ void CCliMessageHandler::OnPickUpItem(CRole* pRole, const char* pData)
 {
     C2G_PICKUP_ITEM* pMsg = (C2G_PICKUP_ITEM*)pData;
 
-    INT32 err = pRole->PickUp(pMsg->dwDropID);
+    const int err = cqyh::pickup::Submit(pRole, pMsg->dwDropID, cqyh::pickup::Source::Client);
     if (err != errSuccess)
     {
+        if(err==errDropFaraway && cqyh::pickup::ShouldResyncPosition(pRole,pMsg->dwDropID))
+            DoSyncRolePos(pRole,TRUE);
         pRole->ErrorCodeNotify(err, pMsg->dwDropID, pMsg->byPickMode);
     }
 
@@ -494,10 +517,22 @@ void CCliMessageHandler::OnDecompose(CRole* poRole, const char* pData)
 {
     C2G_DECOMPOSE* pMsg = (C2G_DECOMPOSE*)pData;
 
+    if(cqyh::supply::IsRepeatSalvage(poRole,pMsg->byConSlot,pMsg->byItemSlot))return;
     INT32 err = poRole->GetItemBag()->Decompose(pMsg->byConSlot, pMsg->byItemSlot);
     if (err != errSuccess)
     {
-        poRole->ErrorCodeNotify(err, 0, 0);
+        // Seven-class MMOErrorInfo IDs for the native bag's decomposition errors.
+        // In particular, native 1802 means a missing item, not a censored name.
+        int notice=1654; // errItemUnknown
+        switch(err){
+        case errItemBagFull: notice=1569;break;
+        case errItemInvalidPos: notice=1570;break;
+        case errItemNotFound: notice=1578;break;
+        case errItemStall: notice=1594;break;
+        case errItemTrading: notice=1595;break;
+        case errItemCannotDecompose: notice=1653;break;
+        }
+        poRole->ErrorCodeNotify(notice, 0, 0);
     }
 }
 

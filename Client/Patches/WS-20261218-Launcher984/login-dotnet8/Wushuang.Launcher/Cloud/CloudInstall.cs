@@ -8,6 +8,7 @@ namespace Wushuang.Launcher;
 
 internal sealed class CloudInstall(string root,Share share)
 {
+    internal string Root=>root;
     internal static string IndexName=>CloudPlan.Index;
     string Safe(string name)=>CloudPlan.Target(root,name);
     internal readonly record struct ScanProgress(string Name,int Completed,int Count,long Checked,long Total,int? FilePercent);

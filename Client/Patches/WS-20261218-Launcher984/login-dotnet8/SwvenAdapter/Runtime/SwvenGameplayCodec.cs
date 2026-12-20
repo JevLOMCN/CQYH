@@ -54,6 +54,7 @@ static class SwvenGameplayCodec
         [289]=new(292,3,"ordinary daily check-in success"),
         [279]=new(282,4,"authoritative logout timer"),
         [293]=new(296,14,"gamble result"),
+        [309]=new(312,10,"role makeover"),
         [317]=new(320,3,"selected mount"),
         [330]=new(333,6,"completed quest deleted"),
         [1001]=new(1001,14,"gateway error"),[514]=new(514,14,"social error"),[361]=new(364,18,"talent slot update"),
@@ -179,7 +180,11 @@ static class SwvenGameplayCodec
             Require(b.Length==rule.Length,"Fixed source boundary "+op);
             if(op==916){Require(b.Slice(2,8).IndexOfAnyExcept((byte)0)<0,"TopGrade reserved prefix");Require(U16(b,10)!=0||U16(b,12)!=0||U16(b,14)!=0||U16(b,16)!=0||U16(b,18)!=0,"Empty paid TopGrade preview");}
             if(op==77&&!Shared(b[2])){reason="attribute semantics differ";return false;}
-            if(op==78)Require(U32(b,2)!=0&&U32(b,6)<=U32(b,10)&&U32(b,10)<=int.MaxValue,"HP fields");
+            // The complete frame is already consumed. Isolate just this snapshot
+            // if the region broadcast carries inconsistent HP values.
+            if(op==78 && (U32(b,2)==0 || U32(b,6)>U32(b,10) || U32(b,10)>int.MaxValue)){
+                reason="HP fields";return false;
+            }
             if(op==79)Require(U32(b,2)<=int.MaxValue,"MP fields");
             if(op==288)Require(b[2]<=28&&b[3]<=1&&b[4]<=1,"Ordinary daily check-in state");
             if(op==289)Require(b[2]==1,"Ordinary daily check-in increment");
@@ -333,7 +338,11 @@ static class SwvenGameplayCodec
             result=Remap(b,69);break;
         case 516:{
             Variable(b,55);int members=b[49];
-            Require(members is >=1 and <=20 && b.Length==55+39*members,"Team roster count");
+            // Variable() has consumed a complete length-delimited packet. Never forward
+            // a partial roster, and keep subsequent packets on their original boundaries.
+            if(members is <1 or >20 || b.Length!=55+39*members){
+                reason="invalid team roster count";return false;
+            }
             result=new byte[55+43*members];b[..55].CopyTo(result);P16(result,2,(ushort)result.Length);
             for(int i=0;i<members;i++)b.Slice(55+39*i,39).CopyTo(result.AsSpan(55+43*i));
             break;
@@ -459,7 +468,12 @@ static class SwvenGameplayCodec
             target=150;break;
         case 152:case 153:case 154:case 155:
             Require(clear.Length==2,"Trade decision");target=(ushort)(op-1);break;
-        case 516:case 517:case 520:case 523:case 527:case 528:case 183:
+        case 520:
+            // A complete lookup with no target cannot be routed. Do not send it to Gate.
+            Require(clear.Length==6,"Team lookup boundary");
+            if(U32(clear,2)==0){meaning="empty team lookup";return false;}
+            break;
+        case 516:case 517:case 523:case 527:case 528:case 183:
             Require(clear.Length==6&&U32(clear,2)!=0,"Social target");
             if(op==183)target=181;
             break;
@@ -607,6 +621,8 @@ static class SwvenGameplayCodec
         //247 is a native2-byte query, not the legacy4-byte mount selection; unsupported.
         case 192:Require(clear.Length==3&&clear[2]<=2,"Pet mode request");target=190;break;
         case 193:Require(clear.Length==2,"Ordinary daily check-in request");target=191;break;
+        case 103:Require(clear.Length==12,"Equipment inscription");target=102;break;
+        case 211:Require(clear.Length==6,"Appearance change");target=209;break;
         case 200:Require(clear.Length==10&&U32(clear,2)<=11&&U32(clear,6)<=2,"Equipment remake type/recipe");target=198;break;
         case 218:
             Require(clear.Length==4&&clear[2]>=1&&clear[2]<=2&&clear[3]<28,"Current/previous monthly privilege claim");target=216;break;

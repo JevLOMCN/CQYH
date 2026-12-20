@@ -21,6 +21,7 @@ using SwvenClientSync.Candidate;
 sealed class OwnedLoginBridge : IDisposable {
 
  readonly RiftPanel riftPanel=new();
+ readonly ConnectionHistory history=new();
  readonly RefineSession refinement=new();
  internal readonly RefineEvents RefineEvents=new();
  readonly SemaphoreSlim refineOrder=new(1,1);
@@ -148,7 +149,10 @@ sealed class OwnedLoginBridge : IDisposable {
    },TaskContinuationOptions.OnlyOnFaulted);
    var down=LoginDownstream(backend.GetStream(),input);var up=canonicalScene?SceneUpstream(input,backend.GetStream()):Pump(input,backend.GetStream(),"client->C++");
 
-   var ended=await Task.WhenAny(down,up);if(ended.IsFaulted)log("Bridge stream ended first: "+(ended==down?"backend->client":"client->backend")+" / "+ended.Exception!.GetBaseException().GetType().Name);else log("Bridge stream completed first: "+(ended==down?"backend->client":"client->backend"));lifetime.Cancel();
+   var ended=await Task.WhenAny(down,up);
+   if(canonicalScene && ClientPid>0 && selectionEpoch!=0)
+       history.Save(ClientPid,ended==down?"server-to-game":"game-to-server",ended.Exception?.GetBaseException() ?? (ended.IsCanceled ? new OperationCanceledException() : null));
+   if(ended.IsFaulted)log("Bridge stream ended first: "+(ended==down?"backend->client":"client->backend")+" / "+ended.Exception!.GetBaseException().GetType().Name);else log("Bridge stream completed first: "+(ended==down?"backend->client":"client->backend"));lifetime.Cancel();
 
    try{await Task.WhenAll(down,up);}catch(OperationCanceledException){}
 
@@ -162,9 +166,11 @@ sealed class OwnedLoginBridge : IDisposable {
 
   while(true){
 
+   history.DownStage="read-header";
    byte[] header=new byte[2];await source.ReadExactlyAsync(header,lifetime.Token);
 
    var opcode=BinaryPrimitives.ReadUInt16LittleEndian(header);int length;
+   history.Down=opcode;history.DownStage="read-body";
 
    if(opcode==1002){Array.Resize(ref header,4);await source.ReadExactlyAsync(header.AsMemory(2),lifetime.Token);length=BinaryPrimitives.ReadUInt16LittleEndian(header.AsSpan(2));}
 
@@ -184,7 +190,13 @@ sealed class OwnedLoginBridge : IDisposable {
 
    if(opcode is 9 or 1001 or 1003 or 1004 or 1009 or 12 or 39 or 41)compose.Reset();
    if(opcode is 9 or 1001 or 1003 or 1009 or 40 or 41)cut?.Leave();
+   history.DownStage="dispatch";
+   // Error packets bypass scene conversion. The low 16 bits at offset 2
+   // are in the clear. Never persist the two parameters.
+   if(canonicalScene && sceneSelected && opcode==9)history.Observe(opcode,frame);
    GuiTransitionMonitor.FromServer(opcode,length);
+   if(opcode is 9 or 39 or 40 or 41 or 62 or 63 or 78 or 116 or 117 or 118 or 119 or 120 or 516 or 517 or 518 or 519 or 521 or 522 or 523 or 526 or 1003 or 1009)
+       history.Mark("in",opcode,length);
    if(savedReturnWatch>0){savedReturnWatch--;log($"Saved-return backend frame opcode={opcode} bytes={frame.Length} selected={sceneSelected}; payload not recorded.");}
 
    if(opcode==1002){
@@ -330,6 +342,7 @@ sealed class OwnedLoginBridge : IDisposable {
 
     var decoded=(byte[])frame.Clone();for(int i=4;i<decoded.Length;i++)decoded[i]^=129;
 
+    if(canonicalScene)history.Observe(opcode,decoded);
     if(canonicalScene && opcode is 15 or 17 or 128 or 129 or 130 or 137) {
      if(!classicHooks.Accept((ushort)opcode,decoded)){
       GuiTransitionMonitor.RankEvent("item.rejected."+opcode);
@@ -474,7 +487,13 @@ sealed class OwnedLoginBridge : IDisposable {
 
      if(opcode==317&&decoded.Length==3&&mapped.Length==3)log($"Mount selection result stored={decoded[2]} client={mapped[2]}.");
 
-     await destination.WriteAsync(RefineSession.ClientUpdate(mapped,canonicalItem),lifetime.Token);
+     var outgoing=RefineSession.ClientUpdate(mapped,canonicalItem);
+     history.DownStage="write-client";
+     await destination.WriteAsync(outgoing,lifetime.Token);
+     history.LastMappedWrite=target;
+     if(opcode is 44 or 52 or 55 or 78 or 96 or 97 or 116 or 117 or 118 or 119 or 120 or 123 or 135)
+        history.Mark("written",target,outgoing.Length);
+     history.DownStage="post-write";
      if(opcode is 40 or 597 or 602){
 
       if(opcode==40)guildScene.LeaveScene();
@@ -503,6 +522,11 @@ sealed class OwnedLoginBridge : IDisposable {
 
      if(savedScene.Add((ushort)(opcode|0x8000)))log($"Gameplay downstream {opcode}->{target} ({meaning}), bytes={mapped.Length}; values from own C++ backend.");
 
+    }else if(canonicalScene && opcode==78 && decoded.Length==14){
+     history.RejectedHp(decoded);
+     continue;
+    }else if(opcode==516){
+     history.Mark("rejected",opcode,length);
     }else if(savedScene.Add((ushort)(opcode|0x4000))){
 
      log($"Explicitly unsupported backend S2C opcode={opcode} bytes={decoded.Length}; frame skipped without claiming business success.");
@@ -593,10 +617,12 @@ sealed class OwnedLoginBridge : IDisposable {
 
   while(true){
 
+   history.UpStage="read-header";
    byte[] head=new byte[2];await source.ReadExactlyAsync(head,lifetime.Token);
 
    ushort op=BinaryPrimitives.ReadUInt16LittleEndian(head);
 
+   history.Up=op;history.UpStage="read-body";
    int length=SwvenGameplayCodec.ClientLength(op);
 
    if(length==0)length=op switch {
@@ -629,6 +655,7 @@ sealed class OwnedLoginBridge : IDisposable {
 
     // another frame starts after an unknown request, or scan for an opcode.
 
+    history.UpStage="unknown-boundary";history.Mark("unknown",op,0);
     log("Unverified new C2S boundary "+op+"; upstream quarantined without resync; real downstream remains active.");
 
     byte[] pending=new byte[8192];
@@ -641,6 +668,9 @@ sealed class OwnedLoginBridge : IDisposable {
 
    byte[] frame=new byte[length];head.CopyTo(frame,0);await source.ReadExactlyAsync(frame.AsMemory(head.Length),lifetime.Token);
 
+   history.UpStage="dispatch";
+   if(op is 10 or 17 or 18 or 19 or 22 or 34 or 45 or 48 or 516 or 517 or 519 or 520 or 521 or 642 or 1006)
+       history.Mark("out",op,length);
    if(op is 118 or 120 or 1006)riftPanel.Close();
    
    if(op is 10 or 1006){compose.Reset();strengthen.Reset();ranks.Reset();}
@@ -689,14 +719,17 @@ sealed class OwnedLoginBridge : IDisposable {
     }
 
     if(op==88&&!compose.Begin(frame,legacy,log)){log("Compose ignored while one request is pending.");continue;}
+    history.UpStage="write-server";
     await riftPanel.Write(destination,legacy,lifetime.Token);
+    history.LastUpWrite=op;
     if(readBooks)await riftPanel.Write(destination,NativeStrength.Query,lifetime.Token);
 
     if(op==22){var portal=(byte[])frame.Clone();for(int i=4;i<portal.Length;i++)portal[i]^=129;log($"Portal22 forwarded: client-link={BinaryPrimitives.ReadUInt32LittleEndian(portal.AsSpan(2))}; authoritative map/distance/level checks retained.");}
 
     if(op is not (1007 or 23 or 17 or 18 or 19 or 14))log($"Gameplay upstream {op}->{BinaryPrimitives.ReadUInt16LittleEndian(legacy)} {length}->{legacy.Length} bytes ({meaning}).");
 
-   }else if(SwvenChatCodec.IsUp(op))log($"Chat request not forwarded: {meaning}; message text not recorded.");
+   }else if(op==520)history.Mark("rejected",op,length);
+   else if(SwvenChatCodec.IsUp(op))log($"Chat request not forwarded: {meaning}; message text not recorded.");
 
    else if(savedUpstream.Add(op))log($"Explicitly unsupported new C2S opcode={op} bytes={length}; isolated frame skipped, following core messages remain active.");
 
@@ -720,3 +753,86 @@ sealed class OwnedLoginBridge : IDisposable {
 
 
 
+
+// One ring per launched game. No player IDs, endpoints, raw data or exception messages.
+internal sealed class ConnectionHistory {
+ internal volatile int Up=-1, Down=-1, LastMappedWrite=-1;
+ internal volatile string DownStage="starting", UpStage="starting";
+ internal volatile int LastUpWrite=-1, Scene=-1;
+ readonly long startTick=Environment.TickCount64;
+ readonly Queue<Step> events=new(32);
+ internal void Observe(ushort op,ReadOnlySpan<byte> b){
+   int code;
+   switch(op){
+    case 39 when b.Length>=6: Scene=BinaryPrimitives.ReadInt32LittleEndian(b[2..]);code=Scene;break;
+    case 9 when b.Length==14:code=BinaryPrimitives.ReadUInt16LittleEndian(b[2..]);break;
+    case 65 when b.Length>=8:code=BinaryPrimitives.ReadUInt16LittleEndian(b[6..]);if(code!=3380)return;break;
+    case 94 when b.Length==25:case 97 when b.Length==28:code=BinaryPrimitives.ReadUInt16LittleEndian(b[6..]);if(code is not (3890 or 3891 or 3894))return;break;
+    case 95 or 96 when b.Length>=15:code=BinaryPrimitives.ReadUInt16LittleEndian(b[8..]);if(code is not (3890 or 3891 or 3894))return;break;
+    case 116 when b.Length==21:code=BinaryPrimitives.ReadUInt16LittleEndian(b[6..]);if(code!=38910)return;break;
+    case 123 when b.Length==30:code=BinaryPrimitives.ReadUInt16LittleEndian(b[12..]);if(code is <38941 or >38943)return;break;
+    case 41 or 44 or 52 or 55 or 135:code=0;break;
+    default:return;
+   }
+   lock(recent){
+    if(events.Count==32)events.Dequeue();
+    events.Enqueue(new(Environment.TickCount64,"event",op,code));
+   }
+ }
+ int hpRejected;
+ readonly Queue<(long tick,bool missingId,int hp,int max)> hpSamples=new(8);
+ internal void RejectedHp(ReadOnlySpan<byte> b){
+  lock(recent){
+   if(hpSamples.Count==8)hpSamples.Dequeue();
+   hpSamples.Enqueue((Environment.TickCount64,BinaryPrimitives.ReadUInt32LittleEndian(b[2..])==0,
+     BinaryPrimitives.ReadInt32LittleEndian(b[6..]),BinaryPrimitives.ReadInt32LittleEndian(b[10..])));
+   hpRejected++;
+  }
+  Mark("rejected",78,14);
+ }
+ readonly record struct Step(long Tick,string Kind,int Opcode,int Size);
+ readonly Queue<Step> recent=new(48);
+ internal void Mark(string kind,int opcode,int size){
+  lock(recent){
+   if(recent.Count==48)recent.Dequeue();
+   recent.Enqueue(new(Environment.TickCount64,kind,opcode,size));
+  }
+ }
+ internal void Save(int pid,string firstStream,Exception? error,string? directory=null){
+  try {
+   var root=directory??Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+       "CQYHLauncher","ConnectionReports");
+   var utc=DateTime.UtcNow;
+   Step[] steps,details;lock(recent){steps=recent.ToArray();details=events.ToArray();}
+   var socket=error as SocketException ?? error?.InnerException as SocketException;
+   var stage=firstStream=="server-to-game"?DownStage:UpStage;
+   var cause=error switch {
+      EndOfStreamException=>"peer-eof",
+      InvalidDataException=>"frame-rejected",
+      OperationCanceledException=>"cancelled",
+      null=>"completed",
+      _ when socket!=null=>"socket-error",
+      _=>"bridge-error"
+   };
+   var rule=error is InvalidDataException ? error.Message switch {
+       "HP fields" or "MP fields" or "Freeze state boundary" or "Legacy combat flags" or "Hit result boundary" or "Cast result target boundary" or "Backend frame length" or "Variable upstream packet boundary" => error.Message,
+       string m when m.StartsWith("Unmapped backend frame ",StringComparison.Ordinal) => "unmapped-backend",
+       _=>"other-validation"
+   }:null;
+   object hpGuard;
+   lock(recent)hpGuard=new {count=hpRejected,samples=hpSamples.Select(s=>new{s.tick,s.missingId,s.hp,s.max}).ToArray()};
+   var data=new { utc,rule,hpGuard,local=utc.ToLocalTime().ToString("yyyy-MM-dd HH:mm:ss.fff zzz"),pid,firstStream,cause,stage,
+      build=typeof(ConnectionHistory).Assembly.GetName().Version?.ToString(),scene=Scene,upStage=UpStage,lastUpWrite=LastUpWrite,
+      durationMs=Environment.TickCount64-startTick,events=details.Select(e=>new{tick=e.Tick,opcode=e.Opcode,code=e.Size}).ToArray(),
+      end=error?.GetType().Name??"completed",
+      socket=socket?.SocketErrorCode.ToString(), lastUp=Up, lastDown=Down, downStage=DownStage, lastMappedWrite=LastMappedWrite,
+      tick=Environment.TickCount64, recent=steps };
+   Directory.CreateDirectory(root);
+   var file=$"connection-{utc:yyyyMMdd-HHmmss}-{pid}-{Guid.NewGuid().ToString("N")[..8]}.json";
+   File.WriteAllText(Path.Combine(root,file),System.Text.Json.JsonSerializer.Serialize(data,new System.Text.Json.JsonSerializerOptions{WriteIndented=true}));
+   foreach(var f in new DirectoryInfo(root).EnumerateFiles("connection-*.json")
+      .Where(x=>System.Text.RegularExpressions.Regex.IsMatch(x.Name,@"^connection-\d{8}-\d{6}-\d+-[a-f0-9]{8}\.json$"))
+      .OrderByDescending(x=>x.LastWriteTimeUtc).Skip(12))f.Delete();
+  } catch { /* Ending the session must never depend on diagnostic storage. */ }
+ }
+}

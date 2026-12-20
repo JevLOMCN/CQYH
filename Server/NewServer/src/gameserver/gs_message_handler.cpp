@@ -2517,7 +2517,15 @@ void CGSMessageHandler::OnMSMailGetSimpleAttach(PACKET_BUFFER* pPacketBuffer, UI
         poRole->GetItemBag()->GetMoneyAllInfo(money,limit,other[0],other[1],other[2],other[3],other[4],other[5],other[6],other[7]);
         if(std::strncmp(poRole->GetUserName(),"wsflow_",7)==0&&pMsg->nItemID>=0&&pMsg->nItemID<MONEYTYPE_COUNT)INF("WS commerce mail role=%u mail=%u currency=%d count=%d balance=%lld limit=%lld",poRole->GetObjID(),pMsg->dwMailID,pMsg->nItemID,pMsg->nItemCount,money[pMsg->nItemID],limit[pMsg->nItemID]);
         if (pMsg->nItemID < 0 || pMsg->nItemID >= MONEYTYPE_COUNT || pMsg->nItemCount <= 0) nResult=errMailUnknown;
-        else if (money[pMsg->nItemID] + pMsg->nItemCount > limit[pMsg->nItemID]) nResult=errItemTotalMoneyExceeded;
+        else if (money[pMsg->nItemID] + pMsg->nItemCount > limit[pMsg->nItemID]) {
+            nResult=errItemTotalMoneyExceeded;
+            if(pMsg->nItemID==MONEYTYPE_04){
+                const INT64 missing=money[MONEYTYPE_04]+pMsg->nItemCount-limit[MONEYTYPE_04];
+                char tip[240]{};
+                snprintf(tip,sizeof(tip),reinterpret_cast<const char*>(u8"领取后将超过元宝上限，请先消费至少 %lld.%02lld 元宝。附件已保留。"),missing/100,missing%100);
+                CCliMessageHandler::GetInstance().DoChatMessage(poRole->GetSessionID(),"",0,poRole->GetObjID(),cltTvShow,tip,static_cast<INT32>(std::strlen(tip)+1));
+            }
+        }
         else if (pMsg->nItemID == MONEYTYPE_04) {
             // The attachment already contains the net proceeds. Never consume it
             // when AddMoney would silently skip or reduce the credit.

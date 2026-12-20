@@ -35,6 +35,7 @@
 #include "ws_talent_runtime.h"
 #include "ws_privilege_runtime.h"
 #include "ws_client_settings_policy.h"
+#include "ws_loot_filter.h"
 
 class CAchievementsList;
 class CAuraInstance;
@@ -62,6 +63,7 @@ public:
 	BOOL UnInit(void);
 	BOOL MainLoop(void);
     CWsTalent& GetWsTalent() { return m_WsTalent; }
+    cqyh::pickup::LootFilter& GetLootFilter() { return m_lootFilter; }
     CWsPrivilege& GetWsPrivilege() { return m_WsPrivilege; }
 
 	BOOL Load(const char* pcData, UINT32 dwSize);
@@ -85,6 +87,7 @@ public:
 	inline void SetUserWhiteList(BOOL bUserWhiteList);
 	inline BOOL IsUserWhiteList(void);
 
+    void SetWsLook(UINT8 hair,UINT8 color,UINT8 face){m_byHairType=hair;m_byHairColor=color;m_byFaceType=face;}
     inline UINT8 GetHairType(void) const;
     inline UINT8 GetHairColor(void) const;
     inline UINT8 GetFaceType(void) const;
@@ -628,6 +631,7 @@ protected:
 private:
     CWsTalent m_WsTalent;
     CWsPrivilege m_WsPrivilege;
+    cqyh::pickup::LootFilter m_lootFilter;
 	BOOL				m_bIsLoading;
     UINT8				m_byHairType;
     UINT8				m_byHairColor;

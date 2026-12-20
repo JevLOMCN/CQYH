@@ -6,6 +6,27 @@ using namespace cqyh;
 static unsigned checks;
 #define CHECK(x) do{++checks;if(!(x)){std::cerr<<"line "<<__LINE__<<": "<<#x<<"\n";std::exit(1);}}while(0)
 int main(){
+ // Shipping panel: combat-first, 20-cell patrol, automatic 12-cell loot, own only.
+ unsigned char panel[26]={0x84,3,0xc9,0x19,0,0,12<<2,20};
+ battle::Options cfg;
+ CHECK(battle::DecodeCurrent(panel,sizeof(panel),cfg));
+ CHECK(cfg.enabled&&cfg.fightFirst&&cfg.range==20&&cfg.loot&&cfg.lootRange==12&&cfg.ownLoot);
+ for(bool fight:{false,true})for(bool loot:{false,true})
+ for(int mob:{-1,1,2,12,20,21,128})for(int item:{-1,0,1,2,12,13})for(bool eligible:{false,true}){
+   cfg.fightFirst=fight;cfg.loot=loot;
+   bool canPick=loot&&eligible&&item>=0&&item<=12;
+   bool expected=canPick&&(mob<0||item<mob||(item==mob&&!fight));
+   CHECK(battle::LootWins(cfg,eligible&&item<=12?item:-1,mob)==expected);
+ }
+ CHECK(battle::Steps(-1,-1)==1&&battle::Steps(0,0)==0&&battle::Steps(3,-4)==4);
+ for(int x=0;x<64;x++)for(int y=0;y<64;y++)for(int r:{0,12,20,63,100}){
+   bool seen[11][11]{};
+   battle::VisitSquare(x,y,r,16,[&](int i,int j){
+      CHECK(i>=0&&j>=0&&i<11&&j<11&&!seen[i][j]);seen[i][j]=true;
+   });
+   for(int i=0;i<11;i++)for(int j=0;j<11;j++)
+     CHECK(seen[i][j]==(16*i<=x+r&&16*i+15>=x-r&&16*j<=y+r&&16*j+15>=y-r));
+ }
  unsigned char p[25]{};p[0]=9;p[1]=1;p[2]=1;p[3]=20;p[16]=1;p[17]=5;
  battle::Options o;CHECK(battle::Decode(p,25,o));CHECK(o.enabled&&o.range==20&&o.loot&&o.lootRange==5);
  for(unsigned n=0;n<25;++n)CHECK(!battle::Decode(p,n,o));

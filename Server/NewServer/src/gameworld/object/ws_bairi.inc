@@ -8,8 +8,12 @@
 
 namespace cqyh::bairi {
 static int Service(CRole* role,CNpc* npc) {
-    if (!npc || !npc->GetNpcData() || !role->GetScene() || role->GetScene()!=npc->GetScene() ||
-        role->GetScene()->GetSceneTempID()!=102) return 0;
+    if (!npc || !npc->GetNpcData() || !role->GetScene() || role->GetScene()!=npc->GetScene()) return 0;
+    const int scene=role->GetScene()->GetSceneTempID();
+    if(scene!=102){
+        const int id=npc->GetNpcData()->nTemplateID;
+        return (scene==147||scene==143)&&(id==7001||id==6162)?id:0;
+    }
     switch (int id=npc->GetNpcData()->nTemplateID; id) {
         case 6604: case 6252: case 7111: case 6809: case 7001:
         case 6307: case 6162: case 6717: case 6621: return id;
@@ -27,15 +31,19 @@ static INT32 Talk(CRole* role,CNpc* npc,int op) {
             reinterpret_cast<const char*>(page))?errSuccess:errUnknownError;
     };
     auto* bag=role->GetItemBag();
+    if(id==7001){
+#include "ws_carve_menu.inc"
+    }
+    if(op>=841000)return errNpcNotFound;
     if(!op){
         switch(id){
         case 6604:return say(u8"这一带的野外不太安宁，如果阁下想去远些的地方，不妨找我护送一程，保你一路平安。<#SO:874001>前往比奇省（1000金币）<#SO/><#SO:874002>前往盟重省（1000金币）<#SO/>");
         case 6252:return say(u8"可以使用屠魔令兑换随机首饰和角色经验。<#SO:874010>兑换沃玛首饰<#SO/><#SO:874020>兑换祖玛首饰<#SO/><#SO:874030>兑换角色经验<#SO/>");
         case 7111:return say(u8"我这里贩卖疗伤药包，各位勇士们尽管征战玛法大陆吧！<br>另外我这里还可以回收之前的福利还丹。<#SO:874040>兑换疗伤药（灵符）<#SO/><#SO:874050>兑换疗伤药（战将/至尊专属，金币）<#SO/><#SO:874070>回收福利还丹<#SO/>");
         case 6809:return say(u8"我尝得一佳人，奈何此地战乱，终日不可相见，你若撞见一个叫淑芬的女子，便帮我…罢了，我寄愁心与剑戟，剑戟有了这魂，便可心意相通，但只有高阶武器才能进行铸魂，铸魂成功的武器，便亡不离身。<#SO:874060>武器升级<#SO/><#SO:874061>武器精粹兑换<#SO/><#UI:BindSoul>灵魂绑定<#UI/><#UI:EquipUpgdNhrt3>武器升级传承<#UI/>");
-        case 7001:return say(u8"<#D>装备上的铭文见过没有？来来来，雕爷给你刻印上去。<#D/><#UI:OpenEquipSkill>铭文刻印<#UI/><#INS:S57>铭文刻印说明<#INS/>");
+
         case 6307:return say(u8"<#D>抓最凶的通缉犯，赚最多的钱！<#D/><#UI:WantedViewListPanel>查看悬赏通缉<#UI/>");
-        case 6162:return say(u8"<#D>我来自北方雪域，祖上传下的易容之术被称为上古奇术，亲身试过就知道有多么神奇了。<#D/><#UI:OpenModifyFace>我要易容<#UI/>");
+        case 6162:return say(u8"<#D>只对改变的部位收费。发型、发色、脸型各100万金币，特殊发型800万金币。<br>小退生效。<#D/><#UI:OpenModifyFace>我要易容<#UI/>");
         case 6717:return say(u8"<#D>很多人都不明白，医者既然知道如何救人，定然知道如何杀人。<#D/><#UI:Shop>药店<#UI/>");
         case 6621:return say(u8"原住民勇往直前！");
         }

@@ -106,6 +106,62 @@ internal static class SwvenBootstrap
         ("patches/seaside/SummerEffect.upk.entry", @"MMOContent\02_EquipAppearence\03_Armors\Common\SummerEffect.upk", ""),
         ("patches/seaside/mou_beachraft_01.upk.entry", @"MMOContent\02_EquipAppearence\03_Armors\Common\mou_beachraft_01.upk", ""),
     };
+    private static readonly (string Path, string Member, string Stock)[] CouturePatches = {
+        ("patches/couture/ag_f_apparel_04.upk.entry", @"MMOContent\02_EquipAppearence\03_Armors\Common\ag_f_apparel_04.upk", ""),
+        ("patches/couture/ag_f_apparel_06.upk.entry", @"MMOContent\02_EquipAppearence\03_Armors\Common\ag_f_apparel_06.upk", ""),
+        ("patches/couture/ag_f_apparel_08.upk.entry", @"MMOContent\02_EquipAppearence\03_Armors\Common\ag_f_apparel_08.upk", ""),
+        ("patches/couture/ag_m_apparel_04.upk.entry", @"MMOContent\02_EquipAppearence\03_Armors\Common\ag_m_apparel_04.upk", ""),
+        ("patches/couture/ag_m_apparel_06.upk.entry", @"MMOContent\02_EquipAppearence\03_Armors\Common\ag_m_apparel_06.upk", ""),
+        ("patches/couture/ag_m_apparel_08.upk.entry", @"MMOContent\02_EquipAppearence\03_Armors\Common\ag_m_apparel_08.upk", ""),
+        ("patches/couture/ar_f_apparel_04.upk.entry", @"MMOContent\02_EquipAppearence\03_Armors\Common\ar_f_apparel_04.upk", ""),
+        ("patches/couture/ar_f_apparel_06.upk.entry", @"MMOContent\02_EquipAppearence\03_Armors\Common\ar_f_apparel_06.upk", ""),
+        ("patches/couture/ar_f_apparel_08.upk.entry", @"MMOContent\02_EquipAppearence\03_Armors\Common\ar_f_apparel_08.upk", ""),
+        ("patches/couture/ar_m_apparel_04.upk.entry", @"MMOContent\02_EquipAppearence\03_Armors\Common\ar_m_apparel_04.upk", ""),
+        ("patches/couture/ar_m_apparel_06.upk.entry", @"MMOContent\02_EquipAppearence\03_Armors\Common\ar_m_apparel_06.upk", ""),
+        ("patches/couture/ar_m_apparel_08.upk.entry", @"MMOContent\02_EquipAppearence\03_Armors\Common\ar_m_apparel_08.upk", ""),
+        ("patches/couture/ma_f_apparel_04.upk.entry", @"MMOContent\02_EquipAppearence\03_Armors\Common\ma_f_apparel_04.upk", ""),
+        ("patches/couture/ma_f_apparel_06.upk.entry", @"MMOContent\02_EquipAppearence\03_Armors\Common\ma_f_apparel_06.upk", ""),
+        ("patches/couture/ma_f_apparel_08.upk.entry", @"MMOContent\02_EquipAppearence\03_Armors\Common\ma_f_apparel_08.upk", ""),
+        ("patches/couture/ma_m_apparel_04.upk.entry", @"MMOContent\02_EquipAppearence\03_Armors\Common\ma_m_apparel_04.upk", ""),
+        ("patches/couture/ma_m_apparel_05.upk.entry", @"MMOContent\02_EquipAppearence\03_Armors\Common\ma_m_apparel_05.upk", ""),
+        ("patches/couture/ma_m_apparel_06.upk.entry", @"MMOContent\02_EquipAppearence\03_Armors\Common\ma_m_apparel_06.upk", ""),
+        ("patches/couture/ma_m_apparel_08.upk.entry", @"MMOContent\02_EquipAppearence\03_Armors\Common\ma_m_apparel_08.upk", ""),
+        ("patches/couture/sp_f_apparel_04.upk.entry", @"MMOContent\02_EquipAppearence\03_Armors\Common\sp_f_apparel_04.upk", ""),
+        ("patches/couture/sp_f_apparel_06.upk.entry", @"MMOContent\02_EquipAppearence\03_Armors\Common\sp_f_apparel_06.upk", ""),
+        ("patches/couture/sp_f_apparel_08.upk.entry", @"MMOContent\02_EquipAppearence\03_Armors\Common\sp_f_apparel_08.upk", ""),
+        ("patches/couture/sp_m_apparel_04.upk.entry", @"MMOContent\02_EquipAppearence\03_Armors\Common\sp_m_apparel_04.upk", ""),
+        ("patches/couture/sp_m_apparel_06.upk.entry", @"MMOContent\02_EquipAppearence\03_Armors\Common\sp_m_apparel_06.upk", ""),
+        ("patches/couture/sp_m_apparel_08.upk.entry", @"MMOContent\02_EquipAppearence\03_Armors\Common\sp_m_apparel_08.upk", ""),
+        ("patches/couture/ta_f_apparel_04.upk.entry", @"MMOContent\02_EquipAppearence\03_Armors\Common\ta_f_apparel_04.upk", ""),
+        ("patches/couture/ta_f_apparel_06.upk.entry", @"MMOContent\02_EquipAppearence\03_Armors\Common\ta_f_apparel_06.upk", ""),
+        ("patches/couture/ta_f_apparel_08.upk.entry", @"MMOContent\02_EquipAppearence\03_Armors\Common\ta_f_apparel_08.upk", ""),
+        ("patches/couture/ta_m_apparel_04.upk.entry", @"MMOContent\02_EquipAppearence\03_Armors\Common\ta_m_apparel_04.upk", ""),
+        ("patches/couture/ta_m_apparel_06.upk.entry", @"MMOContent\02_EquipAppearence\03_Armors\Common\ta_m_apparel_06.upk", ""),
+        ("patches/couture/ta_m_apparel_08.upk.entry", @"MMOContent\02_EquipAppearence\03_Armors\Common\ta_m_apparel_08.upk", ""),
+        ("patches/couture/wa_f_apparel_04.upk.entry", @"MMOContent\02_EquipAppearence\03_Armors\Common\wa_f_apparel_04.upk", ""),
+        ("patches/couture/wa_f_apparel_06.upk.entry", @"MMOContent\02_EquipAppearence\03_Armors\Common\wa_f_apparel_06.upk", ""),
+        ("patches/couture/wa_f_apparel_08.upk.entry", @"MMOContent\02_EquipAppearence\03_Armors\Common\wa_f_apparel_08.upk", ""),
+        ("patches/couture/wa_m_apparel_04.upk.entry", @"MMOContent\02_EquipAppearence\03_Armors\Common\wa_m_apparel_04.upk", ""),
+        ("patches/couture/wa_m_apparel_06.upk.entry", @"MMOContent\02_EquipAppearence\03_Armors\Common\wa_m_apparel_06.upk", ""),
+        ("patches/couture/wa_m_apparel_08.upk.entry", @"MMOContent\02_EquipAppearence\03_Armors\Common\wa_m_apparel_08.upk", ""),
+        ("patches/couture/robe_res_01.upk.entry", @"MMOContent\02_EquipAppearence\03_Armors\Common\robe_res_01.upk", ""),
+        ("patches/couture/robe_res_03.upk.entry", @"MMOContent\02_EquipAppearence\03_Armors\Common\robe_res_03.upk", ""),
+        ("patches/couture/ys_f_apparel_04.upk.entry", @"MMOContent\02_EquipAppearence\03_Armors\Common\ys_f_apparel_04.upk", ""),
+        ("patches/couture/ys_f_apparel_06.upk.entry", @"MMOContent\02_EquipAppearence\03_Armors\Common\ys_f_apparel_06.upk", ""),
+        ("patches/couture/ys_f_apparel_08.upk.entry", @"MMOContent\02_EquipAppearence\03_Armors\Common\ys_f_apparel_08.upk", ""),
+        ("patches/couture/ys_m_apparel_04.upk.entry", @"MMOContent\02_EquipAppearence\03_Armors\Common\ys_m_apparel_04.upk", ""),
+        ("patches/couture/ys_m_apparel_06.upk.entry", @"MMOContent\02_EquipAppearence\03_Armors\Common\ys_m_apparel_06.upk", ""),
+        ("patches/couture/ys_m_apparel_08.upk.entry", @"MMOContent\02_EquipAppearence\03_Armors\Common\ys_m_apparel_08.upk", ""),
+        ("patches/couture/ag_f_coastfx.upk.entry", @"MMOContent\02_EquipAppearence\03_Armors\Common\ag_f_coastfx.upk", ""),
+        ("patches/couture/ar_f_coastfx.upk.entry", @"MMOContent\02_EquipAppearence\03_Armors\Common\ar_f_coastfx.upk", ""),
+        ("patches/couture/ma_f_coastfx.upk.entry", @"MMOContent\02_EquipAppearence\03_Armors\Common\ma_f_coastfx.upk", ""),
+        ("patches/couture/sp_f_coastfx.upk.entry", @"MMOContent\02_EquipAppearence\03_Armors\Common\sp_f_coastfx.upk", ""),
+        ("patches/couture/ta_f_coastfx.upk.entry", @"MMOContent\02_EquipAppearence\03_Armors\Common\ta_f_coastfx.upk", ""),
+        ("patches/couture/wa_f_coastfx.upk.entry", @"MMOContent\02_EquipAppearence\03_Armors\Common\wa_f_coastfx.upk", ""),
+        ("patches/couture/ys_f_coastfx.upk.entry", @"MMOContent\02_EquipAppearence\03_Armors\Common\ys_f_coastfx.upk", ""),
+        ("patches/couture/coastfx_set.upk.entry", @"MMOContent\02_EquipAppearence\03_Armors\Common\coastfx_set.upk", "|12BCC37660B6F6BBAE88BDD2309702BB4E8D4E983E86AB058385CCDB227BA362"),
+    };
+
     private static readonly (string Path, string Member, string Stock)[] ShirtPatches = {
         ("patches/cloth-native/Couture_Set.upk.entry", @"MMOContent\02_EquipAppearence\03_Armors\Common\Couture_Set.upk", "630B6671C36D076CD3D4A1890354C50815B7DB20C42FA42454123FD973450CF9")
     };
@@ -404,6 +460,8 @@ internal static class SwvenBootstrap
                 "MMOGame/CookedPC/00035.pak", "夏日时装与流波履", log, ct, requireKnown: true);
             ApplyVerifiedMemberGroup(root, cache, backups, entries, ShirtPatches,
                 "MMOGame/CookedPC/00035.pak", "海屿衫外观资源", log, ct, requireKnown: true);
+            ApplyVerifiedMemberGroup(root, cache, backups, entries, CouturePatches,
+                "MMOGame/CookedPC/00035.pak", "七职业头饰和时装模型", log, ct, requireKnown: true);
             ApplyVerifiedMemberGroup(root, cache, backups, entries, MountAvatarPatches,
 
                 "MMOGame/CookedPC/00045.pak", "旧坐骑原版外观绑定", log, ct, requireKnown: true);

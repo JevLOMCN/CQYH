@@ -1,11 +1,11 @@
 {
-  "LauncherBuild.props": "1a342d92916c2dbbee8b500bc19cec447e98936e18ff94672f25266556fee4b4",
-  "SwvenAdapter/bootstrap.zip": "597c7aece16cece25695b3312b1246f7fe871919336eb85efc94fb381500c68f",
+  "LauncherBuild.props": "a32b2e579522aa83a3c2746c75a34aa69042b31f81c9bee9ad1965c98cfe337c",
+  "SwvenAdapter/bootstrap.zip": "aaa658742979577224f86e9680a3d9c4a8b9153fe1a336f2dc6fa11b7ef03da7",
   "SwvenAdapter/payload/keys/swven_multi_tables.bin": "bdbb8ae14f30c87870e6ede7cea40cd995ac451b9845db7c56bd0432dba21735",
   "Wushuang.Launcher/Assets/area_item_back.png": "61760bdf85626002e0ee461accc8df8fe1b2ad469d966abdcd7646bb3e460e75",
   "Wushuang.Launcher/Assets/area_item_back_hover.png": "f8c5b73bf2ac9b043e628c2b51685b38d5ba578e24f1b9c02fee690c27f5722a",
   "Wushuang.Launcher/Assets/background.png": "f86f3f8e6caf3367f27ac69492447cfdd72622659328ef72c1a610700e32794c",
-  "Wushuang.Launcher/Assets/ClassicMenus.bin": "b1b4440ef711ff092196d42ae47c852c3f7d42c41047938d49031aa5fb084174",
+  "Wushuang.Launcher/Assets/ClassicMenus.bin": "256110b03f0844e31108bd741eacc7382ed270adcbc96fe793443c6d30df432a",
   "Wushuang.Launcher/Assets/icon.png": "aacf2dae09087f6315e18d6e40ed55592896554f21559af2e0bce0faa47635e0",
   "Wushuang.Launcher/Assets/logo.png": "7cd3568a78ff9fa28efdd4704724bfa96530075635e8b0409127f9ed7c3155ee",
   "Wushuang.Launcher/Assets/rt_ge.png": "53b37bf4ccf9d73d8457c27e7d558dbed59bd37bc9b22063add35b59bf3256ea",
@@ -190,5 +190,6 @@
   "tools/.store/obfuscar.globaltool/2.2.50/obfuscar.globaltool/2.2.50/tools/net9.0/any/runtimes/win/lib/net8.0/System.Runtime.Caching.dll": "9c15309806a23f8aee13813b78c354b3d99fb57fd3cf1c2fb6e142c64a398960",
   "tools/.store/obfuscar.globaltool/2.2.50/obfuscar.globaltool/2.2.50/tools/net9.0/any/tr/System.CommandLine.resources.dll": "795abf08b10483a5d58a95dda7190fa62cfa56bfe91fba84dc71ff4918f6ef21",
   "tools/.store/obfuscar.globaltool/2.2.50/obfuscar.globaltool/2.2.50/tools/net9.0/any/zh-Hans/System.CommandLine.resources.dll": "b964e741986ad049f2a66daffdfb4a44a1d2a63852245ee95ffc429ee6887891",
-  "tools/.store/obfuscar.globaltool/2.2.50/obfuscar.globaltool/2.2.50/tools/net9.0/any/zh-Hant/System.CommandLine.resources.dll": "5536a72bf99553442693acd0bdfa5d0f8f892a422f088e3b4c612ea284c85fb9"
+  "tools/.store/obfuscar.globaltool/2.2.50/obfuscar.globaltool/2.2.50/tools/net9.0/any/zh-Hant/System.CommandLine.resources.dll": "5536a72bf99553442693acd0bdfa5d0f8f892a422f088e3b4c612ea284c85fb9",
+  "Wushuang.Launcher/Assets/ClassicMenusRC4e.bin": "b1b4440ef711ff092196d42ae47c852c3f7d42c41047938d49031aa5fb084174"
 }

@@ -21,6 +21,7 @@
 #include "scene.h"
 #include "region.h"
 #include "role.h"
+#include <cstdlib>
 #include "ws_cut_pill.h"
 #include "hero.h"
 #include "spell_config.h"
@@ -910,7 +911,9 @@ BOOL CCliMessageHandler::DoErrorCodeNotify(CRole* poRole, INT32 nErrCode, INT32 
 	LOG_PROCESS_ERROR(poRole);
     // Already-explained failures must not become an unrelated WS error.
     if(nErrCode==errItemNoConsumeUse)return TRUE;
-    if(nErrCode==errItemNotReady)return TRUE; // Cooldown rejection is intentionally silent.
+    if(nErrCode==errItemNotReady)return TRUE; // Non-potion cooldowns remain silent.
+    if(nErrCode==errNpcTooFar && std::getenv("CQYH_WS_PICKUP_TRACE"))
+        INF("WS NPC distance notice role=%u code=%d",poRole->GetObjID(),nErrCode);
     if(nErrCode==errRoleLowLevel){poRole->Say(poRole->GetObjID(),cltNormal,cqyh::user_feedback::LowLevel());return TRUE;}
 
 	pMsg = (G2C_ERROR_NOTIFY*)m_poPacketAllocator->Alloc(sizeof(G2C_ERROR_NOTIFY));

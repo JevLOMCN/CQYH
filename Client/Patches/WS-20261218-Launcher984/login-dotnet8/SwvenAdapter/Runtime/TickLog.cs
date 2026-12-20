@@ -3,7 +3,7 @@ using System.Globalization;
 using System.Text;
 
 // Read only active UE3 logs opened during this launch. Retain no log text in reports.
-internal sealed class TickLog(string root, DateTime start)
+internal sealed class TickLog(string root, DateTime start, string? sessionName=null)
 {
     static readonly byte[] decode = Table();
     static byte[] Table()
@@ -110,9 +110,21 @@ internal sealed class TickLog(string root, DateTime start)
         if(done)return;
         if(selected==null){
             if((wall??DateTime.Now)-start>TimeSpan.FromMinutes(3)){done=true;return;}
-            foreach(var path in Directory.EnumerateFiles(root,"Launch*.log")){
-                var name=Path.GetFileNameWithoutExtension(path);
-                if(name!="Launch" && !(name.StartsWith("Launch_") && int.TryParse(name.AsSpan(7),out _)))continue;
+            // With an explicit -LOG, wait for that one file. Never borrow a concurrent game's log.
+            IEnumerable<string> candidates;
+            if(sessionName!=null){
+                if(!System.Text.RegularExpressions.Regex.IsMatch(sessionName,@"\ALaunch_CQ_[0-9a-f]{32}\.log\z")){
+                    done=true;return;
+                }
+                var path=Path.Combine(root,sessionName);
+                if(!File.Exists(path))return;
+                candidates=new[]{path};
+            }else candidates=Directory.EnumerateFiles(root,"Launch*.log");
+            foreach(var path in candidates){
+                if(sessionName==null){
+                    var name=Path.GetFileNameWithoutExtension(path);
+                    if(name!="Launch" && !(name.StartsWith("Launch_") && int.TryParse(name.AsSpan(7),out _)))continue;
+                }
                 try {
                     using var f=Open(path);
                     var h=Header(f,out var coded);

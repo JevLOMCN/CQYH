@@ -5,6 +5,7 @@
 #include "drop_generator.h"
 #include "ws_rift_service.h"
 #include "ws_legend.h"
+#include "ws_npc_dialog.h"
 #include "level_data.h"
 #include "ws_appearance_runtime.h"
 #include "ws_rift_appraisal.h"

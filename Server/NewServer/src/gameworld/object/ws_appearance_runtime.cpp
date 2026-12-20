@@ -37,7 +37,20 @@
 // Declaration to add to CCliMessageHandler's public interface is supplied in
 // Appearance/INTEGRATION.md. No native message or role-save ABI is expanded.
 BOOL CCliMessageHandler::DoWsAppearance(CRole* role,UINT16 target,const char* body,UINT32 size,BOOL broadcast){
-    if(!role||!body||size>65527)return FALSE;
+    if(!role)return FALSE;
+    if(target==309 && !body && !size && !broadcast){
+        // Native face update on the same fixed-length carrier as the talent acknowledgements.
+        constexpr UINT32 bytes=14;
+        auto* out=reinterpret_cast<unsigned char*>(m_poPacketAllocator->Alloc(bytes));
+        if(!out)return FALSE;
+        const unsigned char ack[]={254,1,bytes,0,53,1,0,0,0,0,role->GetHairType(),role->GetHairColor(),role->GetFaceType(),0};
+        static_assert(sizeof(ack)==bytes);
+        memcpy(out,ack,bytes);
+        const UINT32 id=role->GetObjID();
+        memcpy(out+6,&id,4);
+        return m_poNotifier->SendToUser(role->GetSessionID(),reinterpret_cast<PACKET_BUFFER*>(out),bytes);
+    }
+    if(!body||size>65527)return FALSE;
     auto* p=reinterpret_cast<unsigned char*>(m_poPacketAllocator->Alloc(size+8));if(!p)return FALSE;
     const UINT16 message=511,bytes=static_cast<UINT16>(size+8),carrier=907;
     std::memcpy(p,&message,2);std::memcpy(p+2,&bytes,2);std::memcpy(p+4,&carrier,2);std::memcpy(p+6,&target,2);std::memcpy(p+8,body,size);
@@ -217,6 +230,9 @@ void SendLook(CRole* r,CRole* viewer,const std::vector<unsigned char>& frame,boo
     sendSlot(NES_HEAD,head,restoreHead);
     if(viewer==r)RoleState(r).headShown=head!=0;
     Send(viewer,420,frame);
+    if(viewer==r && frame.size()==18 && !Read(frame.data()+6,4) &&
+       (restoreHead || r->GetHairType() || r->GetHairColor() || r->GetFaceType()))
+        messages.DoWsAppearance(r,309,nullptr,0,FALSE);
     // The local actor also rebuilds its skeleton after the last costume frame.
     // Coalesce a single late reattach per scene visit and resolve the current wing at delivery.
     if(viewer==r && CurrentWing(r->GetCurrentWingID()) && r->GetSessionID()){
@@ -798,8 +814,8 @@ int Handle(CRole* r,const unsigned char* p,unsigned n){
     }
     else if(op==523&&n==6){const unsigned id=Read(p+2,4);auto* c=Find(id);if(!c||!Owned(r,id,CGameWorld::GetInstance().GetGameTime()))return errItemCannotUse;// 338 is selection by ID, not a toggle. 339 owns visibility.
         const bool hadBody=BodyOverride(r)!=0;
-        if(Selected(r,c->slot)!=int(id)||!Visible(r,c->slot)){
-            r->SetVariable(Selection,int(Packed(r)&~(1u<<(15+c->slot))));
+        if(Selected(r,c->slot)!=int(id)||(c->slot!=0&&!Visible(r,c->slot))){
+            if(c->slot!=0)r->SetVariable(Selection,int(Packed(r)&~(1u<<(15+c->slot))));
             Select(r,c->slot,id);CCliMessageHandler::GetInstance().DoSaveRole(r,FALSE);
         }else return errSuccess;
         SendFashion(r);

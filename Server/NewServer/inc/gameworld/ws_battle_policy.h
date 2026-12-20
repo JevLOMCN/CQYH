@@ -42,6 +42,27 @@ inline bool InRange(std::int64_t x,std::int64_t y,std::int64_t cx,std::int64_t c
     // Native grid ranges are Chebyshev, matching the WS square range selector.
     return x>=cx-radius&&x<=cx+radius&&y>=cy-radius&&y<=cy+radius;
 }
+// Include all regions intersecting the player's selected square. A region
+// is only 16 cells wide, so a fixed 3x3 scan can miss a 20-cell target.
+template<class Visit>
+inline void VisitSquare(std::int64_t x,std::int64_t y,std::int64_t radius,
+                        std::int64_t width,Visit visit) {
+    const int x0=int((x-radius)/width),x1=int((x+radius)/width);
+    const int y0=int((y-radius)/width),y1=int((y+radius)/width);
+    for(int i=x0<0?0:x0;i<=x1;++i)
+        for(int j=y0<0?0:y0;j<=y1;++j)visit(i,j);
+}
+// One horizontal, vertical or diagonal move costs one grid step. Keep the
+// aggro/quality tiebreakers out of the comparison between the two categories.
+inline int Steps(int dx,int dy){
+    if(dx<0)dx=-dx;
+    if(dy<0)dy=-dy;
+    return dx>dy?dx:dy;
+}
+inline bool LootWins(const Options& o,int itemSteps,int enemySteps){
+    return o.loot && itemSteps>=0 && (enemySteps<0 || itemSteps<enemySteps ||
+        (itemSteps==enemySteps && !o.fightFirst));
+}
 inline bool CanLoot(bool money,unsigned freeSlots,const Options& o) {
     return money||(freeSlots>0&&(!o.reserve||freeSlots>o.slots));
 }

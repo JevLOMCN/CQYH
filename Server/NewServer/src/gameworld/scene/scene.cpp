@@ -1883,38 +1883,57 @@ BOOL CScene::AddDrop(CDrop* poDrop, INT64 llX, INT64 llY, INT64 llZ, UINT32 dwSr
     INT64 llCenterY = llY / GRID_WIDTH * GRID_WIDTH + GRID_WIDTH / 2;
     INT64 llDropX, llDropY, llDropZ;
     BOOL bFound = FALSE;
+    bool giant = false;
 
     LOG_PROCESS_ERROR(poDrop);
     LOG_PROCESS_ERROR(poDrop->GetScene() == NULL);
 
-    for (UINT8 looking = 0; looking < MAX_DROP_PER_GRID; looking++)
+    // For the giant, prefer the same floor lookup and terrain as a walking
+    // looter. Keep the original placement as a last resort on crowded maps.
+#ifndef _ROBOT
+    if (GetTypeFromID(dwSrcID) == otNpc)
     {
-        for (nDropPosIndex = 1; nDropPosIndex < sizeof(s_nLocationOffsetTable) / sizeof(s_nLocationOffsetTable[0]); nDropPosIndex++)
+        CNpc* source = CGameWorld::GetInstance().FindNpc(dwSrcID);
+        giant = source && source->GetNpcData() && source->GetNpcData()->nTemplateID == 3380;
+    }
+#endif
+    for (int pass = giant ? 0 : 1; pass < 2 && !bFound; ++pass)
+    {
+        const bool walkable = pass == 0;
+        for (UINT8 looking = 0; looking < MAX_DROP_PER_GRID; looking++)
         {
-            llDropX = llCenterX + s_nLocationOffsetTable[nDropPosIndex][0];
-            llDropY = llCenterY + s_nLocationOffsetTable[nDropPosIndex][1];
-
-            nRetCode = GetLowerGrid(llDropX, llDropY, llZ, pcZone, pcGrid);
-            if (!nRetCode)
-                continue;
-
-            LOG_PROCESS_ERROR(pcZone);
-            LOG_PROCESS_ERROR(pcGrid);
-
-            pGridInstance = GetGridInstance(pcZone, pcGrid);
-            if (pGridInstance == NULL)
-                continue;
-
-            llDropZ = pcGrid->uHighLayer * GRID_LAYER_HEIGHT;
-            if (!pcGrid->bOutOfPoly && !pcGrid->bCannotDropItem && pGridInstance->uCharRef == 0 && pGridInstance->uDropRef == looking)
+            for (nDropPosIndex = 1; nDropPosIndex < sizeof(s_nLocationOffsetTable) / sizeof(s_nLocationOffsetTable[0]); nDropPosIndex++)
             {
-                bFound = TRUE;
-                break;
-            }
-        }
+                llDropX = llCenterX + s_nLocationOffsetTable[nDropPosIndex][0];
+                llDropY = llCenterY + s_nLocationOffsetTable[nDropPosIndex][1];
 
-        if (bFound)
-            break;
+                nRetCode = GetLowerGrid(llDropX, llDropY, llZ + (walkable ? GRID_WIDTH : 0), pcZone, pcGrid);
+                if (!nRetCode)
+                    continue;
+
+                LOG_PROCESS_ERROR(pcZone);
+                LOG_PROCESS_ERROR(pcGrid);
+
+                if (walkable && (pcGrid->bBlockMove || pcGrid->uVolume ||
+                    (pcGrid->uDoor && IsDoorClosed(pcZone->byDoor[pcGrid->uDoor])) ||
+                    abs(INT64(pcGrid->uHighLayer) * GRID_LAYER_HEIGHT - llZ) > 8 * GRID_LAYER_HEIGHT))
+                    continue;
+
+                pGridInstance = GetGridInstance(pcZone, pcGrid);
+                if (pGridInstance == NULL)
+                    continue;
+
+                llDropZ = pcGrid->uHighLayer * GRID_LAYER_HEIGHT;
+                if (!pcGrid->bOutOfPoly && !pcGrid->bCannotDropItem && pGridInstance->uCharRef == 0 && pGridInstance->uDropRef == looking)
+                {
+                    bFound = TRUE;
+                    break;
+                }
+            }
+
+            if (bFound)
+                break;
+        }
     }
 
     if (!bFound)

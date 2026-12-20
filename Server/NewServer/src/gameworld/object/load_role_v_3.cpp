@@ -51,6 +51,7 @@ BOOL CRole::_Load_v_3(const char* pcData, UINT32 dwSize)
 	INT32 nRetCode = 0;
 	ROLE_DB_DATA* pRoleData = (ROLE_DB_DATA*)pcData;
 	UINT32 dwRealDataSize = 0;
+    UINT32 blocksEnd = 0;
 
 	LOG_PROCESS_ERROR(pcData);
 	LOG_PROCESS_ERROR(dwSize >= sizeof(ROLE_DB_DATA));
@@ -68,6 +69,8 @@ BOOL CRole::_Load_v_3(const char* pcData, UINT32 dwSize)
 		UINT32 dwBlockSize = pBlock->dwBlockSize;
 		LOG_PROCESS_ERROR(pBlock->dwStartOffset <= dwRealDataSize);
         LOG_PROCESS_ERROR(pBlock->dwBlockSize <= dwRealDataSize - pBlock->dwStartOffset);
+        if (blocksEnd < pBlock->dwStartOffset + dwBlockSize)
+            blocksEnd = pBlock->dwStartOffset + dwBlockSize;
         const char* pcBlockData = &pRoleData->RoleData[pBlock->dwStartOffset];
 
 		if (pBlock->dwBlockSize == 0)
@@ -213,6 +216,8 @@ BOOL CRole::_Load_v_3(const char* pcData, UINT32 dwSize)
 		}
 	}
 	
+	m_lootFilter.restore(pcData+sizeof(ROLE_DB_DATA)+blocksEnd,dwRealDataSize-blocksEnd);
+
 	if (m_dwSaveTime <= 1464588376)
 	{
 		m_Gamble.Clear();

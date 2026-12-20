@@ -1,4 +1,5 @@
 #include "ws_peng_rules.h"
+#include "ws_npc_dialog.h"
 namespace Peng {
 struct Quote {
     int token{},action{};
@@ -24,7 +25,7 @@ INT32 CItemBag::WsPeng(int op){
        r->GetScene()->GetSceneTempID()!=147||r->CanInteract(npc)!=errSuccess)return errNpcNotFound;
     auto& h=CCliMessageHandler::GetInstance();
     auto show=[&](const string& msg)->INT32{
-        h.DoOpenDialog(r,npc->GetObjID(),(string("<#Dft>")+msg).c_str());return errSuccess;
+        h.DoOpenDialog(r,npc->GetObjID(),cqyh::npc_dialog::Panel(msg).c_str());return errSuccess;
     };
     const string back=reinterpret_cast<const char*>(u8"<#SO:860000>返回鹏仔<#SO/>");
     auto fail=[&](const string& msg){return show(msg+back);};
@@ -47,14 +48,14 @@ INT32 CItemBag::WsPeng(int op){
         Quote q{};q.action=op;q.token=serial++;q.npc=npc;q.session=r->GetSessionID();q.until=now+60;
         if(item)q.snapshot=item->m_iteminfo;
         quotes[who]=q;
-        return show(msg+YouShu::option(q.token,reinterpret_cast<const char*>(u8"确认"))+YouShu::option(860000,reinterpret_cast<const char*>(u8"取消")));
+        return show(msg+YouShu::option(q.token,reinterpret_cast<const char*>(item?u8"确认升级":u8"确认"))+YouShu::option(860000,reinterpret_cast<const char*>(u8"取消")));
     };
     switch(op){
-    case 860000:return show(std::string(reinterpret_cast<const char*>(u8"这位勇士，如果你想提升祖玛档及以上防具/配饰/首饰的强度，找我就对了。<br>提醒：请确保将想要升级的装备穿戴在身上<#SO:860001>升级防具<#SO/><#SO:860002>升级配饰<#SO/><#SO:860004>升级首饰<#SO/><#SO:874000>提炼装备<#SO/><#SO:860003>兑换装备精粹<#SO/><#SO:860005>合成装备精粹<#SO/>")));
+    case 860000:return show(std::string(reinterpret_cast<const char*>(u8"可升级祖玛及以上档次的防具、配饰和首饰。<br>请先穿戴装备，再选择升级部位。<#SO:860001>升级防具<#SO/><#SO:860002>升级配饰<#SO/><#SO:860004>升级首饰<#SO/><#SO:874000>提炼装备<#SO/><#SO:860003>兑换装备精粹<#SO/><#SO:860005>合成装备精粹<#SO/>")));
 case 860001:return show(std::string(reinterpret_cast<const char*>(u8"请选择您想升级的防具类型。<#SO:860101>升级衣服<#SO/><#SO:860102>升级头盔<#SO/><#SO:860103>升级腰带<#SO/><#SO:860104>升级鞋子<#SO/>"))+back);
 case 860002:return show(std::string(reinterpret_cast<const char*>(u8"请选择您想升级的配饰类型。<#SO:860105>升级肩甲<#SO/><#SO:860106>升级护腕<#SO/><#SO:860107>升级背饰<#SO/><#SO:860108>升级玉佩<#SO/>"))+back);
 case 860004:return show(std::string(reinterpret_cast<const char*>(u8"请选择您想升级首饰类型。<#SO:860006>升级戒指<#SO/><#SO:860111>升级项链<#SO/><#SO:860007>升级手镯<#SO/>"))+back);
-case 860005:return show(std::string(reinterpret_cast<const char*>(u8"阁下若是拥有20个装备精尘也可以在我这合成1个装备精粹，合成每日不限次数。<br>提醒：绑定的装备精尘无法与非绑定的装备精尘混合合成，合成的装备精粹将按照使用的材料来确定是否绑定<#SO:860201>合成圣战装备精粹x1<#SO/><#SO:860202>合成法神装备精粹x1<#SO/><#SO:860203>合成天尊装备精粹x1<#SO/><#SO:860204>合成影刺装备精粹x1<#SO/><#SO:860205>合成箭灵装备精粹x1<#SO/><#SO:860206>合成龙枪装备精粹x1<#SO/><#SO:860207>合成妖师装备精粹x1<#SO/>"))+back);
+case 860005:return show(std::string(reinterpret_cast<const char*>(u8"同职业装备精尘×20 可合成精粹×1。<br>绑定和非绑定精尘分开合成，绑定状态不变。<#SO:860201>合成圣战装备精粹x1<#SO/><#SO:860202>合成法神装备精粹x1<#SO/><#SO:860203>合成天尊装备精粹x1<#SO/><#SO:860204>合成影刺装备精粹x1<#SO/><#SO:860205>合成箭灵装备精粹x1<#SO/><#SO:860206>合成龙枪装备精粹x1<#SO/><#SO:860207>合成妖师装备精粹x1<#SO/>"))+back);
 case 860006:return show(std::string(reinterpret_cast<const char*>(u8"请选择您想升级的部位。<#SO:860109>升级戒指(左)<#SO/><#SO:860110>升级戒指(右)<#SO/>"))+back);
 case 860007:return show(std::string(reinterpret_cast<const char*>(u8"请选择您想升级的部位。<#SO:860112>升级手镯(左)<#SO/><#SO:860113>升级手镯(右)<#SO/>"))+back);
 
@@ -127,11 +128,7 @@ case 860007:return show(std::string(reinterpret_cast<const char*>(u8"请选择�
     auto* rule=Peng::Find(v.m_nTemplateID,v.m_byLevelupTimes);
     if(!rule)return fail(Peng::Find(v.m_nTemplateID,0)?reinterpret_cast<const char*>(u8"该装备已是最高级。"):reinterpret_cast<const char*>(u8"这件装备没有升级配方。"));
     if(!confirmed){
-        string msg=string(rule->name)+" +"+to_string(rule->level)+reinterpret_cast<const char*>(u8" → +")+to_string(rule->level+1)+
-            reinterpret_cast<const char*>(u8"<br>升级后加成 ")+rule->tip+"<br>"+rule->costName+" ×"+to_string(rule->qty)+
-            reinterpret_cast<const char*>(u8"、特级装备碎片 ×")+to_string(rule->fragments)+reinterpret_cast<const char*>(u8"<br>金币 ")+to_string(rule->gold)+
-            reinterpret_cast<const char*>(u8"，成功率 ")+to_string(rule->prob/100)+reinterpret_cast<const char*>(u8"%<br>失败消耗材料与金币，装备保留原等级。");
-        return preview(msg,item);
+        return preview(cqyh::npc_dialog::Upgrade(*rule),item);
     }
     if(!gather(rule->material,rule->qty,-1)||!gather(110011,rule->fragments,-1))return fail(reinterpret_cast<const char*>(u8"精粹或特级装备碎片不足。"));
     if(GetMoney(MONEYTYPE_02)<rule->gold||SubMoney(MONEYTYPE_02,rule->gold,MONEYLOG_EQUIP_LEVELUP,0)!=errSuccess)

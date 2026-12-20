@@ -16,6 +16,11 @@ constexpr Award EquipmentForClass(int count,bool bound=false){return {{110006,11
 constexpr Award SoulForClass(int count,bool bound=false){return {{111105,111106,111108,111116,111107,111306,111406},count,bound};}
 constexpr Award DustForClass(int count,bool bound=false){return {{110106,110107,110109,110110,110108,110113,110114},count,bound};}
 inline constexpr Bundle Bundles[] = {
+    // Manual and F12 use the same six-slot preflight and rollback path.
+    {382, {Item(352,6)}, 0, 0, 0, true},
+    {383, {Item(353,6)}, 0, 0, 0, true},
+    {387, {Item(357,6,true)}, 0, 0, 0, true},
+    {388, {Item(358,6,true)}, 0, 0, 0, true},
     {614, {Item(610,6)}, 0, 0},
     {615, {Item(611,6)}, 0, 0},
     {616, {Item(612,6)}, 0, 0},

@@ -3,6 +3,7 @@
 #include "chat_def.h"
 #include "message_handler.h"
 #include "ws_cut_pill.h"
+#include "ws_boss_rewards.h"
 #include "equipment_extra.h"
 namespace cqyh::monster_cut {
 // Server role variables (not client-writable UI settings). 1900..1907 are rune counters.
@@ -38,7 +39,8 @@ inline void Award(CNpc* n){
         role->Say(role->GetObjID(),cltTvShow,reinterpret_cast<const char*>(u8"切割已经到达上限。"));
         return;
     }
-    const int add=Gain(before,n->GetLevel(),g_Random(0,10000));
+    const bool random=boss_rewards::RandomCut(n->GetNpcData()->nTemplateID,n->GetScene()->GetSceneTempID());
+    const int add=random?Gain(before,n->GetLevel(),g_Random(0,10000)):1;
     role->SetVariable(Slot,before+add);
     CCliMessageHandler::GetInstance().DoSaveRole(role,FALSE);
     char notice[256]{};

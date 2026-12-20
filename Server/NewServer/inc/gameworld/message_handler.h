@@ -111,7 +111,7 @@ public:
 
 	BOOL DoSyncDoorState(CRole* poRole, CScene* poScene);
 
-	BOOL DoSyncRolePos(CRole* poRole);
+	BOOL DoSyncRolePos(CRole* poRole, BOOL selfOnly = FALSE);
 	BOOL DoCombatPoseSwitch(CRole* poRole, INT32 nFlag);
 
 	BOOL DoCharWalk(CCharacter* poChar);

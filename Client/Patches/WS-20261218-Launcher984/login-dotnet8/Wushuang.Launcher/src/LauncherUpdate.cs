@@ -61,8 +61,9 @@ internal static class LauncherUpdate
                     await Task.Delay(500);
                     try
                     {
-                        if (!Matches(path,parts[1])) return;
-                        File.Delete(path);
+                        if (Matches(path,parts[1]))File.Delete(path);
+                        var helper=Tool(parts[0]);
+                        if(Matches(helper,parts[1]))File.Delete(helper);
                         return;
                     }
                     catch (Exception e) when (e is IOException or UnauthorizedAccessException) { }
@@ -80,7 +81,7 @@ internal static class LauncherUpdate
         var next=new Offer(plan.Version,plan.Launcher.Size,plan.Launcher.Sha);
         if (next.Version <= current) return false;
         var nonce = Guid.NewGuid().ToString("N");
-        string temp = Self + ".download-" + nonce;
+
         using var gate = new FileStream(Self+".cqyh-update",FileMode.CreateNew,FileAccess.Write,FileShare.None,1,FileOptions.DeleteOnClose);
         // Another running copy or game should never be disrupted.
         if (busy() || File.GetAttributes(Self).HasFlag(FileAttributes.ReparsePoint)) throw new IOException();
@@ -96,54 +97,152 @@ internal static class LauncherUpdate
         int percent=-1;
         await install.DownloadAsync(plan.Launcher,rows[plan.Launcher.Source],partial,n=>{
             int value=(int)(n*100/next.Length);
-            if(percent!=value)report(title,percent=value);
+            if(percent!=value)report(value==100?"下载完成，正在校验新版登录器":title,percent=value);
         },ct);
         if(busy())throw new IOException("请先退出游戏");
         ct.ThrowIfCancellationRequested();
-        report("正在启动新版登录器",100);
-        File.Move(partial,temp);
-        try {return await Task.Run(()=>ReplaceAndStart(temp,nonce,next));}
-        finally {if(File.Exists(temp))File.Delete(temp);}
+        report("下载完成，正在校验新版登录器",100);
+        if(!Matches(partial,next.Hash)||BuildOf(partial)!=next.Version)throw new InvalidDataException();
+        if(!CloudPlan.Eq.Equals(Path.GetFullPath(install.Root).TrimEnd('\\'),Path.GetDirectoryName(Self)?.TrimEnd('\\')))
+            throw new IOException("请直接打开所选目录中的登录器");
+        report("校验通过，正在准备自动重启",100);
+        return await Task.Run(()=>BeginSwap(nonce,next,ct));
     }
 
-    private static bool ReplaceAndStart(string temp,string nonce,Offer offer)
-    {
-        string digest=offer.Hash;
-        using var ready=new EventWaitHandle(false,EventResetMode.ManualReset,EventPrefix+nonce,out bool unique);
-        if(!unique)throw new IOException();
-        string old;
-        using(var f=Read(Self))old=Digest(f);
-        if(old==digest)throw new InvalidDataException();
-        string backup=Backup(nonce);
-        if(File.Exists(backup)||!Matches(temp,digest))throw new InvalidDataException();
-        var build=FileVersionInfo.GetVersionInfo(temp);
-        if (new Version(build.FileMajorPart,build.FileMinorPart,build.FileBuildPart) != offer.Version)
-            throw new InvalidDataException();
-        try
-        {
-            File.Replace(temp,Self,backup);
-            using var image=Read(Self);
-            if(Digest(image)!=digest)throw new InvalidDataException();
-            var start=new ProcessStartInfo(Self){UseShellExecute=false,WorkingDirectory=Path.GetDirectoryName(Self)!};
-            start.Environment[Receipt]=nonce+"|"+old;
-            using var child=Process.Start(start)??throw new IOException();
-            for(int i=0;i<180;i++)
-            {
-                if(ready.WaitOne(250))return true;
-                if(child.HasExited)break;
+    private const string Worker = "CQYH_SWAP_V2";
+    private static string Tool(string id)=>Path.Combine(Path.GetDirectoryName(Self)!,"CQYH.Update-"+id+".exe");
+    private static Version BuildOf(string path){
+        var v=FileVersionInfo.GetVersionInfo(path);
+        return new Version(v.FileMajorPart,v.FileMinorPart,v.FileBuildPart);
+    }
+    private static ProcessStartInfo StartInfo(string path)=>new(path){
+        WorkingDirectory=Path.GetDirectoryName(path)!,UseShellExecute=false
+    };
+    private static bool BeginSwap(string id,Offer next,CancellationToken ct){
+        using var ready=new EventWaitHandle(false,EventResetMode.ManualReset,EventPrefix+"prepare."+id,out bool fresh);
+        if(!fresh)throw new IOException();
+        using var commit=new EventWaitHandle(false,EventResetMode.ManualReset,EventPrefix+"commit."+id,out fresh);
+        if(!fresh)throw new IOException();
+        var helper=Tool(id);
+        using var old=Read(Self);
+        var before=Digest(old);
+        File.Copy(Self,helper,false);
+        File.SetAttributes(helper,FileAttributes.Normal);
+        try{
+            using var pinned=Read(helper);
+            if(Digest(pinned)!=before)throw new InvalidDataException();
+            var start=StartInfo(helper);
+            start.Environment[Worker]=id+"|"+Environment.ProcessId+"|"+before+"|"+next.Hash;
+            using var worker=Process.Start(start)??throw new IOException();
+            for(int i=0;i<180;i++){
+                ct.ThrowIfCancellationRequested();
+                if(ready.WaitOne(250)){commit.Set();return true;}
+                if(worker.HasExited)break;
             }
-            if(ready.WaitOne(0))return true;
-            throw new IOException();
-        }
-        catch
-        {
-            if(Matches(backup,old))
-            {
-                if(!File.Exists(Self))File.Move(backup,Self);
-                else if(Matches(Self,digest))File.Move(backup,Self,true);
-            }
+            throw new IOException("更新准备失败，请退出其他登录器后重试（U06）");
+        }catch{
+            try{if(Matches(helper,before))File.Delete(helper);}catch(IOException){}catch(UnauthorizedAccessException){}
             throw;
         }
     }
+    private static bool Transient(Exception e)=>e is IOException or UnauthorizedAccessException or System.ComponentModel.Win32Exception;
+    private static void Retry(Action action){
+        for(int n=0;;n++){
+            try{action();return;}
+            catch(Exception e) when(n<32 && Transient(e)){Thread.Sleep(Math.Min(500,75*(n+1)));}
+        }
+    }
+    // This copy runs from the same directory. No arbitrary destination or
+    // unsigned executable is accepted from the command line or environment.
+    internal static bool RunWorker(){
+        var value=Environment.GetEnvironmentVariable(Worker);
+        if(value==null){
+            // Remove only copies of this exact launcher left by a prior failed handoff.
+            // A worker started for the update is still running until its parent exits.
+            if(Environment.GetEnvironmentVariable(Receipt)==null){
+                try{
+                    string? mine=null;
+                    foreach(var f in Directory.EnumerateFiles(Path.GetDirectoryName(Self)!,"CQYH.Update-*.exe")){
+                        var name=Path.GetFileNameWithoutExtension(f);
+                        if(name.Length!=44 || !Guid.TryParseExact(name[12..],"N",out _) || CloudPlan.Eq.Equals(Self,f))continue;
+                        if(DateTime.UtcNow-File.GetCreationTimeUtc(f)<TimeSpan.FromMinutes(3))continue;
+                        if(mine==null){using var src=Read(Self);mine=Digest(src);}
+                        if(Matches(f,mine))File.Delete(f);
+                    }
+                }catch(Exception e)when(Transient(e)){}
+            }
+            return false;
+        }
+        Environment.SetEnvironmentVariable(Worker,null);
+        var fields=value.Split('|');
+        if(fields.Length!=4||!Guid.TryParseExact(fields[0],"N",out _)||
+           !int.TryParse(fields[1],out var pid)||!IsDigest(fields[2])||!IsDigest(fields[3])||
+           !CloudPlan.Eq.Equals(Self,Tool(fields[0])))return true;
+        var id=fields[0];var before=fields[2];var after=fields[3];
+        bool agreed=false;
+        string stage="U06";
+        try{
+            using var parent=Process.GetProcessById(pid);
+            var path=parent.MainModule!.FileName;
+            var dir=Path.GetDirectoryName(Self)!;
+            if(!CloudPlan.Eq.Equals(Path.GetDirectoryName(path),dir)||!path.EndsWith(".exe",StringComparison.OrdinalIgnoreCase)
+               ||CloudPlan.Eq.Equals(path,Self)||!Matches(path,before)||!Matches(Self,before))return true;
+            var plan=CloudPlan.Read(File.ReadAllBytes(CloudPlan.Target(dir,".cqyh/accepted.json")),dir);
+            var part=path+".cloud-"+after+".part";
+            if(plan.Launcher.Sha!=after||plan.Version<=BuildOf(path)||!Matches(part,after)||
+               new FileInfo(part).Length!=plan.Launcher.Size||BuildOf(part)!=plan.Version)return true;
+            using var ready=EventWaitHandle.OpenExisting(EventPrefix+"prepare."+id);
+            using var commit=EventWaitHandle.OpenExisting(EventPrefix+"commit."+id);
+            ready.Set();
+            if(!commit.WaitOne(15000))return true;
+            agreed=true;stage="U07";
+            if(!parent.WaitForExit(60000))throw new IOException();
+            using var gate=new FileStream(path+".cqyh-update",FileMode.CreateNew,FileAccess.Write,FileShare.None,1,FileOptions.DeleteOnClose);
+            if(!Matches(path,before)||!Matches(part,after))throw new InvalidDataException();
+            var backup=path+".previous-"+id;
+            using var ack=new EventWaitHandle(false,EventResetMode.ManualReset,EventPrefix+id,out bool fresh);
+            if(!fresh)throw new IOException();
+            stage="U08";
+            // Back up before the atomic same-volume rename. Never remove the
+            // only copy of the working launcher, even on a power interruption.
+            Retry(()=>File.Copy(path,backup,false));
+            if(!Matches(backup,before))throw new InvalidDataException();
+            File.SetAttributes(backup,FileAttributes.Normal);
+            var attrs=File.GetAttributes(path);
+            bool wasReadOnly=(attrs&FileAttributes.ReadOnly)!=0;
+            bool replaced=false;
+            try{
+                if(wasReadOnly)File.SetAttributes(path,attrs&~FileAttributes.ReadOnly);
+                Retry(()=>File.Move(part,path,true));
+                replaced=true;
+                stage="U09";
+                using var pinned=Read(path);
+                if(Digest(pinned)!=after)throw new InvalidDataException();
+                var start=StartInfo(path);
+                start.Environment[Receipt]=id+"|"+before;
+                Process? child=null;
+                Retry(()=>child=Process.Start(start)??throw new IOException());
+                using(child){
+                    for(int i=0;i<240;i++){
+                        if(ack.WaitOne(250))return true;
+                        if(child!.HasExited)break;
+                    }
+                    if(ack.WaitOne(0))return true;
+                    throw new IOException();
+                }
+            }catch{
+                if(replaced){
+                    if(!Matches(path,after)||!Matches(backup,before))throw new InvalidDataException();
+                    if(!File.Exists(part))File.Copy(path,part,false);
+                    Retry(()=>File.Move(backup,path,true));
+                    if(!Matches(path,before))throw new InvalidDataException();
+                }else if(Matches(path,before)&&Matches(backup,before))File.Delete(backup);
+                if(wasReadOnly&&Matches(path,before))File.SetAttributes(path,attrs);
+                throw;
+            }
+        }catch(Exception e){
+            if(agreed)MessageBox.Show("更新未完成，请关闭游戏和其他登录器后重新打开。请保留下载文件。\r\n反馈编号 "+stage+"-"+e.HResult.ToString("X8"),"登录器更新",MessageBoxButtons.OK,MessageBoxIcon.Warning);
+        }
+        return true;
+    }
 }
-

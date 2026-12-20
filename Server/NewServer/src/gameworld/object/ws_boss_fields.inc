@@ -93,6 +93,8 @@ void Committed(CCharacter* c,CSpellInstance* cast){
  auto now=w.GetGameFrame();auto* t=w.FindValidCharacter(cast->GetScanner().GetLockedTarget());
  if((!t||t==n)&&n->GetAIProcessor())t=w.FindValidCharacter(n->GetAIProcessor()->GetTargetID());
  if(!t||t->GetScene()!=s||t->IsDead())t=n;
+ if(i==3380 && (id==3891 || id==3894) && cast->GetExParam()->m_nX[3]!=FieldMark)
+  INF("WS giant scene=%d npc=%u skill=%d target=%u frame=%d",s->GetSceneTempID(),n->GetObjID(),id,t->GetObjID(),int(now));
  if(plan.first&&cast->GetExParam()->m_nX[3]!=cliff::Extra&&t!=n)Touch(n,now);
  auto field=[&](int model,int delay,int period,int life,int radius,int width=0){
   cliff::Add(n,cast,t,model,id,delay,period,life,radius,width);

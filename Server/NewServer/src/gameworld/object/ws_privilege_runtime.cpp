@@ -1,5 +1,7 @@
 #include "stdafx.h"
 #include "ws_privilege_runtime.h"
+#include "ws_pickup_policy.h"
+#include "ws_auto_supply.h"
 #include "ws_appearance_runtime.h"
 #include "ws_privilege_price_policy.h"
 #include <cerrno>
@@ -35,6 +37,7 @@ bool WsReadSupremeSettings(cqyh::privilege_price::Settings& settings){
 #include "warrior_skills.h"
 #include "imessage_notifier.h"
 #include "ws_battle_policy.h"
+#include "ws_hunt_path.h"
 #include "ws_f12_protect.h"
 #include "ws_f12_settings.h"
 #include "ws_f12_protect_items.generated.h"
@@ -43,6 +46,8 @@ bool WsReadSupremeSettings(cqyh::privilege_price::Settings& settings){
 #include "scene.h"
 #include "npc_data.h"
 #include "grid_def.h"
+#include "shop_data.h"
+#include "npc_shop_mgr.h"
 #include <array>
 #include <algorithm>
 #include <cstdlib>
@@ -66,10 +71,16 @@ void RejectBattleCast(CRole* role,const BattleCast& request,int error=errSpellCa
 struct WsBattle {
     CRole* owner{}; CScene* scene{}; Options options{};
     bool explicitlyEnabled{}; // User switch; independent of temporary pause/resume.
-    bool active{}, configured{}, filtered{}, walking{}, lootTurn{}, reanchor{}, manualResume{}, patrolling{};
+    bool active{}, configured{}, walking{}, lootTurn{}, reanchor{}, manualResume{}, patrolling{};
     int patrolAt{}, patrolUntil{};
-    std::array<unsigned char,384> filter{};
-    unsigned filterGroups=1120;
+    int ring=1, edge=0, originX=0, originY=0;
+    INT64 closest=LLONG_MAX;
+    cqyh::hunt::RouteGuard route;
+    cqyh::pickup::Receipts receipts;
+    cqyh::supply::SalvageReceipts salvaged;
+    cqyh::pickup::Wait lootWait;
+    int pickupLogAt{},pickupSyncAt{},supplyAt{};
+    int routeLogAt{};
     std::deque<BattleCast> selfCasts;
     INT64 x{},y{},lastX{},lastY{},destX{},destY{};
     UINT32 target{},drop{}; int hp{},targetProgress{},next{},scan{},lootScan{},moveAt{},castAt{},manualUntil{},movedAt{},progressAt{},idleAt{};
@@ -80,7 +91,7 @@ struct DamageProtect {
  CRole* owner=nullptr;std::array<cqyh::f12::DamageRule,2> rules{};
  std::array<cqyh::f12::BasicRule,8> basic{};std::array<int,8> basicNext{};int nextInstant=0;
  bool usePackedSettings=false;
- int pending=-1,queuedAt=0,nextAttempt=0;
+ int pending=-1,queuedAt=0,nextAttempt=0,nextPackNotice=0;
 };
 std::map<UINT32,DamageProtect> damageProtect;
 bool ConfigureDamageProtect(CRole* role,const unsigned char* p,unsigned size) {
@@ -128,7 +139,7 @@ void ConfigurePackedProtection(CRole* role) {
  value.rules=decoded.damage;value.pending=-1;
 }
 
-bool TryProtectionItem(CRole* role,unsigned selected,int& result) {
+bool TryLooseProtectionItem(CRole* role,unsigned selected,int& result) {
  auto* bag=role->GetItemBag();
  for(unsigned pass=0;pass<3;++pass){
   const bool paired=pass!=0;
@@ -139,6 +150,43 @@ bool TryProtectionItem(CRole* role,unsigned selected,int& result) {
     if(!cqyh::f12::swven::MatchesPotion(selected,unsigned(item->m_iteminfo.m_nTemplateID),paired))continue;
     if(paired && ((pass==1)!=(unsigned(item->m_iteminfo.m_nTemplateID)==cqyh::f12::swven::PairedInstant(selected))))continue;
     result=bag->UseItem(container,item->m_iteminfo.m_byItemSlot);
+    return true;
+   }
+  }
+ }
+ return false;
+}
+
+// Only instant strong sun/healing groups can open a matching six-bottle pack.
+// Existing directly usable six-charge versions (412/417/413/418) are tried first.
+bool TryProtectionItem(CRole* role,unsigned selected,int& result,DamageProtect& cfg,int frame) {
+ if(TryLooseProtectionItem(role,selected,result))return true;
+ const unsigned group=cqyh::f12::swven::InstantGroup(selected);
+ if((group!=2 && group!=3) || role->IsLoading())return false;
+ const bool preferBound=selected==357||selected==358||selected==412||selected==413;
+ const unsigned first=(preferBound?385u:380u)+group;
+ const unsigned second=(preferBound?380u:385u)+group;
+ auto* bag=role->GetItemBag();
+ for(unsigned pack:{first,second}) {
+  for(auto container:{CONSLOT_DEFAULT,CONSLOT_RESOURCE}) {
+   bag->Begin(container);
+   while(auto* item=bag->Next(container)) {
+    if(unsigned(item->m_iteminfo.m_nTemplateID)!=pack)continue;
+    const auto slot=item->m_iteminfo.m_byItemSlot;
+    result=bag->GetFreeSlots(CONSLOT_DEFAULT)<6 ? errItemBagFull : bag->UseItem(container,slot);
+    if(result==errItemBagFull && frame>=cfg.nextPackNotice) {
+     cfg.nextPackNotice=frame+CONVERT_TIME(10000);
+     // Same WS StringMap code as CCliMessageHandler::OnUseItem.
+     role->ErrorCodeNotify(1752,0,0);
+    }
+    if(result==errSuccess) {
+     // The original item and inventory iterator may no longer exist.
+     // Re-scan once; if a potion is on cooldown leave the bottles in the bag.
+     result=errItemNotFound;
+     TryLooseProtectionItem(role,selected,result);
+    }
+    if(std::getenv("CQYH_WS_PICKUP_TRACE"))
+     INF("WS protection role=%u selected=%u pack=%u result=%d",role->GetObjID(),selected,pack,result);
     return true;
    }
   }
@@ -162,7 +210,7 @@ void ProcessBasicProtect(CRole* role) {
   // No repeat loop, no synthetic cooldown reset, and no HP/MP assignment.
   cfg.basicNext[i]=frame+CONVERT_TIME(interval);
   int result=errItemNotFound;
-  if(TryProtectionItem(role,rule.item,result)){
+  if(TryProtectionItem(role,rule.item,result,cfg,frame)){
    if(result==errSuccess&&instant)cfg.nextInstant=frame+CONVERT_TIME(2000);
    return; // At most one attempt per role tick; native requirements/CD retained.
   }
@@ -180,12 +228,12 @@ void ProcessDamageProtect(CRole* role) {
  // Defer from the bullet iterator to the role tick. Native UseItem checks all
  // cooldowns and consumes the actual item only on success.
  int result=errItemNotFound;
- if(TryProtectionItem(role,itemId,result)){
+ if(TryProtectionItem(role,itemId,result,cfg,frame)){
   if(result==errSuccess&&cqyh::f12::swven::IsInstant(itemId))cfg.nextInstant=frame+CONVERT_TIME(2000);
   return;
  }
 }
-struct FilterRule {std::vector<unsigned> groups; bool pick{},valuable{};};
+struct FilterRule {std::vector<unsigned> groups;};
 const std::map<int,FilterRule>& LootRules() {
     // Actual shipped WS AssistDrop IDs, not guessed item-id bit positions.
     static const auto rules=[] {
@@ -195,7 +243,7 @@ const std::map<int,FilterRule>& LootRules() {
         while(std::getline(file,line)) {
             std::istringstream row(line); unsigned group; int item,pick,valuable;
             if(!(row>>group>>item>>pick>>valuable)||group>=1536||item<=0)continue;
-            auto& r=result[item];r.groups.push_back(group);r.pick=r.pick||pick!=0;r.valuable=r.valuable||valuable!=0;
+            result[item].groups.push_back(group);
         }
         return result;
     }();
@@ -224,7 +272,10 @@ void NotifyBattleSwitch(CRole* role,unsigned command,bool enabled) {
     auto& b=Battle(role);
     if(b.explicitlyEnabled==enabled)return;
     b.explicitlyEnabled=enabled;
-    const auto* text=reinterpret_cast<const char*>(enabled?u8"自动战斗已开启":u8"自动战斗已关闭");
+    const bool needFilter=enabled&&b.options.loot&&!role->GetLootFilter().groups();
+    const auto* text=reinterpret_cast<const char*>(needFilter?
+        u8"自动战斗已开启，请在F12物品页点一次应用，保存自动拾取设置。":
+        enabled?u8"自动战斗已开启":u8"自动战斗已关闭");
     CCliMessageHandler::GetInstance().DoChatMessage(role->GetSessionID(),"",0,
         role->GetObjID(),cltTvShow,text,static_cast<INT32>(std::strlen(text)+1));
 }
@@ -258,13 +309,35 @@ bool OwnMonster(CRole* role,CNpc* npc) {
     if(c==role)return true;
     return c->GetObjType()==otRole&&role->GetTeamID()!=0&&static_cast<CRole*>(c)->GetTeamID()==role->GetTeamID();
 }
+bool InHunt(const WsBattle& b,INT64 x,INT64 y){
+    return cqyh::hunt::Inside(int(x/GRID_WIDTH),int(y/GRID_WIDTH),int(b.x/GRID_WIDTH),int(b.y/GRID_WIDTH));
+}
+// Incrementally visit rings around the last scan origin. At most 65 regions
+// per axis intersect the anchored square. Skip whole rings outside the scene.
+template<class Visit>
+void ScanDistant(CRole* role,WsBattle& b,Visit& visit,CNpc*& target){
+    if(b.ring==1&&!b.edge){
+        b.originX=int(role->GetX()/REGION_WIDTH);b.originY=int(role->GetY()/REGION_WIDTH);
+    }
+    int cx=int(b.x/REGION_WIDTH),cy=int(b.y/REGION_WIDTH);
+    int last=32+(std::max)(std::abs(cx-b.originX),std::abs(cy-b.originY));
+    for(int budget=128;budget>0&&b.ring<=last;--budget){
+        int r=b.ring,side=b.edge/(2*r),t=b.edge%(2*r)-r;
+        int x=b.originX+(side==0?t:side==1?r:side==2?-t:-r);
+        int y=b.originY+(side==0?-r:side==1?t:side==2?r:-t);
+        if(++b.edge==8*r){++b.ring;b.edge=0;}
+        if(std::abs(x-cx)>32||std::abs(y-cy)>32)continue;
+        if(auto* region=role->GetScene()->GetRegion(x,y))region->TraverseNpc(visit);
+        if(target&&!b.edge)break;
+    }
+    if(target||b.ring>last){b.ring=1;b.edge=0;}
+}
 bool Enemy(CRole* role,WsBattle& b,CNpc* npc,int frame) {
-    const INT64 radius=INT64(b.options.range)*GRID_WIDTH;
+
     return npc&&npc->GetNpcData()&&!NonCombatTemplates().count(npc->GetNpcData()->nTemplateID)
         &&!npc->IsDeleteSelf()&&!npc->IsDead()&&npc->GetHp()>0&&!npc->GetHostID()
         &&npc->GetScene()==role->GetScene()&&!b.avoid.Has(npc->GetObjID(),frame)
-        &&cqyh::battle::InRange(npc->GetX(),npc->GetY(),b.x,b.y,radius)
-        &&cqyh::battle::InRange(npc->GetX(),npc->GetY(),role->GetX(),role->GetY(),radius)
+        &&InHunt(b,npc->GetX(),npc->GetY())
         &&(!b.options.noSteal||OwnMonster(role,npc))&&role->CanAttack(npc);
 }
 INT64 Distance(CSceneObject* a,CSceneObject* b) {
@@ -276,19 +349,17 @@ bool Lootable(CRole* role,WsBattle& b,CDrop* drop,int frame,bool& valuable) {
         ||!drop->CanAutoPick(role->GetObjID(),b.options.ownLoot))return false;
     const INT64 radius=INT64(b.options.lootRange)*GRID_WIDTH;
     if(!cqyh::battle::InRange(drop->GetX(),drop->GetY(),role->GetX(),role->GetY(),radius)
-        ||!cqyh::battle::InRange(drop->GetX(),drop->GetY(),b.x,b.y,INT64(b.options.range)*GRID_WIDTH))return false;
+        ||!InHunt(b,drop->GetX(),drop->GetY()))return false;
     const bool money=drop->m_content.m_type==DropContent::DROP_MONEY;
     if(!cqyh::battle::CanLoot(money,role->GetItemBag()->GetFreeSlots(CONSLOT_DEFAULT),b.options))return false;
     if(money)return true;
     if(drop->m_content.m_type!=DropContent::DROP_ITEM||!drop->m_content.m_item)return false;
     auto found=LootRules().find(drop->m_content.m_item->m_iteminfo.m_nTemplateID);
     if(found==LootRules().end())return false;
-    const auto& r=found->second;
-    if(!b.filtered){valuable=r.valuable;return r.pick;}
+    const auto& filter=role->GetLootFilter();
     bool pick=false;
-    for(unsigned group:r.groups){if(group>=b.filterGroups)continue;pick=pick||(b.filter[group/8]&(1u<<(group%8)))!=0;
-        if(group>=b.filterGroups)continue;
-        const unsigned quality=group+b.filterGroups;valuable=valuable||(b.filter[quality/8]&(1u<<(quality%8)))!=0;}
+    for(unsigned group:found->second.groups)
+        if(filter.allows(group,valuable))pick=true;
     return pick;
 }
 // Keep native pathfinding alive: do not reset its search every decision tick.
@@ -332,10 +403,57 @@ void Patrol(CRole* role,WsBattle& b,int frame) {
     if(b.walking)role->YieldMovePath();b.walking=false;
 }
 void Reject(CRole* role,WsBattle& b,UINT32 id,int frame) {
-    b.avoid.Add(id,frame+CONVERT_TIME(10000));b.target=b.drop=0;b.scan=b.lootScan=0;
+    b.avoid.Add(id,frame+CONVERT_TIME(10000));b.target=b.drop=0;b.lootTurn=false;b.scan=b.lootScan=0;
     if(role->GetClientUploadTargetID()==id)role->SetClientUploadTargetID(0);
     if(role->GetFocusID()==id)role->SelectFocus(0);
     StopWalking(role,b);
+}
+// Both loot and combat share the same per-thread search and frame budget.
+void Follow(CRole* role,WsBattle& b,CSceneObject* goal,bool chasing,int frame){
+    using namespace cqyh::hunt;
+    if(frame<b.moveAt)return;
+    auto cell=[](CSceneObject* obj){return Cell{int(obj->GetX()/GRID_WIDTH),int(obj->GetY()/GRID_WIDTH),int(obj->GetZ()/GRID_LAYER_HEIGHT)};};
+    const Cell start=cell(role),end=cell(goal);
+    auto stalled=[&](const char* reason){
+        if(frame>=b.routeLogAt){
+            b.routeLogAt=frame+CONVERT_TIME(10000);
+            INF("WS hunt stalled role=%u scene=%d from=%d,%d goal=%u at=%d,%d reason=%s",
+                role->GetObjID(),b.scene->GetSceneTempID(),start.x,start.y,goal->GetObjID(),end.x,end.y,reason);
+        }
+    };
+    if(frame-b.movedAt>=CONVERT_TIME(4000)){
+        stalled("no-progress");Reject(role,b,goal->GetObjID(),frame);b.movedAt=frame;return;
+    }
+    static thread_local Search scratch;
+    static thread_local int budgetFrame=-1,remaining=0;
+    if(budgetFrame!=frame){budgetFrame=frame;remaining=8;}
+    if(!remaining){b.next=frame+1;return;}
+    --remaining;
+    auto ground=[&](Cell& p){
+        const ZONE_DATA* zone=nullptr;const GRID_DATA* grid=nullptr;
+        if(b.route.blocked(p.x,p.y,frame)||
+            !b.scene->GetLowerGrid(p.x*GRID_WIDTH+GRID_WIDTH/2,p.y*GRID_WIDTH+GRID_WIDTH/2,
+                p.z*GRID_LAYER_HEIGHT+GRID_WIDTH,zone,grid)||!zone||!grid||grid->bOutOfPoly||grid->bBlockMove||grid->uVolume
+            ||std::abs(int(grid->uHighLayer)-p.z)>8)return false;
+        if(grid->uDoor&&b.scene->IsDoorClosed(zone->byDoor[grid->uDoor]))return false;
+        const auto* live=b.scene->GetGridInstance(zone,grid);
+        if(!live||!OpenCell(live->uCharRef,MAX_CHAR_PER_GRID,grid->bNotBlockChar,live==role->GetGridInstance(),
+                            chasing&&live==goal->GetGridInstance()))return false;
+        p.z=grid->uHighLayer;return true;
+    };
+    Cell step{};
+    if(!scratch.next(start,end,int(b.x/GRID_WIDTH),int(b.y/GRID_WIDTH),ground,step)){
+        stalled("no-path");Reject(role,b,goal->GetObjID(),frame);return;
+    }
+    if(b.route.retry(start,step,frame,CONVERT_TIME(2000),CONVERT_TIME(12000))){
+        stalled("reroute");StopWalking(role,b);b.moveAt=frame;b.next=frame+1;return;
+    }
+    if(!Walk(role,b,step.x*GRID_WIDTH,step.y*GRID_WIDTH,frame)){
+        Reject(role,b,goal->GetObjID(),frame);return;
+    }
+    if(std::strncmp(role->GetUserName(),"wsflow_",7)==0 && frame==b.targetProgress && b.castAt==frame)
+        INF("WS hunt role=%u from=%d,%d target=%d,%d step=%d,%d",role->GetObjID(),start.x,start.y,end.x,end.y,step.x,step.y);
+    b.moveAt=frame+CONVERT_TIME(400);
 }
 unsigned BasicSpell(CRole* role) {
     if(role->GetClass()==clsTaoist)for(int id:{3010,3005,3028})
@@ -420,6 +538,55 @@ void cqyh::f12::OnDamage(CRole* role,CCharacter* attacker,int actualDamage) {
  if(selected<0)return;
  if(cfg.pending<selected)cfg.pending=selected;
  cfg.queuedAt=CGameWorld::GetInstance().GetGameFrame();
+}
+#include "ws_auto_supply.inc"
+// Both entry points execute on the game-world thread. Never hold a drop
+// pointer over PickUp: a successful native pickup frees it before returning.
+bool cqyh::pickup::ShouldResyncPosition(CRole* role,unsigned id){
+    // Called only after a client distance rejection. Never move the character,
+    // grant loot, or cancel an in-progress step.
+    if(!role || !role->GetScene() || role->GetMoveState()!=CMS_STAND || !role->GetGridInstance())return false;
+    auto& world=CGameWorld::GetInstance();
+    auto* drop=world.FindDrop(id);
+    if(!drop || drop->GetScene()!=role->GetScene() || !drop->GetGridInstance() ||
+       drop->GetGridInstance()==role->GetGridInstance())return false;
+    const int frame=world.GetGameFrame();
+    auto& state=Battle(role);
+    if(frame<state.pickupSyncAt)return false;
+    state.pickupSyncAt=frame+GAME_FPS;
+    if(frame>=state.pickupLogAt){
+        state.pickupLogAt=frame+5*GAME_FPS;
+        INF("WS pickup resync role=%u scene=%d drop=%08x roleGrid=(%d,%d,%d) dropGrid=(%d,%d,%d) stun=%d",
+            role->GetObjID(),role->GetScene()->GetSceneTempID(),id,
+            int(role->GetX()/GRID_WIDTH),int(role->GetY()/GRID_WIDTH),int(role->GetZ()),
+            int(drop->GetX()/GRID_WIDTH),int(drop->GetY()/GRID_WIDTH),int(drop->GetZ()),
+            int(role->GetCCFlag().CheckFlag(cclStun)));
+    }
+    return true;
+}
+int cqyh::pickup::Submit(CRole* role,unsigned id,Source source){
+    const auto it=battles.find(role->GetObjID());
+    auto* scene=role->GetScene();
+    if(!scene||it==battles.end()||it->second.owner!=role)return role->PickUp(id);
+    auto& b=it->second;
+    auto& world=CGameWorld::GetInstance();
+    const int frame=world.GetGameFrame();
+    const Scope scope{role->GetObjID(),role->GetSessionID(),scene->GetSceneTempID(),scene->GetSceneID()};
+    const auto result=b.receipts.submit(scope,id,source,frame,CONVERT_TIME(3000),
+        world.FindDrop(id)!=nullptr,errSuccess,errDropNotFound,[&](){return role->PickUp(id);});
+    if(source==Source::Client && result.status==Status::Applied && b.active && b.drop==id){
+        b.drop=0;b.lootTurn=false;b.scan=b.lootScan=0;b.progressAt=frame;b.lootWait={};
+    }
+    static const bool trace=std::getenv("CQYH_WS_PICKUP_TRACE")!=nullptr;
+    if(trace || ((result.status==Status::Duplicate||result.status==Status::Missing)&&frame>=b.pickupLogAt)){
+        b.pickupLogAt=frame+CONVERT_TIME(2000);
+        const char* state=result.status==Status::Applied?"applied":result.status==Status::Duplicate?"duplicate":
+                          result.status==Status::Missing?"missing":"failed";
+        INF("WS pickup role=%u scene=%d drop=%08x frame=%d source=%s result=%s first=%s code=%d",
+            scope.role,scope.map,id,frame,source==Source::Client?"client":"auto",state,
+            result.status==Status::Duplicate?(result.first==Source::Client?"client":"auto"):"-",result.code);
+    }
+    return result.code;
 }
 void CWsPrivilege::BattleSync(CRole* role,bool enabled) {
     CCliMessageHandler::GetInstance().DoWsBattleSync(role,enabled);
@@ -508,8 +675,13 @@ int CWsPrivilege::ConfigureBattle(CRole* role,const unsigned char* p,unsigned si
     if(command==267||command==901) {
         const unsigned expected=command==267?282:386;
         if(size!=expected)return errItemCannotUse;
-        auto& b=Battle(role);b.filter.fill(0);std::copy(p+2,p+size,b.filter.begin());
-        b.filterGroups=command==267?1120:1536;b.filtered=true;b.drop=0;b.lootScan=0;return errSuccess;
+        if(!role->GetLootFilter().apply(command==267?1120:1536,p+2,size-2))return errItemCannotUse;
+        if(std::getenv("CQYH_WS_PICKUP_TRACE"))
+            INF("WS loot filter role=%u source=apply groups=%u",role->GetObjID(),role->GetLootFilter().groups());
+        auto& b=Battle(role);
+        if(b.drop)StopWalking(role,b);
+        b.drop=0;b.lootScan=b.scan=0;b.lootWait={};b.lootTurn=false;
+        return errSuccess;
     }
     Options options;
     bool resume=false;
@@ -532,16 +704,17 @@ int CWsPrivilege::ConfigureBattle(CRole* role,const unsigned char* p,unsigned si
         // Repeated enable/resume (or changing options while enabled) is not a
         // fresh start. Keep the committed path, anchor, target and manual owner.
         const bool prioritiesChanged=previous.options.fightFirst!=options.fightFirst
-            ||previous.options.ownLoot!=options.ownLoot||previous.options.valuableFirst!=options.valuableFirst;
+            ||previous.options.range!=options.range||previous.options.lootRange!=options.lootRange
+            ||previous.options.loot!=options.loot||previous.options.ownLoot!=options.ownLoot||previous.options.valuableFirst!=options.valuableFirst;
         previous.options=options;previous.configured=true;
         if(prioritiesChanged){previous.drop=0;previous.scan=previous.lootScan=0;previous.lootTurn=false;}
         BattleSync(role,true);NotifyBattleSwitch(role,command,true);return errSuccess;
     }
-    // Preserve the latest filter bits when applying a fresh combat configuration.
-    auto filter=previous.filter;bool filtered=previous.filtered;unsigned filterGroups=previous.filterGroups;
     const bool explicitlyEnabled=previous.explicitlyEnabled;
-    StopWalking(role,previous);previous=WsBattle{};
-    auto& b=previous;b.owner=role;b.scene=role->GetScene();b.options=options;b.filter=filter;b.filtered=filtered;b.filterGroups=filterGroups;b.active=b.configured=true;
+    // A client retry can arrive just after a pause/resume.
+    const auto receipts=previous.receipts;
+    StopWalking(role,previous);previous=WsBattle{};previous.receipts=receipts;
+    auto& b=previous;b.owner=role;b.scene=role->GetScene();b.options=options;b.active=b.configured=true;
     b.explicitlyEnabled=explicitlyEnabled;
     // Fresh enable during a manual/run tail must not overwrite that step.
     b.manualResume=true;
@@ -555,7 +728,7 @@ void CWsPrivilege::BattleFrame(CRole* role) {
         if(role->GetState()!=rsPlaying||role->IsLoading()||!role->GetScene())return;
         if(std::getenv("CQYH_WS_AUTO_TRACE")&&std::strncmp(role->GetUserName(),"wsflow_",7)==0)
             CRI("[WsAutoReanchor] role=%u old=%lld,%lld new=%lld,%lld",role->GetObjID(),b.x,b.y,role->GetX(),role->GetY());
-        b.scene=role->GetScene();b.x=b.lastX=role->GetX();b.y=b.lastY=role->GetY();
+        b.route={};b.lootWait={};b.receipts={};b.scene=role->GetScene();b.ring=1;b.edge=0;b.x=b.lastX=role->GetX();b.y=b.lastY=role->GetY();
         b.movedAt=b.targetProgress=b.progressAt=CGameWorld::GetInstance().GetGameFrame();b.reanchor=false;
     }
     if(b.owner!=role||b.scene!=role->GetScene()||role->IsDead()||!state_.Active(now)||state_.Current()!=cqyh::privilege::kSupremeType) {
@@ -572,7 +745,7 @@ void CWsPrivilege::BattleFrame(CRole* role) {
             &&(role->GetMoveTimer()>frame||role->GetDestX()!=0||role->GetDestY()!=0))return;
         b.manualResume=false;b.patrolling=false;b.walking=false;
         // Resume from the player's final position, not the pre-takeover anchor.
-        b.x=b.lastX=role->GetX();b.y=b.lastY=role->GetY();
+        b.ring=1;b.edge=0;b.x=b.lastX=role->GetX();b.y=b.lastY=role->GetY();
         b.target=b.drop=0;b.lootTurn=false;b.scan=b.lootScan=b.moveAt=b.patrolAt=0;
         b.next=b.castAt=b.movedAt=b.targetProgress=frame;
     }
@@ -610,8 +783,12 @@ void CWsPrivilege::BattleFrame(CRole* role) {
     if(role->GetState()!=rsPlaying||role->IsLoading()||role->IsFreeMode()||frame<b.manualUntil
         ||role->IsCasting()||role->GetPendingSpell()||!role->GetRegion()
         ||role->GetTrade()->IsTrading()||role->GetStall()->GetStallState()!=essNotOpen)return;
+    if(frame>=b.supplyAt){
+        b.supplyAt=frame+CONVERT_TIME(3000);
+        cqyh::supply::Refill(role,cqyh::supply::ReadOptions(role));
+    }
     if(role->GetX()!=b.lastX||role->GetY()!=b.lastY){b.lastX=role->GetX();b.lastY=role->GetY();b.movedAt=frame;}
-    if(!cqyh::battle::InRange(role->GetX(),role->GetY(),b.x,b.y,INT64(b.options.range)*GRID_WIDTH)) {
+    if(!InHunt(b,role->GetX(),role->GetY())) {
         b.target=b.drop=0;
         if(frame-b.movedAt>CONVERT_TIME(8000)){b.active=false;StopWalking(role,b);BattleSync(role,false);return;}
         Walk(role,b,b.x,b.y,frame);return;
@@ -636,61 +813,156 @@ void CWsPrivilege::BattleFrame(CRole* role) {
     }
     CNpc* target=b.target?CGameWorld::GetInstance().FindNpc(b.target):nullptr;
     if(target&&target->GetScene()==b.scene&&target->IsDead())b.progressAt=frame;
-    if(!Enemy(role,b,target,frame)){
-        const bool lostTarget=b.target!=0;
-        if(b.target)Reject(role,b,b.target,frame);
-        target=nullptr;
-        if(lostTarget&&b.options.fightFirst){b.lootTurn=false;b.scan=0;}
+    if(b.target&&!Enemy(role,b,target,frame)){Reject(role,b,b.target,frame);target=nullptr;}
+    if(target){
+        const auto distance=Distance(role,target);
+        if(distance<b.closest){b.closest=distance;b.targetProgress=frame;}
+        if(target->GetHp()<b.hp)b.progressAt=b.targetProgress=frame;
+        b.hp=target->GetHp();
+        if(frame-b.targetProgress>CONVERT_TIME(20000)){Reject(role,b,b.target,frame);target=nullptr;}
     }
-    // Combat-first clears all eligible nearby enemies before starting a loot turn.
-    if(!target&&(!b.lootTurn||b.options.fightFirst)&&frame>=b.scan) {
-        b.scan=frame+CONVERT_TIME(800+int(role->GetObjID()%5)*40);
+
+    const auto x=role->GetX(),y=role->GetY();
+    using cqyh::battle::Steps;
+    auto steps=[&](CSceneObject* obj){
+        return Steps(int(obj->GetX()/GRID_WIDTH-x/GRID_WIDTH),int(obj->GetY()/GRID_WIDTH-y/GRID_WIDTH));
+    };
+    const bool scanDue=frame>=b.scan;
+    CDrop* drop=nullptr;
+    CDrop* occupied=nullptr;
+    const auto* here=role->GetGridInstance();
+    if(b.options.loot&&here){
+        int bestSteps=INT_MAX;
+        bool bestValuable=false;
+        auto visit=[&](CDrop* d)->BOOL {
+            bool quality=false;
+            if(!d||!d->GetGridInstance()||!Lootable(role,b,d,frame,quality))return TRUE;
+            const int n=steps(d);
+            const auto* grid=d->GetGridInstance();
+            if(!n&&grid!=here)return TRUE; // different floor
+            if(cqyh::pickup::Occupied(grid->uCharRef,grid==here)){
+                if(!occupied||n<steps(occupied))occupied=d;
+                return TRUE;
+            }
+            if(n<bestSteps || (n==bestSteps&&cqyh::battle::PreferLoot(
+                b.options.valuableFirst,quality,bestValuable,n,d->GetObjID(),bestSteps,drop?drop->GetObjID():0))){
+                drop=d;bestSteps=n;bestValuable=quality;
+            }
+            return TRUE;
+        };
+        // Check the current grid every decision, even between full scans or
+        // when following an already selected enemy. Never pick during traversal.
+        if(here->uDropRef){
+            auto foot=[&](CDrop* d)->BOOL {
+                return d&&d->GetGridInstance()==here?visit(d):TRUE;
+            };
+            role->GetRegion()->TraverseDrop(foot);
+        }
+        if(!drop&&b.drop){
+            if(auto* cached=CGameWorld::GetInstance().FindDrop(b.drop))visit(cached);
+            if(!drop)b.lootScan=0;
+        }
+        if(bestSteps>0&&frame>=b.lootScan){
+            b.lootScan=frame+CONVERT_TIME(400+int(role->GetObjID()%5)*40);
+            const int range=(std::min)(bestSteps,int(b.options.lootRange));
+            cqyh::battle::VisitSquare(x,y,INT64(range)*GRID_WIDTH,REGION_WIDTH,[&](int i,int j){
+                if(auto* r=b.scene->GetRegion(i,j))r->TraverseDrop(visit);
+            });
+        }
+    }
+
+    // Check only the square in which a monster can change this decision.
+    // A foot pickup has distance zero. A mob on another tile cannot beat it.
+    const int lootSteps=drop?steps(drop):-1;
+    int range=int(b.options.range);
+    if(drop)range=(std::min)(range,lootSteps);
+    if(target)range=(std::min)(range,steps(target));
+    if(range>0&&(scanDue||drop)){
+        if(scanDue)b.scan=frame+CONVERT_TIME(800+int(role->GetObjID()%5)*40);
+        int best=target?steps(target):INT_MAX;
+        auto visit=[&](CNpc* npc)->BOOL {
+            if(!npc||npc==target)return TRUE;
+            const int n=steps(npc);
+            if(n>range||n>best||!Enemy(role,b,npc,frame))return TRUE;
+            // Keep a valid lock on a tie. For new targets favor retaliation.
+            if(n==best&&target){
+                if(target->GetObjID()==b.target)return TRUE;
+                const bool hostile=npc->GetLastTargetID()==role->GetObjID();
+                const bool current=target->GetLastTargetID()==role->GetObjID();
+                if(hostile!=current){if(!hostile)return TRUE;}
+                else if(npc->GetObjID()>=target->GetObjID())return TRUE;
+            }
+            target=npc;best=n;return TRUE;
+        };
+        cqyh::battle::VisitSquare(x,y,INT64(range)*GRID_WIDTH,REGION_WIDTH,[&](int i,int j){
+            if(auto* r=b.scene->GetRegion(i,j))r->TraverseNpc(visit);
+        });
+    }
+    const int enemySteps=target?steps(target):-1;
+    if(!cqyh::battle::LootWins(b.options,lootSteps,enemySteps))drop=nullptr;
+    if(!drop&&occupied&&(enemySteps<0||enemySteps>int(b.options.range))){
+        b.lootScan=0;drop=occupied;
+    }
+    auto hunt=[&](){
+        if(target||!scanDue)return;
         INT64 best=LLONG_MAX;
         auto visit=[&](CNpc* npc)->BOOL {
             if(!Enemy(role,b,npc,frame))return TRUE;
             INT64 score=Distance(role,npc);
-            if(npc->GetLastTargetID()==role->GetObjID())score=score/2;
+            if(npc->GetLastTargetID()==role->GetObjID())score/=2;
             if(cqyh::battle::Prefer(score,npc->GetObjID(),best,target?target->GetObjID():0)){best=score;target=npc;}
             return TRUE;
         };
-        auto region=[&](CRegion* r)->BOOL{return r->TraverseNpc(visit);};role->GetRegion()->Traverse9Region(region);
-        if(target){b.target=target->GetObjID();b.hp=target->GetHp();b.targetProgress=b.movedAt=frame;b.castAt=frame;}
+        // ScanDistant starts on ring one. With a short patrol radius a
+        // distant monster may also be in the player's own region.
+        role->GetRegion()->TraverseNpc(visit);
+        if(!target)ScanDistant(role,b,visit,target);
+        if(b.ring!=1||b.edge)b.scan=frame+CONVERT_TIME(200);
+    };
+    if(!drop)hunt();
+    const UINT32 nextTarget=drop||!target?0:target->GetObjID();
+    const UINT32 nextDrop=drop?drop->GetObjID():0;
+    if(b.target!=nextTarget||b.drop!=nextDrop){
+        // Yield the old route without blacklisting a valid distant target.
+        if(b.target&&role->GetClientUploadTargetID()==b.target)role->SetClientUploadTargetID(0);
+        if(b.target&&role->GetFocusID()==b.target)role->SelectFocus(0);
+        StopWalking(role,b);
+        b.route.reset();b.patrolling=false;b.movedAt=b.moveAt=frame;
+        b.target=nextTarget;b.drop=nextDrop;b.lootTurn=drop!=nullptr;
+        if(nextTarget){
+            b.ring=1;b.edge=0;b.closest=Distance(role,target);
+            b.hp=target->GetHp();b.targetProgress=b.castAt=frame;
+        }
     }
-    if(target){
-        if(target->GetHp()<b.hp)b.progressAt=b.targetProgress=frame;
-        b.hp=target->GetHp();
-        if(frame-b.targetProgress>CONVERT_TIME(20000)){Reject(role,b,target->GetObjID(),frame);target=nullptr;}
+    if(!drop||drop!=occupied){
+        if(drop&&b.lootWait.id==drop->GetObjID())b.movedAt=frame;
+        b.lootWait={};
     }
-    const bool considerLoot=b.options.loot&&(!b.options.fightFirst||!target);
-    CDrop* drop=considerLoot&&b.drop?CGameWorld::GetInstance().FindDrop(b.drop):nullptr;bool valuable=false;
-    if(!considerLoot||!Lootable(role,b,drop,frame,valuable)){drop=nullptr;b.drop=0;}
-    if(considerLoot&&(!drop||b.options.valuableFirst)&&frame>=b.lootScan) {
-        b.lootScan=frame+CONVERT_TIME(900+int(role->GetObjID()%5)*40);INT64 best=drop?Distance(role,drop):LLONG_MAX;bool bestValuable=drop&&valuable;
-        auto visit=[&](CDrop* d)->BOOL {
-            bool v=false;if(!Lootable(role,b,d,frame,v))return TRUE;
-            const INT64 score=Distance(role,d);
-            if(cqyh::battle::PreferLoot(b.options.valuableFirst,v,bestValuable,score,d->GetObjID(),best,drop?drop->GetObjID():0)) {
-                drop=d;best=score;bestValuable=v;
+    if(drop){
+        if(drop==occupied){
+            const auto id=drop->GetObjID();
+            const bool first=b.lootWait.id!=id;
+            if(b.walking)StopWalking(role,b);
+            if(b.lootWait.defer(id,frame,CONVERT_TIME(1500))){
+                if(first&&std::getenv("CQYH_WS_PICKUP_TRACE"))
+                    INF("WS pickup waiting role=%u drop=%08x refs=%u",role->GetObjID(),id,unsigned(drop->GetGridInstance()->uCharRef));
+                return;
             }
-            return TRUE;
-        };
-        auto region=[&](CRegion* r)->BOOL{return r->TraverseDrop(visit);};role->GetRegion()->Traverse9Region(region);
-        if(drop)b.drop=drop->GetObjID();
-    }
-    if(!drop&&b.lootTurn){b.lootTurn=false;b.scan=0;}
-    // Finish the locked monster when combat-first is checked; otherwise loot first.
-    if(drop&&(!target||!b.options.fightFirst)) {
-        b.patrolling=false;
-        if(role->GetGridInstance()==drop->GetGridInstance()) {
+            // Still occupied. Yield to combat, then recheck after a short delay.
+            b.avoid.Add(id,frame+CONVERT_TIME(2000));b.drop=0;b.lootTurn=false;
+            b.lootWait={};b.lootScan=b.scan=0;return;
+        }
+        if(role->GetGridInstance()==drop->GetGridInstance()){
             if(!ReadyToAct(role,b,frame))return;
             const UINT32 id=drop->GetObjID();
-            const int result=role->PickUp(id);
-            if(result==errSuccess){b.progressAt=frame;b.drop=0;b.lootScan=0;b.lootTurn=false;}
-            else Reject(role,b,id,frame);
+            const int result=cqyh::pickup::Submit(role,id,cqyh::pickup::Source::Auto);
+            if(result==errSuccess){
+                b.progressAt=frame;b.drop=0;b.scan=b.lootScan=0;b.lootTurn=false;
+            }else if(result!=errDropFast)Reject(role,b,id,frame);
             return;
         }
-        if(frame-b.movedAt>=CONVERT_TIME(4000)){Reject(role,b,drop->GetObjID(),frame);b.movedAt=frame;return;}
-        Walk(role,b,drop->GetX(),drop->GetY(),frame);return;
+        Follow(role,b,drop,false,frame);
+        return;
     }
     if(!target){Patrol(role,b,frame);return;}
     b.patrolling=false;
@@ -701,12 +973,12 @@ void CWsPrivilege::BattleFrame(CRole* role) {
             if(secondary->GetAttr(satCastType)==spctActive&&role->IsSpellCooldownReady(secondary))spell=secondary;
     if(!spell||spell->GetAttr(satCastType)!=spctActive){b.active=false;StopWalking(role,b);BattleSync(role,false);return;}
     const INT64 reach=(std::max)(INT64(GRID_WIDTH),INT64(spell->GetLengthAttr(satMaxDistance)));
-    // Check LoS once for the locked enemy, not for every scanned candidate.
-    const bool blocked=role->GetScene()->IsObstacled(role,target,FALSE)!=FALSE;
-    if(!cqyh::battle::InRange(target->GetX(),target->GetY(),role->GetX(),role->GetY(),reach)||blocked) {
-        if(frame-b.movedAt>=CONVERT_TIME(4000)){Reject(role,b,target->GetObjID(),frame);b.movedAt=frame;return;}
-        Walk(role,b,target->GetX(),target->GetY(),frame);return;
-    }
+    // Avoid tracing a long ray every tick. Plan a bounded segment and let
+    // the native movement subsystem enforce dynamic blockers and collisions.
+    const bool beyondReach=!cqyh::battle::InRange(target->GetX(),target->GetY(),role->GetX(),role->GetY(),reach);
+    const bool blocked=!beyondReach&&role->GetScene()->IsObstacled(role,target,FALSE)!=FALSE;
+    if(beyondReach||blocked){Follow(role,b,target,true,frame);return;}
+    b.route.reset();
     if(!ReadyToAct(role,b,frame))return;
     // Existing assist producer retains masks, buffs, MP/CD guards and latest manual intent.
     if(role->GetClass()==clsSorcerer||role->GetClass()==clsTaoist||role->GetClass()==clsRogue){cqyh::sorcerer_auto::Frame(role);if(role->IsCasting()||role->GetPendingSpell())return;}
@@ -814,6 +1086,8 @@ void CWsPrivilege::OnLogin(CRole* role){
  if(!role)return;
  cqyh::warrior::ForgetAutoBell(role);
  battles.erase(role->GetObjID());
+ if(std::getenv("CQYH_WS_PICKUP_TRACE"))
+    INF("WS loot filter role=%u source=login groups=%u",role->GetObjID(),role->GetLootFilter().groups());
  welcomed_=false;
  if(auto it=damageProtect.find(role->GetObjID());it!=damageProtect.end()){
   if(it->second.owner!=role)damageProtect.erase(it);else {it->second.pending=-1;it->second.nextAttempt=0;}

@@ -1,6 +1,7 @@
 #include "stdafx.h"
 #include "message_handler.h"
 #include "role.h"
+#include "item_bag.h"
 #include "equipment_extra.h"
 #include "ws_appearance_runtime.h"
 #include "imessage_notifier.h"
@@ -37,6 +38,14 @@ BOOL CCliMessageHandler::DoTalentAttributes(CRole* role){
 }
 void CCliMessageHandler::OnWsTalent(CRole* role,const char* data){
  if(!role||!data)return;auto* p=reinterpret_cast<const unsigned char*>(data);auto size=TalentRead(p+2,2);if(size<6)return;auto message=TalentRead(p+4,2);
+ if(message==209||message==102){
+    int ret=errItemCannotUse;
+    if(message==209&&size==10)ret=role->GetItemBag()->WsTownService(209,p[6],p[7],p[8]);
+    if(message==209&&ret==errSuccess)DoWsAppearance(role,309,nullptr,0,FALSE);
+    if(message==102&&size==16)ret=role->GetItemBag()->WsTownService(102,p[7],int(TalentRead(p+8,4)),int(TalentRead(p+12,4)));
+    if(ret!=errSuccess)DoErrorCodeNotify(role,ret,0,0);
+    return;
+ }
  if(message<257||message>259||size!=(message==258?10u:14u))return;auto slot=TalentRead(p+6,4);if(slot>6)return;auto parameter=message==258?0u:TalentRead(p+10,4);if(message==259&&parameter>2)return;
  auto result=role->GetWsTalent().Handle(role,int(message),int(slot),int(parameter));
  if(result!=cqyh::talent::Result::Ok){

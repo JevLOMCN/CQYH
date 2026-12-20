@@ -200,7 +200,7 @@ inline bool Parse94(Bytes r, ParsedRole& out, std::string& why, Kind kind = Kind
     // here; never use pool garbage to classify a freshly created role as deleted.
     // Level zero is retained from the REAL backend, not fabricated as level one.
     if (!v.id || v.id>=0x10000000u || v.career>6 || v.sex<1 || v.sex>2 ||
-        v.hairType>=12 || v.hairColor>=8 || v.face>=8 || v.skinColor>=5 ||
+        v.hairType>(v.career==5 ? 12 : 15) || v.hairColor>=8 || v.face>=8 || v.skinColor>=5 ||
         v.level<0 || v.level>100 || v.sceneTemplate<=0 || v.upgrade>7) {
         why="role semantic range"; return false;
     }

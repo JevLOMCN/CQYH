@@ -130,14 +130,14 @@ static partial class GuiTransitionMonitor
     // This is a liveness signal. It never terminates a game or changes game traffic.
     internal static int Phase(long ms) => ms switch {
         >=60000=>5, >=20000=>4, >=10000=>3, >=2000=>2, >=500=>1,_=>0 };
-    internal static async Task WatchGame(Process p,string? testDirectory=null)
+    internal static async Task WatchGame(Process p,string? testDirectory=null,string? sessionName=null)
     {
         try {
             var docs=Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);
             var dir=testDirectory??Path.Combine(docs,"My Games","GGCQYH3D","MMOGame","Logs","HangReports");
             var fallback=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"CQYHLauncher","HangReports");
             if(testDirectory==null && docs.Length==0)dir=fallback;
-            var engine=new TickLog(Path.GetDirectoryName(dir)!,p.StartTime);
+            var engine=new TickLog(Path.GetDirectoryName(dir)!,p.StartTime,sessionName);
             int reported=0;
             bool swapReported=false;
             var history=new Queue<object>(120);

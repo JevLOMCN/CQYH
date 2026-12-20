@@ -1,4 +1,4 @@
-﻿#include <Windows.h>
+#include <Windows.h>
 #include "std_type.h"
 #include "g2c_message.h"
 #include "c2g_message.h"
@@ -11,6 +11,7 @@
 #include "zlib.h"
 #include <algorithm>
 #include <cstring>
+#include <cstdio>
 namespace cqyh::ws { namespace {
 using Bytes=std::vector<std::uint8_t>;
 std::uint32_t Read(std::span<const std::uint8_t> p,std::size_t at,unsigned n){std::uint32_t v=0;for(unsigned i=0;i<n;++i)v|=std::uint32_t(p[at+i])<<(8*i);return v;}
@@ -101,7 +102,21 @@ Result EncodeCommerceOutbound(std::span<const std::uint8_t> p,const CommerceSett
   return {Status::Ok,std::move(b)};
  }
  case m2c_mail_read:{
-  if(p.size()!=sizeof(M2C_MAIL_READ))return Bad();M2C_MAIL_READ v{};std::memcpy(&v,p.data(),sizeof(v));Bytes b(674,0);Put(b,0,576,2);Put(b,6,v.dwMailTime,4);b[10]=v.byMailType;Put(b,11,std::uint32_t(v.nAttachmentItemID),4);Put(b,15,std::uint32_t(v.nAttachmentItemCount),4);std::memcpy(b.data()+19,v.szSenderRoleName,(std::min)(std::size_t(ROLE_NAME_LEN),std::size_t(31)));std::memcpy(b.data()+51,v.szMailSubject,(std::min)(std::size_t(MAIL_SUBJECT_LEN),std::size_t(60)));std::memcpy(b.data()+112,v.szMailContent,(std::min)(std::size_t(MAIL_CONTENT_LEN),std::size_t(553)));Put(b,666,v.dwMailID,4);return {Status::Ok,std::move(b)};
+  if(p.size()!=sizeof(M2C_MAIL_READ))return Bad();M2C_MAIL_READ v{};std::memcpy(&v,p.data(),sizeof(v));Bytes b(674,0);Put(b,0,576,2);Put(b,6,v.dwMailTime,4);b[10]=v.byMailType;Put(b,11,std::uint32_t(v.nAttachmentItemID),4);Put(b,15,std::uint32_t(v.nAttachmentItemCount),4);std::memcpy(b.data()+19,v.szSenderRoleName,(std::min)(std::size_t(ROLE_NAME_LEN),std::size_t(31)));std::memcpy(b.data()+51,v.szMailSubject,(std::min)(std::size_t(MAIL_SUBJECT_LEN),std::size_t(60)));std::memcpy(b.data()+112,v.szMailContent,(std::min)(std::size_t(MAIL_CONTENT_LEN),std::size_t(553)));// Money is stored in hundredths, while WS renders the attachment as whole yuanbao.
+  // Leave the actual attachment untouched. Preserve a positive icon for sub-unit credits.
+  if(v.nAttachmentItemID==MONEYTYPE_04 && v.nAttachmentItemCount>0){
+      const int cents=v.nAttachmentItemCount;
+      Put(b,15,(std::max)(1,cents/100),4);
+      char amount[128]{};
+      snprintf(amount,sizeof(amount),reinterpret_cast<const char*>(u8"实际到账 %d.%02d 元宝，余额达到上限时请先消费再领取。\n"),cents/100,cents%100);
+      auto len=std::strlen(amount);
+      auto body=strnlen(reinterpret_cast<const char*>(b.data()+112),553);
+      if(len+body<=553){
+          std::memmove(b.data()+112+len,b.data()+112,body+1);
+          std::memcpy(b.data()+112,amount,len);
+      }
+  }
+  Put(b,666,v.dwMailID,4);return {Status::Ok,std::move(b)};
  }
  case m2c_mail_new_count:if(p.size()!=sizeof(M2C_MAIL_NEW_COUNT))return Bad();return Remap(p,578);
  case m2c_mail_delete_success:case m2c_mail_get_attach_success:{if(p.size()!=6)return Bad();Bytes b(14,0);Put(b,0,id==m2c_mail_delete_success?577:579,2);Put(b,6,Read(p,2,4),4);return {Status::Ok,std::move(b)};}

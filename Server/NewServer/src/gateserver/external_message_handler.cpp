@@ -1,4 +1,5 @@
 #include "stdafx.h"
+#include "ws_sabac_storage_policy.h"
 #include "c2m_message.h"
 #include "external_message_handler.h"
 
@@ -274,6 +275,18 @@ void CExternalMessageHandler::OnRecv(ISocketSession* pSocketSession, PACKET_BUFF
             const std::span<const std::uint8_t> wsPacket{reinterpret_cast<const std::uint8_t*>(pPacketBuffer),dwSize};
             if(pHeader->wMsg==86 && dwSize==5)
                 INF("WS decompose bag=%u slot=%u option=%u",wsPacket[2],wsPacket[3],wsPacket[4]);
+            if(pSession->eState==cssPlaying && cqyh::ws::IsUnavailableSabacStorage(pHeader->wMsg,wsPacket)) {
+                    constexpr char8_t text[]=u8"沙巴克仓库暂未开放，请选择普通公会仓库。";
+                    const auto size=sizeof(G2C_CHAT_MESSAGE)+sizeof(text)+1;
+                    auto* notice=(G2C_CHAT_MESSAGE*)m_pPacketAllocator->Alloc(static_cast<UINT32>(size));
+                    if(notice) {
+                        memset(notice,0,size);notice->wMsg=g2c_chat_message;notice->wSize=static_cast<UINT16>(size);
+                        notice->dwTargetID=cctScreen;notice->dwSrcID=CHAT_SYSTEM_ID;notice->uLocation=cltNormal;
+                        memcpy(notice->szMessage,text,sizeof(text));
+                        if(!Send(pSession->dwSessionID,(PACKET_BUFFER*)notice,static_cast<UINT32>(size)))m_pPacketAllocator->Free((PACKET_BUFFER*)notice);
+                    }
+                    m_pPacketAllocator->Free(pPacketBuffer);return;
+            }
             auto decoded=pHeader->wMsg==22
                 ? cqyh::ws::DecodeTeleportInbound(wsPacket,cqyh::ws::PlayerScene(pSession->dwSessionID).value_or(0),
                     [](std::uint32_t scene,std::uint32_t link){return cqyh::ws::Config().teleportLinks.Find(scene,link);})

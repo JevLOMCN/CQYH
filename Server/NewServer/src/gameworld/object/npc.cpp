@@ -1,5 +1,7 @@
 #include "stdafx.h"
 #include "ws_daygate.h"
+#include "world_boss_notice.h"
+#include "ws_boss_rewards.h"
 #include "ws_wushuang_materials.h"
 #include "ws_island_faction.h"
 #include "ws_dragon_effects.h"
@@ -163,7 +165,7 @@ BOOL CNpc::SetTemplateData(INT32 nTemplateID)
     LOG_PROCESS_ERROR(nRetCode);
 
     for (INT32 i = catBeginExAttr; i < catEndExAttr; i++)
-        m_AttrList.SetAttrA(this, i, m_pNpcPattern->nAttrListA[i]);
+        m_AttrList.SetAttrA(this, i, nTemplateID==350 && i==catMaxHp ? 80000 : m_pNpcPattern->nAttrListA[i]);
 
     m_nCurrentHp = m_AttrList.GetAttr(catMaxHp);
     m_nCurrentMp = m_AttrList.GetAttr(catMaxMp);
@@ -693,7 +695,17 @@ BOOL CNpc::Die(INT32 nParam)
         CAdventure::GetInstance().OnKillNpc(poKiller, this);
     }
 
-    // Announce a boss kill server-wide
+    // Use the same killer (including pet ownership) as the reward path.
+#ifndef _ROBOT
+    if (const auto* boss=cqyh::world_boss::Find(m_pNpcData->nTemplateID,m_poScene->GetSceneTempID())) {
+        if (poKiller && m_bGenerateDrop && nParam!=cdrSuicide && nParam!=cdrSilent && nParam!=cdrTimeToDie) {
+            auto text=cqyh::boss_rewards::Kill(boss->name,poKiller->GetName());
+            const auto sent=CCliMessageHandler::GetInstance().DoMSChatMessage(
+                CHAT_SYSTEM_ID,"",cctServer,cltLighting,0,FALSE,text.c_str(),static_cast<int>(text.size()+1));
+            INF("[WorldBoss] kill template=%d npc=%u role=%u sent=%d",boss->id,GetObjID(),poKiller->GetObjID(),int(sent));
+        }
+    } else
+#endif
     if (poKiller)
     {
         if (this->GetQuality() == nqBoss)
@@ -751,12 +763,20 @@ BOOL CNpc::Die(INT32 nParam)
         if(cqyh::wushuang_materials::ExtraChance(this,poKiller,nParam,wsExtra)&&wsChances.size()<MAX_NPC_DROP_CHANCE)wsChances.push_back(wsExtra);
         if (!wsChances.empty())
         {
+            const auto* boss=cqyh::world_boss::Find(m_pNpcData->nTemplateID,m_poScene->GetSceneTempID());
+            const bool announce=boss && poKiller && nParam!=cdrSuicide && nParam!=cdrSilent && nParam!=cdrTimeToDie;
+            cqyh::boss_rewards::Drops drops;
             BOOL big_drop = CDropManager::GetInstance().IsBigDrop(m_pNpcData->nTemplateID);
             nRetCode = CDropGenerator::GetInstance().GenerateDrops(m_poScene->GetServerGroup(),
                 wsChances.data(), static_cast<INT32>(wsChances.size()),
                 m_poScene, m_llX, m_llY, m_llZ,
                 poKiller ? poKiller->GetObjID() : 0,
-                GetObjID(), GetLevel(), GetQuality() >= nqElite, big_drop);
+                GetObjID(), GetLevel(), GetQuality() >= nqElite, big_drop,announce?&drops:nullptr);
+            if(announce) drops.report(boss->name,[&](const std::string& text){
+                const auto sent=CCliMessageHandler::GetInstance().DoMSChatMessage(
+                    CHAT_SYSTEM_ID,"",cctServer,cltNormal,0,FALSE,text.c_str(),static_cast<int>(text.size()+1));
+                INF("[WorldBoss] drops template=%d npc=%u types=%u sent=%d",boss->id,GetObjID(),unsigned(drops.entries.size()),int(sent));
+            });
             LOG_PROCESS_ERROR(nRetCode);
         }
     }

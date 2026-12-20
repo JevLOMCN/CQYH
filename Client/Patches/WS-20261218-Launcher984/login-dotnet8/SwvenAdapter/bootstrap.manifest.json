@@ -2,8 +2,8 @@
   "Files": [
     {
       "Path": "runtime/Launcher.exe",
-      "Length": 35547529,
-      "Sha256": "1F89D9E79C3D212DA1961D70C5E855995649E8122FEAC09E3765D9A5C44E7DF9"
+      "Length": 68478508,
+      "Sha256": "B9B889D72C30A68865DC0015A6678E8BA943202E8D845482C4A910081684CAA1"
     },
     {
       "Path": "runtime/SwvenLoginTrace.dll",
@@ -13,7 +13,7 @@
     {
       "Path": "runtime/SwvenRoleDispatchTrace.dll",
       "Length": 608256,
-      "Sha256": "42B7C78A78831DC522E447D3601E03B24B008143364DAE2A490DFA6D89E33B43"
+      "Sha256": "43415BF6FD0E9236FC4DCC4D65BB14953F281D1B562503132C1018EF4F505E25"
     },
     {
       "Path": "runtime/original-network-public.json",
@@ -37,8 +37,8 @@
     },
     {
       "Path": "patches/MMOGame/Config/00000.pak",
-      "Length": 64049291,
-      "Sha256": "C96016670786D482384A6E23FD9CD731C6D461E7FC151264F2DF557A38493673"
+      "Length": 71337801,
+      "Sha256": "7E16526C88F519C3A81C93FB661E664497C467D1F157AF52BE8DBFA4B7D2B3FE"
     },
     {
       "Path": "patches/mall-default.entry",
@@ -193,7 +193,7 @@
     {
       "Path": "patches/attribute-display/UI_CharactorWidget.upk.entry",
       "Length": 3573429,
-      "Sha256": "28DFCA95FF06D1D9221577B1C2B7B2483BB98C6058A6F0BB61CC3BCBAF66890C"
+      "Sha256": "4DB10056BAC10664229331B94D7F59FEDBA15AB840874C46F8C580226543E517"
     },
     {
       "Path": "defaults/IP.ini",
@@ -374,6 +374,281 @@
       "Path": "patches/native-skill/UI_SkillTree.upk.entry",
       "Length": 3353848,
       "Sha256": "1F6B545AE97DED46C09E800741463D9C806D06F3487A0D8A401A75DAFAAC46A4"
+    },
+    {
+      "Path": "patches/attribute-display/UI_EquipRefineAttr.upk.entry",
+      "Length": 852031,
+      "Sha256": "9A4A103303FCDA2DA80CE2CC9E65333953E72FBD81A8E7DC2B0DD1B5B42B5504"
+    },
+    {
+      "Path": "patches/attribute-display/UI_MessageBox.upk.entry",
+      "Length": 128608,
+      "Sha256": "EC419D790D4B7EF6D8CDA71BF5D4E23DC640DFD4BBCEF7C3D48DE4D49E5071E1"
+    },
+    {
+      "Path": "patches/couture/ag_f_apparel_04.upk.entry",
+      "Length": 5525211,
+      "Sha256": "7A6CFAAB2B2B059F143307417E851B16F281D6A4E12114B5E5610DFA0BF41403"
+    },
+    {
+      "Path": "patches/couture/ag_f_apparel_06.upk.entry",
+      "Length": 1544476,
+      "Sha256": "ABFD0B768FBD82719059E1EE3F6897B7B3437840DCA73E3C97154BD5F9E95F9C"
+    },
+    {
+      "Path": "patches/couture/ag_f_apparel_08.upk.entry",
+      "Length": 10674815,
+      "Sha256": "AC05189CC4C1B130A0953429A9D8341A2616FCB1A77C5DEE4580849A4FDF6DD0"
+    },
+    {
+      "Path": "patches/couture/ag_m_apparel_04.upk.entry",
+      "Length": 15459518,
+      "Sha256": "10B23F223D039974B6BE029246E8658D413800BAAD0385FDA7536040255EE8A5"
+    },
+    {
+      "Path": "patches/couture/ag_m_apparel_06.upk.entry",
+      "Length": 1603886,
+      "Sha256": "8E4B3C6E9CB1F9C1DBF6FBEFF3CDB9E9D1847B579E18C00657D38C9FA23F4970"
+    },
+    {
+      "Path": "patches/couture/ag_m_apparel_08.upk.entry",
+      "Length": 9207126,
+      "Sha256": "F1003B9B9581AA08E6AAA764A53F8BA2C3A5CE5BE7F7DC219312E2658C6CE92E"
+    },
+    {
+      "Path": "patches/couture/ar_f_apparel_04.upk.entry",
+      "Length": 5454478,
+      "Sha256": "2FD123916FC744C9391B93CA6D8090640BE4781301D8C8DDB871C93AE8A6119F"
+    },
+    {
+      "Path": "patches/couture/ar_f_apparel_06.upk.entry",
+      "Length": 1532740,
+      "Sha256": "A58F7B5F5A17A64C82B76505EF19B36BD3516F7ECABABC0E90C740F2EAE49D81"
+    },
+    {
+      "Path": "patches/couture/ar_f_apparel_08.upk.entry",
+      "Length": 1826115,
+      "Sha256": "784E7359E2F5D45E74C1CF28C02B29712476931AF6DC2890DA23A2DA8A719A11"
+    },
+    {
+      "Path": "patches/couture/ar_m_apparel_04.upk.entry",
+      "Length": 4406033,
+      "Sha256": "3512A347737881F40BABD9BE969E758DF91EA0153940BF73DF9C1F54F0D50EFB"
+    },
+    {
+      "Path": "patches/couture/ar_m_apparel_06.upk.entry",
+      "Length": 1598235,
+      "Sha256": "5FBB4B03C196D894F0F71FFAEF7E9633B7605AE5106657FA7B9F0CA649A3230D"
+    },
+    {
+      "Path": "patches/couture/ar_m_apparel_08.upk.entry",
+      "Length": 1818457,
+      "Sha256": "28BCA8490D03551C2142C6A4DF157A258D3FAF42D13C3548B3BC8F512C2230D1"
+    },
+    {
+      "Path": "patches/couture/ma_f_apparel_04.upk.entry",
+      "Length": 5033917,
+      "Sha256": "437A60F4A7B5E7764B9CBC7F2CA594F79D69FC61C97C82BE42501C106C8B0695"
+    },
+    {
+      "Path": "patches/couture/ma_f_apparel_06.upk.entry",
+      "Length": 4795033,
+      "Sha256": "056CA79C8DF6320571D996D141CE59DD98A5449446CB6C467770282E6ED1F3DE"
+    },
+    {
+      "Path": "patches/couture/ma_f_apparel_08.upk.entry",
+      "Length": 1832751,
+      "Sha256": "0308F5D9CCFBDE77C9D5D80D5CC218BE57CACD8BD48BED4F92B03EF0C192F2C2"
+    },
+    {
+      "Path": "patches/couture/ma_m_apparel_04.upk.entry",
+      "Length": 4498635,
+      "Sha256": "A1A74E2A172F674E7311770CA18916FEAA9D7FF919F23ED7016F3DAA03C19F86"
+    },
+    {
+      "Path": "patches/couture/ma_m_apparel_05.upk.entry",
+      "Length": 3756994,
+      "Sha256": "402A58B27092801DDE52CB38A81A32E4ABC9F9C62285F68E6DFC3DBB3EED3639"
+    },
+    {
+      "Path": "patches/couture/ma_m_apparel_06.upk.entry",
+      "Length": 3894104,
+      "Sha256": "B98E4C438D67E9970C65141170164196142BD6D95C36CCBB61F7FD93FE50C831"
+    },
+    {
+      "Path": "patches/couture/ma_m_apparel_08.upk.entry",
+      "Length": 1904614,
+      "Sha256": "1869C39E982100C127F72EECC44753E75A14322BF8EAD1637CC36CB407D5722D"
+    },
+    {
+      "Path": "patches/couture/sp_f_apparel_04.upk.entry",
+      "Length": 5088808,
+      "Sha256": "E9646A5D65516DDF2024193E77844C4B2B92D28AE98B2D19AE03A63447B68BD5"
+    },
+    {
+      "Path": "patches/couture/sp_f_apparel_06.upk.entry",
+      "Length": 1530114,
+      "Sha256": "75EA56D75F460E28CB9DEF418F0E9AB552CFEA5FC43A413B0A58413C39A42201"
+    },
+    {
+      "Path": "patches/couture/sp_f_apparel_08.upk.entry",
+      "Length": 1841589,
+      "Sha256": "54A6976908C94125D6ABC5EE0633BF9BD60CA445AC9F2797B3FAD3AAD4E1506F"
+    },
+    {
+      "Path": "patches/couture/sp_m_apparel_04.upk.entry",
+      "Length": 4452056,
+      "Sha256": "8304814F8BD92248F1FDE7CBA4E8B5755886436F0736219F5149991AD7EFB771"
+    },
+    {
+      "Path": "patches/couture/sp_m_apparel_06.upk.entry",
+      "Length": 1584011,
+      "Sha256": "4F7C30FD7C636559629030237A64397BEA351335EF434BC8202AF523F9037A2C"
+    },
+    {
+      "Path": "patches/couture/sp_m_apparel_08.upk.entry",
+      "Length": 1793186,
+      "Sha256": "59C40111C4AEDE64F919FD6039C890296D49D227428DD4B89B6C9E468793615D"
+    },
+    {
+      "Path": "patches/couture/ta_f_apparel_04.upk.entry",
+      "Length": 5150464,
+      "Sha256": "25BA9A457232DB7D410FFB3FAD9129CCC678AA4E05557A1D1C8EE3D8D36680F0"
+    },
+    {
+      "Path": "patches/couture/ta_f_apparel_06.upk.entry",
+      "Length": 1593027,
+      "Sha256": "CFA7C1BB41884F8EC6684297FB7FFAFE0A13FA4BA4A47343DE2D3AC992AC3750"
+    },
+    {
+      "Path": "patches/couture/ta_f_apparel_08.upk.entry",
+      "Length": 1854278,
+      "Sha256": "43B36F53BB51FE5DA385930698A073648D6155D29A5DAB7C23A63319C36FC24F"
+    },
+    {
+      "Path": "patches/couture/ta_m_apparel_04.upk.entry",
+      "Length": 4728115,
+      "Sha256": "E08AE7F6F578E55DE08979600BDA5700B61D61ECDBC28D2BA51A2E31B365D365"
+    },
+    {
+      "Path": "patches/couture/ta_m_apparel_06.upk.entry",
+      "Length": 1646588,
+      "Sha256": "388845561357A21FA064474E13B2AEC1FD5EC9CCD070DDCE3541E57E759553C8"
+    },
+    {
+      "Path": "patches/couture/ta_m_apparel_08.upk.entry",
+      "Length": 1833327,
+      "Sha256": "2AB7EF39ED6DFDDB0F2F58A3C94A5E43E4ED321AC436AC1DA7E75EB92C66975B"
+    },
+    {
+      "Path": "patches/couture/wa_f_apparel_04.upk.entry",
+      "Length": 9873401,
+      "Sha256": "E033F3178E37756159F9F59AD6192F243898F1090F8D2BD75C12885087A7B838"
+    },
+    {
+      "Path": "patches/couture/wa_f_apparel_06.upk.entry",
+      "Length": 4457884,
+      "Sha256": "8358B5D63FD0C95C7CE18BE33C8FF72CA630490AFA440C3888858BD61D04BF09"
+    },
+    {
+      "Path": "patches/couture/wa_f_apparel_08.upk.entry",
+      "Length": 1849923,
+      "Sha256": "4E938C01AA67ACAEA6EDB58781753C622F4EBE58E7FEC32E44AB7EE3C3FC38B6"
+    },
+    {
+      "Path": "patches/couture/wa_m_apparel_04.upk.entry",
+      "Length": 9923623,
+      "Sha256": "32F01C2D2C688F9A27098596DEE43DE6DAEBF2FF2D73ACDE5FE10B7B4F1EB4FF"
+    },
+    {
+      "Path": "patches/couture/wa_m_apparel_06.upk.entry",
+      "Length": 1504680,
+      "Sha256": "69AFC0DB6FA1286096874F4626FC45ED90008916F7D5900D0E986291627DEA05"
+    },
+    {
+      "Path": "patches/couture/wa_m_apparel_08.upk.entry",
+      "Length": 1842077,
+      "Sha256": "E7E13BC5AFB2E8D92C294FA3D91418B003153D80ED8D405FEC9E9141E2B86996"
+    },
+    {
+      "Path": "patches/couture/robe_res_01.upk.entry",
+      "Length": 4000360,
+      "Sha256": "69C6149B826F5F00A516E51B51D1012CE15BCD9055A238ABB36612CA57F1CA70"
+    },
+    {
+      "Path": "patches/couture/robe_res_03.upk.entry",
+      "Length": 2531428,
+      "Sha256": "D77B238EAB5CB6E8F3924D10942F19F3D4A482F20C5511FBBF6000559F811C45"
+    },
+    {
+      "Path": "patches/couture/ys_f_apparel_04.upk.entry",
+      "Length": 5207518,
+      "Sha256": "AA1DFEAF140BC79738B50F0D27E5D01F0EA29B91FFC869F95EE4B7AD95DC4FA5"
+    },
+    {
+      "Path": "patches/couture/ys_f_apparel_06.upk.entry",
+      "Length": 1959719,
+      "Sha256": "4AE012A9869ACC4F8F68F0C0834B37C82D92028EB80CF7BB0C54CB7B7A7860AA"
+    },
+    {
+      "Path": "patches/couture/ys_f_apparel_08.upk.entry",
+      "Length": 1872886,
+      "Sha256": "C2AACBA536EB1924FBC48B7F81AE81092B79883774166B5E2A2BE3674E3865E2"
+    },
+    {
+      "Path": "patches/couture/ys_m_apparel_04.upk.entry",
+      "Length": 4487970,
+      "Sha256": "B894FEF3D0C722B2EB4E65DC4765EB3B44829775250A48FD45666AF8050487B4"
+    },
+    {
+      "Path": "patches/couture/ys_m_apparel_06.upk.entry",
+      "Length": 1525222,
+      "Sha256": "EF70BA210D2D5C619F0DF64A2978763C231882A017341B65FD738F4402F201AD"
+    },
+    {
+      "Path": "patches/couture/ys_m_apparel_08.upk.entry",
+      "Length": 1848723,
+      "Sha256": "6636024856E8DD7B5F6E4DA31F099E1F90E6E5031DB3246CEA97159B365547C2"
+    },
+    {
+      "Path": "patches/couture/ag_f_coastfx.upk.entry",
+      "Length": 1767506,
+      "Sha256": "FACCEAE3C5BD2A634114CF33C51795C68B4A495F76E55EC39CD51E2CC0CA661D"
+    },
+    {
+      "Path": "patches/couture/ar_f_coastfx.upk.entry",
+      "Length": 1293605,
+      "Sha256": "2FC3C6706FD939F3575DE83ACE8D396F83644D837FF94AF6E096230138417417"
+    },
+    {
+      "Path": "patches/couture/ma_f_coastfx.upk.entry",
+      "Length": 1300807,
+      "Sha256": "4BAE4DB0597683FE1BCB319C5DB98DD7BB0DA545D22DFAA3B24D28408E3DB095"
+    },
+    {
+      "Path": "patches/couture/sp_f_coastfx.upk.entry",
+      "Length": 1291191,
+      "Sha256": "8389A6F3F4C5B2364D5BCE3C2985EFAE8AC728684435C09F64075C0149F3CA1A"
+    },
+    {
+      "Path": "patches/couture/ta_f_coastfx.upk.entry",
+      "Length": 1297696,
+      "Sha256": "A4F6D4AFF9ADC7C8A0F605FDB7881CD216A43D1BA4EE4528DB53BF4C947C1982"
+    },
+    {
+      "Path": "patches/couture/wa_f_coastfx.upk.entry",
+      "Length": 1253439,
+      "Sha256": "5EE466220D1B2F608BC613E6C57E18B5865E8EA3DEBF2C8F48F94747F56339EC"
+    },
+    {
+      "Path": "patches/couture/ys_f_coastfx.upk.entry",
+      "Length": 1313385,
+      "Sha256": "E382371038EB216EED806B5B6E27D4899F947DFE0E567B576BA852DAAAC0A670"
+    },
+    {
+      "Path": "patches/couture/coastfx_set.upk.entry",
+      "Length": 171628,
+      "Sha256": "8D08B781344F8FCD427671AC47AD4D3FBD8A4FCC7AC7CB6F0A9A87F0FA462CFB"
     }
   ]
 }

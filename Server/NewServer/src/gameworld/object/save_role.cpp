@@ -266,6 +266,12 @@ BOOL CRole::Save(char* pData, UINT32& rdwSize)
 		dwBlockSize = 0;
 	}
 
+    if (m_lootFilter.groups()) {
+        const unsigned bytes=m_lootFilter.save(pData+pRoleData->dwLen,capacity-pRoleData->dwLen);
+        if (!bytes) INF("WS loot filter omitted role=%u remaining=%u",GetObjID(),capacity-pRoleData->dwLen);
+        pRoleData->dwLen+=bytes;
+    }
+
 	pRoleData->dwCRC = crc32(0, (const Bytef*)&(pRoleData->dwVersion), pRoleData->dwLen - sizeof(pRoleData->dwLen) - sizeof(pRoleData->dwCRC));
 
 	rdwSize = pRoleData->dwLen;

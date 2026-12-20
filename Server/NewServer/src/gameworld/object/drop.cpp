@@ -10,6 +10,7 @@
 #include "message_handler.h"
 #include "statistic.h"
 #include "ws_story_scroll.h"
+#include "ws_auto_supply.h"
 
 CDrop::CDrop()
 :m_state(DS_INVALID)
@@ -164,10 +165,14 @@ INT32 CDrop::OnPickUp(CRole* pRole)
 		else
 		{
 	        const int acquiredTemplate = m_content.m_item->m_iteminfo.m_nTemplateID;
+            // Keep only the identity across AddItem, which can merge and free the drop.
+            const auto lootGuid = m_state==DS_PLAYER ? 0 : m_content.m_item->m_iteminfo.m_llGuid;
             nRetCode = pRole->GetItemBag()->AddItem(m_content.m_item, ITEMLOG_LOOT, 0);
 #ifndef _ROBOT
             if (nRetCode == errSuccess)
                 cqyh::story_scroll::OnAcquired(pRole->GetAchievementList(), acquiredTemplate);
+            if(nRetCode==errSuccess && lootGuid)
+                cqyh::supply::OnLoot(pRole,lootGuid,acquiredTemplate);
 #endif
  			LOG_PROCESS_ERROR(nRetCode);
  		}

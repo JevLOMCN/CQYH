@@ -8,6 +8,7 @@
 struct Item;
 struct DropContent;
 class CScene;
+namespace cqyh::boss_rewards { struct Drops; }
 
 class CDropGenerator
 {
@@ -22,7 +23,7 @@ public:
     BOOL GenerateDrops(INT32 nServerGroup, const DROP_CHANCE_DATA chances[], INT32 chance_count,
                        CScene* scene, INT64 llX, INT64 llY, INT64 llZ,
                        UINT32 ownerid, UINT32 srcid, INT32 srclevel,
-                       BOOL bUniqueOrBoss, BOOL bBigDrop);
+                       BOOL bUniqueOrBoss, BOOL bBigDrop, cqyh::boss_rewards::Drops* report=nullptr);
 
     BOOL GeneratePKDrops(Item* items[], INT32 itemcount,
                          CScene* scene, INT64 llX, INT64 llY, INT64 llZ,

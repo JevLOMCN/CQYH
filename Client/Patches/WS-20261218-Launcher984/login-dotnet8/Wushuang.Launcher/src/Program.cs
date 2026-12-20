@@ -11,6 +11,7 @@ internal static class Program
 
         try
         {
+            if(LauncherUpdate.RunWorker())return;
             DesktopShortcut.EnsureCurrentLauncher();
 
             var install = Path.GetDirectoryName(Environment.ProcessPath) ?? AppContext.BaseDirectory;

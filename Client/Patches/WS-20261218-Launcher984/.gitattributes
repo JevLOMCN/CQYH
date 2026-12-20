@@ -1,2 +1,2 @@
-login-dotnet8/** -text
+login-dotnet8/** -text whitespace=cr-at-eol
 *.cmd -text

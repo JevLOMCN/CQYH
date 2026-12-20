@@ -603,7 +603,7 @@ Exit0:
 	return FALSE;
 }
 
-BOOL CCliMessageHandler::DoSyncRolePos(CRole* poRole)
+BOOL CCliMessageHandler::DoSyncRolePos(CRole* poRole, BOOL selfOnly)
 {
 	INT32 nRetCode = 0;
 	G2C_SYNC_ROLE_POS* pMsg = NULL;
@@ -621,7 +621,9 @@ BOOL CCliMessageHandler::DoSyncRolePos(CRole* poRole)
     pMsg->wFaceDirection = (UINT16)poRole->GetFaceDirection();
     pMsg->byMoveState = (UINT8)poRole->GetMoveState();
 
-	nRetCode = _Broadcast9Region(poRole->GetRegion(), (PACKET_BUFFER*)pMsg, sizeof(G2C_SYNC_ROLE_POS));
+	nRetCode = selfOnly
+        ? m_poNotifier->SendToUser(poRole->GetSessionID(), (PACKET_BUFFER*)pMsg, sizeof(G2C_SYNC_ROLE_POS))
+        : _Broadcast9Region(poRole->GetRegion(), (PACKET_BUFFER*)pMsg, sizeof(G2C_SYNC_ROLE_POS));
 	LOG_PROCESS_ERROR(nRetCode);
 
 	//DBG("[%4d]role %d sync pos (%d, %d, %d)", CGameWorld::GetInstance().GetGameFrame(), poRole->GetObjID(), 

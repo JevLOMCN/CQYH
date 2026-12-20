@@ -84,6 +84,14 @@ namespace { thread_local bool g_mountLearnQuiet=false; }
 #include "checkin_data.h"
 #include "anti_cheat.h"
 #include "ws_achievement_conditions.h"
+#include "ws_boss_rewards.h"
+#include <unordered_set>
+#ifndef _ROBOT
+namespace {
+    // Only new roles waiting for their first playable frame, on the world thread.
+    std::unordered_set<CRole*> pendingFirstWelcome;
+}
+#endif
 
 #define MAX_MOVE_FRAME_OFFSET           GAME_FPS
 #define PK_VALUE_REFRESH_INTERVAL       (GAME_FPS * 60 * 5)
@@ -270,6 +278,7 @@ BOOL CRole::Init(UINT32 dwObjID, UINT32 dwSessionID)
     cqyh::tianshi::Forget(this);
     m_WsTalent.Reset();
     m_WsPrivilege.Reset();
+    m_lootFilter = {};
     INT32 nRetCode = 0;
 
     nRetCode = CCharacter::Init(dwObjID);
@@ -656,6 +665,9 @@ BOOL CRole::UnInit(void)
     cqyh::sorcerer_clone::ForgetOwner(this);
     cqyh::sorcerer_auto::Forget(this);
     m_WsPrivilege.ForgetBattle(this);
+#ifndef _ROBOT
+    pendingFirstWelcome.erase(this);
+#endif
     cqyh::strengthen::Forget(this);cqyh::wushuang::Forget(this);
     cqyh::dragon::Forget(this);
     cqyh::tianshi::Forget(this);
@@ -791,15 +803,14 @@ Exit0:
 
 UINT32 CRole::GetJumpRandomNumber(void)
 {
-    UINT32 dwTempSeed = g_dwRandSeed;
-    UINT32 dwRandNumber = m_dwJumpRandomNumber;
-
-    g_dwRandSeed = m_dwJumpRandomNumber;
+    const UINT32 dwRandNumber = m_dwJumpRandomNumber;
+    // Do not reseed the global RNG with a 12-bit previous result (short cycles).
     m_dwJumpRandomNumber = g_Random(0x1000);
+    if (m_dwJumpRandomNumber == dwRandNumber) m_dwJumpRandomNumber ^= 1;
 #ifndef _ROBOT
     CCliMessageHandler::GetInstance().DoSyncNextJumpPoint(this);
 #endif
-    g_dwRandSeed = dwTempSeed;
+
 
     return dwRandNumber;
 }
@@ -1482,6 +1493,15 @@ BOOL CRole::MainLoop(void)
     cqyh::wushuang::Tick(this);
     cqyh::tianshi::Tick(this);
     m_WsPrivilege.Tick(this);
+#ifndef _ROBOT
+    if(!pendingFirstWelcome.empty() && m_eState==rsPlaying && GetScene() && !IsLoading()
+        && pendingFirstWelcome.erase(this)) {
+        const auto text=cqyh::boss_rewards::Welcome(GetName());
+        const auto sent=CCliMessageHandler::GetInstance().DoMSChatMessage(
+            CHAT_SYSTEM_ID,"",cctServer,cltLighting,0,FALSE,text.c_str(),static_cast<int>(text.size()+1));
+        INF("[Welcome] new role=%u sent=%d",GetObjID(),int(sent));
+    }
+#endif
     cqyh::mount::Tick(this);
     cqyh::daygate::Tick(this);
 
@@ -2404,6 +2424,8 @@ INT32 CRole::SelectOption(INT32 nOption)
     if(nOption>=ws_guild_service::Ask&&nOption<=ws_guild_service::Warehouse)
         return ws_guild_service::Talk(this,CGameWorld::GetInstance().FindNpc(GetInteractNpc()),nOption,m_nInteractOption);
 #endif
+    if(nOption>=841000 && nOption<844000)
+        return cqyh::bairi::Talk(this,CGameWorld::GetInstance().FindNpc(GetInteractNpc()),nOption);
     if(nOption>874000 && nOption<874100)
         return cqyh::bairi::Talk(this,CGameWorld::GetInstance().FindNpc(GetInteractNpc()),nOption-874000);
     if(nOption>=840101&&nOption<=840105)
@@ -5604,7 +5626,9 @@ BOOL CRole::_InitNewRole(void)
     m_RevivePos.nFaceDirection = 0;
 
     StartAntiCheat();
-
+#ifndef _ROBOT
+    pendingFirstWelcome.insert(this);
+#endif
     return TRUE;
 Exit0:
     return FALSE;

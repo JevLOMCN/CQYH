@@ -18,9 +18,8 @@ string Link(int op,const string& label){return "<#SO:"+to_string(op)+">"+label+"
 string Soul(int item){return Text(item==95001?u8"传奇之魂":u8"高级传奇之魂");}
 const char* Open(CRole* r,string& out){
  offers.erase(r->GetObjID());
- if(r->GetLevel()<51)return Text(u8"<#Dft>阁下的等级尚不足51级，恐难以参透传奇之力的玄机，请多加努力吧。<#SO:870099>知道了<#SO/>");
- out=Text(u8"<#Dft>所有勇士等级达到51级后，即可在我这里根据每周挑战无相秘境的评分领取对应的奖励。<br>当前传奇之力 ");
- out+=to_string(Level(r))+Text(u8" 级<#SO:870001>领取每周评分奖励<#SO/><#SO:870002>兑换传奇之魂<#SO/><#SO:870003>激活与提升传奇之力<#SO/><#SO:870004>查看已激活属性<#SO/>");
+ if(r->GetLevel()<51)return Text(u8"<#D>达到51级后可激活传奇之力。<#D/><#SO:870099>知道了<#SO/>");
+ out=Text(u8"<#D>传奇之力　当前第")+to_string(Level(r))+Text(u8"阶<br>每周按无相秘境最高评分领取奖励。<#D/><#SO:870001>领取每周评分奖励<#SO/><#SO:870002>兑换传奇之魂<#SO/><#SO:870003>激活与提升传奇之力<#SO/><#SO:870004>查看已激活属性<#SO/>");
  return out.c_str();
 }
 struct Part{UINT8 bag,slot;int count;};
@@ -83,7 +82,7 @@ int Select(CRole* r,CNpc* npc,int op){
 
  auto& h=CCliMessageHandler::GetInstance();auto* bag=r->GetItemBag();
  string back=Link(Main,Text(u8"返回神秘学者"));
- auto show=[&](string s){const string dialog=string("<#Dft>")+s;
+ auto show=[&](string s){const string dialog=cqyh::npc_dialog::Panel(s);
   const bool sent=h.DoOpenDialog(r,npc->GetObjID(),dialog.c_str())!=FALSE;
   INF("Scholar dialog option=%d bytes=%u sent=%d",op,unsigned(dialog.size()),int(sent));
   if(!sent)return int(errItemCannotUse);
@@ -109,7 +108,7 @@ int Select(CRole* r,CNpc* npc,int op){
   op=q.op;
  }
  // Preview is read-only. Inventory, exchange and reward changes retain the original state checks.
- const bool readOnly=!confirm&&(op==Progress||op==Shop||op==Rewards||op==870004||op==870005||op==870020||op==870021);
+ const bool readOnly=!confirm&&(op==Progress||op==Shop||op==Rewards||op==870004||op==870005||(op>=870041&&op<=870049)||op==870020||op==870021);
  if(!readOnly&&!ReadyForEntry(r))return fail(Text(u8"当前状态无法操作，请结束施法、摆摊或交易后重试。"));
  auto ask=[&](string msg,int count=0){
   if(next>=874000)next=871000;
@@ -119,29 +118,39 @@ int Select(CRole* r,CNpc* npc,int op){
  auto noRoom=[&](){return fail(Text(u8"请检查背包空格、负重与物品持有上限。未扣除材料或领取次数。"));};
  if(op==Rewards||(op>=870011&&op<=870016)||op==870019){
   auto& board=ReadBoard(week);auto it=board.find(who);int score=it==board.end()?0:it->second.points;
-  string menu=Text(u8"本周您达成的无相秘境最高评分为：")+to_string(score)+Text(u8"分。每档奖励每周只可领取1次。");
-  menu+=Link(870019,Text(u8"领取所有奖励"));
+  string menu=Text(u8"本周最高评分 ")+to_string(score)+Text(u8"　每档限领一次");
+  string actions=Link(870019,Text(u8"领取所有奖励"));
   int take=0,amount[2]{};
   for(int i=0;i<6;++i){
    bool got=(mask&(1<<i))!=0,met=score>=thresholds[i];
    string label=to_string(thresholds[i])+Text(u8" 分：")+Soul(i<4?95001:95002)+Text(u8" ×1");
-   if(got||!met)menu+="<br>"+label+Text(got?u8"（已领）":u8"（未达成）");
-   else menu+=Link(870011+i,label);
+   if(i==0||i==3)menu+="<br>";
+   else menu+=Text(u8"　");
+   menu+=to_string(thresholds[i])+Text(got?u8"已领":met?u8"可领":u8"未达");
+   if(!got&&met)actions+=Link(870011+i,label);
    if(!got&&met&&(op==870019||op==870011+i)){take|=1<<i;++amount[i>=4];}
   }
-  if(op==Rewards)return show(menu+back);
+  if(op==Rewards)return show(menu+actions+back);
   if(!take)return fail(Text(u8"当前没有符合条件且尚未领取的奖励。"));
   if(!Give(r,amount[0],amount[1]))return noRoom();
   mask|=take;ledger();
   return save(Text(u8"领取奖励成功！传奇之魂 ×")+to_string(amount[0])+Text(u8"，高级传奇之魂 ×")+to_string(amount[1])+Link(Rewards,Text(u8"查看本周奖励")));
  }
- if(op==870004||op==870005){
-  int power=0;string msg=Text(u8"已激活 ")+to_string(level)+Text(u8" 阶，同级额外击退概率 +")+to_string(level)+"%";
-  int index=0;
-  cqyh::legend::Each(r,[&](const auto& a){power+=a.power;++index;if((op==870004&&index<=10)||(op==870005&&index>10))msg+="<br>"+to_string(index)+". "+Text(a.tip);});
-  msg+=Text(u8"<br>累计战力 +")+to_string(power);
-  if(level>10)msg+=Link(op==870004?870005:870004,Text(op==870004?u8"查看11至20阶":u8"查看1至10阶"));
-  return show(msg+Link(Progress,Text(u8"查看下一阶"))+back);
+ if(op==870004||op==870005||(op>=870041&&op<=870049)){
+  const int page=op==870004?0:op==870005?5:op-870040;
+  if(page && 2*page>=level)return fail(Text(u8"尚未激活该阶属性。"));
+  int power=0,index=0;
+  string details;
+  cqyh::legend::Each(r,[&](const auto& a){
+   power+=a.power;
+   if(index/2==page)details+="<br>"+to_string(index+1)+Text(u8"阶　")+cqyh::npc_dialog::InlineBonus(Text(a.tip));
+   ++index;
+  });
+  string msg=Text(u8"已激活 ")+to_string(level)+Text(u8" 阶　战力 +")+to_string(power)+Text(u8"　同级击退 +")+to_string(level)+"%"+details;
+  if(page>0)msg+=Link(page==1?870004:870040+page-1,Text(u8"上一页"));
+  if((page+1)*2<level)msg+=Link(870040+page+1,Text(u8"下一页"));
+  if(level<20)msg+=Link(Progress,Text(u8"查看下一阶"));
+  return show(msg+back);
  }
  Payment pay;
  if(op==Progress){
@@ -149,10 +158,10 @@ int Select(CRole* r,CNpc* npc,int op){
   auto& a=rules[r->GetClass()][level];
   const int need=Required(level+1);
   const int held=pay.Gather(bag,a.item,a.item,a.cost);
-  string msg=Text(u8"传奇之力第")+to_string(level+1)+Text(u8"阶，需角色")+to_string(need)+Text(u8"级。<br>")+Text(a.tip)
-    +Text(u8"<br>战力增加 ")+to_string(a.power)+Text(u8"<br>所需")+Soul(a.item)+Text(u8"：")+to_string(held)+"/"+to_string(a.cost);
-  if(r->GetLevel()<need)return fail(msg+Text(u8"<br>角色等级不足。"));
-  if(held<a.cost)return show(msg+Text(u8"<br>材料不足。")+Link(Shop,Text(u8"兑换传奇之魂"))+back);
+  const bool levelOK=r->GetLevel()>=need;
+  string msg=cqyh::npc_dialog::Legend(level+1,need,a.power,a.tip,Soul(a.item),held,a.cost,levelOK);
+  if(!levelOK)return fail(msg);
+  if(held<a.cost)return show(msg+Link(Shop,Text(u8"兑换传奇之魂"))+back);
   if(!confirm)return ask(msg);
   pay.Commit(bag);r->SetVariable(LevelSlot,level+1);cqyh::appearance::LegendChanged(r);
   return save(Text(u8"传奇之力已提升至 ")+to_string(level+1)+Text(u8" 阶。")+Link(Progress,Text(u8"继续提升")));

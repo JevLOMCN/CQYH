@@ -186,6 +186,7 @@ public:
 	INT32 Decompose(UINT8 conslot, UINT8 itemslot);
 	INT32 Compose(INT32 formulaid);
     INT32 WsPeng(int option);
+    INT32 WsTownService(int message,int slot,int material,int value);
     INT32 WsYouShu(int option,const unsigned char* request=nullptr);
     INT32 WsWushuangSpend(INT32 firstItem,INT32 firstCount,INT32 secondItem,INT32 secondCount);
     INT32 WsWushuangStone(INT32 price);

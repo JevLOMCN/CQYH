@@ -11,6 +11,8 @@
 #include "variable_def.h"
 #include "ws_green_doodad_drop.h"
 #include "ws_luck_runtime.h"
+#include "ws_boss_rewards.h"
+#include "money_data.h"
 
 CDropGenerator::CDropGenerator()
 {
@@ -102,7 +104,7 @@ Exit0:
 BOOL CDropGenerator::GenerateDrops(INT32 nServerGroup, const DROP_CHANCE_DATA chances[], INT32 chance_count,
     CScene* scene, INT64 llX, INT64 llY, INT64 llZ,
     UINT32 ownerid, UINT32 srcid, INT32 srclevel,
-    BOOL bUniqueOrBoss, BOOL bBigDrop)
+    BOOL bUniqueOrBoss, BOOL bBigDrop, cqyh::boss_rewards::Drops* report)
 {
     INT32 nRetCode = 0;
     CDrop* drops[MAX_NPC_DROP_CHANCE];
@@ -303,6 +305,17 @@ BOOL CDropGenerator::GenerateDrops(INT32 nServerGroup, const DROP_CHANCE_DATA ch
             // Add a ground item object to the map
             bRet = scene->AddDrop(drop, llX, llY, llZ, srcid);
             LOG_CHECK_ERROR(bRet);
+
+            if (bRet && report) {
+                const auto& content=drop->m_content;
+                if(content.m_type==DropContent::DROP_ITEM && content.m_item && content.m_item->m_pTemplate){
+                    const auto* type=content.m_item->m_pTemplate;
+                    report->add(type->m_szName,type->m_byDurType==DURTYPE_STACK?content.m_item->m_iteminfo.m_nCurDur:1);
+                } else if(content.m_type==DropContent::DROP_MONEY) {
+                    const auto* type=CDataManager<MONEY_DATA>::GetInstance().GetData(content.m_money.moneytype);
+                    if(type)report->add(type->m_szMoneyName,content.m_money.count);
+                }
+            }
 
             // Delete the object if insertion fails
             if (!bRet)

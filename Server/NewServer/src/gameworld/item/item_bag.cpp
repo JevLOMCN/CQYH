@@ -7,6 +7,7 @@
 #include "modifier_file_def.h"
 #include "modifier_file_def.h"
 #include "ws_portable_repair_policy.h"
+#include "ws_auto_supply.h"
 #include "ws_appearance_runtime.h"
 #include "ws_weapon_craft_policy.h"
 #include "ws_rune_presets.h"
@@ -42,6 +43,7 @@ namespace cqyh::rift::guild_week {int Node();}
 #include "aura_instance.h"
 #include "message_handler.h"
 #include "ws_cut_pill.h"
+#include "ws_boss_rewards.h"
 #include "ws_starter_weapon.h"
 #include "robot_message_handler.h"
 #include "role.h"
@@ -624,6 +626,34 @@ INT32 CItemBag::UseItem(UINT8 conslot, UINT8 itemslot)
     if (m_pOwner->GetScene() && m_pOwner->GetScene()->GetSceneData()->nType == estArena)
     {
         LOG_PROCESS_ERROR_RET_CODE(item->m_pTemplate->m_byUseInArena, errItemCannotUseInArena);
+    }
+
+    // BangYuan bag denominations are displayed in whole ingots. A reduced
+    // or capped AddMoney can return success, so preflight the full amount.
+    if(const int credit=cqyh::boss_rewards::BagCredit(item->m_pTemplate->m_nTemplateID)) {
+        if(item->m_pTemplate->m_byDurType!=DURTYPE_STACK || item->m_iteminfo.m_nCurDur<=0 ||
+           m_pOwner->GetState()!=rsPlaying || m_pOwner->IsLoading())return errItemCannotUse;
+        const int id=MONEYTYPE_04;
+        const INT64 before=GetMoneyInfo(id);
+        if(before<0 || credit>m_moneys_limit[id]-before) {
+            m_pOwner->Say(m_pOwner->GetObjID(),cltTvShow,cqyh::boss_rewards::U(u8"打开后将超过元宝上限，元宝袋已保留。"));
+            return errItemNoConsumeUse;
+        }
+        if(m_pOwner->GetFcmState()!=fcmsFull)return errItemCannotUse;
+        if(m_moneys_daily_earned_limit[id]>0 && INT64(m_moneys_daily_earned[id])+credit>m_moneys_daily_earned_limit[id])
+            return errItemDailyMoneyExceeded;
+        if(m_moneys_weekly_earned_limit[id]>0 && INT64(m_moneys_weekly_earned[id])+credit>m_moneys_weekly_earned_limit[id])
+            return errItemWeekMoneyExceeded;
+        const auto result=AddMoney(id,credit,MONEYLOG_PACKAGE,0);
+        if(result!=errSuccess)return result;
+        _OnUseItemSuccess(conslot,itemslot,item);
+        UINT32 balance=UINT32(GetMoneyInfo(id));
+        CCliMessageHandler::GetInstance().DoCommerceNotify(m_pOwner,657,&balance,sizeof(balance));
+        CCliMessageHandler::GetInstance().DoSaveRole(m_pOwner,FALSE);
+        char tip[96]{};
+        snprintf(tip,sizeof(tip),cqyh::boss_rewards::U(u8"打开元宝袋，获得 %d 元宝。"),credit/cqyh::privilege_price::WalletUnitsPerYuanbao);
+        m_pOwner->Say(m_pOwner->GetObjID(),cltTvShow,tip);
+        return errSuccess;
     }
 
     if(item->m_pTemplate->m_nTemplateID==cqyh::cut_pill::ItemId){
@@ -5637,6 +5667,10 @@ INT32 CItemBag::Decompose(UINT8 conslot, UINT8 itemslot)
     LOG_PROCESS_ERROR_RET_CODE(GetFreeSlots(CONSLOT_DEFAULT) >= MAX_DECOMPOSE_ITEM_COUNT - 1, errItemBagFull);
 
     de_data = CDataManager<DECOMPOSE_DATA>::GetInstance().GetData(item->m_iteminfo.m_nTemplateID);
+    if(!de_data){
+        const int equivalent=cqyh::supply::EquivalentRecipe(item->m_iteminfo.m_nTemplateID);
+        if(equivalent)de_data=CDataManager<DECOMPOSE_DATA>::GetInstance().GetData(equivalent);
+    }
     LOG_PROCESS_ERROR(de_data);
 
     // Never consume the source when a configured reward group is absent.
@@ -7872,3 +7906,4 @@ bool Select(CRole* r,int op){
 
 #include "ws_youshu.inc"
 #include "ws_peng.inc"
+#include "ws_town_service.inc"

@@ -30,7 +30,7 @@ internal static class SwvenCppAdapter
         return ShippingApproval.IsSupportedAsync(path, path + ".sig", ct);
     }
 
-        const int size=552643, fn=15398820, paySize=500416, payFn=15400955;
+        const int size=551801, fn=15396489, paySize=499574, payFn=15398624;
     private static string Validate(string value)
         {
             if(string.IsNullOrWhiteSpace(value))return "";
@@ -41,7 +41,7 @@ internal static class SwvenCppAdapter
             return u.AbsoluteUri;
         }
 
-    private static void FillMenus(byte[] data,string supportUrl,string payUrl)
+    private static void FillMenus(byte[] data,string supportUrl,string payUrl,bool previous=false)
     {
         void Put(int at,int val)=>System.Buffers.Binary.BinaryPrimitives.WriteInt32LittleEndian(data.AsSpan(at),val);
         void SetUrl(int export,int body,string dest){
@@ -59,7 +59,8 @@ internal static class SwvenCppAdapter
             Array.Clear(data,body+67,2068);
             url.CopyTo(data,body+67);footer.CopyTo(data,body+67+n);
         }
-        SetUrl(size,fn,supportUrl);SetUrl(paySize,payFn,payUrl);
+        if(previous){SetUrl(552643,15398820,supportUrl);SetUrl(500416,15400955,payUrl);}
+        else{SetUrl(size,fn,supportUrl);SetUrl(paySize,payFn,payUrl);}
     }
 
     // Only a known signed base can be represented by a locally generated menu.
@@ -70,8 +71,6 @@ internal static class SwvenCppAdapter
            item.Sha!="B8A07492E5E8577142FAC92D8B85FFBFEE7E9BF619A8D317D742CFB22F2831BF")return false;
         await using var file=new FileStream(path,FileMode.Open,FileAccess.Read,FileShare.Read,262144,true);
         if(file.Length!=item.Size)return false;
-        using var template=typeof(SwvenCppAdapter).Assembly.GetManifestResourceStream("Wushuang.Launcher.Assets.ClassicMenus.bin")!;
-        if(template.Length!=15403093)return false;
         var encoded=new byte[15403093];
         file.Position=376416447;
         await file.ReadExactlyAsync(encoded,ct).ConfigureAwait(false);
@@ -82,11 +81,21 @@ internal static class SwvenCppAdapter
             if(length<95||length>2135)throw new InvalidDataException();
             return Validate(Encoding.ASCII.GetString(actual,body+67,length-87));
         }
-        var expected=new byte[encoded.Length];
-        template.ReadExactly(expected);
-        try{FillMenus(expected,ReadUrl(size,fn),ReadUrl(paySize,payFn));}
-        catch(InvalidDataException){return false;}
-        if(!actual.AsSpan().SequenceEqual(expected))return false;
+        // Validate the exact old generated menu too, before migrating it at launch.
+        // Do not accept arbitrary changes in either script or the rest of the archive.
+        bool Matches(bool previous){
+            var resource=previous?"ClassicMenusRC4e.bin":"ClassicMenus.bin";
+            using var template=typeof(SwvenCppAdapter).Assembly.GetManifestResourceStream("Wushuang.Launcher.Assets."+resource)!;
+            if(template.Length!=encoded.Length)return false;
+            var expected=new byte[encoded.Length];
+            template.ReadExactly(expected);
+            try{
+                FillMenus(expected,ReadUrl(previous?552643:size,previous?15398820:fn),
+                    ReadUrl(previous?500416:paySize,previous?15400955:payFn),previous);
+            }catch(InvalidDataException){return false;}
+            return actual.AsSpan().SequenceEqual(expected);
+        }
+        if(!Matches(false)&&!Matches(true))return false;
         // All bytes outside the member must match the corresponding signed release.
         file.Position=0;
         async Task<string> Digest(long left){
@@ -123,7 +132,7 @@ internal static class SwvenCppAdapter
         using var stream=typeof(SwvenCppAdapter).Assembly.GetManifestResourceStream("Wushuang.Launcher.Assets.ClassicMenus.bin")!;
         var data=new byte[checked((int)stream.Length)];
         stream.ReadExactly(data);
-        if(Hash(data)!="B1B4440EF711FF092196D42AE47C852C3F7D42C41047938D49031AA5FB084174")throw new InvalidDataException("菜单模板校验失败。");
+        if(Hash(data)!="256110B03F0844E31108BD741EACC7382ED270ADCBC96FE793443C6D30DF432A")throw new InvalidDataException("菜单模板校验失败。");
         if(Hash(current)!="8EED157527AD97134E9C8EB48934EEC84B96DCC36C6F01BD487CDB52611A6E62"){
             var prior=SwvenPakArchive.Transform(current,member,false);
             if(prior.Length!=data.Length)throw new InvalidDataException("菜单资源版本不匹配。");
@@ -131,9 +140,19 @@ internal static class SwvenCppAdapter
             Array.Clear(legacy,555485,4);
             Array.Clear(legacy,15400955,2135);
             if(Hash(legacy)!="15C3D02BB9A78E94ABD4BBCC54276E06A6A1AC38EC751B4D37D0D216AFA37ADD"){
-                foreach(var i in new[]{size,paySize})Array.Copy(data,i,prior,i,4);
-                foreach(var i in new[]{fn,payFn})Array.Copy(data,i,prior,i,2135);
-                if(!prior.AsSpan().SequenceEqual(data))throw new InvalidDataException("客户端脚本已变更，已保留原包。");
+                bool SameTemplate(byte[] model,int s,int ps,int f,int pf){
+                    var copy=(byte[])prior.Clone();
+                    foreach(var i in new[]{s,ps})Array.Copy(model,i,copy,i,4);
+                    foreach(var i in new[]{f,pf})Array.Copy(model,i,copy,i,2135);
+                    return copy.AsSpan().SequenceEqual(model);
+                }
+                if(!SameTemplate(data,size,paySize,fn,payFn)){
+                    using var oldStream=typeof(SwvenCppAdapter).Assembly.GetManifestResourceStream("Wushuang.Launcher.Assets.ClassicMenusRC4e.bin")!;
+                    var oldModel=new byte[data.Length];
+                    oldStream.ReadExactly(oldModel);
+                    if(Hash(oldModel)!="B1B4440EF711FF092196D42AE47C852C3F7D42C41047938D49031AA5FB084174" || !SameTemplate(oldModel,552643,500416,15398820,15400955))
+                        throw new InvalidDataException("客户端脚本已变更，已保留原包。");
+                }
             }
         }
         FillMenus(data,supportUrl,payUrl);
