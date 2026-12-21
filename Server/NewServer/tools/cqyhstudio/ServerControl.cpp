@@ -29,6 +29,9 @@ namespace CQYHStudio {
         defs->Add(gcnew ServerDef("gmserver",      "gmserver",      "gmserver64",      "gm_server",       1));
         defs->Add(gcnew ServerDef("mgateserver",   "mgateserver",   "mgateserver64",   "mgate_server",    1));
         defs->Add(gcnew ServerDef("mobileserver",  "mobileserver",  "mobileserver64",  "mobile_server",   1));
+        // Appended last so every existing index stays valid; StartOrder() runs it just before the manageserver
+        // (the manageserver blocks at start-up until the cert server answers on 127.0.0.1:8111).
+        defs->Add(gcnew ServerDef("certserver",    "certserver",    "certserver64",    "cert_server",     3));
         s_defs = defs;
     }
 
@@ -56,16 +59,25 @@ namespace CQYHStudio {
     array<int>^ ServerControl::StartOrder()
     {
         EnsureDefs();
+        // 0..2 (guard, name, db), then the cert server (last def), then the rest in list order.
+        int cert = s_defs->Count - 1;
         array<int>^ order = gcnew array<int>(s_defs->Count);
-        for (int i = 0; i < order->Length; ++i) order[i] = i;
+        int n = 0;
+        for (int i = 0; i < cert; ++i)
+        {
+            if (i == 3) order[n++] = cert;
+            order[n++] = i;
+        }
+        if (cert < 3) order[n++] = cert;
         return order;
     }
 
     array<int>^ ServerControl::StopOrder()
     {
         EnsureDefs();
-        array<int>^ order = gcnew array<int>(s_defs->Count);
-        for (int i = 0; i < order->Length; ++i) order[i] = s_defs->Count - 1 - i;
+        array<int>^ start = StartOrder();
+        array<int>^ order = gcnew array<int>(start->Length);
+        for (int i = 0; i < order->Length; ++i) order[i] = start[start->Length - 1 - i];
         return order;
     }
 
@@ -439,10 +451,12 @@ namespace CQYHStudio {
                 // One shared window ("cqyh-servers"): every Start adds a tab, like start_servers_wt.ps1.
                 String^ wt = FindTerminal();
                 if (wt == nullptr) return d->Name + ": Windows Terminal (wt.exe) not found - use Open External instead";
-                String^ workDir = (d->Kind == 2) ? Path::GetDirectoryName(file) : ServersPath;
+                String^ workDir = (d->Kind == 2 || d->Kind == 3) ? Path::GetDirectoryName(file) : ServersPath;
                 String^ command = (d->Kind == 2)
                     ? (".\\" + Path::GetFileName(file) + " cmd")
-                    : (Path::Combine(d->Folder, Path::GetFileName(file)));
+                    : (d->Kind == 3)
+                        ? (".\\" + Path::GetFileName(file) + " /console")
+                        : (Path::Combine(d->Folder, Path::GetFileName(file)));
                 ProcessStartInfo^ wtInfo = gcnew ProcessStartInfo(wt);
                 wtInfo->UseShellExecute = false;
                 wtInfo->WorkingDirectory = workDir;
@@ -455,6 +469,11 @@ namespace CQYHStudio {
             if (d->Kind == 2)
             {
                 psi->Arguments = "cmd";                                   // guardserver runs from _GUARD with the "cmd" argument
+                psi->WorkingDirectory = Path::GetDirectoryName(file);
+            }
+            else if (d->Kind == 3)
+            {
+                psi->Arguments = "/console";                              // certserver is a service unless told to run in the foreground
                 psi->WorkingDirectory = Path::GetDirectoryName(file);
             }
             else
