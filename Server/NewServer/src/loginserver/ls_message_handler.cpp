@@ -762,9 +762,8 @@ void CLSMessageHandler::OnMGLoginReq(PACKET_BUFFER* pPacketBuffer, UINT32 dwSize
 	//#ifndef _FINAL
 	else
 	{
-		nResult = errSuccess;
-
-		nRetCode = DoMGLoginAck(pMsg->dwClientSessionID, nResult, "", pMsg->szUserName, "", 0, 0, NULL);
+		// Mobile protocol has no wired authentication backend; never authorize by default.
+		nRetCode = DoMGLoginAck(pMsg->dwClientSessionID, errLoginAuthFailed, "", pMsg->szUserName, "", 0, 0, NULL);
 		LOG_CHECK_ERROR(nResult);
 	}
 	//#endif	// _FINAL

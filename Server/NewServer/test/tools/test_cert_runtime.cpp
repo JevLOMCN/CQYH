@@ -122,6 +122,9 @@ public:
 }
 using namespace fixture;
 
+// Console registration is emulated like the SCM boundaries in this fixture.
+BOOL WINAPI FixtureConsoleHandler(PHANDLER_ROUTINE, BOOL) { return TRUE; }
+
 BOOL WINAPI FixtureSetServiceStatus(SERVICE_STATUS_HANDLE handle,LPSERVICE_STATUS value)
 {
     check(handle!=nullptr,"only registered SCM handles report status");

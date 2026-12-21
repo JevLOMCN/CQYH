@@ -107,7 +107,10 @@ void CGDMessageHandler::OnDisconnected(ISocketSession* socket, BOOL)
     if (previous.dwProcessID)
         LOG_CHECK_ERROR(CProcessMgr::GetInstance().SyncProcessInfo(epsUnonnect, previous.dwProcessID));
     const auto* name = previous.dwType == stMT ? "MT" : GetServerShortName(previous.dwType);
-    CRI("%s %u disconnected", name ? name : "unknown", previous.dwSessionID);
+    if (previous.dwType == stMT)
+        INF("%s %u disconnected", name ? name : "unknown", previous.dwSessionID);
+    else
+        CRI("%s %u disconnected", name ? name : "unknown", previous.dwSessionID);
 }
 
 CGDMessageHandler::CGDMessageHandler()
@@ -1008,6 +1011,9 @@ BOOL CGDMessageHandler::DoMTUpdateProcess(INT32 nState, UINT32 dwProcessID, UINT
 	INT32 nRetCode = 0;
 	N2U_UPDATE_SESSION* pMsg = NULL;
 	CGDSessionMgr &rSessionMgr = CGDSessionMgr::GetInstance();
+	// Process tracking works without a subscribed management tool. Its initial
+	// state is synchronized when a tool subsequently registers.
+	if (!rSessionMgr.GetMTSession().pSocketSession) return TRUE;
 
 	pMsg = (N2U_UPDATE_SESSION*)m_pPacketAllocator->Alloc(sizeof(N2U_UPDATE_SESSION));
 	LOG_PROCESS_ERROR(pMsg);
@@ -1152,13 +1158,30 @@ void CGDMessageHandler::OnProcessRegrister(PACKET_BUFFER* packet, UINT32 size, I
     const auto message = *guard_packets::read<A2U_REGRISTER>({packet, size});
     auto& sessions = CGDSessionMgr::GetInstance();
     auto* slot = registrationSlot(sessions, message.byType, message.bySessionID);
-    if (!slot || !message.dwProcessID || socket->GetUserData() || g_GuardConfig.nServerPingTimeout < 0)
+    if (!slot || !message.dwProcessID || g_GuardConfig.nServerPingTimeout < 0)
     {
         ERR("invalid process registration type %u session %u", message.byType, message.bySessionID);
         socket->Close();
         return;
     }
     auto& processes = CProcessMgr::GetInstance();
+    if (socket->GetUserData())
+    {
+        // MS re-announces itself after additional game servers become ready.
+        // Refresh only the same established identity; never let a bound socket
+        // switch its process, server type or session slot through registration.
+        if (socket->GetUserData() != slot || slot->pSocketSession != socket ||
+            slot->dwProcessID != message.dwProcessID || slot->dwType != message.byType ||
+            slot->dwSessionID != message.bySessionID)
+        {
+            ERR("process registration changed identity on an established connection");
+            socket->Close();
+            return;
+        }
+        slot->qwTimer = registrationDeadline();
+        LOG_CHECK_ERROR(processes.SyncProcessInfo(epsNormal, message.dwProcessID));
+        return;
+    }
     if ((!processes.IsProcessRuningByID(message.dwProcessID) &&
         !processes.AddProcessInfo(message.byType, message.dwProcessID, 0, FALSE)) ||
         !processes.SetProcessInfo(message.dwProcessID, message.byType, message.bySessionID) ||
@@ -1264,7 +1287,8 @@ void CGDMessageHandler::OnMTRegrister(PACKET_BUFFER* packet, UINT32 size, ISocke
     socket->SetUserData(&slot);
     INF("set new session: MT from %s", newAddress.c_str());
     std::array<char, PATH_LEN> version{};
-    LOG_CHECK_ERROR(CGuardServer::GetInstance().FetchCurrentVersion(version.data(), static_cast<int>(version.size())));
+    if (!CGuardServer::GetInstance().FetchCurrentVersion(version.data(), static_cast<int>(version.size())))
+        INF("No deployment version tag available; registering local runtime without a tag");
     LOG_CHECK_ERROR(DoMTRegristerAck(errSuccess, version.data(), MAINTAIN_TOOLS_MSG_VERSION, MAINTAIN_TOOLS_BUILD_VERSION));
     LOG_CHECK_ERROR(DoMTSyncProcessSummary());
     LOG_CHECK_ERROR(CProcessMgr::GetInstance().SyncAllProcessInfo());

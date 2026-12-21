@@ -2713,6 +2713,11 @@ BOOL CCharacter::ApplyModifierTree(INT32 nNodeID, CSpellInstance* poPendingSpell
 	INT32 nRetCode = 0;
 
 	LOG_PROCESS_ERROR(poPendingSpell);
+	if (nNodeID && CModifierTree::GetInstance().GetGlobalNodeType(nNodeID) != mttCharacter)
+	{
+		WRN("Rejected non-character spell node %d for spell %d", nNodeID, poPendingSpell->GetID());
+		return mrcError;
+	}
 
 	PushSpell(poPendingSpell);
 	nRetCode = CModifierTree::GetInstance().ApplyGlobalNode(nNodeID, this, poPendingSpell->GetExParam());
@@ -2730,6 +2735,8 @@ BOOL CCharacter::RollbackModifierTree(INT32 nNodeID, CSpellInstance* poPendingSp
 	INT32 nRetCode = 0;
 
 	LOG_PROCESS_ERROR(poPendingSpell);
+	if (nNodeID && CModifierTree::GetInstance().GetGlobalNodeType(nNodeID) != mttCharacter)
+		return mrcError;
 
 	PushSpell(poPendingSpell);
 	nRetCode = CModifierTree::GetInstance().RollBackGlobalNode(nNodeID, this, poPendingSpell->GetExParam());

@@ -566,6 +566,13 @@ void CCliMessageHandler::OnGuildEnterMap(CRole *poRole, const char *pData)
     C2G_GUILD_ENTER_MAP *pMsg = (C2G_GUILD_ENTER_MAP *)pData;
 
     LOG_PROCESS_ERROR_RET_CODE(0 != poRole->GetGuildID(), errGuildNoGuild);
+    PROCESS_ERROR_RET_CODE(pMsg->byMapType == GUILD_ENTER_OWNER || pMsg->byMapType == GUILD_ENTER_ALLIANCE, errGuildFailed);
+    PROCESS_ERROR_RET_CODE(!poRole->IsDead(), errJumpDead);
+    PROCESS_ERROR_RET_CODE(!poRole->IsCasting(), errJumpCasting);
+    // Own-territory menu can omit its ID; resolve it from authenticated role
+    // membership. Never accept a caller-selected unrelated guild as owner.
+    if (pMsg->byMapType == GUILD_ENTER_OWNER && pMsg->dwSceneID == 0)
+        pMsg->dwSceneID = poRole->GetGuildID();
 
     pSceneData = CDataManager<SCENE_DATA>::GetInstance().GetData(g_GuildConfig.dwSceneTemplateID);
     LOG_PROCESS_ERROR_RET_CODE(pSceneData, errGuildFailed);
@@ -575,7 +582,7 @@ void CCliMessageHandler::OnGuildEnterMap(CRole *poRole, const char *pData)
 
     if (pMsg->byMapType == GUILD_ENTER_OWNER)
     {
-        LOG_PROCESS_ERROR(pMsg->dwSceneID == poRole->GetGuildID());
+        PROCESS_ERROR_RET_CODE(pMsg->dwSceneID == poRole->GetGuildID(), errGuildNotFind);
 
     }
     else if (pMsg->byMapType == GUILD_ENTER_ALLIANCE)

@@ -63,6 +63,26 @@ Client/client/UE3/MMOGame/Config/MMOSystemSettingsHD.ini
 Client/client/UE3/MMOGame/Config/MMOUIHD.ini
 Client/client/UE3/MMOGame/Config/MMOEditorUserSettings.ini
 /Client/client/UE3/Development/Tools/UnrealSwarm/AgentInterface/bin/Debug
+# Generated test build output (test sources and fixtures stay tracked).
+Server/NewServer/test/**/CMakeFiles/
+Server/NewServer/test/**/Debug/
+Server/NewServer/test/**/Release/
+Server/NewServer/test/**/RelWithDebInfo/
+Server/NewServer/test/**/MinSizeRel/
+Server/NewServer/test/**/CMakeCache.txt
+Server/NewServer/test/**/*.exe
+Server/NewServer/test/**/*.obj
+Server/NewServer/test/**/*.pdb
+Server/NewServer/test/**/*.ilk
+Server/NewServer/test/**/*.idb
+Server/NewServer/test/**/*.pch
+Server/NewServer/test/**/*.lib
+Server/NewServer/test/**/*.exp
+Server/NewServer/test/**/*.tlog/
+
+# Python generated cache (not *.pyd: tracked Python27 extension modules exist)
+__pycache__/
+*.py[co]
 *.bak-pre-rebuild
 /Client/client/UE3/LauncherSkin3.0/cookie
 /Client/client/UE3/.sentry-native

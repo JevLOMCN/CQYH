@@ -62,6 +62,14 @@ BOOL CRole::Load(const char* pcData, UINT32 dwSize)
 	// mount book: the beast power bonuses are not part of the saved attributes either
 	ApplyMountPower();
 
+    // Restore riding only after the mount ownership block has been loaded.
+    {
+        const INT32 nSavedMount = m_nCurrentMountID;
+        m_nCurrentMountID = 0;
+        if (m_nCurrentHp > 0 && nSavedMount != 0 && m_ActivedMountList.find(nSavedMount) != m_ActivedMountList.end())
+            OnMount(nSavedMount);
+    }
+
 	if (m_nCurrentHp > m_AttrList.GetAttr(catMaxHp))
 		m_nCurrentHp = m_AttrList.GetAttr(catMaxHp);
 	if (m_nCurrentMp > m_AttrList.GetAttr(catMaxMp))
@@ -141,8 +149,8 @@ BOOL CRole::_LoadBaseData(const char* pcData, UINT32 dwSize)
 	m_RevivePos.nZ = BaseData.nRevivePtZ;
 	m_RevivePos.nFaceDirection = BaseData.wStaticReturnFaceDirection;
 
-    if (BaseData.wMountID != 0)
-        OnMount(BaseData.wMountID);
+    // Ownership blocks have not been loaded yet. Restore riding after all blocks.
+    m_nCurrentMountID = BaseData.wMountID;
 
     if (BaseData.wWingID != 0)
         EquipWing(BaseData.wWingID);

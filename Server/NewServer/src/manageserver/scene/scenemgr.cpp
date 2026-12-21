@@ -173,6 +173,7 @@ UINT32 CSceneMgr::_GeneratorSceneID(INT32 nServerGroupID, INT32 nSceneTempID)
         break;
 	case estUnique:
 		nSceneID = 1;
+        break;
 	case estGuild:
 	case estBirth:
 	case estGuildDungeon:

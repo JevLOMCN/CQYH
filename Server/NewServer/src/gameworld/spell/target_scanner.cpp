@@ -854,7 +854,8 @@ BOOL CTargetScanner::_GridMultiLineSelector(CCharacter* obj, INT64& llRangeSq)
         {
             nTargetDirection8 = ConvertToDir8(g_GetDirection(llTargetX, llTargetY, obj->GetX(), obj->GetY()));
 
-            PROCESS_ERROR(OffsetDirection8(nDirection8, nTargetDirection8) <= nBodyOffset);
+            // A target outside this lane can still belong to a later side lane.
+            if (OffsetDirection8(nDirection8, nTargetDirection8) > nBodyOffset) continue;
 
             llDetGridX = g_Abs(llTgGridX - llObjGridX);
             llDetGridY = g_Abs(llTgGridY - llObjGridY);
@@ -893,7 +894,8 @@ BOOL CTargetScanner::_GridMultiLineSelector(CCharacter* obj, INT64& llRangeSq)
 
             nTargetDirection8 = ConvertToDir8(g_GetDirection(llTargetX, llTargetY, obj->GetX(), obj->GetY()));
 
-            PROCESS_ERROR(OffsetDirection8(nDirection8, nTargetDirection8) <= nBodyOffset);
+            // A target outside this lane can still belong to a later side lane.
+            if (OffsetDirection8(nDirection8, nTargetDirection8) > nBodyOffset) continue;
 
             llDetGridX = g_Abs(llTgGridX - llObjGridX);
             llDetGridY = g_Abs(llTgGridY - llObjGridY);

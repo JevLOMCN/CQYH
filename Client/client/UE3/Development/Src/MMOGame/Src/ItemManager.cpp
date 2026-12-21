@@ -393,7 +393,7 @@ UItem* UItemManager::GetItemBySlot(BYTE bagType,INT Slot)
 		break;
 	}
 
-	if( bag != NULL && bag->Num() > Slot )
+	if( bag != NULL && bag->IsValidIndex(Slot) )
 	{
 		return (*bag)(Slot);
 	}
@@ -590,7 +590,7 @@ void UItemManager::DeleteItemBySlot(BYTE bagType,INT slot)
 		return;
 	}
 	
-	if( (*bag)(slot) )
+	if( bag->IsValidIndex(slot) && (*bag)(slot) )
 	{
 		//delete (*bag)(slot);
 		(*bag)(slot) = NULL;
@@ -715,6 +715,8 @@ UItem* UItemManager::RequestTakeOn(INT SlotId, INT TargetSlotId, UBOOL normalEqu
 	UEquip* TempEquip = 0;
 	INT slotInBag = 0;
 
+	if( SlotId != -1 && !BagItemList.IsValidIndex(SlotId) )
+		return NULL;
 	UBOOL useAdvancedAppearence = IsAdvancedEquipAppearence(CONSLOT_DEFAULT, SlotId);
 
 	if( SlotId == -1 )

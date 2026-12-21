@@ -2648,14 +2648,6 @@ PACKAGE_TABLE = {
 
 	},
 	{
-		func = 'QianDaoMingWen',
-		maxitemcount = 2,
-		{ itemid = 21001, itemcount = 5, class = clsWarrior, bind = true },
-		{ itemid = 21002, itemcount = 5, class = clsMage, bind = true },
-		{ itemid = 21003, itemcount = 5, class = clsTaoist, bind = true },
-
-	},
-	{
 		func = 'QianDaoHeiTie',
 		maxitemcount = 6,
 		{ itemid = 114015, itemcount = 1, bind = true },
@@ -4484,13 +4476,6 @@ PACKAGE_TABLE = {
 	},
 
 -- 2000041 - check-in inscription gift pack (10)
-	{
-		func = 'QianDaoMingWen_10',
-		maxitemcount = 2,
-		{ itemid = 21001, itemcount = 10, class = clsWarrior, bind = true },
-		{ itemid = 21002, itemcount = 10, class = clsMage,    bind = true },
-		{ itemid = 21003, itemcount = 10, class = clsTaoist,  bind = true },
-	},
 
 -- 2000042 - check-in black iron gift pack
 	{
@@ -4697,12 +4682,11 @@ for _,p in ipairs(PACKAGE_TABLE) do
 			end
 		end
 
+		local open_times = 0;
 		if (p.opentimesvariable and p.maxopentimes) then
-			local open_times = pRole:GetVariable(p.opentimesvariable);
+			open_times = pRole:GetVariable(p.opentimesvariable);
 			if (open_times >= p.maxopentimes) then
 				return errItemOpenPackageTooMany;
-			else
-				pRole:SetVariable(p.opentimesvariable, open_times+1);
 			end
 		end
 		
@@ -4712,7 +4696,56 @@ for _,p in ipairs(PACKAGE_TABLE) do
 			end
 		end
 
+		if (p.opentimesvariable and p.maxopentimes) then
+			pRole:SetVariable(p.opentimesvariable, open_times+1);
+		end
+
 		return errSuccess;
 
 	end
 end
+
+-- Daily check-in bags grant only the current class stones. Keep the bag if
+-- delivery fails so a full inventory cannot consume the reward.
+local dailyCheckInStones = {
+    [clsWarrior]=21001, [clsMage]=21002, [clsTaoist]=21003,
+    [clsRogue]=21004, [clsArcher]=21005, [clsSpear]=21006, [clsSorcerer]=21007,
+}
+local function GiveDailyCheckInStones(pItem, pRole, sourceID, count)
+    if pItem.m_pTemplate.m_nTemplateID ~= sourceID then return errItemCannotUse end
+    local id = dailyCheckInStones[pRole:GetClass()]
+    if id == nil then return errItemCannotUse end
+    return pRole:GetItemBag():AddItem(id, count, ITEMLOG_PACKAGE, sourceID, true)
+end
+function QianDaoMingWen(pItem, pRole)
+    return GiveDailyCheckInStones(pItem, pRole, 1500012, 5)
+end
+function QianDaoMingWen_10(pItem, pRole)
+    return GiveDailyCheckInStones(pItem, pRole, 2000041, 10)
+end
+
+-- Plain inscription lucky bag1500066: one stone for every player class.
+-- Propagate AddItem failure so UseItem never consumes a bag without delivery.
+function QianDao22(pItem, pRole)
+    if pItem.m_pTemplate.m_nTemplateID ~= 1500066 then return errItemCannotUse end
+    local stones = {
+        [clsWarrior]=21001, [clsMage]=21002, [clsTaoist]=21003,
+        [clsRogue]=21004, [clsArcher]=21005, [clsSpear]=21006, [clsSorcerer]=21007,
+    }
+    local id = stones[pRole:GetClass()]
+    if id == nil then return errItemCannotUse end
+    return pRole:GetItemBag():AddItem(id, 1, ITEMLOG_PACKAGE, 1500066, true)
+end
+
+
+-- Exact blessing-oil bags: propagate delivery failure; UseItem alone consumes success.
+local function GiveConfiguredBlessingOil(pItem, pRole, sourceID, oilID, count, bound)
+    if pItem.m_pTemplate.m_nTemplateID ~= sourceID then return errItemCannotUse end
+    return pRole:GetItemBag():AddItem(oilID, count, ITEMLOG_PACKAGE, sourceID, bound)
+end
+function MWXL4(pItem,pRole) return GiveConfiguredBlessingOil(pItem,pRole,1500076,80003,10,false) end
+function QianDaoZFY(pItem,pRole) return GiveConfiguredBlessingOil(pItem,pRole,1500020,80003,3,true) end
+function luckoil11(pItem,pRole) return GiveConfiguredBlessingOil(pItem,pRole,1500095,80003,11,false) end
+function bindluck(pItem,pRole) return GiveConfiguredBlessingOil(pItem,pRole,1500907,80003,1,true) end
+function bindluck3(pItem,pRole) return GiveConfiguredBlessingOil(pItem,pRole,1500914,80003,3,true) end
+function bindluck4(pItem,pRole) return GiveConfiguredBlessingOil(pItem,pRole,1500929,80021,10,false) end

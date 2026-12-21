@@ -1079,6 +1079,7 @@ BOOL CCliMessageHandler::DoAuraChange(CCharacter* poChar, CAuraInstance* poAura)
 
 	pMsg->wMsg = g2c_aura_change;
 	pMsg->dwCharID = poChar->GetObjID();
+	pMsg->AuraData.wID = poAura->GetID();
 	pMsg->AuraData.dwInstanceID = poAura->GetInstanceID();
 	pMsg->AuraData.dwRemainDuration = poAura->GetRemainFrm() * 1000 / GAME_FPS;
 	pMsg->AuraData.dwMaxDuration = poAura->GetDurationFrm() * 1000 / GAME_FPS;

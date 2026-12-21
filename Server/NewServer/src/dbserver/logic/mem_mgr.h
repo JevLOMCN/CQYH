@@ -13,7 +13,7 @@ struct CTRL_NODE
     UINT32 Reading;
 };
 
-static const UINT32 MEM_SIZE = 16*1024;
+static const UINT32 MEM_SIZE = 64*1024;
 static const UINT32 DATA_SIZE = MEM_SIZE - sizeof(CTRL_NODE);
 
 struct DB_ROLE_DATA
@@ -22,6 +22,11 @@ struct DB_ROLE_DATA
     char RoleData[DATA_SIZE];
 };
 
+// A pool slot includes its control node. Preserve the wire and on-disk formats.
+static_assert(sizeof(DB_ROLE_DATA) == MEM_SIZE);
+static_assert(sizeof(CTRL_NODE) == 48);
+static_assert(DATA_SIZE + (DATA_SIZE >> 12) + (DATA_SIZE >> 14) + (DATA_SIZE >> 25) + 13 <= 65535,
+              "zlib compressBound must fit MySQL BLOB");
 class CMemMgr
 {
 public:

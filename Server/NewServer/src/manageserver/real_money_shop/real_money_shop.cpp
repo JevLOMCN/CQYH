@@ -95,13 +95,17 @@ INT32 CRealMoneyShop::Buy(MS_ONLINE_ROLE_DATA* pOnlineRole, INT32 nItemID, INT32
     const REAL_MONEY_SHOP_DATA* shop_data = NULL;
 
     LOG_PROCESS_ERROR(pOnlineRole);
-    LOG_PROCESS_ERROR(nItemCount > 0);
+    LOG_PROCESS_ERROR(nItemCount > 0 && nItemCount <= 1000);
     LOG_PROCESS_ERROR(szRoleName);
 
     shop_data = m_datamgr.GetData(nItemID);
     if (shop_data == NULL)
         return errRealMoneyShopItemNotFound;
 
+    // Reject INT32 overflow of the charged price or the granted stack count.
+    LOG_PROCESS_ERROR(shop_data->m_nCurrentPrice > 0 && shop_data->m_shItemCount > 0 &&
+        INT64(shop_data->m_nCurrentPrice) * nItemCount <= ONE_TIME_MAX_MONEY &&
+        INT64(shop_data->m_shItemCount) * nItemCount <= ONE_TIME_MAX_MONEY);
     total_cost = shop_data->m_nCurrentPrice * nItemCount;
 
     if (strlen(szRoleName) > 0 && CRoleDataMgr::GetInstance().FindRoleByName(szRoleName) == NULL)

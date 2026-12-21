@@ -382,6 +382,12 @@ void CCliMessageHandler::OnLoadFinish(CRole* poRole, const char* pData)
 	CScene* poScene = NULL;
 	UINT32 dwClientSessionID = 0;
 
+	// WS clients can acknowledge with642 and then legacy12 again after the
+	// enter-scene response. Never AddRole twice or kick an already playing role
+	// for a duplicate successful readiness notification.
+	if (pMsg->nErrCode == errSuccess && poRole->GetState() == rsPlaying && poRole->GetScene() != NULL)
+		return;
+
 	LOG_PROCESS_ERROR(rsWaitClientLoad == poRole->GetState() || rsJumpInGSWaitClientLoad == poRole->GetState());
 	LOG_PROCESS_ERROR(pMsg->nErrCode == errSuccess);
 	LOG_PROCESS_ERROR(poRole->GetScene() == NULL);
@@ -2311,45 +2317,37 @@ Exit0:
 
 void CCliMessageHandler::OnPetChangeState(CRole *poRole, const char *pData)
 {
-    INT32       nRetCode = 0;
-    INT32       nResult = errUnknownError;
-    UINT32      dwNpcID = 0;
-    INT32       nNewPetState = 0;
-    CNpc        *poNpc = NULL;
-    C2G_CHANGE_PET_STATE *pMsg = (C2G_CHANGE_PET_STATE*)pData;
+    if (!poRole || !pData) return;
+    const auto* request = reinterpret_cast<const C2G_CHANGE_PET_STATE*>(pData);
+    const INT32 current = poRole->GetPetState();
+    const INT32 state = request->byState == psInvalid
+        ? (current == psIdle ? psFight : psIdle) : request->byState;
+    if (state <= psInvalid || state >= psTotal) return;
 
-    if (pMsg->byState == psInvalid)
+    // Ctrl+A toggles (0). The pet bar may also resend an explicit state.
+    // Never pass the BOOL result of ChangePetAI as an error number (0 = unknown).
+    const INT32 count = poRole->GetPetCount();
+    if (state == current)
     {
-        LOG_PROCESS_ERROR(poRole->GetPetState() != psInvalid);
-        nNewPetState = (poRole->GetPetState() == psIdle ? psFight : psIdle);
-        poRole->SetPetState(nNewPetState);
-    }
-    else
-    {
-        PROCESS_ERROR_RET_CODE(pMsg->byState != poRole->GetPetState(), errPetStateSame);
-        LOG_PROCESS_ERROR(pMsg->byState > psInvalid && pMsg->byState < psTotal);
-        poRole->SetPetState(pMsg->byState);
+        if (count > 0) poRole->ErrorCodeNotify(errPetStateSame, 0, 0);
+        return;
     }
 
-    PROCESS_SUCCESS(0 == poRole->GetPetCount());
-
-    for (INT32 nIndex = 0; nIndex < poRole->GetPetCount(); ++nIndex)
+    poRole->SetPetState(state);
+    if (count <= 0) return; // Keep the preference for the next summon.
+    bool hasPet = false;
+    for (INT32 index = 0; index < count && index < poRole->GetMaxPetCount(); ++index)
     {
-        dwNpcID = poRole->GetPetNpcID(nIndex);
-        poNpc = CGameWorld::GetInstance().FindNpc(dwNpcID);
-        LOG_PROCESS_ERROR(poNpc);
-
-        nRetCode = poNpc->ChangePetAI(poRole->GetPetState());
-        LOG_CHECK_ERROR(nRetCode);
+        CNpc* pet = CGameWorld::GetInstance().FindNpc(poRole->GetPetNpcID(index));
+        // A pet can expire between the key press and the server frame.
+        if (!pet || pet->IsDead() || pet->GetHostID() != poRole->GetObjID()) continue;
+        hasPet = true;
+        // Script-driven summons also read the owner's state directly.
+        const BOOL changed = pet->ChangePetAI(state);
+        LOG_CHECK_ERROR(changed);
     }
-
-	poRole->ErrorCodeNotify(errPetChangeStateSuccess, poRole->GetPetState(), 0);
-    return;
-Exit1:
-    return;
-Exit0:
-	poRole->ErrorCodeNotify(nRetCode, nResult, 0);
-    return;
+    // State 0 clears the UI when the last summon has just disappeared.
+    poRole->ErrorCodeNotify(errPetChangeStateSuccess, hasPet ? state : psInvalid, 0);
 }
 
 BOOL CCliMessageHandler::DoMSCallLuaFunction(const char* pcszScriptName, const char* pcszFuncName, INT32 nValue1, INT32 nValue2, INT32 nValue3)

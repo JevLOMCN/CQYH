@@ -179,7 +179,7 @@ function main(oRole)
 			oRole:LearnSpell(1200, 0, true); -- Normal attack
 			oRole:EquipSpell(qssNormalAtk, 	1200);
 
-			oRole:GetItemBag():AddItem(99900100, 1, ITEMLOG_CREATE_ROLE, 0, false); -- Starter wooden spear (Lancer only)
+			oRole:GetItemBag():AddItem(99900099, 1, ITEMLOG_CREATE_ROLE, 0, false); -- Starter wooden spear (Lancer only)
 
 		-- Sorcerer (Demon) configuration
 		elseif class == clsSorcerer then

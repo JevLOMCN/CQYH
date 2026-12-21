@@ -2,6 +2,7 @@
 #include "quest_data.h"
 #include "id_def.h"
 #include "script_mgr.h"
+#include "variable_def.h"
 
 BOOL QUEST_DATA::ReadLine(INT32& rnID, const char*& rpcszName, QUEST_DATA* pData, CTabFile* pTabConfig, INT32 nRow)
 {
@@ -124,6 +125,8 @@ BOOL QUEST_DATA::ReadLine(INT32& rnID, const char*& rpcszName, QUEST_DATA* pData
 	READ_INT("TalkNpcID", nTalkNpcID);
 	READ_INT("TalkVarID", nTalkVarID);
 	READ_INT("ExplorVarID", nExploreVarID);
+	LOG_PROCESS_ERROR(pData->nTalkVarID >= INVALID_VARIABLE_ID && pData->nTalkVarID < MAX_VARIABLE_PER_QUEST);
+	LOG_PROCESS_ERROR(pData->nExploreVarID >= INVALID_VARIABLE_ID && pData->nExploreVarID < MAX_VARIABLE_PER_QUEST);
 
     READ_INT("FinishNpcNew", nFinishNpc);
     READ_INT("FinishItem", nFinishItemID);

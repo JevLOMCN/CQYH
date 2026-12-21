@@ -674,7 +674,8 @@ INT32 CQuestList::CanComplete(INT32 nQuestID)
 
 	for (INT32 nNpcIndex = 0; nNpcIndex < MAX_CONDITION_PER_QUEST; nNpcIndex++)
 	{
-		if (pQuestData->nCheckKillNpcID[nNpcIndex] != INVALID_OBJECT_ID)
+		if (pQuestData->nCheckKillNpcID[nNpcIndex] != INVALID_OBJECT_ID ||
+			pQuestData->nCheckKillNpcGroupID[nNpcIndex] != 0)
 		{
 			INT32 nKillNpcCount = pAcceptedQuest->nKillNpcCount[nNpcIndex];
 			PROCESS_ERROR_RET_CODE(nKillNpcCount >= pQuestData->nCheckKillNpcCnt[nNpcIndex], errQuestNotEnoughKill);
@@ -720,13 +721,14 @@ INT32 CQuestList::CanComplete(INT32 nQuestID)
 
 	if (pReward->nAwardMoneyType1 != MONEYTYPE_INVALID && pReward->nAwardMoneyAmount1 != 0)
 	{
-		INT32 nMoneyAmount = m_pOwner->GetItemBag()->GetMoney(pReward->nAwardMoneyType1);
-		PROCESS_ERROR_RET_CODE(nMoneyAmount + pReward->nAwardMoneyAmount1 <= MAX_MONEY, errQuestTooMuchMoney);
+		const INT64 nMoneyAmount = m_pOwner->GetItemBag()->GetMoney(pReward->nAwardMoneyType1);
+		const INT64 nSameCurrencyReward = pReward->nAwardMoneyType1 == pReward->nAwardMoneyType2 ? pReward->nAwardMoneyAmount2 : 0;
+		PROCESS_ERROR_RET_CODE(nMoneyAmount + pReward->nAwardMoneyAmount1 + nSameCurrencyReward <= MAX_MONEY, errQuestTooMuchMoney);
 	}
 
 	if (pReward->nAwardMoneyType2 != MONEYTYPE_INVALID && pReward->nAwardMoneyAmount2 != 0)
 	{
-		INT32 nMoneyAmount = m_pOwner->GetItemBag()->GetMoney(pReward->nAwardMoneyType2);
+		const INT64 nMoneyAmount = m_pOwner->GetItemBag()->GetMoney(pReward->nAwardMoneyType2);
 		PROCESS_ERROR_RET_CODE(nMoneyAmount + pReward->nAwardMoneyAmount2 <= MAX_MONEY, errQuestTooMuchMoney);
 	}
 
@@ -797,11 +799,17 @@ INT32 CQuestList::Complete(INT32 nQuestID, INT32 nSelectedAwardIdx)
 	if (pRewardData->bNeedSelectAward)
 	{
 		INT32 nSelectIndex = 0;
-		LOG_PROCESS_ERROR(nSelectedAwardIdx >= 0 && nSelectedAwardIdx < MAX_SELECTABLE_REWARD_COUNT);
-		LOG_PROCESS_ERROR(pRewardData->vecSelectableAwardItemID[nSelectedAwardIdx] != INVALID_OBJECT_ID);
+		// A client without a usable class reward can submit the documented -1
+		// sentinel. Reject the missing/invalid choice as a business error before
+		// mutating quest state; never select a reward on the player's behalf.
+		LOG_PROCESS_ERROR_RET_CODE(nSelectedAwardIdx >= 0 && nSelectedAwardIdx < MAX_SELECTABLE_REWARD_COUNT, errQuestSelectItemClass);
+		LOG_PROCESS_ERROR_RET_CODE(pRewardData->vecSelectableAwardItemID[nSelectedAwardIdx] != INVALID_OBJECT_ID, errQuestSelectItemClass);
 
 		const ITEM_DATA* pNeedSelectItemData = GetItemData(pRewardData->vecSelectableAwardItemID[nSelectedAwardIdx]);
-		LOG_PROCESS_ERROR(pNeedSelectItemData);
+		LOG_PROCESS_ERROR_RET_CODE(pNeedSelectItemData, errQuestSelectItemClass);
+
+		// Validate class before changing quest state or consuming items.
+		LOG_PROCESS_ERROR_RET_CODE(pNeedSelectItemData->m_byRequireClass & (1 << m_pOwner->GetClass()), errQuestSelectItemClass);
 
 		if (pNeedSelectItemData->m_byRequireClass & (1 << m_pOwner->GetClass()))
 		{
@@ -810,7 +818,11 @@ INT32 CQuestList::Complete(INT32 nQuestID, INT32 nSelectedAwardIdx)
 
 			nSelectAwardItemCount = pRewardData->vecSelectableAwardItemCnt[nSelectedAwardIdx];
 
-			LOG_PROCESS_ERROR_RET_CODE(nSelectAwardItemCount <= m_pOwner->GetItemBag()->GetFreeSlots(CONSLOT_DEFAULT), errQuestItemBagFull);
+			UINT32 nRewardSlots = nSelectAwardItemCount;
+			for (INT32 i = 0; i < MAX_REWARD_PER_QUEST; ++i)
+				if (pRewardData->vecAwardItemID[i] != INVALID_OBJECT_ID)
+					++nRewardSlots;
+			LOG_PROCESS_ERROR_RET_CODE(nRewardSlots <= m_pOwner->GetItemBag()->GetFreeSlots(CONSLOT_DEFAULT), errQuestItemBagFull);
 		}
 
 
@@ -1301,7 +1313,7 @@ BOOL CQuestList::CheckNpc(INT32 nNpcTemplateID, INT32 nAcceptType)
 		pNpc = CGameWorld::GetInstance().FindNpc(m_pOwner->GetInteractNpc());
 		PROCESS_ERROR(pNpc);
 
-		PROCESS_ERROR(pNpc->GetNpcData()->nTemplateID == nNpcTemplateID);
+		PROCESS_ERROR(pNpc->GetNpcData() && pNpc->GetNpcData()->nTemplateID == nNpcTemplateID);
 	}
 
 	LOG_PROCESS_ERROR(m_pOwner);
@@ -1544,8 +1556,9 @@ void CQuestList::OnKillNpc(CNpc* pNpc)
 
 		for (INT32 nIndex = 0; nIndex < MAX_CONDITION_PER_QUEST; nIndex++)
 		{
-			if ((pQuestData->nCheckKillNpcID[nIndex] <= MAX_NPC_ID && pQuestData->nCheckKillNpcID[nIndex] == pNpc->GetNpcData()->nTemplateID) || 
-                (pQuestData->nCheckKillNpcID[nIndex] > MAX_NPC_ID && pQuestData->nCheckKillNpcID[nIndex] == pNpc->GetNpcData()->nGroupID))
+			if (pQuestData->nCheckKillNpcID[nIndex] == pNpc->GetNpcData()->nTemplateID ||
+				(pQuestData->nCheckKillNpcID[nIndex] > MAX_NPC_ID && pQuestData->nCheckKillNpcID[nIndex] == pNpc->GetNpcData()->nGroupID) ||
+				(pQuestData->nCheckKillNpcGroupID[nIndex] != 0 && pQuestData->nCheckKillNpcGroupID[nIndex] == pNpc->GetNpcData()->nGroupID))
 			{
 				if (it->nKillNpcCount[nIndex] < pQuestData->nCheckKillNpcCnt[nIndex])
 				{

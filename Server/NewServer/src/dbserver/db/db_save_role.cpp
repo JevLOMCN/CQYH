@@ -50,7 +50,16 @@ BOOL CDBSaveRole::UnInit()
 
 BOOL CDBSaveRole::DoSaveRole(char* buf, UINT32 bufsize)
 {
+    if (!buf || bufsize < sizeof(ROLE_DB_DATA) || bufsize > DATA_SIZE) return FALSE;
     ROLE_DB_DATA* pRoleData = (ROLE_DB_DATA*)buf;
+    const auto& base = pRoleData->BlockTable[rbtBase];
+    if (pRoleData->dwRoleID != m_dwRoleID || pRoleData->dwLen != bufsize ||
+        base.dwStartOffset > bufsize - sizeof(ROLE_DB_DATA) ||
+        base.dwBlockSize < sizeof(ROLE_DB_BASE_DATA) ||
+        base.dwBlockSize > bufsize - sizeof(ROLE_DB_DATA) - base.dwStartOffset) {
+        CRI("Role save invalid base block: role=%u bytes=%u",m_dwRoleID,bufsize);
+        return FALSE;
+    }
     ROLE_DB_BASE_DATA* pBaseData = (ROLE_DB_BASE_DATA*)(pRoleData->RoleData + pRoleData->BlockTable[rbtBase].dwStartOffset);
     unsigned long base_data_len = sizeof(ROLE_DB_BASE_DATA);
     unsigned long role_data_len = bufsize;
@@ -58,11 +67,15 @@ BOOL CDBSaveRole::DoSaveRole(char* buf, UINT32 bufsize)
     unsigned char zipped_role_data[MEM_SIZE];
     unsigned long zipped_role_data_len = MEM_SIZE;
     INT32 nRet = compress(zipped_role_data, &zipped_role_data_len, (unsigned char*)pRoleData, role_data_len);
+    if (nRet != Z_OK || zipped_role_data_len > 65535) {
+        CRI("Role compression failed: role=%u bytes=%u result=%d", m_dwRoleID, bufsize, nRet);
+        return FALSE;
+    }
     //debug
     DBG("save roleid:%u, original data len:%u, zipped data len:%u, zipped data crc:%X", m_dwRoleID, role_data_len, zipped_role_data_len,
         crc32(0, (const Bytef*)zipped_role_data, zipped_role_data_len));
     //end debug
-    LOG_PROCESS_ERROR(nRet == Z_OK);
+
 
     memset(&m_bind_param, 0, sizeof(m_bind_param));
 
@@ -83,6 +96,7 @@ BOOL CDBSaveRole::DoSaveRole(char* buf, UINT32 bufsize)
     LOG_PROCESS_ERROR(nRet == 0);
 
     nRet = mysql_stmt_execute(m_stmt.get());
+    if (nRet) CRI("Role SQL update failed: role=%u bytes=%u mysql=%u",m_dwRoleID,bufsize,mysql_stmt_errno(m_stmt.get()));
     LOG_PROCESS_ERROR(nRet == 0);
 
     return TRUE;

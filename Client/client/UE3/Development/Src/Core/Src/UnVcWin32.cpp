@@ -1163,7 +1163,6 @@ void *appCreateProc( const TCHAR* URL, const TCHAR* Parms, UBOOL bLaunchDetached
 	const INT C_TmpSz = MAX_PATH * 4;
 	TCHAR tmpBuf[C_TmpSz] = {0};
 	appStrncpy(tmpBuf, *CommandLine, CommandLine.Len() < C_TmpSz - 1 ? CommandLine.Len() + 1 : C_TmpSz - 1 );
-	warnf( NAME_Log, TEXT("=======================Create process failed%s\n "),*CommandLine);
 	if( !CreateProcess( NULL, tmpBuf, &Attr, &Attr, TRUE, CreateFlags,
 		NULL, NULL, &StartupInfo, &ProcInfo ) )
 	// oscar@snda

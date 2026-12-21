@@ -269,6 +269,8 @@ BOOL CCliMessageHandler::DoSyncAttrList(CRole* poRole)
 	pMsg = (G2C_SYNC_ATTR_LIST*)m_poPacketAllocator->Alloc(nSize);
 	LOG_PROCESS_ERROR(pMsg);
 
+	// astAttrData[0] is reserved (catInvalid); initialize it and all inherited headers.
+	memset(pMsg, 0, nSize);
 	pMsg->wMsg = g2c_sync_attr_list;
 	pMsg->wSize = nSize;
 

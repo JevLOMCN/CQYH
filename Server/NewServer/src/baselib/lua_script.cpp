@@ -14,6 +14,27 @@
 #define LUA_SCRIPT_THIS		"LuaScriptThis"
 #define LUA_GLOBAL_BUFFER   "LuaGlobalBuffer"
 
+namespace {
+// Argument marshalling happens before lua_pcall. An unregistered object must
+// fail the native call, rather than luaL_error/longjmp out of an unprotected
+// Lua API frame (Lua5.1 then invokes panic and exit, running global destructors).
+bool HasLuaObjectPusher(lua_State* state, const char* type) {
+    const int top = lua_gettop(state);
+    bool registered = false;
+    if (type && *type) {
+        lua_pushliteral(state, "cqyh.object_pushers");
+        lua_rawget(state, LUA_REGISTRYINDEX);
+        if (lua_istable(state, -1)) {
+            lua_pushstring(state, type);
+            lua_rawget(state, -2);
+            registered = lua_isfunction(state, -1) != 0;
+        }
+    }
+    lua_settop(state, top);
+    return registered;
+}
+}
+
 #if defined(__linux__)
 #define _snprintf snprintf
 #endif
@@ -263,6 +284,12 @@ BOOL CLuaScript::_CallFunction(const char* pcszFuncName, const char* pcszFormat,
 			{
 				void* pObj = va_arg(valist, void*);
 				char* pszClassName = va_arg(valist, char*);
+				if (pObj && !HasLuaObjectPusher(m_pLuaState, pszClassName))
+				{
+					CRI("[LUA] missing object type registration %s when calling %s",
+						pszClassName ? pszClassName : "<null>", pcszFuncName);
+					goto Exit0;
+				}
 				cqyh::lua::push_object(m_pLuaState, pObj, pszClassName);
 				nArgnum++;
 			}

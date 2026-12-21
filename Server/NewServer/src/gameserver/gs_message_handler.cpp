@@ -2506,7 +2506,21 @@ void CGSMessageHandler::OnMSMailGetSimpleAttach(PACKET_BUFFER* pPacketBuffer, UI
     if (pMsg->nItemID >= 99)
 	    nResult = poRole->GetItemBag()->AddItem(pMsg->nItemID, pMsg->nItemCount, ITEMLOG_GET_MAIL_ATTACH, 0, FALSE);
     else
-        nResult = poRole->GetItemBag()->AddMoney(pMsg->nItemID, pMsg->nItemCount, MONEYLOG_GET_MAIL_ATTACH, 0);
+    {
+        // AddMoney silently truncates at the wallet limit, but a successful
+        // result consumes the attachment. Keep the mail when it cannot be fully credited.
+        INT64 money[MONEYTYPE_COUNT], limit[MONEYTYPE_COUNT]; INT32 other[8][MONEYTYPE_COUNT];
+        if (pMsg->nItemID <= MONEYTYPE_INVALID || pMsg->nItemID >= MONEYTYPE_COUNT || pMsg->nItemCount <= 0)
+            nResult = errMailUnknown;
+        else
+        {
+            poRole->GetItemBag()->GetMoneyAllInfo(money, limit, other[0], other[1], other[2], other[3], other[4], other[5], other[6], other[7]);
+            if (money[pMsg->nItemID] + pMsg->nItemCount > limit[pMsg->nItemID])
+                nResult = errItemTotalMoneyExceeded;
+            else
+                nResult = poRole->GetItemBag()->AddMoney(pMsg->nItemID, pMsg->nItemCount, MONEYLOG_GET_MAIL_ATTACH, 0);
+        }
+    }
 
 	if (nResult == errSuccess)
 		poRole->GetProMails()->AddProcessMail(pMsg->dwMailID);
@@ -4242,7 +4256,12 @@ void CGSMessageHandler::OnMSRealMoneyBuySuccess(PACKET_BUFFER *pPacketBuffer, UI
     {
         if (poRole)
 		{
-            nAddResult = poRole->GetItemBag()->AddMoney(pMsg->nItemID, pMsg->nStackCount * pMsg->nItemCount, MONEYLOG_REAL_MONEY_SHOP, 0);
+            // Fall back to mail rather than letting AddMoney truncate a paid purchase at the wallet limit.
+            INT64 money[MONEYTYPE_COUNT], limit[MONEYTYPE_COUNT]; INT32 other[8][MONEYTYPE_COUNT];
+            poRole->GetItemBag()->GetMoneyAllInfo(money, limit, other[0], other[1], other[2], other[3], other[4], other[5], other[6], other[7]);
+            const INT64 amount = INT64(pMsg->nStackCount) * pMsg->nItemCount;
+            if (pMsg->nItemID > MONEYTYPE_INVALID && amount > 0 && amount <= ONE_TIME_MAX_MONEY && money[pMsg->nItemID] + amount <= limit[pMsg->nItemID])
+                nAddResult = poRole->GetItemBag()->AddMoney(pMsg->nItemID, INT32(amount), MONEYLOG_REAL_MONEY_SHOP, 0);
 		}
 
         if (poRole == NULL || nAddResult != errSuccess)

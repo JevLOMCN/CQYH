@@ -622,8 +622,10 @@ BOOL CMsGuild::Destory()
             tempItemInfo.Load(pItemInfo->szItemBuffer);
 
             const ITEM_DATA* itemdata = NULL;
-            if (tempItemInfo.m_nTemplateID < 99)
+            if (tempItemInfo.m_nTemplateID < 99) {
+                pItemInfo = GetStorage().GetNextConSlotItem();
                 continue;
+            }
 
             itemdata = GetItemData(tempItemInfo.m_nTemplateID);
             LOG_CHECK_ERROR(itemdata);
@@ -877,13 +879,12 @@ INT32 CMsGuild::RoleDeliverApplication(MS_ONLINE_ROLE_DATA &onlineRoleData)
     PROCESS_ERROR_RET_CODE( !_IsInGuildAppList(onlineRoleData.pRoleData->dwRoleID), errGuildAlreadyApply);
 
     // add
-    ++onlineRoleData.pRoleData->byApplicationCount;
-
     nRetCode = _AddRoleJoinGuildApp(onlineRoleData.pRoleData->dwRoleID);
     LOG_PROCESS_ERROR_RET_CODE(nRetCode, errGuildApplyGuildFailed);
+    ++onlineRoleData.pRoleData->byApplicationCount;
 
     // notify
-    nRetCode = CMessageHandler::GetInstance().DoClientGuildNotifyNtf(this, GUILD_NOTIFY_ROLE_APP, G_POS_RIGHT_INVITE);
+    nRetCode = CMessageHandler::GetInstance().DoClientGuildNotifyNtf(this, GUILD_NOTIFY_ROLE_APP, G_POS_RIGHT_RECRUIT);
     LOG_PROCESS_ERROR_RET_CODE(nRetCode, errGuildMsgError);
 
     nRetCode = CMessageHandler::GetInstance().DoClientApplyToJoinGuildAck(onlineRoleData.dwCliSessionID, m_dwID);
@@ -1538,7 +1539,9 @@ INT32 CMsGuild::Contribute(MS_ONLINE_ROLE_DATA &onlineRoleData, INT32 nType, INT
         nRetCode = AddMoney(nMoney, GUILD_CHEST_CONTRIBUTE);
         LOG_PROCESS_ERROR_RET_CODE(nRetCode, errGuildAddMoneyFailed);
         nRetCode = AddGuildChestEvent(GUILD_CHEST_CONTRIBUTE, onlineRoleData.pRoleData->dwRoleID, nMoney, 0, 0);
-        LOG_PROCESS_ERROR_RET_CODE(nRetCode, errGuildAddChestEventFailed);
+        // The vault save is committed above. A history notification failure
+        // must not turn the accepted donation into a client-retriable failure.
+        LOG_CHECK_ERROR(nRetCode);
         break;
     case GUILD_ATTR_WOOD:
         nRetCode = AddWood(nMoney);
@@ -3784,7 +3787,7 @@ INT32 CMsGuild::_DiplomatAlliance(MS_ONLINE_ROLE_DATA &onlineRoleData, CMsGuild 
     INT32   nRetCode = 0;
     INT32   nResult = errUnknownError;
     LOG_PROCESS_ERROR_RET_CODE(nTimeType > GUILD_DIPLOMAT_TIME_BEGIN && nTimeType < GUILD_DIPLOMAT_TIME_END, errGuildDiplomatTimeError);
-    PROCESS_ERROR_RET_CODE(g_GuildConfig.nAllianceConsumeMoney[nTimeType - 1] < GetMoney() , errGuildMoneyLack);
+    PROCESS_ERROR_RET_CODE(g_GuildConfig.nAllianceConsumeMoney[nTimeType - 1] <= GetMoney() , errGuildMoneyLack);
 
     PROCESS_ERROR_RET_CODE(m_nAllianceNum < GUILD_MAX_ALLIANCE_NUM, errGuildAllianceFull);
     PROCESS_ERROR_RET_CODE(pMsTargetGuild->m_nAllianceNum < GUILD_MAX_ALLIANCE_NUM, errGuildAllianceFull);
@@ -3830,7 +3833,7 @@ INT32 CMsGuild::_DiplomatEnemy(MS_ONLINE_ROLE_DATA &onlineRoleData, CMsGuild *pM
     const MAIL_TEMPLATE_DATA* mail_data = NULL;
 
     LOG_PROCESS_ERROR_RET_CODE(nTimeType > GUILD_DIPLOMAT_TIME_BEGIN && nTimeType < GUILD_DIPLOMAT_TIME_END, errGuildDiplomatTimeError);
-    PROCESS_ERROR_RET_CODE(g_GuildConfig.nEnemyConsumeMoney[nTimeType - 1] < GetMoney(), errGuildMoneyLack);
+    PROCESS_ERROR_RET_CODE(g_GuildConfig.nEnemyConsumeMoney[nTimeType - 1] <= GetMoney(), errGuildMoneyLack);
 
     LOG_PROCESS_ERROR_RET_CODE(m_nEnemyNum < GUILD_MAX_ENEMY_NUM, errGuildAllianceFull);
     LOG_PROCESS_ERROR_RET_CODE(pMsTargetGuild->m_nEnemyNum < GUILD_MAX_ENEMY_NUM, errGuildAllianceFull);

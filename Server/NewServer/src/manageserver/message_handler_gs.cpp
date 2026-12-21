@@ -1267,6 +1267,7 @@ void CMessageHandler::OnGSGuildViewStorage(PACKET_BUFFER* pPacketBuffer, UINT32 
     //LOG_PROCESS_ERROR_RET_CODE((poMsGuild->GetStorageRightByPosition(poMsGuildMember->GetPosition()) & (1 << pMsg->byStorageTag)) 
     //	|| (poMsGuild->GetStorageRightByPosition(poMsGuildMember->GetPosition()) & (1 << (pMsg->byStorageTag + 6))), errGuildNoRight);
 
+    LOG_PROCESS_ERROR_RET_CODE(pMsg->byStorageTag < GUILD_STORAGE_MAX_TAG_NUM && pMsg->byStorageTag < poMsGuild->GetLevel(), errGuildStorageTargetSlotError);
     nRetCode = CMessageHandler::GetInstance().DoClientGuildViewStorage(pOnlineRole->dwCliSessionID, poMsGuild, pMsg->byStorageTag);
     LOG_PROCESS_ERROR_RET_CODE(nRetCode, errGuildMsgError);
 
@@ -2303,7 +2304,7 @@ void CMessageHandler::OnGSErectStatue(PACKET_BUFFER* pPacketBuffer, UINT32 dwSiz
     LOG_PROCESS_ERROR(pRoleData);
 
     CServerVar::GetInstance().SetVariable(pRoleData->byGroup, svtSabacWinner0, pMsg->dwRoleID);
-    nVarValue = (pMsg->byFaceType << 24) | (pMsg->byHairType << 16) | (pMsg->byHairColor) | pMsg->bySkinColor;
+    nVarValue = static_cast<INT32>((UINT32(pMsg->byFaceType) << 24) | (UINT32(pMsg->byHairType) << 16) | (UINT32(pMsg->byHairColor) << 8) | pMsg->bySkinColor);
     CServerVar::GetInstance().SetVariable(pRoleData->byGroup, svtSabacWinner1, nVarValue);
     nVarValue = (pMsg->byTitleID << 24) | (pMsg->byRefineFx << 16);
     CServerVar::GetInstance().SetVariable(pRoleData->byGroup, svtSabacWinner2, nVarValue);

@@ -342,6 +342,8 @@ BOOL CRole::Init(UINT32 dwObjID, UINT32 dwSessionID)
     nRetCode = m_Guild.Init(this);
     LOG_PROCESS_ERROR(nRetCode);
 
+    m_Gamble.Clear();
+    m_Gamble.SetOwner(this);
     nRetCode = m_Arena.Init(this);
     LOG_PROCESS_ERROR(nRetCode);
 
@@ -2846,6 +2848,7 @@ BOOL CRole::SetLevel(INT32 nNewLevel)
 
     if (m_nLevel == nNewLevel)
         return TRUE;
+    if(nNewLevel<1 || nNewLevel>g_GWConfig.nLevelLimit)return FALSE;
 
     {
         const ROLE_LEVEL_DATA* pData = CDataManager<ROLE_LEVEL_DATA>::GetInstance().GetData(nNewLevel);
@@ -3978,7 +3981,7 @@ void CRole::UnequipMountSoul(INT32 nSlot)
 
     SetMountSoul(nSlot, 0);
 
-    if (pInfo && pInfo->m_nSoulSpellID > 0)
+    if (pInfo && pInfo->m_nSoulSpellID > 0 && GetSpellBook().GetSpellSet(pInfo->m_nSoulSpellID))
         RemoveSpell(pInfo->m_nSoulSpellID);
 
 Exit0:

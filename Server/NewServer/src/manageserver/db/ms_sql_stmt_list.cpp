@@ -99,7 +99,8 @@ SQL_STMT_DATA g_MSSqlStmtList[msqlTotal] =
 
     // "SELECT GroupID{uc}, ID{ul}, cz{uc} FROM master_cz WHERE DeleteTime IS NULL"
 	//{ 0, mysqlSelectLoginQuery, "SELECT RealMoney{ul} FROM user WHERE UserName = [s33] AND Password = [s32]" },
-	{ 0, mysqlSelectLoginQuery, "SELECT * FROM user WHERE UserName = [s33] AND Password = [s32]" },
+	// Credential checks need one explicitly typed result, not unbound SELECT *.
+	{ 0, mysqlSelectLoginQuery, "SELECT 1{ul} FROM user WHERE UserName = [s33] AND Password = [s32] LIMIT 1" },
 
     // Needs completion
     { 3, msqlSelectAuctionDeposit, "SELECT GroupID{uc}, AuctionID{ud}, RoleID{ud}, DepositPrice{l} FROM auction_deposit" },

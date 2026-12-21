@@ -752,6 +752,8 @@ BOOL CExchangeMgr::_LoadOrder(UINT8 groupid, UINT64 orderid, UINT32 ordertime, U
         else
         {
             m_orders[groupid].AddOrder(order);
+            // Restore ownership lists too, so players can see/cancel open orders after a restart.
+            (ordertype == eotBuy ? m_role_buying_order_list : m_role_selling_order_list)[roleid].push_back(order);
         }
     }
     else

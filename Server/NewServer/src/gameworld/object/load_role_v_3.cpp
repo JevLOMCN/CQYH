@@ -33,6 +33,8 @@ BOOL CRole::_Load_v_3(const char* pcData, UINT32 dwSize)
 	UINT32 dwRealDataSize = 0;
 
 	LOG_PROCESS_ERROR(pcData);
+	LOG_PROCESS_ERROR(dwSize >= sizeof(ROLE_DB_DATA));
+	LOG_PROCESS_ERROR(pRoleData->dwLen >= sizeof(ROLE_DB_DATA) && pRoleData->dwLen <= dwSize);
 	LOG_PROCESS_ERROR(pRoleData->dwVersion == 3);
 	LOG_PROCESS_ERROR(pRoleData->BlockTable[rbtBase].dwStartOffset == 0);
 
@@ -43,9 +45,11 @@ BOOL CRole::_Load_v_3(const char* pcData, UINT32 dwSize)
 	{
 		ROLE_DB_DATA_BLOCK* pBlock = &pRoleData->BlockTable[i];
 
-		const char* pcBlockData = &pRoleData->RoleData[pBlock->dwStartOffset];
 		UINT32 dwBlockSize = pBlock->dwBlockSize;
-		LOG_PROCESS_ERROR(pBlock->dwStartOffset + pBlock->dwBlockSize <= dwRealDataSize);
+		// Overflow-safe bounds check (offset + size could wrap).
+		LOG_PROCESS_ERROR(pBlock->dwStartOffset <= dwRealDataSize);
+		LOG_PROCESS_ERROR(pBlock->dwBlockSize <= dwRealDataSize - pBlock->dwStartOffset);
+		const char* pcBlockData = &pRoleData->RoleData[pBlock->dwStartOffset];
 
 		if (pBlock->dwBlockSize == 0)
 			continue;
@@ -199,7 +203,8 @@ BOOL CItemBag::Load_v_2(const char* pcData, UINT32 dwSize)
 	Item* item = NULL;
 
 	LOG_PROCESS_ERROR(pcData);
-	LOG_PROCESS_ERROR(sizeof(ROLE_DB_ITEM_DATA) + pItemData->dwItemInfoBufLen == dwSize);
+	LOG_PROCESS_ERROR(dwSize >= sizeof(ROLE_DB_ITEM_DATA));
+	LOG_PROCESS_ERROR(pItemData->dwItemInfoBufLen == dwSize - sizeof(ROLE_DB_ITEM_DATA));
 
 	Clear();
 
@@ -232,8 +237,14 @@ BOOL CItemBag::Load_v_2(const char* pcData, UINT32 dwSize)
 
 	for (UINT32 i = 0; i < pItemData->dwItemInfoCount; i++)
 	{
-		UINT32 this_buflen = iteminfo.Load(pItemData->acItemInfos + buflen);
-		LOG_PROCESS_ERROR(this_buflen > 0);
+		LOG_PROCESS_ERROR(buflen < pItemData->dwItemInfoBufLen);
+        // Pad the fixed-field legacy reader to keep it inside the item stream.
+        char itemBuffer[sizeof(ItemInfo) + 16] = {};
+        const UINT32 remaining = pItemData->dwItemInfoBufLen - buflen;
+        const UINT32 copied = remaining < sizeof(itemBuffer) ? remaining : static_cast<UINT32>(sizeof(itemBuffer));
+        memcpy(itemBuffer, pItemData->acItemInfos + buflen, copied);
+        UINT32 this_buflen = iteminfo.Load(itemBuffer);
+        LOG_PROCESS_ERROR(this_buflen > 0 && this_buflen <= copied);
 		
 		buflen += this_buflen;
 		
@@ -281,6 +292,14 @@ BOOL CItemBag::Load_v_2(const char* pcData, UINT32 dwSize)
 		if (item == NULL)
 		{
 			CRI("LoadItem Failed: RoleID:%u, GUID:%I64u, TemplateID:%d, Dur:%d", m_pOwner->GetObjID(), iteminfo.m_llGuid, iteminfo.m_nTemplateID, iteminfo.m_nCurDur);
+            // Reject a partial inventory. The wait-for-role-data failure path unlocks without saving.
+            if (CGameWorld::GetInstance().FindItem(iteminfo.m_llGuid))
+            {
+                CRI("Role load blocked: item GUID conflict role=%u guid=%I64u template=%d container=%u slot=%u",
+                    m_pOwner->GetObjID(), iteminfo.m_llGuid, iteminfo.m_nTemplateID,
+                    unsigned(iteminfo.m_byConSlot), unsigned(iteminfo.m_byItemSlot));
+                return FALSE;
+            }
 			continue;
 		}
 

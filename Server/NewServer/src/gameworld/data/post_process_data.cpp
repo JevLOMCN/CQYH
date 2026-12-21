@@ -82,8 +82,11 @@ BOOL g_ProcessEquipData(EQUIP_DATA* pData, BOOL bInit)
     if (bInit)
     {
         LOG_PROCESS_ERROR(pData->m_byIdentified == IDENTIFY_TYPE_NO || pData->m_byIdentified == IDENTIFY_TYPE_YES);
-        LOG_PROCESS_ERROR(pData->m_bySocketCountMin <= pData->m_bySocketCountMax);
-        LOG_PROCESS_ERROR(pData->m_bySocketCountMax <= MAX_SOCKET_COUNT);
+        if (pData->m_nSocketChance > 0)
+        {
+            LOG_PROCESS_ERROR(pData->m_bySocketCountMin <= pData->m_bySocketCountMax);
+            LOG_PROCESS_ERROR(pData->m_bySocketCountMax <= MAX_SOCKET_COUNT);
+        }
 
         pData->m_nNodeCount = 0;
         memset(pData->m_nNodeIDs, 0, sizeof(pData->m_nNodeIDs));

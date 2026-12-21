@@ -172,7 +172,8 @@ BOOL CGamble::Load_v_1(const char* pcData, UINT32 dwSize)
 {
 	Clear();
 	
-	ROLE_DB_GAMBLE_DATA* pGambleData = (ROLE_DB_GAMBLE_DATA*)pcData;
+	if (!pcData || dwSize < sizeof(ROLE_DB_GAMBLE_DATA)) return FALSE;
+    ROLE_DB_GAMBLE_DATA* pGambleData = (ROLE_DB_GAMBLE_DATA*)pcData;
 	for (INT32 i = 0; i < egtTotal; i++)
 	{
 		for (INT32 j = 0; j < GAMBLE_LEVEL_COUNT; j++)

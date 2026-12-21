@@ -1172,8 +1172,37 @@ std::set<INT32> setNpcID =
 
 BOOL CSceneFileMgr::_LoadSingleNpc(const SCENE_DATA* pSceneData, CSceneStaticData* pSceneStaticData, char* pData, INT32 nSize)
 {
+    // Point IDs index CScene's fixed object-ID array (m_SingleNpcObjID[MAX_SINGLE_NPC_COUNT]),
+    // independently of the record count. A small SCN block with a huge sparse ID used to
+    // allocate millions of points and later overwrite adjacent live entities.
+    if (!pSceneData || !pSceneStaticData || !pData
+        || nSize < static_cast<INT32>(offsetof(NPC_SINGLE_SPAWN_HEADER, NpcTable))) return FALSE;
+    {
+        const NPC_SINGLE_SPAWN_HEADER* header = reinterpret_cast<const NPC_SINGLE_SPAWN_HEADER*>(pData);
+        if (header->nNpcCount < 0 || header->nNpcCount >= MAX_SINGLE_NPC_COUNT
+            || static_cast<size_t>(nSize) < offsetof(NPC_SINGLE_SPAWN_HEADER, NpcTable)
+                + static_cast<size_t>(header->nNpcCount) * sizeof(NPC_SINGLE_SPAWN)) return FALSE;
+        bool used[MAX_SINGLE_NPC_COUNT] = {};
+        for (INT32 i = 0; i < header->nNpcCount; ++i)
+        {
+            const INT32 id = header->NpcTable[i].nID;
+            if (id < 0 || id >= MAX_SINGLE_NPC_COUNT || used[id])
+            {
+                ERR("Invalid/duplicate single NPC point scene=%d id=%d capacity=%d", pSceneData->nSceneID, id, MAX_SINGLE_NPC_COUNT);
+                return FALSE;
+            }
+            used[id] = true;
+        }
+    }
     auto addNewNpc = m_vecAddSpawnNpcs.find(pSceneData->nSceneID);
     auto blockNpc = m_mapBlockNpc.find(pSceneData->nSceneID);
+    if (addNewNpc != m_vecAddSpawnNpcs.end())
+        for (const auto& point : addNewNpc->second)
+            if (point.nID < 0 || point.nID >= MAX_SINGLE_NPC_COUNT)
+            {
+                ERR("Invalid additional NPC point scene=%d id=%d", pSceneData->nSceneID, point.nID);
+                return FALSE;
+            }
 
     // Additional monsters exist
     if (addNewNpc != m_vecAddSpawnNpcs.end())
@@ -2346,6 +2375,10 @@ BOOL CSceneFileMgr::_LoadTeleport()
     pFile = NULL;
 
     pnCount = (INT32*)pData;
+    LOG_PROCESS_ERROR(nFileSize >= sizeof(*pnCount));
+    LOG_PROCESS_ERROR(*pnCount >= 0 &&
+        static_cast<size_t>(*pnCount) == (nFileSize - sizeof(*pnCount)) / sizeof(SCENE_TELEPORTS) &&
+        (nFileSize - sizeof(*pnCount)) % sizeof(SCENE_TELEPORTS) == 0);
 
     pTeleportList = (SCENE_TELEPORTS*)(pData + sizeof(*pnCount));
     for (INT32 i = 0; i < *pnCount; ++i)
@@ -3108,7 +3141,7 @@ void CSceneFileMgr::Init_AdditionalProcessNpcs()
             Npc_002.nTemplateID = 3151;
             Npc_002.nX = 148963328;
             Npc_002.nY = 73465856;
-            Npc_002.nZ = 4703939;
+            Npc_002.nZ = 28048 * POINT_PER_CM; // Mir_Dg05_1 floor at the original XY
             Npc_002.nDirection = 4015;
             Npc_002.nRange = 3932160;
             Npc_002.nLevelOffset = 5;
@@ -4890,7 +4923,7 @@ void CSceneFileMgr::Init_AdditionalProcessNpcs()
             Npc_001.nTemplateID = 2175;
             Npc_001.nX = 135856128;
             Npc_001.nY = 49741824;
-            Npc_001.nZ = 4703939;
+            Npc_001.nZ = 18480 * POINT_PER_CM; // MirAct05_1 PHX walkable surface
             Npc_001.nDirection = 4015;
             Npc_001.nRange = 3932160;
             Npc_001.nLevelOffset = 5;
@@ -4909,7 +4942,7 @@ void CSceneFileMgr::Init_AdditionalProcessNpcs()
             Npc_002.nTemplateID = 2175;
             Npc_002.nX = 107937792;
             Npc_002.nY = 46465024;
-            Npc_002.nZ = 4703939;
+            Npc_002.nZ = 16672 * POINT_PER_CM; // MirAct05_1 PHX walkable surface
             Npc_002.nDirection = 4015;
             Npc_002.nRange = 3932160;
             Npc_002.nLevelOffset = 5;

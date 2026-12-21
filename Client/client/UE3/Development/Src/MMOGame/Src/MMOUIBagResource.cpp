@@ -1,5 +1,6 @@
 #include "stdafx.h"
 #include "MMOGameUIClasses.h"
+#include "SlotCapacity.h"
 #include "MMOFacade.h"
 #include "CommonGameEvents.h"
 #include "MMOMsgBoxManager.h"
@@ -230,10 +231,12 @@ void UMMOUIBagResource::BagPageRefresh()
 		return;
 	}
 
+	const INT CurCapacity=SlotCapacity::Open(pl->ItemManager,currentContainer);
+	if(CurCapacity<0 || pageId<0 || pageId>=3 || slotCountCur<0)return;
 	for( INT i =slotCountCur ; i < slotCountNext ; i++ )
 	{
 
-		INT CurCapacity = pl->ItemManager->CurCapacity(currentContainer);
+
 		UGFxObject* itemSlot = BagGroup->GetObject( FString::Printf(TEXT("slot%d_mc"),i) );
 		if( itemSlot == NULL )
 		{			
@@ -315,6 +318,7 @@ void UMMOUIBagResource::BagPageRefresh()
 
 void UMMOUIBagResource::BagPage(INT labelId)
 {
+	if(labelId<0 || labelId>=3)return;
 	pageIdCur=labelId;
 
 	if (this->GetVisible() == FALSE)
@@ -523,7 +527,7 @@ void UMMOUIBagResource::BagSlotChangeEx(INT ContainerID, INT SlotID)
 		return;
 	}
 	
-	if (pageSlotId >= ItemSlotList.Num())
+	if (!ItemSlotList.IsValidIndex(pageSlotId))
 	{
 		return;
 	}
@@ -1137,6 +1141,7 @@ void UMMOUIBagResource::ClearItemSlot( BYTE ContainerID, int SlotID)
 		return;
 
 	INT pageSlotId = GetCurrentPageSlotId(SlotID);
+	if(pageSlotId<0)return;
 
 	if( pageIdCur == 0 && SlotID >= BageResource_Page0 )
 	{
@@ -1153,7 +1158,7 @@ void UMMOUIBagResource::ClearItemSlot( BYTE ContainerID, int SlotID)
 
 	UGFxObject* itemSlot = BagGroup->GetObject( FString::Printf( TEXT("slot%d_mc") , pageSlotId ) );	
 
-	GFXPlayer->SetItemSlotData( itemSlot, NULL, ESPType_BagResource, ContainerID, SlotID );
+	if(itemSlot)GFXPlayer->SetItemSlotData( itemSlot, NULL, ESPType_BagResource, ContainerID, SlotID );
 }
 
 void UMMOUIBagResource::ASSortMaterialBag()
@@ -1251,7 +1256,7 @@ void UMMOUIBagResource::SetSellBtnEnable(BOOL v)
 
 INT UMMOUIBagResource::GetCurrentPageSlotId(INT realSlotId)
 {
-	INT id = realSlotId % UCONST_MaxBagResourceSlotCount;
+	INT id = SlotCapacity::Local(realSlotId,pageIdCur,UCONST_MaxBagResourceSlotCount);
 	
 	return id;
 }
