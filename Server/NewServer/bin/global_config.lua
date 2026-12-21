@@ -25,9 +25,8 @@ Include("globalconfig/area_config.lua");
 Include("globalconfig/gmsecurityconfig.lua");
 
 
--- Custom configuration additions
-
-Include("globalconfig/additional_spawn_npc.lua");
+-- Deployment-specific spawn customizations are not shipped in this checkout.
+-- Add a loader here only when the matching customization script is installed.
 
 --
 

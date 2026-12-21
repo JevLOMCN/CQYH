@@ -11,11 +11,12 @@ IMPLEMENT_CLASS(UMMOUIWarehouse)
 
 void UMMOUIWarehouse::ClearUI()
 {
+	if(!BagGroup)return;
 	INT cnt = MMOFacade::getSingleton().GetContainerSize(E_CONSLOT_BANK);
 	for (INT i = 0; i < cnt; ++i)
 	{
 		UGFxObject* itemSlot = BagGroup->GetObject(FString::Printf(TEXT("slot%d_mc"), i));
-		GFXPlayer->SetItemSlotData( itemSlot, NULL, ESPType_Warehouse, E_CONSLOT_BANK, i);
+		if(itemSlot)GFXPlayer->SetItemSlotData( itemSlot, NULL, ESPType_Warehouse, E_CONSLOT_BANK, i);
 	}
 }
 
@@ -206,6 +207,7 @@ void UMMOUIWarehouse::ItemDelete(INT ContainerID, INT SlotID)
 	if( ContainerID == E_CONSLOT_BANK && BagGroup )
 	{
 		UGFxObject* itemSlot = BagGroup->GetObject( FString::Printf( TEXT("slot%d_mc") , SlotID ) );
+		if(!itemSlot)return;
 		GFXPlayer->SetItemSlotData( itemSlot, NULL, ESPType_Warehouse, ContainerID, SlotID );
 	}	
 }
@@ -218,6 +220,7 @@ void UMMOUIWarehouse::BagPage(INT labelId)
 
 	MMOFacade &mmoFacade = MMOFacade::getSingleton();
 	
+	if(!BagGroup || !Player || !Player->ItemManager || !Player->ItemManager->CurCapacity.IsValidIndex(E_CONSLOT_BANK))return;
 	INT CurCapacity = Player->ItemManager->CurCapacity(E_CONSLOT_BANK);
 	for( INT i = 0 ; i < UCONST_MaxWarehouseSlotCount ; i++ )
 	{		
@@ -278,6 +281,7 @@ void UMMOUIWarehouse::BagPage(INT labelId)
 //items to gray out
 void UMMOUIWarehouse::GrayItem( BYTE ContainerID, INT SlotID, struct FClientItemInfo *pItemInfo )
 {
+	if(!BagGroup)return;
 	UGFxObject *pItemSlot = BagGroup->GetObject( FString::Printf( TEXT("slot%d_mc"), SlotID ) );
 
 	if( pItemSlot == NULL ){
@@ -576,12 +580,13 @@ void UMMOUIWarehouse::BagSlotChangeEx(BYTE ContainerID,INT SlotID)
 	UItem* tItem = FindItemTemplate(ContainerID, SlotID);
 	INT realSlot = SlotID /*- UCONST_MaxWarehouseSlotCount * labelId*/;
 
-  	if( realSlot > ItemSlotList.Num() )
+  	if( !ItemSlotList.IsValidIndex(realSlot) )
 	{
 		return;
 	}
 
 	UGFxObject* ItemSlot = ItemSlotList(realSlot);
+	if(!ItemSlot)return;
 
 	if(tItem == NULL )
 	{

@@ -40,6 +40,8 @@ command_cache = {};
 function OnMSGMCommand(command, self_id, self_name)
 	local fstr;
 	local target_id = self_id;
+	-- The client may include the chat command prefix in the GM packet.
+	command = string.gsub(command, '^%.', '');
 
 	command = command..' ';
 	local func = string.lower(string.match(command, "%s*([_(),%w]+)%s*"));

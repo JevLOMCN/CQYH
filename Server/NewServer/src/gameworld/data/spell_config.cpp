@@ -68,7 +68,6 @@ CSpellTemplate* CSpellConfig::FindSpellTemplate(INT32 nSpellID, INT32 nSpellLeve
 
 CSpellTemplate* CSpellConfig::SetSpellTemplate(INT32 nSpellID, INT32 nSpellLevel, INT32 nRuneID, const SPELL_ENTRY* pData)
 {
-	INT32 nHighestLevel = 0;
 	INT32 nRetCode = 0;
 
 	CSpellTemplate* t = FindSpellTemplate(nSpellID, nSpellLevel, nRuneID);
@@ -85,10 +84,13 @@ CSpellTemplate* CSpellConfig::SetSpellTemplate(INT32 nSpellID, INT32 nSpellLevel
 
 	t->SetIDLevelRune(nSpellID, nSpellLevel, nRuneID);
 
-	nHighestLevel = GetHighestLevel(nSpellID);
-
-	if(nHighestLevel = 0 || nHighestLevel < nSpellLevel)
-		m_SpellLevelMap[nSpellID] = nSpellLevel;
+	// Missing entries must include constant rank-zero child skills. The old
+	// assignment/boolean expression skipped them because the getter defaults to 1.
+	{
+		const auto highest = m_SpellLevelMap.find(nSpellID);
+		if(highest == m_SpellLevelMap.end() || highest->second < nSpellLevel)
+			m_SpellLevelMap[nSpellID] = nSpellLevel;
+	}
 
 	return t;
 Exit0:

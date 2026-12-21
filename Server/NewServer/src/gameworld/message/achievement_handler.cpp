@@ -4,6 +4,9 @@
 #include "role.h"
 #include "game_world.h"
 #include "server_def.h"
+#include "achievement_data.h"
+#include "role_db_def.h"
+#include <cstring>
 
 #ifndef _ROBOT
 
@@ -42,6 +45,7 @@ void CCliMessageHandler::OnCompareAchievement(CRole* pRole, const char* pData)
 	INT32 nResult = errUnknownError;
 
 	INT64 llDistance = 0;
+	INT64 llAllowedDistance = 0;
 	CRole* pTarget = NULL;
 
 	C2G_COMPARE_ACHIEVEMENT* pMsg = (C2G_COMPARE_ACHIEVEMENT*)pData;
@@ -53,11 +57,11 @@ void CCliMessageHandler::OnCompareAchievement(CRole* pRole, const char* pData)
 	LOG_PROCESS_ERROR_RET_CODE((pRole->GetSceneTempID() == pTarget->GetSceneTempID()), errAchievementPlayerNotInSameScene);
 	LOG_PROCESS_ERROR_RET_CODE((pRole->GetSceneID() == pTarget->GetSceneID()), errAchievementPlayerNotInSameScene);
 
-	llDistance = g_GWConfig.nCompareAchievementDistance * POINT_PER_CM;
-	llDistance *= llDistance;
+	llAllowedDistance = static_cast<INT64>(g_GWConfig.nCompareAchievementDistance) * POINT_PER_CM;
+	llAllowedDistance *= llAllowedDistance;
 
 	llDistance = pRole->GetDistance3D(pTarget);
-	PROCESS_ERROR_RET_CODE((llDistance <= llDistance), errAchievementPlayerTooFar);
+	PROCESS_ERROR_RET_CODE((llDistance <= llAllowedDistance), errAchievementPlayerTooFar);
 
 	nRetCode = CCliMessageHandler::GetInstance().DoCompareAchievement(pRole, pTarget);
 	LOG_PROCESS_ERROR(nRetCode);
@@ -135,7 +139,9 @@ BOOL CCliMessageHandler::DoCompareAchievement(CRole* pRole, CRole* pTargetRole)
 	pMsg->wMsg = g2c_compare_achievement;
 	pMsg->dwRoleID = pTargetRole->GetObjID();
 	
-	pTargetRole->GetAchievementList().Save(pMsg->acAchievement, dwSize);
+	std::memset(pMsg->acAchievement, 0, sizeof(ROLE_DB_ACHIEVEMENT_DATA));
+	nRetCode = pTargetRole->GetAchievementList().Save(pMsg->acAchievement, dwSize);
+	LOG_PROCESS_ERROR(nRetCode);
 
 	pMsg->nCount = pTargetRole->GetAchievementList().GetCompletedCount();
 	pMsg->wSize = (UINT16)(sizeof(G2C_COMPARE_ACHIEVEMENT) + dwSize);
@@ -233,6 +239,7 @@ BOOL CCliMessageHandler::DoSyncAchievementList(CRole* pRole)
 
 	pMsg->wMsg = g2c_sync_achievement_list;
 
+	std::memset(pMsg->szData, 0, sizeof(ROLE_DB_ACHIEVEMENT_DATA));
 	nRetCode = rAchievementList.Save(pMsg->szData, dwSize);
 	LOG_PROCESS_ERROR(nRetCode);
 

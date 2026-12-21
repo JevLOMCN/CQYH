@@ -249,7 +249,7 @@ void CCliMessageHandler::OnQueryRolePow(CRole* poRole, const char* pData)
 	C2G_QUERY_ROLE_POW* pMsg = (C2G_QUERY_ROLE_POW*)pData;
 
 	CRole* poTargetRole = CGameWorld::GetInstance().FindValidRole(pMsg->dwRoleID);
-	LOG_PROCESS_ERROR(poRole);
+	LOG_PROCESS_ERROR(poTargetRole);
 
 	PROCESS_ERROR(poRole->GetDistance3D(poTargetRole) <= REGION_WIDTH * REGION_WIDTH);
 
@@ -637,6 +637,7 @@ BOOL CCliMessageHandler::DoCharPassiveMove(CCharacter* poChar, INT32 nDuration)
 	pMsg->byMoveState = poChar->GetMoveState();
 	pMsg->wDestX = ConvertCoordS2N(poChar->GetX());
 	pMsg->wDestY = ConvertCoordS2N(poChar->GetY());
+	pMsg->wDestZ = ConvertCoordS2N(poChar->GetZ());
     pMsg->wFaceDirection = (UINT16)poChar->GetFaceDirection();
 
 	pMsg->wDuration = nDuration;
@@ -1176,7 +1177,7 @@ BOOL CCliMessageHandler::DoSyncNpcData(CRole* poRole, CNpc* poDataNpc, UINT32 dw
 	pMsg->byLevel = poDataNpc->GetLevel(); 
 
 	dwNewCRC = crc32(0, (const Bytef*)pMsg, sizeof(G2C_SYNC_NPC_DATA));
-	if (dwNewCRC != dwCRC)
+	if (dwCRC == 0 || dwNewCRC != dwCRC)
 	{
 		nRetCode = m_poNotifier->SendToUser(poRole->GetSessionID(), (PACKET_BUFFER*)pMsg, sizeof(G2C_SYNC_NPC_DATA));
 		LOG_PROCESS_ERROR(nRetCode);
@@ -1259,7 +1260,7 @@ BOOL CCliMessageHandler::DoSyncPetData(CRole* poRole, CNpc *poDataNpc, UINT32 dw
     }
     
     dwNewCRC = crc32(0, (const Bytef*)pMsg, sizeof(G2C_SYNC_NPC_EX_DATA));
-    if (dwNewCRC != dwCRC)
+    if (dwCRC == 0 || dwNewCRC != dwCRC)
     {
         nRetCode = m_poNotifier->SendToUser(poRole->GetSessionID(), (PACKET_BUFFER*)pMsg, sizeof(G2C_SYNC_NPC_EX_DATA));
         LOG_PROCESS_ERROR(nRetCode);
@@ -1290,6 +1291,10 @@ BOOL CCliMessageHandler::DoSyncRoleAttrData(CRole* poRole, CRole* poTargetRole, 
 	pMsg = (G2C_SYNC_ROLE_ATTR_DATA*)m_poPacketAllocator->Alloc(nSize);
 	LOG_PROCESS_ERROR(pMsg);
 
+    // ATTR_DATA inherits a message header; initialize all records, including
+    // unused ID0/header bytes, before CRC and the detail-cache reply.
+    memset(pMsg, 0, nSize);
+
 	pMsg->wMsg = g2c_sync_role_attr_data;
 	pMsg->wSize = nSize;
 	pMsg->dwRoleID = poTargetRole->GetObjID();
@@ -1303,7 +1308,7 @@ BOOL CCliMessageHandler::DoSyncRoleAttrData(CRole* poRole, CRole* poTargetRole, 
 
 	dwNewCRC = crc32(0, (const Bytef*)pMsg, pMsg->wSize);
 
-	if (dwNewCRC != dwCRC)
+	if (dwCRC == 0 || dwNewCRC != dwCRC)
 	{
 		nRetCode = m_poNotifier->SendToUser(poRole->GetSessionID(), (PACKET_BUFFER*)pMsg, pMsg->wSize);
 		LOG_PROCESS_ERROR(nRetCode);
@@ -1485,7 +1490,7 @@ BOOL CCliMessageHandler::DoSyncHeroData(CRole* poRole, CHero* poHero, UINT32 dwC
 	poRole->GetItemBag()->GetHeroAppearance(pMsg->anAvatar);
 
 	dwNewCRC = crc32(0, (const Bytef*)pMsg, sizeof(G2C_SYNC_HERO_DATA));
-	if (dwNewCRC != dwCRC)
+	if (dwCRC == 0 || dwNewCRC != dwCRC)
 	{
 		nRetCode = m_poNotifier->SendToUser(poRole->GetSessionID(), (PACKET_BUFFER*)pMsg, sizeof(G2C_SYNC_HERO_DATA));
 		LOG_PROCESS_ERROR(nRetCode);

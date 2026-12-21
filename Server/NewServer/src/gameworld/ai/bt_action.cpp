@@ -1215,7 +1215,7 @@ INT32 bfPetChase(BTCustomCtx* pCtx, INT32 nParam[])
     if (pData->nBornType == petBornByMage)
     {
         nChaseThreshold = pCtx->poChar->GetAIProcessor()->GetVariable(PET_AI_MAGE_CHASE_THRESHOLD);
-        nPreferDistance = nChaseThreshold = pCtx->poChar->GetAIProcessor()->GetVariable(PET_AI_MAGE_PREFER_DISTANCE);
+        nPreferDistance = pCtx->poChar->GetAIProcessor()->GetVariable(PET_AI_MAGE_PREFER_DISTANCE);
     }
 
     nRetCode = pCtx->poChar->GetAIProcessor()->Chase(nPreferDistance, nChaseThreshold, nChaseDelayFrame);

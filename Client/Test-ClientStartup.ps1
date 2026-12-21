@@ -12,6 +12,10 @@ param(
 
 $ErrorActionPreference = 'Stop'
 $engine = Join-Path $PSScriptRoot 'client/UE3'
+$mapConfiguration = Get-Content (Join-Path $engine 'MMOGame/Config/DefaultEngine.ini') -Raw
+$mapMatch = [regex]::Match($mapConfiguration, '(?m)^Map=([^\r\n]+)\.udk\s*$')
+if (!$mapMatch.Success) { throw 'Cannot determine configured login map.' }
+$loginMapPattern = [regex]::Escape($mapMatch.Groups[1].Value)
 $resultsDirectory = Join-Path $engine 'Development/Intermediate/StartupTests'
 New-Item -ItemType Directory -Force $resultsDirectory | Out-Null
 $results = @()
@@ -57,7 +61,7 @@ foreach ($architecture in $Platform) {
                 }
                 if ($text -match 'Critical:|=== Critical error:|Assertion failed:') { $reason = 'Fatal startup error in log'; break }
                 $process.Refresh()
-                if ($text -match 'Initializing Engine Completed' -and $text -match 'finished loading, Login_n_MS' -and $process.MainWindowHandle -ne 0 -and $process.Responding) {
+                if ($text -match 'Initializing Engine Completed' -and $text -match "finished loading, $loginMapPattern" -and $process.MainWindowHandle -ne 0 -and $process.Responding) {
                     if ($null -eq $readySince) { $readySince = $timer.Elapsed.TotalSeconds }
                     if ($timer.Elapsed.TotalSeconds - $readySince -ge $StableSeconds) {
                         $title = $process.MainWindowTitle

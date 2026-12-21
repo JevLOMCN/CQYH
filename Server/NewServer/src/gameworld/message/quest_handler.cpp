@@ -333,7 +333,7 @@ void CCliMessageHandler::OnTalkToNpc(CRole* poRole, const char* pData)
 	LOG_PROCESS_ERROR(pQuestData);
 
 	LOG_PROCESS_ERROR(pQuestData->nTalkNpcID == poNpc->GetNpcData()->nTemplateID);
-	LOG_PROCESS_ERROR(pQuestData->nTalkVarID <= MAX_VARIABLE_PER_QUEST);
+	LOG_PROCESS_ERROR(pQuestData->nTalkVarID >= 0 && pQuestData->nTalkVarID < MAX_VARIABLE_PER_QUEST);
 
 	nRetCode = poRole->GetQuestList().CheckNpc(poNpc->GetNpcData()->nTemplateID, qatNpc);
 	LOG_PROCESS_ERROR(nRetCode);
@@ -367,16 +367,16 @@ void CCliMessageHandler::OnExploreZone(CRole* poRole, const char* pData)
 
 	LOG_PROCESS_ERROR(pcZone);
 	LOG_PROCESS_ERROR(pcGrid);
-	LOG_PROCESS_ERROR(pcGrid->bQuest);
+	// Passive movement reports can race a portal. A non-quest grid is normal.
+    if (!pcGrid->bQuest) return;
 
 	for (INT32 nIndex = 0; (nIndex < MAX_QUEST_PER_ZONE) && (pcZone->nQuestID[nIndex] != INVALID_QUEST_ID); nIndex++)
 	{
 		pQuestData = CDataManager<QUEST_DATA>::GetInstance().GetData(pcZone->nQuestID[nIndex]);
-		LOG_PROCESS_ERROR(pQuestData);
+		if (!pQuestData) continue;
+        pAcceptedQuest = poRole->GetQuestList().GetAcceptedQuest(pQuestData->nQuestID);
 
-		pAcceptedQuest = poRole->GetQuestList().GetAcceptedQuest(pQuestData->nQuestID);
-
-		if (pAcceptedQuest)
+		if (pAcceptedQuest && pQuestData->nExploreVarID >= 0 && pQuestData->nExploreVarID < MAX_VARIABLE_PER_QUEST)
 		{
 			poRole->GetQuestList().SetVariable(pAcceptedQuest, pQuestData->nExploreVarID, 1);
 			break;
@@ -807,12 +807,11 @@ BOOL CCliMessageHandler::DoSyncDailyQuest(CRole* poRole, BOOL bClearCDTime)
 
 	memset(pMsg->nQuestID, 0, sizeof(pMsg->nQuestID));
 
-	for (INT32 nIndex = 0; nIndex < MAX_REWARD_QUEST_COUNT_PER_GROUP; nIndex++)
+	for (INT32 nIndex = 0; nIndex < MAX_REWARD_QUEST_COUNT_PER_GROUP && nQuestIndex < MAX_REWARD_QUEST_COUNT_PER_ROLE; nIndex++)
 	{
 		if ((poRole->GetQuestList().GetRewardQuest() & ((UINT64)1<<nIndex)) && !(poRole->GetQuestList().GetRewardCompleted() & ((UINT64)1<<nIndex)))
 		{
 			pMsg->nQuestID[nQuestIndex] = CDailyQuestMgr::GetInstance().GetQuestIDByIndex(poRole->GetQuestList().GetRewardIndex(), nIndex);
-			LOG_PROCESS_ERROR(nQuestIndex < MAX_REWARD_QUEST_COUNT_PER_ROLE);
 
 			nQuestIndex++;
 		}		

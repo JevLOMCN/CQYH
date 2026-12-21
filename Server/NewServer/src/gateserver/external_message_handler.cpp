@@ -152,7 +152,14 @@ void CExternalMessageHandler::OnRecv(ISocketSession* pSocketSession, PACKET_BUFF
 	g_ChangeStatisInfo(statExternalPacketIncome, 1);
 
 	if (CGTSessionMgr::GetInstance().GetServerState() != sgsAllReady)
+	{
+		// The handler owns the received packet; release it before refusing.
+		if (pPacketBuffer)
+			m_pPacketAllocator->Free(pPacketBuffer);
+		if (pSocketSession)
+			pSocketSession->Close();
 		return;
+	}
 
 	LOG_PROCESS_ERROR(pSocketSession);
 	LOG_PROCESS_ERROR(pPacketBuffer);
@@ -554,6 +561,9 @@ void CExternalMessageHandler::DoCreateRoleAck(UINT32 dwSessionID, CHAR BaseData[
 
 	T2C_CREATE_ROLE_ACK* pMsg = (T2C_CREATE_ROLE_ACK*)m_pPacketAllocator->Alloc(sizeof(T2C_CREATE_ROLE_ACK));
 	LOG_PROCESS_ERROR(pMsg);
+	// Pooled packets are not zeroed. New roles have no saved refinement/delete
+	// metadata yet; do not serialize stale bytes from a previous allocation.
+	memset(pMsg, 0, sizeof(*pMsg));
 
 	pBaseData = (ROLE_DB_BASE_DATA*)BaseData;
 
@@ -907,7 +917,11 @@ BOOL CExternalMessageHandler::OnDeleteRole(CLIENT_SESSION* pSession, PACKET_BUFF
 		if (pSession->RoleList[i].byDeleted == 1)
 			nDeletedRoles++;
 	}
-	LOG_PROCESS_ERROR(nDeletedRoles < MAX_DELETE_ROLE_PER_USER);
+	if (nDeletedRoles >= MAX_DELETE_ROLE_PER_USER)
+	{
+		DoErrorNotify(pSession->dwSessionID, errLoginCreateRoleTooMany, MAX_DELETE_ROLE_PER_USER, nDeletedRoles);
+		return TRUE; // Expected capacity refusal; keep selection state and connection.
+	}
 
 	nRetCode = CInternalMessageHandler::GetInstance().DoDBDeleteRole(pSession->dwSessionID, pMsg->dwRoleID);
 	LOG_PROCESS_ERROR(nRetCode);
@@ -948,7 +962,11 @@ BOOL CExternalMessageHandler::OnUnDeleteRole(CLIENT_SESSION* pSession, PACKET_BU
 		if (pSession->RoleList[i].byDeleted == 0)
 			nUsableRoles++;
 	}
-	LOG_PROCESS_ERROR(nUsableRoles < MAX_USABLE_ROLE_PER_USER);
+	if (nUsableRoles >= MAX_USABLE_ROLE_PER_USER)
+	{
+		DoErrorNotify(pSession->dwSessionID, errLoginCreateRoleTooMany, MAX_USABLE_ROLE_PER_USER, nUsableRoles);
+		return TRUE;
+	}
 
 	nRetCode = CInternalMessageHandler::GetInstance().DoDBUnDeleteRole(pSession->dwSessionID, pMsg->dwRoleID);
 	LOG_PROCESS_ERROR(nRetCode);

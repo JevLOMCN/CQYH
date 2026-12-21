@@ -660,6 +660,8 @@ BOOL CDBMessageHandler::DoGSLoadLockRoleDataAck(
     D2G_LOAD_LOCK_ROLE_DATA_ACK* pMsg = (D2G_LOAD_LOCK_ROLE_DATA_ACK*)m_pPacketAllocator->Alloc(MAX_MESSAGE_SIZE);
     LOG_PROCESS_ERROR(pMsg);
 
+    static_assert(DATA_SIZE + sizeof(D2G_LOAD_LOCK_ROLE_DATA_ACK) <= MAX_MESSAGE_SIZE);
+    LOG_PROCESS_ERROR(pData && dwDataSize <= DATA_SIZE);
     pMsg->wMsg = d2g_load_lock_role_data_ack;
     pMsg->dwClientSessionID = dwClientSessionID;
     pMsg->dwRoleID = dwRoleID;
@@ -1323,6 +1325,11 @@ void CDBMessageHandler::OnGSSaveRoleData(PACKET_BUFFER* pPacketBuffer, UINT32 dw
         dbrole->m_lockstate == CDBRole::LOCK_STATE_UNLOCKING_AND_LOCKING ||
         dbrole->m_lockstate == CDBRole::LOCK_STATE_LOCKED);
 
+    static_assert(DATA_SIZE + sizeof(G2D_SAVE_ROLE_DATA) <= MAX_MESSAGE_SIZE);
+    LOG_PROCESS_ERROR(dwSize >= sizeof(G2D_SAVE_ROLE_DATA));
+    LOG_PROCESS_ERROR(pMsg->dwDataSize <= dwSize - sizeof(G2D_SAVE_ROLE_DATA));
+    if (pMsg->dwDataSize > DATA_SIZE)
+        CRI("Role save exceeds DB capacity: role=%u bytes=%u limit=%u", pMsg->dwRoleID, pMsg->dwDataSize, DATA_SIZE);
     bRet = dbrole->SaveData(pMsg->RoleData, pMsg->dwDataSize);
     LOG_PROCESS_ERROR(bRet);
 

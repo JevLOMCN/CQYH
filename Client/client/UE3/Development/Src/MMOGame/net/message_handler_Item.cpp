@@ -7,6 +7,7 @@
 #include "MMOFacade.h"
 #include "LinkManager.h"
 #include "MMOGameUIClasses.h"
+#include "SlotCapacity.h"
 #include "money_def.h"
 #include "MMOChatManager.h"
 #include "CommonGameEvents.h"
@@ -500,6 +501,8 @@ void CMessageHandler::Parse_g2c_sync_container_sizes(const char* buf, UINT32 siz
 	G2C_SYNC_CONTAINER_SIZES* msg = (G2C_SYNC_CONTAINER_SIZES*)buf;
 	if (!buf || size < sizeof(G2C_SYNC_CONTAINER_SIZES))
 		return;
+	for(INT bag=0;bag<CONSLOT_COUNT;++bag)
+		if(SlotCapacity::Total(bag) && msg->abySizes[bag]>SlotCapacity::Total(bag))return;
 	
 	MMOFacade::getSingleton().SetContainerSize( msg->abySizes );
 
@@ -507,7 +510,8 @@ void CMessageHandler::Parse_g2c_sync_container_sizes(const char* buf, UINT32 siz
 	AMMOPlayer* player = Cast<AMMOPlayer>(MMOFacade::getSingleton().GetMainActor());
 	if( player && player->ItemManager )
 	{
-		//	player->eventCreateItemManager();
+		if(player->ItemManager->CurCapacity.Num()<CONSLOT_COUNT)
+			player->ItemManager->CurCapacity.AddZeroed(CONSLOT_COUNT-player->ItemManager->CurCapacity.Num());
 		//player->ItemManager->CurCapacity(CONSLOT_EQUIPMENT)= msg->abySizes[CONSLOT_EQUIPMENT];
 		player->ItemManager->CurCapacity(CONSLOT_DEFAULT) = msg->abySizes[CONSLOT_DEFAULT];
 		//player->ItemManager->CurCapacity(CONSLOT_MATERIAL) = msg->abySizes[CONSLOT_MATERIAL];
@@ -523,7 +527,7 @@ void CMessageHandler::Parse_g2c_sync_container_sizes(const char* buf, UINT32 siz
 	
 		player->ItemManager->BagItemList.AddZeroed( UCONST_MaxBagSlotTotalCount ); 
 		player->ItemManager->BagQuestList.AddZeroed( UCONST_MaxBagSlotTotalCount ); //��������
-		player->ItemManager->BagBankList.AddZeroed( UCONST_MaxWarehouseSlotCount );
+		player->ItemManager->BagBankList.AddZeroed( SlotCapacity::Total(E_CONSLOT_BANK) ); // Sized for the largest bank the client accepts, so a larger server bank cannot index past the array.
 		player->ItemManager->BagDepositList.AddZeroed( /*UCONST_MaxBagDepositCount*/DEPOSIT_ITEM_SLOT_TOTAL ); 
 		player->ItemManager->BagResourceList.AddZeroed(UCONST_MaxBagResourceSlotTotalCount);
 
@@ -961,13 +965,43 @@ void CMessageHandler::Parse_g2c_equip_dur_change(const char* buf, UINT32 size)
 	MMOFacade::getSingleton().UpdateItemDurability( msg->byConSlot, msg->byEquipSlot, msg->nDur );
 }
 //------------------------------------------------------------------------------
+// Validate both slots before the facade changes ownership or notifies UI.
+static UBOOL ValidSwapSlot(UItemManager* Items, BYTE Bag, INT Slot)
+{
+	switch (Bag)
+	{
+	case E_CONSLOT_DEFAULT: return SlotCapacity::Addressable(Items,Bag,Slot);
+	case E_CONSLOT_RESOURCE: return SlotCapacity::Addressable(Items,Bag,Slot);
+	case E_CONSLOT_BANK: return SlotCapacity::Addressable(Items,Bag,Slot);
+	case E_CONSLOT_DEPOSIT: return Items->BagDepositList.IsValidIndex(Slot);
+	case E_CONSLOT_HERO_EQUIPMENT: return Items->BagHeroList.IsValidIndex(Slot);
+	case E_CONSLOT_HERO_EQUIPPED: return Items->EquippedItemList_Hero.IsValidIndex(Slot);
+	case E_CONSLOT_EQUIPPED: return Items->EquippedItemList_Normal.IsValidIndex(Slot);
+	default: return FALSE;
+	}
+}
+
 void CMessageHandler::Parse_g2c_item_swap(const char* buf, UINT32 size)
 {
-	G2C_ITEM_SWAP* msg = (G2C_ITEM_SWAP*)buf;
 	if (!buf || size < sizeof(G2C_ITEM_SWAP))
+	{
+		MMOUI::GetUIManager()->SetItemSlotWaitingState(FALSE);
 		return;
+	}
+	G2C_ITEM_SWAP* msg = (G2C_ITEM_SWAP*)buf;
 	AMMOActor* player = MMOFacade::getSingleton().GetMainActor();
 	AMMOPlayerController* ctrl = MMOFacade::getSingleton().GetMainController();
+	const BYTE Src = msg->bySrcConSlot, Dst = msg->byDstConSlot;
+	if (!player || !player->ItemManager ||
+		!ValidSwapSlot(player->ItemManager, Src, msg->bySrcItemSlot) ||
+		!ValidSwapSlot(player->ItemManager, Dst, msg->byDstItemSlot) ||
+		((Src == CONSLOT_EQUIPPED || Src == CONSLOT_HERO_EQUIPPED) && Dst != CONSLOT_DEFAULT) ||
+		((Dst == CONSLOT_EQUIPPED || Dst == CONSLOT_HERO_EQUIPPED) && Src != CONSLOT_DEFAULT))
+	{
+		warnf(NAME_Warning, TEXT("[ItemSwap] rejected %d.%d -> %d.%d"), Src, msg->bySrcItemSlot, Dst, msg->byDstItemSlot);
+		MMOUI::GetUIManager()->SetItemSlotWaitingState(FALSE);
+		return;
+	}
 	debugf( TEXT("[CMessageHandler::Parse_g2c_item_swap] [%d.%d] -> [%d.%d]"), 
 		msg->bySrcConSlot, msg->bySrcItemSlot, msg->byDstConSlot, msg->byDstItemSlot );
 
@@ -1189,9 +1223,13 @@ void CMessageHandler::Parse_g2c_sign_item(const char* buf, UINT32 size)
 //--------------------------------------------------------------------------------------------------------------------------------------------
 void CMessageHandler::Parse_g2c_container_size_change(const char* buf, UINT32 size)
 {
+	if(!buf || size<sizeof(G2C_CONTAINER_SIZE_CHANGE))return;
 	G2C_CONTAINER_SIZE_CHANGE* msg = (G2C_CONTAINER_SIZE_CHANGE*)buf;
-	if (!buf || size < sizeof(G2C_CONTAINER_SIZE_CHANGE))
+	const INT total=SlotCapacity::Total(msg->byConSlot);
+	if(msg->byConSlot>=CONSLOT_COUNT || (total && msg->byConSize>total)){
+		MMOUI::GetUIManager()->SetItemSlotWaitingState(FALSE);
 		return;
+	}
 
 	
 
@@ -1201,6 +1239,10 @@ void CMessageHandler::Parse_g2c_container_size_change(const char* buf, UINT32 si
 	if( player && player->ItemManager )
 	{
 
+		if(!player->ItemManager->CurCapacity.IsValidIndex(msg->byConSlot)){
+			MMOUI::GetUIManager()->SetItemSlotWaitingState(FALSE);
+			return;
+		}
 		player->ItemManager->CurCapacity(msg->byConSlot)= msg->byConSize;
 		
 		// 成就系统监听: 仓库，背包格子数量变	

@@ -211,7 +211,9 @@ void CDoodad::_OnOpen(CCharacter* poChar)
 		if (m_pDoodadData->nRequireItemID != INVALID_OBJECT_ID && m_pDoodadData->bCostItem)
 		{
 			nRetCode = poRole->GetItemBag()->DeleteItemId(m_pDoodadData->nRequireItemID, 1, ITEMLOG_OPEN_DOODAD, FALSE, 0);
-			LOG_PROCESS_ERROR(nRetCode);
+			// DeleteItemId returns error codes, including positive failures.
+			// Keep the object and its remaining uses when payment is rejected.
+			if (nRetCode != errSuccess) return;
 		}
 
 		switch (m_pDoodadData->nType)
@@ -232,7 +234,7 @@ void CDoodad::_OnOpen(CCharacter* poChar)
 	}
 
     pDropData = CDataManager<DOODAD_DROP_DATA>::GetInstance().GetData(m_pDoodadData->nTemplateID);
-	if (pDropData)
+	if (poRole && pDropData)
 	{
 		nRetCode = CDropGenerator::GetInstance().GenerateDrops(poRole->GetServerGroup(),
             pDropData->DropChanceData, pDropData->nChanceCount,

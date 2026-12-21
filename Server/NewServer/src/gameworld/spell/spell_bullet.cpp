@@ -227,7 +227,7 @@ BOOL CBullet::OnCreate(CSpellInstance* poSpell, CCharacter* poCaster, CCharacter
 	m_oSpellFlag = poSpell->GetFlagBits();
 	m_nSpellSerial = poSpell->GetSpellSerial();
 
-	poSpell->GetScanner().GetTargetPt(m_llTargetX, m_llTargetX, m_llTargetZ);
+	poSpell->GetScanner().GetTargetPt(m_llTargetX, m_llTargetY, m_llTargetZ);
 
 	nRetCode = _OnCreate(poSpell->GetData(), poSpell->GetExParam(), poCaster, poTarget, poFromObj);
 	PROCESS_ERROR(nRetCode);

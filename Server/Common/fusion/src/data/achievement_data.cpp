@@ -12,6 +12,7 @@ BOOL ACHIEVEMENT_DATA::ReadLine(INT32& rnID, const char*& rpcszName, ACHIEVEMENT
 	READ_START();
 
 	READ_INT("ID", nAchievementID);
+	LOG_PROCESS_ERROR(pData->nAchievementID >= 0 && pData->nAchievementID < ACHIEVEMENT_MAX);
 	READ_STR("Name", szName);
 	READ_INT("PreAchievementID1", nPreAchievementID1);
 	READ_INT("PreAchievementID2", nPreAchievementID2);	
@@ -159,6 +160,7 @@ BOOL CAchievementIndexData::Init(void)
 			}
 
 			wIdCount = pawAchievementId[nCondType][0];
+			LOG_PROCESS_ERROR(wIdCount < ACHIEVEMENT_MAX - 1);
 			pawAchievementId[nCondType][wIdCount + 1] = pData->nAchievementID;
 			++pawAchievementId[nCondType][0];
 			

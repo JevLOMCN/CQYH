@@ -23,6 +23,12 @@ char serviceName[] = "certification server";
 constexpr wchar_t serviceNameWide[] = L"certification server";
 std::atomic_bool stopRequested{false};
 std::atomic_bool consoleMode{false}; // "/console": run in the foreground instead of under the SCM
+BOOL WINAPI consoleControl(DWORD control)
+{
+    if (control != CTRL_C_EVENT && control != CTRL_BREAK_EVENT) return FALSE;
+    stopRequested = true;
+    return TRUE;
+}
 std::atomic<DWORD> serviceError{NO_ERROR};
 std::mutex statusMutex;
 SERVICE_STATUS_HANDLE statusHandle = nullptr;
@@ -235,10 +241,19 @@ int APIENTRY WinMain(HINSTANCE, HINSTANCE, LPSTR command, int)
     {
         if (_stricmp(command, "/install") == 0) return Install() ? 0 : 1;
         if (_stricmp(command, "/uninstall") == 0) return Uninstall() ? 0 : 1;
-        if (_stricmp(command, "/console") == 0)
+        if (_stricmp(command, "/console") == 0 || _stricmp(command, "/console-visible") == 0)
         {
+            const bool visible = _stricmp(command, "/console-visible") == 0;
             consoleMode = true;
-            return serve() ? 0 : 1;
+            if (!GetConsoleWindow())
+            {
+                if (!AllocConsole()) return 1;
+            }
+            ShowWindow(GetConsoleWindow(), visible ? SW_SHOWNORMAL : SW_HIDE);
+            if (!SetConsoleCtrlHandler(consoleControl, TRUE)) return 1;
+            const bool success = serve();
+            SetConsoleCtrlHandler(consoleControl, FALSE);
+            return success ? 0 : 1;
         }
         SERVICE_TABLE_ENTRYA table[]{{serviceName, ServiceMain}, {nullptr, nullptr}};
         return StartServiceCtrlDispatcherA(table) && serviceError == NO_ERROR ? 0 : 1;

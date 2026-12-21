@@ -1268,10 +1268,12 @@ INT32 ModifierBullet_042(void* poTarget, BOOL bIsRollingBack, INT32 nParam1, INT
     caster = CGameWorld::GetInstance().FindValidCharacter(poBullet->GetCasterID());
     PROCESS_SUCCESS(caster == NULL);
 
-    poAura = caster->GetFirstAura(nParam1);
-    PROCESS_SUCCESS(poAura == NULL);
-
-    caster->RemoveAura(poAura, TRUE);
+    if (nParam1 > 0)
+    {
+        poAura = caster->GetFirstAura(nParam1);
+        PROCESS_SUCCESS(poAura == NULL);
+        caster->RemoveAura(poAura, TRUE);
+    }
 
     if (nParam2 > 0)
     {

@@ -1012,7 +1012,7 @@ INT32 CItemBag::SplitItem(UINT8 srcconslot, UINT8 srcitemslot, UINT8 dstconslot,
         LOG_PROCESS_ERROR_RET_CODE(!m_pOwner->GetTrade()->IsTradeItem(dstconslot, dstitemslot), errItemTrading);
     }
     LOG_PROCESS_ERROR_RET_CODE(_CheckValidItemPos(srcconslot, srcitemslot), errItemInvalidPos);
-    LOG_PROCESS_ERROR_RET_CODE(_CheckValidItemPos(srcconslot, srcitemslot), errItemInvalidPos);
+    LOG_PROCESS_ERROR_RET_CODE(_CheckValidItemPos(dstconslot, dstitemslot), errItemInvalidPos);
 
     srcitem = GetItem(srcconslot, srcitemslot);
     dstitem = GetItem(dstconslot, dstitemslot);
@@ -1673,6 +1673,7 @@ Exit0:
 
 void CItemBag::SetRefineLevel(UINT8 refineslot, UINT16 level)
 {
+    if (refineslot >= NES_TOTAL) return; // Extra equipment slots have no refinement storage.
     Item* equipped_item = GetItem(CONSLOT_EQUIPPED, refineslot);
     UINT16 old_min_level = MAX_REFINE_LEVEL;
     UINT16 cur_min_level = MAX_REFINE_LEVEL;
@@ -2121,7 +2122,7 @@ INT32 CItemBag::DeleteItemId(INT32 itemid, INT16 itemcount, EItemLog reason, BOO
                     ++it;
                     INT32 nRetCode = DeleteItemPos(i, itemslot, findcount, reason, qwUserDefinedID);
                     LOG_CHECK_ERROR(nRetCode == errSuccess);
-
+                    if (nRetCode != errSuccess) return nRetCode;
                     itemcount -= findcount;
 
                     continue;
@@ -2851,6 +2852,8 @@ void CItemBag::LoseArmorDur(INT32 damage)
 {
     for (CConIt it = m_cons[CONSLOT_EQUIPPED].begin(); it != m_cons[CONSLOT_EQUIPPED].end(); ++it)
     {
+        if (it->second->m_pTemplate->m_byDurType != DURTYPE_EQUIP)
+            continue;
         if (it->first == NES_BODY || g_Random(8) == 0)
         {
             _LoseDur(it->second, damage, ITEMLOG_ATTACK);
@@ -6058,7 +6061,8 @@ INT32 CItemBag::GambleAdvance(INT32 nGambleType, INT32 nGambleLevel)
     drop_group_data = CDropManager::GetInstance().GetData(data->NormalDrop.nDropGroupID);
     LOG_PROCESS_ERROR(drop_group_data);
 
-    DeleteItemId(data->nCostItemID, data->nCostItemCount, ITEMLOG_GAMBLE, FALSE, 0);
+    nResult = DeleteItemId(data->nCostItemID, data->nCostItemCount, ITEMLOG_GAMBLE, FALSE, 0);
+    PROCESS_ERROR(nResult == errSuccess);
 
 #ifndef _ROBOT
     //if (g_Random(RATE_MAX) < data->NormalDrop.nDropChance)
@@ -6649,6 +6653,10 @@ void CItemBag::_LoseDur(Item* item, INT16 dur, EItemLog reason)
         {
             UINT8 conslot = item->m_iteminfo.m_byConSlot;
             UINT8 itemslot = item->m_iteminfo.m_byItemSlot;
+            // An equipped consumable-durability item is destroyed here; roll back its
+            // attributes first so they do not outlive the item.
+            if (conslot == CONSLOT_EQUIPPED && old_dur > 0 && itemslot < NES_TOTAL)
+                item->OnUnEquip(m_pOwner, m_refine_levels[itemslot], m_pOwner->GetClass(), itemslot);
             CCliMessageHandler::GetInstance().DoSendItemDelete(m_pOwner, conslot, itemslot);
 
             if (item->m_pTemplate->m_byLog)

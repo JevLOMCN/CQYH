@@ -119,10 +119,14 @@ BOOL CMessageHandler::DoClientViewGuildListAck(UINT32 dwClientSessionID, UINT8 b
     MS_ROLE_DATA* pRoleData = NULL;
     M2C_VIEW_GUILD_LIST_ACK* pMsg = NULL;
 
+    // Any other view type would never advance the iterator below (endless loop).
+    LOG_PROCESS_ERROR(byViewType <= GUILD_VIEW_DOWN);
     LOG_PROCESS_ERROR(sizeof(M2C_VIEW_GUILD_LIST_ACK) + MAX_VIEW_GUILD_LIST_COUNT * sizeof(GUILD_VIEW_SUMMARY) < MAX_MESSAGE_SIZE);
 
     pMsg = (M2C_VIEW_GUILD_LIST_ACK*)m_pPacketAllocator->Alloc(MAX_MESSAGE_SIZE);
     LOG_PROCESS_ERROR(pMsg);
+
+    memset(pMsg, 0, MAX_MESSAGE_SIZE);
 
     pMsg->wMsg = m2c_view_guild_list_ack;
     pMsg->byCount = 0;
@@ -134,7 +138,7 @@ BOOL CMessageHandler::DoClientViewGuildListAck(UINT32 dwClientSessionID, UINT8 b
 
         if (GUILD_VIEW_UP == byViewType)
             pMsGuild = CMsGuildMgr::GetInstance().GetPrevGuildOnLvlRank(pMsGuild);
-        else if (GUILD_VIEW_DOWN == byViewType)
+        else
             pMsGuild = CMsGuildMgr::GetInstance().GetNextGuildOnLvlRank(pMsGuild);
     }
     else
@@ -183,7 +187,7 @@ BOOL CMessageHandler::DoClientViewGuildListAck(UINT32 dwClientSessionID, UINT8 b
         }
         if (GUILD_VIEW_UP == byViewType)
             pMsGuild = CMsGuildMgr::GetInstance().GetPrevGuildOnLvlRank(pMsGuild);
-        else if (GUILD_VIEW_DOWN == byViewType)
+        else
             pMsGuild = CMsGuildMgr::GetInstance().GetNextGuildOnLvlRank(pMsGuild);
     }
     pMsg->byViewType = byViewType;
@@ -226,6 +230,8 @@ BOOL CMessageHandler::DoClientFindGuildAck(UINT32 dwClientSessionID, UINT8 byGro
     INT32   nRetCode = 0;
     M2C_FIND_GUILD_ACK* pMsg = (M2C_FIND_GUILD_ACK*)m_pPacketAllocator->Alloc(sizeof(M2C_FIND_GUILD_ACK));
     LOG_PROCESS_ERROR(pMsg);
+
+    memset(pMsg, 0, sizeof(*pMsg));
 
     pMsg->wMsg = m2c_find_guild_ack;
     pMsg->data.dwGuildID = pMsGuild->GetID();

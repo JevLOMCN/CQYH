@@ -552,9 +552,9 @@ void CMessageHandler::OnClientTeamChangeInfo(PACKET_BUFFER* pPacketBuffer, UINT3
     PROCESS_ERROR_RET_CODE(pstOnlineRole->stBattleQueue.byQueue == qsNotInQueue, errTeamInBattleQueue);
 
     poTeam = CTeamMgr::GetInstance().Find(pstOnlineRole->pRoleData->dwTeamID);
-    LOG_PROCESS_ERROR(poTeam);
+    PROCESS_ERROR_RET_CODE(poTeam, errTeamNotInTeam);
     LOG_PROCESS_ERROR(poTeam->GetTeamID() == pstOnlineRole->pRoleData->dwTeamID);
-    LOG_PROCESS_ERROR(pstOnlineRole->pRoleData->dwRoleID == poTeam->GetLeader());
+    PROCESS_ERROR_RET_CODE(pstOnlineRole->pRoleData->dwRoleID == poTeam->GetLeader(), errTeamNotPermit);
 
     PROCESS_ERROR_RET_CODE(poTeam->GetMemberCount() <= pMsg->nTeamMemberLimit, errTeamNotPermit);
     PROCESS_ERROR_RET_CODE(poTeam->FindMember(pMsg->dwLeadID), errTeamNotInTeam);
@@ -1067,6 +1067,7 @@ void CMessageHandler::OnClientFriendChat(PACKET_BUFFER* pPacketBuffer, UINT32 dw
     }
 
     pReplyMsg = (M2C_FRIEND_CHAT*)m_pPacketAllocator->Alloc(sizeof(M2C_FRIEND_CHAT) + message_len);
+    LOG_PROCESS_ERROR(pReplyMsg);
     pReplyMsg->wMsg = m2c_friend_chat;
     pReplyMsg->wSize = (UINT16)sizeof(M2C_FRIEND_CHAT) + message_len;
     pReplyMsg->dwFrom = pstOnlineRole->pRoleData->dwRoleID;
@@ -3136,6 +3137,8 @@ BOOL CMessageHandler::DoClientExchangeListMyOrders(UINT32 dwClientSessionID, UIN
 
     pMsg->wMsg = m2c_exchange_list_my_orders;
     pMsg->wSize = size;
+    pMsg->byOrderType = 0;
+    pMsg->byMoneyOrder = 0;
     pMsg->byCount = 0;
     for (CExchangeMgr::ORDER_LIST::const_iterator it = sell_order_list.begin(); it != sell_order_list.end(); ++it)
     {
@@ -3281,7 +3284,7 @@ BOOL CMessageHandler::DoClientRealMoneyShopLog(MS_ONLINE_ROLE_DATA* pstOnlineRol
         pMsg->stShopLog[pMsg->nShopLogCount].nCost = shoplog.nCost;
         pMsg->stShopLog[pMsg->nShopLogCount].dwShopTime = shoplog.dwShopTime;
 
-        pMsg->nShopLogCount;
+        ++pMsg->nShopLogCount;
     }
 
     nRetCode = _SendClient(pstOnlineRole->dwCliSessionID, (PACKET_BUFFER*)pMsg, wSize);
@@ -3396,7 +3399,7 @@ BOOL CMessageHandler::DoQueryRanklist(MS_ONLINE_ROLE_DATA* pOnlineRole, INT32 nR
 
         pMsg->llKey[nIndex] = pRankNode->llKey;
         pMsg->llValue[nIndex] = pRankNode->llValue;
-        pMsg->wLastRank[nIndex] = (UINT8)pRankNode->nLastRank;
+        pMsg->wLastRank[nIndex] = (UINT16)pRankNode->nLastRank;
 
         nIndex++;
         pRankNode = (RANK_NODE*)pRankNode->pNext;

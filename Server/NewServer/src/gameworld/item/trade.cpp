@@ -22,10 +22,8 @@ void CTrade::Clear(BOOL bClearTarget/*=true*/)
 {
     if (m_state != etsFree)
     {
-        LOG_CHECK_ERROR(m_pTradeTarget);
-        LOG_CHECK_ERROR(m_pTradeTarget->GetTrade()->m_state != etsFree);
-
-        if (bClearTarget && m_pTradeTarget)
+        // m_pTradeTarget may be NULL here; only clear a target that still points back at us.
+        if (bClearTarget && m_pTradeTarget && m_pTradeTarget->GetTrade()->m_pTradeTarget == m_pOwner)
         {
             m_pTradeTarget->GetTrade()->Clear(FALSE);
         }
@@ -240,8 +238,7 @@ INT32 CTrade::ConfirmTrade()
 	{
 		INT32 nRet = _CommitTrade();
 
-		if (nRet == errSuccess)
-			Clear(true);
+		Clear(true); // A rejected commit must not strand two confirmed roles.
 
 		return nRet;
 	}

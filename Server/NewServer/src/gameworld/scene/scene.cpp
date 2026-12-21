@@ -257,6 +257,8 @@ BOOL CScene::_LoadNpc(void)
 
     LOG_PROCESS_ERROR(m_poStaticData);
 
+    LOG_PROCESS_ERROR(m_poStaticData->GetSingleNpcCount() >= 0
+        && m_poStaticData->GetSingleNpcCount() <= MAX_SINGLE_NPC_COUNT);
     for (INT32 nSingleNpcID = 0; nSingleNpcID < m_poStaticData->GetSingleNpcCount(); nSingleNpcID++)
     {
         const NPC_SPAWN_POINT* pSpawnPoint = m_poStaticData->GetSingleNpc(nSingleNpcID);

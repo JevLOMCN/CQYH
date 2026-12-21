@@ -570,9 +570,13 @@ BOOL CDataManager<T>::_SetData(INT32 nDataID, const char* pcszName, T* pData)
     if (strcmp(pcszName, "Unknown Name") != 0)
     {
         itName = m_mapName2ID.find(pcszName);
-        PROCESS_ERROR(itName == m_mapName2ID.end());
-
-        m_mapName2ID[pcszName] = nDataID;
+        // Retail item variants legitimately share a localized display name.
+        // Their template IDs remain unique and authoritative; name lookup
+        // retains the first entry rather than dropping subsequent real items.
+        if (itName == m_mapName2ID.end())
+            m_mapName2ID[pcszName] = nDataID;
+        else
+            PROCESS_ERROR(strcmp(m_szConfigName, "item") == 0 || strcmp(m_szConfigName, "item_armor") == 0);
     }
 
     m_mapID2Data[nDataID] = pData;

@@ -436,6 +436,8 @@ DefaultProperties
 	CheckClassVar(2)=()
 	CheckClassVar(3)=()
 	CheckClassVar(4)=()
+	CheckClassVar(5)=()
+	CheckClassVar(6)=()
 
 	AwardItem(0)=()
 	AwardItem(1)=()

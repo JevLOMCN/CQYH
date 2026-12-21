@@ -2199,7 +2199,7 @@ INT32 ModifierChar_065(void* poTarget, BOOL bIsRollingBack, INT32 nParam1, INT32
     nDirection = poChar->GetFaceDirection();
 
     {
-        INT64 llInitX = 0, llInitY = 0, llInitZ = 0;
+        INT64 llInitX = poChar->GetX(), llInitY = poChar->GetY(), llInitZ = poChar->GetZ();
 
         const MISSILE_DATA* poMissileData = CDataManager<MISSILE_DATA>::GetInstance().GetData(nMissileID);
         LOG_PROCESS_ERROR(poMissileData);
@@ -2214,7 +2214,7 @@ INT32 ModifierChar_065(void* poTarget, BOOL bIsRollingBack, INT32 nParam1, INT32
             llInitZ = poChar->GetZ();
 
         }
-        else if (spell->GetAttr(satLockType == spltPos))
+        else if (spell->GetAttr(satLockType) == spltPos)
         {
             spell->GetScanner().GetTargetPt(llInitX, llInitY, llInitZ);
         }
@@ -2235,6 +2235,7 @@ INT32 ModifierChar_065(void* poTarget, BOOL bIsRollingBack, INT32 nParam1, INT32
         LOG_PROCESS_ERROR(nRetCode);
     }
 
+    return mrcTrue;
 Exit1:
     return mrcFalse;
 Exit0:
@@ -2391,6 +2392,18 @@ INT32 ModifierChar_069(void* poTarget, BOOL bIsRollingBack, INT32 nParam1, INT32
     {
         nSpellID = spell->GetID();
         nSpellLevel = spell->GetLevel();
+    }
+    else if (SpellEventNode* event = poChar->GetPendingEventNode())
+    {
+        // Passive/timer character graphs have no casting spell. Preserve the
+        // registered root so later aura triggers still resolve its true rank.
+        nSpellID = event->nRootSpellID;
+        nSpellLevel = event->nRootSpellLevel;
+    }
+    else if (CAuraInstance* sourceAura = poChar->GetPendingAura())
+    {
+        nSpellID = sourceAura->GetSpellID();
+        nSpellLevel = sourceAura->GetSpellLevel();
     }
 
     inst = poChar->AppendAura(t, poChar, dwFromObjID, (ExtraParam*)pExParam, CONVERT_TIME(nParam3), 0, nSpellID, nSpellLevel);
@@ -7129,7 +7142,8 @@ INT32 ModifierChar_192(void* poTarget, BOOL bIsRollingBack, INT32 nParam1, INT32
     CCharacter* poChar = static_cast<CCharacter*>(poTarget);
     LOG_PROCESS_ERROR(poChar);
 
-    LOG_PROCESS_ERROR(!bIsRollingBack);
+    // Forgetting already detached the equipped slot; do not equip it again.
+    PROCESS_ERROR(!bIsRollingBack);
 
     spell = poChar->GetEquippingSpell();
     LOG_PROCESS_ERROR(spell);

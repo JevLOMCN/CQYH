@@ -610,6 +610,14 @@ UINT16 CItemMgr::_GenerateRuneID(INT32 cls, INT32 level, INT32 runegroup)
     }
     LOG_PROCESS_ERROR(!temp_vec_rune_data.empty());
 
+    // The four backported class pools originate from the client table: every
+    // server-only drop weight is zero. For these stone-refinement pools
+    // use an explicit equal-choice fallback over the already legal group
+    // candidates. Do not change drop weights or weighted pools of other classes.
+    if (weight == 0 && (cls == clsRogue || cls == clsArcher || cls == clsSpear || cls == clsSorcerer))
+        return (UINT16)temp_vec_rune_data[g_Random((UINT32)temp_vec_rune_data.size())]->nRuneID;
+    LOG_PROCESS_ERROR(weight > 0);
+
     // Choose a random weight
     random_number = g_Random(weight);
 

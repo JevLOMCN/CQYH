@@ -200,6 +200,15 @@ void CCliMessageHandler::OnBuyContainerSlot(CRole* pRole, const char* pData)
     INT32 err = pRole->GetItemBag()->BuySlots(pMsg->byConSlot, pMsg->byCount);
     if (err != errSuccess)
     {
+        const UINT8 container = pMsg->byConSlot;
+        if (container == CONSLOT_BANK || container == CONSLOT_DEFAULT || container == CONSLOT_RESOURCE)
+        {
+            // The client locks inventory operations until the capacity reply.
+            // On rejection acknowledge with the actual, unchanged capacity.
+            UINT8 sizes[CONSLOT_COUNT] = {};
+            pRole->GetItemBag()->GetContainerSizes(sizes);
+            DoSendContainerSizeChange(pRole, container, sizes[container]);
+        }
         pRole->ErrorCodeNotify(err, 0, 0);
     }
 
@@ -523,6 +532,8 @@ void CCliMessageHandler::OnGambleAdvance(CRole* poRole, const char* pData)
     INT32 err = poRole->GetItemBag()->GambleAdvance(pMsg->nGambleType, pMsg->nGambleLevel);
     if (err != errSuccess)
     {
+        // Release the remake UI on every authoritative rejection as well.
+        DoGamble(poRole, 0, 0);
         poRole->ErrorCodeNotify(err, 0, 0);
     }
 }
@@ -856,7 +867,7 @@ BOOL CCliMessageHandler::DoSyncRoleEquipData(CRole* poRole, CRole* poTargetRole,
 
     dwNewCRC = crc32(0, (const Bytef*)pMsg, pMsg->wSize);
 
-    if (dwNewCRC != dwCRC)
+    if (dwCRC == 0 || dwNewCRC != dwCRC)
     {
         nRetCode = m_poNotifier->SendToUser(poRole->GetSessionID(), (PACKET_BUFFER*)pMsg, pMsg->wSize);
         LOG_PROCESS_ERROR(nRetCode);
@@ -1192,6 +1203,11 @@ BOOL CCliMessageHandler::DoSendTradeStateChange(CRole* poRole, UINT32 dwRoleID, 
     pMsg->wMsg = g2c_trade_state_change;
     pMsg->dwRoleID = dwRoleID;
     pMsg->byTradeState = byState;
+    {
+        // Each recipient needs the level of the actor whose state changed.
+        CRole* actor = CGameWorld::GetInstance().FindValidRole(dwRoleID);
+        pMsg->nRoleLevel = actor ? actor->GetLevel() : 0;
+    }
 
     nRetCode = m_poNotifier->SendToUser(poRole->GetSessionID(), (char*)pMsg, sizeof(G2C_TRADE_STATE_CHANGE));
     LOG_PROCESS_ERROR(nRetCode);

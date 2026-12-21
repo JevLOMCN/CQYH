@@ -287,8 +287,8 @@ void CAuraInstance::ResetFrm(INT32 nDurationFrm, INT32 nIntervalFrm, BOOL bNeedS
 
 	m_nDestroyFrm = CGameWorld::GetInstance().GetGameFrame() + nDurationFrm;
 
-	m_Data.m_nAttrTable[aatDuration] = nDurationFrm * 1000 / GAME_FPS;
-	m_Data.m_nAttrTable[aatInterval] = nIntervalFrm * 1000 / GAME_FPS;
+	m_Data.m_nAttrTable[aatDuration] = static_cast<INT32>(static_cast<INT64>(nDurationFrm) * 1000 / GAME_FPS);
+	m_Data.m_nAttrTable[aatInterval] = static_cast<INT32>(static_cast<INT64>(nIntervalFrm) * 1000 / GAME_FPS);
 
 	m_bNeedSync = bNeedSync;
 }

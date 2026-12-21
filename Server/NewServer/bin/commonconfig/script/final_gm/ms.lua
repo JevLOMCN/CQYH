@@ -10,8 +10,7 @@ LoadPackage("global_config.pkg")
 LoadPackage("user.pkg")
 LoadPackage("ranklist.pkg")
 LoadPackage("master_mgr.pkg")
-LoadPackage("scene.pkg")
-LoadPackage("variable.pkg")
+-- Scene queries below are disabled; these GS-only packages are not used by MS.
 LoadPackage("arena_mgr.pkg")
 
 Include("script/final_gm/final_gm_command_table.lua");
