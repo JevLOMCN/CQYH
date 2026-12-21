@@ -66,3 +66,7 @@ Client/client/UE3/MMOGame/Config/MMOEditorUserSettings.ini
 *.bak-pre-rebuild
 /Client/client/UE3/LauncherSkin3.0/cookie
 /Client/client/UE3/.sentry-native
+Client/client/UE3/Launcher3Modules/V3LauncherSessionID
+Client/client/UE3/LauncherSkin3.0/cookie/prodCQYHExe64.cookie
+Client/client/UE3/MMOGame/Config/MMOEditorUserSettings.ini
+Client/client/UE3/MMOGame/Config/MMOUIVisibleMask.ini
